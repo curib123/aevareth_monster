@@ -24,14 +24,15 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void CombatCatalogContainsOnlyFullyAuthoredOriginalEight()
         {
+            // The hand-authored catalog comes first; promoted pipeline skills follow in roster order.
             Assert.That(BattleSkills.All.Select(skill=>skill.Id),
-                Is.EqualTo(OriginalEight));
-            Assert.That(BattleSkills.All.Count,Is.EqualTo(14));
+                Is.EqualTo(OriginalEight.Concat(BattleSkillPipeline.Promoted)));
+            Assert.That(BattleSkills.All.Count,Is.EqualTo(14+BattleSkillPipeline.Promoted.Count));
             Assert.That(BattleSkills.All.All(skill=>skill.EnergyCost==0 &&
                 skill.MaxUses>0),Is.True);
             foreach(MapElement element in Elements.All)
             {
-                Assert.That(BattleSkills.NativeLearnset(element).Count,Is.EqualTo(14));
+                Assert.That(BattleSkills.NativeLearnset(element).Count,Is.EqualTo(14+BattleSkillPipeline.Promoted.Count));
                 Assert.That(BattleSkills.ForElement(element).Count,Is.EqualTo(4));
             }
             Assert.That(BattleSkills.Find("unknown-move"),Is.Null);
@@ -45,7 +46,7 @@ namespace Aevareth.Tests.EditMode
                 .Select(Path.GetFileNameWithoutExtension)
                 .Where(id=>id!="ElectricPassiveIndicator" && id!="MonsterEnergyVfx")
                 .ToArray();
-            Assert.That(prefabs,Is.EquivalentTo(OriginalEight));
+            Assert.That(prefabs,Is.EquivalentTo(OriginalEight.Concat(BattleSkillPipeline.Promoted)));
 
             string iconRoot=Root+"Art/UI/Generated/Icons/Skills";
             var icons=Directory.GetFiles(iconRoot,"*.png")
@@ -57,7 +58,7 @@ namespace Aevareth.Tests.EditMode
             var presentation=AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
                 Root+"Data/Adventure/Skills/ElementalSkillPresentations.asset");
             Assert.That(presentation,Is.Not.Null);
-            Assert.That(presentation.Count,Is.EqualTo(14));
+            Assert.That(presentation.Count,Is.EqualTo(14+BattleSkillPipeline.Promoted.Count));
             var runes=AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(
                 Root+"Resources/Aevareth/SkillRunes.asset");
             Assert.That(runes,Is.Not.Null);
@@ -93,10 +94,10 @@ namespace Aevareth.Tests.EditMode
             {
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
                 Assert.That(monster,Is.Not.Null,path);
-                Assert.That(monster.SkillProgression,Has.Length.EqualTo(14),
+                Assert.That(monster.SkillProgression,Has.Length.EqualTo(14+BattleSkillPipeline.Promoted.Count),
                     monster.Id+" must not reference retired skills.");
-                Assert.That(monster.SkillProgression,Is.EquivalentTo(OriginalEight));
-                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(14));
+                Assert.That(monster.SkillProgression,Is.EquivalentTo(OriginalEight.Concat(BattleSkillPipeline.Promoted)));
+                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(14+BattleSkillPipeline.Promoted.Count));
                 // The Aquafin starter opens with neutral Lightning Strike against Verdant's Grass natives
                 // and learns Pressure Needle at level 5; every other Water monster opens with it.
                 if(monster.Element==MapElement.Water)

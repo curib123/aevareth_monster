@@ -1,0 +1,57 @@
+"""Prepare the supplied art of one code-ready pipeline skill through the canonical transparent-atlas workflow.
+
+    python tools/artwork/pipeline-skill.py fire-cinder-brand
+
+Supply, in tools/artwork/sources/<slug>/ (the folder whose source.json holds the prompts and the 16-frame contract):
+  atlas-source.png   4 x 4 transparent frames, read left to right, top to bottom, following source.json
+  rune-source.png    a round rune on a transparent square
+The script writes the 2048 x 2048 atlas and both rune sizes at the spec's paths (the same cleanup, edge-colour bleed
+and premultiplied resampling every produced skill uses), then validates the 16 cells. See docs/skill-production-pipeline.md.
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+SPECS = REPO / 'Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/Pipeline/skill-production-specs.json'
+
+
+def main(skill_id):
+    specs = {s['productionId']: s for s in json.loads(SPECS.read_text(encoding='utf-8'))['skills']}
+    if skill_id not in specs:
+        raise SystemExit('Unknown pipeline skill ' + skill_id)
+    s = specs[skill_id]
+    sources = REPO / s['artSource']
+    for name in ('atlas-source.png', 'rune-source.png'):
+        if not (sources / name).exists():
+            raise SystemExit('Supply ' + str(sources / name) + ' (prompts: ' + str(sources / 'source.json') + ')')
+    module = importlib.util.spec_from_file_location('skill_art', HERE / 'moonclaw-rend.py')
+    art = importlib.util.module_from_spec(module)
+    module.loader.exec_module(art)
+    art.SOURCES = str(sources)
+    art.SHEET_SOURCE = str(sources / 'atlas-source.png')
+    art.RUNE_SOURCE = str(sources / 'rune-source.png')
+    art.ATLAS, art.ICON, art.ICON_SMALL = (str(REPO / s[key]) for key in ('atlas', 'icon', 'smallIcon'))
+    for path in (art.ATLAS, art.ICON):
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    art.build_atlas()
+    art.build_icons()
+    import numpy as np
+    from PIL import Image
+    alpha = np.asarray(Image.open(art.ATLAS))[..., 3]
+    assert alpha.shape == (2048, 2048), alpha.shape
+    assert ((alpha > 0) & (alpha <= 25)).mean() < .12, 'too much faint haze'
+    for frame in range(16):
+        x, y = frame % 4 * 512, frame // 4 * 512
+        cell = alpha[y:y + 512, x:x + 512]
+        assert max(cell[0].max(), cell[-1].max(), cell[:, 0].max(), cell[:, -1].max()) <= 8, f'frame {frame} touches its cell edge'
+        assert (cell > 100).sum() > 100, f'frame {frame} is empty'
+    print('Validated sixteen transparent ' + s['name'] + ' frames and two rune sizes.')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    main(sys.argv[1])

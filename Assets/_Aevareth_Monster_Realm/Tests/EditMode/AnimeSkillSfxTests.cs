@@ -127,8 +127,10 @@ namespace Aevareth.Tests.EditMode
             var cues = SkillCueImportAuthoring.LiveCues();
             var catalog = Catalog();
             int optional = BattleSkills.All.Count(skill => catalog.Find(skill.Id).ComboImpactCue != null);
-            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8 + optional),
-                "Five cast cues per skill, four persistent statuses and each authored optional combo impact.");
+            // Promoted pipeline Buff, Debuff and Shield skills each add their own persistent status-hit and status-exit cues.
+            int pipelineStatus = BattleSkillPipeline.Promoted.Count(id => BattleSkills.Find(id).Kind != SkillKind.Ranged && BattleSkills.Find(id).Kind != SkillKind.Direct);
+            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8 + pipelineStatus * 2 + optional),
+                "Five cast cues per skill, the persistent statuses and each authored optional combo impact.");
             foreach (var clip in cues)
             {
                 string path = AssetDatabase.GetAssetPath(clip);

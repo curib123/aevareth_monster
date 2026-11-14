@@ -1,0 +1,18 @@
+{
+  "skill": "Frostbite Fang",
+  "source_prototype": "proto-ice-frostbite-fang",
+  "production_id": "ice-frostbite-fang",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Jaw frosts over\": anticipation effects around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Frost footprint lunge\": the travel or transformation effect leading RIGHT, never a detached bullet.",
+    "Row 3 frames 8-11 \"Bite and frost bloom\": contact at the target: a centred strike and directional scatter.",
+    "Row 4 frames 12-15 \"Frost bloom melts\": recovery effects dissolving behind the returning monster."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, DIRECT Ice skill FROSTBITE FANG. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: glacier blue, white frost, cyan facets and deep navy outlines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~1.9 s). Anticipation: the caster's breath fogs and its jaw frosts over. Travel: a lunge along the depth lane leaves footprints of frost. Contact: the bite lands and a frost bloom spreads from the bite point along the target's edges without covering it, with a sharp cracking beat. Recovery: a bounding leap back to the anchor. Signature: a spreading bloom of frost. Finish: the footprints and bloom melt away. Row 1 frames 0-3 \"Jaw frosts over\": anticipation effects around an open centre for the caster. Row 2 frames 4-7 \"Frost footprint lunge\": the travel or transformation effect leading RIGHT, never a detached bullet. Row 3 frames 8-11 \"Bite and frost bloom\": contact at the target: a centred strike and directional scatter. Row 4 frames 12-15 \"Frost bloom melts\": recovery effects dissolving behind the returning monster. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, FROSTBITE FANG, a Ice Direct skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in glacier blue, white frost, cyan facets and deep navy outlines. Centre motif: the skill's signature, \"Bite and frost bloom\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py ice-frostbite-fang",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FrostbiteFang/frostbite-fang-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-frostbite-fang.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-frostbite-fang-small.png"
+}

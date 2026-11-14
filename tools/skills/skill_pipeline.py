@@ -1,0 +1,269 @@
+"""Generate the code-ready production kit for every prototype that is ready for visual production.
+
+    python -I tools/skills/skill_pipeline.py            # write the generated files
+    python -I tools/skills/skill_pipeline.py --check    # fail if any generated file is stale
+
+Inputs:  Data/Adventure/Skills/Prototypes/skill-prototypes.json (the lab records) and the tables below.
+Outputs (all deterministic, committed, never edited by hand):
+  Runtime/Adventure/Combat/BattleSkillPipeline.Definitions.cs   production rules (C# keeps gameplay authority)
+  Data/Adventure/Skills/Pipeline/skill-production-specs.json    Editor-only presentation, audio and art contract
+  tools/artwork/sources/<slug>/source.json                       art prompts and the 16-frame contract
+
+A pipeline skill is not playable until its art and audio exist and the explicit Editor tool
+`Tools/Aevareth/Skills/Produce Pipeline Skill` adds it to the roster (docs/skill-production-pipeline.md).
+"""
+import json
+import os
+import re
+import sys
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+ROOT = os.path.join(REPO, 'Assets', '_Aevareth_Monster_Realm')
+LAB = os.path.join(ROOT, 'Data', 'Adventure', 'Skills', 'Prototypes', 'skill-prototypes.json')
+DEFINITIONS = os.path.join(ROOT, 'Runtime', 'Adventure', 'Combat', 'BattleSkillPipeline.Definitions.cs')
+SPECS = os.path.join(ROOT, 'Data', 'Adventure', 'Skills', 'Pipeline', 'skill-production-specs.json')
+ART_SOURCES = os.path.join(REPO, 'tools', 'artwork', 'sources')
+
+# Lab element name -> production MapElement and id prefix (Land skills keep the Grass element, as in production).
+ELEMENTS = {'Land': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('Electric', 'electric'), 'Fire': ('Fire', 'fire'),
+            'Ice': ('Ice', 'ice'), 'Water': ('Water', 'water'), 'Dark': ('Dark', 'dark'), 'Light': ('Light', 'light'),
+            'Poison': ('Poison', 'poison'), 'Psychic': ('Psychic', 'psychic')}
+
+# Contact particle palette per element: primary, dark edge (with alpha), light core (with alpha); art palette words.
+PALETTE = {
+    'Land': ((.55, .78, .28), (.16, .10, .04, .55), (.92, 1, .62, .6), 'moss green, bark brown, amber sap and stone grey'),
+    'Air': ((.62, .90, .96), (.10, .20, .30, .45), (.94, 1, 1, .6), 'pale sky cyan, white wind ribbons and silver feather edges'),
+    'Electric': ((1, .86, .22), (.20, .12, .02, .5), (1, 1, .75, .65), 'electric yellow, white-hot cores and indigo outlines'),
+    'Fire': ((1, .52, .14), (.22, .05, .02, .55), (1, .92, .58, .65), 'ember orange, crimson cores, golden sparks and soot'),
+    'Ice': ((.62, .88, 1), (.06, .14, .28, .5), (.92, .98, 1, .65), 'glacier blue, white frost, cyan facets and deep navy outlines'),
+    'Water': ((.22, .66, .96), (.03, .12, .26, .5), (.82, .96, 1, .6), 'ocean blue, foam white, teal currents and deep navy outlines'),
+    'Dark': ((.56, .36, .86), (.06, .02, .12, .6), (.86, .76, 1, .55), 'violet shadow, ink black, lilac edges and faint crimson'),
+    'Light': ((1, .90, .52), (.24, .17, .04, .45), (1, 1, .9, .65), 'warm gold, ivory radiance and soft rose edges'),
+    'Poison': ((.60, .86, .16), (.12, .02, .16, .55), (.86, 1, .56, .6), 'acid lime, plum-violet, emerald droplets and ivory highlights'),
+    'Psychic': ((.86, .48, .98), (.14, .04, .24, .5), (.98, .86, 1, .6), 'magenta, violet rings, pearl white and prismatic edges'),
+}
+
+# Per-skill choreography: duration, motion preset and the four sprite-track names (frames 0-3, 4-7, 8-11, 12-15).
+# Track names are the beats the audio score and art contract refer to; keep them unique within a skill.
+SKILLS = {
+    # --- original wave-one plans
+    'proto-land-bramblequake-stomp': (2.3, 'bound', ('Bramble roots coil', 'Heavy double bound', 'Foreleg slam and root burst', 'Roots sink back')),
+    'proto-air-emberwake-gale': (2.2, 'hop', ('Cyclone spins up', 'Tight cyclone flight', 'Updraft eruption', 'Updraft disperses')),
+    'proto-electric-tidecall-arc': (2.1, 'lean', ('Moisture drawn upward', 'Bright tide arc', 'Single snapback discharge', 'Static droplets fade')),
+    'proto-fire-cinder-brand': (2.0, 'flick', ('Branding ember kindles', 'Ember brand flight', 'Brand sticks and smoulders', 'Smoulder cools to ash')),
+    'proto-ice-rimeshard-volley': (2.3, 'brace', ('Crystal lattice forms', 'Three shard volley', 'Frosted shard impacts', 'Lattice shatters away')),
+    'proto-water-brine-veil': (2.0, 'lean', ('Salt spray gathers', 'Brine curtain rises', 'Brine drench', 'Spray mist settles')),
+    'proto-dark-hexfang-bite': (2.1, 'vanish', ('Melts into shadow', 'Shadow flank slide', 'Hexfang bite and curse mark', 'Shadow re-forms home')),
+    'proto-light-dawnward-purge': (2.0, 'anchored', ('Dawn ring rises', 'Curses burn away', 'Dawnward glow loop', 'Dawn glow fades')),
+    'proto-psychic-psyshard-sigil': (2.2, 'levitate', ('Psyshards orbit', 'Shards lance together', 'Sigil brands target', 'Sigil shimmer fades')),
+    # --- the forty authored sequences (formerly wave two)
+    'proto-land-thornspire-barrage': (2.4, 'recoil', ('Seed pods swell', 'Thorn spike fan', 'Spike strikes and stalks', 'Stalks crumble to leaves')),
+    'proto-land-rootbind-crush': (2.2, 'burrow', ('Ground shivers', 'Racing dirt ridge', 'Erupting root headbutt', 'Ridge runs home')),
+    'proto-land-grovebark-bulwark': (1.8, 'anchored', ('Bark creaks', 'Bark plates assemble', 'Shoulder plates loop', 'Plates flake away')),
+    'proto-land-monolith-ward': (1.6, 'anchored', ('Ground cracks ahead', 'Monolith rises', 'Monolith rune loop', 'Monolith chips and sinks')),
+    'proto-air-featherfan-flurry': (2.0, 'hop', ('Feathers lift', 'Boomerang feather arcs', 'Left to right feather strikes', 'Wind ribbon unspins')),
+    'proto-air-swiftwing-rush': (2.0, 'aerial', ('Air thins', 'Low sweep afterimages', 'Rising strike', 'Spiral return trails')),
+    'proto-air-vortex-snare': (1.8, 'lean', ('Pinprick of wind', 'Whirlwind climbs limbs', 'Wind ring loop', 'Wind ring unwinds')),
+    'proto-air-zephyr-shell': (1.6, 'anchored', ('Leaves swirl inward', 'Breeze ribbons coil', 'Nautilus shell loop', 'Shell unspools')),
+    'proto-electric-chainspark-lash': (2.2, 'lean', ('Three motes crackle', 'Spark relay', 'Chained arc strikes', 'Motes pop out')),
+    'proto-electric-voltstride-knee': (1.9, 'zigzag', ('Heel coil spins up', 'Zigzag strobe strides', 'Discharging knee strike', 'Ground arcs fade')),
+    'proto-electric-capacitor-hum': (1.8, 'anchored', ('Grounding hum', 'Coil rings lock', 'Spine arc loop', 'Arcs ground out')),
+    'proto-electric-faraday-lattice': (1.6, 'anchored', ('Pylons spark', 'Lattice snaps together', 'Lattice current loop', 'Bars go dark')),
+    'proto-fire-flarecaster-salvo': (2.4, 'recoil', ('Heat shimmer gathers', 'Fireball fountain', 'Fireball drops', 'Embers float upward')),
+    'proto-fire-pyreclaw-swipe': (2.0, 'dash', ('Claws ignite', 'Low flame dash', 'Burning X rake', 'Scorch cools to ash')),
+    'proto-fire-smoke-screen-hex': (1.9, 'lean', ('Ember-lit puff', 'Smoke ring rolls', 'Smoke cuff loop', 'Soot drifts away')),
+    'proto-fire-ember-mantle': (1.6, 'anchored', ('Sparks drift up', 'Ember cape sweeps', 'Ember mantle loop', 'Embers dim to ash')),
+    'proto-ice-glacier-needle': (2.3, 'still', ('Icicle needle grows', 'Straight needle shot', 'Brittle frost shatter', 'Crystal fragments melt')),
+    'proto-ice-frostbite-fang': (1.9, 'lunge', ('Jaw frosts over', 'Frost footprint lunge', 'Bite and frost bloom', 'Frost bloom melts')),
+    'proto-ice-crystal-poise': (1.8, 'anchored', ('Stillness breath', 'Spine facets rise', 'Facet star loop', 'Facets sink away')),
+    'proto-ice-glacial-bastion': (1.7, 'anchored', ('Frost half ring', 'Ice slabs rise', 'Bastion slab loop', 'Slabs shatter to snow')),
+    'proto-water-riptide-lance': (2.1, 'squash', ('Whirlpool spins', 'Corkscrew spear flight', 'Drilling contact', 'Droplet rain')),
+    'proto-water-tidal-hammerfin': (2.2, 'surf', ('Wave lifts caster', 'Surfing approach', 'Tail hammer splash', 'Receding water return')),
+    'proto-water-waterlogged-drag': (1.9, 'lean', ('Heavy swell gathers', 'Water sheet pours', 'Dripping weight loop', 'Puddle shrinks')),
+    'proto-water-mirrorpool-shield': (1.7, 'anchored', ('Ground ripples', 'Mirror disc rises', 'Mirror disc loop', 'Disc drops as splash')),
+    'proto-dark-gloomshard-spread': (2.2, 'lean', ('Shadow splits in three', 'Shards fan wide', 'Converging shard impacts', 'Flecks sink away')),
+    'proto-dark-wraithstep-slash': (2.0, 'vanish', ('Outline darkens', 'Smoke vanish streak', 'Mid-slash reappearance', 'Smoke curls home')),
+    'proto-dark-nightfall-pact': (1.8, 'anchored', ('Light dims', 'Sigils orbit and sink', 'Crescent shimmer loop', 'Eyes cool')),
+    'proto-dark-umbral-veil': (1.7, 'anchored', ('Shadow lifts', 'Veil folds around', 'Tendril veil loop', 'Veil unravels')),
+    'proto-light-sunpierce-ray': (2.0, 'still', ('Lensing rings tighten', 'Needle-thin ray', 'Star flare contact', 'Light motes drift')),
+    'proto-light-radiant-lance-charge': (2.0, 'transform', ('Caster glows', 'Lance of light streak', 'Guard-piercing burst', 'Light dust ring')),
+    'proto-light-blinding-glare': (1.7, 'lean', ('Bright point forms', 'Controlled glare', 'Afterglow halo loop', 'Motes drift out')),
+    'proto-light-sanctum-aegis': (1.8, 'anchored', ('Light petals fall', 'Glyph dome closes', 'Sanctum ring loop', 'Dome opens as petals')),
+    'proto-poison-toxic-spore-rain': (2.4, 'puff', ('Spore sacs puff', 'Drifting spore arc', 'Popping spore rain', 'Spores settle')),
+    'proto-poison-nettle-lash': (1.9, 'dash', ('Tendrils uncoil', 'Low hunched sprint', 'Triple nettle lash', 'Venom flecks sizzle')),
+    'proto-poison-toxin-gland-surge': (1.8, 'anchored', ('Flanks twitch', 'Glands swell', 'Gland pulse loop', 'Glands shrink')),
+    'proto-poison-thornshell-ward': (1.7, 'anchored', ('Thorns sprout', 'Thorn cone closes', 'Thornshell loop', 'Thorns wither')),
+    'proto-psychic-mindwave-ripple': (2.2, 'levitate', ('Brow ring forms', 'Concentric thought rings', 'Ring strikes', 'Distortion smooths')),
+    'proto-psychic-foresight-palm': (2.0, 'glide', ('Foresight echo appears', 'Footless glide', 'Palm strike on echo', 'Force ring fades')),
+    'proto-psychic-thought-siphon': (1.9, 'lean', ('Palm lifts', 'Thought thread drawn', 'Broken thread loop', 'Orb dims')),
+    'proto-psychic-prism-mind-ward': (1.7, 'anchored', ('Light point hangs', 'Prism panes assemble', 'Prism pane loop', 'Panes drift apart')),
+}
+
+# Normalized markers per category: (preparation, release, contact, recovery).
+MARKERS = {'Ranged': (.06, .30, .60, .82), 'Direct': (.08, .26, .56, .82), 'Debuff': (.06, .30, .60, .82),
+           'Buff': (.12, .40, .70, .86), 'Shield': (.12, .40, .70, .86)}
+
+# Frame-row contract per category, written into every art prompt and enforced by the Editor tool.
+ROWS = {
+    'Ranged': ('caster-side charge around an open centre for the still-visible caster', 'the projectile or effect in flight, leading RIGHT',
+               'contact at the target: a centred hit and directional scatter', 'the remnants dissipating with large transparent gaps'),
+    'Direct': ('anticipation effects around an open centre for the caster', 'the travel or transformation effect leading RIGHT, never a detached bullet',
+               'contact at the target: a centred strike and directional scatter', 'recovery effects dissolving behind the returning monster'),
+    'Debuff': ('caster-side gathering around an open centre', 'the effect manifesting over a target, open centre for the target',
+               'a compact looping indicator that sits above the target (four loop frames)', 'the indicator reacting to a hit, then dispersing'),
+    'Buff': ('energy gathering around an open centre for the caster', 'the activation forming around the caster',
+             'a compact looping indicator that sits above the caster (four loop frames)', 'the indicator reacting to a hit, then fading out'),
+    'Shield': ('the first half of the shield formation in front of an open centre', 'the shield completing its formation',
+               'the formed shield, four seamless loop frames, never hiding the monster', 'the shield absorbing a hit, then breaking or fading'),
+}
+
+
+def pascal(slug):
+    return ''.join(part.capitalize() for part in slug.split('-'))
+
+
+def production_id(record):
+    _, prefix = ELEMENTS[record['element']]
+    return prefix + '-' + record['id'][len('proto-'):].split('-', 1)[1]
+
+
+def production_rules(record):
+    """The production definition: the lab rules, with the owner's documented exceptions."""
+    rules = dict(record)
+    if record['id'] == 'proto-fire-cinder-brand':
+        rules['applies'], rules['conditionTurns'] = 'None', 0   # 2026-11-14: plain Fire Ranged, no Burn (owner decision).
+    return rules
+
+
+def has_effects(r):
+    return (r['hits'] != 1 or r['pierce'] > 0 or r['breakShield'] or r['shieldPierce'] > 0 or r['lifesteal'] > 0 or
+            r['critBonus'] > 0 or r['finisherBonus'] > 0 or r['finisherThreshold'] > 0 or r['applies'] != 'None' or
+            r['conditionTurns'] > 0 or r['exploits'] != 'None' or r['exploitBonus'] > 0 or r['consumes'] or
+            r['consumesPoison'] or r['selfHeal'] > 0 or r['cleanseSelf'] or r['reflect'] > 0 or r['disrupt'] > 0)
+
+
+def cs_bool(value):
+    return 'true' if value else 'false'
+
+
+def cs_definition(record):
+    r = production_rules(record)
+    element, _ = ELEMENTS[r['element']]
+    args = [f'"{production_id(r)}"', f'"{r["name"]}"', f'MapElement.{element}', '0', str(r['power']),
+            f'SkillKind.{r["category"]}', f'StatusKind.{r["status"]}', str(r['statusTurns']), str(r['unlockLevel']),
+            f'SkillBehavior.{r["behavior"]}', str(r['minimumOffence'])]
+    named = [f'maxUses: {r["uses"]}']
+    if has_effects(r):
+        named.append('effects: new SkillEffects({}, {}, {}, {}, {}, {}, {}, {}, ElementalCondition.{}, {}, ElementalCondition.{}, {}, {}, {}, {}, {}, {}, {})'.format(
+            r['hits'], r['pierce'], cs_bool(r['breakShield']), r['shieldPierce'], r['lifesteal'], r['critBonus'],
+            r['finisherThreshold'], r['finisherBonus'], r['applies'], r['conditionTurns'], r['exploits'], r['exploitBonus'],
+            cs_bool(r['consumes']), cs_bool(r['consumesPoison']), r['selfHeal'], cs_bool(r['cleanseSelf']), r['reflect'], r['disrupt']))
+    return '            Entry("{}", new BattleSkill({}, {})),'.format(r['id'], ', '.join(args), ', '.join(named))
+
+
+def spec(record):
+    duration, motion, tracks = SKILLS[record['id']]
+    rules = production_rules(record)
+    pid = production_id(record)
+    slug = pid.split('-', 1)[1]
+    category = record['category']
+    prep, release, contact, recovery = MARKERS[category]
+    primary, dark, light, words = PALETTE[record['element']]
+    status = category in ('Buff', 'Shield') or category == 'Debuff'
+    base = 'Assets/_Aevareth_Monster_Realm/'
+    phases = ['charge', 'release', 'impact', 'block', 'recovery'] + (['status-hit', 'status-exit'] if status else [])
+    return {
+        'productionId': pid, 'prototypeId': record['id'], 'name': record['name'], 'element': record['element'],
+        'category': category, 'motion': motion, 'duration': duration,
+        'preparation': prep, 'release': release, 'contact': contact, 'recovery': recovery,
+        'hits': record['hits'], 'tracks': list(tracks), 'phases': phases,
+        'persistent': status,
+        'conditionIndicator': rules['applies'] != 'None',
+        'accent': list(primary), 'edge': list(dark), 'core': list(light),
+        'atlas': base + f'Art/VFX/{pascal(slug)}/{slug}-atlas.png',
+        'icon': base + f'Art/UI/Generated/Icons/Skills/rune_{pid}.png',
+        'smallIcon': base + f'Art/UI/Generated/Icons/Skills/rune_{pid}-small.png',
+        'audioPrefix': base + f'Audio/Skills/V2/{pid}-',
+        'prefab': base + f'Prefabs/Skills/{pid}.prefab',
+        'artSource': f'tools/artwork/sources/{slug}',
+    }
+
+
+def art_source(record, s):
+    rows = ROWS[s['category']]
+    primary, dark, light, words = PALETTE[record['element']]
+    lines = []
+    for i, (track, row) in enumerate(zip(s['tracks'], rows)):
+        lines.append(f'Row {i + 1} frames {i * 4}-{i * 4 + 3} "{track}": {row}.')
+    sequence = re.split(r' (Ranged|Direct|Buff|Debuff|Shield):', record['animation'])[0]
+    atlas_prompt = (
+        f'Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, '
+        f'{s["category"].upper()} {record["element"]} skill {record["name"].upper()}. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. '
+        f'EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. '
+        f'Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, '
+        f'palette: {words}; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, '
+        f'character, face, scenery or ground. Choreography: {sequence} ' + ' '.join(lines) +
+        ' Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.')
+    rune_prompt = (
+        f'Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, '
+        f'{record["name"].upper()}, a {record["element"]} {s["category"]} skill. Square PNG with genuine transparent alpha outside one round disk, '
+        f'circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in {words}. Centre motif: the skill\'s signature, '
+        f'"{s["tracks"][2]}", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.')
+    return {
+        'skill': record['name'], 'source_prototype': record['id'], 'production_id': s['productionId'],
+        'generation': 'Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.',
+        'frame_contract': lines, 'atlas_prompt': atlas_prompt, 'rune_prompt': rune_prompt,
+        'preparation': 'python tools/artwork/pipeline-skill.py ' + s['productionId'],
+        'atlas': s['atlas'], 'icon': s['icon'], 'small_icon': s['smallIcon'],
+    }
+
+
+def render():
+    with open(LAB, encoding='utf-8-sig') as handle:
+        records = [r for r in json.load(handle)['skills'] if r['readiness'] == 'ReadyForVisualProduction']
+    missing = sorted(set(r['id'] for r in records) ^ set(SKILLS))
+    if missing:
+        raise SystemExit('Pipeline table and ready lab records differ: ' + ', '.join(missing))
+    entries = '\n'.join(cs_definition(r) for r in records)
+    code = f'''// <auto-generated>
+// Generated by tools/skills/skill_pipeline.py from the ready lab records. Do not edit by hand: change the lab record or
+// the generator, run it, and review the diff. Gameplay authority stays in this C# table.
+// </auto-generated>
+namespace Aevareth.Adventure
+{{
+    public static partial class BattleSkillPipeline
+    {{
+        private static PipelineEntry[] CreateEntries() => new[]
+        {{
+{entries}
+        }};
+    }}
+}}
+'''
+    specs = {'system': 'AevarethSkillProductionSpecs', 'version': 1, 'skills': [spec(r) for r in records]}
+    outputs = {DEFINITIONS: code.replace('\n', '\r\n'),
+               SPECS: json.dumps(specs, indent=1, ensure_ascii=False) + '\n'}
+    for record, s in zip(records, specs['skills']):
+        outputs[os.path.join(REPO, s['artSource'], 'source.json')] = json.dumps(art_source(record, s), indent=2, ensure_ascii=False) + '\n'
+    return outputs
+
+
+def main(argv):
+    outputs = render()
+    stale = []
+    for path, text in outputs.items():
+        current = open(path, encoding='utf-8', newline='').read() if os.path.exists(path) else None
+        if current == text:
+            continue
+        stale.append(os.path.relpath(path, REPO))
+        if '--check' not in argv:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'w', encoding='utf-8', newline='') as handle:
+                handle.write(text)
+    if '--check' in argv and stale:
+        raise SystemExit('Stale generated files: ' + ', '.join(stale))
+    print(('Up to date: ' if not stale else 'Wrote ') + str(len(stale) or len(outputs)) + ' files.')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

@@ -1,0 +1,410 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEngine;
+using static Aevareth.Editor.CinematicAssetAuthoring;
+
+namespace Aevareth.Editor
+{
+    /// <summary>
+    /// One explicit production path for every code-ready pipeline skill (<see cref="BattleSkillPipeline"/>). The rules,
+    /// spec (Data/Adventure/Skills/Pipeline/skill-production-specs.json), art contract and audio score already exist; a skill
+    /// is produced by supplying its atlas, runes and cues at the spec's paths and running this tool twice in a closed batch
+    /// Editor: the first run builds and validates the saved prefab and adds the id to the roster, the second (after the
+    /// recompile) registers the presentation and appends the id to the monster progressions. Existing prefabs are never
+    /// rebuilt; Inspector tuning stays designer-owned. See docs/skill-production-pipeline.md.
+    /// </summary>
+    public static class PipelineSkillProduction
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+        public const string SpecPath = Root + "Data/Adventure/Skills/Pipeline/skill-production-specs.json";
+        public const string RosterPath = Root + "Runtime/Adventure/Combat/BattleSkillPipeline.Roster.cs";
+        public const string SkillVariable = "AEVARETH_PIPELINE_SKILL";
+
+        [Serializable]
+        public sealed class Spec
+        {
+            public string productionId, prototypeId, name, element, category, motion;
+            public float duration, preparation, release, contact, recovery;
+            public int hits;
+            public string[] tracks, phases;
+            public bool persistent, conditionIndicator;
+            public float[] accent, edge, core;
+            public string atlas, icon, smallIcon, audioPrefix, prefab, artSource;
+            public Color Accent => Rgba(accent);
+            public Color Edge => Rgba(edge);
+            public Color Core => Rgba(core);
+            private static Color Rgba(float[] v) => new Color(v[0], v[1], v[2], v.Length > 3 ? v[3] : 1);
+        }
+
+        [Serializable]
+        private sealed class Document { public string system; public int version; public Spec[] skills; }
+
+        public static IReadOnlyList<Spec> LoadSpecs()
+        {
+            var document = JsonUtility.FromJson<Document>(File.ReadAllText(SpecPath));
+            if (document == null || document.system != "AevarethSkillProductionSpecs" || document.version != 1 || document.skills == null)
+                throw new InvalidDataException("Unknown skill production spec document.");
+            return document.skills;
+        }
+
+        public static Spec FindSpec(string productionId) => LoadSpecs().FirstOrDefault(s => s.productionId == productionId);
+
+        /// <summary>The supplied files a spec still lacks (art, runes, cues), as asset paths.</summary>
+        public static IReadOnlyList<string> MissingAssets(Spec spec)
+        {
+            var paths = new[] { spec.atlas, spec.icon, spec.smallIcon }.Concat(spec.phases.Select(p => spec.audioPrefix + p + ".wav"));
+            return paths.Where(p => !File.Exists(p)).ToArray();
+        }
+
+        [MenuItem("Tools/Aevareth/Skills/Pipeline/Report Pipeline Skill Assets")]
+        public static void Report()
+        {
+            var text = new StringBuilder("AEVARETH_PIPELINE_REPORT\n");
+            foreach (var spec in LoadSpecs())
+            {
+                var missing = MissingAssets(spec);
+                string state = BattleSkills.Find(spec.productionId) != null ? "playable" : BattleSkillPipeline.IsPromoted(spec.productionId) ? "promoted" :
+                    File.Exists(spec.prefab) ? "prefab saved" : missing.Count == 0 ? "assets ready" : "awaiting " + missing.Count + " assets";
+                text.Append(spec.productionId).Append(": ").Append(state).Append(spec.conditionIndicator ? " (needs the condition HUD indicator)" : string.Empty).Append('\n');
+            }
+            Debug.Log(text.ToString());
+        }
+
+        /// <summary>Batch entry: produces the skill named by AEVARETH_PIPELINE_SKILL, or every skill with complete assets for "all".</summary>
+        [MenuItem("Tools/Aevareth/Skills/Pipeline/Produce Pipeline Skill")]
+        public static void ProduceFromEnvironment()
+        {
+            string requested = Environment.GetEnvironmentVariable(SkillVariable);
+            if (string.IsNullOrWhiteSpace(requested)) throw new InvalidOperationException("Set " + SkillVariable + " to a pipeline skill id or 'all'.");
+            var specs = requested.Trim() == "all" ? LoadSpecs().Where(s => MissingAssets(s).Count == 0 && !s.conditionIndicator).ToArray()
+                : new[] { FindSpec(requested.Trim()) ?? throw new InvalidOperationException("Unknown pipeline skill " + requested + ".") };
+            Produce(specs);
+        }
+
+        /// <summary>
+        /// Builds and validates each saved prefab; adds new ids to the roster (then stop: the roster compiles first), and
+        /// registers every promoted skill in one catalog pass so several skills can be produced together.
+        /// </summary>
+        public static void Produce(IReadOnlyList<Spec> specs)
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var roster = new List<string>();
+            var register = new Dictionary<string, (BattleSkillPresentation presentation, string icon)>(StringComparer.Ordinal);
+            foreach (var spec in specs)
+            {
+                var presentation = Prepare(spec);
+                if (!BattleSkillPipeline.IsPromoted(spec.productionId)) roster.Add(spec.productionId);
+                else if (BattleSkills.Find(spec.productionId) != null) register[spec.productionId] = (presentation, spec.icon);
+                else throw new InvalidOperationException(spec.productionId + " is on the roster but not compiled into BattleSkills yet; rerun after the recompile.");
+            }
+            if (register.Count > 0)
+            {
+                SkillAssetImport.Register(register);
+                foreach (string id in register.Keys)
+                    Debug.Log("AEVARETH_PIPELINE_REGISTERED: " + id + " presentation, rune and " + SkillAssetImport.AssignToMonsters(id) + " monster progressions.");
+            }
+            if (roster.Count > 0)
+            {
+                WriteRoster(BattleSkillPipeline.Promoted.Concat(roster));
+                Debug.Log("AEVARETH_PIPELINE_ROSTER: added " + string.Join(", ", roster) + "; run the tool again after the recompile to register.");
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static BattleSkillPresentation Prepare(Spec spec)
+        {
+            var skill = BattleSkillPipeline.Find(spec.productionId) ??
+                throw new InvalidOperationException(spec.productionId + " has no generated production definition.");
+            if (spec.conditionIndicator)
+                throw new InvalidOperationException(spec.name + " applies an elemental condition, which the battle HUD cannot show yet. " +
+                    "Add the condition indicator before producing it.");
+            var missing = MissingAssets(spec);
+            if (missing.Count > 0) throw new InvalidOperationException(spec.name + " is missing: " + string.Join(", ", missing));
+            SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases);
+            if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
+            var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
+            var problems = Validate(spec, presentation);
+            if (problems.Count > 0) throw new InvalidOperationException(spec.name + " prefab is incomplete: " + string.Join("; ", problems));
+            return presentation;
+        }
+
+        /// <summary>Checks a saved prefab against its spec; an empty list means valid. Shared with the EditMode tests.</summary>
+        public static IReadOnlyList<string> Validate(Spec spec, BattleSkillPresentation presentation)
+        {
+            var problems = new List<string>();
+            if (presentation == null) { problems.Add("no saved presentation at " + spec.prefab); return problems; }
+            if (presentation.SkillId != spec.productionId) problems.Add("skill id " + presentation.SkillId);
+            var score = presentation.AuthoredSequence;
+            if (score == null) { problems.Add("no authored sequence"); return problems; }
+            var cast = score.Sprites.Where(t => t?.Image != null).Select(t => t.Image.name).ToArray();
+            int castTracks = spec.persistent ? 3 : 4;
+            foreach (string name in spec.tracks.Take(castTracks))
+                if (!cast.Contains(name)) problems.Add("missing cast track " + name);
+            if (score.Sprites.Any(t => t.Frames == null || t.Frames.Length == 0 || t.Frames.Any(f => f == null))) problems.Add("a cast track has missing frames");
+            if (presentation.RecoveryCue == null) problems.Add("no recovery cue");
+            var status = presentation.GetComponentInChildren<SkillStatusPresentation>(true);
+            if (spec.persistent)
+            {
+                var art = status != null ? status.Artwork : null;
+                if (art == null || art.Loops.Length == 0 || art.Loops.Any(l => l.Image == null || l.Frames.Length != 4))
+                    problems.Add("persistent loop artwork");
+                else if (art.Reaction == null || art.Reaction.name != spec.tracks[3] || art.HitCue == null || art.ExitCue == null)
+                    problems.Add("persistent reaction or status cues");
+            }
+            else if (status != null) problems.Add("an attack has a persistent status template");
+            if (spec.category == "Direct" && !score.CasterAnimatesAfterContact) problems.Add("a Direct caster must animate its return");
+            float end = score.CasterOpacity.Evaluate(1);
+            if (Mathf.Abs(end - 1) > .001f) problems.Add("caster opacity does not restore to 1");
+            if (Mathf.Abs(score.CasterAdvance.Evaluate(1)) > .001f || Mathf.Abs(score.CasterLift.Evaluate(1)) > .001f)
+                problems.Add("caster does not return to its anchor");
+            return problems;
+        }
+
+        internal static void WriteRoster(IEnumerable<string> ids)
+        {
+            var list = ids.Distinct(StringComparer.Ordinal).ToArray();
+            foreach (string id in list)
+                if (BattleSkillPipeline.Find(id) == null) throw new InvalidOperationException("Unknown pipeline skill " + id + ".");
+            var text = new StringBuilder();
+            text.Append("// <auto-generated>\n// Written by the explicit Editor tool Tools/Aevareth/Skills/Pipeline/Produce Pipeline Skill after it has validated a\n");
+            text.Append("// skill's saved prefab, art and audio. Review the diff; do not add ids by hand.\n// </auto-generated>\n");
+            text.Append("namespace Aevareth.Adventure\n{\n    public static partial class BattleSkillPipeline\n    {\n");
+            text.Append("        // A method, not a field: static field initializers in different partial files have no defined order.\n");
+            text.Append("        private static string[] RosterIds() => new string[]\n        {\n");
+            foreach (string id in list) text.Append("            \"").Append(id).Append("\",\n");
+            text.Append("        };\n    }\n}\n");
+            File.WriteAllText(RosterPath, text.ToString().Replace("\n", "\r\n"));
+            AssetDatabase.ImportAsset(RosterPath, ImportAssetOptions.ForceUpdate);
+        }
+
+        // ---------------------------------------------------------------- prefab templates
+
+        private static float Fps(Spec s, int count, float start, float end) => count / Mathf.Max(.05f, (end - start) * s.duration);
+
+        private static void CreatePrefab(Spec spec, BattleSkill skill)
+        {
+            var root = BuildPresentation(spec, skill);
+            try
+            {
+                if (PrefabUtility.SaveAsPrefabAsset(root, spec.prefab) == null) throw new InvalidOperationException("Could not save " + spec.name + ".");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        /// <summary>
+        /// Builds the unsaved presentation hierarchy from the spec's category template and the supplied art and cues. The
+        /// caller owns (saves or destroys) the returned root; SkillPipelineDryRunTests exercises it with synthetic assets.
+        /// </summary>
+        public static GameObject BuildPresentation(Spec spec, BattleSkill skill)
+        {
+            string slug = spec.productionId.Substring(spec.productionId.IndexOf('-') + 1);
+            var frames = ImportFrames(spec.atlas, slug);
+            if (frames.Length != 16) throw new InvalidOperationException(spec.name + " requires sixteen original frames.");
+            var root = new GameObject(spec.name + " Presentation", typeof(RectTransform), typeof(BattleSkillPresentation));
+            root.layer = 5;
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(1080, 1920);
+            try
+            {
+                var view = root.GetComponent<BattleSkillPresentation>();
+                var score = root.AddComponent<SkillAuthoredSequence>();
+                switch (spec.category)
+                {
+                    case "Direct": DirectScore(spec, root, score, frames); break;
+                    case "Ranged": RangedScore(spec, root, score, frames); break;
+                    case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
+                    default: SupportScore(spec, root, score, frames); break;
+                }
+                view.Configure(skill, null, null, AssetDatabase.LoadAssetAtPath<Sprite>(spec.icon), Cue(spec, "charge"), Cue(spec, "release"),
+                    Cue(spec, "impact"), spec.duration, Cue(spec, "block"), Cue(spec, "recovery"));
+                bool attack = skill.DealsDamage;
+                view.ConfigureSequence(null, spec.preparation, spec.release, spec.contact, spec.recovery, attack ? .65f : 1f, attack ? .035f : .02f);
+                view.ConfigureAuthoredSequence(score);
+                if (attack)
+                {
+                    SkillPresentationPolishAuthoring.AddContactParticles(root, view, spec.Accent, spec.Edge, spec.Core,
+                        spec.category == "Direct" ? .72f : .65f, new Vector2(0, -65), "Impact " + spec.name.ToLowerInvariant() + " fragments");
+                    SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, spec.contact, spec.recovery,
+                        spec.category == "Direct" ? 23 : 16, spec.category == "Direct" ? 4 : 2, spec.category == "Direct" ? -4 : -3);
+                }
+                if (spec.persistent) AuthorStatus(spec, root, skill, frames);
+                score.ResetEffect();
+                return root;
+            }
+            catch
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                throw;
+            }
+        }
+
+        private static AudioClip Cue(Spec spec, string phase) => AssetDatabase.LoadAssetAtPath<AudioClip>(spec.audioPrefix + phase + ".wav") ??
+            throw new InvalidOperationException("Missing " + spec.name + " cue: " + phase);
+
+        private static SkillAuthoredSequence.SpriteTrack Row(Spec s, GameObject root, Sprite[] frames, int row, int count,
+            SkillAuthoredSequence.Anchor anchor, float start, float end, float size, Vector2 offset, bool aim, AnimationCurve scale, AnimationCurve opacity) =>
+            Track(root, s.tracks[row], frames.Skip(row * 4).Take(count).ToArray(), anchor, start, end, Vector2.one * size, offset,
+                Fps(s, count, start, end), false, aim, scale, opacity);
+
+        private static void Camera(SkillAuthoredSequence score, Spec s, float zoom, float shake)
+        {
+            score.CameraZoom = Curve(0, 1, s.release, 1 + zoom * .35f, s.contact - .01f, 1 + zoom * .6f, s.contact, 1 + zoom, s.recovery, 1 + zoom * .25f, 1, 1);
+            score.CameraShake = shake <= 0 ? Curve(0, 0, 1, 0) : Curve(0, 0, s.contact - .005f, 0, s.contact, shake, s.contact + .09f, 0, 1, 0);
+        }
+
+        private static void RangedScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)
+        {
+            float r = s.release, c = s.contact;
+            score.EmissionOffset = new Vector2(115, 90);
+            score.CasterAdvance = Curve(0, 0, 1, 0);
+            score.ProjectileArc = s.motion == "still" ? 0 : s.motion == "levitate" ? 18 : s.motion == "puff" || s.motion == "hop" ? 46 : 32;
+            switch (s.motion)
+            {
+                case "hop": score.CasterLift = Curve(0, 0, r - .08f, -7, r, 26, r + .12f, 0, 1, 0); break;
+                case "levitate": score.CasterLift = Curve(0, 0, .14f, 12, c, 16, s.recovery, 8, .96f, 0, 1, 0); break;
+                case "recoil": score.CasterLean = Curve(0, 0, r - .06f, 3, r, -8, r + .05f, -2, r + .12f, -7, r + .2f, 0, 1, 0); break;
+                case "squash": score.CasterScaleY = Curve(0, 1, r - .1f, .93f, r, 1.06f, r + .1f, 1, 1, 1); break;
+                case "flick": score.CasterLean = Curve(0, 0, r - .08f, -9, r, 10, r + .1f, 0, 1, 0); break;
+                case "brace": score.CasterScaleX = Curve(0, 1, r - .1f, 1.05f, r, .98f, r + .12f, 1, 1, 1); break;
+                case "still": score.CasterLean = Curve(0, 0, r, -2, r + .06f, 1, r + .16f, 0, 1, 0); break;
+                case "puff": score.CasterScaleX = Curve(0, 1, r - .1f, 1.06f, r, .97f, r + .1f, 1, 1, 1); break;
+                default: score.CasterLean = Curve(0, 0, .2f, -5, r, -3, r + .06f, 4, r + .2f, 0, 1, 0); break;
+            }
+            score.CasterScaleX = s.motion == "brace" || s.motion == "puff" ? score.CasterScaleX : Curve(0, 1, r - .1f, 1.025f, r + .06f, .98f, r + .2f, 1, 1, 1);
+            if (s.motion != "squash") score.CasterScaleY = Curve(0, 1, r - .1f, .975f, r + .06f, 1.025f, r + .2f, 1, 1, 1);
+            Camera(score, s, .035f, 4);
+            score.Sprites = new[]
+            {
+                Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, r, 430, Vector2.zero, false, Curve(0, .75f, 1, 1), Curve(0, 0, .15f, 1, 1, 1)),
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Projectile, r, c, 390, Vector2.zero, true, Curve(0, 1, 1, .85f), Curve(0, 1, .95f, 1, 1, .9f)),
+                Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 450, Vector2.zero, false, Curve(0, .7f, 1, 1), Curve(0, 1, .75f, 1, 1, .65f)),
+                Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Target, .76f, .98f, 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
+            };
+        }
+
+        private static void DirectScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)
+        {
+            float r = s.release, c = s.contact, v = s.recovery;
+            score.CasterAnimatesAfterContact = true;
+            score.CasterAdvance = Curve(0, 0, r, 0, r + .10f, .24f, r + .20f, .78f, c, 1, c + .13f, 1, v - .02f, .85f, v + .08f, .3f, .96f, 0, 1, 0);
+            score.CasterLean = Curve(0, 0, .18f, -8, r, -5, r + .14f, 11, c, 16, c + .09f, 9, v - .08f, -5, v + .08f, -3, .96f, 0, 1, 0);
+            score.CasterScaleX = Curve(0, 1, .18f, 1.04f, r, .98f, r + .16f, 1, 1, 1);
+            score.CasterScaleY = Curve(0, 1, .18f, .94f, r, 1.04f, r + .16f, 1, 1, 1);
+            switch (s.motion)
+            {
+                case "bound": score.CasterLift = Curve(0, 0, r, 0, r + .07f, 34, r + .14f, 0, r + .21f, 30, c, 0, v, 0, v + .07f, 22, .94f, 0, 1, 0); break;
+                case "aerial": score.CasterLift = Curve(0, 0, r, 0, r + .12f, 20, c - .04f, 64, c, 42, c + .1f, 30, v + .04f, 46, .94f, 0, 1, 0); break;
+                case "surf": score.CasterLift = Curve(0, 0, .16f, 18, r, 26, c - .05f, 30, c, 12, v, 10, v + .08f, 22, .95f, 0, 1, 0); break;
+                case "glide": score.CasterLift = Curve(0, 0, r, 6, c, 10, v, 10, .95f, 0, 1, 0); break;
+                case "burrow":
+                    score.CasterLift = Curve(0, 0, r, -14, c - .04f, -18, c, 22, c + .08f, 0, v, -14, .95f, 0, 1, 0);
+                    score.CasterOpacity = Curve(0, 1, r - .02f, 1, r + .05f, .35f, c - .04f, .35f, c, 1, v, 1, v + .04f, .35f, .93f, .35f, .98f, 1, 1, 1);
+                    break;
+                case "vanish":
+                    score.CasterOpacity = Curve(0, 1, r - .03f, 1, r + .03f, 0, c - .06f, 0, c - .005f, 1, v, 1, v + .04f, 0, .93f, 0, .98f, 1, 1, 1);
+                    break;
+                case "transform":
+                    // The caster cross-fades into the lance track (row 2 on the caster anchor) and back; both are never fully visible.
+                    score.CasterOpacity = Curve(0, 1, r - .05f, 1, r + .04f, 0, c + .1f, 0, v + .02f, 0, v + .1f, 1, 1, 1);
+                    break;
+                case "zigzag": score.CasterLean = Curve(0, 0, r, -6, r + .06f, 12, r + .12f, -10, r + .18f, 12, c, 18, c + .1f, 6, v + .06f, -10, v + .12f, 8, .96f, 0, 1, 0); break;
+                case "lunge": score.CasterLift = Curve(0, 0, r, 0, r + .14f, 18, c, 4, v + .06f, 14, .95f, 0, 1, 0); break;
+            }
+            Camera(score, s, .045f, 5);
+            bool transform = s.motion == "transform";
+            score.Sprites = new[]
+            {
+                Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .03f, r, 530, new Vector2(35, 0), false, Curve(0, .65f, 1, 1), Curve(0, 0, .2f, 1, 1, .9f)),
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Caster, r, c, transform ? 560 : 540, new Vector2(70, 5), false, Curve(0, 1, 1, .9f),
+                    transform ? Curve(0, 0, .18f, 1, .9f, 1, 1, .6f) : Curve(0, 1, .85f, 1, 1, .5f)),
+                Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .70f, 480, Vector2.zero, false, Curve(0, .65f, .3f, 1, 1, 1.04f), Curve(0, 1, .8f, 1, 1, .7f)),
+                Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Caster, v, .98f, 500, new Vector2(-30, 0), false, Curve(0, 1, 1, .8f), Curve(0, .75f, 1, 0))
+            };
+        }
+
+        private static void DebuffScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f, bool damaging)
+        {
+            float r = s.release, c = s.contact;
+            score.CasterAdvance = Curve(0, 0, 1, 0);
+            score.CasterLean = Curve(0, 0, .18f, -5, r, -3, r + .08f, 4, r + .2f, 0, 1, 0);
+            score.CasterScaleY = Curve(0, 1, .18f, .975f, r + .06f, 1.025f, r + .2f, 1, 1, 1);
+            Camera(score, s, damaging ? .035f : .025f, damaging ? 4 : 0);
+            score.Sprites = new[]
+            {
+                Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, r, 420, Vector2.zero, false, Curve(0, .75f, 1, 1), Curve(0, 0, .15f, 1, 1, 1)),
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Target, r, c, 460, Vector2.zero, false, Curve(0, .8f, 1, 1), Curve(0, 0, .15f, 1, .9f, 1, 1, .85f)),
+                Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .95f, 380, Vector2.zero, false, Curve(0, .9f, 1, 1), Curve(0, 1, .8f, 1, 1, 0))
+            };
+        }
+
+        private static void SupportScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)
+        {
+            float p = s.preparation, r = s.release, c = s.contact;
+            bool shield = s.category == "Shield";
+            score.CasterAdvance = Curve(0, 0, 1, 0);
+            score.CasterLean = Curve(0, 0, p, -4, r, -2, c, 2, 1, 0);
+            score.CasterScaleX = Curve(0, 1, p, 1.03f, c, 1.03f, 1, 1);
+            score.CasterScaleY = Curve(0, 1, p, .95f, c, .95f, 1, 1);
+            score.CameraZoom = Curve(0, 1, p, 1.03f, r, 1.05f, c, 1.05f, s.recovery, 1.03f, 1, 1);
+            score.CameraShake = Curve(0, 0, 1, 0);
+            score.AnchorCasterSpritesAboveMonster = shield;
+            score.CasterTopGap = 12f;
+            score.Sprites = new[]
+            {
+                Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, p, r, shield ? 260 : 360, Vector2.zero, false, Curve(0, .65f, 1, 1), Curve(0, 0, .1f, 1, .9f, 1, 1, 0)),
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Caster, r, c, shield ? 270 : 420, Vector2.zero, false, Curve(0, .8f, 1, 1), Curve(0, .8f, .1f, 1, .9f, 1, 1, .6f)),
+                Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Caster, c, .92f, shield ? 260 : 300, Vector2.zero, false, Curve(0, 1, 1, 1), Curve(0, 1, .8f, 1, 1, 0))
+            };
+        }
+
+        private static void AuthorStatus(Spec s, GameObject root, BattleSkill skill, Sprite[] frames)
+        {
+            bool shield = s.category == "Shield", onTarget = s.category == "Debuff";
+            var status = SkillStatusPresentation.Create(root.transform, skill, s.Accent);
+            if (status == null) throw new InvalidOperationException("The persistent status template is unavailable.");
+            var art = status.gameObject.AddComponent<SkillPersistentArtwork>();
+            art.FollowMonsterHead = true;
+            art.HeadGap = 12;
+            art.TransparentTopMargin = .22f;
+            art.EffectScale = .65f;
+            var loopFrames = frames.Skip(8).Take(4).ToArray();
+            Vector2 size = shield ? new Vector2(175, 225) : new Vector2(250, 250);
+            var anchor = onTarget ? SkillAuthoredSequence.Anchor.Target : SkillAuthoredSequence.Anchor.Caster;
+            var loop = Track(status.gameObject, s.tracks[2], loopFrames, anchor, 0, 1, size, Vector2.zero, 5, true, false, Curve(0, 1, 1, 1), Curve(0, 1, 1, 1)).Image;
+            art.Loops = new[]
+            {
+                new SkillPersistentArtwork.LoopTrack { Image = loop, Frames = loopFrames, Size = size, MinimumHits = shield ? 0 : 1, FramesPerSecond = 5,
+                    Bob = shield ? 1 : 2, Sway = shield ? 0 : 1, Opacity = shield ? .96f : .9f, ScalePulse = shield ? .018f : 0, OpacityPulse = shield ? .07f : 0,
+                    CycleSeconds = shield ? .8f : 2 }
+            };
+            var reactionFrames = frames.Skip(12).Take(4).ToArray();
+            art.Reaction = Track(status.gameObject, s.tracks[3], reactionFrames, anchor, 0, 1, size, Vector2.zero, 6, false, false,
+                Curve(0, 1, 1, 1), Curve(0, 1, 1, 0)).Image;
+            art.ReactionFrames = reactionFrames;
+            art.HitFrameCount = 2;
+            art.ExitStartFrame = 2;
+            art.ReactionOrigin = Vector2.zero;
+            art.ReactionDuration = shield ? .36f : .42f;
+            art.ReactionTravel = shield ? new Vector2(9, 0) : new Vector2(20, 18);
+            art.ExitTravel = shield ? new Vector2(0, -20) : new Vector2(0, 25);
+            art.HideLoopDuringReaction = !shield;
+            art.Voice = status.gameObject.AddComponent<AudioSource>();
+            art.Voice.playOnAwake = false;
+            art.Voice.spatialBlend = 0;
+            art.Voice.loop = false;
+            art.HitCue = Cue(s, "status-hit");
+            art.ExitCue = Cue(s, "status-exit");
+            status.ConfigureArtwork(art);
+            art.Stop();
+            status.gameObject.SetActive(false);
+        }
+    }
+}

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Aevareth.Adventure
 {
@@ -151,6 +152,9 @@ namespace Aevareth.Adventure
                     SkillKind.Direct,unlockLevel:65,maxUses:12,
                     effects:new SkillEffects(finisherThresholdPercent:35,finisherBonusPercent:30,consumesPoison:true))
             };
+            // Code-ready pipeline skills join after the hand-authored catalog only once the explicit production tool has
+            // validated their saved presentation and added them to the roster (BattleSkillPipeline.Roster.cs).
+            active=active.Concat(BattleSkillPipeline.PromotedSkills()).ToArray();
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);
             foreach(MapElement element in Elements.All)

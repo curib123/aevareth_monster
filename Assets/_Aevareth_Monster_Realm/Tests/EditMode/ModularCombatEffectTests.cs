@@ -67,7 +67,8 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void OnlyTheFinishedVenomRuptureUsesProductionModularEffects()
         {
-            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.EqualTo(new[] { "poison-venom-rupture" }),
+            var promoted = BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id).Effects != null);
+            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.EqualTo(new[] { "poison-venom-rupture" }.Concat(promoted)),
                 "Unpromoted prototypes remain isolated; every existing production skill retains its standard path.");
         }
 

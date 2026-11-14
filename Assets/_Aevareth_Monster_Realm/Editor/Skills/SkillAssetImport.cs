@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -88,20 +89,26 @@ namespace Aevareth.Editor
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
-        internal static void Register(string id, BattleSkillPresentation presentation, string iconPath)
+        internal static void Register(string id, BattleSkillPresentation presentation, string iconPath) =>
+            Register(new Dictionary<string, (BattleSkillPresentation presentation, string icon)> { [id] = (presentation, iconPath) });
+
+        /// <summary>Registers several new presentations in one catalog pass (every catalogued skill must resolve).</summary>
+        internal static void Register(IReadOnlyDictionary<string, (BattleSkillPresentation presentation, string icon)> added)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath) ??
                 throw new InvalidOperationException("Missing the skill presentation catalog.");
-            var prefabs = BattleSkills.All.Select(s => s.Id == id ? presentation : catalog.Find(s.Id)).ToArray();
+            var prefabs = BattleSkills.All.Select(s => added.TryGetValue(s.Id, out var entry) ? entry.presentation : catalog.Find(s.Id)).ToArray();
             if (prefabs.Any(p => p == null)) throw new InvalidOperationException("A catalogued skill is missing its presentation.");
             catalog.Configure(prefabs);
             EditorUtility.SetDirty(catalog);
             var runes = AssetDatabase.LoadAssetAtPath<SkillRuneLibrary>(Root + "Resources/Aevareth/SkillRunes.asset");
             if (runes != null) { runes.Configure(prefabs); EditorUtility.SetDirty(runes); }
             var theme = AssetDatabase.LoadAssetAtPath<AevarethUiTheme>(ThemePath);
-            var icon = AssetDatabase.LoadAssetAtPath<Sprite>(iconPath);
-            if (theme != null && theme.FindSprite("rune_" + id) == null)
+            foreach (var pair in added)
             {
+                string id = pair.Key;
+                var icon = AssetDatabase.LoadAssetAtPath<Sprite>(pair.Value.icon);
+                if (theme == null || theme.FindSprite("rune_" + id) != null) continue;
                 var serialized = new SerializedObject(theme);
                 var sprites = serialized.FindProperty("_sprites");
                 sprites.arraySize++;

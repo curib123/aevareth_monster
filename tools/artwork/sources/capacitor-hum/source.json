@@ -1,0 +1,18 @@
+{
+  "skill": "Capacitor Hum",
+  "source_prototype": "proto-electric-capacitor-hum",
+  "production_id": "electric-capacitor-hum",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Grounding hum\": energy gathering around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Coil rings lock\": the activation forming around the caster.",
+    "Row 3 frames 8-11 \"Spine arc loop\": a compact looping indicator that sits above the caster (four loop frames).",
+    "Row 4 frames 12-15 \"Arcs ground out\": the indicator reacting to a hit, then fading out."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, BUFF Electric skill CAPACITOR HUM. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: electric yellow, white-hot cores and indigo outlines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~1.8 s). Anticipation: the caster grounds itself and a faint hum starts. Charging: glowing coil rings form along the spine one by one, pulsing faster each time. Activation: a bright click as the last ring locks in. Persist: thin arcs idle along the spine and dim as the Buff's remaining hits are spent. Signature: coils that spin up like a charging capacitor. Finish: the arcs ground out with a quiet snap. Row 1 frames 0-3 \"Grounding hum\": energy gathering around an open centre for the caster. Row 2 frames 4-7 \"Coil rings lock\": the activation forming around the caster. Row 3 frames 8-11 \"Spine arc loop\": a compact looping indicator that sits above the caster (four loop frames). Row 4 frames 12-15 \"Arcs ground out\": the indicator reacting to a hit, then fading out. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, CAPACITOR HUM, a Electric Buff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in electric yellow, white-hot cores and indigo outlines. Centre motif: the skill's signature, \"Spine arc loop\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py electric-capacitor-hum",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CapacitorHum/capacitor-hum-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-capacitor-hum.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-capacitor-hum-small.png"
+}

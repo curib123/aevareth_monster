@@ -1,0 +1,18 @@
+{
+  "skill": "Cinder Brand",
+  "source_prototype": "proto-fire-cinder-brand",
+  "production_id": "fire-cinder-brand",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Branding ember kindles\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Ember brand flight\": the projectile or effect in flight, leading RIGHT.",
+    "Row 3 frames 8-11 \"Brand sticks and smoulders\": contact at the target: a centred hit and directional scatter.",
+    "Row 4 frames 12-15 \"Smoulder cools to ash\": the remnants dissipating with large transparent gaps."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, RANGED Fire skill CINDER BRAND. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: ember orange, crimson cores, golden sparks and soot; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Flicks a branding ember that sticks to the target and smoulders in a slow glow. Row 1 frames 0-3 \"Branding ember kindles\": caster-side charge around an open centre for the still-visible caster. Row 2 frames 4-7 \"Ember brand flight\": the projectile or effect in flight, leading RIGHT. Row 3 frames 8-11 \"Brand sticks and smoulders\": contact at the target: a centred hit and directional scatter. Row 4 frames 12-15 \"Smoulder cools to ash\": the remnants dissipating with large transparent gaps. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, CINDER BRAND, a Fire Ranged skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in ember orange, crimson cores, golden sparks and soot. Centre motif: the skill's signature, \"Brand sticks and smoulders\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py fire-cinder-brand",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CinderBrand/cinder-brand-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinder-brand.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinder-brand-small.png"
+}

@@ -1,0 +1,122 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Aevareth.Adventure;
+using Aevareth.Editor;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace Aevareth.Tests.EditMode
+{
+    /// <summary>
+    /// The code-ready production pipeline: every prototype that is ready for visual production has generated production
+    /// rules identical to its lab record, a presentation/audio/art spec, and stays unplayable until the explicit production
+    /// tool promotes it. Promoted skills must be complete. See docs/skill-production-pipeline.md.
+    /// </summary>
+    public sealed class SkillPipelineTests
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+
+        [Test] public void EveryReadyPrototypeHasGeneratedProductionRulesIdenticalToItsLabRecord()
+        {
+            var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction).ToArray();
+            Assert.That(ready, Has.Length.EqualTo(49));
+            Assert.That(BattleSkillPipeline.All, Has.Count.EqualTo(ready.Length));
+            foreach (var prototype in ready)
+            {
+                var lab = prototype.Skill;
+                var production = BattleSkillPipeline.All.SingleOrDefault(s => BattleSkillPipeline.PrototypeIdOf(s.Id) == prototype.Record.id);
+                Assert.That(production, Is.Not.Null, prototype.Record.id);
+                Assert.That(production.Id, Does.Not.StartWith(SkillPrototypeCatalog.IdPrefix));
+                Assert.That(production.DisplayName, Is.EqualTo(lab.DisplayName));
+                Assert.That((production.Element, production.Kind, production.PowerPercent, production.MaxUses, production.UnlockLevel),
+                    Is.EqualTo((lab.Element, lab.Kind, lab.PowerPercent, lab.MaxUses, lab.UnlockLevel)), production.Id);
+                Assert.That((production.Status, production.DurationHits, production.Behavior, production.MinimumOffence, production.EnergyCost),
+                    Is.EqualTo((lab.Status, lab.DurationHits, lab.Behavior, lab.MinimumOffence, 0)), production.Id);
+                if (production.Id == "fire-cinder-brand")
+                {
+                    // 2026-11-14 owner decision: production Cinder Brand is a plain Fire ranged hit without the lab's Burn.
+                    Assert.That(production.Effects, Is.Null);
+                    Assert.That(lab.Effects.Applies, Is.EqualTo(ElementalCondition.Burn));
+                    continue;
+                }
+                Assert.That(production.Effects == null, Is.EqualTo(lab.Effects == null), production.Id);
+                if (lab.Effects == null) continue;
+                foreach (var property in typeof(SkillEffects).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                    Assert.That(property.GetValue(production.Effects), Is.EqualTo(property.GetValue(lab.Effects)), production.Id + " " + property.Name);
+            }
+        }
+
+        [Test] public void PipelineSkillsAreUnplayableUntilPromoted()
+        {
+            var handAuthored = BattleSkills.All.Take(BattleSkills.All.Count - BattleSkillPipeline.Promoted.Count).Select(s => s.Id).ToArray();
+            Assert.That(handAuthored, Has.Length.EqualTo(14));
+            Assert.That(BattleSkills.All.Skip(handAuthored.Length).Select(s => s.Id), Is.EqualTo(BattleSkillPipeline.Promoted), "Promoted skills follow in roster order.");
+            Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Distinct().Count(), Is.EqualTo(BattleSkillPipeline.All.Count));
+            Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Intersect(handAuthored), Is.Empty, "Pipeline ids never collide with hand-authored skills.");
+            var progressions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            Assert.That(progressions, Has.Length.EqualTo(80));
+            foreach (var skill in BattleSkillPipeline.All)
+            {
+                bool promoted = BattleSkillPipeline.IsPromoted(skill.Id);
+                Assert.That(BattleSkills.IsAvailable(skill.Id), Is.EqualTo(promoted), skill.Id);
+                Assert.That(BattleSkills.Find(skill.Id), promoted ? Is.SameAs(skill) : Is.Null, skill.Id);
+                foreach (var monster in progressions)
+                    Assert.That(monster.SkillProgression.Contains(skill.Id), Is.EqualTo(promoted), monster.Id + " " + skill.Id);
+            }
+        }
+
+        [Test] public void EverySpecMatchesItsDefinitionAndTheFrameAndPhaseContracts()
+        {
+            var specs = PipelineSkillProduction.LoadSpecs();
+            Assert.That(specs.Select(s => s.productionId), Is.EqualTo(BattleSkillPipeline.All.Select(s => s.Id)));
+            foreach (var spec in specs)
+            {
+                var skill = BattleSkillPipeline.Find(spec.productionId);
+                string slug = spec.productionId.Substring(spec.productionId.IndexOf('-') + 1);
+                Assert.That(spec.name, Is.EqualTo(skill.DisplayName));
+                Assert.That(spec.category, Is.EqualTo(skill.Kind.ToString()));
+                Assert.That(spec.prototypeId, Is.EqualTo(BattleSkillPipeline.PrototypeIdOf(skill.Id)));
+                Assert.That(spec.preparation >= .04f && spec.preparation < spec.release && spec.release >= .18f && spec.release <= .8f &&
+                    spec.release < spec.contact && spec.contact >= .45f && spec.contact <= .88f && spec.contact < spec.recovery && spec.recovery <= .95f,
+                    Is.True, spec.productionId + " markers must satisfy BattleSkillPresentation.ConfigureSequence.");
+                Assert.That(spec.duration, Is.InRange(1.5f, 2.6f), spec.productionId);
+                Assert.That(spec.tracks, Has.Length.EqualTo(4)); Assert.That(spec.tracks.Distinct().Count(), Is.EqualTo(4), spec.productionId);
+                bool persistent = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield || skill.Kind == SkillKind.Debuff;
+                Assert.That(spec.persistent, Is.EqualTo(persistent), spec.productionId);
+                var phases = new[] { "charge", "release", "impact", "block", "recovery" }.Concat(persistent ? new[] { "status-hit", "status-exit" } : Array.Empty<string>());
+                Assert.That(spec.phases, Is.EqualTo(phases), spec.productionId);
+                Assert.That(spec.conditionIndicator, Is.EqualTo(skill.Effects != null && skill.Effects.Applies != ElementalCondition.None), spec.productionId);
+                Assert.That(spec.hits, Is.EqualTo(skill.Effects?.Hits ?? 1), spec.productionId);
+                Assert.That(spec.prefab, Is.EqualTo(Root + "Prefabs/Skills/" + skill.Id + ".prefab"));
+                Assert.That(spec.icon, Is.EqualTo(Root + "Art/UI/Generated/Icons/Skills/rune_" + skill.Id + ".png"));
+                Assert.That(spec.audioPrefix, Is.EqualTo(Root + "Audio/Skills/V2/" + skill.Id + "-"));
+                StringAssert.EndsWith("/" + slug + "-atlas.png", spec.atlas);
+                Assert.That(File.Exists(Path.Combine(spec.artSource, "source.json")), Is.True, spec.productionId + " art prompts");
+                Assert.That(spec.accent, Has.Length.EqualTo(3)); Assert.That(spec.edge, Has.Length.EqualTo(4)); Assert.That(spec.core, Has.Length.EqualTo(4));
+            }
+        }
+
+        [Test] public void UnpromotedSkillsShipNothingAndPromotedSkillsAreComplete()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
+            Assert.That(catalog, Is.Not.Null);
+            foreach (var spec in PipelineSkillProduction.LoadSpecs())
+            {
+                if (!BattleSkillPipeline.IsPromoted(spec.productionId))
+                {
+                    Assert.That(catalog.Find(spec.productionId), Is.Null, spec.productionId + " must not be registered before promotion.");
+                    continue;
+                }
+                Assert.That(spec.conditionIndicator, Is.False, spec.productionId + " needs the condition HUD indicator first.");
+                Assert.That(PipelineSkillProduction.MissingAssets(spec), Is.Empty, spec.productionId);
+                var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
+                Assert.That(PipelineSkillProduction.Validate(spec, presentation), Is.Empty, spec.productionId);
+                Assert.That(catalog.Find(spec.productionId), Is.SameAs(presentation), spec.productionId);
+            }
+        }
+    }
+}
