@@ -904,3 +904,15 @@ in their next free slot. Cast duration is 2.0 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Flarecaster Salvo (Fire, Ranged), 2026-11-14
+
+`fire-flarecaster-salvo` is the twenty-first production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 120% offence, 20 uses, 3 gameplay hits. It is Fire's second skill: heat shimmer gathers and the caster rocks back as three fireballs rise in a staggered fountain, hang at the apex and drop onto the target one after another, one per gameplay hit (power split across three hits, one critical roll, one turn), before the embers float away.
+By the elemental learnsets, the eight Fire monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.4 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/flarecaster-salvo` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

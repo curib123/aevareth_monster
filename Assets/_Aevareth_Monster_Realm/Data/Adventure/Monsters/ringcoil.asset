@@ -38,6 +38,7 @@ MonoBehaviour:
   - light-sunpierce-ray
   - air-swiftwing-rush
   - psychic-foresight-palm
+  - fire-flarecaster-salvo
   Front: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
   Back: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
   EvolutionFront:

@@ -38,6 +38,7 @@ MonoBehaviour:
   - water-tidal-hammerfin
   - air-swiftwing-rush
   - psychic-foresight-palm
+  - fire-flarecaster-salvo
   Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   Back: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   EvolutionFront:

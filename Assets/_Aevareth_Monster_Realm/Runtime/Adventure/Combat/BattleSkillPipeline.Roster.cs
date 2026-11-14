@@ -15,6 +15,7 @@ namespace Aevareth.Adventure
             "water-tidal-hammerfin",
             "air-swiftwing-rush",
             "psychic-foresight-palm",
+            "fire-flarecaster-salvo",
         };
     }
 }

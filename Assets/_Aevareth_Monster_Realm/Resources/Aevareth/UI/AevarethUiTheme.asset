@@ -231,6 +231,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: f977ea25b4451db47a91feca5b9b90cc, type: 3}
   - Id: rune_psychic-foresight-palm
     Sprite: {fileID: 21300000, guid: 1719428630478f347b006827e5ccf692, type: 3}
+  - Id: rune_fire-flarecaster-salvo
+    Sprite: {fileID: 21300000, guid: 56745b51181191745a139ccdc0c2561d, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

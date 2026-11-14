@@ -1657,6 +1657,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "fire-flarecaster-salvo",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-flarecaster-salvo-charge.wav",
+     "beats": [
+      {
+       "name": "Heat shimmer gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.048
+      },
+      {
+       "name": "Heat shimmer gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.552
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-flarecaster-salvo-release.wav",
+     "beats": [
+      {
+       "name": "Fireball fountain",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-flarecaster-salvo-impact.wav",
+     "beats": [
+      {
+       "name": "Fireball drops",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Fireball drops hit 2",
+       "normalized": 0.64,
+       "seconds": 0.161
+      },
+      {
+       "name": "Fireball drops hit 3",
+       "normalized": 0.68,
+       "seconds": 0.257
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-flarecaster-salvo-block.wav",
+     "beats": [
+      {
+       "name": "shield catches flarecaster salvo",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-flarecaster-salvo-recovery.wav",
+     "beats": [
+      {
+       "name": "Embers float upward",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

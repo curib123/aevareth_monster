@@ -1,0 +1,933 @@
+fileFormatVersion: 2
+guid: e12c5ae34f714594f80c4cc9ffaa7e15
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9168275969869622578
+    second: flarecaster-salvo-atlas_0
+  - first:
+      213: 1130230868334477375
+    second: flarecaster-salvo-atlas_1
+  - first:
+      213: 4765481470911169611
+    second: flarecaster-salvo-atlas_2
+  - first:
+      213: 829982701894673156
+    second: flarecaster-salvo-atlas_3
+  - first:
+      213: 3627814930064591185
+    second: flarecaster-salvo-atlas_4
+  - first:
+      213: 8398185375005748987
+    second: flarecaster-salvo-atlas_5
+  - first:
+      213: -992776039724271485
+    second: flarecaster-salvo-atlas_6
+  - first:
+      213: 5943906932216194213
+    second: flarecaster-salvo-atlas_7
+  - first:
+      213: 6404579547320810370
+    second: flarecaster-salvo-atlas_8
+  - first:
+      213: 3186389305965459064
+    second: flarecaster-salvo-atlas_9
+  - first:
+      213: 4534958771103583889
+    second: flarecaster-salvo-atlas_10
+  - first:
+      213: 1452354899801402955
+    second: flarecaster-salvo-atlas_11
+  - first:
+      213: 6863990973836496711
+    second: flarecaster-salvo-atlas_12
+  - first:
+      213: -6180332792789658454
+    second: flarecaster-salvo-atlas_13
+  - first:
+      213: 7135711821431127435
+    second: flarecaster-salvo-atlas_14
+  - first:
+      213: -4006151426060652181
+    second: flarecaster-salvo-atlas_15
+  - first:
+      213: -9020736965203240955
+    second: flarecaster-salvo-atlas_16
+  - first:
+      213: 4901098884434702463
+    second: flarecaster-salvo-atlas_17
+  - first:
+      213: -8454437716161598068
+    second: flarecaster-salvo-atlas_18
+  - first:
+      213: -2695921842370320155
+    second: flarecaster-salvo-atlas_19
+  - first:
+      213: 929661275784481281
+    second: flarecaster-salvo-atlas_20
+  - first:
+      213: 2385767082502878768
+    second: flarecaster-salvo-atlas_21
+  - first:
+      213: 5352970779021101500
+    second: flarecaster-salvo-atlas_22
+  - first:
+      213: -4988623686195393155
+    second: flarecaster-salvo-atlas_23
+  - first:
+      213: -6611781299637049422
+    second: flarecaster-salvo-atlas_24
+  - first:
+      213: 4624249541284596927
+    second: flarecaster-salvo-atlas_25
+  - first:
+      213: 8567455446877178609
+    second: flarecaster-salvo-atlas_26
+  - first:
+      213: 7892013399483904647
+    second: flarecaster-salvo-atlas_27
+  - first:
+      213: -7881602878875303703
+    second: flarecaster-salvo-atlas_28
+  - first:
+      213: 2477692499338479113
+    second: flarecaster-salvo-atlas_29
+  - first:
+      213: -7150494623291858737
+    second: flarecaster-salvo-atlas_30
+  - first:
+      213: -3949052979502967505
+    second: flarecaster-salvo-atlas_31
+  - first:
+      213: -2184783295362793994
+    second: flarecaster-salvo-atlas_32
+  - first:
+      213: 5412625082533533740
+    second: flarecaster-salvo-atlas_33
+  - first:
+      213: -3782911998574550629
+    second: flarecaster-salvo-atlas_34
+  - first:
+      213: 2651782276013146103
+    second: flarecaster-salvo-atlas_35
+  - first:
+      213: -1641720034583790144
+    second: flarecaster-salvo-atlas_36
+  - first:
+      213: 8086059898121838654
+    second: flarecaster-salvo-atlas_37
+  - first:
+      213: -5227358319202307551
+    second: flarecaster-salvo-atlas_38
+  - first:
+      213: -9028642815452919220
+    second: flarecaster-salvo-atlas_39
+  - first:
+      213: -6768762828820240270
+    second: flarecaster-salvo-atlas_40
+  - first:
+      213: -1571934704433095190
+    second: flarecaster-salvo-atlas_41
+  - first:
+      213: -2884043543609359717
+    second: flarecaster-salvo-atlas_42
+  - first:
+      213: -2161381507171606132
+    second: flarecaster-salvo-atlas_43
+  - first:
+      213: 8544068470508612732
+    second: flarecaster-salvo-atlas_44
+  - first:
+      213: 3326517191834711000
+    second: flarecaster-salvo-atlas_45
+  - first:
+      213: -259222120387282368
+    second: flarecaster-salvo-atlas_46
+  - first:
+      213: 1071285937967382901
+    second: flarecaster-salvo-atlas_47
+  - first:
+      213: -5264978093018368855
+    second: flarecaster-salvo-atlas_48
+  - first:
+      213: 4435584929049023417
+    second: flarecaster-salvo-atlas_49
+  - first:
+      213: -89506089361305571
+    second: flarecaster-salvo-atlas_50
+  - first:
+      213: -2362624411889034024
+    second: flarecaster-salvo-atlas_51
+  - first:
+      213: -7643550152274850066
+    second: flarecaster-salvo-atlas_52
+  - first:
+      213: 7638162556452307332
+    second: flarecaster-salvo-atlas_53
+  - first:
+      213: -830728074520853608
+    second: flarecaster-salvo-atlas_54
+  - first:
+      213: -6576177064136726931
+    second: flarecaster-salvo-atlas_55
+  - first:
+      213: -3849927222293067759
+    second: flarecaster-salvo-atlas_56
+  - first:
+      213: 295062952134316853
+    second: flarecaster-salvo-atlas_57
+  - first:
+      213: 1441472988298348037
+    second: flarecaster-salvo-atlas_58
+  - first:
+      213: -676847000545206193
+    second: flarecaster-salvo-atlas_59
+  - first:
+      213: -3449236991600766951
+    second: flarecaster-salvo-atlas_60
+  - first:
+      213: -5471175900429116301
+    second: flarecaster-salvo-atlas_61
+  - first:
+      213: 5830756042896502166
+    second: flarecaster-salvo-atlas_62
+  - first:
+      213: -4557298873717532801
+    second: flarecaster-salvo-atlas_63
+  - first:
+      213: 1160709416317215882
+    second: flarecaster-salvo-atlas_64
+  - first:
+      213: 1615861944651570100
+    second: flarecaster-salvo-atlas_65
+  - first:
+      213: 8001512975869540370
+    second: flarecaster-salvo-atlas_66
+  - first:
+      213: 1298765790690056824
+    second: flarecaster-salvo-atlas_67
+  - first:
+      213: 8990383867800363417
+    second: flarecaster-salvo-atlas_68
+  - first:
+      213: -1037234519964567749
+    second: flarecaster-salvo-atlas_69
+  - first:
+      213: 40774368858508975
+    second: flarecaster-salvo-atlas_70
+  - first:
+      213: -2018792770415271451
+    second: flarecaster-salvo-atlas_71
+  - first:
+      213: -7696813217232742674
+    second: flarecaster-salvo-atlas_72
+  - first:
+      213: -4829440712477864646
+    second: flarecaster-salvo-atlas_73
+  - first:
+      213: -3824333447391891362
+    second: flarecaster-salvo-atlas_74
+  - first:
+      213: 8212339499880620497
+    second: flarecaster-salvo-atlas_75
+  - first:
+      213: -3582138902166664101
+    second: flarecaster-salvo-atlas_76
+  - first:
+      213: -8373507058956707858
+    second: flarecaster-salvo-atlas_77
+  - first:
+      213: -4836659169663669602
+    second: flarecaster-salvo-atlas_78
+  - first:
+      213: -7082639779383634084
+    second: flarecaster-salvo-atlas_79
+  - first:
+      213: -3493542197438611332
+    second: flarecaster-salvo-atlas_80
+  - first:
+      213: -3211171009268549139
+    second: flarecaster-salvo-atlas_81
+  - first:
+      213: -7467767204506670560
+    second: flarecaster-salvo-atlas_82
+  - first:
+      213: -9025310413042777180
+    second: flarecaster-salvo-atlas_83
+  - first:
+      213: -4392137134085727329
+    second: flarecaster-salvo-atlas_84
+  - first:
+      213: -1733272084952061201
+    second: flarecaster-salvo-atlas_85
+  - first:
+      213: 718065976027523170
+    second: flarecaster-salvo-atlas_86
+  - first:
+      213: -5436042066594485817
+    second: flarecaster-salvo-atlas_87
+  - first:
+      213: -3784357601772502287
+    second: flarecaster-salvo-atlas_88
+  - first:
+      213: -1027513221953601101
+    second: flarecaster-salvo-atlas_89
+  - first:
+      213: -3198837459616825716
+    second: flarecaster-salvo-atlas_90
+  - first:
+      213: -3215026755390179134
+    second: flarecaster-salvo-atlas_91
+  - first:
+      213: 1780734519524710932
+    second: flarecaster-salvo-atlas_92
+  - first:
+      213: -2784369319609011875
+    second: flarecaster-salvo-atlas_93
+  - first:
+      213: -7591686752466736700
+    second: flarecaster-salvo-atlas_94
+  - first:
+      213: -7185861783551477778
+    second: flarecaster-salvo-atlas_95
+  - first:
+      213: 812487529220630744
+    second: flarecaster-salvo-atlas_96
+  - first:
+      213: 1670306506208256862
+    second: flarecaster-salvo-atlas_97
+  - first:
+      213: -9200389504170269181
+    second: flarecaster-salvo-atlas_98
+  - first:
+      213: 855108895518980321
+    second: flarecaster-salvo-atlas_99
+  - first:
+      213: 7442014786393569753
+    second: flarecaster-salvo-atlas_100
+  - first:
+      213: 6261070498595896146
+    second: flarecaster-salvo-atlas_101
+  - first:
+      213: -8463692864813212472
+    second: flarecaster-salvo-atlas_102
+  - first:
+      213: -1896300709385940078
+    second: flarecaster-salvo-atlas_103
+  - first:
+      213: -1787628036364584618
+    second: flarecaster-salvo-atlas_104
+  - first:
+      213: -8911851068300322763
+    second: flarecaster-salvo-atlas_105
+  - first:
+      213: 3299399519929881229
+    second: flarecaster-salvo-atlas_106
+  - first:
+      213: -737642179006493981
+    second: flarecaster-salvo-atlas_107
+  - first:
+      213: -5597028545066286177
+    second: flarecaster-salvo-atlas_108
+  - first:
+      213: -7585783913521786496
+    second: flarecaster-salvo-atlas_109
+  - first:
+      213: 7014483697135825552
+    second: flarecaster-salvo-atlas_110
+  - first:
+      213: -4287046683322155408
+    second: flarecaster-salvo-atlas_111
+  - first:
+      213: 1405917636103375076
+    second: flarecaster-salvo-atlas_112
+  - first:
+      213: 8819914244373736303
+    second: flarecaster-salvo-atlas_113
+  - first:
+      213: -1976813161338288629
+    second: flarecaster-salvo-atlas_114
+  - first:
+      213: 8047575592167256656
+    second: flarecaster-salvo-atlas_115
+  - first:
+      213: 7476923520191485357
+    second: flarecaster-salvo-atlas_116
+  - first:
+      213: 3517204943214254448
+    second: flarecaster-salvo-atlas_117
+  - first:
+      213: 1911763067327299318
+    second: flarecaster-salvo-atlas_118
+  - first:
+      213: 4422444443269715445
+    second: flarecaster-salvo-atlas_119
+  - first:
+      213: -4622985632941896200
+    second: flarecaster-salvo-atlas_120
+  - first:
+      213: -7534754172143310037
+    second: flarecaster-salvo-atlas_121
+  - first:
+      213: 4708085756917205629
+    second: flarecaster-salvo-atlas_122
+  - first:
+      213: 8763343039741322212
+    second: flarecaster-salvo-atlas_123
+  - first:
+      213: 6011307546049500817
+    second: flarecaster-salvo-atlas_124
+  - first:
+      213: 8129291190323418843
+    second: flarecaster-salvo-atlas_125
+  - first:
+      213: -7341604829411141643
+    second: flarecaster-salvo-atlas_126
+  - first:
+      213: 5046617126218541608
+    second: flarecaster-salvo-atlas_127
+  - first:
+      213: -1765323468811005938
+    second: flarecaster-salvo-atlas_128
+  - first:
+      213: 4402326414588063415
+    second: flarecaster-salvo-atlas_129
+  - first:
+      213: 7111276420461248407
+    second: flarecaster-salvo-atlas_130
+  - first:
+      213: 2268946379910796981
+    second: flarecaster-salvo-atlas_131
+  - first:
+      213: 7184218326866433684
+    second: flarecaster-salvo-atlas_132
+  - first:
+      213: -386565318965597561
+    second: flarecaster-salvo-atlas_133
+  - first:
+      213: -8329054055546637897
+    second: flarecaster-salvo-atlas_134
+  - first:
+      213: -5868232714299332661
+    second: flarecaster-salvo-atlas_135
+  - first:
+      213: 714794560702606755
+    second: flarecaster-salvo-atlas_136
+  - first:
+      213: -2822167813097577525
+    second: flarecaster-salvo-atlas_137
+  - first:
+      213: 7527836991145412926
+    second: flarecaster-salvo-atlas_138
+  - first:
+      213: 8732075071082694870
+    second: flarecaster-salvo-atlas_139
+  - first:
+      213: 2188149096603139614
+    second: flarecaster-salvo-atlas_140
+  - first:
+      213: -8418312987373753101
+    second: flarecaster-salvo-atlas_141
+  - first:
+      213: -192996840715130297
+    second: flarecaster-salvo-atlas_142
+  - first:
+      213: -3503517495184192846
+    second: flarecaster-salvo-atlas_143
+  - first:
+      213: 6653705534342490073
+    second: flarecaster-salvo-atlas_144
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: flarecaster-salvo-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b52961e81412474dbb1133343cf3d88
+      internalID: 1275720892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2712dfd4f53a88e4188bf1637ab8db62
+      internalID: -1945478153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b6f808780ebe0c42bc79e6a205a37be
+      internalID: 179117157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7a9f13fbc0f5244080593860b555030
+      internalID: 2126600100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 431938b20f28aad4c9755c702ac0d8b8
+      internalID: 2025608282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5d46a55791815a4d852191a5d523273
+      internalID: 823888649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5422d6674022da4b818babe49f0c784
+      internalID: 1541525894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e1fa99e1cf0a9543b4e855d9def8a44
+      internalID: 732074079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbbfefbb2bc60af42ab107a5210e1c5e
+      internalID: -1929933967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6ac8c0ed461fbb4197b65b1e9416582
+      internalID: 1567336276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb124de65638bf4295d5034525ccaaf
+      internalID: -95425666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b423f7c6af40864286646341f9e9eac
+      internalID: -1641605411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa246ca2e4d2880438fa32f48546104a
+      internalID: 2084378283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80fdcb2d86c9432408b7f135666f15cb
+      internalID: -1275050778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e02460411e47cfb43b8768401cd6ee03
+      internalID: -1751126855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flarecaster-salvo-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c5b6fdcd6a2d84ba2e1a6495f8ac02
+      internalID: 1387776792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f8c0f7baf16578945b735de7ac9d2fef
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      flarecaster-salvo-00: 1275720892
+      flarecaster-salvo-01: -1945478153
+      flarecaster-salvo-02: 179117157
+      flarecaster-salvo-03: 2126600100
+      flarecaster-salvo-04: 2025608282
+      flarecaster-salvo-05: 823888649
+      flarecaster-salvo-06: 1541525894
+      flarecaster-salvo-07: 732074079
+      flarecaster-salvo-08: -1929933967
+      flarecaster-salvo-09: 1567336276
+      flarecaster-salvo-10: -95425666
+      flarecaster-salvo-11: -1641605411
+      flarecaster-salvo-12: 2084378283
+      flarecaster-salvo-13: -1275050778
+      flarecaster-salvo-14: -1751126855
+      flarecaster-salvo-15: 1387776792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
