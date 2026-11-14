@@ -514,7 +514,7 @@
    "name": "Capacitor Hum",
    "element": "Electric",
    "category": "Buff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -543,7 +543,7 @@
    "disrupt": 0,
    "combos": "Uses the single Buff slot: Empower.",
    "counterplay": "Debuffs and shield breakers answer the buffed attacker.",
-   "animation": "Glowing coils charge along the spine with a rising hum until they lock in place. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
+   "animation": "Sequence (~1.8 s). Anticipation: the caster grounds itself and a faint hum starts. Charging: glowing coil rings form along the spine one by one, pulsing faster each time. Activation: a bright click as the last ring locks in. Persist: thin arcs idle along the spine and dim as the Buff's remaining hits are spent. Signature: coils that spin up like a charging capacitor. Finish: the arcs ground out with a quiet snap. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (gathering), release at activation (0.30 s), impact as the Buff settles (0.55 s), block unused, recovery as the glow eases (0.80 s). Material: sharp crackle and hum.",
    "placeholder": "Developer placeholder only: the shared Electric ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
