@@ -1528,7 +1528,7 @@
    "name": "Sanctum Aegis",
    "element": "Light",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1557,7 +1557,7 @@
    "disrupt": 0,
    "combos": "Recovers or resets the caster mid-fight.",
    "counterplay": "Pressure with damage over time or re-apply a condition afterwards.",
-   "animation": "A small sanctum dome of light closes over the caster and dissolves what clings to it. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.8 s). Anticipation: petals of light fall around the caster. Forming: a small sanctum dome closes over it, made of thin glyph rings so the monster stays visible. Absorb: each blocked blow pulses a ripple through the rings. A touch of light dissolves what clings to the caster. Signature: a sanctum of glyph rings. Finish: the dome opens like petals when it ends or breaks. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: bright chime and swell.",
    "placeholder": "Developer placeholder only: the shared Light ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
