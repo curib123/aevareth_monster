@@ -17,8 +17,7 @@ namespace Aevareth.Tests.PlayMode
     /// </summary>
     public sealed partial class AdventureFlowTests
     {
-        private static IEnumerable<string> PromotedPipelineAttacks() =>
-            BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id)?.DealsDamage == true);
+        private static IEnumerable<string> PromotedPipelineSkills() => BattleSkillPipeline.Promoted;
 
         // The fixture is the monster that learns the skill earliest (usually one of its own element, by the elemental learnsets;
         // Bramblekin wins ties), casting at exactly that learn level: a stronger caster can knock the wild opponent out mid-cast,
@@ -39,7 +38,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PromotedPipelineAttackCastsOnceAtContactAndRestores([ValueSource(nameof(PromotedPipelineAttacks))] string id)
+        public IEnumerator PromotedPipelineSkillCastsOnceAtContactAndRestores([ValueSource(nameof(PromotedPipelineSkills))] string id)
         {
             var skill = BattleSkills.Find(id);
             var fixture = Fixture(skill);
@@ -47,7 +46,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PromotedPipelineAttackKeepsReducedMotionAndFlashStill([ValueSource(nameof(PromotedPipelineAttacks))] string id)
+        public IEnumerator PromotedPipelineSkillKeepsReducedMotionAndFlashStill([ValueSource(nameof(PromotedPipelineSkills))] string id)
         {
             var skill = BattleSkills.Find(id);
             string key = AevarethUiPreferences.ReducedFlashKey;

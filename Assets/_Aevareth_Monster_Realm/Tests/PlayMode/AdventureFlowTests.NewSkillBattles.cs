@@ -91,7 +91,18 @@ namespace Aevareth.Tests.PlayMode
             if (travels) { Assert.That(advanced, Is.True, "The monster travels to the enemy."); Assert.That(maxToward, Is.GreaterThan(150f)); }
             else Assert.That(maxToward, Is.LessThan(60f), "A ranged caster never travels toward the enemy (only a small local hop or recoil; a travelling skill moves hundreds of units).");
             Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1), "Exactly one use is spent.");
-            Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
+            var skill = battle.Skills[slot];
+            if (skill.DealsDamage) Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0));
+            else Assert.That(battle.LastPlayerDamage, Is.Zero, "Support effects cannot deal decorative damage.");
+            if (SkillStatusPresentation.Supports(skill))
+            {
+                bool enemy = skill.Kind == SkillKind.Debuff;
+                var kind = skill.Kind == SkillKind.Shield ? StatusKind.None : skill.Status;
+                var indicator = screen.GetComponent<SkillStatusController>().Find(enemy, kind);
+                Assert.That(indicator, Is.Not.Null, "The authored persistent indicator follows the actual recipient.");
+                Assert.That(indicator.SourceSkillId, Is.EqualTo(id));
+                Assert.That(indicator.RemainingHits, Is.EqualTo(kind == StatusKind.None ? battle.PlayerShieldHits : battle.GetStatusHits(enemy, kind)));
+            }
             Assert.That(firstChange, Is.GreaterThanOrEqualTo(contact - .02f), "The hit commits at the contact marker.");
             Assert.That(caster.anchoredPosition, Is.EqualTo(origin)); AssertIdlePose(caster, casterScale, casterRotation);
             Assert.That(casterImage.color, Is.EqualTo(casterColor), "Opacity restored.");

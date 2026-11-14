@@ -69,6 +69,8 @@ MonoBehaviour:
   - light-prism-lance-salvo
   - poison-venomthorn-spray
   - psychic-echo-palm-series
+  - grass-grovebark-bulwark
+  - grass-monolith-ward
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -126,3 +128,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9330060995240aa46a7eeeb3ff8cc9f5, type: 3}
   - {fileID: 21300000, guid: 1d5a914cbe3d7854ba8469e78093400d, type: 3}
   - {fileID: 21300000, guid: 9ffe231433e71754fb774e9badc96ccd, type: 3}
+  - {fileID: 21300000, guid: 9c39a09fb68e8374ebf6585bf6a05b7b, type: 3}
+  - {fileID: 21300000, guid: a9cfe405a9be8a24094190274aa74c31, type: 3}

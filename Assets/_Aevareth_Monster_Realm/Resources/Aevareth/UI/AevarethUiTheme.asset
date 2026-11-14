@@ -303,6 +303,10 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 1d5a914cbe3d7854ba8469e78093400d, type: 3}
   - Id: rune_psychic-echo-palm-series
     Sprite: {fileID: 21300000, guid: 9ffe231433e71754fb774e9badc96ccd, type: 3}
+  - Id: rune_grass-grovebark-bulwark
+    Sprite: {fileID: 21300000, guid: 9c39a09fb68e8374ebf6585bf6a05b7b, type: 3}
+  - Id: rune_grass-monolith-ward
+    Sprite: {fileID: 21300000, guid: a9cfe405a9be8a24094190274aa74c31, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

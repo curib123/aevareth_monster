@@ -51,6 +51,8 @@ namespace Aevareth.Adventure
             "light-prism-lance-salvo",
             "poison-venomthorn-spray",
             "psychic-echo-palm-series",
+            "grass-grovebark-bulwark",
+            "grass-monolith-ward",
         };
     }
 }

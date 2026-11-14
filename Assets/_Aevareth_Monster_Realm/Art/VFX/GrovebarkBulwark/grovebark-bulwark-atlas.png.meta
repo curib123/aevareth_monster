@@ -1,0 +1,1006 @@
+fileFormatVersion: 2
+guid: e66953865c317a04ca00d5861f7e6f2e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5637829473553775230
+    second: grovebark-bulwark-atlas_0
+  - first:
+      213: -988993573858348709
+    second: grovebark-bulwark-atlas_1
+  - first:
+      213: -924031951557433872
+    second: grovebark-bulwark-atlas_2
+  - first:
+      213: -8336331599971439108
+    second: grovebark-bulwark-atlas_3
+  - first:
+      213: -7970123564413421141
+    second: grovebark-bulwark-atlas_4
+  - first:
+      213: 9169268944596787156
+    second: grovebark-bulwark-atlas_5
+  - first:
+      213: -7596424819045494638
+    second: grovebark-bulwark-atlas_6
+  - first:
+      213: -6994688519980339861
+    second: grovebark-bulwark-atlas_7
+  - first:
+      213: 1676895341533435048
+    second: grovebark-bulwark-atlas_8
+  - first:
+      213: -8051282501704122688
+    second: grovebark-bulwark-atlas_9
+  - first:
+      213: 7896373110914226982
+    second: grovebark-bulwark-atlas_10
+  - first:
+      213: 682082465569979163
+    second: grovebark-bulwark-atlas_11
+  - first:
+      213: 908344627649180252
+    second: grovebark-bulwark-atlas_12
+  - first:
+      213: 3390948054807675171
+    second: grovebark-bulwark-atlas_13
+  - first:
+      213: -8034645079768597896
+    second: grovebark-bulwark-atlas_14
+  - first:
+      213: 7151983308655942566
+    second: grovebark-bulwark-atlas_15
+  - first:
+      213: -4138827233529514673
+    second: grovebark-bulwark-atlas_16
+  - first:
+      213: -3886783581882589650
+    second: grovebark-bulwark-atlas_17
+  - first:
+      213: 7949084144685211963
+    second: grovebark-bulwark-atlas_18
+  - first:
+      213: -4921111233710129565
+    second: grovebark-bulwark-atlas_19
+  - first:
+      213: 6823409208097811677
+    second: grovebark-bulwark-atlas_20
+  - first:
+      213: 2478496374829954818
+    second: grovebark-bulwark-atlas_21
+  - first:
+      213: 9142395120603998694
+    second: grovebark-bulwark-atlas_22
+  - first:
+      213: 3343683609578736520
+    second: grovebark-bulwark-atlas_23
+  - first:
+      213: 5375377565390921000
+    second: grovebark-bulwark-atlas_24
+  - first:
+      213: 2425529135067734777
+    second: grovebark-bulwark-atlas_25
+  - first:
+      213: 8884581396353089422
+    second: grovebark-bulwark-atlas_26
+  - first:
+      213: 2385528046972874071
+    second: grovebark-bulwark-atlas_27
+  - first:
+      213: -2436952493344494956
+    second: grovebark-bulwark-atlas_28
+  - first:
+      213: -7906943745023971504
+    second: grovebark-bulwark-atlas_29
+  - first:
+      213: -7174160348020041442
+    second: grovebark-bulwark-atlas_30
+  - first:
+      213: -4954992178244850817
+    second: grovebark-bulwark-atlas_31
+  - first:
+      213: 2729975718224957052
+    second: grovebark-bulwark-atlas_32
+  - first:
+      213: 5768945534814710449
+    second: grovebark-bulwark-atlas_33
+  - first:
+      213: 4433779428076407772
+    second: grovebark-bulwark-atlas_34
+  - first:
+      213: 7835168963246141254
+    second: grovebark-bulwark-atlas_35
+  - first:
+      213: 47360640734460883
+    second: grovebark-bulwark-atlas_36
+  - first:
+      213: 1841719361862237019
+    second: grovebark-bulwark-atlas_37
+  - first:
+      213: 2262553633974020477
+    second: grovebark-bulwark-atlas_38
+  - first:
+      213: -3257178530452793399
+    second: grovebark-bulwark-atlas_39
+  - first:
+      213: -305992851915819230
+    second: grovebark-bulwark-atlas_40
+  - first:
+      213: -3092356942650705018
+    second: grovebark-bulwark-atlas_41
+  - first:
+      213: -505243959261028261
+    second: grovebark-bulwark-atlas_42
+  - first:
+      213: -3851220788920117169
+    second: grovebark-bulwark-atlas_43
+  - first:
+      213: 4218868216229767914
+    second: grovebark-bulwark-atlas_44
+  - first:
+      213: 4166715226413324872
+    second: grovebark-bulwark-atlas_45
+  - first:
+      213: 4426994316204156460
+    second: grovebark-bulwark-atlas_46
+  - first:
+      213: 4654317369218106318
+    second: grovebark-bulwark-atlas_47
+  - first:
+      213: -8410923823989599710
+    second: grovebark-bulwark-atlas_48
+  - first:
+      213: 7938311278532799011
+    second: grovebark-bulwark-atlas_49
+  - first:
+      213: 884850016126170002
+    second: grovebark-bulwark-atlas_50
+  - first:
+      213: 3924269260432948065
+    second: grovebark-bulwark-atlas_51
+  - first:
+      213: 987823396679271715
+    second: grovebark-bulwark-atlas_52
+  - first:
+      213: -32146867925230300
+    second: grovebark-bulwark-atlas_53
+  - first:
+      213: 6410167953922520389
+    second: grovebark-bulwark-atlas_54
+  - first:
+      213: -2126560609758089476
+    second: grovebark-bulwark-atlas_55
+  - first:
+      213: 5590922799754424129
+    second: grovebark-bulwark-atlas_56
+  - first:
+      213: 3414367065977202192
+    second: grovebark-bulwark-atlas_57
+  - first:
+      213: 676815995437840127
+    second: grovebark-bulwark-atlas_58
+  - first:
+      213: 6763596308518693181
+    second: grovebark-bulwark-atlas_59
+  - first:
+      213: -2357670665525643723
+    second: grovebark-bulwark-atlas_60
+  - first:
+      213: 8556254372131891026
+    second: grovebark-bulwark-atlas_61
+  - first:
+      213: 7513137412937126310
+    second: grovebark-bulwark-atlas_62
+  - first:
+      213: 1405932266852715805
+    second: grovebark-bulwark-atlas_63
+  - first:
+      213: 2559818120551884586
+    second: grovebark-bulwark-atlas_64
+  - first:
+      213: 5646773355318988630
+    second: grovebark-bulwark-atlas_65
+  - first:
+      213: 964316597041034991
+    second: grovebark-bulwark-atlas_66
+  - first:
+      213: 4612512831838161949
+    second: grovebark-bulwark-atlas_67
+  - first:
+      213: -2818397615296874034
+    second: grovebark-bulwark-atlas_68
+  - first:
+      213: 686026608042226890
+    second: grovebark-bulwark-atlas_69
+  - first:
+      213: 1893370231418048137
+    second: grovebark-bulwark-atlas_70
+  - first:
+      213: 3077638572836077096
+    second: grovebark-bulwark-atlas_71
+  - first:
+      213: 8800966477967187332
+    second: grovebark-bulwark-atlas_72
+  - first:
+      213: 4598425155046430768
+    second: grovebark-bulwark-atlas_73
+  - first:
+      213: 8575909560817139072
+    second: grovebark-bulwark-atlas_74
+  - first:
+      213: -8003390276243241113
+    second: grovebark-bulwark-atlas_75
+  - first:
+      213: -474681130097395489
+    second: grovebark-bulwark-atlas_76
+  - first:
+      213: 4819839809447078618
+    second: grovebark-bulwark-atlas_77
+  - first:
+      213: -8357131401929678766
+    second: grovebark-bulwark-atlas_78
+  - first:
+      213: 91056325591083738
+    second: grovebark-bulwark-atlas_79
+  - first:
+      213: 3672806010596281173
+    second: grovebark-bulwark-atlas_80
+  - first:
+      213: 3421844870112008149
+    second: grovebark-bulwark-atlas_81
+  - first:
+      213: 7248484168100860923
+    second: grovebark-bulwark-atlas_82
+  - first:
+      213: 7426467855532603705
+    second: grovebark-bulwark-atlas_83
+  - first:
+      213: -2340685345516706768
+    second: grovebark-bulwark-atlas_84
+  - first:
+      213: -2242881576098351416
+    second: grovebark-bulwark-atlas_85
+  - first:
+      213: -3841560623165325294
+    second: grovebark-bulwark-atlas_86
+  - first:
+      213: 5008833747426147580
+    second: grovebark-bulwark-atlas_87
+  - first:
+      213: -932268642965819213
+    second: grovebark-bulwark-atlas_88
+  - first:
+      213: 1782013831804681247
+    second: grovebark-bulwark-atlas_89
+  - first:
+      213: -709288978871719805
+    second: grovebark-bulwark-atlas_90
+  - first:
+      213: -8596536490662332274
+    second: grovebark-bulwark-atlas_91
+  - first:
+      213: 7329513466519991618
+    second: grovebark-bulwark-atlas_92
+  - first:
+      213: 3671184084933704234
+    second: grovebark-bulwark-atlas_93
+  - first:
+      213: 372341881705634860
+    second: grovebark-bulwark-atlas_94
+  - first:
+      213: -5100452553681993695
+    second: grovebark-bulwark-atlas_95
+  - first:
+      213: 811778999255929106
+    second: grovebark-bulwark-atlas_96
+  - first:
+      213: 4003987178614885223
+    second: grovebark-bulwark-atlas_97
+  - first:
+      213: 7501353189178962361
+    second: grovebark-bulwark-atlas_98
+  - first:
+      213: -576657477211610742
+    second: grovebark-bulwark-atlas_99
+  - first:
+      213: -286562500883623936
+    second: grovebark-bulwark-atlas_100
+  - first:
+      213: 2587481763905558432
+    second: grovebark-bulwark-atlas_101
+  - first:
+      213: 2134656130416979410
+    second: grovebark-bulwark-atlas_102
+  - first:
+      213: -5269035760516457350
+    second: grovebark-bulwark-atlas_103
+  - first:
+      213: -4798224181169108881
+    second: grovebark-bulwark-atlas_104
+  - first:
+      213: 871299459765020003
+    second: grovebark-bulwark-atlas_105
+  - first:
+      213: -3203771651115692476
+    second: grovebark-bulwark-atlas_106
+  - first:
+      213: -2963583000750992583
+    second: grovebark-bulwark-atlas_107
+  - first:
+      213: -7741185231088126099
+    second: grovebark-bulwark-atlas_108
+  - first:
+      213: -8198766923012747017
+    second: grovebark-bulwark-atlas_109
+  - first:
+      213: 824403610531201099
+    second: grovebark-bulwark-atlas_110
+  - first:
+      213: 5094465438647709380
+    second: grovebark-bulwark-atlas_111
+  - first:
+      213: -6681037152803962665
+    second: grovebark-bulwark-atlas_112
+  - first:
+      213: 3425333878213875115
+    second: grovebark-bulwark-atlas_113
+  - first:
+      213: 4110406200852179551
+    second: grovebark-bulwark-atlas_114
+  - first:
+      213: -1775945607872847249
+    second: grovebark-bulwark-atlas_115
+  - first:
+      213: 7783907358028627410
+    second: grovebark-bulwark-atlas_116
+  - first:
+      213: 5518517645159045496
+    second: grovebark-bulwark-atlas_117
+  - first:
+      213: 5926734524115818880
+    second: grovebark-bulwark-atlas_118
+  - first:
+      213: 9097666015730976904
+    second: grovebark-bulwark-atlas_119
+  - first:
+      213: 8561808260390075127
+    second: grovebark-bulwark-atlas_120
+  - first:
+      213: 6299290903889428590
+    second: grovebark-bulwark-atlas_121
+  - first:
+      213: 317302350310707424
+    second: grovebark-bulwark-atlas_122
+  - first:
+      213: -2255677558065034801
+    second: grovebark-bulwark-atlas_123
+  - first:
+      213: 3044974489883808080
+    second: grovebark-bulwark-atlas_124
+  - first:
+      213: 2353369393365751714
+    second: grovebark-bulwark-atlas_125
+  - first:
+      213: -603048677079564724
+    second: grovebark-bulwark-atlas_126
+  - first:
+      213: 7531136633050874060
+    second: grovebark-bulwark-atlas_127
+  - first:
+      213: -8406436141398832215
+    second: grovebark-bulwark-atlas_128
+  - first:
+      213: -4068810361607387126
+    second: grovebark-bulwark-atlas_129
+  - first:
+      213: 2839823389245192593
+    second: grovebark-bulwark-atlas_130
+  - first:
+      213: 474076010607353399
+    second: grovebark-bulwark-atlas_131
+  - first:
+      213: -1513507024681655143
+    second: grovebark-bulwark-atlas_132
+  - first:
+      213: -6262785309402697365
+    second: grovebark-bulwark-atlas_133
+  - first:
+      213: -8551070983445057390
+    second: grovebark-bulwark-atlas_134
+  - first:
+      213: 3110403588689706114
+    second: grovebark-bulwark-atlas_135
+  - first:
+      213: 7273847695919974917
+    second: grovebark-bulwark-atlas_136
+  - first:
+      213: 6809578214359113132
+    second: grovebark-bulwark-atlas_137
+  - first:
+      213: 6650137384029052788
+    second: grovebark-bulwark-atlas_138
+  - first:
+      213: -1009935224829972295
+    second: grovebark-bulwark-atlas_139
+  - first:
+      213: 1065006307354703079
+    second: grovebark-bulwark-atlas_140
+  - first:
+      213: 509822274776326080
+    second: grovebark-bulwark-atlas_141
+  - first:
+      213: 3243664808925474987
+    second: grovebark-bulwark-atlas_142
+  - first:
+      213: -4562068676749580872
+    second: grovebark-bulwark-atlas_143
+  - first:
+      213: 7407668324077905118
+    second: grovebark-bulwark-atlas_144
+  - first:
+      213: -3682374727795437530
+    second: grovebark-bulwark-atlas_145
+  - first:
+      213: -3975231492854195540
+    second: grovebark-bulwark-atlas_146
+  - first:
+      213: 8659452753923913779
+    second: grovebark-bulwark-atlas_147
+  - first:
+      213: 4332086613683413264
+    second: grovebark-bulwark-atlas_148
+  - first:
+      213: -2625471967591080628
+    second: grovebark-bulwark-atlas_149
+  - first:
+      213: 9175936051438804251
+    second: grovebark-bulwark-atlas_150
+  - first:
+      213: 7514324738761525268
+    second: grovebark-bulwark-atlas_151
+  - first:
+      213: 4659025959293456560
+    second: grovebark-bulwark-atlas_152
+  - first:
+      213: -5625459949967475734
+    second: grovebark-bulwark-atlas_153
+  - first:
+      213: -4064810672952241499
+    second: grovebark-bulwark-atlas_154
+  - first:
+      213: 4560461811146148529
+    second: grovebark-bulwark-atlas_155
+  - first:
+      213: 4233191884806893751
+    second: grovebark-bulwark-atlas_156
+  - first:
+      213: -320054654449497723
+    second: grovebark-bulwark-atlas_157
+  - first:
+      213: 1458962066296594048
+    second: grovebark-bulwark-atlas_158
+  - first:
+      213: 8577834081907297917
+    second: grovebark-bulwark-atlas_159
+  - first:
+      213: 2698237296919273655
+    second: grovebark-bulwark-atlas_160
+  - first:
+      213: -6282211577186783244
+    second: grovebark-bulwark-atlas_161
+  - first:
+      213: -5869205260913444862
+    second: grovebark-bulwark-atlas_162
+  - first:
+      213: 2037204762461087522
+    second: grovebark-bulwark-atlas_163
+  - first:
+      213: 3063412306348492785
+    second: grovebark-bulwark-atlas_164
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: grovebark-bulwark-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8626bae8dd259b54b8900c8b67c31496
+      internalID: -504577116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f069749c98a7ff24b81ef67b2e2acca7
+      internalID: 1577603671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cca89dea8fc269b43a8b51145cac19cc
+      internalID: 341657038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d6eacf359b9ea34c9b6efd7bda2f4f9
+      internalID: 1792766099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d080a5b1e318cbb4ab45d06802e4cc4f
+      internalID: 1863150717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47084939e5d0bc48bb10a4942fa799d
+      internalID: 980467599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7536b4a40f9d9014a8de16d4bbd9b8b7
+      internalID: -1572987286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aa37f70f2d68ce46b9152696e4378fd
+      internalID: 1120277917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05bbd4706e19eb043a0d445c081075b1
+      internalID: -1892476871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e88ae7b25aaac488f80ecc618dd3f3
+      internalID: 1760078216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fb7bc24811ee1749b8b450a4b6dd389
+      internalID: 1703511756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 967a630e542ee8e46b53b33bfdaa7a9b
+      internalID: 1652081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7df5a2fe0844b9e448a5a593536b5fdd
+      internalID: -1702934438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3eea777c6708ca4c827efd66756b05d
+      internalID: -448639990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da1395c6d42b128429b1b23ffaaf4495
+      internalID: 1209892289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: grovebark-bulwark-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4b1155c4865d3840b8ab4ef0f7291d0
+      internalID: 970314901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a23833e9d95e1fd4f87a4f90b7950f44
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      grovebark-bulwark-00: -504577116
+      grovebark-bulwark-01: 1577603671
+      grovebark-bulwark-02: 341657038
+      grovebark-bulwark-03: 1792766099
+      grovebark-bulwark-04: 1863150717
+      grovebark-bulwark-05: 980467599
+      grovebark-bulwark-06: -1572987286
+      grovebark-bulwark-07: 1120277917
+      grovebark-bulwark-08: -1892476871
+      grovebark-bulwark-09: 1760078216
+      grovebark-bulwark-10: 1703511756
+      grovebark-bulwark-11: 1652081
+      grovebark-bulwark-12: -1702934438
+      grovebark-bulwark-13: -448639990
+      grovebark-bulwark-14: 1209892289
+      grovebark-bulwark-15: 970314901
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

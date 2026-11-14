@@ -4362,6 +4362,180 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-grovebark-bulwark",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-charge.wav",
+     "beats": [
+      {
+       "name": "Bark creaks begins",
+       "normalized": 0.12,
+       "seconds": 0.216
+      },
+      {
+       "name": "Bark creaks peaks",
+       "normalized": 0.33,
+       "seconds": 0.594
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-release.wav",
+     "beats": [
+      {
+       "name": "Bark plates assemble",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-impact.wav",
+     "beats": [
+      {
+       "name": "Shoulder plates loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-block.wav",
+     "beats": [
+      {
+       "name": "shield catches grovebark bulwark",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-recovery.wav",
+     "beats": [
+      {
+       "name": "Shoulder plates loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-status-hit.wav",
+     "beats": [
+      {
+       "name": "Plates flake away reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-grovebark-bulwark-status-exit.wav",
+     "beats": [
+      {
+       "name": "Plates flake away fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "grass-monolith-ward",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-charge.wav",
+     "beats": [
+      {
+       "name": "Ground cracks ahead begins",
+       "normalized": 0.12,
+       "seconds": 0.192
+      },
+      {
+       "name": "Ground cracks ahead peaks",
+       "normalized": 0.33,
+       "seconds": 0.528
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-release.wav",
+     "beats": [
+      {
+       "name": "Monolith rises",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-impact.wav",
+     "beats": [
+      {
+       "name": "Monolith rune loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-block.wav",
+     "beats": [
+      {
+       "name": "shield catches monolith ward",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-recovery.wav",
+     "beats": [
+      {
+       "name": "Monolith rune loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-status-hit.wav",
+     "beats": [
+      {
+       "name": "Monolith chips and sinks reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-status-exit.wav",
+     "beats": [
+      {
+       "name": "Monolith chips and sinks fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
