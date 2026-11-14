@@ -35,6 +35,7 @@ namespace Aevareth.Adventure
             "air-skyspiral-cyclone",
             "electric-stormveil-surge",
             "fire-cinderstorm-nova",
+            "ice-whiteout-basin",
         };
     }
 }

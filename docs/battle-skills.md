@@ -1147,3 +1147,13 @@ cinders sink and go dark. Only the opposing monster takes damage. By the element
 right after their opening moves.
 Cast duration is 2.4 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/cinderstorm-nova` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Whiteout Basin (Ice, Ranged Area), 2026-11-14
+
+`ice-whiteout-basin` is the forty-first production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the fifth Area delivery: 115% offence, 15 uses, 1 gameplay hit that
+ignores 30% of the target's defence. The caster braces as a cold mist gathers; a bowl of swirling snow rises around the
+target, its walls fold shut and freeze in one crystalline burst (one gameplay hit), then the snow melts into drifting crystal
+dust. Only the opposing monster takes damage. By the elemental learnsets the eight Ice monsters learn it right after their
+opening moves.
+Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/whiteout-basin` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

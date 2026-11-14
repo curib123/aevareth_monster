@@ -3032,6 +3032,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "ice-whiteout-basin",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whiteout-basin-charge.wav",
+     "beats": [
+      {
+       "name": "Frost mist gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Frost mist gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whiteout-basin-release.wav",
+     "beats": [
+      {
+       "name": "Snow basin spreads",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whiteout-basin-impact.wav",
+     "beats": [
+      {
+       "name": "Frost closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whiteout-basin-block.wav",
+     "beats": [
+      {
+       "name": "shield catches whiteout basin",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whiteout-basin-recovery.wav",
+     "beats": [
+      {
+       "name": "Snow melts away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

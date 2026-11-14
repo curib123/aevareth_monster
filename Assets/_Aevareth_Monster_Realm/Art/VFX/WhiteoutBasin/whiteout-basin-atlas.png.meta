@@ -1,0 +1,733 @@
+fileFormatVersion: 2
+guid: e8f6aa64e69958444877c6a3009edd1b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6635630627497142852
+    second: whiteout-basin-atlas_0
+  - first:
+      213: -839315677019708569
+    second: whiteout-basin-atlas_1
+  - first:
+      213: 4491531916366607849
+    second: whiteout-basin-atlas_2
+  - first:
+      213: 5878244327293574585
+    second: whiteout-basin-atlas_3
+  - first:
+      213: 5520330356444554757
+    second: whiteout-basin-atlas_4
+  - first:
+      213: 6434409657259889758
+    second: whiteout-basin-atlas_5
+  - first:
+      213: -4234948038561334186
+    second: whiteout-basin-atlas_6
+  - first:
+      213: 7029076480377474484
+    second: whiteout-basin-atlas_7
+  - first:
+      213: 4225024800273942661
+    second: whiteout-basin-atlas_8
+  - first:
+      213: 5294531150134066412
+    second: whiteout-basin-atlas_9
+  - first:
+      213: -4420059146509703260
+    second: whiteout-basin-atlas_10
+  - first:
+      213: -1941678511777191720
+    second: whiteout-basin-atlas_11
+  - first:
+      213: -4013708748309521691
+    second: whiteout-basin-atlas_12
+  - first:
+      213: -7937986602319944617
+    second: whiteout-basin-atlas_13
+  - first:
+      213: -2468043981763050428
+    second: whiteout-basin-atlas_14
+  - first:
+      213: -7533538166523158838
+    second: whiteout-basin-atlas_15
+  - first:
+      213: -3146710495585872364
+    second: whiteout-basin-atlas_16
+  - first:
+      213: -5836906024583377335
+    second: whiteout-basin-atlas_17
+  - first:
+      213: 806684728559581089
+    second: whiteout-basin-atlas_18
+  - first:
+      213: 2479026804035211858
+    second: whiteout-basin-atlas_19
+  - first:
+      213: -514836294335634469
+    second: whiteout-basin-atlas_20
+  - first:
+      213: -6966358323748099725
+    second: whiteout-basin-atlas_21
+  - first:
+      213: -1092422982966453276
+    second: whiteout-basin-atlas_22
+  - first:
+      213: 6103866157741627311
+    second: whiteout-basin-atlas_23
+  - first:
+      213: -6103460553878655416
+    second: whiteout-basin-atlas_24
+  - first:
+      213: -8462145521181609601
+    second: whiteout-basin-atlas_25
+  - first:
+      213: 3828486578444115939
+    second: whiteout-basin-atlas_26
+  - first:
+      213: 2805921973845842564
+    second: whiteout-basin-atlas_27
+  - first:
+      213: 9007046460491368388
+    second: whiteout-basin-atlas_28
+  - first:
+      213: 2294282216287329475
+    second: whiteout-basin-atlas_29
+  - first:
+      213: -3324853223883398953
+    second: whiteout-basin-atlas_30
+  - first:
+      213: -1562316729454402015
+    second: whiteout-basin-atlas_31
+  - first:
+      213: -8717110248379155629
+    second: whiteout-basin-atlas_32
+  - first:
+      213: -4888906412255405136
+    second: whiteout-basin-atlas_33
+  - first:
+      213: -2900201490759868333
+    second: whiteout-basin-atlas_34
+  - first:
+      213: -9191528478547043153
+    second: whiteout-basin-atlas_35
+  - first:
+      213: -8964951231702219385
+    second: whiteout-basin-atlas_36
+  - first:
+      213: 2912702866750467378
+    second: whiteout-basin-atlas_37
+  - first:
+      213: 5702113665243520770
+    second: whiteout-basin-atlas_38
+  - first:
+      213: 3417382427799474171
+    second: whiteout-basin-atlas_39
+  - first:
+      213: -2542544154223507666
+    second: whiteout-basin-atlas_40
+  - first:
+      213: 4591662296286106285
+    second: whiteout-basin-atlas_41
+  - first:
+      213: 3583510041595907804
+    second: whiteout-basin-atlas_42
+  - first:
+      213: -3591289249170107616
+    second: whiteout-basin-atlas_43
+  - first:
+      213: 1132850124310143072
+    second: whiteout-basin-atlas_44
+  - first:
+      213: 2218561890839411797
+    second: whiteout-basin-atlas_45
+  - first:
+      213: -923156403354225297
+    second: whiteout-basin-atlas_46
+  - first:
+      213: -8936311002793557505
+    second: whiteout-basin-atlas_47
+  - first:
+      213: 8238684836806789644
+    second: whiteout-basin-atlas_48
+  - first:
+      213: -5764761496313453373
+    second: whiteout-basin-atlas_49
+  - first:
+      213: -3069500511032214874
+    second: whiteout-basin-atlas_50
+  - first:
+      213: -6973277308621674478
+    second: whiteout-basin-atlas_51
+  - first:
+      213: 7993860453693756803
+    second: whiteout-basin-atlas_52
+  - first:
+      213: -3821647848255170248
+    second: whiteout-basin-atlas_53
+  - first:
+      213: 6933241919891306741
+    second: whiteout-basin-atlas_54
+  - first:
+      213: 8503833135977521197
+    second: whiteout-basin-atlas_55
+  - first:
+      213: 6708423446744277442
+    second: whiteout-basin-atlas_56
+  - first:
+      213: -9041246992157111365
+    second: whiteout-basin-atlas_57
+  - first:
+      213: -3555008004251605889
+    second: whiteout-basin-atlas_58
+  - first:
+      213: -95090235367071853
+    second: whiteout-basin-atlas_59
+  - first:
+      213: -7342320621843140452
+    second: whiteout-basin-atlas_60
+  - first:
+      213: 7822763534013484861
+    second: whiteout-basin-atlas_61
+  - first:
+      213: 4792175794473943069
+    second: whiteout-basin-atlas_62
+  - first:
+      213: -3644124609736337840
+    second: whiteout-basin-atlas_63
+  - first:
+      213: 3646156538430979322
+    second: whiteout-basin-atlas_64
+  - first:
+      213: -7648854152160837555
+    second: whiteout-basin-atlas_65
+  - first:
+      213: -8536110086281241689
+    second: whiteout-basin-atlas_66
+  - first:
+      213: -2243885087670439089
+    second: whiteout-basin-atlas_67
+  - first:
+      213: -3127416606000350111
+    second: whiteout-basin-atlas_68
+  - first:
+      213: 1687292657502789133
+    second: whiteout-basin-atlas_69
+  - first:
+      213: 324786325819947537
+    second: whiteout-basin-atlas_70
+  - first:
+      213: 219396161732060465
+    second: whiteout-basin-atlas_71
+  - first:
+      213: 4629593123512188441
+    second: whiteout-basin-atlas_72
+  - first:
+      213: -2800428461675020594
+    second: whiteout-basin-atlas_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: whiteout-basin-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c885f7cb08fc1248a62d27bcfcd5d1e
+      internalID: -2040443118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63e9988893b11024fbb39671fe48c508
+      internalID: -1752058501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6190e8257f965c4cb514b416f8a8fc9
+      internalID: -863739383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd8301f3fbf46374bb3dd1743dc9c609
+      internalID: -1177438449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d74ca1683b5b974458ae141378c47d7f
+      internalID: 2067206332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 600f7af847f0926448716ef2d089e63c
+      internalID: -1487261965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bca92c563113fd4c9e1b6b68d898ca6
+      internalID: -2045908489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2f432f6e001e0d4798e4d5b21c71057
+      internalID: -785301269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 435d8a7168397804dab9a701da01224e
+      internalID: 191861766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fee27404382c554397841282886b4d7
+      internalID: -761402715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7e1c3a3785443746959ec9267b744f0
+      internalID: 566629747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10e23a1fd7e54b248b1a8ae591f25aa2
+      internalID: -999369231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01252334ac7045244bd36b5a8b8c0c56
+      internalID: -1479892970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf00810d4f2b144ea9b11d819eee82e
+      internalID: -622580572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae3a9583c3d6a544a8808372083a50c
+      internalID: -268106737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whiteout-basin-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e14411807121014b84353cb448557ba
+      internalID: 438583667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4cfddb7d06bef104c9c1421db7062992
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      whiteout-basin-00: -2040443118
+      whiteout-basin-01: -1752058501
+      whiteout-basin-02: -863739383
+      whiteout-basin-03: -1177438449
+      whiteout-basin-04: 2067206332
+      whiteout-basin-05: -1487261965
+      whiteout-basin-06: -2045908489
+      whiteout-basin-07: -785301269
+      whiteout-basin-08: 191861766
+      whiteout-basin-09: -761402715
+      whiteout-basin-10: 566629747
+      whiteout-basin-11: -999369231
+      whiteout-basin-12: -1479892970
+      whiteout-basin-13: -622580572
+      whiteout-basin-14: -268106737
+      whiteout-basin-15: 438583667
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
