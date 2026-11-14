@@ -940,3 +940,15 @@ in their next free slot. Cast duration is 2.2 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Gloomshard Spread (Dark, Ranged), 2026-11-14
+
+`dark-gloomshard-spread` is the twenty-fourth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 105% offence, 20 uses, 3 gameplay hits. It is Dark's third skill: the caster's shadow splits into three, bursts outward as violet-edged shards that fan wide and curve back to converge, and strikes the target three times, one per gameplay hit (power split, one critical roll, one turn), before dark flecks sink away. Only the eight Dark monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Dark monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.2 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/gloomshard-spread` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

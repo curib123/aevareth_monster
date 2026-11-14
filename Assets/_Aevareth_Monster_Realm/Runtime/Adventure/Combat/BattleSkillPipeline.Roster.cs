@@ -18,6 +18,7 @@ namespace Aevareth.Adventure
             "fire-flarecaster-salvo",
             "light-radiant-lance-charge",
             "electric-chainspark-lash",
+            "dark-gloomshard-spread",
         };
     }
 }

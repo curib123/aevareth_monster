@@ -1872,6 +1872,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "dark-gloomshard-spread",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gloomshard-spread-charge.wav",
+     "beats": [
+      {
+       "name": "Shadow splits in three begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Shadow splits in three peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gloomshard-spread-release.wav",
+     "beats": [
+      {
+       "name": "Shards fan wide",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gloomshard-spread-impact.wav",
+     "beats": [
+      {
+       "name": "Converging shard impacts",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Converging shard impacts hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "Converging shard impacts hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gloomshard-spread-block.wav",
+     "beats": [
+      {
+       "name": "shield catches gloomshard spread",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-gloomshard-spread-recovery.wav",
+     "beats": [
+      {
+       "name": "Flecks sink away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

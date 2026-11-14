@@ -1216,7 +1216,7 @@
    "name": "Gloomshard Spread",
    "element": "Dark",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 105,
    "uses": 20,
@@ -1248,7 +1248,7 @@
    "animation": "Sequence (~2.2 s). Anticipation: the caster's shadow on the ground stretches and splits into three. Release: it leans and the shadows burst outward as shards that fan wide. Flight: the shards curve back inward and converge. Contact: three impacts a beat apart, one per confirmed gameplay hit. Signature: shards that spread first, then converge. Finish: the shards dissolve into dark flecks that sink into the ground. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: low whoosh and hollow thud.",
-   "placeholder": "Developer placeholder only: the shared Dark ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill dark-gloomshard-spread (Ranged, Dark) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-dark-wraithstep-slash",

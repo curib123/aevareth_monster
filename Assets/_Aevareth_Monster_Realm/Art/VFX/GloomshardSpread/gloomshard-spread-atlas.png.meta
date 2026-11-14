@@ -1,0 +1,696 @@
+fileFormatVersion: 2
+guid: 6ae3a84c4161f3040b7b07f41de9dd9e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6020894300647211375
+    second: gloomshard-spread-atlas_0
+  - first:
+      213: -1365657726923584880
+    second: gloomshard-spread-atlas_1
+  - first:
+      213: -5813492953889061977
+    second: gloomshard-spread-atlas_2
+  - first:
+      213: -8580031872124203515
+    second: gloomshard-spread-atlas_3
+  - first:
+      213: 685939844350491082
+    second: gloomshard-spread-atlas_4
+  - first:
+      213: 5838882694345491674
+    second: gloomshard-spread-atlas_5
+  - first:
+      213: -1937320265981571462
+    second: gloomshard-spread-atlas_6
+  - first:
+      213: 8820793363918528845
+    second: gloomshard-spread-atlas_7
+  - first:
+      213: -1394926006671307189
+    second: gloomshard-spread-atlas_8
+  - first:
+      213: -1963058276660366147
+    second: gloomshard-spread-atlas_9
+  - first:
+      213: -1180335899386163417
+    second: gloomshard-spread-atlas_10
+  - first:
+      213: 2432965075475473555
+    second: gloomshard-spread-atlas_11
+  - first:
+      213: -94767334843770002
+    second: gloomshard-spread-atlas_12
+  - first:
+      213: 4240299252228792552
+    second: gloomshard-spread-atlas_13
+  - first:
+      213: -4242089297698943296
+    second: gloomshard-spread-atlas_14
+  - first:
+      213: 2490068389872066087
+    second: gloomshard-spread-atlas_15
+  - first:
+      213: 298221227310271522
+    second: gloomshard-spread-atlas_16
+  - first:
+      213: -5945096219592714922
+    second: gloomshard-spread-atlas_17
+  - first:
+      213: 6547188751236419351
+    second: gloomshard-spread-atlas_18
+  - first:
+      213: -1759006898177117612
+    second: gloomshard-spread-atlas_19
+  - first:
+      213: -1221874071705067108
+    second: gloomshard-spread-atlas_20
+  - first:
+      213: -3684245796834843778
+    second: gloomshard-spread-atlas_21
+  - first:
+      213: 6534626683381942268
+    second: gloomshard-spread-atlas_22
+  - first:
+      213: -717437899129930801
+    second: gloomshard-spread-atlas_23
+  - first:
+      213: -7565417153104141186
+    second: gloomshard-spread-atlas_24
+  - first:
+      213: 6016144015554166682
+    second: gloomshard-spread-atlas_25
+  - first:
+      213: -2203298813787669924
+    second: gloomshard-spread-atlas_26
+  - first:
+      213: 4387779886823094389
+    second: gloomshard-spread-atlas_27
+  - first:
+      213: 3559602685109672386
+    second: gloomshard-spread-atlas_28
+  - first:
+      213: -4509097712265924280
+    second: gloomshard-spread-atlas_29
+  - first:
+      213: -7885229274993431974
+    second: gloomshard-spread-atlas_30
+  - first:
+      213: -4932532589933505303
+    second: gloomshard-spread-atlas_31
+  - first:
+      213: 7299808300960693958
+    second: gloomshard-spread-atlas_32
+  - first:
+      213: -1301947197409498887
+    second: gloomshard-spread-atlas_33
+  - first:
+      213: -1044228752249314443
+    second: gloomshard-spread-atlas_34
+  - first:
+      213: 422688920997275087
+    second: gloomshard-spread-atlas_35
+  - first:
+      213: 6163308715596262501
+    second: gloomshard-spread-atlas_36
+  - first:
+      213: 6500177256543969523
+    second: gloomshard-spread-atlas_37
+  - first:
+      213: -639911566982525470
+    second: gloomshard-spread-atlas_38
+  - first:
+      213: 4467727188419763136
+    second: gloomshard-spread-atlas_39
+  - first:
+      213: -2176601643997405433
+    second: gloomshard-spread-atlas_40
+  - first:
+      213: 4093064698703807832
+    second: gloomshard-spread-atlas_41
+  - first:
+      213: -7506094617252177443
+    second: gloomshard-spread-atlas_42
+  - first:
+      213: 1006416658950508340
+    second: gloomshard-spread-atlas_43
+  - first:
+      213: -3440373744985987009
+    second: gloomshard-spread-atlas_44
+  - first:
+      213: 922238003184217449
+    second: gloomshard-spread-atlas_45
+  - first:
+      213: -7184246913474017593
+    second: gloomshard-spread-atlas_46
+  - first:
+      213: -2488445509576938263
+    second: gloomshard-spread-atlas_47
+  - first:
+      213: -679849611379229155
+    second: gloomshard-spread-atlas_48
+  - first:
+      213: 1129094140786774241
+    second: gloomshard-spread-atlas_49
+  - first:
+      213: 318542448929293788
+    second: gloomshard-spread-atlas_50
+  - first:
+      213: 6559587509314556469
+    second: gloomshard-spread-atlas_51
+  - first:
+      213: -1240669804850620687
+    second: gloomshard-spread-atlas_52
+  - first:
+      213: 9128343923150895459
+    second: gloomshard-spread-atlas_53
+  - first:
+      213: -1151527332587931892
+    second: gloomshard-spread-atlas_54
+  - first:
+      213: -5666545894579661450
+    second: gloomshard-spread-atlas_55
+  - first:
+      213: -926572676121659849
+    second: gloomshard-spread-atlas_56
+  - first:
+      213: 428109867234012242
+    second: gloomshard-spread-atlas_57
+  - first:
+      213: 2311165594214999047
+    second: gloomshard-spread-atlas_58
+  - first:
+      213: -7210251399202511029
+    second: gloomshard-spread-atlas_59
+  - first:
+      213: -5295155977759548314
+    second: gloomshard-spread-atlas_60
+  - first:
+      213: 5348492702228752821
+    second: gloomshard-spread-atlas_61
+  - first:
+      213: -1996124215455251453
+    second: gloomshard-spread-atlas_62
+  - first:
+      213: 5924065037486633465
+    second: gloomshard-spread-atlas_63
+  - first:
+      213: -2374814226601481930
+    second: gloomshard-spread-atlas_64
+  - first:
+      213: 7092358119394516821
+    second: gloomshard-spread-atlas_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gloomshard-spread-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e63cf5396d9544aa1d93ce54c9b061
+      internalID: 902534067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32c338027ad19c141b4198eec399e810
+      internalID: 1099640609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20745578bcb54e4aaeb825ad18703d3
+      internalID: 150276251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a7d91b40deb7c445a3db76ed3cf58d7
+      internalID: -2118110932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8118d22406ffff044a4a1b0aedd22649
+      internalID: 1485736946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15cd3de3b91ba7f4c930bc856f4cbb1c
+      internalID: 705977180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ff2484e26fded747b0db8222233defc
+      internalID: -224204317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cc452ec3c4c7ff49b051dd9d71143c9
+      internalID: 394820401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f65c3f163b668345a6096cdd28453ca
+      internalID: -2075171039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f329c43142d2ea54e8e6f7c7f89a358b
+      internalID: 34853998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6964a9899d65d04cbcf2637557496b0
+      internalID: -1866278877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d54cdca9ab65fab46b720fdc2ebd697f
+      internalID: 1676857663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84df41936b479bb47b32285ef256da5f
+      internalID: 2103899602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ac97b2ea7ab44041814d121db789efc
+      internalID: 3564528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96d63772a6010c34bba6dcf32c3caaef
+      internalID: 493156394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gloomshard-spread-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06691e954b50235458836d890a1d55e8
+      internalID: 1499844077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 22bab077d90e91742bd6488eded94008
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gloomshard-spread-00: 902534067
+      gloomshard-spread-01: 1099640609
+      gloomshard-spread-02: 150276251
+      gloomshard-spread-03: -2118110932
+      gloomshard-spread-04: 1485736946
+      gloomshard-spread-05: 705977180
+      gloomshard-spread-06: -224204317
+      gloomshard-spread-07: 394820401
+      gloomshard-spread-08: -2075171039
+      gloomshard-spread-09: 34853998
+      gloomshard-spread-10: -1866278877
+      gloomshard-spread-11: 1676857663
+      gloomshard-spread-12: 2103899602
+      gloomshard-spread-13: 3564528
+      gloomshard-spread-14: 493156394
+      gloomshard-spread-15: 1499844077
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
