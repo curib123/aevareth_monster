@@ -1450,7 +1450,7 @@
    "name": "Radiant Lance Charge",
    "element": "Light",
    "category": "Direct",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 170,
    "uses": 12,
@@ -1479,7 +1479,7 @@
    "disrupt": 0,
    "combos": "Answers shields and Shield-strategy opponents.",
    "counterplay": "Do not over-invest in a shield against it.",
-   "animation": "The caster becomes a lance of light, charges through the target's guard and reforms at its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
+   "animation": "Sequence (~2.0 s). Anticipation: the caster glows and rises on its toes. Transform: it crossfades into a lance of light, the monster fading out as the lance fades in so the two are never both fully visible. Travel: the lance streaks down the depth lane and punches through the target's guard in a spray of light shards. Recovery: it reforms and returns to the exact anchor, restoring opacity. Signature: becoming the lance. Finish: a ring of light dust expands and fades. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: bright chime and swell.",
    "placeholder": "Developer placeholder only: the shared Light ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
