@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, RANGED Poison skill "VENOMTHORN SPRAY". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette acid lime, plum-violet, emerald droplets and ivory highlights; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Thorn sacs swell": frame 1 a small bubble of green venom; frame 2 two swelling plum-violet thorn sacs; frame 3 three swelling sacs with sharp thorn tips poking out; frame 4 three sharp acid-lime venom thorns ready in a loose fan, pointing RIGHT.
+
+Row 2, frames 5-8 "Three thorns spit": three sharp venom thorns flying RIGHT in a loose staggered fan, each trailing a short drip of lime venom to the LEFT; each frame varies the stagger; compact and centred.
+
+Row 3, frames 9-12 "Thorns strike in turn": frame 9 the first thorn strikes the centre with a small acid splash and a venom drip; frame 10 the second strikes slightly above with a second splash; frame 11 the third strikes slightly below with a third splash and dripping venom; frame 12 three venom drips sizzling with tiny plum smoke.
+
+Row 4, frames 13-16 "Venom drips away": frame 13 venom drips hissing with small smoke puffs; frame 14 fewer drips; frame 15 two drips; frame 16 almost empty: three tiny lime motes.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

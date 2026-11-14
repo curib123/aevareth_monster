@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, DIRECT Water skill "TORRENT COMBO". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette ocean blue, foam white, teal currents and deep navy outlines; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Water coils on fins": frame 1 a small swirl of water around an open centre; frame 2 two ribbons of water coiling around the open centre; frame 3 the coils thickening with foam; frame 4 a full coil of water spiralling around the open centre, spray leaning LEFT as it rocks back.
+
+Row 2, frames 5-8 "Surfing approach": a low surfing wave crest with spray streaming LEFT behind an open centre moving RIGHT; not a projectile; each frame varies the curl and the spray.
+
+Row 3, frames 9-12 "Two water strikes": frame 9 the first strike: a heavy tail-shaped slam of water hitting the centre from above with a sharp splash core; frame 10 a crown splash bursting outward and right; frame 11 the second strike: a curved crescent slash of water sweeping back across the centre on the rebound; frame 12 droplets and foam scattering.
+
+Row 4, frames 13-16 "Wake recedes": frame 13 a receding wave sliding LEFT back home with droplets; frame 14 smaller receding foam; frame 15 thin ripples and two droplets; frame 16 almost empty: three faint droplets.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

@@ -207,6 +207,67 @@ DIRECTION = {
         'frame 9 the dome of rings arched over and around an empty centre; frame 10 the rings fold down and compress tightly around the empty centre; frame 11 one concussive burst: a single pearl-white shock ring at the centre with violet shards scattering outward, mostly to the RIGHT; frame 12 a fading thin shock ring and shards',
         'frame 13 the rings smoothing out into soft ripples; frame 14 faint ripples with large gaps; frame 15 two thin arcs; frame 16 almost empty: three pearl motes'],
         'concentric violet thought rings folding into a dome over a pearl shock star'),
+    # Multi-Hit skills: row 3 draws exactly one readable strike beat per gameplay hit (the spec's hits).
+    'grass-rootfist-barrage': ([
+        'frame 1 a few bark-hard root tendrils curling around an open centre; frame 2 two tight coils of bark-hard roots wrapped around empty space on either side of the open centre; frame 3 the two root coils thickening with amber sap glints; frame 4 two heavy bark-and-root coils raised beside the open centre, small dust puffs bouncing below, leaning RIGHT',
+        'a bounding arc of churned soil, leaves and small stones streaming LEFT behind an open centre that moves RIGHT in low hops, root tips flicking from the trail; not a projectile; each frame varies the hop arc and the dust',
+        'frame 9 the first strike: a compact burst of roots and bark chips hitting the LEFT side of the centre; frame 10 the second strike: a matching root burst on the RIGHT side of the centre; frame 11 the third strike: an overhead root burst slamming DOWN onto the centre with stone fragments; frame 12 bark chips, leaves and soil scattering outward, mostly to the RIGHT',
+        'frame 13 root fibres flaking away and drifting LEFT; frame 14 fewer flakes with large gaps; frame 15 two leaves and soil specks; frame 16 almost empty: three faint dust specks'],
+        'three bark-wrapped root bursts striking in a left, right and overhead rhythm'),
+    'electric-voltpunch-chain': ([
+        'frame 1 a few small yellow sparks crackling around an open centre; frame 2 thin arcs of current circling the open centre; frame 3 two white-hot spark balls forming on either side of the open centre; frame 4 two bright crackling white-yellow cores with indigo outlines beside the open centre, sparks leaning RIGHT',
+        'a zigzag strobe trail: three faint lightning-streak afterimages in a sharp zigzag heading RIGHT behind an open centre, abstract streaks, not a creature; not a projectile; each frame shifts the zigzag',
+        'frame 9 the first punch impact: a compact white-hot starburst of electricity left of the centre; frame 10 the second impact at the centre, a jagged spark jumping to it from the first; frame 11 the third impact right of the centre, a branching spark chain linking all three bursts; frame 12 the spark chain breaking into sparks scattering to the RIGHT',
+        'frame 13 residual sparks bleeding off and drifting LEFT; frame 14 fewer sparks; frame 15 two small static flecks; frame 16 almost empty: two faint sparks'],
+        'three crackling impact stars linked in a chain by one jagged lightning spark'),
+    'fire-emberfist-flurry': ([
+        'frame 1 small embers swirling around an open centre; frame 2 two small flames igniting on either side of the open centre; frame 3 the two flames growing with crimson cores; frame 4 two compact roaring flame cores held low beside the open centre, heat streaks leaning RIGHT',
+        'a low streak of flame and heat shimmer streaming LEFT behind an open centre moving RIGHT along the depth lane; not a projectile; each frame varies the flame tongues and sparks',
+        'frame 9 the first punch impact: a small ember burst at the centre; frame 10 the second impact: a larger ember burst slightly higher; frame 11 the third impact: a still larger fire burst; frame 12 the fourth impact: the biggest bright flame burst shooting UPWARD like an uppercut, with golden sparks',
+        'frame 13 grey ash flakes and embers drifting down and LEFT; frame 14 fewer ash flakes; frame 15 two embers and a wisp of soot; frame 16 almost empty: three tiny sparks'],
+        'four flame bursts growing from small to large, the last one blazing upward'),
+    'water-torrent-combo': ([
+        'frame 1 a small swirl of water around an open centre; frame 2 two ribbons of water coiling around the open centre; frame 3 the coils thickening with foam; frame 4 a full coil of water spiralling around the open centre, spray leaning LEFT as it rocks back',
+        'a low surfing wave crest with spray streaming LEFT behind an open centre moving RIGHT; not a projectile; each frame varies the curl and the spray',
+        'frame 9 the first strike: a heavy tail-shaped slam of water hitting the centre from above with a sharp splash core; frame 10 a crown splash bursting outward and right; frame 11 the second strike: a curved crescent slash of water sweeping back across the centre on the rebound; frame 12 droplets and foam scattering',
+        'frame 13 a receding wave sliding LEFT back home with droplets; frame 14 smaller receding foam; frame 15 thin ripples and two droplets; frame 16 almost empty: three faint droplets'],
+        'a heavy water slam and a rebounding crescent splash crossing in an X of spray'),
+    'dark-nightclaw-triple': ([
+        'frame 1 a thin violet outline glow around an open centre; frame 2 the glow darkening into ink-black shadow edges; frame 3 three long curved shadow streaks stretching out from the open centre; frame 4 three sharp violet-edged shadow claw crescents poised beside the open centre, leaning RIGHT',
+        'a low streak of shadow smoke sliding RIGHT and curving slightly upward along a flanking path, ink black with violet edges, wisps trailing LEFT; not a projectile; each frame varies the streak',
+        'frame 9 the first diagonal shadow claw slash across the centre from upper left to lower right with a violet streak; frame 10 the second diagonal slash from upper right to lower left; frame 11 the third horizontal slash closing a triangle of three violet streaks; frame 12 the slash triangle flaring and breaking into shadow fragments to the RIGHT',
+        'frame 13 shadow smoke curling and drifting LEFT; frame 14 thinner smoke; frame 15 a faint wisp; frame 16 almost empty: two violet motes'],
+        'three violet shadow claw slashes forming a sharp triangle'),
+    'psychic-echo-palm-series': ([
+        'frame 1 a faint magenta ring around an open centre; frame 2 two faint translucent violet echo rings offset to the LEFT of the open centre; frame 3 a pearl glow gathering at the right edge of the open centre; frame 4 a bright pearl-and-magenta open-palm force sigil beside the open centre with two echo rings behind it',
+        'a smooth gliding trail of two translucent violet afterimage ripples flowing LEFT behind an open centre moving RIGHT, no footsteps; not a projectile; each frame varies the ripple spacing',
+        'frame 9 the first strike: an open-palm-shaped burst of violet psychic force at the centre; frame 10 the burst fading into a thin ring while a fainter echo of the palm shape appears at the same spot; frame 11 the second strike: the echo palm burst lands with a ringing force wave of two concentric prismatic rings; frame 12 the rings expanding with violet shards',
+        'frame 13 the force rings fading into soft violet ripples; frame 14 faint ripples with large gaps; frame 15 two thin arcs; frame 16 almost empty: three pearl motes'],
+        'an open-palm force sigil and its fainter echo striking one point inside ringing circles'),
+    'air-gale-talon-volley': ([
+        'frame 1 a faint swirl of air ribbons; frame 2 one curved talon-shaped wind blade forming; frame 3 three curved wind blades; frame 4 four silver-cyan talon-shaped wind blades stacked in a small fan, points aimed RIGHT',
+        'four curved talon-shaped wind blades flying RIGHT in a staggered line on slightly different arcs, each with a thin cyan wind trail to the LEFT; each frame varies the spacing as the leading blade pulls ahead; compact and centred',
+        'frame 9 the first blade strikes low with a small crescent wind cut; frame 10 the second strikes a little higher; frame 11 the third strikes higher still; frame 12 the fourth strikes highest with a burst of wind ribbons and small silver wind shards scattering right',
+        'frame 13 the wind unspinning into one curling ribbon with drifting wind shards; frame 14 a thinner ribbon; frame 15 a faint curl; frame 16 almost empty: two drifting wisps'],
+        'four curved silver wind talons rising in a staggered arc'),
+    'ice-hailstep-volley': ([
+        'frame 1 a faint ring of cold vapour; frame 2 two small hailstone seeds condensing; frame 3 three hailstones forming in a small arc with frost motes; frame 4 three round faceted glacier-blue hailstones hovering in a rising arc',
+        'three hailstones heading RIGHT one after another at staggered heights, each with a short white frost trail; frames 5-6 rising, frames 7-8 tipping over the apex to drop to the RIGHT; compact and centred',
+        'frame 9 the first hailstone drops onto the centre and cracks into a small star of frost; frame 10 the second drops slightly right with a bigger crack of ice shards; frame 11 the third drops with a frost burst and angular crystal shards scattering; frame 12 cracked ice shards falling',
+        'frame 13 scattered angular frost fragments; frame 14 smaller melting fragments with water droplets and large gaps; frame 15 a few droplets and two glints; frame 16 almost empty: three faint frost motes'],
+        'three faceted hailstones dropping in a staggered arc onto a frost crack'),
+    'light-prism-lance-salvo': ([
+        'frame 1 a soft gold glint; frame 2 two thin prismatic light lances forming in a fan; frame 3 three lances; frame 4 four slender ivory-gold prism lances with rose edges in a fan, points aimed RIGHT',
+        'four slender prism lances of light flying RIGHT along four slightly different parallel lines, staggered so one leads, each with a thin gold streak to the LEFT; each frame varies the stagger; compact and centred',
+        'frame 9 the first lance tip pierces the centre with a thin four-pointed flare; frame 10 the second pierces slightly above with a second flare; frame 11 the third pierces slightly below with a third flare; frame 12 the fourth pierces with the brightest flare and fine radial light needles',
+        'frame 13 the flares breaking into soft drifting motes of light; frame 14 fewer motes with large gaps; frame 15 three soft motes; frame 16 almost empty: two faint glints'],
+        'a fan of four slender prism lances of light converging on one point'),
+    'poison-venomthorn-spray': ([
+        'frame 1 a small bubble of green venom; frame 2 two swelling plum-violet thorn sacs; frame 3 three swelling sacs with sharp thorn tips poking out; frame 4 three sharp acid-lime venom thorns ready in a loose fan, pointing RIGHT',
+        'three sharp venom thorns flying RIGHT in a loose staggered fan, each trailing a short drip of lime venom to the LEFT; each frame varies the stagger; compact and centred',
+        'frame 9 the first thorn strikes the centre with a small acid splash and a venom drip; frame 10 the second strikes slightly above with a second splash; frame 11 the third strikes slightly below with a third splash and dripping venom; frame 12 three venom drips sizzling with tiny plum smoke',
+        'frame 13 venom drips hissing with small smoke puffs; frame 14 fewer drips; frame 15 two drips; frame 16 almost empty: three tiny lime motes'],
+        'three venom thorns in a loose fan, each dripping acid-lime venom'),
 }
 
 

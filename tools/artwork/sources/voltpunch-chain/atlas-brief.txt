@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, DIRECT Electric skill "VOLTPUNCH CHAIN". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette electric yellow, white-hot cores and indigo outlines; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Fists crackle": frame 1 a few small yellow sparks crackling around an open centre; frame 2 thin arcs of current circling the open centre; frame 3 two white-hot spark balls forming on either side of the open centre; frame 4 two bright crackling white-yellow cores with indigo outlines beside the open centre, sparks leaning RIGHT.
+
+Row 2, frames 5-8 "Zigzag strobe approach": a zigzag strobe trail: three faint lightning-streak afterimages in a sharp zigzag heading RIGHT behind an open centre, abstract streaks, not a creature; not a projectile; each frame shifts the zigzag.
+
+Row 3, frames 9-12 "Three chained punches": frame 9 the first punch impact: a compact white-hot starburst of electricity left of the centre; frame 10 the second impact at the centre, a jagged spark jumping to it from the first; frame 11 the third impact right of the centre, a branching spark chain linking all three bursts; frame 12 the spark chain breaking into sparks scattering to the RIGHT.
+
+Row 4, frames 13-16 "Sparks bleed off": frame 13 residual sparks bleeding off and drifting LEFT; frame 14 fewer sparks; frame 15 two small static flecks; frame 16 almost empty: two faint sparks.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

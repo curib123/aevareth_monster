@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, RANGED Air skill "GALE TALON VOLLEY". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette pale sky cyan, white wind ribbons and silver edges; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Talons of wind form": frame 1 a faint swirl of air ribbons; frame 2 one curved talon-shaped wind blade forming; frame 3 three curved wind blades; frame 4 four silver-cyan talon-shaped wind blades stacked in a small fan, points aimed RIGHT.
+
+Row 2, frames 5-8 "Four feathers fly": four curved talon-shaped wind blades flying RIGHT in a staggered line on slightly different arcs, each with a thin cyan wind trail to the LEFT; each frame varies the spacing as the leading blade pulls ahead; compact and centred.
+
+Row 3, frames 9-12 "Feathers strike in turn": frame 9 the first blade strikes low with a small crescent wind cut; frame 10 the second strikes a little higher; frame 11 the third strikes higher still; frame 12 the fourth strikes highest with a burst of wind ribbons and small silver wind shards scattering right.
+
+Row 4, frames 13-16 "Wind unspins": frame 13 the wind unspinning into one curling ribbon with drifting wind shards; frame 14 a thinner ribbon; frame 15 a faint curl; frame 16 almost empty: two drifting wisps.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.
