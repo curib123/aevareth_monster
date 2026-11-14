@@ -280,7 +280,7 @@
    "name": "Swiftwing Rush",
    "element": "Air",
    "category": "Direct",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 160,
    "uses": 15,
@@ -309,7 +309,7 @@
    "disrupt": 0,
    "combos": "Multi-hit: each hit checks shields separately; the cast is still one qualifying hit. Reliable critical threat (+10 critical points).",
    "counterplay": "A large shield absorbs several small hits. Shock lowers the caster's critical chance.",
-   "animation": "Two blurred passes leave afterimages: one low sweep, one rising strike, then a tumbling return to the perch. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. 2 readable contact beats, one per confirmed gameplay hit.",
+   "animation": "Sequence (~2.0 s). Anticipation: the caster crouches low and the air thins. Pass one: a blurred low sweep leaves two fading afterimages. Pass two: a rising strike carries it into a short aerial arc, with vertical lift kept separate from depth. Recovery: a tumbling return spirals down to the exact perch. Signature: ghost afterimages that fade smoothly and never overlap the solid monster. Finish: two thin wind trails curl off the target. The two visual passes resolve as the skill's two gameplay hits only. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. 2 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: wind whoosh and feather rustle.",
    "placeholder": "Developer placeholder only: the shared Air ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
