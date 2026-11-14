@@ -195,8 +195,10 @@ namespace Aevareth.Tests.EditMode
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
                 Assert.That(monster.SkillProgression.Count(id => id == Id), Is.EqualTo(1), monster.Id);
-                Assert.That(monster.SkillProgression.Last(), Is.EqualTo(Id), monster.Id + ": appended; no existing unlock moves.");
-                Assert.That(monster.SkillProgression[monster.SkillProgression.Length - 2], Is.EqualTo("poison-venomglass-dart"), monster.Id);
+                // Appended after Venomglass Dart; only later promoted pipeline skills follow it, so no existing unlock moves.
+                int index = System.Array.IndexOf(monster.SkillProgression, Id);
+                Assert.That(monster.SkillProgression.Skip(index + 1), Is.EqualTo(BattleSkillPipeline.Promoted), monster.Id + ": appended; no existing unlock moves.");
+                Assert.That(monster.SkillProgression[index - 1], Is.EqualTo("poison-venomglass-dart"), monster.Id);
                 Assert.That(SkillLearning.UnlockLevel(monster, BattleSkills.Find(Id)), Is.EqualTo(65), monster.Id);
             }
         }

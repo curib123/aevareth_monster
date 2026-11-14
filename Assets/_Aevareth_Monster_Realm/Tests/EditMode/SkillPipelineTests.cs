@@ -21,8 +21,13 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void EveryReadyPrototypeHasGeneratedProductionRulesIdenticalToItsLabRecord()
         {
-            var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction).ToArray();
+            // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
+            var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
+                p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
             Assert.That(ready, Has.Length.EqualTo(49));
+            foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
+                Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
+                    prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
             Assert.That(BattleSkillPipeline.All, Has.Count.EqualTo(ready.Length));
             foreach (var prototype in ready)
             {
@@ -65,7 +70,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(BattleSkills.IsAvailable(skill.Id), Is.EqualTo(promoted), skill.Id);
                 Assert.That(BattleSkills.Find(skill.Id), promoted ? Is.SameAs(skill) : Is.Null, skill.Id);
                 foreach (var monster in progressions)
+                {
                     Assert.That(monster.SkillProgression.Contains(skill.Id), Is.EqualTo(promoted), monster.Id + " " + skill.Id);
+                    if (promoted) Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.InRange(1, MonsterGrowth.MaxLevel),
+                        monster.Id + ": a promoted skill must be learnable from its progression slot.");
+                }
             }
         }
 

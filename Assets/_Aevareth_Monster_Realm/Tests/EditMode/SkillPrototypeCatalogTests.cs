@@ -55,7 +55,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(wave.Length, Is.EqualTo(_catalog.Count), "Every remaining prototype belongs to wave one.");
             foreach (string element in ElementNames) Assert.That(wave.Count(p => p.Record.element == element), Is.EqualTo(5), element);
             // A promoted record keeps its id and lab milestone and is marked Tested; see VenomRuptureTests.
-            var promoted = new[] { "proto-poison-venom-rupture" };
+            var promoted = new[] { "proto-poison-venom-rupture" }.Concat(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf)).ToArray();
             Assert.That(wave.All(p => p.Readiness == (promoted.Contains(p.Record.id) ? SkillReadiness.Tested : SkillReadiness.ReadyForVisualProduction)), Is.True);
             var tested = typeof(ModularCombatEffectTests).GetMethods().SelectMany(m => m.GetCustomAttributes(typeof(TestAttribute), false).Length > 0 ? new[] { m } : Array.Empty<MethodInfo>()).Count();
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");

@@ -24,6 +24,9 @@ DEFINITIONS = os.path.join(ROOT, 'Runtime', 'Adventure', 'Combat', 'BattleSkillP
 SPECS = os.path.join(ROOT, 'Data', 'Adventure', 'Skills', 'Pipeline', 'skill-production-specs.json')
 ART_SOURCES = os.path.join(REPO, 'tools', 'artwork', 'sources')
 
+# Lab records promoted by hand-written production code before the pipeline existed; never generated again.
+HAND_AUTHORED_PROMOTIONS = {'proto-poison-venom-rupture'}
+
 # Lab element name -> production MapElement and id prefix (Land skills keep the Grass element, as in production).
 ELEMENTS = {'Land': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('Electric', 'electric'), 'Fire': ('Fire', 'fire'),
             'Ice': ('Ice', 'ice'), 'Water': ('Water', 'water'), 'Dark': ('Dark', 'dark'), 'Light': ('Light', 'light'),
@@ -220,7 +223,9 @@ def art_source(record, s):
 
 def render():
     with open(LAB, encoding='utf-8-sig') as handle:
-        records = [r for r in json.load(handle)['skills'] if r['readiness'] == 'ReadyForVisualProduction']
+        # Ready records, plus pipeline records already produced and marked Tested; Venom Rupture was hand-authored.
+        records = [r for r in json.load(handle)['skills'] if r['readiness'] == 'ReadyForVisualProduction' or
+                   r['readiness'] == 'Tested' and r['id'] not in HAND_AUTHORED_PROMOTIONS]
     missing = sorted(set(r['id'] for r in records) ^ set(SKILLS))
     if missing:
         raise SystemExit('Pipeline table and ready lab records differ: ' + ', '.join(missing))

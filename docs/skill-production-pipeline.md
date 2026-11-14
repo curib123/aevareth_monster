@@ -54,6 +54,13 @@ A pipeline skill is not in `BattleSkills`, any learnset, the presentation catalo
 
 Run `Tools/Aevareth/Skills/Pipeline/Report Pipeline Skill Assets` at any time to list each skill's state and missing files.
 
+## Limit: learnable progression slots
+
+Learn levels come from a skill's position in each monster's shared progression (index x 5), and only the first
+`SkillLearning.MaximumAutomaticSkills` (21) entries are learnable, at levels 1 to 100. With fifteen production skills,
+**six more** pipeline skills can be promoted. The tool refuses a promotion that would exceed the limit; going further needs
+a design change to how monsters learn skills (for example per-element learnsets), not more pipeline work.
+
 ## Still blocked: elemental conditions
 
 Six skills apply an elemental condition (Bramblequake Stomp, Rimeshard Volley, Frostbite Fang, Brine Veil, Hexfang Bite

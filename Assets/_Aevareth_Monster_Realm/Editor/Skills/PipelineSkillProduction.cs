@@ -114,6 +114,14 @@ namespace Aevareth.Editor
             }
             if (roster.Count > 0)
             {
+                // Learn levels come from a skill's position in each monster's shared progression (index x 5), and only the first
+                // SkillLearning.MaximumAutomaticSkills entries are learnable. Refuse a promotion that could never be learned.
+                int longest = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .Where(m => m != null).Select(m => m.SkillProgression.Length).DefaultIfEmpty(0).Max();
+                if (longest + roster.Count > SkillLearning.MaximumAutomaticSkills)
+                    throw new InvalidOperationException("Only " + Math.Max(0, SkillLearning.MaximumAutomaticSkills - longest) +
+                        " learnable progression slot(s) remain; the shared progression needs a design change before " + string.Join(", ", roster) + ".");
                 WriteRoster(BattleSkillPipeline.Promoted.Concat(roster));
                 Debug.Log("AEVARETH_PIPELINE_ROSTER: added " + string.Join(", ", roster) + "; run the tool again after the recompile to register.");
             }
