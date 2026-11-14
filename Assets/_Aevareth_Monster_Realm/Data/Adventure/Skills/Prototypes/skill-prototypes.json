@@ -124,7 +124,7 @@
    "name": "Grovebark Bulwark",
    "element": "Land",
    "category": "Buff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -153,7 +153,7 @@
    "disrupt": 0,
    "combos": "Recovers or resets the caster mid-fight. Uses the single Buff slot: Guard.",
    "counterplay": "Pressure with damage over time or re-apply a condition afterwards. Debuffs and shield breakers answer the buffed attacker.",
-   "animation": "Bark plates creak and grow over the shoulders and flanks while sap seals small wounds. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
+   "animation": "Sequence (~1.8 s). Anticipation: the caster plants its feet and exhales; bark creaks. Activation: overlapping bark plates grow across the shoulders, then the flanks, then the back, one beat each, while amber sap seals small cracks. Persist: a few moss-edged plates hover at the shoulders and flake away as the Buff's remaining hits are spent. Signature: plates assemble in sequence like armour being fitted. Finish: a short green glow eases out and the plates settle. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (gathering), release at activation (0.30 s), impact as the Buff settles (0.55 s), block unused, recovery as the glow eases (0.80 s). Material: stone, roots and dry leaves.",
    "placeholder": "Developer placeholder only: the shared Land ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
