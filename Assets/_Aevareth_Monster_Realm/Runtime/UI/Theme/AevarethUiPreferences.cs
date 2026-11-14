@@ -13,7 +13,27 @@ namespace Aevareth.UI
         public static string UiVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.UiVolume");
         public static string MusicVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.MusicVolume");
         public static string WorldSfxVolumeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.WorldSfxVolume");
+        public static string GraphicsModeKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.GraphicsMode");
+        public static string FpsLimitKey { get; } = JourneySavePaths.PreferenceKey("Aevareth.Presentation.FpsLimit");
         public static event Action Changed;
+
+        /// <summary>Auto (0) unless the player picked a preset; unknown stored values fall back to Auto.</summary>
+        public static GraphicsQualityMode GraphicsMode
+        {
+            get
+            {
+                int v = PlayerPrefs.GetInt(GraphicsModeKey, 0);
+                return v >= 0 && v <= 3 ? (GraphicsQualityMode)v : GraphicsQualityMode.Auto;
+            }
+            set { PlayerPrefs.SetInt(GraphicsModeKey, (int)value); PlayerPrefs.Save(); Changed?.Invoke(); }
+        }
+
+        /// <summary>0 follows the preset; otherwise a frame-rate cap in FPS.</summary>
+        public static int FpsLimit
+        {
+            get { int v = PlayerPrefs.GetInt(FpsLimitKey, 0); return v < 0 ? 0 : Mathf.Min(v, 240); }
+            set { PlayerPrefs.SetInt(FpsLimitKey, Mathf.Clamp(value, 0, 240)); PlayerPrefs.Save(); Changed?.Invoke(); }
+        }
 
         public static bool Muted
         {

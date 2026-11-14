@@ -133,6 +133,7 @@ namespace Aevareth.Core
 
         private void Update()
         {
+            Aevareth.UI.GraphicsQualityService.Tick(Time.unscaledDeltaTime);
             if (Time.unscaledTime < _nextRecoveryTick) return;
             _nextRecoveryTick = Time.unscaledTime + 1f;
             _world?.TryUpdateRecovery();
@@ -147,6 +148,7 @@ namespace Aevareth.Core
             if (Instance == this)
             {
                 Instance = null;
+                Aevareth.UI.GraphicsQualityService.Release();
             }
         }
     }

@@ -96,8 +96,7 @@ namespace Aevareth.UI
             if (_qualityApplied || ElementPreset == null) return;
             _qualityApplied = true;
             if (QualityProfiles.Length > 0)
-                _quality = QualityProfiles[Mathf.Clamp(QualitySettings.GetQualityLevel() * QualityProfiles.Length /
-                    Mathf.Max(1, QualitySettings.names.Length), 0, QualityProfiles.Length - 1)];
+                _quality = QualityProfiles[Mathf.Clamp((int)GraphicsQualityService.Tier, 0, QualityProfiles.Length - 1)];
             int total = Particles.Length + ImpactParticles.Length;
             if (_particleCaps == null || _particleCaps.Length != total)
             { _particleCaps = new int[total]; _emissionRates = new float[total]; }
