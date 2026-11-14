@@ -33,7 +33,7 @@ namespace Aevareth.Tests.EditMode
             var direction = hud.Find("Quest Direction");
             Assert.That(guide, Is.Not.Null);
             Assert.That(fade, Is.Not.Null);
-            Assert.That(medallion != null && medallion.sprite != null, Is.True);
+            Assert.That(medallion != null && !medallion.enabled, Is.True, "Only the arrow is visible; the round layer is hidden.");
             Assert.That(direction, Is.Not.Null);
             Assert.That(direction.GetComponent<Image>().sprite, Is.Not.Null);
 
@@ -41,8 +41,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(fade.interactable, Is.False);
             Assert.That(medallion.raycastTarget, Is.False);
             Assert.That(direction.GetComponent<Image>().raycastTarget, Is.False);
-            Assert.That((hud as RectTransform).rect.width, Is.LessThanOrEqualTo(100));
-            Assert.That((float)Field(guide, "_opacity"), Is.InRange(.5f, .7f));
+            Assert.That((hud as RectTransform).rect.width, Is.LessThanOrEqualTo(160));
+            Assert.That((float)Field(guide, "_opacity"), Is.InRange(.8f, 1f));
             Assert.That(Field(guide, "_player"), Is.Not.Null);
             Assert.That(Field(guide, "_fade"), Is.SameAs(fade));
             Assert.That(Field(guide, "_direction"), Is.SameAs(direction));
@@ -84,7 +84,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(arrow, Is.Not.Null);
                 Assert.That(arrow.sprite, Is.Not.Null, "The arrow reuses an existing sprite.");
                 Assert.That(arrow.raycastTarget, Is.False);
-                Assert.That(((RectTransform)guide.transform).rect.width, Is.LessThanOrEqualTo(100f));
+                Assert.That(((RectTransform)guide.transform).rect.width, Is.LessThanOrEqualTo(160f));
+                Assert.That(((Image)Field(guide, "_medallion")).enabled, Is.False, name + " must hide the round layer.");
+                Assert.That(arrow.rectTransform.rect.width, Is.GreaterThanOrEqualTo(100f), name + " arrow must be large enough to see.");
+                Assert.That((float)Field(guide, "_spriteForwardDegrees"), Is.EqualTo(-90f), "The bold arrow art points down.");
+                var panel = saved.GetComponentInChildren<PlatformerObjectivePanel>(true);
+                RectTransform world = null;
+                foreach (var r in saved.GetComponentsInChildren<RectTransform>(true)) if (r.name == "World Name Panel") world = r;
+                Assert.That(world, Is.Not.Null);
+                Assert.That(((RectTransform)guide.transform).anchoredPosition.y, Is.LessThanOrEqualTo(world.anchoredPosition.y - world.sizeDelta.y), "The arrow sits below the top panel.");
                 Assert.That(guide.transform.parent.name, Is.EqualTo("Safe Controls"), "Keep the arrow inside the safe-area HUD.");
             }
             finally { PrefabUtility.UnloadPrefabContents(saved); }

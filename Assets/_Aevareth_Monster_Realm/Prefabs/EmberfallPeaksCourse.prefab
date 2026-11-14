@@ -34562,6 +34562,7 @@ MonoBehaviour:
   _burst: {fileID: 7236441994328904317}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &1497509995860498760
 GameObject:
   m_ObjectHideFlags: 0
@@ -62201,6 +62202,7 @@ MonoBehaviour:
   _burst: {fileID: 7920264928379887962}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &2538585471523182105
 GameObject:
   m_ObjectHideFlags: 0
@@ -95176,7 +95178,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 46, y: 46}
+  m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1487926564417384845
 MonoBehaviour:
@@ -95198,7 +95200,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 37c0aaef1d5041198331c3002d00bac2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ef2ddd5ed32df2e4c891c386a9d44e24, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -164815,6 +164817,7 @@ MonoBehaviour:
   _burst: {fileID: 6992836564755375212}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &6498338216185091756
 GameObject:
   m_ObjectHideFlags: 0
@@ -189729,11 +189732,11 @@ RectTransform:
   - {fileID: 7986214885704372232}
   m_Father: {fileID: 2791652956738891526}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -87, y: 100}
-  m_SizeDelta: {x: 94, y: 94}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -256}
+  m_SizeDelta: {x: 150, y: 150}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1420134281743635098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189741,7 +189744,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7661895467481383247}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -189796,8 +189799,10 @@ MonoBehaviour:
   _medallion: {fileID: 1420134281743635098}
   _arrow: {fileID: 1487926564417384845}
   _player: {fileID: 5553795065529359206}
-  _opacity: 0.58
-  _pulseAmount: 0.07
+  _opacity: 0.95
+  _pulseAmount: 0.65
+  _blinkSpeed: 1.5
+  _spriteForwardDegrees: -90
   _refreshSeconds: 0.25
   _nearDistance: 1.4
   _verticalHint: 0.45
@@ -202199,6 +202204,7 @@ MonoBehaviour:
   _burst: {fileID: 5982879884525047186}
   _cue: sfx_world_puzzle_success
   _transitionSeconds: 1.25
+  _gateReopenDistance: 2.5
 --- !u!1 &8169831789230072040
 GameObject:
   m_ObjectHideFlags: 0

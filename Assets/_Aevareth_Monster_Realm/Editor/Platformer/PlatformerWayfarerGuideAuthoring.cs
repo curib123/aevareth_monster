@@ -99,5 +99,74 @@ namespace Aevareth.Editor
                       "; unsupported=" + unsupported +
                       ". Generic marker uses straight-line fallback until routes are authored.");
         }
+
+        private const string ArrowSpritePath = "Assets/_Aevareth_Monster_Realm/Art/Tutorial/tutorial-wayfarer-arrow.png";
+        private const float ArrowSize = 130f, CompassSize = 150f, GapBelowPanel = 14f;
+
+        /// <summary>
+        /// Arrow-only compass: hides the round medallion layer, swaps in the bold arrow art (which points
+        /// down, so the guide adds a -90 degree sprite offset), enlarges it and seats it centred under the
+        /// world-name panel. Property edits only; idempotent; never runs on import or startup.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Platformer/Restyle Quest Arrow Under Top Panel")]
+        public static void RestyleQuestArrow()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException(
+                    "Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArrowSpritePath);
+            if (sprite == null) throw new InvalidOperationException("Missing arrow sprite " + ArrowSpritePath);
+
+            var all = new System.Collections.Generic.List<string> { "VerdantCourse.prefab" };
+            all.AddRange(OtherCourses);
+            foreach (string filename in all)
+            {
+                string path = Root + filename;
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+                    if (guide == null) throw new InvalidOperationException("No quest guide in " + path);
+                    Transform panel = null;
+                    foreach (var rect in course.GetComponentsInChildren<RectTransform>(true))
+                        if (rect.name == "World Name Panel") { panel = rect; break; }
+                    if (panel == null) throw new InvalidOperationException("No World Name Panel in " + path);
+                    var panelRect = (RectTransform)panel;
+
+                    var fields = new SerializedObject(guide);
+                    var arrow = fields.FindProperty("_arrow").objectReferenceValue as UnityEngine.UI.Image;
+                    var medallion = fields.FindProperty("_medallion").objectReferenceValue as UnityEngine.UI.Image;
+                    var direction = fields.FindProperty("_direction").objectReferenceValue as RectTransform;
+                    if (arrow == null || medallion == null || direction == null)
+                        throw new InvalidOperationException("Incomplete compass references in " + path);
+
+                    medallion.enabled = false; // the extra circle layer
+                    arrow.sprite = sprite;
+                    arrow.preserveAspect = true;
+                    arrow.raycastTarget = false;
+                    direction.sizeDelta = new Vector2(ArrowSize, ArrowSize);
+
+                    var compass = (RectTransform)guide.transform;
+                    compass.anchorMin = compass.anchorMax = new Vector2(.5f, 1f);
+                    compass.pivot = new Vector2(.5f, 1f);
+                    compass.sizeDelta = new Vector2(CompassSize, CompassSize);
+                    // Panel pivot is top-centre in every course, so its bottom edge is y - height.
+                    float panelBottom = panelRect.anchoredPosition.y - panelRect.sizeDelta.y;
+                    compass.anchoredPosition = new Vector2(0f, panelBottom - GapBelowPanel);
+
+                    fields.FindProperty("_spriteForwardDegrees").floatValue = -90f;
+                    fields.FindProperty("_opacity").floatValue = .95f;
+                    fields.FindProperty("_pulseAmount").floatValue = .65f;
+                    fields.FindProperty("_blinkSpeed").floatValue = 1.5f;
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                        throw new InvalidOperationException("Could not save " + path);
+                    Debug.Log("QUEST_ARROW_RESTYLED: " + path);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
     }
 }

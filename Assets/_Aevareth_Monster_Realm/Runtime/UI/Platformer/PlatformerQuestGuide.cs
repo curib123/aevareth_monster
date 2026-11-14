@@ -33,8 +33,14 @@ namespace Aevareth.UI
         [SerializeField] private Image _medallion;
         [SerializeField] private Image _arrow;
         [SerializeField] private Rigidbody2D _player;
-        [SerializeField, Range(0.1f, 0.9f)] private float _opacity = 0.58f;
-        [SerializeField, Min(0f)] private float _pulseAmount = .07f;
+        [Tooltip("Brightest opacity of the slow blink.")]
+        [SerializeField, Range(0.1f, 1f)] private float _opacity = 0.95f;
+        [Tooltip("How far the blink dips below the brightest opacity.")]
+        [SerializeField, Range(0f, 0.9f)] private float _pulseAmount = .65f;
+        [Tooltip("Blink speed in radians per second; 1.5 is one fade cycle every four seconds.")]
+        [SerializeField, Min(.1f)] private float _blinkSpeed = 1.5f;
+        [Tooltip("Direction the arrow sprite points when unrotated, in degrees (0 right, 90 up, -90 down).")]
+        [SerializeField] private float _spriteForwardDegrees = 0f;
         [SerializeField, Min(.05f)] private float _refreshSeconds = .25f;
         [SerializeField, Min(.1f)] private float _nearDistance = 1.4f;
         [SerializeField, Min(.1f)] private float _verticalHint = .45f;
@@ -234,7 +240,7 @@ namespace Aevareth.UI
             if (aim == Aim.Left) _lastLeft = true; else if (aim == Aim.Right) _lastLeft = false;
             CurrentAim = aim;
 
-            float wave = .5f + .5f * Mathf.Sin(Time.unscaledTime * 2.4f);
+            float wave = .5f + .5f * Mathf.Sin(Time.unscaledTime * _blinkSpeed);
             float scale = 1f;
             if (aim == Aim.Arrived)
             {
@@ -244,7 +250,7 @@ namespace Aevareth.UI
             else
             {
                 float target = aim == Aim.Right ? 0f : aim == Aim.Left ? 180f : aim == Aim.Up ? 90f : -90f;
-                _angle = Mathf.MoveTowardsAngle(_angle, target, _turnDegreesPerSecond * Time.unscaledDeltaTime);
+                _angle = Mathf.MoveTowardsAngle(_angle, target - _spriteForwardDegrees, _turnDegreesPerSecond * Time.unscaledDeltaTime);
                 if (_direction != null) _direction.localRotation = Quaternion.Euler(0f, 0f, _angle);
             }
             if (_arrow != null)
@@ -254,7 +260,7 @@ namespace Aevareth.UI
                 _arrow.color = aim == Aim.Left ? _behind : _ahead;
             }
             if (_medallion != null) _medallion.rectTransform.localScale = _medallionScale * scale;
-            _fade.alpha = Mathf.Clamp01(_opacity + wave * _pulseAmount);
+            _fade.alpha = Mathf.Clamp01(_opacity - (1f - wave) * _pulseAmount);
         }
 
         private void OnDisable()

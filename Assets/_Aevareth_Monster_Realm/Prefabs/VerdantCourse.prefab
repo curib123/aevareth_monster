@@ -673,6 +673,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &133923377817359189
 GameObject:
   m_ObjectHideFlags: 0
@@ -854,6 +856,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &258277831135497115
 GameObject:
   m_ObjectHideFlags: 0
@@ -1645,6 +1649,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &454240723698370331
 GameObject:
   m_ObjectHideFlags: 0
@@ -1869,6 +1875,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &504564561757268197
 GameObject:
   m_ObjectHideFlags: 0
@@ -2062,6 +2070,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &604852406298771451
 GameObject:
   m_ObjectHideFlags: 0
@@ -2278,6 +2288,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &615942389660132982
 GameObject:
   m_ObjectHideFlags: 0
@@ -2379,6 +2391,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &631166408811437716
 GameObject:
   m_ObjectHideFlags: 0
@@ -2947,6 +2961,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &747429800286711939
 GameObject:
   m_ObjectHideFlags: 0
@@ -3233,6 +3249,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &924141690688473239
 GameObject:
   m_ObjectHideFlags: 0
@@ -3334,6 +3352,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &961663881590291636
 GameObject:
   m_ObjectHideFlags: 0
@@ -3550,6 +3570,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1095309471290106718
 GameObject:
   m_ObjectHideFlags: 0
@@ -3774,6 +3796,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1213553454073556562
 GameObject:
   m_ObjectHideFlags: 0
@@ -4642,6 +4666,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1364365255393053932
 GameObject:
   m_ObjectHideFlags: 0
@@ -4928,6 +4954,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1567348459541788446
 GameObject:
   m_ObjectHideFlags: 0
@@ -5029,6 +5057,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1572177219040605027
 GameObject:
   m_ObjectHideFlags: 0
@@ -5551,6 +5581,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1701241518724053321
 GameObject:
   m_ObjectHideFlags: 0
@@ -5683,6 +5715,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1726448452290712488
 GameObject:
   m_ObjectHideFlags: 0
@@ -6084,6 +6118,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1839923557837222089
 GameObject:
   m_ObjectHideFlags: 0
@@ -6185,6 +6221,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1848144756765240390
 GameObject:
   m_ObjectHideFlags: 0
@@ -6317,6 +6355,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &1898746518903168981
 GameObject:
   m_ObjectHideFlags: 0
@@ -6802,6 +6842,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2039767126285950873
 GameObject:
   m_ObjectHideFlags: 0
@@ -6903,6 +6945,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2085388745910697945
 GameObject:
   m_ObjectHideFlags: 0
@@ -7409,6 +7453,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2259900454270812036
 GameObject:
   m_ObjectHideFlags: 0
@@ -7978,6 +8024,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2417210395646733427
 GameObject:
   m_ObjectHideFlags: 0
@@ -8208,6 +8256,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2513872664260247644
 GameObject:
   m_ObjectHideFlags: 0
@@ -8827,6 +8877,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2689916393198899793
 GameObject:
   m_ObjectHideFlags: 0
@@ -9373,6 +9425,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &2917621404825083528
 GameObject:
   m_ObjectHideFlags: 0
@@ -9720,6 +9774,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3021989083449457637
 GameObject:
   m_ObjectHideFlags: 0
@@ -9998,6 +10054,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3074501220971313531
 GameObject:
   m_ObjectHideFlags: 0
@@ -10248,6 +10306,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3153741768597985702
 GameObject:
   m_ObjectHideFlags: 0
@@ -10825,6 +10885,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3429006173975206152
 GameObject:
   m_ObjectHideFlags: 0
@@ -10926,6 +10988,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3429960077879114994
 GameObject:
   m_ObjectHideFlags: 0
@@ -11027,6 +11091,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3475629053426064875
 GameObject:
   m_ObjectHideFlags: 0
@@ -11374,6 +11440,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &3554492443603314588
 GameObject:
   m_ObjectHideFlags: 0
@@ -12039,6 +12107,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4021304460145996693
 GameObject:
   m_ObjectHideFlags: 0
@@ -12140,6 +12210,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4030656000828345277
 GameObject:
   m_ObjectHideFlags: 0
@@ -12367,6 +12439,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4075634293619876589
 GameObject:
   m_ObjectHideFlags: 0
@@ -13308,6 +13382,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4175051331400863967
 GameObject:
   m_ObjectHideFlags: 0
@@ -13501,6 +13577,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4189664572924407380
 GameObject:
   m_ObjectHideFlags: 0
@@ -13725,6 +13803,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4193164506951964563
 GameObject:
   m_ObjectHideFlags: 0
@@ -14395,6 +14475,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4390216043188545967
 GameObject:
   m_ObjectHideFlags: 0
@@ -15034,6 +15116,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4672807465705114014
 GameObject:
   m_ObjectHideFlags: 0
@@ -15342,6 +15426,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4717375816248585551
 GameObject:
   m_ObjectHideFlags: 0
@@ -15532,6 +15618,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4758508168530874629
 GameObject:
   m_ObjectHideFlags: 0
@@ -15756,6 +15844,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4837264741522517750
 GameObject:
   m_ObjectHideFlags: 0
@@ -16221,6 +16311,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4876947384953306440
 GameObject:
   m_ObjectHideFlags: 0
@@ -16468,6 +16560,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4920124121312098067
 GameObject:
   m_ObjectHideFlags: 0
@@ -16569,6 +16663,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &4935568716050017726
 GameObject:
   m_ObjectHideFlags: 0
@@ -17000,6 +17096,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5184403683279241260
 GameObject:
   m_ObjectHideFlags: 0
@@ -17101,6 +17199,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5208332897366524798
 GameObject:
   m_ObjectHideFlags: 0
@@ -17348,6 +17448,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5395000346417587147
 GameObject:
   m_ObjectHideFlags: 0
@@ -17572,6 +17674,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5451348532475670173
 GameObject:
   m_ObjectHideFlags: 0
@@ -17877,6 +17981,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5489707855096572235
 GameObject:
   m_ObjectHideFlags: 0
@@ -18088,6 +18194,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5547948673134903919
 GameObject:
   m_ObjectHideFlags: 0
@@ -18458,6 +18566,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5719680610665729010
 GameObject:
   m_ObjectHideFlags: 0
@@ -18674,6 +18784,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5748550451414449374
 GameObject:
   m_ObjectHideFlags: 0
@@ -19211,6 +19323,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5856756993537330679
 GameObject:
   m_ObjectHideFlags: 0
@@ -20079,6 +20193,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &5984091477178155202
 GameObject:
   m_ObjectHideFlags: 0
@@ -20180,6 +20296,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6006198953171152563
 GameObject:
   m_ObjectHideFlags: 0
@@ -20281,6 +20399,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6040124011112767074
 GameObject:
   m_ObjectHideFlags: 0
@@ -20474,6 +20594,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6168142381172246420
 GameObject:
   m_ObjectHideFlags: 0
@@ -20962,6 +21084,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6326028287015611379
 GameObject:
   m_ObjectHideFlags: 0
@@ -21200,6 +21324,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6427327609178454896
 GameObject:
   m_ObjectHideFlags: 0
@@ -21425,6 +21551,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6540258203162246545
 GameObject:
   m_ObjectHideFlags: 0
@@ -21526,6 +21654,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6544575591578039025
 GameObject:
   m_ObjectHideFlags: 0
@@ -21719,6 +21849,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6628268947162831838
 GameObject:
   m_ObjectHideFlags: 0
@@ -21966,6 +22098,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6658751018655099537
 GameObject:
   m_ObjectHideFlags: 0
@@ -22067,6 +22201,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6695716789138089171
 GameObject:
   m_ObjectHideFlags: 0
@@ -22283,6 +22419,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6700838401359534461
 GameObject:
   m_ObjectHideFlags: 0
@@ -22415,6 +22553,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6801036817317781374
 GameObject:
   m_ObjectHideFlags: 0
@@ -22578,6 +22718,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6864134708058134254
 GameObject:
   m_ObjectHideFlags: 0
@@ -22785,6 +22927,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6901405197299125144
 GameObject:
   m_ObjectHideFlags: 0
@@ -22886,6 +23030,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6925129026432295553
 GameObject:
   m_ObjectHideFlags: 0
@@ -23018,6 +23164,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &6978794367914472617
 GameObject:
   m_ObjectHideFlags: 0
@@ -23150,6 +23298,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7014050425150505767
 GameObject:
   m_ObjectHideFlags: 0
@@ -23360,6 +23510,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7055655072324558948
 GameObject:
   m_ObjectHideFlags: 0
@@ -23461,6 +23613,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7123960603255167981
 GameObject:
   m_ObjectHideFlags: 0
@@ -23777,6 +23931,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7178358273012561779
 GameObject:
   m_ObjectHideFlags: 0
@@ -23909,6 +24065,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7244033101347855325
 GameObject:
   m_ObjectHideFlags: 0
@@ -24308,6 +24466,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7308513526610412979
 GameObject:
   m_ObjectHideFlags: 0
@@ -24409,6 +24569,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7316456270340432644
 GameObject:
   m_ObjectHideFlags: 0
@@ -24634,6 +24796,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7488678750751268648
 GameObject:
   m_ObjectHideFlags: 0
@@ -24850,6 +25014,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7588537720370526201
 GameObject:
   m_ObjectHideFlags: 0
@@ -25149,6 +25315,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7778762266392782248
 GameObject:
   m_ObjectHideFlags: 0
@@ -25312,6 +25480,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &7945304448192188099
 GameObject:
   m_ObjectHideFlags: 0
@@ -25628,6 +25798,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8001234567000000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -26705,6 +26877,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8167402610915762032
 GameObject:
   m_ObjectHideFlags: 0
@@ -26806,6 +26980,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8177818472431200091
 GameObject:
   m_ObjectHideFlags: 0
@@ -27025,11 +27201,11 @@ RectTransform:
   - {fileID: 8301234700000000006}
   m_Father: {fileID: 6365120829628121610}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -87, y: 100}
-  m_SizeDelta: {x: 94, y: 94}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -256}
+  m_SizeDelta: {x: 150, y: 150}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &8301234700000000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27037,7 +27213,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8301234700000000000}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -27092,11 +27268,18 @@ MonoBehaviour:
   _medallion: {fileID: 8301234700000000002}
   _arrow: {fileID: 8301234700000000007}
   _player: {fileID: 5222423993139115301}
-  _opacity: 0.58
-  _pulseAmount: 0.07
+  _opacity: 0.95
+  _pulseAmount: 0.65
+  _blinkSpeed: 1.5
+  _spriteForwardDegrees: -90
   _refreshSeconds: 0.25
   _nearDistance: 1.4
-  _verticalHintDistance: 6
+  _verticalHint: 0.45
+  _arrivalScale: 0.12
+  _turnDegreesPerSecond: 900
+  _ahead: {r: 0.96, g: 0.9, b: 0.74, a: 1}
+  _behind: {r: 0.8, g: 0.58, b: 0.32, a: 1}
+  _marker: {fileID: 0}
 --- !u!222 &8421286785515152406
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -27140,7 +27323,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 46, y: 46}
+  m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8301234700000000007
 MonoBehaviour:
@@ -27162,7 +27345,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 37c0aaef1d5041198331c3002d00bac2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ef2ddd5ed32df2e4c891c386a9d44e24, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -27527,6 +27710,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8450208385710946379
 GameObject:
   m_ObjectHideFlags: 0
@@ -27628,6 +27813,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8467945457898894039
 GameObject:
   m_ObjectHideFlags: 0
@@ -27729,6 +27916,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8469635975406261991
 GameObject:
   m_ObjectHideFlags: 0
@@ -27953,6 +28142,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8495813062754068824
 GameObject:
   m_ObjectHideFlags: 0
@@ -28054,6 +28245,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8504115409165647830
 GameObject:
   m_ObjectHideFlags: 0
@@ -28155,6 +28348,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8506556588722784960
 GameObject:
   m_ObjectHideFlags: 0
@@ -28256,6 +28451,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8524909560713350306
 GameObject:
   m_ObjectHideFlags: 0
@@ -28357,6 +28554,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8591659182598387974
 GameObject:
   m_ObjectHideFlags: 0
@@ -28777,6 +28976,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8693468588479580806
 GameObject:
   m_ObjectHideFlags: 0
@@ -29327,6 +29528,8 @@ MonoBehaviour:
   _chest: {fileID: 4229502563455593554}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!114 &4229502563455593554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29593,6 +29796,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 1
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &8783431193310362345
 GameObject:
   m_ObjectHideFlags: 0
@@ -30373,6 +30578,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &9005658107482632550
 GameObject:
   m_ObjectHideFlags: 0
@@ -30505,6 +30712,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &9010184821654700066
 GameObject:
   m_ObjectHideFlags: 0
@@ -30606,6 +30815,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &9052022276649226305
 GameObject:
   m_ObjectHideFlags: 0
@@ -30924,6 +31135,8 @@ MonoBehaviour:
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
   _onlyWhenAvailable: 0
+  _chestRetrySeconds: 1.5
+  _closedRetrySeconds: 0.5
 --- !u!1 &9155380594519523547
 GameObject:
   m_ObjectHideFlags: 0
