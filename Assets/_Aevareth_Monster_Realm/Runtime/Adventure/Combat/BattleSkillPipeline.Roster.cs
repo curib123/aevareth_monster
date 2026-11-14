@@ -17,6 +17,7 @@ namespace Aevareth.Adventure
             "psychic-foresight-palm",
             "fire-flarecaster-salvo",
             "light-radiant-lance-charge",
+            "electric-chainspark-lash",
         };
     }
 }

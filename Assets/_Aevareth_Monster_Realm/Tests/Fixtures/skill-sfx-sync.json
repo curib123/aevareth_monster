@@ -1797,6 +1797,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "electric-chainspark-lash",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-chainspark-lash-charge.wav",
+     "beats": [
+      {
+       "name": "Three motes crackle begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Three motes crackle peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-chainspark-lash-release.wav",
+     "beats": [
+      {
+       "name": "Spark relay",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-chainspark-lash-impact.wav",
+     "beats": [
+      {
+       "name": "Chained arc strikes",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Chained arc strikes hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "Chained arc strikes hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-chainspark-lash-block.wav",
+     "beats": [
+      {
+       "name": "shield catches chainspark lash",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-chainspark-lash-recovery.wav",
+     "beats": [
+      {
+       "name": "Motes pop out",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
