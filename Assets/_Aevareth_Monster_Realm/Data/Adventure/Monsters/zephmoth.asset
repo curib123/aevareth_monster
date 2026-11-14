@@ -26,6 +26,7 @@ MonoBehaviour:
   - air-swiftwing-rush
   - air-featherfan-flurry
   - air-emberwake-gale
+  - air-skyspiral-cyclone
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - fire-cinder-brand
   - ice-glacier-needle
   - light-sunpierce-ray
-  - water-tidal-hammerfin
   Front: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   Back: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   EvolutionFront:

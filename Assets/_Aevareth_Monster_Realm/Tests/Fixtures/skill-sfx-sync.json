@@ -2837,6 +2837,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "air-skyspiral-cyclone",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-skyspiral-cyclone-charge.wav",
+     "beats": [
+      {
+       "name": "Wind ribbons gather begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Wind ribbons gather peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-skyspiral-cyclone-release.wav",
+     "beats": [
+      {
+       "name": "Spiral widens upward",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-skyspiral-cyclone-impact.wav",
+     "beats": [
+      {
+       "name": "Cyclone closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-skyspiral-cyclone-block.wav",
+     "beats": [
+      {
+       "name": "shield catches skyspiral cyclone",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-skyspiral-cyclone-recovery.wav",
+     "beats": [
+      {
+       "name": "Ribbons unspin",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

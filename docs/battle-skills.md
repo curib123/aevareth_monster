@@ -1116,3 +1116,13 @@ Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites 
 `AreaMultiHitSkillTests` now expects a delivery skill in the production catalog exactly when it is promoted. The generic PlayMode checks
 (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera
 captures from both sides were inspected after the levelling fix; no device run.
+
+## Skyspiral Cyclone (Air, Ranged Area), 2026-11-14
+
+`air-skyspiral-cyclone` is the thirty-eighth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the second Area delivery: 110% offence, 15 uses, 1 gameplay hit, with
+10 extra points of critical chance. The caster hops as thin wind ribbons gather at its feet; a level spiral of wind leaves the
+cast point and widens as it travels, wraps the target from all sides and snaps tight in one buffeting burst (one gameplay hit),
+then unspins into drifting wisps. Only the opposing monster takes damage. By the elemental learnsets the eight Air monsters learn
+it right after their opening moves. Readability note: the pale cyan ribbons are soft against bright meadow arenas.
+Cast duration is 2.2 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/skyspiral-cyclone` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

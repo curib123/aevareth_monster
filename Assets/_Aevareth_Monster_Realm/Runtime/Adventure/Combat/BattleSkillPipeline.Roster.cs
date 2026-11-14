@@ -32,6 +32,7 @@ namespace Aevareth.Adventure
             "fire-pyreclaw-swipe",
             "poison-nettle-lash",
             "grass-quakeroot-ring",
+            "air-skyspiral-cyclone",
         };
     }
 }

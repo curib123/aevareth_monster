@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: fe01446850a45d341a12aa3c5de0cbe9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6078384731385640787
+    second: skyspiral-cyclone-atlas_0
+  - first:
+      213: -9188987023859450741
+    second: skyspiral-cyclone-atlas_1
+  - first:
+      213: 6244272670853800770
+    second: skyspiral-cyclone-atlas_2
+  - first:
+      213: -8351643628169459970
+    second: skyspiral-cyclone-atlas_3
+  - first:
+      213: 1241041483291046309
+    second: skyspiral-cyclone-atlas_4
+  - first:
+      213: 9001464584442060398
+    second: skyspiral-cyclone-atlas_5
+  - first:
+      213: 3707647182082079288
+    second: skyspiral-cyclone-atlas_6
+  - first:
+      213: -4310776636279853045
+    second: skyspiral-cyclone-atlas_7
+  - first:
+      213: -4134403139155608508
+    second: skyspiral-cyclone-atlas_8
+  - first:
+      213: 8375183311368267853
+    second: skyspiral-cyclone-atlas_9
+  - first:
+      213: -5251795244369335588
+    second: skyspiral-cyclone-atlas_10
+  - first:
+      213: 440804226824298846
+    second: skyspiral-cyclone-atlas_11
+  - first:
+      213: 5024887119297789650
+    second: skyspiral-cyclone-atlas_12
+  - first:
+      213: -2940187643451811847
+    second: skyspiral-cyclone-atlas_13
+  - first:
+      213: -5496167335546091749
+    second: skyspiral-cyclone-atlas_14
+  - first:
+      213: -929808206333319375
+    second: skyspiral-cyclone-atlas_15
+  - first:
+      213: 317038402944983012
+    second: skyspiral-cyclone-atlas_16
+  - first:
+      213: -2844409470115483219
+    second: skyspiral-cyclone-atlas_17
+  - first:
+      213: -6009305210103283107
+    second: skyspiral-cyclone-atlas_18
+  - first:
+      213: 4725438495500958841
+    second: skyspiral-cyclone-atlas_19
+  - first:
+      213: 3792924091110835654
+    second: skyspiral-cyclone-atlas_20
+  - first:
+      213: 5046660987444896101
+    second: skyspiral-cyclone-atlas_21
+  - first:
+      213: -2829553897343632157
+    second: skyspiral-cyclone-atlas_22
+  - first:
+      213: -6103796019575815870
+    second: skyspiral-cyclone-atlas_23
+  - first:
+      213: 889790749991116057
+    second: skyspiral-cyclone-atlas_24
+  - first:
+      213: -724460711662796284
+    second: skyspiral-cyclone-atlas_25
+  - first:
+      213: 7657376020646462555
+    second: skyspiral-cyclone-atlas_26
+  - first:
+      213: 5359399034091316607
+    second: skyspiral-cyclone-atlas_27
+  - first:
+      213: -1757354132420820675
+    second: skyspiral-cyclone-atlas_28
+  - first:
+      213: 4047110451225381455
+    second: skyspiral-cyclone-atlas_29
+  - first:
+      213: -1694970274406382856
+    second: skyspiral-cyclone-atlas_30
+  - first:
+      213: -2376906981965452512
+    second: skyspiral-cyclone-atlas_31
+  - first:
+      213: -9021258904115379047
+    second: skyspiral-cyclone-atlas_32
+  - first:
+      213: -616640346508847201
+    second: skyspiral-cyclone-atlas_33
+  - first:
+      213: 9063278048687873084
+    second: skyspiral-cyclone-atlas_34
+  - first:
+      213: -9063569656045767397
+    second: skyspiral-cyclone-atlas_35
+  - first:
+      213: -4096202774171037510
+    second: skyspiral-cyclone-atlas_36
+  - first:
+      213: 4291349773866271914
+    second: skyspiral-cyclone-atlas_37
+  - first:
+      213: -2109200628185474143
+    second: skyspiral-cyclone-atlas_38
+  - first:
+      213: 7165364946951134770
+    second: skyspiral-cyclone-atlas_39
+  - first:
+      213: -6192167523229788825
+    second: skyspiral-cyclone-atlas_40
+  - first:
+      213: 317118224845575021
+    second: skyspiral-cyclone-atlas_41
+  - first:
+      213: 7557669487359907882
+    second: skyspiral-cyclone-atlas_42
+  - first:
+      213: 5777087936162258435
+    second: skyspiral-cyclone-atlas_43
+  - first:
+      213: 8989602187198223491
+    second: skyspiral-cyclone-atlas_44
+  - first:
+      213: -4110266750051094721
+    second: skyspiral-cyclone-atlas_45
+  - first:
+      213: -5769998415832837078
+    second: skyspiral-cyclone-atlas_46
+  - first:
+      213: 5042248444802643371
+    second: skyspiral-cyclone-atlas_47
+  - first:
+      213: 179412378473136189
+    second: skyspiral-cyclone-atlas_48
+  - first:
+      213: -5467184998557827637
+    second: skyspiral-cyclone-atlas_49
+  - first:
+      213: -8442712975183395210
+    second: skyspiral-cyclone-atlas_50
+  - first:
+      213: -2358624756346571862
+    second: skyspiral-cyclone-atlas_51
+  - first:
+      213: -3925342789467035546
+    second: skyspiral-cyclone-atlas_52
+  - first:
+      213: -4587541574120485509
+    second: skyspiral-cyclone-atlas_53
+  - first:
+      213: 4408503132769831776
+    second: skyspiral-cyclone-atlas_54
+  - first:
+      213: 1502398659454954727
+    second: skyspiral-cyclone-atlas_55
+  - first:
+      213: 6975418533114142832
+    second: skyspiral-cyclone-atlas_56
+  - first:
+      213: -8349292197026474225
+    second: skyspiral-cyclone-atlas_57
+  - first:
+      213: -4729518841092720759
+    second: skyspiral-cyclone-atlas_58
+  - first:
+      213: 3309663465473154333
+    second: skyspiral-cyclone-atlas_59
+  - first:
+      213: 5518736440269223772
+    second: skyspiral-cyclone-atlas_60
+  - first:
+      213: -1448854895210259672
+    second: skyspiral-cyclone-atlas_61
+  - first:
+      213: 8831119066941125429
+    second: skyspiral-cyclone-atlas_62
+  - first:
+      213: 3548356141708126875
+    second: skyspiral-cyclone-atlas_63
+  - first:
+      213: 884521445232131817
+    second: skyspiral-cyclone-atlas_64
+  - first:
+      213: 6415936330676742187
+    second: skyspiral-cyclone-atlas_65
+  - first:
+      213: 6833512673166063470
+    second: skyspiral-cyclone-atlas_66
+  - first:
+      213: 4281319101331872289
+    second: skyspiral-cyclone-atlas_67
+  - first:
+      213: -3693091357491651663
+    second: skyspiral-cyclone-atlas_68
+  - first:
+      213: 1559517436631669787
+    second: skyspiral-cyclone-atlas_69
+  - first:
+      213: -940103747985561002
+    second: skyspiral-cyclone-atlas_70
+  - first:
+      213: 1823545295406962193
+    second: skyspiral-cyclone-atlas_71
+  - first:
+      213: -9163240304728244219
+    second: skyspiral-cyclone-atlas_72
+  - first:
+      213: -2448329795618794482
+    second: skyspiral-cyclone-atlas_73
+  - first:
+      213: 5413225798219799977
+    second: skyspiral-cyclone-atlas_74
+  - first:
+      213: -8986519907486486133
+    second: skyspiral-cyclone-atlas_75
+  - first:
+      213: -7358028585183190733
+    second: skyspiral-cyclone-atlas_76
+  - first:
+      213: 6622583994510501317
+    second: skyspiral-cyclone-atlas_77
+  - first:
+      213: 3274915503671484503
+    second: skyspiral-cyclone-atlas_78
+  - first:
+      213: 165086236683987582
+    second: skyspiral-cyclone-atlas_79
+  - first:
+      213: -2625906946816854315
+    second: skyspiral-cyclone-atlas_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: skyspiral-cyclone-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bec48d24aba5484ead9c8707390dcd7
+      internalID: -735392360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dc72a2588e165c4eb0524a56d07cc43
+      internalID: -934264808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c266978ce0e1ac45b5bb6cb89844920
+      internalID: -1663220716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf8d09593bd62e419da4557aa20d99c
+      internalID: -2035112743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a5b617e0094124a93e6dd2bf70beeb
+      internalID: -1360039626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5cc74bbb519d4743b3cba89a5f15c1c
+      internalID: 686790676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c87bb2b0afdd2143afd6dbd68e4d2ba
+      internalID: -1843986932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3887ce1f35ebe9844a3606074864cc93
+      internalID: 196763844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2513b4c043c679740bd3d46460af9c4e
+      internalID: 1721385144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb418acd26cadf4daf44093dab98210
+      internalID: 1247025621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db5216910928da343ba114c3067668e0
+      internalID: -71075218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1750231c0d706548a5e7a91d3bb680f
+      internalID: 88745621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1942c0dd1025f5b4cba979f5901f1e57
+      internalID: 101307737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 981fbc3c7c01b7445857da8fad548d1e
+      internalID: 201679897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c3d685fa3891f4fb89d5de94daf0e9
+      internalID: 509177921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: skyspiral-cyclone-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1ea92bc3a08a3540af08cb8f1bb8b94
+      internalID: 819219430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 635996fcd67e59f4dbba0547a114ca1f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      skyspiral-cyclone-00: -735392360
+      skyspiral-cyclone-01: -934264808
+      skyspiral-cyclone-02: -1663220716
+      skyspiral-cyclone-03: -2035112743
+      skyspiral-cyclone-04: -1360039626
+      skyspiral-cyclone-05: 686790676
+      skyspiral-cyclone-06: -1843986932
+      skyspiral-cyclone-07: 196763844
+      skyspiral-cyclone-08: 1721385144
+      skyspiral-cyclone-09: 1247025621
+      skyspiral-cyclone-10: -71075218
+      skyspiral-cyclone-11: 88745621
+      skyspiral-cyclone-12: 101307737
+      skyspiral-cyclone-13: 201679897
+      skyspiral-cyclone-14: 509177921
+      skyspiral-cyclone-15: 819219430
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
