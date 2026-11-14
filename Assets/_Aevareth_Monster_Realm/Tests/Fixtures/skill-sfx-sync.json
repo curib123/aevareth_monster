@@ -2447,6 +2447,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "air-emberwake-gale",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-emberwake-gale-charge.wav",
+     "beats": [
+      {
+       "name": "Cyclone spins up begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Cyclone spins up peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-emberwake-gale-release.wav",
+     "beats": [
+      {
+       "name": "Tight cyclone flight",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-emberwake-gale-impact.wav",
+     "beats": [
+      {
+       "name": "Updraft eruption",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-emberwake-gale-block.wav",
+     "beats": [
+      {
+       "name": "shield catches emberwake gale",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-emberwake-gale-recovery.wav",
+     "beats": [
+      {
+       "name": "Updraft disperses",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

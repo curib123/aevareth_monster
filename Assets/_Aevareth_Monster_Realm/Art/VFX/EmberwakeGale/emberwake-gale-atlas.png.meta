@@ -1,0 +1,693 @@
+fileFormatVersion: 2
+guid: 1b91299ddf5589e4dafac02e3185c486
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5233903258508105767
+    second: emberwake-gale-atlas_0
+  - first:
+      213: 6846740358031184554
+    second: emberwake-gale-atlas_1
+  - first:
+      213: -7363046623835870639
+    second: emberwake-gale-atlas_2
+  - first:
+      213: -6101945891315256505
+    second: emberwake-gale-atlas_3
+  - first:
+      213: -7004102036601975616
+    second: emberwake-gale-atlas_4
+  - first:
+      213: 3877724233669935080
+    second: emberwake-gale-atlas_5
+  - first:
+      213: 8042560859807254928
+    second: emberwake-gale-atlas_6
+  - first:
+      213: -7954439330989924521
+    second: emberwake-gale-atlas_7
+  - first:
+      213: 3468455280046425141
+    second: emberwake-gale-atlas_8
+  - first:
+      213: -5461413199651221462
+    second: emberwake-gale-atlas_9
+  - first:
+      213: -8786307201041551429
+    second: emberwake-gale-atlas_10
+  - first:
+      213: -2154271885305292232
+    second: emberwake-gale-atlas_11
+  - first:
+      213: -6555483072542020910
+    second: emberwake-gale-atlas_12
+  - first:
+      213: 4169192820144907763
+    second: emberwake-gale-atlas_13
+  - first:
+      213: -5284558577658605380
+    second: emberwake-gale-atlas_14
+  - first:
+      213: -4476575554201260703
+    second: emberwake-gale-atlas_15
+  - first:
+      213: 4858464150295975038
+    second: emberwake-gale-atlas_16
+  - first:
+      213: 4454268576209478844
+    second: emberwake-gale-atlas_17
+  - first:
+      213: 8169457597635589140
+    second: emberwake-gale-atlas_18
+  - first:
+      213: 6012782178469598491
+    second: emberwake-gale-atlas_19
+  - first:
+      213: 3589357707142679506
+    second: emberwake-gale-atlas_20
+  - first:
+      213: -2351268445006633690
+    second: emberwake-gale-atlas_21
+  - first:
+      213: 1316365412269733912
+    second: emberwake-gale-atlas_22
+  - first:
+      213: 9068865353237507126
+    second: emberwake-gale-atlas_23
+  - first:
+      213: -1491923802122959489
+    second: emberwake-gale-atlas_24
+  - first:
+      213: 7396514879123808096
+    second: emberwake-gale-atlas_25
+  - first:
+      213: -9021105936437600879
+    second: emberwake-gale-atlas_26
+  - first:
+      213: -6353775801730636216
+    second: emberwake-gale-atlas_27
+  - first:
+      213: -8785308568383320249
+    second: emberwake-gale-atlas_28
+  - first:
+      213: -3168016261198012134
+    second: emberwake-gale-atlas_29
+  - first:
+      213: 1283738379668249997
+    second: emberwake-gale-atlas_30
+  - first:
+      213: -7811174276888854475
+    second: emberwake-gale-atlas_31
+  - first:
+      213: 8462980001352452272
+    second: emberwake-gale-atlas_32
+  - first:
+      213: -7729168992765575429
+    second: emberwake-gale-atlas_33
+  - first:
+      213: 646847791919261638
+    second: emberwake-gale-atlas_34
+  - first:
+      213: -3327977066043888625
+    second: emberwake-gale-atlas_35
+  - first:
+      213: 6712896475255896512
+    second: emberwake-gale-atlas_36
+  - first:
+      213: 2580927325094187776
+    second: emberwake-gale-atlas_37
+  - first:
+      213: -4190850108709231087
+    second: emberwake-gale-atlas_38
+  - first:
+      213: 4371204146056704384
+    second: emberwake-gale-atlas_39
+  - first:
+      213: 6462880216116074021
+    second: emberwake-gale-atlas_40
+  - first:
+      213: -6420325423603580326
+    second: emberwake-gale-atlas_41
+  - first:
+      213: -2805028138184998767
+    second: emberwake-gale-atlas_42
+  - first:
+      213: -80257168758382477
+    second: emberwake-gale-atlas_43
+  - first:
+      213: 2119235891501190608
+    second: emberwake-gale-atlas_44
+  - first:
+      213: -2123211168250136523
+    second: emberwake-gale-atlas_45
+  - first:
+      213: -7250863064717387957
+    second: emberwake-gale-atlas_46
+  - first:
+      213: 5837170063411221390
+    second: emberwake-gale-atlas_47
+  - first:
+      213: -99989778991008136
+    second: emberwake-gale-atlas_48
+  - first:
+      213: 7262451187393138877
+    second: emberwake-gale-atlas_49
+  - first:
+      213: 3051822478909884108
+    second: emberwake-gale-atlas_50
+  - first:
+      213: -1961798967503751540
+    second: emberwake-gale-atlas_51
+  - first:
+      213: 1991550696930154911
+    second: emberwake-gale-atlas_52
+  - first:
+      213: 6304364263254384501
+    second: emberwake-gale-atlas_53
+  - first:
+      213: -5663073070667565210
+    second: emberwake-gale-atlas_54
+  - first:
+      213: 565574836321481548
+    second: emberwake-gale-atlas_55
+  - first:
+      213: -4976052167592340844
+    second: emberwake-gale-atlas_56
+  - first:
+      213: 2813632888672524466
+    second: emberwake-gale-atlas_57
+  - first:
+      213: -8338485768369667973
+    second: emberwake-gale-atlas_58
+  - first:
+      213: -2109573356773695167
+    second: emberwake-gale-atlas_59
+  - first:
+      213: -8485177674068866094
+    second: emberwake-gale-atlas_60
+  - first:
+      213: 2926255085707334734
+    second: emberwake-gale-atlas_61
+  - first:
+      213: 8035133265578444751
+    second: emberwake-gale-atlas_62
+  - first:
+      213: -2747267950527031517
+    second: emberwake-gale-atlas_63
+  - first:
+      213: -2505797854099151579
+    second: emberwake-gale-atlas_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: emberwake-gale-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3bc99a654bc1f5458e3ca089f6fa0c9
+      internalID: -114521079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7116572d0ec3c0429851a8d56286765
+      internalID: 1561360438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85681e83eaa80fd488d9b4d02a2f7e67
+      internalID: -2111269380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 943e16fef3f42854587c6e398a27d111
+      internalID: 1443164531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da3158c919ff15c41944ff4c50cc9468
+      internalID: 1644766416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68b684b55fb13db47b6c42984a2a497d
+      internalID: 690571916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f6f554566ac1a044b0ff1b04ae8613b
+      internalID: -183681737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b4e6a1e09f4e344bbbebc27c865bc2
+      internalID: -455200982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5253faab1cefe1448a51a89d1a0921c6
+      internalID: 1294219081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b72673b54c943748ad309b4bb85469b
+      internalID: -369019334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 397f913881bcab84dadbccf674df036a
+      internalID: 1452693233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6be496f740aee724eba887a254986dc7
+      internalID: 2101021593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc47618009dbfd643a58d51dce6505e5
+      internalID: -1994452516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9fe7c505872b7a499596de6b39c70ca
+      internalID: -2018510617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39554b8d072d1b04eb533f2739a47ba8
+      internalID: 1379790770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberwake-gale-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c09b82a792003b449898e4950d73d8e9
+      internalID: 72863496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c2e32dd060cad904cabcb40034cf35e4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      emberwake-gale-00: -114521079
+      emberwake-gale-01: 1561360438
+      emberwake-gale-02: -2111269380
+      emberwake-gale-03: 1443164531
+      emberwake-gale-04: 1644766416
+      emberwake-gale-05: 690571916
+      emberwake-gale-06: -183681737
+      emberwake-gale-07: -455200982
+      emberwake-gale-08: 1294219081
+      emberwake-gale-09: -369019334
+      emberwake-gale-10: 1452693233
+      emberwake-gale-11: 2101021593
+      emberwake-gale-12: -1994452516
+      emberwake-gale-13: -2018510617
+      emberwake-gale-14: 1379790770
+      emberwake-gale-15: 72863496
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,15 @@
+{
+  "skill": "Emberwake Gale",
+  "production_id": "air-emberwake-gale",
+  "generator": "Codex CLI 0.167.0-alpha.4.1 (codex exec), built-in image_gen tool with transparent background, 2026-11-14",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": [
+    "atlas-source.png (original generated pixels)",
+    "rune-source.png (original generated pixels)"
+  ],
+  "preparation": "python tools/artwork/pipeline-skill.py air-emberwake-gale"
+}

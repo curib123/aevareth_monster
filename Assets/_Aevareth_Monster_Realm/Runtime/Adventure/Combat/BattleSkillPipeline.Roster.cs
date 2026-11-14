@@ -26,6 +26,7 @@ namespace Aevareth.Adventure
             "dark-wraithstep-slash",
             "psychic-mindwave-ripple",
             "grass-rootbind-crush",
+            "air-emberwake-gale",
         };
     }
 }

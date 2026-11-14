@@ -1036,3 +1036,15 @@ in their next free slot. Cast duration is 2.2 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Emberwake Gale (Air, Ranged), 2026-11-14
+
+`air-emberwake-gale` is the thirty-second production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 110% offence, 15 uses, 1 gameplay hit. It is Air's fourth skill: the caster hops as a tight cyclone spins up from its wings with a few embers caught in it, flies to the target, swallows it and erupts in a bright updraft before dispersing into wind ribbons. Its lab bonus against Burn cannot trigger yet, because production Cinder Brand applies no Burn. Only the eight Air monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Air monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.2 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/emberwake-gale` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.
