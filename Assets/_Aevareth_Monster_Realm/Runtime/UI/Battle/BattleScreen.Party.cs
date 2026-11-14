@@ -36,7 +36,7 @@ namespace Aevareth.UI
             bool forced = _battle.NeedsPlayerReplacement;
             int turn = _battle.TurnNumber;
             _busy = true;
-            if (!_world.TrySwitchBattleMonster(_battle, index, Guid.NewGuid().ToString("N"), turn))
+            if (!_world.TrySwitchBattleMonster(_battle, index, Guid.NewGuid().ToString("N"), turn, true))
             {
                 _busy = false;
                 Refresh();

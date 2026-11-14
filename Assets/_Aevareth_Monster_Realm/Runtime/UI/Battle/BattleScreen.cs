@@ -145,6 +145,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _world?.CompleteBattleHitPlayback(_battle);
             _playerDeployment?.Cancel();
             _enemyDeployment?.Cancel();
             if (_retreatConfirmation != null) _retreatConfirmation.SetActive(false);
@@ -382,8 +383,9 @@ namespace Aevareth.UI
             {
                 switch (action)
                 {
-                    case BattleAction.Attack: accepted = _world.TryBattleAttack(_battle); break;
-                    case BattleAction.Skill: accepted = _world.TryUseBattleSkill(_battle, skillIndex); break;
+                    case BattleAction.Attack: accepted = _world.TryBattleAttack(_battle, true); break;
+                    case BattleAction.Skill: accepted = _world.TryExecuteBattleCommand(_battle, BattleCommandKind.Skill,
+                        skillIndex, Guid.NewGuid().ToString("N"), _battle.TurnNumber, true); break;
                     case BattleAction.Capture: accepted = _world.TryBattleCapture(_battle); break;
                     case BattleAction.Retreat: accepted = _world.TryBattleRetreat(_battle); break;
                 }
@@ -404,22 +406,30 @@ namespace Aevareth.UI
             int expectedTurn = _battle.TurnNumber;
             string transaction = System.Guid.NewGuid().ToString("N");
             bool accepted = false;
+            bool presentingHits = false;
             var cast = _cinematicPlayer.PlaySkill(skill, _playerArt, _enemyArt, _stageLayout, false, 0, false, () =>
             {
                 accepted = _world != null && _world.TryExecuteBattleCommand(_battle, BattleCommandKind.Skill,
-                    skillIndex, transaction, expectedTurn);
+                    skillIndex, transaction, expectedTurn, true);
+                if (accepted && _battle.HasPendingHitPlayback)
+                {
+                    presentingHits = true;
+                    var hit = PublishCinematicHit(false, 0);
+                    _skillPanel?.Refresh();
+                    return hit;
+                }
                 if (accepted && _battle.IsOver) ResolveResult();
                 if (accepted && _skillPanel != null) _skillPanel.Refresh();
                 return new BattleCinematicPlayer.ImpactResult(accepted, _battle.LastPlayerDamage, _battle.LastPlayerCritical,
                     _battle.LastPlayerCombo);
-            });
+            }, resolveNextStrike: index => PublishCinematicHit(false, index));
             float feedbackStart = -1;
             try
             {
                 while (cast.MoveNext())
                 {
                     FadeReplacedSupport(skill, false);
-                    if (_cinematicPlayer.HasImpacted)
+                    if (_cinematicPlayer.HasImpacted && !presentingHits)
                     {
                         if (feedbackStart < 0)
                         {
@@ -442,6 +452,26 @@ namespace Aevareth.UI
 
         private const float SupportReplaceFadeSeconds = .15f;
 
+        private BattleCinematicPlayer.ImpactResult PublishCinematicHit(bool enemy, int index)
+        {
+            bool accepted = _world != null && _world.TryPublishBattleHit(_battle, enemy, index);
+            if (!accepted) return new BattleCinematicPlayer.ImpactResult(false, 0, false);
+            var skill = enemy ? _battle.LastEnemySkill : _battle.LastPlayerSkill;
+            ReactToHit(enemy, _battle.PublishedHitDamage, skill?.Behavior == SkillBehavior.Shatter);
+            if (skill != null) _statusPresentation?.PresentActivation(_battle, skill, enemy);
+            RefreshStatusHud();
+            SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
+            return new BattleCinematicPlayer.ImpactResult(true, _battle.PublishedHitDamage,
+                _battle.PublishedHitCritical, _battle.PublishedHitCombo);
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (!paused || _battle == null || !_battle.HasPendingHitPlayback) return;
+            _world?.CompleteBattleHitPlayback(_battle);
+            _cinematicPlayer?.ResetPresentation();
+        }
+
         /// <summary>
         /// A new buff, debuff or shield replaces the receiving monster's current effect (one effect per monster).
         /// Start that effect's quiet fade-out just before the impact marker so it has finished when the new
@@ -458,6 +488,7 @@ namespace Aevareth.UI
 
         private IEnumerator PresentResolvedAction(BattleAction action, int skillIndex = -1, ItemDefinition item = null, bool skipPlayerCinematic = false)
         {
+            if (_battle.HasPendingHitPlayback && !skipPlayerCinematic) PublishCinematicHit(false, 0);
             bool captureAttempt = action == BattleAction.Capture || (action == BattleAction.Item && item?.Effect == ItemEffect.Capture);
             if (captureAttempt)
             {
@@ -498,14 +529,19 @@ namespace Aevareth.UI
             {
                 if (_battle.LastEnemySkill != null)
                 {
+                    var outcome = _battle.PendingHitOutcome ?? _battle;
                     SetText(_message, _battle.LastEnemySkill.DisplayName);
                     yield return AnimateResolvedSkill(_battle.LastEnemySkill, _enemyArt, _playerArt,
-                        true, _battle.LastEnemyDamage, _battle.LastEnemyCritical, _battle.PlayerHp, _battle.EnemyHp);
+                        true, outcome.LastEnemyDamage, outcome.LastEnemyCritical, outcome.PlayerHp, outcome.EnemyHp);
                 }
                 else
+                {
+                    if (_battle.HasPendingHitPlayback) PublishCinematicHit(true, 0);
                     yield return AnimateStrike(_enemyArt, _enemyOrigin, new Vector2(-45f, -45f),
                         _playerArt, _battle.LastEnemyDamage, _battle.LastEnemyCritical, true);
+                }
             }
+            _world?.CompleteBattleHitPlayback(_battle);
             bool enemyReplaced = !_battle.IsOver && _presentedEnemyIndex != _battle.ActiveEnemyIndex;
             ResetArt();
             Refresh();
@@ -527,17 +563,20 @@ namespace Aevareth.UI
         {
             if (HasAuthoredSequence(skill))
             {
+                bool presentingHits = _battle.HasPendingHitPlayback;
                 int oldPlayer = enemyCaster ? _battle.PlayerHpAfterPlayerAction : _battle.PlayerHp;
                 int oldEnemy = enemyCaster ? _battle.EnemyHpAfterPlayerAction : _battle.EnemyHp;
                 float feedbackStart = -1;
                 var cast = _cinematicPlayer.PlaySkill(skill, caster, target, _stageLayout, enemyCaster, damage, critical,
-                    combo: enemyCaster ? _battle.LastEnemyCombo : _battle.LastPlayerCombo);
+                    resolveAtImpact: presentingHits ? () => PublishCinematicHit(enemyCaster, 0) : (Func<BattleCinematicPlayer.ImpactResult>)null,
+                    combo: enemyCaster ? _battle.LastEnemyCombo : _battle.LastPlayerCombo,
+                    resolveNextStrike: presentingHits ? index => PublishCinematicHit(enemyCaster, index) : (Func<int, BattleCinematicPlayer.ImpactResult>)null);
                 try
                 {
                     while (cast.MoveNext())
                     {
                         FadeReplacedSupport(skill, enemyCaster);
-                        if (_cinematicPlayer.HasImpacted)
+                        if (_cinematicPlayer.HasImpacted && !presentingHits)
                         {
                             if (feedbackStart < 0)
                             {
@@ -553,7 +592,7 @@ namespace Aevareth.UI
                     }
                 }
                 finally { (cast as System.IDisposable)?.Dispose(); }
-                SetDisplayedHp(playerHp, enemyHp);
+                SetDisplayedHp(presentingHits ? _battle.PlayerHp : playerHp, presentingHits ? _battle.EnemyHp : enemyHp);
                 yield break;
             }
             // Preserve a readable turn cadence while combat resolves without cast effects.

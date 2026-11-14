@@ -20051,6 +20051,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5bc190ad97b31f741ba1251e52eaa283, type: 3}
   _recoveryCue: {fileID: 8300000, guid: 7e827a7af81732b4f8259efce898375a, type: 3}
   _comboImpactCue: {fileID: 0}
+  _impactStrikeCues:
+  - {fileID: 8300000, guid: 3bc6f424fbb94f046b45aafa5c9f7c7e, type: 3}
+  - {fileID: 8300000, guid: fcae8f4cd4c7fed48b30bf69e9fcd7c6, type: 3}
+  - {fileID: 8300000, guid: 6926cc60b0a9ea845950208b0c85d62c, type: 3}
+  _blockStrikeCues:
+  - {fileID: 8300000, guid: 719572ce9c3d74142b35deb5e8b346e6, type: 3}
+  - {fileID: 8300000, guid: f196d0a2fe6c131448f89ab9d4cb3966, type: 3}
+  - {fileID: 8300000, guid: 764cf75ed258c6a48ab7362fb0c95f51, type: 3}
   _nativeVfx: {fileID: 0}
   _cinematicCutIn: {fileID: 0}
   _impactFrameImage: {fileID: 0}

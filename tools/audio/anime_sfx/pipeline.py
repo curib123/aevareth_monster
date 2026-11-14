@@ -91,6 +91,7 @@ def arrangement(s):
         events['release'].append((t[1] + ' travel', (t[1], 2), False))
     for hit in range(1, max(1, int(s['hits']))):
         events['impact'].append((t[2] + ' hit ' + str(hit + 1), (t[2], hit), True))
+        events['block'].append(('shield catches ' + s['name'].lower() + ' hit ' + str(hit + 1), (t[2], hit), True))
     if s['persistent']:
         events['status-hit'] = [(t[3] + ' reacts', 'status-hit', True)]
         events['status-exit'] = [(t[3] + ' fades', 'status-exit', True)]
@@ -106,7 +107,12 @@ def score(skill_id, bootstrap=None):
     kind = MATERIALS[s['element']][1 if melee else 0]
     seed = 40000 + zlib.crc32(skill_id.encode('utf-8')) % 50000
     designed = SkillScore(skill_id, SpecTimeline(s), _paths(s)) if bootstrap else SkillScore(skill_id)
-    return crisp.score(skill_id, kind, seed, arrangement(s), s=designed)
+    composed = crisp.score(skill_id, kind, seed, arrangement(s), s=designed)
+    if int(s['hits']) > 1:
+        for phase in ('impact', 'block'):
+            cue = composed.cues[phase]
+            cue.segment_boundaries = tuple(b['seconds'] for b in cue.beats if b['verify'] and b['seconds'] > 0)
+    return composed
 
 
 class Module:

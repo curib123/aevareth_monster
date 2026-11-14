@@ -46,7 +46,7 @@ namespace Aevareth.UI
         {
             if(!CanOpenItems || !string.IsNullOrEmpty(_world.BattleItemUseError(_battle,item,targetIndex)))return false;
             _busy=true;
-            if(!_world.TryUseBattleItem(_battle,item,targetIndex,Guid.NewGuid().ToString("N"),_battle.TurnNumber))
+            if(!_world.TryUseBattleItem(_battle,item,targetIndex,Guid.NewGuid().ToString("N"),_battle.TurnNumber,true))
             {RejectItemOrAction();return false;}
             _itemTargetIndex = targetIndex;
             _statusPresentation?.RememberItemSource(_battle, item, targetIndex);

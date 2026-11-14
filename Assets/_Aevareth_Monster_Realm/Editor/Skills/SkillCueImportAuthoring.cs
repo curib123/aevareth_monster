@@ -32,6 +32,8 @@ namespace Aevareth.Editor
                 for (int phase = 0; phase < 4; phase++) clips.Add(prefab.Cue(phase));
                 clips.Add(prefab.RecoveryCue);
                 if (prefab.ComboImpactCue != null) clips.Add(prefab.ComboImpactCue);
+                clips.AddRange(prefab.ImpactStrikeCues);
+                clips.AddRange(prefab.BlockStrikeCues);
                 foreach (var art in prefab.GetComponentsInChildren<SkillPersistentArtwork>(true))
                 {
                     clips.Add(art.HitCue);
@@ -61,23 +63,28 @@ namespace Aevareth.Editor
             var paths = LiveCues().Select(AssetDatabase.GetAssetPath).ToArray();
             foreach (string path in paths)
             {
-                var importer = AssetImporter.GetAtPath(path) as AudioImporter ??
-                    throw new InvalidOperationException("Not an audio clip: " + path);
-                if (Conforms(importer)) continue;
-                importer.forceToMono = false;      // The masters are already mono.
-                importer.loadInBackground = false;
-                var settings = importer.defaultSampleSettings;
-                settings.loadType = AudioClipLoadType.DecompressOnLoad;
-                settings.compressionFormat = AudioCompressionFormat.PCM;
-                settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
-                settings.preloadAudioData = false;
-                importer.defaultSampleSettings = settings;
-                importer.ClearSampleSettingOverride("Android");
-                importer.SaveAndReimport();
-                changed++;
+                if (ConfigureClip(path)) changed++;
             }
             AssetDatabase.SaveAssets();
             Debug.Log("SKILL_CUE_IMPORT cues=" + paths.Length + " changed=" + changed);
+        }
+
+        internal static bool ConfigureClip(string path)
+        {
+            var importer = AssetImporter.GetAtPath(path) as AudioImporter ??
+                throw new InvalidOperationException("Not an audio clip: " + path);
+            if (Conforms(importer)) return false;
+            importer.forceToMono = false;
+            importer.loadInBackground = false;
+            var settings = importer.defaultSampleSettings;
+            settings.loadType = AudioClipLoadType.DecompressOnLoad;
+            settings.compressionFormat = AudioCompressionFormat.PCM;
+            settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+            settings.preloadAudioData = false;
+            importer.defaultSampleSettings = settings;
+            importer.ClearSampleSettingOverride("Android");
+            importer.SaveAndReimport();
+            return true;
         }
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.SkillCueImportAuthoring.ApplyBatch</summary>

@@ -60,7 +60,38 @@ namespace Aevareth.Editor
         public static IReadOnlyList<string> MissingAssets(Spec spec)
         {
             var paths = new[] { spec.atlas, spec.icon, spec.smallIcon }.Concat(spec.phases.Select(p => spec.audioPrefix + p + ".wav"));
+            if (spec.hits > 1) paths = paths.Concat(StrikePaths(spec, "impact")).Concat(StrikePaths(spec, "block"));
             return paths.Where(p => !File.Exists(p)).ToArray();
+        }
+
+        private static IEnumerable<string> StrikePaths(Spec spec, string phase) => Enumerable.Range(1, spec.hits)
+            .Select(index => spec.audioPrefix + phase + "-hit-" + index + ".wav");
+
+        private static void BindStrikeCues(Spec spec, BattleSkillPresentation presentation)
+        {
+            if (spec.hits <= 1) return;
+            AudioClip[] Load(string phase) => StrikePaths(spec, phase).Select(path => {
+                SkillCueImportAuthoring.ConfigureClip(path);
+                return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new InvalidOperationException("Missing " + path);
+            }).ToArray();
+            presentation.ConfigureStrikeCues(Load("impact"), Load("block"));
+            EditorUtility.SetDirty(presentation);
+            PrefabUtility.SavePrefabAsset(presentation.gameObject);
+        }
+
+        [MenuItem("Tools/Aevareth/Skills/Pipeline/Bind Authored Multi Hit Cues")]
+        public static void BindPromotedStrikeCues()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var specs = LoadSpecs().Where(s => s.hits > 1 && BattleSkillPipeline.IsPromoted(s.productionId)).ToArray();
+            foreach (var spec in specs)
+                if (MissingAssets(spec).Count > 0 || !File.Exists(spec.prefab))
+                    throw new InvalidOperationException("Incomplete authored hit assets for " + spec.productionId);
+            foreach (var spec in specs) BindStrikeCues(spec, AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab));
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_STRIKE_CUES_BOUND: " + specs.Length + " existing prefabs.");
         }
 
         [MenuItem("Tools/Aevareth/Skills/Pipeline/Report Pipeline Skill Assets")]
@@ -144,6 +175,7 @@ namespace Aevareth.Editor
             SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases);
             if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
+            BindStrikeCues(spec, presentation);
             var problems = Validate(spec, presentation);
             if (problems.Count > 0) throw new InvalidOperationException(spec.name + " prefab is incomplete: " + string.Join("; ", problems));
             return presentation;
@@ -163,6 +195,9 @@ namespace Aevareth.Editor
                 if (!cast.Contains(name)) problems.Add("missing cast track " + name);
             if (score.Sprites.Any(t => t.Frames == null || t.Frames.Length == 0 || t.Frames.Any(f => f == null))) problems.Add("a cast track has missing frames");
             if (presentation.RecoveryCue == null) problems.Add("no recovery cue");
+            if (spec.hits > 1 && (presentation.ImpactStrikeCues.Count != spec.hits || presentation.BlockStrikeCues.Count != spec.hits ||
+                presentation.ImpactStrikeCues.Any(c => c == null) || presentation.BlockStrikeCues.Any(c => c == null)))
+                problems.Add("authored per-hit impact/block cues");
             var status = presentation.GetComponentInChildren<SkillStatusPresentation>(true);
             if (spec.persistent)
             {

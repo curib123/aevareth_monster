@@ -129,7 +129,8 @@ namespace Aevareth.Tests.EditMode
             int optional = BattleSkills.All.Count(skill => catalog.Find(skill.Id).ComboImpactCue != null);
             // Promoted pipeline Buff, Debuff and Shield skills each add their own persistent status-hit and status-exit cues.
             int pipelineStatus = BattleSkillPipeline.Promoted.Count(id => BattleSkills.Find(id).Kind != SkillKind.Ranged && BattleSkills.Find(id).Kind != SkillKind.Direct);
-            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8 + pipelineStatus * 2 + optional),
+            int strikes = BattleSkills.All.Where(s => (s.Effects?.Hits ?? 1) > 1).Sum(s => s.Effects.Hits * 2);
+            Assert.That(cues.Count, Is.EqualTo(BattleSkills.All.Count * 5 + 8 + pipelineStatus * 2 + optional + strikes),
                 "Five cast cues per skill, the persistent statuses and each authored optional combo impact.");
             foreach (var clip in cues)
             {
@@ -262,6 +263,36 @@ namespace Aevareth.Tests.EditMode
                 previous = gain;
             }
             Assert.That(AevarethAudioDirector.ImpactDuck(.1, .1f), Is.EqualTo(.4f).Within(1e-5f), "Never ducked below -8 dB.");
+        }
+
+        [Test]
+        public void AuthoredStrikeClipsMatchSilentEndedSlicesOfTheirPhaseMasters()
+        {
+            var catalog = Catalog(); var sync = Sync();
+            foreach (var skill in BattleSkills.All.Where(s => (s.Effects?.Hits ?? 1) > 1))
+            {
+                var prefab = catalog.Find(skill.Id);
+                foreach (bool blocked in new[] { false, true })
+                {
+                    var clips = blocked ? prefab.BlockStrikeCues : prefab.ImpactStrikeCues;
+                    Assert.That(clips.Count, Is.EqualTo(skill.Effects.Hits), skill.Id);
+                    var phase = blocked ? "block" : "impact";
+                    var beats = sync.skills.Single(s => s.skill == skill.Id).cues.Single(c => c.phase == phase).beats;
+                    var master = Samples(prefab.Cue(blocked ? 3 : 2));
+                    for (int i = 0; i < clips.Count; i++)
+                    {
+                        int start = i == 0 ? 0 : Mathf.RoundToInt(beats[i].seconds * Rate);
+                        int end = i + 1 == clips.Count ? master.Length : Mathf.RoundToInt(beats[i + 1].seconds * Rate);
+                        var data = Samples(clips[i]);
+                        Assert.That(data.Length, Is.EqualTo(end - start), skill.Id + " " + phase + " " + i);
+                        Assert.That(data[0], Is.EqualTo(0).Within(.00001));
+                        Assert.That(data[data.Length - 1], Is.EqualTo(0).Within(.00001));
+                        for (int sample = 0; sample < data.Length; sample++)
+                            if (Mathf.Abs(data[sample] - master[start + sample]) > .00001f)
+                                Assert.Fail(skill.Id + " " + phase + " " + i + " differs from its authored source at " + sample);
+                    }
+                }
+            }
         }
 
         [Test]

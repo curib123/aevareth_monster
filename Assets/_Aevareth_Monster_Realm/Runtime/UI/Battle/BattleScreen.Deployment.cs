@@ -25,6 +25,7 @@ namespace Aevareth.UI
 
         private IEnumerator PresentPlayerSwitch(bool forced)
         {
+            if (_battle.HasPendingHitPlayback) PublishCinematicHit(false, 0);
             RefreshFighterPresentation();
             SetControls(false);
             if (_playerDeployment != null)

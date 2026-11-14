@@ -1577,6 +1577,11 @@
        "name": "shield catches swiftwing rush",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches swiftwing rush hit 2",
+       "normalized": 0.595,
+       "seconds": 0.135
       }
      ]
     },
@@ -1717,6 +1722,16 @@
        "name": "shield catches flarecaster salvo",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches flarecaster salvo hit 2",
+       "normalized": 0.64,
+       "seconds": 0.161
+      },
+      {
+       "name": "shield catches flarecaster salvo hit 3",
+       "normalized": 0.68,
+       "seconds": 0.257
       }
      ]
     },
@@ -1857,6 +1872,16 @@
        "name": "shield catches chainspark lash",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches chainspark lash hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "shield catches chainspark lash hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
       }
      ]
     },
@@ -1932,6 +1957,16 @@
        "name": "shield catches gloomshard spread",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches gloomshard spread hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "shield catches gloomshard spread hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
       }
      ]
     },
@@ -2007,6 +2042,16 @@
        "name": "shield catches toxic spore rain",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches toxic spore rain hit 2",
+       "normalized": 0.64,
+       "seconds": 0.161
+      },
+      {
+       "name": "shield catches toxic spore rain hit 3",
+       "normalized": 0.68,
+       "seconds": 0.257
       }
      ]
     },
@@ -2087,6 +2132,21 @@
        "name": "shield catches featherfan flurry",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches featherfan flurry hit 2",
+       "normalized": 0.64,
+       "seconds": 0.145
+      },
+      {
+       "name": "shield catches featherfan flurry hit 3",
+       "normalized": 0.68,
+       "seconds": 0.225
+      },
+      {
+       "name": "shield catches featherfan flurry hit 4",
+       "normalized": 0.72,
+       "seconds": 0.305
       }
      ]
     },
@@ -2227,6 +2287,16 @@
        "name": "shield catches thornspire barrage",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches thornspire barrage hit 2",
+       "normalized": 0.64,
+       "seconds": 0.161
+      },
+      {
+       "name": "shield catches thornspire barrage hit 3",
+       "normalized": 0.68,
+       "seconds": 0.257
       }
      ]
     },
@@ -2367,6 +2437,16 @@
        "name": "shield catches mindwave ripple",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches mindwave ripple hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "shield catches mindwave ripple hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
       }
      ]
     },
@@ -3482,6 +3562,16 @@
        "name": "shield catches rootfist barrage",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches rootfist barrage hit 2",
+       "normalized": 0.595,
+       "seconds": 0.149
+      },
+      {
+       "name": "shield catches rootfist barrage hit 3",
+       "normalized": 0.63,
+       "seconds": 0.233
       }
      ]
     },
@@ -3562,6 +3652,21 @@
        "name": "shield catches gale talon volley",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches gale talon volley hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "shield catches gale talon volley hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
+      },
+      {
+       "name": "shield catches gale talon volley hit 4",
+       "normalized": 0.72,
+       "seconds": 0.329
       }
      ]
     },
@@ -3637,6 +3742,16 @@
        "name": "shield catches voltpunch chain",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches voltpunch chain hit 2",
+       "normalized": 0.595,
+       "seconds": 0.1385
+      },
+      {
+       "name": "shield catches voltpunch chain hit 3",
+       "normalized": 0.63,
+       "seconds": 0.212
       }
      ]
     },
@@ -3717,6 +3832,21 @@
        "name": "shield catches emberfist flurry",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches emberfist flurry hit 2",
+       "normalized": 0.595,
+       "seconds": 0.1455
+      },
+      {
+       "name": "shield catches emberfist flurry hit 3",
+       "normalized": 0.63,
+       "seconds": 0.226
+      },
+      {
+       "name": "shield catches emberfist flurry hit 4",
+       "normalized": 0.665,
+       "seconds": 0.3065
       }
      ]
     },
@@ -3792,6 +3922,16 @@
        "name": "shield catches hailstep volley",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches hailstep volley hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "shield catches hailstep volley hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
       }
      ]
     },
@@ -3862,6 +4002,11 @@
        "name": "shield catches torrent combo",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches torrent combo hit 2",
+       "normalized": 0.595,
+       "seconds": 0.142
       }
      ]
     },
@@ -3937,6 +4082,16 @@
        "name": "shield catches nightclaw triple",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches nightclaw triple hit 2",
+       "normalized": 0.595,
+       "seconds": 0.142
+      },
+      {
+       "name": "shield catches nightclaw triple hit 3",
+       "normalized": 0.63,
+       "seconds": 0.219
       }
      ]
     },
@@ -4017,6 +4172,21 @@
        "name": "shield catches prism lance salvo",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches prism lance salvo hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "shield catches prism lance salvo hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
+      },
+      {
+       "name": "shield catches prism lance salvo hit 4",
+       "normalized": 0.72,
+       "seconds": 0.341
       }
      ]
     },
@@ -4092,6 +4262,16 @@
        "name": "shield catches venomthorn spray",
        "normalized": 0.6,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches venomthorn spray hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "shield catches venomthorn spray hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
       }
      ]
     },
@@ -4162,6 +4342,11 @@
        "name": "shield catches echo palm series",
        "normalized": 0.56,
        "seconds": 0.0
+      },
+      {
+       "name": "shield catches echo palm series hit 2",
+       "normalized": 0.595,
+       "seconds": 0.142
       }
      ]
     },

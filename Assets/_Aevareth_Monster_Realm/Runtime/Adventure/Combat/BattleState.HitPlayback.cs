@@ -18,8 +18,8 @@ namespace Aevareth.Adventure
         private int _publishedPlayerHits, _publishedEnemyHits;
         internal bool HasPendingHitPlayback => _hitOutcome != null;
         internal BattleState PendingHitOutcome => _hitOutcome;
-        internal bool HasMultiHitOutcome => _captureHits && (LastPlayerSkill?.Effects?.Delivery == SkillDelivery.MultiHit ||
-            LastEnemySkill?.Effects?.Delivery == SkillDelivery.MultiHit);
+        internal bool HasMultiHitOutcome => _captureHits && ((LastPlayerSkill?.Effects?.Hits ?? 1) > 1 ||
+            (LastEnemySkill?.Effects?.Hits ?? 1) > 1);
         internal int PublishedHitDamage { get; private set; }
         internal bool PublishedHitCritical { get; private set; }
         internal bool PublishedHitCombo { get; private set; }

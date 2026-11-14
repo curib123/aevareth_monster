@@ -24,6 +24,17 @@ namespace Aevareth.UI
         [SerializeField] private AudioClip[] _cues = new AudioClip[4];
         [SerializeField] private AudioClip _recoveryCue;
         [SerializeField] private AudioClip _comboImpactCue;
+        [SerializeField] private AudioClip[] _impactStrikeCues = Array.Empty<AudioClip>();
+        [SerializeField] private AudioClip[] _blockStrikeCues = Array.Empty<AudioClip>();
+        public IReadOnlyList<AudioClip> ImpactStrikeCues => _impactStrikeCues;
+        public IReadOnlyList<AudioClip> BlockStrikeCues => _blockStrikeCues;
+        public void ConfigureStrikeCues(AudioClip[] impact, AudioClip[] block)
+        { _impactStrikeCues = impact; _blockStrikeCues = block; }
+        public AudioClip StrikeCue(bool blocked, int index)
+        {
+            var clips = blocked ? _blockStrikeCues : _impactStrikeCues;
+            return clips != null && index >= 0 && index < clips.Length && clips[index] != null ? clips[index] : Cue(blocked ? 3 : 2);
+        }
         [SerializeField] private SkillVfxLayer _nativeVfx;
         [SerializeField] private SkillCinematicCutIn _cinematicCutIn;
         [SerializeField] private Image _impactFrameImage;
@@ -78,6 +89,17 @@ namespace Aevareth.UI
         public Sprite Artwork => _artwork;
         public IReadOnlyList<AudioClip> Cues => _cues;
         public BattleSkillGraphic Graphic => _graphic;
+
+        public float StrikeTime(int index, int hits)
+        {
+            if (index <= 0) return ContactTime;
+            if (_authoredSequence != null)
+                foreach (var track in _authoredSequence.Sprites)
+                    if (track.Anchor == SkillAuthoredSequence.Anchor.Target && track.Frames != null &&
+                        track.Frames.Length >= hits && track.FramesPerSecond > 0 && Mathf.Abs(track.Start - ContactTime) < .0001f)
+                        return track.Start + index / (track.FramesPerSecond * Duration);
+            return Mathf.Lerp(ContactTime, RecoveryTime, index / (float)Mathf.Max(1, hits));
+        }
 
         public void Configure(BattleSkill skill, BattleSkillGraphic graphic, Image sigil, Sprite artwork,
             AudioClip charge, AudioClip release, AudioClip impact, float duration, AudioClip block = null, AudioClip recovery = null)

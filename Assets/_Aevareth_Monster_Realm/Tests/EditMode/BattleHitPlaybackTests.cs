@@ -13,8 +13,8 @@ namespace Aevareth.Tests.EditMode
     {
         private readonly List<Object> _assets = new List<Object>();
         private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
-        private static IEnumerable<string> MultiHits => BattleSkillPipeline.All
-            .Where(s => s.Effects?.Delivery == SkillDelivery.MultiHit).Select(s => s.Id);
+        private static IEnumerable<string> MultiHits => BattleSkills.All
+            .Where(s => (s.Effects?.Hits ?? 1) > 1).Select(s => s.Id);
 
         [TearDown] public void TearDown() { foreach (var asset in _assets) Object.DestroyImmediate(asset); }
 
@@ -121,7 +121,8 @@ namespace Aevareth.Tests.EditMode
                 hp = battle.EnemyHp; shield = battle.EnemyShield;
                 Assert.That((bool)Call(battle, "TryPublishHit", false, i), Is.False, "Duplicate marker is inert.");
                 Assert.That(battle.EnemyHp, Is.EqualTo(hp));
-                if (i < hits - 1) Assert.That(battle.LastPlayerDamage, Is.LessThan(preview.LastPlayerDamage));
+                if (i < hits - 1) Assert.That(battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed,
+                    Is.LessThan(preview.LastPlayerDamage + preview.LastPlayerShieldAbsorbed));
             }
             Call(battle, "CompleteHitPlayback");
             Assert.That(Snapshot(battle), Is.EqualTo(expected), "No outcome, random stream or save-format change.");

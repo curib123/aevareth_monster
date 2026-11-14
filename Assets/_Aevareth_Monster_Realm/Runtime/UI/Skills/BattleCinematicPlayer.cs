@@ -21,8 +21,8 @@ namespace Aevareth.UI
         private static string MotionPreference => AevarethUiPreferences.ReducedMotionKey;
         public const float ReleaseTime = 0.27f;
         public const float ContactTime = 0.53f;
-        /// <summary>Real seconds the presentation clock holds after an attack connects (none with reduced motion
-        /// or for self buffs and shields). Skill cues bake their post-contact beats with this hold.</summary>
+        /// <summary>Normal attack hold baked into skill cues. Authored Multi-Hit keeps this timing in every mode;
+        /// other attacks retain their critical/reduced-motion timing, and self buffs/shields have no hold.</summary>
         public const float ImpactHoldSeconds = 0.065f;
         public const float CriticalImpactHoldSeconds = 0.10f;
 
@@ -105,7 +105,8 @@ namespace Aevareth.UI
 
         public IEnumerator PlaySkill(BattleSkill skill, Image caster, Image target,
             BattleStageLayout layout, bool enemyCaster, int damage, bool critical,
-            System.Func<ImpactResult> resolveAtImpact = null, bool combo = false)
+            System.Func<ImpactResult> resolveAtImpact = null, bool combo = false,
+            System.Func<int, ImpactResult> resolveNextStrike = null)
         {
             ResetPresentation();
             if (!isActiveAndEnabled || skill == null || caster == null || target == null ||
@@ -197,7 +198,9 @@ namespace Aevareth.UI
             bool recovered = false;
             float impactHold = 0f;
             // Later Multi-Hit sprite/audio beats share the normal hold baked into their original cue.
-            bool authoredMultiHit = attacking && skill.Effects?.Delivery == SkillDelivery.MultiHit && _active.AuthoredSequence != null;
+            bool authoredMultiHit = attacking && (skill.Effects?.Hits ?? 1) > 1 && _active.AuthoredSequence != null;
+            int hits = authoredMultiHit ? skill.Effects.Hits : 1, nextStrike = 1;
+            bool suppressRemainingContacts = false;
             PlayCue(_active.Cue(0), skill, 0, false);
             double sampledAt = Time.realtimeSinceStartupAsDouble;
             try
@@ -218,8 +221,8 @@ namespace Aevareth.UI
                     {
                         contacted = true;
                         // The screen invokes its existing transactional gameplay owner exactly
-                        // once here. Cancel before this marker spends nothing; cancel after it
-                        // cannot roll back or repeat the saved result.
+                        // once here. Later markers publish its secured per-hit snapshots.
+                        // Cancel before contact spends nothing; cancel afterward cannot reroll.
                         if (resolveAtImpact != null)
                         {
                             ImpactResult result = resolveAtImpact();
@@ -237,10 +240,35 @@ namespace Aevareth.UI
                             !_reducedMotion && attacking ? critical ? CriticalImpactHoldSeconds : ImpactHoldSeconds : 0f;
                         AudioClip impactCue = blocked ? _active.Cue(3) :
                             combo && _active.ComboImpactCue != null ? _active.ComboImpactCue : _active.Cue(2);
+                        if (authoredMultiHit && resolveNextStrike != null) impactCue = _active.StrikeCue(blocked, 0);
                         PlayCue(impactCue, skill, blocked ? 3 : 2, critical);
                         // A damaging hit briefly ducks the battle music under its impact cue.
                         if (attacking && !blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .45f : .55f);
                         ShowFeedback(skill, self ? caster : target, layout, damage, critical, blocked);
+                        // A blocking save must not prepay the impact accent or the next strike.
+                        if (resolveAtImpact != null) sampledAt = Time.realtimeSinceStartupAsDouble;
+                    }
+                    if (contacted && resolveNextStrike != null && nextStrike < hits &&
+                        time >= _active.StrikeTime(nextStrike, hits) - .000001f)
+                    {
+                        var result = resolveNextStrike(nextStrike++);
+                        if (generation != _generation || !isActiveAndEnabled) yield break;
+                        if (result.Accepted)
+                        {
+                            damage = result.Damage; critical = result.Critical; combo = result.Combo;
+                            blocked = attacking && damage <= 0;
+                            PlayCue(_active.StrikeCue(blocked, nextStrike - 1), skill, blocked ? 3 : 2, critical);
+                            if (!blocked && !_muted) AevarethAudioDirector.DuckForImpact(critical ? .45f : .55f);
+                            ShowFeedback(skill, target, layout, damage, critical, blocked);
+                            sampledAt = Time.realtimeSinceStartupAsDouble;
+                        }
+                        else
+                        {
+                            // An early knockout has no later gameplay hits or impact accents.
+                            suppressRemainingContacts = true;
+                            nextStrike = hits;
+                            if (_voices != null && _voices.Length > 2 && _voices[2] != null) _voices[2].Stop();
+                        }
                     }
                     if (!recovered && time >= recoveryTime - .000001f)
                     {
@@ -254,6 +282,9 @@ namespace Aevareth.UI
                     ApplyChoreography(skill, _active.CanonicalTime(time), enemyCaster, attacking, critical, blocked);
                     ApplyContactCamera(attacking);
                     _active.Sample(from, to, time, _reducedMotion, blocked);
+                    if (suppressRemainingContacts && _active.AuthoredSequence != null)
+                        foreach (var track in _active.AuthoredSequence.Sprites)
+                            if (track.Image != null && Mathf.Abs(track.Start - contactTime) < .0001f) track.Image.enabled = false;
                     _layout?.ConstrainCinematicFrame(_caster, HasImpacted && !_reducedMotion &&
                         ContactCameraWeight(NormalizedTime, _active.ContactTime, _active.Duration, attacking) > 0f,
                         HasImpacted && attacking ? _target : null);
@@ -291,6 +322,11 @@ namespace Aevareth.UI
                     if (!released) advanced = Mathf.Min(advanced, duration * releaseTime);
                     else if (!contacted) advanced = Mathf.Min(advanced, duration * contactTime);
                     else if (!recovered) advanced = Mathf.Min(advanced, duration * recoveryTime);
+                    if (contacted && resolveNextStrike != null && nextStrike < hits)
+                    {
+                        float marker = duration * _active.StrikeTime(nextStrike, hits);
+                        advanced = Mathf.Min(advanced, marker);
+                    }
                     elapsed = advanced;
                 }
             }
@@ -703,6 +739,7 @@ namespace Aevareth.UI
             voice.Stop();
             voice.pitch = mix.x;
             voice.clip = clip;
+            voice.timeSamples = 0;
             int index = phase == 0 || phase == 4 ? 0 : phase == 1 ? 1 : 2;
             _voiceLevels[index] = _baseVoiceVolume * mix.y;
             _voicePhases[index] = phase;
@@ -719,6 +756,10 @@ namespace Aevareth.UI
             }
             AudioClip combo = presentation.ComboImpactCue;
             if (combo != null && combo.loadState == AudioDataLoadState.Unloaded) combo.LoadAudioData();
+            foreach (var clip in presentation.ImpactStrikeCues)
+                if (clip != null && clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+            foreach (var clip in presentation.BlockStrikeCues)
+                if (clip != null && clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
         }
 
         private static bool CueAudioIsLoading(BattleSkillPresentation presentation)
@@ -728,6 +769,10 @@ namespace Aevareth.UI
                 AudioClip clip = i == 4 ? presentation.RecoveryCue : presentation.Cue(i);
                 if (clip != null && clip.loadState == AudioDataLoadState.Loading) return true;
             }
+            foreach (var clip in presentation.ImpactStrikeCues)
+                if (clip != null && clip.loadState == AudioDataLoadState.Loading) return true;
+            foreach (var clip in presentation.BlockStrikeCues)
+                if (clip != null && clip.loadState == AudioDataLoadState.Loading) return true;
             return presentation.ComboImpactCue != null && presentation.ComboImpactCue.loadState == AudioDataLoadState.Loading;
         }
 

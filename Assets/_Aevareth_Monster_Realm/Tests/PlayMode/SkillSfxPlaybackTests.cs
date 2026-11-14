@@ -133,6 +133,85 @@ namespace Aevareth.Tests.PlayMode
             finally { (cast as System.IDisposable)?.Dispose(); _player.ResetPresentation(); }
         }
 
+        [UnityTest] public IEnumerator MultiHitShieldBreakSwitchesToTheDamagingAccentAtItsAuthoredOffset()
+        {
+            var skill = BattleSkills.Find("dark-nightclaw-triple");
+            var prefab = _catalog.Find(skill.Id);
+            int hit = 0;
+            var cast = _player.PlaySkill(skill, _caster, _target, null, false, 0, false,
+                () => new BattleCinematicPlayer.ImpactResult(true, 0, false),
+                resolveNextStrike: index => { hit = index; return new BattleCinematicPlayer.ImpactResult(true, index == 2 ? 12 : 0, false); });
+            bool checkedBreak = false;
+            try
+            {
+                while (cast.MoveNext())
+                {
+                    if (_player.HasImpacted && hit < 2) Assert.That(_voices[2].clip, Is.SameAs(prefab.StrikeCue(true, hit)));
+                    if (hit == 2 && !checkedBreak)
+                    {
+                        Assert.That(_voices[2].clip, Is.SameAs(prefab.StrikeCue(false, 2)), "A damaging later strike cannot keep playing the blocked sequence.");
+                        Assert.That(_voices[2].timeSamples / (float)_voices[2].clip.frequency, Is.LessThan(.025),
+                            "The saved later accent starts directly, never replaying the opening hit.");
+                        checkedBreak = true;
+                    }
+                    yield return cast.Current;
+                }
+                Assert.That(checkedBreak, Is.True);
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); _player.ResetPresentation(); }
+        }
+
+        [UnityTest] public IEnumerator MultiHitAudioWaitsForAcceptedMarkersAcrossAStall(
+            [Values(false, true)] bool knockout, [Values(false, true)] bool critical, [Values(false, true)] bool reduced)
+        {
+            var skill = BattleSkills.Find("dark-nightclaw-triple");
+            _player.ReducedMotion = reduced;
+            int accepted = 0;
+            var cast = _player.PlaySkill(skill, _caster, _target, null, false, 0, critical,
+                () => { accepted++; return new BattleCinematicPlayer.ImpactResult(true, 12, critical); },
+                resolveNextStrike: index => { if (!knockout) accepted++; return new BattleCinematicPlayer.ImpactResult(!knockout, 12, critical); });
+            try
+            {
+                while (cast.MoveNext() && !_player.HasImpacted) yield return cast.Current;
+                Assert.That(accepted, Is.EqualTo(1));
+                double startDeadline = Time.realtimeSinceStartupAsDouble + .1;
+                while (_voices[2].timeSamples == 0 && Time.realtimeSinceStartupAsDouble < startDeadline) yield return null;
+                Assert.That(_voices[2].timeSamples, Is.GreaterThan(0), "Begin the stall after Unity has submitted the first sound to its audio thread.");
+                Assert.That(_voices[2].clip, Is.SameAs(_catalog.Find(skill.Id).StrikeCue(false, 0)));
+                Assert.That(_voices[2].clip.length, Is.LessThan(.2f), "A marker owns only its current accent.");
+                double dspBefore = AudioSettings.dspTime;
+                int sampleBefore = _voices[2].timeSamples;
+                System.Threading.Thread.Sleep(300);
+                double dspAfterSleep = AudioSettings.dspTime;
+                int sampleAfterSleep = _voices[2].timeSamples;
+                // Let Unity synchronize its audio-source status; the cast iterator remains suspended.
+                yield return null;
+                TestContext.WriteLine("DSP " + dspBefore + " -> " + dspAfterSleep + " -> " + AudioSettings.dspTime +
+                    "; samples " + sampleBefore + " -> " + sampleAfterSleep + " -> " + _voices[2].timeSamples);
+                Assert.That(accepted, Is.EqualTo(1));
+                Assert.That(_voices[2].isPlaying, Is.False, "The audio thread must stop before the unconfirmed second accent, even when the main thread stalls.");
+                while (cast.MoveNext()) yield return cast.Current;
+                Assert.That(accepted, Is.EqualTo(knockout ? 1 : 3));
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); _player.ResetPresentation(); }
+        }
+
+        [UnityTest] public IEnumerator SlowAcceptedContactDoesNotPrepayTheNextStrike()
+        {
+            var skill = BattleSkills.Find("dark-nightclaw-triple");
+            double contact = -1, next = -1;
+            var cast = _player.PlaySkill(skill, _caster, _target, null, false, 0, false,
+                () => { System.Threading.Thread.Sleep(100); contact = Time.realtimeSinceStartupAsDouble; return new BattleCinematicPlayer.ImpactResult(true, 12, false); },
+                resolveNextStrike: index => { if (index == 1) next = Time.realtimeSinceStartupAsDouble; return new BattleCinematicPlayer.ImpactResult(true, 12, false); });
+            try
+            {
+                while (cast.MoveNext()) yield return cast.Current;
+                Assert.That(next - contact, Is.GreaterThanOrEqualTo(_catalog.Find(skill.Id).StrikeCue(false, 0).length - .015),
+                    "Saving the accepted turn cannot consume the first impact accent's playback window.");
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); _player.ResetPresentation(); }
+        }
+
         /// <summary>Drives one cast, recording every cue start and the audio still left in each voice when the cast stops.</summary>
         private IEnumerator Cast(BattleSkill skill, int damage, List<Start> starts, List<string> cut)
         {

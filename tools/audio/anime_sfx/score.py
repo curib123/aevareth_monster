@@ -4,10 +4,9 @@ How a cast plays (Runtime/UI/Skills/BattleCinematicPlayer.cs):
 
 * charge   starts with the cast (t = 0) on voice 0 and fades out by the contact marker;
 * release  starts on the frame that reaches the release marker (voice 1);
-* impact / block  start on the frame that reaches the contact marker (voice 2). The
-  presentation clock then holds for ImpactHoldSeconds (0.065 s; 0.10 s on a critical
-  hit, none with reduced motion or for support skills), so every later visual beat
-  happens that much later in real time;
+* impact / block start at contact on voice 2. Authored multi-strike casts keep the
+  baked 0.065 s hold in every mode and play saved per-strike slices at accepted
+  markers. Other attacks retain their critical/reduced-motion timing;
 * an optional combo-impact replaces impact on the same voice and clock;
 * recovery starts at the recovery marker (voice 0, replacing the faded charge);
 * when the cast ends every voice is stopped.
@@ -165,6 +164,10 @@ class SkillScore:
             if write:
                 target = path if out_dir is None else os.path.join(out_dir, os.path.basename(rel))
                 write_wav(target, data)
+                if cue.segment_boundaries:
+                    edges = [0] + [round(t * SR) for t in cue.segment_boundaries] + [len(data)]
+                    for index, (start, end) in enumerate(zip(edges, edges[1:]), 1):
+                        write_wav(target[:-4] + '-hit-' + str(index) + '.wav', data[start:end])
             report['cues'][phase] = cue.describe(data, rel)
         return report
 
@@ -177,6 +180,7 @@ class Cue:
         self.n = dsp.samples(length)
         self.x = np.zeros(self.n)
         self.beats = []
+        self.segment_boundaries = ()
         self.layers = []
         self.notes = ''
         # Charge and release hand over to the next phase's transient; cues the cast end stops
@@ -269,6 +273,16 @@ class Cue:
         x = dsp.fade(x, 0.0002, self.tail_fade)
         x[0] = 0.0
         x[-1] = 0.0
+        # Saved strike clips split here. Apply this after every filter and master stage
+        # so neither side can regain a DC offset or a ringing sample.
+        for seconds in self.segment_boundaries:
+            boundary = int(round(seconds * SR))
+            if not 0 < boundary < len(x):
+                raise ValueError('Segment boundary outside ' + self.score.skill_id + ' ' + self.phase)
+            lead = min(boundary, dsp.samples(0.006))
+            attack = min(len(x) - boundary, dsp.samples(0.001))
+            x[boundary - lead:boundary] *= np.linspace(1.0, 0.0, lead)
+            x[boundary:boundary + attack] *= np.linspace(0.0, 1.0, attack)
         if not np.all(np.isfinite(x)):
             raise ValueError('Non-finite samples in ' + self.score.skill_id + ' ' + self.phase)
         return x
