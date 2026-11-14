@@ -75,3 +75,19 @@ become even fights only at levels 9–10, several levels above the trainers.
 This is the element chart's intended Land advantage. The run is a solo
 domain simulation: real players also capture Grass companions, and the run
 is not a human or device playtest.
+
+## Starter selection: stats, opening moves and recommendation (2026-11-14)
+
+The starter selection screen now shows, for the focused companion, its level-1 stats (HP, offence, defence, critical), its
+four opening moves with their runes and learn levels, its first own-element skill, and how Verdant Reach's creatures match
+up against it. All values come from the live game data (`MonsterStats.For`, `SkillLearning`, the element effectiveness
+table), so they stay correct when monsters, skills or learnsets change.
+
+**Leafkit is recommended.** The three starters share the same level-1 stats, and Verdant Reach's native creatures are Land:
+Land attacks deal extra damage to Water and Fire but normal damage to Land, and Leafkit also learns five Land skills first.
+Leafkit is the first card, carries a "Recommended" tab, and is the default choice for a new journey; a saved or drafted
+choice still wins. `ChoiceSelectionScreen._recommendedId` holds the choice in the Inspector.
+
+The panel, ribbons and layout are authored by `Tools/Aevareth/Onboarding/Author Starter Stats, Skills and Recommendation`
+(`StarterInsightAuthoring`, additive and idempotent), previews by `Render Starter Selection Previews`, and checked by
+`StarterInsightTests`. The carousel area is 600 reference units tall (was 820) to make room for the panel.

@@ -42,6 +42,19 @@ namespace Aevareth.UI
         [SerializeField] private Color _idleColor = new Color(0.56f, 0.61f, 0.69f, 0.44f);
         [SerializeField] private Color _selectedPanelColor = new Color(0.07f, 0.12f, 0.22f, 0.96f);
         [SerializeField] private Color _idlePanelColor = new Color(0.035f, 0.065f, 0.13f, 0.90f);
+        [Header("Starter insight (authored by StarterInsightAuthoring)")]
+        [Tooltip("Shown first and badged as recommended when no starter is saved yet.")]
+        [SerializeField] private string _recommendedId;
+        [SerializeField] private GameObject[] _recommendedBadges = Array.Empty<GameObject>();
+        [SerializeField] private MapDefinition _firstWorld;
+        [SerializeField] private Text _insightAdvice;
+        [Tooltip("HP, Offence, Defence and Critical, in that order.")]
+        [SerializeField] private Text[] _statValues = Array.Empty<Text>();
+        [SerializeField] private Image[] _skillIcons = Array.Empty<Image>();
+        [SerializeField] private Text[] _skillNames = Array.Empty<Text>();
+        [SerializeField] private Text[] _skillLevels = Array.Empty<Text>();
+        [SerializeField] private Text _elementSkill;
+        private SkillRuneLibrary _runes;
 
         private Button[] _listeningChoiceButtons = Array.Empty<Button>();
         private UnityAction[] _choiceListeners = Array.Empty<UnityAction>();
@@ -54,6 +67,7 @@ namespace Aevareth.UI
         private Coroutine _portraitAnimation;
 
         public string SelectedId => _selectedId;
+        public string RecommendedId => _recommendedId;
         public int SelectedIndex => Array.IndexOf(_choiceIds, _selectedId);
         public bool IsLoading => _isLoading;
 
@@ -213,7 +227,8 @@ namespace Aevareth.UI
             if (storedIndex >= 0)
                 _selectedId = storedId;
             else if (Array.IndexOf(_choiceIds, _selectedId) < 0)
-                _selectedId = _choiceIds[0];
+                // A new journey opens on the recommended companion; any saved or drafted choice still wins.
+                _selectedId = !_isCharacterSelection && Array.IndexOf(_choiceIds, _recommendedId) >= 0 ? _recommendedId : _choiceIds[0];
 
             if (_isCharacterSelection)
             {
@@ -283,6 +298,7 @@ namespace Aevareth.UI
             string title;
             string description;
             GetChoiceDetails(_selectedId, out title, out description);
+            if (!_isCharacterSelection) RefreshInsight(Array.IndexOf(_choiceIds, _selectedId));
             if (_detailTitle != null)
                 _detailTitle.text = title;
             if (_detailDescription != null)
@@ -297,6 +313,55 @@ namespace Aevareth.UI
             if(_carouselHint!=null)_carouselHint.text="Swipe or use ← → to choose · "+(selectedIndex+1)+" / "+_choiceIds.Length+"\n"+title+" selected";
             if(!_isCharacterSelection&&_confirmButton!=null&&selectedIndex>=0){var n=_confirmButton.navigation;n.selectOnUp=_choiceButtons[selectedIndex];_confirmButton.navigation=n;}
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
+        }
+
+        /// <summary>Level-1 stats, the four opening moves with their learn levels, and the first-world matchup.</summary>
+        private void RefreshInsight(int index)
+        {
+            for (int i = 0; i < _recommendedBadges.Length && i < _choiceIds.Length; i++)
+                if (_recommendedBadges[i] != null) _recommendedBadges[i].SetActive(_choiceIds[i] == _recommendedId);
+            MonsterDefinition monster = index >= 0 && index < _choiceMonsters.Length ? _choiceMonsters[index] : null;
+            if (monster == null) return;
+            MonsterStats stats = MonsterStats.For(monster, 1);
+            string[] values = { stats.MaxHp.ToString(CultureInfo.InvariantCulture), stats.Offence.ToString(CultureInfo.InvariantCulture),
+                stats.Defence.ToString(CultureInfo.InvariantCulture), (stats.CriticalChance * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%" };
+            for (int i = 0; i < _statValues.Length && i < values.Length; i++)
+                if (_statValues[i] != null) _statValues[i].text = values[i];
+            if (_runes == null) _runes = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
+            var moves = SkillLearning.Progression(monster);
+            for (int i = 0; i < _skillNames.Length; i++)
+            {
+                BattleSkill skill = i < moves.Count ? moves[i] : null;
+                if (_skillNames[i] != null) _skillNames[i].text = skill != null ? skill.DisplayName : string.Empty;
+                if (i < _skillLevels.Length && _skillLevels[i] != null)
+                    _skillLevels[i].text = skill != null ? "Lv " + SkillLearning.UnlockLevel(monster, skill) : string.Empty;
+                if (i < _skillIcons.Length && _skillIcons[i] != null)
+                {
+                    Sprite rune = skill != null && _runes != null ? _runes.Find(skill.Id) : null;
+                    _skillIcons[i].sprite = rune;
+                    _skillIcons[i].enabled = rune != null;
+                }
+            }
+            if (_elementSkill != null)
+            {
+                BattleSkill own = null;
+                foreach (BattleSkill skill in moves) if (skill.Element == monster.Element) { own = skill; break; }
+                _elementSkill.text = own != null ? "First " + Elements.DisplayName(monster.Element) + " skill: " + own.DisplayName +
+                    " at Lv " + SkillLearning.UnlockLevel(monster, own) : "No " + Elements.DisplayName(monster.Element) + " skill yet";
+            }
+            if (_insightAdvice != null)
+            {
+                string advice = string.Empty;
+                if (_firstWorld != null)
+                {
+                    string world = _firstWorld.DisplayName, native = Elements.DisplayName(_firstWorld.Element), mine = Elements.DisplayName(monster.Element);
+                    int taken = Elements.EffectivenessPercent(_firstWorld.Element, monster.Element);
+                    advice = taken > 100 ? world + "'s " + native + " creatures deal extra damage to " + mine + "."
+                        : taken < 100 ? "Resists " + world + "'s " + native + " creatures."
+                        : "Takes normal damage from " + world + "'s " + native + " creatures.";
+                }
+                _insightAdvice.text = (_choiceIds[index] == _recommendedId ? "★ Recommended · " : string.Empty) + advice;
+            }
         }
 
         private void ApplyThemeToChoice(int index, bool selected)
