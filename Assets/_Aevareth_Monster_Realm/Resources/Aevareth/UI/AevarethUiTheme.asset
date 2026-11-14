@@ -299,6 +299,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: ed4a0a823b5c5f44d8410fcfc4fe4637, type: 3}
   - Id: rune_light-prism-lance-salvo
     Sprite: {fileID: 21300000, guid: 9330060995240aa46a7eeeb3ff8cc9f5, type: 3}
+  - Id: rune_poison-venomthorn-spray
+    Sprite: {fileID: 21300000, guid: 1d5a914cbe3d7854ba8469e78093400d, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

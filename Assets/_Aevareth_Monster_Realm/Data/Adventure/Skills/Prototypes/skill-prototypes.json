@@ -2717,7 +2717,7 @@
    "name": "Venomthorn Spray",
    "element": "Poison",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 120,
    "uses": 15,
@@ -2750,7 +2750,7 @@
    "animation": "Sequence (~2.3 s). Anticipation: the caster puffs up and three thorn sacs swell along its back. Release: it spits the thorns one after another in a loose fan toward the target. Contact: each thorn strikes the target in turn and leaves a venom drip. Signature: a staggered three-thorn spray. Finish: the venom drips hiss away. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: wet pops, sharp spits and venom hisses.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to poison-venomthorn-spray through the existing production pipeline, with the retained original sixteen-frame atlas and rune, five composed cues, saved prefab and native test evidence in docs/battle-skills.md."
   }
  ]
 }

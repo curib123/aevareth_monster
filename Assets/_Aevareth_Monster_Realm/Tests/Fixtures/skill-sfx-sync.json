@@ -4032,6 +4032,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "poison-venomthorn-spray",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-charge.wav",
+     "beats": [
+      {
+       "name": "Thorn sacs swell begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Thorn sacs swell peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-release.wav",
+     "beats": [
+      {
+       "name": "Three thorns spit",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-impact.wav",
+     "beats": [
+      {
+       "name": "Thorns strike in turn",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Thorns strike in turn hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "Thorns strike in turn hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-block.wav",
+     "beats": [
+      {
+       "name": "shield catches venomthorn spray",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-recovery.wav",
+     "beats": [
+      {
+       "name": "Venom drips away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

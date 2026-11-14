@@ -1,0 +1,763 @@
+fileFormatVersion: 2
+guid: 892a80abf6a4ab14396ecdd8c4c6503e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3871758091559774463
+    second: venomthorn-spray-atlas_0
+  - first:
+      213: -9111143109112518187
+    second: venomthorn-spray-atlas_1
+  - first:
+      213: -6126365527076892966
+    second: venomthorn-spray-atlas_2
+  - first:
+      213: 6254113038322516483
+    second: venomthorn-spray-atlas_3
+  - first:
+      213: 4304784502390934962
+    second: venomthorn-spray-atlas_4
+  - first:
+      213: -4473646382304456243
+    second: venomthorn-spray-atlas_5
+  - first:
+      213: -4685517937162056623
+    second: venomthorn-spray-atlas_6
+  - first:
+      213: -7013786463837753053
+    second: venomthorn-spray-atlas_7
+  - first:
+      213: -587745162923488201
+    second: venomthorn-spray-atlas_8
+  - first:
+      213: 1254880752069298410
+    second: venomthorn-spray-atlas_9
+  - first:
+      213: -4502641702484821270
+    second: venomthorn-spray-atlas_10
+  - first:
+      213: -9045716523468475774
+    second: venomthorn-spray-atlas_11
+  - first:
+      213: 7071975905711586868
+    second: venomthorn-spray-atlas_12
+  - first:
+      213: -5784398474326517754
+    second: venomthorn-spray-atlas_13
+  - first:
+      213: 1946698220725510994
+    second: venomthorn-spray-atlas_14
+  - first:
+      213: -3417922277747191908
+    second: venomthorn-spray-atlas_15
+  - first:
+      213: -1246624367434532631
+    second: venomthorn-spray-atlas_16
+  - first:
+      213: -4453378187949038037
+    second: venomthorn-spray-atlas_17
+  - first:
+      213: 631700549869184121
+    second: venomthorn-spray-atlas_18
+  - first:
+      213: -911991031740163555
+    second: venomthorn-spray-atlas_19
+  - first:
+      213: -143860796295021508
+    second: venomthorn-spray-atlas_20
+  - first:
+      213: -6102185596487301943
+    second: venomthorn-spray-atlas_21
+  - first:
+      213: 5253236640929251081
+    second: venomthorn-spray-atlas_22
+  - first:
+      213: -5723938171400761975
+    second: venomthorn-spray-atlas_23
+  - first:
+      213: 8512964145704214466
+    second: venomthorn-spray-atlas_24
+  - first:
+      213: 6875765790310224388
+    second: venomthorn-spray-atlas_25
+  - first:
+      213: 7577705174728093830
+    second: venomthorn-spray-atlas_26
+  - first:
+      213: 1621028599915460029
+    second: venomthorn-spray-atlas_27
+  - first:
+      213: 1444088141206373195
+    second: venomthorn-spray-atlas_28
+  - first:
+      213: -5024883195428507682
+    second: venomthorn-spray-atlas_29
+  - first:
+      213: 6564740986803473910
+    second: venomthorn-spray-atlas_30
+  - first:
+      213: 6590500215267728356
+    second: venomthorn-spray-atlas_31
+  - first:
+      213: 7700531642651951828
+    second: venomthorn-spray-atlas_32
+  - first:
+      213: -5910448466421523560
+    second: venomthorn-spray-atlas_33
+  - first:
+      213: -4879218262298456007
+    second: venomthorn-spray-atlas_34
+  - first:
+      213: -8910011956851509363
+    second: venomthorn-spray-atlas_35
+  - first:
+      213: -2913989682820420740
+    second: venomthorn-spray-atlas_36
+  - first:
+      213: -7559253231309047983
+    second: venomthorn-spray-atlas_37
+  - first:
+      213: -8308021815552915196
+    second: venomthorn-spray-atlas_38
+  - first:
+      213: 171225106776375702
+    second: venomthorn-spray-atlas_39
+  - first:
+      213: -7130350467556419799
+    second: venomthorn-spray-atlas_40
+  - first:
+      213: -2765659765972207326
+    second: venomthorn-spray-atlas_41
+  - first:
+      213: 1927127701495130981
+    second: venomthorn-spray-atlas_42
+  - first:
+      213: -850621230838485877
+    second: venomthorn-spray-atlas_43
+  - first:
+      213: 1642499919325418574
+    second: venomthorn-spray-atlas_44
+  - first:
+      213: -3196789474203449360
+    second: venomthorn-spray-atlas_45
+  - first:
+      213: -8266733918386095744
+    second: venomthorn-spray-atlas_46
+  - first:
+      213: -7864233674326366928
+    second: venomthorn-spray-atlas_47
+  - first:
+      213: -6112688318230118467
+    second: venomthorn-spray-atlas_48
+  - first:
+      213: -794649269785055961
+    second: venomthorn-spray-atlas_49
+  - first:
+      213: 3430725922009111694
+    second: venomthorn-spray-atlas_50
+  - first:
+      213: -6248169814368660232
+    second: venomthorn-spray-atlas_51
+  - first:
+      213: 8228401633008367608
+    second: venomthorn-spray-atlas_52
+  - first:
+      213: -1359198478659500042
+    second: venomthorn-spray-atlas_53
+  - first:
+      213: 6987394224675287532
+    second: venomthorn-spray-atlas_54
+  - first:
+      213: -6985112543214881183
+    second: venomthorn-spray-atlas_55
+  - first:
+      213: 951727167594266802
+    second: venomthorn-spray-atlas_56
+  - first:
+      213: -7019814103248035913
+    second: venomthorn-spray-atlas_57
+  - first:
+      213: -2070090770885378387
+    second: venomthorn-spray-atlas_58
+  - first:
+      213: -4342984446762788864
+    second: venomthorn-spray-atlas_59
+  - first:
+      213: 5577727356730739646
+    second: venomthorn-spray-atlas_60
+  - first:
+      213: -6459179407115631817
+    second: venomthorn-spray-atlas_61
+  - first:
+      213: -8415745893872780012
+    second: venomthorn-spray-atlas_62
+  - first:
+      213: -5205188330095502383
+    second: venomthorn-spray-atlas_63
+  - first:
+      213: -8719275641233237099
+    second: venomthorn-spray-atlas_64
+  - first:
+      213: 5715753448769647972
+    second: venomthorn-spray-atlas_65
+  - first:
+      213: -7376788514811785604
+    second: venomthorn-spray-atlas_66
+  - first:
+      213: 4006054192155908742
+    second: venomthorn-spray-atlas_67
+  - first:
+      213: -4250303799094868444
+    second: venomthorn-spray-atlas_68
+  - first:
+      213: -1151325045164329726
+    second: venomthorn-spray-atlas_69
+  - first:
+      213: 2284501051079171644
+    second: venomthorn-spray-atlas_70
+  - first:
+      213: 4544122638203003396
+    second: venomthorn-spray-atlas_71
+  - first:
+      213: 4068329471327116805
+    second: venomthorn-spray-atlas_72
+  - first:
+      213: -1213432080989132874
+    second: venomthorn-spray-atlas_73
+  - first:
+      213: 6369138859847527996
+    second: venomthorn-spray-atlas_74
+  - first:
+      213: 5918094529245339596
+    second: venomthorn-spray-atlas_75
+  - first:
+      213: -1300777255163169507
+    second: venomthorn-spray-atlas_76
+  - first:
+      213: 6219879879851462445
+    second: venomthorn-spray-atlas_77
+  - first:
+      213: 2526358462569915952
+    second: venomthorn-spray-atlas_78
+  - first:
+      213: 5921142732950199041
+    second: venomthorn-spray-atlas_79
+  - first:
+      213: -2778514533027353127
+    second: venomthorn-spray-atlas_80
+  - first:
+      213: -5901407817826796424
+    second: venomthorn-spray-atlas_81
+  - first:
+      213: 6206360355802232659
+    second: venomthorn-spray-atlas_82
+  - first:
+      213: 4297761955240246152
+    second: venomthorn-spray-atlas_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: venomthorn-spray-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1ad39ed3f4455b4ea3b8d1f2c1784ca
+      internalID: 1853780325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b3d6eb2a2f947a408bb3f2b527cc1f4
+      internalID: 1333858203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f09de7c24ceac9045baad1982930daaa
+      internalID: -1204998780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd7f0a302f6e7364aa9f0d0a0cc47242
+      internalID: 2011289607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4995776f2fb9064c968e451734aa7e0
+      internalID: 467665784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 627e0ff88ca7e9b47818a40c25faa4d1
+      internalID: 133349767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5d691f5c5d88d740b461f54abd4057d
+      internalID: 1589396455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 999190076846d544eb28bb7121264c69
+      internalID: -1420893033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ec0088df9dd81f47b77f9a3f3bcd12e
+      internalID: -1247791455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cff2fe660e06e3a4aabeec14a5f45ad2
+      internalID: 225500612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1fb4c114a6c7db4ca2049ca8cac7bcd
+      internalID: -740189991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5372e6d521a95241b8d93759fadb234
+      internalID: -2036246073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0da2ca2f0dac18a4383fc2c8478815c0
+      internalID: 189986835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9047ed920eb6a3045980802d6c3d47dc
+      internalID: -20419598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e5ca3da6cde0fc47bf1a39b78de598e
+      internalID: 824542143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: venomthorn-spray-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5982f6f8cf7dfc742b8ff9f361f0021c
+      internalID: 1770357097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bcf175993e771344ea47e8961632cdec
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      venomthorn-spray-00: 1853780325
+      venomthorn-spray-01: 1333858203
+      venomthorn-spray-02: -1204998780
+      venomthorn-spray-03: 2011289607
+      venomthorn-spray-04: 467665784
+      venomthorn-spray-05: 133349767
+      venomthorn-spray-06: 1589396455
+      venomthorn-spray-07: -1420893033
+      venomthorn-spray-08: -1247791455
+      venomthorn-spray-09: 225500612
+      venomthorn-spray-10: -740189991
+      venomthorn-spray-11: -2036246073
+      venomthorn-spray-12: 189986835
+      venomthorn-spray-13: -20419598
+      venomthorn-spray-14: 824542143
+      venomthorn-spray-15: 1770357097
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

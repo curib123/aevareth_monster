@@ -1,0 +1,15 @@
+{
+  "skill": "Venomthorn Spray",
+  "production_id": "poison-venomthorn-spray",
+  "provenance": "Prepared source artwork inherited when continuing the checkout on 2026-11-15; original PNG bytes retained.",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": {
+    "atlas-source.png": "914ff17b45febbddb97982eee38bae2b075136a48a0a0e3d4349a9ab7a0e11a0",
+    "rune-source.png": "cccc80b9cfd5671202a4ed29e54162e5ad1a95f646cb1c391a5108fe71c0e81c"
+  },
+  "preparation": "python tools/artwork/pipeline-skill.py poison-venomthorn-spray"
+}

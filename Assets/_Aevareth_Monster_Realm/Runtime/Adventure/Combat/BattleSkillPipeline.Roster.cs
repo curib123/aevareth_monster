@@ -49,6 +49,7 @@ namespace Aevareth.Adventure
             "water-torrent-combo",
             "dark-nightclaw-triple",
             "light-prism-lance-salvo",
+            "poison-venomthorn-spray",
         };
     }
 }
