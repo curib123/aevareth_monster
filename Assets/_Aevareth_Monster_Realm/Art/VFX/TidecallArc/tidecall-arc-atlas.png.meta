@@ -1,0 +1,795 @@
+fileFormatVersion: 2
+guid: bf3c6be3474fdc8489dc93e4e92e023f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4826536394145416448
+    second: tidecall-arc-atlas_0
+  - first:
+      213: 587080391098177528
+    second: tidecall-arc-atlas_1
+  - first:
+      213: 8789874749707099630
+    second: tidecall-arc-atlas_2
+  - first:
+      213: -5064012793451537978
+    second: tidecall-arc-atlas_3
+  - first:
+      213: 809282092445986229
+    second: tidecall-arc-atlas_4
+  - first:
+      213: -2364862801754355433
+    second: tidecall-arc-atlas_5
+  - first:
+      213: 5688786044298464564
+    second: tidecall-arc-atlas_6
+  - first:
+      213: 739615063804966740
+    second: tidecall-arc-atlas_7
+  - first:
+      213: -1551468747655886568
+    second: tidecall-arc-atlas_8
+  - first:
+      213: 7658559686641788930
+    second: tidecall-arc-atlas_9
+  - first:
+      213: 5318659027786756500
+    second: tidecall-arc-atlas_10
+  - first:
+      213: -1222719215994758476
+    second: tidecall-arc-atlas_11
+  - first:
+      213: -3742708562518664197
+    second: tidecall-arc-atlas_12
+  - first:
+      213: 2866128391394547011
+    second: tidecall-arc-atlas_13
+  - first:
+      213: 2824644130132196230
+    second: tidecall-arc-atlas_14
+  - first:
+      213: 432779298195390555
+    second: tidecall-arc-atlas_15
+  - first:
+      213: 4415444147324041260
+    second: tidecall-arc-atlas_16
+  - first:
+      213: -9074433680316333361
+    second: tidecall-arc-atlas_17
+  - first:
+      213: 6815120664436279887
+    second: tidecall-arc-atlas_18
+  - first:
+      213: -4625235076901700865
+    second: tidecall-arc-atlas_19
+  - first:
+      213: -8353386762333962090
+    second: tidecall-arc-atlas_20
+  - first:
+      213: -5112070352046960491
+    second: tidecall-arc-atlas_21
+  - first:
+      213: -8863610909638031154
+    second: tidecall-arc-atlas_22
+  - first:
+      213: 5594230351767487116
+    second: tidecall-arc-atlas_23
+  - first:
+      213: 7238284376732217459
+    second: tidecall-arc-atlas_24
+  - first:
+      213: -4610762527405896743
+    second: tidecall-arc-atlas_25
+  - first:
+      213: 6726609900841371007
+    second: tidecall-arc-atlas_26
+  - first:
+      213: 6513008389018151631
+    second: tidecall-arc-atlas_27
+  - first:
+      213: 1590025196148652857
+    second: tidecall-arc-atlas_28
+  - first:
+      213: 6795672712506271946
+    second: tidecall-arc-atlas_29
+  - first:
+      213: -6452079322538727346
+    second: tidecall-arc-atlas_30
+  - first:
+      213: -5861934405886245172
+    second: tidecall-arc-atlas_31
+  - first:
+      213: 1750928268501018958
+    second: tidecall-arc-atlas_32
+  - first:
+      213: -365810042909392538
+    second: tidecall-arc-atlas_33
+  - first:
+      213: -2513284087650486683
+    second: tidecall-arc-atlas_34
+  - first:
+      213: -5009296108560834526
+    second: tidecall-arc-atlas_35
+  - first:
+      213: -5854955270089779389
+    second: tidecall-arc-atlas_36
+  - first:
+      213: 1348692685694550018
+    second: tidecall-arc-atlas_37
+  - first:
+      213: 6919313076082027157
+    second: tidecall-arc-atlas_38
+  - first:
+      213: -8805895170723858629
+    second: tidecall-arc-atlas_39
+  - first:
+      213: 7977357064711129422
+    second: tidecall-arc-atlas_40
+  - first:
+      213: 6634022180033246700
+    second: tidecall-arc-atlas_41
+  - first:
+      213: 5996825627938818816
+    second: tidecall-arc-atlas_42
+  - first:
+      213: 3515282916625634488
+    second: tidecall-arc-atlas_43
+  - first:
+      213: 5103568195379926504
+    second: tidecall-arc-atlas_44
+  - first:
+      213: -8376894103534112231
+    second: tidecall-arc-atlas_45
+  - first:
+      213: -612821996532042193
+    second: tidecall-arc-atlas_46
+  - first:
+      213: -8751094339735546018
+    second: tidecall-arc-atlas_47
+  - first:
+      213: -9066882559740773042
+    second: tidecall-arc-atlas_48
+  - first:
+      213: -225286957269872644
+    second: tidecall-arc-atlas_49
+  - first:
+      213: 4959167082325362582
+    second: tidecall-arc-atlas_50
+  - first:
+      213: -5411059375979528744
+    second: tidecall-arc-atlas_51
+  - first:
+      213: -8796307473111494407
+    second: tidecall-arc-atlas_52
+  - first:
+      213: -7840158008034219922
+    second: tidecall-arc-atlas_53
+  - first:
+      213: -7394257723512230025
+    second: tidecall-arc-atlas_54
+  - first:
+      213: 5500190736342209225
+    second: tidecall-arc-atlas_55
+  - first:
+      213: -2887092728860552320
+    second: tidecall-arc-atlas_56
+  - first:
+      213: 4661455331257529795
+    second: tidecall-arc-atlas_57
+  - first:
+      213: 1827570575611430362
+    second: tidecall-arc-atlas_58
+  - first:
+      213: 4151637356550734303
+    second: tidecall-arc-atlas_59
+  - first:
+      213: 8296951464721481759
+    second: tidecall-arc-atlas_60
+  - first:
+      213: 4154232673783421738
+    second: tidecall-arc-atlas_61
+  - first:
+      213: -3351939682231226735
+    second: tidecall-arc-atlas_62
+  - first:
+      213: -6325238400761851892
+    second: tidecall-arc-atlas_63
+  - first:
+      213: -8919946618487631032
+    second: tidecall-arc-atlas_64
+  - first:
+      213: -1816101336253549371
+    second: tidecall-arc-atlas_65
+  - first:
+      213: 2891400850456581118
+    second: tidecall-arc-atlas_66
+  - first:
+      213: -5149691452781472798
+    second: tidecall-arc-atlas_67
+  - first:
+      213: -9092386901666415250
+    second: tidecall-arc-atlas_68
+  - first:
+      213: 6822448174558819172
+    second: tidecall-arc-atlas_69
+  - first:
+      213: 8745041539300732016
+    second: tidecall-arc-atlas_70
+  - first:
+      213: 7843910629191475225
+    second: tidecall-arc-atlas_71
+  - first:
+      213: 8035876531562070064
+    second: tidecall-arc-atlas_72
+  - first:
+      213: -7536475849125121703
+    second: tidecall-arc-atlas_73
+  - first:
+      213: -7227379506043151042
+    second: tidecall-arc-atlas_74
+  - first:
+      213: -5354238061388593639
+    second: tidecall-arc-atlas_75
+  - first:
+      213: 5327578247767551397
+    second: tidecall-arc-atlas_76
+  - first:
+      213: 3459018128497529378
+    second: tidecall-arc-atlas_77
+  - first:
+      213: -196713391275880894
+    second: tidecall-arc-atlas_78
+  - first:
+      213: -7905093942008625923
+    second: tidecall-arc-atlas_79
+  - first:
+      213: 6572835918882870212
+    second: tidecall-arc-atlas_80
+  - first:
+      213: -6118747007048272529
+    second: tidecall-arc-atlas_81
+  - first:
+      213: -5094300990372021350
+    second: tidecall-arc-atlas_82
+  - first:
+      213: -3516077612194269179
+    second: tidecall-arc-atlas_83
+  - first:
+      213: -734824535866768771
+    second: tidecall-arc-atlas_84
+  - first:
+      213: 2510883573384234536
+    second: tidecall-arc-atlas_85
+  - first:
+      213: 7652754034072947814
+    second: tidecall-arc-atlas_86
+  - first:
+      213: -2219629768667258896
+    second: tidecall-arc-atlas_87
+  - first:
+      213: 3213461643441270653
+    second: tidecall-arc-atlas_88
+  - first:
+      213: 6767347387688579658
+    second: tidecall-arc-atlas_89
+  - first:
+      213: -952359737519500871
+    second: tidecall-arc-atlas_90
+  - first:
+      213: 6189535690750479887
+    second: tidecall-arc-atlas_91
+  - first:
+      213: -6859868730164752081
+    second: tidecall-arc-atlas_92
+  - first:
+      213: 1854329213460860410
+    second: tidecall-arc-atlas_93
+  - first:
+      213: 4218842653361646148
+    second: tidecall-arc-atlas_94
+  - first:
+      213: -63133080552312484
+    second: tidecall-arc-atlas_95
+  - first:
+      213: -16965718316167276
+    second: tidecall-arc-atlas_96
+  - first:
+      213: -3027973107970952843
+    second: tidecall-arc-atlas_97
+  - first:
+      213: 1619279855314399365
+    second: tidecall-arc-atlas_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tidecall-arc-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aad1231ae1487a24c808db4bba841966
+      internalID: -97606741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e2e0c84a5899c04e9e03cc7b164ed8f
+      internalID: 1925903926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c444433bf3acc964cafe6b078e17785f
+      internalID: 1663942855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a1f58f18eb3b60438fdccd7f93b3f9a
+      internalID: 188194431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bde555d631f713f4bb0d95a2a969c0b0
+      internalID: 804256609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc2b9e36c4edb741acc9d7509811a09
+      internalID: -719928213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f085d6dc0e257c947847b9a38b193aa3
+      internalID: 1629626872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9284cffa04443142a7c97d797a7f1d3
+      internalID: -1708968865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e1d86b3def8c94880f67b47913a10c
+      internalID: -1359149339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0e9889a13a3f8479c68e5f9b6f149a
+      internalID: -80502013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9deeca2dfd7855e43ba2dfae697026ad
+      internalID: -1123132741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41492d2e73cf5e94c882679927d50085
+      internalID: 335392557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bfaf1e48fe0c234e898475e6f3dca70
+      internalID: 1215283977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf415fcc6fd84449aa5239baaae00b4
+      internalID: -1592232645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2b8b99af9bbc34aa75dc6ae360f9e2
+      internalID: 313524893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidecall-arc-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58edbb56555019b4db10ea7121a867bf
+      internalID: -614892041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 811c110c71ca29342af44ccbac0568ed
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tidecall-arc-00: -97606741
+      tidecall-arc-01: 1925903926
+      tidecall-arc-02: 1663942855
+      tidecall-arc-03: 188194431
+      tidecall-arc-04: 804256609
+      tidecall-arc-05: -719928213
+      tidecall-arc-06: 1629626872
+      tidecall-arc-07: -1708968865
+      tidecall-arc-08: -1359149339
+      tidecall-arc-09: -80502013
+      tidecall-arc-10: -1123132741
+      tidecall-arc-11: 335392557
+      tidecall-arc-12: 1215283977
+      tidecall-arc-13: -1592232645
+      tidecall-arc-14: 313524893
+      tidecall-arc-15: -614892041
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

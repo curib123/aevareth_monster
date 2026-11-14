@@ -27,6 +27,7 @@ namespace Aevareth.Adventure
             "psychic-mindwave-ripple",
             "grass-rootbind-crush",
             "air-emberwake-gale",
+            "electric-tidecall-arc",
         };
     }
 }

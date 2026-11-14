@@ -1048,3 +1048,15 @@ in their next free slot. Cast duration is 2.2 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Tidecall Arc (Electric, Ranged), 2026-11-14
+
+`electric-tidecall-arc` is the thirty-third production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 100% offence, 20 uses, 1 gameplay hit. It is Electric's fourth skill: moisture is drawn up from the air into a charged water orb, which flies as a bright tide arc of electrified water and snaps onto the target in a single discharge before static droplets fade. Its lab bonus against Soaked cannot trigger yet, because the only Soaked source, Brine Veil, is a condition skill still blocked on the HUD indicator. Only the eight Electric monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Electric monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.1 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/tidecall-arc` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

@@ -24,6 +24,7 @@ MonoBehaviour:
   - grass-root-aegis
   - electric-lightning-strike
   - electric-chainspark-lash
+  - electric-tidecall-arc
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - light-sunpierce-ray
   - water-tidal-hammerfin
   - air-swiftwing-rush
-  - psychic-foresight-palm
   Front: {fileID: 21300000, guid: ec468fbfd00feff4ea1b6a24d2b609e9, type: 3}
   Back: {fileID: 21300000, guid: ec468fbfd00feff4ea1b6a24d2b609e9, type: 3}
   EvolutionFront:

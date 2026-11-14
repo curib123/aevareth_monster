@@ -255,6 +255,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 10d25e3dcc884734cb78154df77cd43c, type: 3}
   - Id: rune_air-emberwake-gale
     Sprite: {fileID: 21300000, guid: be65fe5f5d19f44439a1ac5250e84321, type: 3}
+  - Id: rune_electric-tidecall-arc
+    Sprite: {fileID: 21300000, guid: 88ee80c1b85c60f428c88e0f4fa8b116, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

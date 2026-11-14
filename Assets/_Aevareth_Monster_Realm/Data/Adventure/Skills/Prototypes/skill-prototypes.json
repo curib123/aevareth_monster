@@ -397,7 +397,7 @@
    "name": "Tidecall Arc",
    "element": "Electric",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 100,
    "uses": 20,
@@ -429,7 +429,7 @@
    "animation": "Draws the moisture off a soaked target into a bright arc that snaps back as a single discharge. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. An impact freeze of 0.06 s only when the bonus actually triggers. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: sharp crackle and hum. A short combo accent plays only when its bonus triggers.",
-   "placeholder": "Developer placeholder only: the shared Electric ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill electric-tidecall-arc (Ranged, Electric) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-electric-chainspark-lash",

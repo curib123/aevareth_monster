@@ -2512,6 +2512,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "electric-tidecall-arc",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-tidecall-arc-charge.wav",
+     "beats": [
+      {
+       "name": "Moisture drawn upward begins",
+       "normalized": 0.02,
+       "seconds": 0.042
+      },
+      {
+       "name": "Moisture drawn upward peaks",
+       "normalized": 0.23,
+       "seconds": 0.483
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-tidecall-arc-release.wav",
+     "beats": [
+      {
+       "name": "Bright tide arc",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-tidecall-arc-impact.wav",
+     "beats": [
+      {
+       "name": "Single snapback discharge",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-tidecall-arc-block.wav",
+     "beats": [
+      {
+       "name": "shield catches tidecall arc",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-tidecall-arc-recovery.wav",
+     "beats": [
+      {
+       "name": "Static droplets fade",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
