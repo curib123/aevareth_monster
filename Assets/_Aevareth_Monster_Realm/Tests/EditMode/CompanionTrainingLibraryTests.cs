@@ -72,7 +72,8 @@ namespace Aevareth.Tests.EditMode
             search.text = "a skill that does not exist";
             Button("TrainingResetFilters").onClick.Invoke();
             Assert.That(search.text, Is.Empty);
-            Assert.That(VisibleSkills().Length, Is.EqualTo(BattleSkills.All.Count));
+            // The library lists the monster's learnable progression, capped at SkillLearning.MaximumAutomaticSkills slots.
+            Assert.That(VisibleSkills().Length, Is.EqualTo(Math.Min(BattleSkills.All.Count, SkillLearning.MaximumAutomaticSkills)));
             Assert.That(Button("TrainSkill_" + BattleSkills.All[0].Id), Is.SameAs(retainedRow));
             Assert.That(Button("TrainingClearSearch").interactable, Is.False);
             Assert.That(Text("TrainingSearchEmpty").gameObject.activeInHierarchy, Is.False);

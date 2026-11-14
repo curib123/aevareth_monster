@@ -16,6 +16,7 @@ namespace Aevareth.Adventure
             "air-swiftwing-rush",
             "psychic-foresight-palm",
             "fire-flarecaster-salvo",
+            "light-radiant-lance-charge",
         };
     }
 }

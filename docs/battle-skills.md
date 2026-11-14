@@ -916,3 +916,15 @@ in their next free slot. Cast duration is 2.4 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Radiant Lance Charge (Light, Direct), 2026-11-14
+
+`light-radiant-lance-charge` is the twenty-second production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 170% offence, 12 uses, 1 gameplay hit. It is Light's second skill and the first transformation Direct: the caster glows, cross-fades into a lance of light (never both fully visible), streaks along the depth lane, breaks the target's shield and punches through in a spray of light shards, then re-forms at its exact anchor with its opacity restored. It has 12 uses, as designed in the lab. Every learnset was full, so by the elemental rule only the eight Light monsters learn it, each giving up its last other-element skill. The generic PlayMode fixture now uses a monster of the skill's own element when Bramblekin cannot learn it, the library test caps at 21 learnable slots, and the standard Direct-uses check exempts promoted pipeline skills, which keep their lab uses.
+By the elemental learnsets, the eight Light monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.0 s with release, contact and recovery markers 0.26, 0.56 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/radiant-lance-charge` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

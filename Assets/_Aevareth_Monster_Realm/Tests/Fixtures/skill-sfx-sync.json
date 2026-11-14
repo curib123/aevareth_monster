@@ -1732,6 +1732,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "light-radiant-lance-charge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-radiant-lance-charge-charge.wav",
+     "beats": [
+      {
+       "name": "Caster glows begins",
+       "normalized": 0.03,
+       "seconds": 0.06
+      },
+      {
+       "name": "Caster glows peaks",
+       "normalized": 0.2025,
+       "seconds": 0.405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-radiant-lance-charge-release.wav",
+     "beats": [
+      {
+       "name": "Lance of light streak",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-radiant-lance-charge-impact.wav",
+     "beats": [
+      {
+       "name": "Guard-piercing burst",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-radiant-lance-charge-block.wav",
+     "beats": [
+      {
+       "name": "shield catches radiant lance charge",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-radiant-lance-charge-recovery.wav",
+     "beats": [
+      {
+       "name": "Light dust ring",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

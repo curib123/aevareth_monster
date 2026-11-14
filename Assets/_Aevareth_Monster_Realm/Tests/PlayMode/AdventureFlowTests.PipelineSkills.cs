@@ -20,17 +20,21 @@ namespace Aevareth.Tests.PlayMode
         private static IEnumerable<string> PromotedPipelineAttacks() =>
             BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id)?.DealsDamage == true);
 
-        // The fixture monster learns the skill at its progression slot (index x 5); using that level, as the Venom Rupture
-        // check does, keeps the wild opponent alive through the cast, so no victory motion runs on the measured clock.
-        private static int LearnLevel(BattleSkill skill)
+        // The fixture is Bramblekin when it can learn the skill, otherwise the first monster of the skill's own element (elemental
+        // learnsets give every skill to its own element). It casts at the learn level, as the Venom Rupture check does, which keeps
+        // the wild opponent alive through the cast, so no victory motion runs on the measured clock.
+        private static (string monster, int level) Fixture(BattleSkill skill)
         {
 #if UNITY_EDITOR
-            var monster = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/bramblekin.asset");
-            int level = SkillLearning.UnlockLevel(monster, skill);
-            Assert.That(level, Is.GreaterThan(0), skill.Id + " is learnable by the fixture monster.");
-            return Math.Max(60, level);
+            const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
+            var monsters = UnityEditor.AssetDatabase.FindAssets("t:MonsterDefinition", new[] { folder })
+                .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(m => m != null).OrderBy(m => m.Id, StringComparer.Ordinal).ToArray();
+            var monster = monsters.FirstOrDefault(m => m.Id == "bramblekin" && SkillLearning.UnlockLevel(m, skill) > 0) ??
+                monsters.First(m => m.Element == skill.Element && SkillLearning.UnlockLevel(m, skill) > 0);
+            return (monster.Id, Math.Max(60, SkillLearning.UnlockLevel(monster, skill)));
 #else
-            return MonsterGrowth.MaxLevel;
+            return ("bramblekin", MonsterGrowth.MaxLevel);
 #endif
         }
 
@@ -38,7 +42,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator PromotedPipelineAttackCastsOnceAtContactAndRestores([ValueSource(nameof(PromotedPipelineAttacks))] string id)
         {
             var skill = BattleSkills.Find(id);
-            yield return NewSkillCastsOnceAtContact(id, skill.MaxUses, skill.Kind == SkillKind.Direct, level: LearnLevel(skill));
+            var fixture = Fixture(skill);
+            yield return NewSkillCastsOnceAtContact(id, skill.MaxUses, skill.Kind == SkillKind.Direct, level: fixture.level, monsterId: fixture.monster);
         }
 
         [UnityTest]
@@ -54,7 +59,8 @@ namespace Aevareth.Tests.PlayMode
                 PlayerPrefs.SetInt(key, 1);
                 AevarethUiPreferences.ReducedMotion = true;
                 // Reduced motion keeps every pose still, so no skill travels here (Direct travel is checked by the test above).
-                yield return NewSkillCastsOnceAtContact(id, skill.MaxUses, false, true, LearnLevel(skill));
+                var fixture = Fixture(skill);
+                yield return NewSkillCastsOnceAtContact(id, skill.MaxUses, false, true, fixture.level, fixture.monster);
             }
             finally
             {

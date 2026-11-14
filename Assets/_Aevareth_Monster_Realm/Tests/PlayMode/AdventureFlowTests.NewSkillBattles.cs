@@ -28,9 +28,10 @@ namespace Aevareth.Tests.PlayMode
         /// hit (hp and uses change only from the contact marker on), the enemy does not move before it, and the caster's
         /// position, scale, rotation and opacity are exactly restored afterwards.
         /// </summary>
-        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 60)
+        private IEnumerator NewSkillCastsOnceAtContact(string id, int maximumUses, bool travels, bool reducedMotion = false, int level = 60,
+            string monsterId = "bramblekin")
         {
-            yield return OpenAuthoredSkillBattle("bramblekin", id, level);
+            yield return OpenAuthoredSkillBattle(monsterId, id, level);
             var screen = CurrentBattleScreen(); var battle = screen.State;
             int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);
             Assert.That(battle.Skills[slot].MaxUses, Is.EqualTo(maximumUses));
