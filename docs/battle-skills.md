@@ -1187,3 +1187,14 @@ opposing monster takes damage. By the elemental learnsets the eight Light monste
 Readability note: the ivory-gold halo is pale against bright meadow arenas.
 Cast duration is 2.2 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/dawnbreak-halo` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Miasma Bloom (Poison, Ranged Area), 2026-11-14
+
+`poison-miasma-bloom` is the forty-fifth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the ninth Area delivery: 105% offence, 12 uses, 1 gameplay hit, and it
+consumes the target's Poison for 12% more power per charge (up to three). Spore pods swell beside the caster; a green
+miasma cloud drifts toward the target, wraps it and blooms into toxic flowers in one burst (one gameplay hit), then thins
+into wisps of vapour. Only the opposing monster takes damage. By the elemental learnsets the eight Poison monsters learn it
+right after their opening moves.
+Readability note: the lime miasma is low-contrast on leafy green targets in green fields, like Nettle Lash; it may merit Inspector tuning.
+Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/miasma-bloom` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

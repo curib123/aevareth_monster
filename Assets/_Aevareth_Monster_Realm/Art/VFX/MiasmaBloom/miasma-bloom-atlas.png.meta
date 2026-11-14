@@ -1,0 +1,697 @@
+fileFormatVersion: 2
+guid: 721070f62ef6c2241a34f4491dc4416d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5052329032172052887
+    second: miasma-bloom-atlas_0
+  - first:
+      213: -5063585130028873996
+    second: miasma-bloom-atlas_1
+  - first:
+      213: 1859077649486944364
+    second: miasma-bloom-atlas_2
+  - first:
+      213: 7103369302183086945
+    second: miasma-bloom-atlas_3
+  - first:
+      213: -2983441631052123860
+    second: miasma-bloom-atlas_4
+  - first:
+      213: -418907440942188279
+    second: miasma-bloom-atlas_5
+  - first:
+      213: -4843738346622555411
+    second: miasma-bloom-atlas_6
+  - first:
+      213: 3172916597943964665
+    second: miasma-bloom-atlas_7
+  - first:
+      213: -5185511635574838728
+    second: miasma-bloom-atlas_8
+  - first:
+      213: 490388969962810688
+    second: miasma-bloom-atlas_9
+  - first:
+      213: 3556418330793331175
+    second: miasma-bloom-atlas_10
+  - first:
+      213: -7290176932528724320
+    second: miasma-bloom-atlas_11
+  - first:
+      213: 4351614311501090729
+    second: miasma-bloom-atlas_12
+  - first:
+      213: -7090144007886892877
+    second: miasma-bloom-atlas_13
+  - first:
+      213: 199275930982915379
+    second: miasma-bloom-atlas_14
+  - first:
+      213: -5224118353049927076
+    second: miasma-bloom-atlas_15
+  - first:
+      213: -7293002340995262533
+    second: miasma-bloom-atlas_16
+  - first:
+      213: 3651777998184894376
+    second: miasma-bloom-atlas_17
+  - first:
+      213: 4273603411383500684
+    second: miasma-bloom-atlas_18
+  - first:
+      213: 8316186276553510855
+    second: miasma-bloom-atlas_19
+  - first:
+      213: -875060507302707690
+    second: miasma-bloom-atlas_20
+  - first:
+      213: 7341824868359005228
+    second: miasma-bloom-atlas_21
+  - first:
+      213: -3562445087392263533
+    second: miasma-bloom-atlas_22
+  - first:
+      213: 8589943704320951816
+    second: miasma-bloom-atlas_23
+  - first:
+      213: 4152735638108697566
+    second: miasma-bloom-atlas_24
+  - first:
+      213: -7468787773668045553
+    second: miasma-bloom-atlas_25
+  - first:
+      213: -1196596641900007418
+    second: miasma-bloom-atlas_26
+  - first:
+      213: 354383191497402795
+    second: miasma-bloom-atlas_27
+  - first:
+      213: -1479574706441201376
+    second: miasma-bloom-atlas_28
+  - first:
+      213: 4341916439037981202
+    second: miasma-bloom-atlas_29
+  - first:
+      213: 1645545065090010759
+    second: miasma-bloom-atlas_30
+  - first:
+      213: 2938952334825688738
+    second: miasma-bloom-atlas_31
+  - first:
+      213: -6971355859440347386
+    second: miasma-bloom-atlas_32
+  - first:
+      213: 5433261990740159730
+    second: miasma-bloom-atlas_33
+  - first:
+      213: -3723614112263001552
+    second: miasma-bloom-atlas_34
+  - first:
+      213: 5343447331455958948
+    second: miasma-bloom-atlas_35
+  - first:
+      213: -4660372019162138771
+    second: miasma-bloom-atlas_36
+  - first:
+      213: -3945850383535616831
+    second: miasma-bloom-atlas_37
+  - first:
+      213: 1310223509486089621
+    second: miasma-bloom-atlas_38
+  - first:
+      213: -4035934632371072627
+    second: miasma-bloom-atlas_39
+  - first:
+      213: -261951476445364965
+    second: miasma-bloom-atlas_40
+  - first:
+      213: -3264072273747426157
+    second: miasma-bloom-atlas_41
+  - first:
+      213: -7557087314558409062
+    second: miasma-bloom-atlas_42
+  - first:
+      213: -5951745389009170609
+    second: miasma-bloom-atlas_43
+  - first:
+      213: 7115506941461192599
+    second: miasma-bloom-atlas_44
+  - first:
+      213: 1537276458095333547
+    second: miasma-bloom-atlas_45
+  - first:
+      213: -6558096877143906809
+    second: miasma-bloom-atlas_46
+  - first:
+      213: 4429714139801756491
+    second: miasma-bloom-atlas_47
+  - first:
+      213: 6353768473879657906
+    second: miasma-bloom-atlas_48
+  - first:
+      213: 2910982220128405242
+    second: miasma-bloom-atlas_49
+  - first:
+      213: -1942318709898123513
+    second: miasma-bloom-atlas_50
+  - first:
+      213: -4512375636016841216
+    second: miasma-bloom-atlas_51
+  - first:
+      213: -8679962324114364419
+    second: miasma-bloom-atlas_52
+  - first:
+      213: 3328365525490261726
+    second: miasma-bloom-atlas_53
+  - first:
+      213: -3509195853591462854
+    second: miasma-bloom-atlas_54
+  - first:
+      213: -1051662516654191026
+    second: miasma-bloom-atlas_55
+  - first:
+      213: 5913682896285917180
+    second: miasma-bloom-atlas_56
+  - first:
+      213: -9000735480014355345
+    second: miasma-bloom-atlas_57
+  - first:
+      213: -4157968838012055559
+    second: miasma-bloom-atlas_58
+  - first:
+      213: -562480965364860232
+    second: miasma-bloom-atlas_59
+  - first:
+      213: -6789457057754806092
+    second: miasma-bloom-atlas_60
+  - first:
+      213: 8311340822996346596
+    second: miasma-bloom-atlas_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: miasma-bloom-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e23a8ed565226a4e866a0e5e53e5b16
+      internalID: -99249723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36230bd1ea2f8b74c8876be4f640b0c5
+      internalID: -1098842454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be1993b78193ad847a52ebae49c30078
+      internalID: -2068016728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70209d456c1f7bc41a4645221e82a044
+      internalID: 1513514393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19106ff532ec9414692963b7e1f38ed2
+      internalID: 1216788654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d839bfb5aa598439cfb6820e44a8cd
+      internalID: -653364983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d53285314271694989bfef61f3e9481
+      internalID: 1473104479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8450645480b1304da9e09cd926a9661
+      internalID: -1607273961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e29fbebcb66656489547082ba68e6c4
+      internalID: 1503566479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10361e37b11b6f8469f72709e7d00785
+      internalID: -109274346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7da3f84cee59174b9865aaea3b8c7f1
+      internalID: 1918246610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 569659ee243c91f48ace25774ccfbfa3
+      internalID: -912842329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3811e1bea755fc4794365bb559addb6
+      internalID: -2131172925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3268ae88de0fa714eb3a046c7bad7b6f
+      internalID: 1787464155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dfd10bf6c4fb62468fefdebef4689e1
+      internalID: 1872474939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miasma-bloom-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 160f6546c068f314397d4935102c93de
+      internalID: 505599207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f10dc6600af2be24ea9a3b93a176a600
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      miasma-bloom-00: -99249723
+      miasma-bloom-01: -1098842454
+      miasma-bloom-02: -2068016728
+      miasma-bloom-03: 1513514393
+      miasma-bloom-04: 1216788654
+      miasma-bloom-05: -653364983
+      miasma-bloom-06: 1473104479
+      miasma-bloom-07: -1607273961
+      miasma-bloom-08: 1503566479
+      miasma-bloom-09: -109274346
+      miasma-bloom-10: 1918246610
+      miasma-bloom-11: -912842329
+      miasma-bloom-12: -2131172925
+      miasma-bloom-13: 1787464155
+      miasma-bloom-14: 1872474939
+      miasma-bloom-15: 505599207
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

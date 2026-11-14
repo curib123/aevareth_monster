@@ -26,6 +26,7 @@ MonoBehaviour:
   - poison-venom-rupture
   - poison-toxic-spore-rain
   - poison-nettle-lash
+  - poison-miasma-bloom
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - water-tidal-hammerfin
-  - air-swiftwing-rush
   Front: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
   Back: {fileID: 5554498967226230274, guid: 12d447eb1f193a4499aceb949112fbb5, type: 3}
   EvolutionFront:

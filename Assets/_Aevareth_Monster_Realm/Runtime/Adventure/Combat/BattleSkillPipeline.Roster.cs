@@ -39,6 +39,7 @@ namespace Aevareth.Adventure
             "water-tidebloom-surge",
             "dark-eclipse-shroud",
             "light-dawnbreak-halo",
+            "poison-miasma-bloom",
         };
     }
 }

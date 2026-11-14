@@ -3292,6 +3292,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "poison-miasma-bloom",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-miasma-bloom-charge.wav",
+     "beats": [
+      {
+       "name": "Spore sacs swell begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Spore sacs swell peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-miasma-bloom-release.wav",
+     "beats": [
+      {
+       "name": "Miasma cloud drifts",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-miasma-bloom-impact.wav",
+     "beats": [
+      {
+       "name": "Bloom closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-miasma-bloom-block.wav",
+     "beats": [
+      {
+       "name": "shield catches miasma bloom",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-miasma-bloom-recovery.wav",
+     "beats": [
+      {
+       "name": "Cloud thins away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
