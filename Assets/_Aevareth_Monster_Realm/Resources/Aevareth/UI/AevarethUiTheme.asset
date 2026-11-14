@@ -251,6 +251,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 5086e429df6b1e6498aeb6857dc26657, type: 3}
   - Id: rune_psychic-mindwave-ripple
     Sprite: {fileID: 21300000, guid: 99526d73ed62b98429bd0ed138cd909e, type: 3}
+  - Id: rune_grass-rootbind-crush
+    Sprite: {fileID: 21300000, guid: 10d25e3dcc884734cb78154df77cd43c, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

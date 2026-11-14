@@ -2382,6 +2382,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-rootbind-crush",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootbind-crush-charge.wav",
+     "beats": [
+      {
+       "name": "Ground shivers begins",
+       "normalized": 0.03,
+       "seconds": 0.066
+      },
+      {
+       "name": "Ground shivers peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4455
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootbind-crush-release.wav",
+     "beats": [
+      {
+       "name": "Racing dirt ridge",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootbind-crush-impact.wav",
+     "beats": [
+      {
+       "name": "Erupting root headbutt",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootbind-crush-block.wav",
+     "beats": [
+      {
+       "name": "shield catches rootbind crush",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootbind-crush-recovery.wav",
+     "beats": [
+      {
+       "name": "Ridge runs home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, DIRECT Land skill "ROOTBIND CRUSH". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette moss green, bark brown, amber sap and stone grey; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Ground shivers": frame 1 a few pebbles and dust specks trembling on a thin crack line; frame 2 the crack widening with small dust puffs; frame 3 the ground bulging into a low mound with root tips; frame 4 a churning earth mound with roots poking out, open space above it, leaning RIGHT.
+
+Row 2, frames 5-8 "Racing dirt ridge": a racing ridge of churned earth and stones moving RIGHT along the ground, dust trailing LEFT, root tips flicking from the ridge; not a projectile; each frame varies the dust and stones.
+
+Row 3, frames 9-12 "Erupting root headbutt": frame 9 the ground erupting upward at the centre in a burst of soil and stones; frame 10 thick roots whipping up and coiling around an open centre; frame 11 roots tightening with flying dirt clods; frame 12 roots loosening and soil falling.
+
+Row 4, frames 13-16 "Ridge runs home": frame 13 the ridge sinking and running LEFT back home with dust; frame 14 a smaller ridge; frame 15 a dust ring and two pebbles; frame 16 almost empty: three faint dust specks.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

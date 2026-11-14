@@ -111,6 +111,42 @@ DIRECTION = {
         'frame 9 the first ring strikes the centre with a soft violet pulse; frame 10 the second ring pulse; frame 11 the third ring pulse and prismatic shards; frame 12 fading pulses',
         'frame 13 a smoothing distortion ripple; frame 14 fainter ripples; frame 15 a thin arc; frame 16 almost empty: two pearl motes'],
         'three concentric violet thought rings rippling outward from a pearl core'),
+    'grass-rootbind-crush': ([
+        'frame 1 a few pebbles and dust specks trembling on a thin crack line; frame 2 the crack widening with small dust puffs; frame 3 the ground bulging into a low mound with root tips; frame 4 a churning earth mound with roots poking out, open space above it, leaning RIGHT',
+        'a racing ridge of churned earth and stones moving RIGHT along the ground, dust trailing LEFT, root tips flicking from the ridge; not a projectile; each frame varies the dust and stones',
+        'frame 9 the ground erupting upward at the centre in a burst of soil and stones; frame 10 thick roots whipping up and coiling around an open centre; frame 11 roots tightening with flying dirt clods; frame 12 roots loosening and soil falling',
+        'frame 13 the ridge sinking and running LEFT back home with dust; frame 14 a smaller ridge; frame 15 a dust ring and two pebbles; frame 16 almost empty: three faint dust specks'],
+        'a ridge of cracked earth bursting upward into thick coiling roots'),
+    'air-emberwake-gale': ([
+        'frame 1 a small swirl of pale wind; frame 2 a spinning funnel of wind; frame 3 a tight cyclone with a few orange ember flecks caught in it; frame 4 a compact roaring cyclone leaning RIGHT',
+        'a tight spinning cyclone travelling RIGHT, cyan-white wind bands with a few ember flecks, a short wind trail to the LEFT; each frame varies the spin bands',
+        'frame 9 the cyclone swallowing the centre with a sharp gust burst; frame 10 a bright updraft column erupting upward with swirling wind and embers; frame 11 the updraft at full height; frame 12 the updraft thinning',
+        'frame 13 the updraft dispersing into curling wind ribbons; frame 14 thinner ribbons; frame 15 two faint curls and an ember; frame 16 almost empty: two wisps'],
+        'a tight cyclone erupting into a bright updraft that lifts a few embers'),
+    'electric-tidecall-arc': ([
+        'frame 1 a few tiny water droplets rising; frame 2 droplets lifting with a faint yellow static between them; frame 3 droplets gathering into a glowing charged sphere of water; frame 4 a bright charged water orb crackling with yellow sparks, ready to arc RIGHT',
+        'a bright arcing bolt of electrified water curving RIGHT in a smooth tide arc, yellow lightning wrapped around a blue water stream; each frame varies the arc curve and sparks',
+        'frame 9 the arc snapping onto the centre with a single sharp discharge flash; frame 10 a branching discharge with splashing charged droplets; frame 11 sparks and droplets bursting outward; frame 12 fading sparks',
+        'frame 13 static droplets falling with tiny sparks; frame 14 fewer droplets; frame 15 two droplets and a spark; frame 16 almost empty: three faint sparks'],
+        'a bolt of electrified water arcing in a tide-shaped curve into a sharp discharge'),
+    'electric-voltstride-knee': ([
+        'frame 1 a small yellow spark ring on the ground; frame 2 a spinning coil of electricity around an open centre at ground level; frame 3 a brighter coil with branching sparks; frame 4 a fully spun-up electric coil crackling, leaning RIGHT',
+        'a zigzag path of bright lightning footsteps and stroboscopic speed streaks heading RIGHT along the ground; not a projectile; each frame shows the zigzag further along',
+        'frame 9 a rising knee-strike burst of lightning at the centre, a bright white-yellow core; frame 10 branching arcs discharging outward and up; frame 11 sparks scattering right; frame 12 fading arcs',
+        'frame 13 arcs running along the ground back LEFT; frame 14 thinner ground arcs; frame 15 two faint sparks; frame 16 almost empty: two static flecks'],
+        'a lightning zigzag path ending in a rising burst of discharge'),
+    'fire-pyreclaw-swipe': ([
+        'frame 1 two small flame tips around an open centre; frame 2 three curved claw-shaped flames; frame 3 blazing claw flames arching; frame 4 bright igniting claw flames poised, leaning RIGHT',
+        'a low streak of flame ribbons dashing RIGHT close to the ground, three claw-shaped flame tips leading, embers trailing LEFT; not a projectile',
+        'frame 9 a first diagonal claw rake of flame across the centre; frame 10 a second rake crossing it to form a burning X, brighter; frame 11 the X glowing as a scorch with embers; frame 12 the scorch cooling to dark ember lines',
+        'frame 13 the scorch cooling to ash with a few embers; frame 14 ash flakes drifting; frame 15 two flakes and an ember; frame 16 almost empty: three faint embers'],
+        'three flaming claw marks crossing into a burning X'),
+    'poison-nettle-lash': ([
+        'frame 1 a curled green tendril tip; frame 2 two stinging nettle tendrils uncoiling with tiny barbs; frame 3 three tendrils unfurling with venom beads; frame 4 three lashing nettle tendrils poised, leaning RIGHT',
+        'a low hunched sprint trail: green nettle tendrils streaming LEFT behind an open centre moving RIGHT, small venom droplets; not a projectile; each frame varies the tendril sway',
+        'frame 9 the first whipping tendril lash across the centre with a venom speck; frame 10 a second crossing lash; frame 11 a third lash with a small acid splash; frame 12 venom flecks scattering',
+        'frame 13 venom flecks sizzling with tiny plum smoke; frame 14 fewer flecks; frame 15 two flecks; frame 16 almost empty: three faint lime motes'],
+        'three barbed stinging nettle tendrils whipping across a drop of venom'),
 }
 
 

@@ -25,6 +25,7 @@ namespace Aevareth.Adventure
             "grass-thornspire-barrage",
             "dark-wraithstep-slash",
             "psychic-mindwave-ripple",
+            "grass-rootbind-crush",
         };
     }
 }

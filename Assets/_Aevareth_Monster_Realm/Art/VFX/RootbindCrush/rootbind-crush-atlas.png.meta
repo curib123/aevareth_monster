@@ -1,0 +1,690 @@
+fileFormatVersion: 2
+guid: 72dba46a81342e246b8454a6e6f364b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1443183939784889638
+    second: rootbind-crush-atlas_0
+  - first:
+      213: 6995010871500441832
+    second: rootbind-crush-atlas_1
+  - first:
+      213: -2517292784450273108
+    second: rootbind-crush-atlas_2
+  - first:
+      213: -6442634248820349573
+    second: rootbind-crush-atlas_3
+  - first:
+      213: -2829735128191586957
+    second: rootbind-crush-atlas_4
+  - first:
+      213: 2443989147579047561
+    second: rootbind-crush-atlas_5
+  - first:
+      213: -7526335792377901314
+    second: rootbind-crush-atlas_6
+  - first:
+      213: 3787253399229105044
+    second: rootbind-crush-atlas_7
+  - first:
+      213: 601760482962357142
+    second: rootbind-crush-atlas_8
+  - first:
+      213: -2501850047245231792
+    second: rootbind-crush-atlas_9
+  - first:
+      213: 612650278750636419
+    second: rootbind-crush-atlas_10
+  - first:
+      213: -492126141100101221
+    second: rootbind-crush-atlas_11
+  - first:
+      213: -8696597473369443924
+    second: rootbind-crush-atlas_12
+  - first:
+      213: -5868780105391300375
+    second: rootbind-crush-atlas_13
+  - first:
+      213: 4153754134480232783
+    second: rootbind-crush-atlas_14
+  - first:
+      213: 3136642589171551205
+    second: rootbind-crush-atlas_15
+  - first:
+      213: 1128300293083334391
+    second: rootbind-crush-atlas_16
+  - first:
+      213: -4348593164489498589
+    second: rootbind-crush-atlas_17
+  - first:
+      213: 5296451774726255231
+    second: rootbind-crush-atlas_18
+  - first:
+      213: 490777953572508077
+    second: rootbind-crush-atlas_19
+  - first:
+      213: -3398255720105593177
+    second: rootbind-crush-atlas_20
+  - first:
+      213: -580986527490314163
+    second: rootbind-crush-atlas_21
+  - first:
+      213: 8551845707318356376
+    second: rootbind-crush-atlas_22
+  - first:
+      213: 3732308788847217111
+    second: rootbind-crush-atlas_23
+  - first:
+      213: -2791809336395469179
+    second: rootbind-crush-atlas_24
+  - first:
+      213: -2457969092344030312
+    second: rootbind-crush-atlas_25
+  - first:
+      213: 3170456702467141900
+    second: rootbind-crush-atlas_26
+  - first:
+      213: -5697491010201339266
+    second: rootbind-crush-atlas_27
+  - first:
+      213: -4465356685673064606
+    second: rootbind-crush-atlas_28
+  - first:
+      213: 4446510419200374688
+    second: rootbind-crush-atlas_29
+  - first:
+      213: 209653454855494642
+    second: rootbind-crush-atlas_30
+  - first:
+      213: 2132962493502112276
+    second: rootbind-crush-atlas_31
+  - first:
+      213: 2241608470115454726
+    second: rootbind-crush-atlas_32
+  - first:
+      213: 1307017230731390719
+    second: rootbind-crush-atlas_33
+  - first:
+      213: -8944428277835924659
+    second: rootbind-crush-atlas_34
+  - first:
+      213: -6981329644391635328
+    second: rootbind-crush-atlas_35
+  - first:
+      213: -1329641627485438584
+    second: rootbind-crush-atlas_36
+  - first:
+      213: 2707302482204256919
+    second: rootbind-crush-atlas_37
+  - first:
+      213: 1407485996591901491
+    second: rootbind-crush-atlas_38
+  - first:
+      213: 6926359703750682791
+    second: rootbind-crush-atlas_39
+  - first:
+      213: 5430695348302354990
+    second: rootbind-crush-atlas_40
+  - first:
+      213: -1984636015818495889
+    second: rootbind-crush-atlas_41
+  - first:
+      213: 4909278626708331855
+    second: rootbind-crush-atlas_42
+  - first:
+      213: 8315098093099638184
+    second: rootbind-crush-atlas_43
+  - first:
+      213: -3498953745615731278
+    second: rootbind-crush-atlas_44
+  - first:
+      213: 117169775168968866
+    second: rootbind-crush-atlas_45
+  - first:
+      213: -7981276213305563446
+    second: rootbind-crush-atlas_46
+  - first:
+      213: 4848344549484510041
+    second: rootbind-crush-atlas_47
+  - first:
+      213: 138032268609014909
+    second: rootbind-crush-atlas_48
+  - first:
+      213: -5837481867984689582
+    second: rootbind-crush-atlas_49
+  - first:
+      213: 2649909942836281074
+    second: rootbind-crush-atlas_50
+  - first:
+      213: -3478689658949437939
+    second: rootbind-crush-atlas_51
+  - first:
+      213: 693009557614953037
+    second: rootbind-crush-atlas_52
+  - first:
+      213: -1907771258727164931
+    second: rootbind-crush-atlas_53
+  - first:
+      213: -2740328203588473575
+    second: rootbind-crush-atlas_54
+  - first:
+      213: -4673356729285414754
+    second: rootbind-crush-atlas_55
+  - first:
+      213: -8070224618459385460
+    second: rootbind-crush-atlas_56
+  - first:
+      213: 358956956758765088
+    second: rootbind-crush-atlas_57
+  - first:
+      213: 8793698975618737118
+    second: rootbind-crush-atlas_58
+  - first:
+      213: 6832167135896138183
+    second: rootbind-crush-atlas_59
+  - first:
+      213: -6178835527252198633
+    second: rootbind-crush-atlas_60
+  - first:
+      213: -8970515959837731900
+    second: rootbind-crush-atlas_61
+  - first:
+      213: 6795743765720280997
+    second: rootbind-crush-atlas_62
+  - first:
+      213: 6956663985744145189
+    second: rootbind-crush-atlas_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rootbind-crush-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1747c8ab8d6c534fa761843691a2688
+      internalID: 699230269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f7422bf8c127c14e8b26184beb5cd55
+      internalID: -2063135848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 959f24f69b023cc458863c511170a4cc
+      internalID: 824984804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01ff3daf27110d84d8cefb4b2ad2a4d4
+      internalID: 1160275305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a96ac38768862243a5efa3ceb7b0ef1
+      internalID: 1048532414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e315d86247dfa9d40959c9c649fd3fee
+      internalID: -137372186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd394ebc41c028e498f9d70363ce1a54
+      internalID: 1145085611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15f2d51bf9a2fd44a2accc52bbca5bb
+      internalID: -739473039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25ce5fd45312722419226b72a6e75733
+      internalID: -2053613584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa5a57805791c5f4fba6f964246f3c38
+      internalID: 397074054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b07e8dcad5e90c4895fb41083a57d96
+      internalID: 1679676836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45efb5f38b0d8ab468ea11ca9fdfd899
+      internalID: -1330782405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbe2bc38d72ce4e43ba5f513d46e00a8
+      internalID: 1761491416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a289e17445b87df45beac59d6cc356ea
+      internalID: 340522633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 170a6ff16d70d1c43a7805c0d9a46517
+      internalID: 1112209857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootbind-crush-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adb82206ca66f49489c95157ea3a2934
+      internalID: -1331561848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: de837a9f375859046ba455453a0b1bb2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rootbind-crush-00: 699230269
+      rootbind-crush-01: -2063135848
+      rootbind-crush-02: 824984804
+      rootbind-crush-03: 1160275305
+      rootbind-crush-04: 1048532414
+      rootbind-crush-05: -137372186
+      rootbind-crush-06: 1145085611
+      rootbind-crush-07: -739473039
+      rootbind-crush-08: -2053613584
+      rootbind-crush-09: 397074054
+      rootbind-crush-10: 1679676836
+      rootbind-crush-11: -1330782405
+      rootbind-crush-12: 1761491416
+      rootbind-crush-13: 340522633
+      rootbind-crush-14: 1112209857
+      rootbind-crush-15: -1331561848
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
