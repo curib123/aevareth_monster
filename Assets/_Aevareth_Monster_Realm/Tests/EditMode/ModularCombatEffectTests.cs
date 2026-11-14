@@ -19,7 +19,23 @@ namespace Aevareth.Tests.EditMode
         private readonly List<Object> _assets = new List<Object>();
         private Dictionary<string, BattleSkill> _prototypes;
 
-        [OneTimeSetUp] public void LoadCatalog() => _prototypes = SkillPrototypeCatalog.Load().ToDictionary(p => p.Record.name, p => p.Skill);
+        [OneTimeSetUp] public void LoadCatalog() => _prototypes = SkillPrototypeCatalog.Load().Concat(SkillPrototypeCatalog.Parse(SetupFixtures))
+            .ToDictionary(p => p.Record.name, p => p.Skill);
+
+        // Combo setups whose lab records were trimmed from the catalog on 2026-11-14. Their original rules are kept here as
+        // test fixtures so the condition, curse, poison and replacement mechanics stay covered; they are not catalog skills.
+        private static readonly string SetupFixtures = "{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[" + string.Join(",",
+            Fixture("proto-fixture-quarry-dust", "Quarry Dust", "Land", "Debuff", 0, 10, 30, "Sunder", 3, "\"applies\":\"None\""),
+            Fixture("proto-fixture-shadowsip", "Shadowsip", "Dark", "Ranged", 90, 20, 30, "None", 0, "\"applies\":\"None\",\"lifesteal\":30"),
+            Fixture("proto-fixture-withering-curse", "Withering Curse", "Dark", "Debuff", 0, 10, 20, "None", 0, "\"applies\":\"Curse\",\"conditionTurns\":3"),
+            Fixture("proto-fixture-blightdart", "Blightdart", "Poison", "Debuff", 60, 12, 10, "Poison", 3, "\"applies\":\"None\"")) + "]}";
+
+        private static string Fixture(string id, string name, string element, string category, int power, int uses, int unlock,
+            string status, int statusTurns, string effects) =>
+            "{\"id\":\"" + id + "\",\"name\":\"" + name + "\",\"element\":\"" + element + "\",\"category\":\"" + category +
+            "\",\"readiness\":\"LogicOnly\",\"wave\":2,\"power\":" + power + ",\"uses\":" + uses + ",\"unlockLevel\":" + unlock +
+            ",\"status\":\"" + status + "\",\"statusTurns\":" + statusTurns + ",\"behavior\":\"Standard\",\"hits\":1,\"exploits\":\"None\"," + effects +
+            ",\"combos\":\"fixture\",\"counterplay\":\"fixture\",\"animation\":\"fixture\",\"camera\":\"fixture\",\"sfx\":\"fixture\",\"placeholder\":\"fixture\"}";
 
         [TearDown] public void DestroyFixtures()
         {

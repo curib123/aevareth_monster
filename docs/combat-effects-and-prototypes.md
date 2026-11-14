@@ -59,13 +59,16 @@ Cleansing items and skills remove conditions. Each condition has a clear setup (
 
 | Combo | Setup | Pay-off |
 | --- | --- | --- |
-| Water -> Electric | Brine Veil / Undertow Spiral (Soaked) | Electric +30%; Tidecall Arc +35% and consumes Soaked |
-| Fire -> Air | Cinder Brand / Ashfang Rush (Burn) | Emberwake Gale +40% and consumes Burn; Talonspiral Dive +30% |
-| Land -> Direct | Bramblequake Stomp / Sapdrain Tangle (Rooted) | Direct defence -30%; Rootbind Crush +30% and consumes Rooted |
+| Water -> Electric | Brine Veil (Soaked) | Electric +30%; Tidecall Arc +35% and consumes Soaked |
+| Fire -> Air | Cinder Brand (Burn, lab only) | Emberwake Gale +40% and consumes Burn; Pyreclaw Swipe +30% |
+| Land -> Direct | Bramblequake Stomp (Rooted) | Direct defence -30%; Rootbind Crush +30% and consumes Rooted |
 | Ice -> Piercing | Rimeshard Volley / Frostbite Fang (Frostbite) | Piercing ignores all defence; Glacier Needle +40% and consumes it |
-| Poison -> Finisher | Blightdart (Poison charges) | Venom Rupture +12% per charge (max 3) and ends the Poison |
-| Dark -> Light | Hexfang Bite / Withering Curse (Curse) | Haloburst +30% and consumes Curse; Dawnward Purge cleanses it |
-| Psychic marks | Psyshard Sigil / Mindlock Brand (Mark) | +25 critical points on the next hit; Astral Collapse Kick +30% |
+| Poison -> Finisher | Venomglass Dart; Blightdart (test fixture) (Poison charges) | Venom Rupture +12% per charge (max 3) and ends the Poison |
+| Dark -> Light | Hexfang Bite; Withering Curse (test fixture) (Curse) | Dawnward Purge cleanses it |
+| Psychic marks | Psyshard Sigil (Mark) | +25 critical points on the next hit |
+
+Since the 2026-11-14 trim, Quarry Dust, Shadowsip, Withering Curse and Blightdart are no longer catalog records; their
+original rules live as fixtures in `ModularCombatEffectTests` so the replacement, curse and poison mechanics stay covered.
 
 ## Opponent tactics
 
