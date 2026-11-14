@@ -29,6 +29,7 @@ namespace Aevareth.Adventure
             "air-emberwake-gale",
             "electric-tidecall-arc",
             "electric-voltstride-knee",
+            "fire-pyreclaw-swipe",
         };
     }
 }

@@ -2642,6 +2642,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "fire-pyreclaw-swipe",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-pyreclaw-swipe-charge.wav",
+     "beats": [
+      {
+       "name": "Claws ignite begins",
+       "normalized": 0.03,
+       "seconds": 0.06
+      },
+      {
+       "name": "Claws ignite peaks",
+       "normalized": 0.2025,
+       "seconds": 0.405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-pyreclaw-swipe-release.wav",
+     "beats": [
+      {
+       "name": "Low flame dash",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-pyreclaw-swipe-impact.wav",
+     "beats": [
+      {
+       "name": "Burning X rake",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-pyreclaw-swipe-block.wav",
+     "beats": [
+      {
+       "name": "shield catches pyreclaw swipe",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-pyreclaw-swipe-recovery.wav",
+     "beats": [
+      {
+       "name": "Scorch cools to ash",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

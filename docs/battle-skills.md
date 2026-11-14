@@ -1072,3 +1072,15 @@ in their next free slot. Cast duration is 1.9 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Pyreclaw Swipe (Fire, Direct), 2026-11-14
+
+`fire-pyreclaw-swipe` is the thirty-fifth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 160% offence, 15 uses, 1 gameplay hit. It is Fire's third skill: the caster's claws ignite, it dashes low along the depth lane, rakes the target with two crossing flame ribbons that leave a burning X (one gameplay hit; both rakes are visual), then leaps back to its exact anchor as the scorch cools to ash. The generated atlas carried a faint grey haze that the standard cleanup removed completely. Its lab bonus against Burn cannot trigger yet, because production Cinder Brand applies no Burn. Only the eight Fire monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Fire monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.0 s with release, contact and recovery markers 0.26, 0.56 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/pyreclaw-swipe` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: da4a26f080ee4b345b9d590879f5a8dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -948255188254176361
+    second: pyreclaw-swipe-atlas_0
+  - first:
+      213: 4852979057318638182
+    second: pyreclaw-swipe-atlas_1
+  - first:
+      213: -8435968349133111299
+    second: pyreclaw-swipe-atlas_2
+  - first:
+      213: 7074528885193320646
+    second: pyreclaw-swipe-atlas_3
+  - first:
+      213: -2991087880827977321
+    second: pyreclaw-swipe-atlas_4
+  - first:
+      213: -8313605401798304813
+    second: pyreclaw-swipe-atlas_5
+  - first:
+      213: -6401534224440135000
+    second: pyreclaw-swipe-atlas_6
+  - first:
+      213: 4171812933134933758
+    second: pyreclaw-swipe-atlas_7
+  - first:
+      213: -7973489526400796268
+    second: pyreclaw-swipe-atlas_8
+  - first:
+      213: -5163879405743741931
+    second: pyreclaw-swipe-atlas_9
+  - first:
+      213: 4349538674855280863
+    second: pyreclaw-swipe-atlas_10
+  - first:
+      213: 6033376121908148009
+    second: pyreclaw-swipe-atlas_11
+  - first:
+      213: 5904563771481134978
+    second: pyreclaw-swipe-atlas_12
+  - first:
+      213: 2803090389150163283
+    second: pyreclaw-swipe-atlas_13
+  - first:
+      213: 1676042106720869898
+    second: pyreclaw-swipe-atlas_14
+  - first:
+      213: 4197047537554391991
+    second: pyreclaw-swipe-atlas_15
+  - first:
+      213: -8945674106159270235
+    second: pyreclaw-swipe-atlas_16
+  - first:
+      213: 7968877292057922344
+    second: pyreclaw-swipe-atlas_17
+  - first:
+      213: -3218286917352846105
+    second: pyreclaw-swipe-atlas_18
+  - first:
+      213: 9074337931329291646
+    second: pyreclaw-swipe-atlas_19
+  - first:
+      213: -1285206747648367382
+    second: pyreclaw-swipe-atlas_20
+  - first:
+      213: 9078761370086327230
+    second: pyreclaw-swipe-atlas_21
+  - first:
+      213: -6281638159480646727
+    second: pyreclaw-swipe-atlas_22
+  - first:
+      213: 9042587567422841256
+    second: pyreclaw-swipe-atlas_23
+  - first:
+      213: -8196285459874775118
+    second: pyreclaw-swipe-atlas_24
+  - first:
+      213: 7615842563054530025
+    second: pyreclaw-swipe-atlas_25
+  - first:
+      213: -7590400724776727710
+    second: pyreclaw-swipe-atlas_26
+  - first:
+      213: -7031308779793172457
+    second: pyreclaw-swipe-atlas_27
+  - first:
+      213: -6865187979249126200
+    second: pyreclaw-swipe-atlas_28
+  - first:
+      213: -7586654369653026490
+    second: pyreclaw-swipe-atlas_29
+  - first:
+      213: -2308879389317323941
+    second: pyreclaw-swipe-atlas_30
+  - first:
+      213: 7770944511284341473
+    second: pyreclaw-swipe-atlas_31
+  - first:
+      213: -8523395406072224521
+    second: pyreclaw-swipe-atlas_32
+  - first:
+      213: -4381779764289854418
+    second: pyreclaw-swipe-atlas_33
+  - first:
+      213: -9044281456644358122
+    second: pyreclaw-swipe-atlas_34
+  - first:
+      213: -7924570883044731109
+    second: pyreclaw-swipe-atlas_35
+  - first:
+      213: -3572647390434523032
+    second: pyreclaw-swipe-atlas_36
+  - first:
+      213: -6930149356209074609
+    second: pyreclaw-swipe-atlas_37
+  - first:
+      213: 8621405011129563970
+    second: pyreclaw-swipe-atlas_38
+  - first:
+      213: 5091430993283960313
+    second: pyreclaw-swipe-atlas_39
+  - first:
+      213: 7030697225030391847
+    second: pyreclaw-swipe-atlas_40
+  - first:
+      213: 7889289713963101613
+    second: pyreclaw-swipe-atlas_41
+  - first:
+      213: 4298725493788374525
+    second: pyreclaw-swipe-atlas_42
+  - first:
+      213: 3682496633488085207
+    second: pyreclaw-swipe-atlas_43
+  - first:
+      213: -8680262475231033484
+    second: pyreclaw-swipe-atlas_44
+  - first:
+      213: -2499125377523025911
+    second: pyreclaw-swipe-atlas_45
+  - first:
+      213: 1040205214358050621
+    second: pyreclaw-swipe-atlas_46
+  - first:
+      213: 6702943119055861275
+    second: pyreclaw-swipe-atlas_47
+  - first:
+      213: 1860764775557783850
+    second: pyreclaw-swipe-atlas_48
+  - first:
+      213: 118599910953216145
+    second: pyreclaw-swipe-atlas_49
+  - first:
+      213: 4179583199763677333
+    second: pyreclaw-swipe-atlas_50
+  - first:
+      213: -8915935162171532160
+    second: pyreclaw-swipe-atlas_51
+  - first:
+      213: 8588189993239168299
+    second: pyreclaw-swipe-atlas_52
+  - first:
+      213: 6576444931080970148
+    second: pyreclaw-swipe-atlas_53
+  - first:
+      213: -580201859433717726
+    second: pyreclaw-swipe-atlas_54
+  - first:
+      213: -7231644588966357997
+    second: pyreclaw-swipe-atlas_55
+  - first:
+      213: 7844460469427487371
+    second: pyreclaw-swipe-atlas_56
+  - first:
+      213: 4631130874295373052
+    second: pyreclaw-swipe-atlas_57
+  - first:
+      213: -1477295816547298117
+    second: pyreclaw-swipe-atlas_58
+  - first:
+      213: -4941651684135802701
+    second: pyreclaw-swipe-atlas_59
+  - first:
+      213: -186913964629857538
+    second: pyreclaw-swipe-atlas_60
+  - first:
+      213: -1083947548128240830
+    second: pyreclaw-swipe-atlas_61
+  - first:
+      213: -4692843407528512959
+    second: pyreclaw-swipe-atlas_62
+  - first:
+      213: 8450339626796090014
+    second: pyreclaw-swipe-atlas_63
+  - first:
+      213: 1448397921465053265
+    second: pyreclaw-swipe-atlas_64
+  - first:
+      213: -8747430336047810162
+    second: pyreclaw-swipe-atlas_65
+  - first:
+      213: -2117377112151379555
+    second: pyreclaw-swipe-atlas_66
+  - first:
+      213: 4572584929507419686
+    second: pyreclaw-swipe-atlas_67
+  - first:
+      213: -7154725275762210476
+    second: pyreclaw-swipe-atlas_68
+  - first:
+      213: 4497918915844422092
+    second: pyreclaw-swipe-atlas_69
+  - first:
+      213: -3223765783450189353
+    second: pyreclaw-swipe-atlas_70
+  - first:
+      213: 1737692923049383439
+    second: pyreclaw-swipe-atlas_71
+  - first:
+      213: 2226845923917575774
+    second: pyreclaw-swipe-atlas_72
+  - first:
+      213: -6388937753037949471
+    second: pyreclaw-swipe-atlas_73
+  - first:
+      213: 1157566278051189456
+    second: pyreclaw-swipe-atlas_74
+  - first:
+      213: 4639442806083461429
+    second: pyreclaw-swipe-atlas_75
+  - first:
+      213: -7951422187091138536
+    second: pyreclaw-swipe-atlas_76
+  - first:
+      213: 4454080767205406712
+    second: pyreclaw-swipe-atlas_77
+  - first:
+      213: 7920330269224786473
+    second: pyreclaw-swipe-atlas_78
+  - first:
+      213: -7455890631532608549
+    second: pyreclaw-swipe-atlas_79
+  - first:
+      213: 4141479787543797061
+    second: pyreclaw-swipe-atlas_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pyreclaw-swipe-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 680c2c05522ea304084985050a9e998e
+      internalID: -1696614909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6fea084391442341ab65defbef61ec1
+      internalID: 576432502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e615f12f17705744b19818f42fa15bb
+      internalID: 800688324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f07c7f9965f376b4ba8e85cce87ae59a
+      internalID: -806674052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3638c80a77bf1004bb3d7463a442a610
+      internalID: -1024371771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5674bbae8edb3f43b85de7f456815ef
+      internalID: -1311270186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f9de7a97381fa14cb464a3a5fdc0b8e
+      internalID: -1774609665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 418506840e1eddc479deec4cef3b68fc
+      internalID: -1584808615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0121f36ad11447d4999097d4791b172a
+      internalID: 1976747815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea2221b852c086b428a01fa4e639e9a4
+      internalID: 1101758399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea5bfedd347b1864cad5d2422caf7dd6
+      internalID: 119326939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0984de5b89c143d4e81107af64b20e75
+      internalID: 1989123624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf7aca7d53a024e4e9b5b7acb8b574d7
+      internalID: 617002727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f70dbe2db95c6f5448cacd6a6df64360
+      internalID: 1502579082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e22c418f8cae2d418f2a785f2be1d30
+      internalID: -2100723506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pyreclaw-swipe-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7662a3c3f5e925f46a88d69c07ac17e0
+      internalID: -1179019270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 37008aa2b55cdae44917a3bc34a1f409
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pyreclaw-swipe-00: -1696614909
+      pyreclaw-swipe-01: 576432502
+      pyreclaw-swipe-02: 800688324
+      pyreclaw-swipe-03: -806674052
+      pyreclaw-swipe-04: -1024371771
+      pyreclaw-swipe-05: -1311270186
+      pyreclaw-swipe-06: -1774609665
+      pyreclaw-swipe-07: -1584808615
+      pyreclaw-swipe-08: 1976747815
+      pyreclaw-swipe-09: 1101758399
+      pyreclaw-swipe-10: 119326939
+      pyreclaw-swipe-11: 1989123624
+      pyreclaw-swipe-12: 617002727
+      pyreclaw-swipe-13: 1502579082
+      pyreclaw-swipe-14: -2100723506
+      pyreclaw-swipe-15: -1179019270
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

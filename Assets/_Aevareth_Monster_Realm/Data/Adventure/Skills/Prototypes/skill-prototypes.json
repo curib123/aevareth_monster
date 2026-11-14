@@ -670,7 +670,7 @@
    "name": "Pyreclaw Swipe",
    "element": "Fire",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 160,
    "uses": 15,
@@ -702,7 +702,7 @@
    "animation": "Sequence (~2.0 s). Anticipation: the caster's claws ignite and it drops low. Travel: a fast low dash along the depth lane. Contact: two crossing rakes draw an X of flame ribbons across the target, the second brighter. The X lingers 0.3 s as a glowing scorch that cools to ash. Recovery: a leap back leaves cooling embers. Signature: the burning X. Finish: the scorch cools to ash. Only one gameplay hit resolves; both rakes are visual. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. An impact freeze of 0.06 s only when the bonus actually triggers. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: roar, ember crackle and pop. A short combo accent plays only when its bonus triggers.",
-   "placeholder": "Developer placeholder only: the shared Fire ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill fire-pyreclaw-swipe (Direct, Fire) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-fire-smoke-screen-hex",

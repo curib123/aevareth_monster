@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, DIRECT Fire skill "PYRECLAW SWIPE". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette ember orange, crimson cores, golden sparks and soot; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Claws ignite": frame 1 two small flame tips around an open centre; frame 2 three curved claw-shaped flames; frame 3 blazing claw flames arching; frame 4 bright igniting claw flames poised, leaning RIGHT.
+
+Row 2, frames 5-8 "Low flame dash": a low streak of flame ribbons dashing RIGHT close to the ground, three claw-shaped flame tips leading, embers trailing LEFT; not a projectile.
+
+Row 3, frames 9-12 "Burning X rake": frame 9 a first diagonal claw rake of flame across the centre; frame 10 a second rake crossing it to form a burning X, brighter; frame 11 the X glowing as a scorch with embers; frame 12 the scorch cooling to dark ember lines.
+
+Row 4, frames 13-16 "Scorch cools to ash": frame 13 the scorch cooling to ash with a few embers; frame 14 ash flakes drifting; frame 15 two flakes and an ember; frame 16 almost empty: three faint embers.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

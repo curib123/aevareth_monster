@@ -47,6 +47,7 @@ MonoBehaviour:
   - air-emberwake-gale
   - electric-tidecall-arc
   - electric-voltstride-knee
+  - fire-pyreclaw-swipe
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -82,3 +83,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: be65fe5f5d19f44439a1ac5250e84321, type: 3}
   - {fileID: 21300000, guid: 88ee80c1b85c60f428c88e0f4fa8b116, type: 3}
   - {fileID: 21300000, guid: 5d0d5475c5af78246976145def55af42, type: 3}
+  - {fileID: 21300000, guid: e065ddf318e24884399eba002d0436ab, type: 3}
