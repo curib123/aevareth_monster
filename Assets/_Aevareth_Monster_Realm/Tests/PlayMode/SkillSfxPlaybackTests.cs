@@ -1,6 +1,8 @@
 #if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -73,6 +75,63 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private struct Start { public int Voice; public AudioClip Clip; public float Time; public bool Impacted; public double At; }
+
+        [System.Serializable] private sealed class SyncBeat { public float normalized, seconds; }
+        [System.Serializable] private sealed class SyncCue { public string phase; public SyncBeat[] beats; }
+        [System.Serializable] private sealed class SyncSkill { public string skill; public SyncCue[] cues; }
+        [System.Serializable] private sealed class SyncFile { public SyncSkill[] skills; }
+
+        private static IEnumerable<string> MultiHitAudioCases()
+        {
+            foreach (string id in new[] { "dark-nightclaw-triple", "light-prism-lance-salvo", "poison-venomthorn-spray", "psychic-echo-palm-series" })
+            foreach (string mode in new[] { "normal", "critical", "reduced" })
+                yield return id + ":" + mode;
+        }
+
+        [UnityTest]
+        public IEnumerator MultiHitLaterVisualBeatsKeepTheirBakedAudioOffsets([ValueSource(nameof(MultiHitAudioCases))] string castCase)
+        {
+            string[] parts = castCase.Split(':');
+            var skill = BattleSkills.Find(parts[0]);
+            var prefab = _catalog.Find(skill.Id);
+            var sync = JsonUtility.FromJson<SyncFile>(File.ReadAllText("Assets/_Aevareth_Monster_Realm/Tests/Fixtures/skill-sfx-sync.json"));
+            var beats = sync.skills.Single(s => s.skill == skill.Id).cues.Single(c => c.phase == "impact").beats;
+            _player.ReducedMotion = parts[1] == "reduced";
+            var cast = _player.PlaySkill(skill, _caster, _target, null, false, 12, parts[1] == "critical");
+            double contactAt = -1;
+            int next = 1;
+            try
+            {
+                while (true)
+                {
+                    // Sample before MoveNext: the player advances its real clock immediately after resuming.
+                    // Removing the current frame's visual overshoot avoids frame-rate/audio-buffer tolerances.
+                    double sampledAt = Time.realtimeSinceStartupAsDouble;
+                    if (!cast.MoveNext()) break;
+                    if (contactAt < 0 && _player.HasImpacted)
+                    {
+                        contactAt = sampledAt;
+                        Assert.That(_voices[2].clip, Is.SameAs(prefab.Cue(2)));
+                        Assert.That(_voices[2].isPlaying, Is.True);
+                    }
+                    while (next < beats.Length && _player.NormalizedTime >= beats[next].normalized)
+                    {
+                        float overshoot = (_player.NormalizedTime - beats[next].normalized) * prefab.Duration;
+                        double offset = sampledAt - contactAt - overshoot;
+                        var active = _root.GetComponentsInChildren<BattleSkillPresentation>().Single(p => p.SkillId == skill.Id);
+                        var track = active.AuthoredSequence.Sprites.Single(t => t.Image != null && t.Start == prefab.ContactTime);
+                        Assert.That(track.Image.enabled, Is.True, castCase + " contact artwork is visible.");
+                        Assert.That(track.Image.sprite, Is.SameAs(track.Frames[next]), castCase + " later contact frame.");
+                        Assert.That(offset, Is.EqualTo(beats[next].seconds).Within(.015),
+                            castCase + " hit " + (next + 1) + " visual marker must meet its baked audio beat.");
+                        next++;
+                    }
+                    yield return cast.Current;
+                }
+                Assert.That(next, Is.EqualTo(beats.Length), castCase + " sampled every later impact beat.");
+            }
+            finally { (cast as System.IDisposable)?.Dispose(); _player.ResetPresentation(); }
+        }
 
         /// <summary>Drives one cast, recording every cue start and the audio still left in each voice when the cast stops.</summary>
         private IEnumerator Cast(BattleSkill skill, int damage, List<Start> starts, List<string> cut)

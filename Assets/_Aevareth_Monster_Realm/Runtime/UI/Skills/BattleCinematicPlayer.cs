@@ -196,6 +196,8 @@ namespace Aevareth.UI
             bool contacted = false;
             bool recovered = false;
             float impactHold = 0f;
+            // Later Multi-Hit sprite/audio beats share the normal hold baked into their original cue.
+            bool authoredMultiHit = attacking && skill.Effects?.Delivery == SkillDelivery.MultiHit && _active.AuthoredSequence != null;
             PlayCue(_active.Cue(0), skill, 0, false);
             double sampledAt = Time.realtimeSinceStartupAsDouble;
             try
@@ -231,7 +233,8 @@ namespace Aevareth.UI
                         // Hold only this presentation clock. Combat, input and the rest of the game keep ticking.
                         elapsed = duration * contactTime;
                         time = contactTime;
-                        impactHold = !_reducedMotion && attacking ? critical ? CriticalImpactHoldSeconds : ImpactHoldSeconds : 0f;
+                        impactHold = authoredMultiHit ? ImpactHoldSeconds :
+                            !_reducedMotion && attacking ? critical ? CriticalImpactHoldSeconds : ImpactHoldSeconds : 0f;
                         AudioClip impactCue = blocked ? _active.Cue(3) :
                             combo && _active.ComboImpactCue != null ? _active.ComboImpactCue : _active.Cue(2);
                         PlayCue(impactCue, skill, blocked ? 3 : 2, critical);
@@ -277,7 +280,7 @@ namespace Aevareth.UI
                     double now = Time.realtimeSinceStartupAsDouble;
                     float delta = (float)System.Math.Max(0d, now - sampledAt);
                     sampledAt = now;
-                    if (_reducedMotion) impactHold = 0f;
+                    if (_reducedMotion && !authoredMultiHit) impactHold = 0f;
                     float held = Mathf.Min(impactHold, delta);
                     impactHold -= held;
                     // Never skip an authored phase on a slow frame. A large stall can
