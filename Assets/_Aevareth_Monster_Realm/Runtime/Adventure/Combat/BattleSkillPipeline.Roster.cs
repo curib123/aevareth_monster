@@ -11,6 +11,7 @@ namespace Aevareth.Adventure
         {
             "fire-cinder-brand",
             "ice-glacier-needle",
+            "light-sunpierce-ray",
         };
     }
 }

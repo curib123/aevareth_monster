@@ -1392,6 +1392,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "light-sunpierce-ray",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sunpierce-ray-charge.wav",
+     "beats": [
+      {
+       "name": "Lensing rings tighten begins",
+       "normalized": 0.02,
+       "seconds": 0.04
+      },
+      {
+       "name": "Lensing rings tighten peaks",
+       "normalized": 0.23,
+       "seconds": 0.46
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sunpierce-ray-release.wav",
+     "beats": [
+      {
+       "name": "Needle-thin ray",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sunpierce-ray-impact.wav",
+     "beats": [
+      {
+       "name": "Star flare contact",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sunpierce-ray-block.wav",
+     "beats": [
+      {
+       "name": "shield catches sunpierce ray",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sunpierce-ray-recovery.wav",
+     "beats": [
+      {
+       "name": "Light motes drift",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

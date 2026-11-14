@@ -34,6 +34,7 @@ MonoBehaviour:
   - poison-venom-rupture
   - fire-cinder-brand
   - ice-glacier-needle
+  - light-sunpierce-ray
   Front: {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}
   Back: {fileID: 9207541054723020084, guid: 6feed816675c20f49b1c4eea8ba07ba6, type: 3}
   EvolutionFront:

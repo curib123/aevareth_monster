@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, RANGED Light skill "SUNPIERCE RAY". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette warm gold, ivory radiance and soft rose edges; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Lensing rings tighten": frame 1 a small warm gold point of light; frame 2 two thin concentric lensing rings around the point; frame 3 three rings tightening around a brighter core; frame 4 a bright compact core inside tightly focused rings, a short beam stub pointing RIGHT.
+
+Row 2, frames 5-8 "Needle-thin ray": a needle-thin straight golden-ivory ray heading RIGHT with a crisp bright tip and a soft rose edge, short lens rings along its length; each frame varies the ring positions and the tip glint; no huge bloom.
+
+Row 3, frames 9-12 "Star flare contact": frame 9 the ray tip strikes the centre and opens a small sharp four-pointed star flare; frame 10 the star flare at full size with fine radial light needles; frame 11 the star folding inward with a thin pin-through line continuing right; frame 12 a fading smaller star.
+
+Row 4, frames 13-16 "Light motes drift": frame 13 the star breaks into drifting motes of light; frame 14 fewer motes with large gaps; frame 15 three soft motes; frame 16 almost empty: two faint glints.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

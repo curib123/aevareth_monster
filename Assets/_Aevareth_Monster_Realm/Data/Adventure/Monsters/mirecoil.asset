@@ -34,6 +34,7 @@ MonoBehaviour:
   - dark-nightraven-volley
   - fire-cinder-brand
   - ice-glacier-needle
+  - light-sunpierce-ray
   Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   Back: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   EvolutionFront:

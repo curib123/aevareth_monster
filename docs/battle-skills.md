@@ -856,3 +856,15 @@ in their next free slot. Cast duration is 2.3 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Sunpierce Ray (Light, Ranged), 2026-11-14
+
+`light-sunpierce-ray` is the seventeenth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 115% offence, 20 uses, 1 gameplay hit. It is the first Light skill: lensing rings tighten in front of the caster, a needle-thin golden ray pins through 20% of the target's defence on top of its standard hit, and a small star flare folds into drifting motes. Gold-on-bright contact reads subtly against the sunny meadow and may merit Inspector scale tuning.
+By the elemental learnsets, the eight Light monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.0 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/sunpierce-ray` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

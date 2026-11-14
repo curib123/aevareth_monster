@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: c1902d62c71004444ab21f4cd560feb1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1512055291869629738
+    second: rune_light-sunpierce-ray_0
+  - first:
+      213: 5422571937867954259
+    second: rune_light-sunpierce-ray_1
+  - first:
+      213: -8709454320447312837
+    second: rune_light-sunpierce-ray_2
+  - first:
+      213: 3536469710793829276
+    second: rune_light-sunpierce-ray_3
+  - first:
+      213: -8998761129252393126
+    second: rune_light-sunpierce-ray_4
+  - first:
+      213: -1942609216936670805
+    second: rune_light-sunpierce-ray_5
+  - first:
+      213: 1849647373659095635
+    second: rune_light-sunpierce-ray_6
+  - first:
+      213: -3315913231632887509
+    second: rune_light-sunpierce-ray_7
+  - first:
+      213: -1296678967972035822
+    second: rune_light-sunpierce-ray_8
+  - first:
+      213: -105249448352722088
+    second: rune_light-sunpierce-ray_9
+  - first:
+      213: 2418360602656196039
+    second: rune_light-sunpierce-ray_10
+  - first:
+      213: 1699543932253985092
+    second: rune_light-sunpierce-ray_11
+  - first:
+      213: -2117462293675528800
+    second: rune_light-sunpierce-ray_12
+  - first:
+      213: -2444996937775156772
+    second: rune_light-sunpierce-ray_13
+  - first:
+      213: 3818841106598443657
+    second: rune_light-sunpierce-ray_14
+  - first:
+      213: 290900077170393337
+    second: rune_light-sunpierce-ray_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_0
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 500
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d83a8d646ebf410800000000000000
+      internalID: 1512055291869629738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_1
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 507
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358fe9d8278d04b40800000000000000
+      internalID: 5422571937867954259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 485
+        height: 491
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c2f32b07dc12780800000000000000
+      internalID: -8709454320447312837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_3
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 477
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b6bc60770141130800000000000000
+      internalID: 3536469710793829276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_4
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 489
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f61503e6afd1380800000000000000
+      internalID: -8998761129252393126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_5
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 485
+        width: 36
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba90717a5377a05e0800000000000000
+      internalID: -1942609216936670805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_6
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 480
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3524faa8c744ba910800000000000000
+      internalID: 1849647373659095635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_7
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 488
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21118afb728bf1d0800000000000000
+      internalID: -3315913231632887509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_8
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 486
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2138e464955410ee0800000000000000
+      internalID: -1296678967972035822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_9
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 489
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85351223f241a8ef0800000000000000
+      internalID: -105249448352722088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_10
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 422
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c54f14b72ebf8120800000000000000
+      internalID: 2418360602656196039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_11
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 378
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4495b2aa33ef59710800000000000000
+      internalID: 1699543932253985092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_12
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 147
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0adaf2043434d92e0800000000000000
+      internalID: -2117462293675528800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_13
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 152
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd17efe3d30a11ed0800000000000000
+      internalID: -2444996937775156772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_14
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 81
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ab57cd0cf3ff430800000000000000
+      internalID: 3818841106598443657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_light-sunpierce-ray_15
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 19
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f000e4341c790400800000000000000
+      internalID: 290900077170393337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_light-sunpierce-ray_0: 1512055291869629738
+      rune_light-sunpierce-ray_1: 5422571937867954259
+      rune_light-sunpierce-ray_10: 2418360602656196039
+      rune_light-sunpierce-ray_11: 1699543932253985092
+      rune_light-sunpierce-ray_12: -2117462293675528800
+      rune_light-sunpierce-ray_13: -2444996937775156772
+      rune_light-sunpierce-ray_14: 3818841106598443657
+      rune_light-sunpierce-ray_15: 290900077170393337
+      rune_light-sunpierce-ray_2: -8709454320447312837
+      rune_light-sunpierce-ray_3: 3536469710793829276
+      rune_light-sunpierce-ray_4: -8998761129252393126
+      rune_light-sunpierce-ray_5: -1942609216936670805
+      rune_light-sunpierce-ray_6: 1849647373659095635
+      rune_light-sunpierce-ray_7: -3315913231632887509
+      rune_light-sunpierce-ray_8: -1296678967972035822
+      rune_light-sunpierce-ray_9: -105249448352722088
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
