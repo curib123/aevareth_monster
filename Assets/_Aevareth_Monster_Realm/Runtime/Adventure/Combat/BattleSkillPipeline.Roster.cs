@@ -37,6 +37,7 @@ namespace Aevareth.Adventure
             "fire-cinderstorm-nova",
             "ice-whiteout-basin",
             "water-tidebloom-surge",
+            "dark-eclipse-shroud",
         };
     }
 }

@@ -1,0 +1,643 @@
+fileFormatVersion: 2
+guid: 9dca27197d1f95240989144e48f988bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7635637402451020774
+    second: eclipse-shroud-atlas_0
+  - first:
+      213: 1096605373389578313
+    second: eclipse-shroud-atlas_1
+  - first:
+      213: -2527840236785135183
+    second: eclipse-shroud-atlas_2
+  - first:
+      213: -761244579185975294
+    second: eclipse-shroud-atlas_3
+  - first:
+      213: -1810400137508458354
+    second: eclipse-shroud-atlas_4
+  - first:
+      213: -8255522685891692854
+    second: eclipse-shroud-atlas_5
+  - first:
+      213: 5196007012618645825
+    second: eclipse-shroud-atlas_6
+  - first:
+      213: 6591649859829149203
+    second: eclipse-shroud-atlas_7
+  - first:
+      213: 490910608462589999
+    second: eclipse-shroud-atlas_8
+  - first:
+      213: 7813659829071414916
+    second: eclipse-shroud-atlas_9
+  - first:
+      213: -7243501490330016592
+    second: eclipse-shroud-atlas_10
+  - first:
+      213: 6127652222684341815
+    second: eclipse-shroud-atlas_11
+  - first:
+      213: 2426867654433318850
+    second: eclipse-shroud-atlas_12
+  - first:
+      213: -5740175982500123338
+    second: eclipse-shroud-atlas_13
+  - first:
+      213: -801957252457151114
+    second: eclipse-shroud-atlas_14
+  - first:
+      213: -6666748082901603950
+    second: eclipse-shroud-atlas_15
+  - first:
+      213: -2379768025270312079
+    second: eclipse-shroud-atlas_16
+  - first:
+      213: 9120441209184907106
+    second: eclipse-shroud-atlas_17
+  - first:
+      213: -7070363661759096843
+    second: eclipse-shroud-atlas_18
+  - first:
+      213: 1878605759896005934
+    second: eclipse-shroud-atlas_19
+  - first:
+      213: -1348870113857547251
+    second: eclipse-shroud-atlas_20
+  - first:
+      213: -9128301508854095859
+    second: eclipse-shroud-atlas_21
+  - first:
+      213: -4763017183652688007
+    second: eclipse-shroud-atlas_22
+  - first:
+      213: -1095269519012637374
+    second: eclipse-shroud-atlas_23
+  - first:
+      213: 95975949896558457
+    second: eclipse-shroud-atlas_24
+  - first:
+      213: -2540133541639579418
+    second: eclipse-shroud-atlas_25
+  - first:
+      213: -3382345585667002427
+    second: eclipse-shroud-atlas_26
+  - first:
+      213: -7805874883920342097
+    second: eclipse-shroud-atlas_27
+  - first:
+      213: 346613095869910932
+    second: eclipse-shroud-atlas_28
+  - first:
+      213: -6006369263835722897
+    second: eclipse-shroud-atlas_29
+  - first:
+      213: 5466447564919479879
+    second: eclipse-shroud-atlas_30
+  - first:
+      213: 1988414808927129813
+    second: eclipse-shroud-atlas_31
+  - first:
+      213: 8966921170423463725
+    second: eclipse-shroud-atlas_32
+  - first:
+      213: 8677655663630279826
+    second: eclipse-shroud-atlas_33
+  - first:
+      213: 3337296362832860852
+    second: eclipse-shroud-atlas_34
+  - first:
+      213: 3046597929903057673
+    second: eclipse-shroud-atlas_35
+  - first:
+      213: -275754776897057278
+    second: eclipse-shroud-atlas_36
+  - first:
+      213: -8574951972639419660
+    second: eclipse-shroud-atlas_37
+  - first:
+      213: -613752692869396184
+    second: eclipse-shroud-atlas_38
+  - first:
+      213: 3930524556816668873
+    second: eclipse-shroud-atlas_39
+  - first:
+      213: -1311018236170729159
+    second: eclipse-shroud-atlas_40
+  - first:
+      213: -2537601614888990977
+    second: eclipse-shroud-atlas_41
+  - first:
+      213: 2201525319566378803
+    second: eclipse-shroud-atlas_42
+  - first:
+      213: -6241608621399856672
+    second: eclipse-shroud-atlas_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: eclipse-shroud-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b64c5a051dbbd7048aaae9b61aaa9cdf
+      internalID: -784505193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15dc0fb5c988baa41b069548958191d2
+      internalID: -117510059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c9e45aa067fcc4490aa57c54132b34
+      internalID: -2073389971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d50e4588c265b84f86ef929a7b1753e
+      internalID: 1509789366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07ff32ca1285c224190c8faad23e1759
+      internalID: -2066108687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70afaf82719784a4f8ee34607718e123
+      internalID: -633897152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff12e64770c6c04b987b4b8cceb0f04
+      internalID: 704142555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a010a7969a34434f950e5a8b29d9459
+      internalID: 934817841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c801af67879b7664fb5312278d11e862
+      internalID: -1015488777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aa2d2f757e95a744bd178b9f06db0b9
+      internalID: -902146411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47d03c7b98bb3e449b77a5b7d38e289
+      internalID: 83260170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5550eae8eae774f4aa4e41077f0a293e
+      internalID: 513545458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad382bb76ebc67d4d802b20043bbc8e6
+      internalID: -871823775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21e59e4736e94d54eae116dfa835648e
+      internalID: 2145487637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a28a6871961930c46aee84ac9a02873a
+      internalID: -738876420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eclipse-shroud-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97a7120f4a72537469eca3bd7818d6db
+      internalID: 99963736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9c16c3c0cc0229841a2f824513710103
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      eclipse-shroud-00: -784505193
+      eclipse-shroud-01: -117510059
+      eclipse-shroud-02: -2073389971
+      eclipse-shroud-03: 1509789366
+      eclipse-shroud-04: -2066108687
+      eclipse-shroud-05: -633897152
+      eclipse-shroud-06: 704142555
+      eclipse-shroud-07: 934817841
+      eclipse-shroud-08: -1015488777
+      eclipse-shroud-09: -902146411
+      eclipse-shroud-10: 83260170
+      eclipse-shroud-11: 513545458
+      eclipse-shroud-12: -871823775
+      eclipse-shroud-13: 2145487637
+      eclipse-shroud-14: -738876420
+      eclipse-shroud-15: 99963736
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

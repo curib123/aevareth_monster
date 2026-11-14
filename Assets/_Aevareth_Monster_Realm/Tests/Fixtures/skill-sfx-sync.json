@@ -3162,6 +3162,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "dark-eclipse-shroud",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-eclipse-shroud-charge.wav",
+     "beats": [
+      {
+       "name": "Light dims around caster begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Light dims around caster peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-eclipse-shroud-release.wav",
+     "beats": [
+      {
+       "name": "Shadow dome spreads",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-eclipse-shroud-impact.wav",
+     "beats": [
+      {
+       "name": "Shroud closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-eclipse-shroud-block.wav",
+     "beats": [
+      {
+       "name": "shield catches eclipse shroud",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-eclipse-shroud-recovery.wav",
+     "beats": [
+      {
+       "name": "Shadow lifts",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

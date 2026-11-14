@@ -2197,7 +2197,7 @@
    "name": "Eclipse Shroud",
    "element": "Dark",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 125,
    "uses": 12,
@@ -2230,7 +2230,7 @@
    "animation": "Sequence (~2.3 s). Anticipation: the caster rises slightly and the light around it dims to a violet edge. Release: a dome of shadow spreads from the caster and swallows the ground toward the target. Contact: the dome closes over the target and pinches shut, one dark burst at the body. Signature: a closing eclipse dome. Finish: the shadow lifts like smoke and the light returns. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Area: one resolved hit; the effect expands, surrounds or converges on the target's visible body. Only the opposing monster takes damage, never an ally or an inactive monster, and targeting never depends on particle collisions.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent once when the area closes; a micro-shake of at most 0.1 s. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: low drone, muffled swell and a dull thud.",
-   "placeholder": "Code-ready: area delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill dark-eclipse-shroud (Ranged Area, Dark) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-light-dawnbreak-halo",

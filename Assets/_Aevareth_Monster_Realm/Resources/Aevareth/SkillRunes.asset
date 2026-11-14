@@ -55,6 +55,7 @@ MonoBehaviour:
   - fire-cinderstorm-nova
   - ice-whiteout-basin
   - water-tidebloom-surge
+  - dark-eclipse-shroud
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -98,3 +99,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e2175df2233dff14f86c24de5f0e6dbc, type: 3}
   - {fileID: 21300000, guid: b97a08de99df38545a5e8ffb60430ec4, type: 3}
   - {fileID: 21300000, guid: 779cb4bbfe872054d907a38bed8e3be3, type: 3}
+  - {fileID: 21300000, guid: f92dfb3e4fa27e34c87d42dee2bdd47a, type: 3}

@@ -1167,3 +1167,13 @@ pool shrinks away. Only the opposing monster takes damage. By the elemental lear
 after their opening moves.
 Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/tidebloom-surge` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Eclipse Shroud (Dark, Ranged Area), 2026-11-14
+
+`dark-eclipse-shroud` is the forty-third production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the seventh Area delivery: 125% offence, 12 uses, 1 gameplay hit, and a
+damaging hit removes one use from the opponent's next skill. The light around the caster dims to a violet edge; a dome of
+shadow spreads toward the target, closes over it and pinches shut in one dark burst (one gameplay hit), then lifts like smoke.
+Only the opposing monster takes damage. By the elemental learnsets the eight Dark monsters learn it right after their opening
+moves.
+Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/eclipse-shroud` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

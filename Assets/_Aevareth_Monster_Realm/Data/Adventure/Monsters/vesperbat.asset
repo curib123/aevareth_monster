@@ -26,6 +26,7 @@ MonoBehaviour:
   - dark-nightraven-volley
   - dark-gloomshard-spread
   - dark-wraithstep-slash
+  - dark-eclipse-shroud
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - water-tidal-hammerfin
-  - air-swiftwing-rush
   Front: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   Back: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   EvolutionFront:
