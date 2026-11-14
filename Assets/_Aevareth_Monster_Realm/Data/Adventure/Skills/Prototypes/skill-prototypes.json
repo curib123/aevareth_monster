@@ -436,7 +436,7 @@
    "name": "Chainspark Lash",
    "element": "Electric",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 110,
    "uses": 20,
@@ -465,7 +465,7 @@
    "disrupt": 0,
    "combos": "Multi-hit: each hit checks shields separately; the cast is still one qualifying hit.",
    "counterplay": "A large shield absorbs several small hits.",
-   "animation": "A spark leaps between three floating motes before each jump strikes the target in turn. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
+   "animation": "Sequence (~2.2 s). Anticipation: three bright motes pop out above the caster in a triangle, crackling. Release: the caster leans and cracks a whip of current; the spark jumps mote to mote. Chain: each mote then fires a jagged arc at the target in turn. Contact: three strikes, one per confirmed gameplay hit, each with a short branching spark. Signature: motes visibly relay the spark. Finish: the motes pop out one by one with a faint static fizz. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: sharp crackle and hum.",
    "placeholder": "Developer placeholder only: the shared Electric ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
