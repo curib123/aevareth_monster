@@ -943,7 +943,7 @@
    "name": "Glacial Bastion",
    "element": "Ice",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -972,7 +972,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 20% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "Thick ice walls rise in a half ring; blows that strike them send sharp splinters back. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.7 s). Anticipation: frost spreads across the ground in a half ring. Forming: three thick ice slabs rise in sequence around the caster's front and sides, leaving the monster visible behind them. Absorb: each blocked blow sends cracks spreading and a spray of splinters back toward the attacker as a visual reaction only. Signature: a half ring of heavy slabs. Finish: the slabs shatter into snow when it breaks, or melt when it ends. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: crystal ring and shatter.",
    "placeholder": "Developer placeholder only: the shared Ice ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
