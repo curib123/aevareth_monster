@@ -114,14 +114,18 @@ namespace Aevareth.Editor
             }
             if (roster.Count > 0)
             {
-                // Learn levels come from a skill's position in each monster's shared progression (index x 5), and only the first
-                // SkillLearning.MaximumAutomaticSkills entries are learnable. Refuse a promotion that could never be learned.
-                int longest = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                // Learn levels come from a skill's slot (index x 5) and only SkillLearning.MaximumAutomaticSkills slots are
+                // learnable. Every monster of the skill's own element must be able to learn it (ElementalLearnsets.Add).
+                var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                    .Where(m => m != null).Select(m => m.SkillProgression.Length).DefaultIfEmpty(0).Max();
-                if (longest + roster.Count > SkillLearning.MaximumAutomaticSkills)
-                    throw new InvalidOperationException("Only " + Math.Max(0, SkillLearning.MaximumAutomaticSkills - longest) +
-                        " learnable progression slot(s) remain; the shared progression needs a design change before " + string.Join(", ", roster) + ".");
+                    .Where(m => m != null).ToArray();
+                foreach (string id in roster)
+                {
+                    var element = BattleSkillPipeline.Find(id).Element;
+                    var blocked = monsters.Where(m => m.Element == element && !ElementalLearnsets.Add(element, m.SkillProgression, id).Contains(id)).ToArray();
+                    if (blocked.Length > 0)
+                        throw new InvalidOperationException(id + " would not fit the learnable slots of " + string.Join(", ", blocked.Select(m => m.Id)) + ".");
+                }
                 WriteRoster(BattleSkillPipeline.Promoted.Concat(roster));
                 Debug.Log("AEVARETH_PIPELINE_ROSTER: added " + string.Join(", ", roster) + "; run the tool again after the recompile to register.");
             }

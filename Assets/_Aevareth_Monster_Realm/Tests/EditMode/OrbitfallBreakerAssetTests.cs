@@ -51,8 +51,7 @@ namespace Aevareth.Tests.EditMode
             foreach (string path in files)
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-                Assert.That(monster.SkillProgression.Count(id => id == OrbitfallBreakerAuthoring.Id), Is.EqualTo(1), monster.Id);
-                Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.EqualTo(50), monster.Id);
+                ElementalLearnsetTests.AssertFollowsRule(monster, skill);
             }
         }
 

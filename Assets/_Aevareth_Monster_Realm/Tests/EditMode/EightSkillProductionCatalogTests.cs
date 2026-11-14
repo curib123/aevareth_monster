@@ -94,10 +94,12 @@ namespace Aevareth.Tests.EditMode
             {
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
                 Assert.That(monster,Is.Not.Null,path);
-                Assert.That(monster.SkillProgression,Has.Length.EqualTo(14+BattleSkillPipeline.Promoted.Count),
+                // Elemental learnsets: only working skills, no duplicates, within the learnable slots; while every skill fits,
+                // each monster still learns all of them (see ElementalLearnsetTests for the order).
+                Assert.That(monster.SkillProgression,Is.SubsetOf(BattleSkills.All.Select(skill=>skill.Id)),
                     monster.Id+" must not reference retired skills.");
-                Assert.That(monster.SkillProgression,Is.EquivalentTo(OriginalEight.Concat(BattleSkillPipeline.Promoted)));
-                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(14+BattleSkillPipeline.Promoted.Count));
+                Assert.That(monster.SkillProgression.Distinct().Count(),Is.EqualTo(monster.SkillProgression.Length));
+                Assert.That(monster.SkillProgression.Length,Is.EqualTo(System.Math.Min(BattleSkills.All.Count,SkillLearning.MaximumAutomaticSkills)));
                 // The Aquafin starter opens with neutral Lightning Strike against Verdant's Grass natives
                 // and learns Pressure Needle at level 5; every other Water monster opens with it.
                 if(monster.Element==MapElement.Water)

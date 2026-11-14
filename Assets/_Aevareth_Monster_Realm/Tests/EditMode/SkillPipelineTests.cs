@@ -71,8 +71,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(BattleSkills.Find(skill.Id), promoted ? Is.SameAs(skill) : Is.Null, skill.Id);
                 foreach (var monster in progressions)
                 {
-                    Assert.That(monster.SkillProgression.Contains(skill.Id), Is.EqualTo(promoted), monster.Id + " " + skill.Id);
-                    if (promoted) Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.InRange(1, MonsterGrowth.MaxLevel),
+                    bool learns = monster.SkillProgression.Contains(skill.Id);
+                    if (!promoted) Assert.That(learns, Is.False, monster.Id + " " + skill.Id);
+                    // Elemental learnsets: every monster of the skill's element learns it; others do while a slot remains.
+                    else if (monster.Element == skill.Element) Assert.That(learns, Is.True, monster.Id + " " + skill.Id);
+                    if (learns) Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.InRange(1, MonsterGrowth.MaxLevel),
                         monster.Id + ": a promoted skill must be learnable from its progression slot.");
                 }
             }

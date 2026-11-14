@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void IsOnEveryMonsterProgressionExactlyOnceAndUnlocksAtLevelFortyFive()
+        public void IsOnEveryMonsterProgressionExactlyOnceAtItsElementalLearnsetSlot()
         {
             var files = Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset");
             Assert.That(files.Length, Is.EqualTo(80));
@@ -55,9 +55,9 @@ namespace Aevareth.Tests.EditMode
             foreach (string path in files)
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-                Assert.That(monster.SkillProgression.Count(id => id == MoonclawRendAuthoring.Id), Is.EqualTo(1), monster.Id);
                 Assert.That(monster.SkillProgression.Distinct().Count(), Is.EqualTo(monster.SkillProgression.Length), monster.Id + " has no duplicates.");
-                Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.EqualTo(45), monster.Id);
+                // Learn level follows the elemental learnset slot (Dark monsters learn it early); see ElementalLearnsetTests.
+                ElementalLearnsetTests.AssertFollowsRule(monster, skill);
             }
         }
 

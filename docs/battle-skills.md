@@ -799,9 +799,9 @@ battle HUD has a condition indicator.
 `fire-cinder-brand` is the fifteenth production skill and the first produced through the code-ready pipeline
 (`docs/skill-production-pipeline.md`), with no skill-specific code. It is a plain Fire ranged hit: 90% offence, one gameplay
 hit, twenty uses. Production drops the lab's Burn by owner decision; the lab record `proto-fire-cinder-brand` keeps it
-and is now marked `Tested`. It is appended to the shared pool on all 80 monster definitions after Venom Rupture, so it is
-learned at level 70 (learn levels follow the progression slot, index x 5; its definition's level-15 milestone is not the
-learn level); no existing unlock or starter moves. It is the first Fire skill in the catalog.
+and is now marked `Tested`. It is appended to the shared pool on all 80 monster definitions. Learn levels follow the progression slot (index x 5), not its definition's level-15 milestone: with the
+elemental learnsets below, the eight Fire monsters learn it at level 20 and the others at level 70. No opening move changes.
+It is the first Fire skill in the catalog.
 
 The caster stays at its anchor and flicks its wrist (a short lean) while a branding ember kindles into a triangular fire
 sigil inside a ring of sparks. The sigil flies right on a short flame trail, stamps onto the target's contact area with a
@@ -813,3 +813,34 @@ The 16-frame atlas and the rune are original images generated with the local Cod
 `tools/artwork/sources/cinder-brand` (provenance in `generation.json`), prepared by `tools/artwork/pipeline-skill.py`.
 The five cues (charge, release, impact, block, recovery) are composed by `tools/audio/anime_sfx/pipeline.py` with the new
 Fire material (heated thump, crackle tail) and re-rendered against the saved prefab.
+
+## Elemental learnsets, 2026-11-14
+
+Until now all 80 monsters learned the same shared pool, differing only in four authored orders, so a Fire monster learned
+its one Fire skill last. Each `MonsterDefinition.SkillProgression` now follows one hybrid rule (`ElementalLearnsets`, in
+`Runtime/Adventure/Monsters`):
+
+1. The first four entries, each monster's authored opening moves, never change, so starters and early levels are as before.
+2. Every skill of the monster's own element comes next.
+3. The other skills follow in their existing relative order.
+
+Learn levels still come from the slot (index x 5) and only 21 slots are learnable. The explicit, idempotent batch tool
+`Tools/Aevareth/Skills/Order Elemental Learnsets` (`ElementalLearnsetAuthoring.Author`) reordered 48 of the 80
+progressions; Grass, Water, Ice and Light monsters were already in rule order. It only reorders authored entries: no skill,
+monster id, rule or save field changes. With today's fifteen skills, Fire, Air, Electric, Dark, Poison and Psychic monsters
+learn their own skills 5 to 50 levels earlier (for example Cinder Brand at 20 instead of 70 for Fire monsters, Venomglass
+Dart and Venom Rupture at 20 and 25 for Poison monsters), and any other skill moves at most two slots (10 levels) later.
+Wild monsters use the same rule, so their movesets lean toward their element too.
+
+Saves are not rewritten. Learned skills are derived from level and progression, and a saved equipped move that is now above
+a monster's level uses the existing runtime fallback (another known move) until the monster reaches its new slot; the saved
+choice is kept on disk and returns then.
+
+New skills keep the rule automatically: `SkillAssetImport.AssignToMonsters` inserts a skill into its own element's block and
+appends it elsewhere only while a slot remains, and `ElementalLearnsetTests` checks every progression and the rule itself.
+The per-skill tests that fixed one learn level for every monster now check the rule instead.
+
+Verification: in scoped batch Editors the learnset, catalog, pipeline, per-skill asset, combat-effect, SFX, training,
+Codex, growth and experience suites show no failure that does not also occur on the commit before this change and on the
+commit before Cinder Brand (19 identical pre-existing failures in AdventureAssetTests, BattleExperienceTests and the
+PlayMode CompanionTrainingFlowTests, plus the 20 recorded earlier); PlayMode pipeline and Venom casts pass. No device run.

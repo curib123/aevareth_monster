@@ -54,12 +54,14 @@ A pipeline skill is not in `BattleSkills`, any learnset, the presentation catalo
 
 Run `Tools/Aevareth/Skills/Pipeline/Report Pipeline Skill Assets` at any time to list each skill's state and missing files.
 
-## Limit: learnable progression slots
+## Learnable slots and elemental learnsets
 
-Learn levels come from a skill's position in each monster's shared progression (index x 5), and only the first
-`SkillLearning.MaximumAutomaticSkills` (21) entries are learnable, at levels 1 to 100. With fifteen production skills,
-**six more** pipeline skills can be promoted. The tool refuses a promotion that would exceed the limit; going further needs
-a design change to how monsters learn skills (for example per-element learnsets), not more pipeline work.
+Learn levels come from a skill's position in each monster's progression (index x 5), and only the first
+`SkillLearning.MaximumAutomaticSkills` (21) entries are learnable, at levels 1 to 100. Promotion follows the elemental
+learnset rule (`ElementalLearnsets`, see `docs/battle-skills.md`): a new skill joins the own-element block of every monster
+of its element and is appended for other monsters only while a slot remains. A full progression therefore makes room for
+its own element by dropping its last other-element skill, so every element can grow to its whole pipeline. The tool refuses
+a promotion only if a monster of the skill's own element could not learn it.
 
 ## Still blocked: elemental conditions
 

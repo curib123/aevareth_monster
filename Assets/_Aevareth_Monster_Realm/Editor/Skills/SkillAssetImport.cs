@@ -119,7 +119,10 @@ namespace Aevareth.Editor
             }
         }
 
-        /// <summary>Appends the skill to every monster progression that lacks it (the shared skill pool).</summary>
+        /// <summary>
+        /// Adds the skill to monster progressions by the hybrid elemental learnset rule (ElementalLearnsets.Add): into the
+        /// own-element block of every monster of its element, appended for other monsters while a learnable slot remains.
+        /// </summary>
         internal static int AssignToMonsters(string id)
         {
             int added = 0;
@@ -127,12 +130,9 @@ namespace Aevareth.Editor
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
                 if (monster == null || monster.SkillProgression.Contains(id)) continue;
-                var serialized = new SerializedObject(monster);
-                var list = serialized.FindProperty("SkillProgression");
-                list.arraySize++;
-                list.GetArrayElementAtIndex(list.arraySize - 1).stringValue = id;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-                EditorUtility.SetDirty(monster);
+                string[] progression = ElementalLearnsets.Add(monster.Element, monster.SkillProgression, id);
+                if (!progression.Contains(id)) continue;
+                ElementalLearnsetAuthoring.Write(monster, progression);
                 added++;
             }
             return added;

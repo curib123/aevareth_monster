@@ -191,8 +191,7 @@ namespace Aevareth.Tests.EditMode
             foreach (string path in Directory.GetFiles(Root + "Data/Adventure/Monsters", "*.asset"))
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(path);
-                Assert.That(monster.SkillProgression.Count(id => id == Id), Is.EqualTo(1), monster.Id);
-                Assert.That(SkillLearning.UnlockLevel(monster, BattleSkills.Find(Id)), Is.EqualTo(60), monster.Id);
+                ElementalLearnsetTests.AssertFollowsRule(monster, BattleSkills.Find(Id));
             }
         }
 
