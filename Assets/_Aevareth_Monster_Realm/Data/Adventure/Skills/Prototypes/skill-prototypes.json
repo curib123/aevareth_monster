@@ -553,7 +553,7 @@
    "name": "Faraday Lattice",
    "element": "Electric",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -582,7 +582,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 20% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "A lattice cage of light snaps into place; blows that strike it discharge back along the bars. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.6 s). Anticipation: pylons of light spark at four points around the caster. Forming: a hexagonal lattice of thin bars snaps together as an open cage, leaving the monster visible. Absorb: a blocked blow lights the struck bars and sends a discharge crawling along them as a visual reaction only. Signature: a geometric cage with travelling current. Finish: the bars go dark one by one and the cage collapses. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: sharp crackle and hum.",
    "placeholder": "Developer placeholder only: the shared Electric ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
