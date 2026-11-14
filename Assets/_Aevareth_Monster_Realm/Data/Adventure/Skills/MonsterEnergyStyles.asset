@@ -397,3 +397,19 @@ MonoBehaviour:
     ParticleRise: -0.24
     ParticleStretch: {x: 0.55, y: 1.7}
     ParticleMaterial: {fileID: 2100000, guid: 656f00920344427469a3cbcc13efd02a, type: 2}
+  - Id: poison-venomglass-dart
+    Pattern: 0
+    Primary: {r: 0.55, g: 0.86, b: 0.16, a: 1}
+    Secondary: {r: 0.45, g: 0.22, b: 0.66, a: 1}
+    Buildup: 0.26
+    Hold: 0.3
+    Fade: 0.42
+    Rim: 0.85
+    Aura: 0.7
+    Speed: 0.55
+    Phase: 2.4
+    ActivationParticles: 9
+    AmbientRate: 4
+    ParticleRise: 0.18
+    ParticleStretch: {x: 1, y: 1}
+    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}

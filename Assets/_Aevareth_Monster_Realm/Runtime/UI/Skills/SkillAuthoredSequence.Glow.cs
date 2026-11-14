@@ -28,12 +28,12 @@ namespace Aevareth.UI
 
         [Tooltip("Elemental shader glows mirroring existing sprite tracks. Presentation only.")]
         public GlowTrack[] Glows = Array.Empty<GlowTrack>();
-        [Tooltip("Glows draw at this Unity quality level and above (0 Very Low .. 5 Ultra); 1 turns them off only at Very Low. Android builds default to Medium (2).")]
-        [Range(0, 5)] public int GlowMinimumQuality = 1;
+        [Tooltip("Glows draw at this graphics tier and above (0 Smooth, 1 Medium, 2 High); 1 turns them off only on Smooth.")]
+        [Range(0, 2)] public int GlowMinimumQuality = 1;
 
         private void SampleGlows(float time, float duration, bool reduced, bool softFlash)
         {
-            bool quality = QualitySettings.GetQualityLevel() >= GlowMinimumQuality;
+            bool quality = (int)GraphicsQualityService.Tier >= GlowMinimumQuality;
             // The elemental motion follows the battle clock; Reduced Motion and Reduced Flash hold it still.
             float clock = reduced || softFlash ? 0f : Mathf.Max(0f, time * duration);
             foreach (var glow in Glows)

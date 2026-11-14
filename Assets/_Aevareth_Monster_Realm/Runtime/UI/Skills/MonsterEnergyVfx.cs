@@ -51,9 +51,14 @@ namespace Aevareth.UI
                 main.startSizeX = .045f * _style.ParticleStretch.x;
                 main.startSizeY = .045f * _style.ParticleStretch.y;
                 var velocity = Particles.velocityOverLifetime; velocity.y = _style.ParticleRise;
-                var emission = Particles.emission; emission.rateOverTime = _persistent ? _style.AmbientRate : 0;
+                var emission = Particles.emission; emission.rateOverTime = _persistent ? AmbientRate : 0;
             }
         }
+
+        // The rim and aura layers carry the status meaning on every tier; only the drifting motes thin out.
+        private float AmbientRate => _style.AmbientRate * GraphicsQualityService.ParticleDensity;
+        private int ActivationParticles => _style.ActivationParticles <= 0 ? 0 :
+            Mathf.Max(1, Mathf.RoundToInt(_style.ActivationParticles * GraphicsQualityService.ParticleDensity));
 
         public bool BeginExit()
         {
@@ -118,8 +123,8 @@ namespace Aevareth.UI
             else
             {
                 bool emit = _exitAt < 0 && _fade >= .99f && (_persistent || age <= _style.Buildup + _style.Hold);
-                var emission = Particles.emission; emission.rateOverTime = emit && _persistent ? _style.AmbientRate : 0;
-                if (emit && !_activated && age >= _style.Buildup) { Particles.Emit(_style.ActivationParticles); _activated = true; }
+                var emission = Particles.emission; emission.rateOverTime = emit && _persistent ? AmbientRate : 0;
+                if (emit && !_activated && age >= _style.Buildup) { Particles.Emit(ActivationParticles); _activated = true; }
                 // Manual bounded simulation keeps pooled auras independent of combat clocks and stalled frames.
                 float step = _lastAge < 0 ? .001f : Mathf.Clamp(age - _lastAge, 0, .1f);
                 Particles.Simulate(step, true, false, false);

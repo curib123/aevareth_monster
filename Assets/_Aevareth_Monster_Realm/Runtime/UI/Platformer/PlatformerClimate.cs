@@ -74,11 +74,23 @@ namespace Aevareth.UI
         {
             if (_weights == null) Awake();
             _current = -1;
+            _levels = new float[_variants.Length];
+            GraphicsQualityService.TierChanged += OnTierChanged;
             Begin(Pick(_weights, -1, UnityEngine.Random.value));
+        }
+
+        private float[] _levels;
+
+        // Emission rates only: live particles are never cleared, so a tier change thins the weather without a pop.
+        private void OnTierChanged(GraphicsTier tier)
+        {
+            if (_levels == null) return;
+            for (int i = 0; i < _variants.Length; i++) if (i == _current || i == _incoming) SetLevel(i, _levels[i]);
         }
 
         private void OnDisable()
         {
+            GraphicsQualityService.TierChanged -= OnTierChanged;
             for (int i = 0; i < _variants.Length; i++)
                 foreach (var system in _variants[i].Systems)
                     if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -121,12 +133,14 @@ namespace Aevareth.UI
 
         private void SetLevel(int variant, float level)
         {
+            if (_levels != null && variant < _levels.Length) _levels[variant] = level;
+            float density = GraphicsQualityService.EnvironmentDensity;
             var systems = _variants[variant].Systems;
             for (int j = 0; j < systems.Length; j++)
             {
                 if (systems[j] == null) continue;
                 var emission = systems[j].emission;
-                emission.rateOverTimeMultiplier = _rates[variant][j] * level;
+                emission.rateOverTimeMultiplier = _rates[variant][j] * level * density;
             }
         }
 

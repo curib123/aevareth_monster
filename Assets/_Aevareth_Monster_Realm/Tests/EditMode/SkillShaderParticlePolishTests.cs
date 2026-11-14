@@ -150,18 +150,34 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void VeryLowQualityAndCanvasesWithoutTheChannelsShowNoGlow()
+        [Test] public void SmoothTierAndCanvasesWithoutTheChannelsShowNoGlow()
         {
             var (owner, _, _) = Instance("grass-leaf-dart", channels: true);
             var score = owner.AuthoredSequence;
             score.ConfigureCasterMotion(Vector2.zero, Vector2.zero, false, 200);
-            QualitySettings.SetQualityLevel(0, false);
-            for (int step = 0; step <= 100; step++)
+            try
             {
-                score.Sample(From, To, step / 100f, owner.Duration, owner.ReleaseTime, owner.ContactTime, false, false);
-                Assert.That(score.Glows.Any(g => g.Image.enabled), Is.False, "Very Low quality draws no glow layers.");
+                // The graphics tier gates the extra glow layer: Smooth drops it, Medium keeps it.
+                AevarethUiPreferences.GraphicsMode = GraphicsQualityMode.Smooth; GraphicsQualityService.Refresh();
+                for (int step = 0; step <= 100; step++)
+                {
+                    score.Sample(From, To, step / 100f, owner.Duration, owner.ReleaseTime, owner.ContactTime, false, false);
+                    Assert.That(score.Glows.Any(g => g.Image.enabled), Is.False, "The Smooth tier draws no glow layers.");
+                }
+                AevarethUiPreferences.GraphicsMode = GraphicsQualityMode.Medium; GraphicsQualityService.Refresh();
+                bool lit = false;
+                for (int step = 0; step <= 100 && !lit; step++)
+                {
+                    score.Sample(From, To, step / 100f, owner.Duration, owner.ReleaseTime, owner.ContactTime, false, false);
+                    lit = score.Glows.Any(g => g.Image.enabled);
+                }
+                Assert.That(lit, Is.True, "The Medium tier keeps the glow layer.");
             }
-            QualitySettings.SetQualityLevel(2, false);
+            finally
+            {
+                PlayerPrefs.DeleteKey(AevarethUiPreferences.GraphicsModeKey);
+                GraphicsQualityService.Release();
+            }
             var (bare, _, _) = Instance("grass-leaf-dart", channels: false);
             LogAssert.Expect(LogType.Warning, new Regex("TexCoord1 and TexCoord2"));
             for (int step = 0; step <= 100; step++)

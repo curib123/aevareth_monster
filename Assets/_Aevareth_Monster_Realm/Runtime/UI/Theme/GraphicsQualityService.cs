@@ -15,7 +15,8 @@ namespace Aevareth.UI
         private static GraphicsTier _applied = (GraphicsTier)(-1);
         private static int _appliedFps = -1;
         private static float _originalScale = -1f;
-        private static int _critical;
+        private static int _originalFps = int.MinValue;
+        private static float _holdUntil = -1f;
         private static bool _subscribed;
 
         public static event Action<GraphicsTier> TierChanged;
@@ -27,17 +28,33 @@ namespace Aevareth.UI
         public static GraphicsPreset Preset => GraphicsPreset.For(Tier);
         public static bool IsAuto => AevarethUiPreferences.GraphicsMode == GraphicsQualityMode.Auto;
 
-        /// <summary>Particle density multiplier for the active tier; reduced-flash halves nothing here, callers combine.</summary>
+        /// <summary>Secondary-particle multiplier for the active tier (1 on High). Callers combine it with reduced-flash rules.</summary>
         public static float ParticleDensity => Preset.ParticleDensity;
 
-        /// <summary>Quality changes are deferred while any cinematic holds this.</summary>
-        public static void BeginCritical() => _critical++;
-        public static void EndCritical() { if (_critical > 0) _critical--; }
+        /// <summary>Ambient world-particle multiplier for the active tier (1 on High).</summary>
+        public static float EnvironmentDensity => Preset.EnvironmentDensity;
+
+        /// <summary>
+        /// The URP asset is shared project state in the Editor, so render scale is applied only in players unless a test opts in.
+        /// Frame cap and every VFX density still follow the tier in the Editor.
+        /// </summary>
+        public static bool ApplyRenderScaleInEditor;
+
+        /// <summary>
+        /// Defers Auto changes for a cinematic (a skill cast or a capture). Time-bounded rather than counted, so a sequence
+        /// interrupted without cleanup can never freeze quality; each new cinematic extends the hold.
+        /// </summary>
+        public static void HoldChanges(float seconds)
+        {
+            if (seconds > 0f) _holdUntil = Mathf.Max(_holdUntil, Time.unscaledTime + seconds);
+        }
+
+        public static bool ChangesHeld => Time.unscaledTime < _holdUntil;
 
         public static void Tick(float unscaledDelta)
         {
             Ensure();
-            if (IsAuto && _governor != null && _governor.Sample(unscaledDelta, _critical > 0))
+            if (IsAuto && _governor != null && _governor.Sample(unscaledDelta, ChangesHeld))
                 Apply(_governor.Tier);
         }
 
@@ -53,6 +70,11 @@ namespace Aevareth.UI
         {
             if (_subscribed) { AevarethUiPreferences.Changed -= Refresh; _subscribed = false; }
             RestoreScale();
+            if (_originalFps != int.MinValue) Application.targetFrameRate = _originalFps;
+            _originalFps = int.MinValue;
+            _holdUntil = -1f;
+            // Without a running app (Editor previews, EditMode), casts show their full authored quality.
+            Tier = GraphicsTier.High;
             _governor = null; _applied = (GraphicsTier)(-1); _appliedFps = -1;
         }
 
@@ -76,6 +98,7 @@ namespace Aevareth.UI
             Tier = tier;
             if (changed || fps != _appliedFps)
             {
+                if (_originalFps == int.MinValue) _originalFps = Application.targetFrameRate;
                 Application.targetFrameRate = fps;
                 _appliedFps = fps;
             }
@@ -89,6 +112,7 @@ namespace Aevareth.UI
 
         private static void SetScale(float scale)
         {
+            if (Application.isEditor && !ApplyRenderScaleInEditor) return;
             if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset urp)
             {
                 if (_originalScale < 0f) _originalScale = urp.renderScale;

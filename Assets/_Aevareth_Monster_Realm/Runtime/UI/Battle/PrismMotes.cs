@@ -20,6 +20,10 @@ namespace Aevareth.UI
 
         public void Configure(ParticleSystem system) => _system = system;
 
+        // Per-call cap, thinned by the graphics tier (High keeps every mote); a requested emission always shows one mote.
+        private int Budget(int count) => count <= 0 ? 0 :
+            Mathf.Max(1, Mathf.RoundToInt(Mathf.Min(count, _maxPerCall) * GraphicsQualityService.ParticleDensity));
+
         private void OnEnable() => Prepare();
         private void OnDisable() => Clear();
 
@@ -50,7 +54,7 @@ namespace Aevareth.UI
         public void Trail(Vector3 world, Vector3 behindWorld, int count, float life, Color color)
         {
             if (!Ready) return;
-            count = Mathf.Min(count, _maxPerCall);
+            count = Budget(count);
             for (int i = 0; i < count; i++)
                 Emit(world + Random.insideUnitSphere * 6f, Vector3.Lerp(world, behindWorld, Random.Range(.5f, 1f)), life, color, RandomSize() * .6f);
         }
@@ -59,7 +63,7 @@ namespace Aevareth.UI
         public void Burst(Vector3 centerWorld, int count, float radius, float life, Color color)
         {
             if (!Ready) return;
-            count = Mathf.Min(count, _maxPerCall);
+            count = Budget(count);
             for (int i = 0; i < count; i++)
             {
                 Vector2 direction = Random.insideUnitCircle.normalized;
@@ -71,7 +75,7 @@ namespace Aevareth.UI
         public void Stream(Vector3 fromWorld, Vector3 toWorld, int count, float spread, float life, Color color)
         {
             if (!Ready) return;
-            count = Mathf.Min(count, _maxPerCall);
+            count = Budget(count);
             for (int i = 0; i < count; i++)
                 Emit(fromWorld + (Vector3)(Random.insideUnitCircle * spread), toWorld + Random.insideUnitSphere * 5f, life, color, RandomSize());
         }
@@ -80,7 +84,7 @@ namespace Aevareth.UI
         public void Converge(Vector3 centerWorld, int count, float radius, float life, Color color)
         {
             if (!Ready) return;
-            count = Mathf.Min(count, _maxPerCall);
+            count = Budget(count);
             for (int i = 0; i < count; i++)
                 Emit(centerWorld + (Vector3)(Random.insideUnitCircle.normalized * radius * Random.Range(.6f, 1f)), centerWorld, life, color, RandomSize());
         }

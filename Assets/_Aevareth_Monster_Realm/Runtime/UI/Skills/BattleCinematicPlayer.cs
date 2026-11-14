@@ -112,6 +112,7 @@ namespace Aevareth.UI
                 _arena == null || _effectRoot == null || _catalog == null) yield break;
             BattleSkillPresentation prefab = _catalog.Find(skill.Id);
             if (prefab == null) yield break;
+            GraphicsQualityService.HoldChanges(prefab.Duration + 1f);
             // These short clips are normally imported without preloading so the entire
             // catalog does not decompress at once. Load only this cast's cues before its
             // clock starts; otherwise Unity may begin a first-use cue after its visual hit.

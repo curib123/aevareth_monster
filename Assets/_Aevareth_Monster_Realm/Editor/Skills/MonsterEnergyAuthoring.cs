@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
@@ -120,6 +121,40 @@ namespace Aevareth.Editor
                 copy.Id = "status-" + fallback; copy.ParticleMaterial = source.ParticleMaterial; styles.Add(copy);
             }
             catalog.Styles = styles.ToArray(); AssetDatabase.CreateAsset(catalog, CatalogPath); return catalog;
+        }
+
+        /// <summary>
+        /// Narrow, additive: appends a designed style for each active support skill that has none, leaving every saved style
+        /// untouched. Venomglass Dart (Poison debuff) joined the supports after the catalog was first authored, so its bound
+        /// rig found no style and drew nothing. Its palette is sampled from its own atlas: acid green over dark violet.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Skills/Add Missing Support Energy Styles")]
+        public static void AddMissingSupportStyles()
+        {
+            RequireCleanBatch();
+            var catalog = AssetDatabase.LoadAssetAtPath<MonsterEnergyCatalog>(CatalogPath);
+            if (catalog == null) throw new InvalidOperationException("Author the foundation first.");
+            var styles = new List<MonsterEnergyCatalog.Style>(catalog.Styles);
+            int added = 0;
+            foreach (var skill in BattleSkills.All.Where(SkillStatusPresentation.Supports))
+            {
+                if (catalog.Find(skill.Id) != null) continue;
+                MonsterEnergyCatalog.Style style;
+                switch (skill.Id)
+                {
+                    case "poison-venomglass-dart":
+                        // Rising spores that creep slowly (Bloom pattern), unlike Thornbind's falling violet thorns.
+                        style = Style(skill.Id, MonsterEnergyPattern.Bloom, new Color(.55f, .86f, .16f), new Color(.45f, .22f, .66f), .26f, .55f, 9, 4);
+                        style.Hold = .3f; style.Fade = .42f; style.Phase = 2.4f; style.ParticleRise = .18f;
+                        break;
+                    default: throw new InvalidOperationException("Design an energy style for " + skill.Id);
+                }
+                styles.Add(style); added++;
+            }
+            if (added == 0) { Debug.Log("MONSTER_ENERGY_SUPPORT_STYLES: none missing."); return; }
+            catalog.Styles = styles.ToArray();
+            EditorUtility.SetDirty(catalog); AssetDatabase.SaveAssets();
+            Debug.Log("MONSTER_ENERGY_SUPPORT_STYLES_ADDED: " + added);
         }
 
         private static MonsterEnergyCatalog.Style Style(string id, MonsterEnergyPattern pattern, Color primary, Color secondary,

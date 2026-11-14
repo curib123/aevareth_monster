@@ -31,7 +31,7 @@ namespace Aevareth.UI
         }
 
         public ElementalVfxPreset ElementPreset;
-        [Tooltip("Low / Medium / High; selected by Unity quality level, clamped to these three authored tiers.")]
+        [Tooltip("Smooth / Medium / High profiles, selected by GraphicsQualityService.Tier. Casts without profiles scale by the tier's particle density.")]
         public SkillVfxQualityProfile[] QualityProfiles = Array.Empty<SkillVfxQualityProfile>();
         public TrailTrack[] Trails = Array.Empty<TrailTrack>();
         public MeshTrack[] Meshes = Array.Empty<MeshTrack>();
@@ -91,12 +91,19 @@ namespace Aevareth.UI
             Director.time = seconds; Director.Evaluate(); _directorTime = seconds;
         }
 
+        /// <summary>Impact feedback keeps at least this share of its particles on every tier, so contact always reads.</summary>
+        private const float ImpactDensityFloor = .6f;
+
         private void ApplyQuality()
         {
-            if (_qualityApplied || ElementPreset == null) return;
+            if (_qualityApplied) return;
             _qualityApplied = true;
-            if (QualityProfiles.Length > 0)
+            bool profiled = ElementPreset != null;
+            if (profiled && QualityProfiles.Length > 0)
                 _quality = QualityProfiles[Mathf.Clamp((int)GraphicsQualityService.Tier, 0, QualityProfiles.Length - 1)];
+            float density = GraphicsQualityService.ParticleDensity;
+            // High keeps every authored budget untouched; only profiled casts and lower tiers change anything.
+            if (!profiled && density >= .999f) return;
             int total = Particles.Length + ImpactParticles.Length;
             if (_particleCaps == null || _particleCaps.Length != total)
             { _particleCaps = new int[total]; _emissionRates = new float[total]; }
@@ -106,8 +113,16 @@ namespace Aevareth.UI
                 if (track.System == null) continue;
                 var main = track.System.main; var emission = track.System.emission;
                 _particleCaps[i] = main.maxParticles; _emissionRates[i] = emission.rateOverTimeMultiplier;
-                main.maxParticles = Mathf.Min(main.maxParticles, _quality != null ? _quality.ParticleCap : 48);
-                emission.rateOverTimeMultiplier *= _quality != null ? _quality.EmissionScale : .65f;
+                if (profiled)
+                {
+                    main.maxParticles = Mathf.Min(main.maxParticles, _quality != null ? _quality.ParticleCap : 48);
+                    emission.rateOverTimeMultiplier *= _quality != null ? _quality.EmissionScale : .65f;
+                    continue;
+                }
+                // Secondary tracks thin out with the tier; impact tracks keep a readable floor. Timing never changes.
+                float share = i < Particles.Length ? density : Mathf.Max(density, ImpactDensityFloor);
+                main.maxParticles = Mathf.Max(1, Mathf.CeilToInt(main.maxParticles * share));
+                emission.rateOverTimeMultiplier *= share;
             }
         }
 

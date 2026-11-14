@@ -621,6 +621,8 @@ namespace Aevareth.UI
 
         private IEnumerator AnimateCapture(ItemDefinition item)
         {
+            // Auto graphics never switches tier while the Prism sequence plays (time-bounded; covers the longest shake).
+            GraphicsQualityService.HoldChanges(8f);
             // The model has already committed the attempt. This is presentation only: neither
             // the outcome nor item consumption may depend on an animation completing.
             var prism = item != null && item.IsPrism ? item :
