@@ -1084,3 +1084,15 @@ in their next free slot. Cast duration is 2.0 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Nettle Lash (Poison, Direct), 2026-11-14
+
+`poison-nettle-lash` is the thirty-sixth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 160% offence, 15 uses, 1 gameplay hit. It is Poison's fourth skill: stinging nettle tendrils uncoil from the caster's forearms, it sprints low along the depth lane, whips the target in a rapid triple lash (one gameplay hit; the lashes are visual) and recoils to its exact anchor as venom flecks sizzle. It gains 20% power against targets at or below 30% HP, as designed in the lab. The green tendrils read subtly against the leafy target and may merit Inspector tuning. Only the eight Poison monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Poison monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 1.9 s with release, contact and recovery markers 0.26, 0.56 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/nettle-lash` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

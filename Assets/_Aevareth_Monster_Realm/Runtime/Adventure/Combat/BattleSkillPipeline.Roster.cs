@@ -30,6 +30,7 @@ namespace Aevareth.Adventure
             "electric-tidecall-arc",
             "electric-voltstride-knee",
             "fire-pyreclaw-swipe",
+            "poison-nettle-lash",
         };
     }
 }

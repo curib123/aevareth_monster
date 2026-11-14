@@ -2707,6 +2707,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "poison-nettle-lash",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-nettle-lash-charge.wav",
+     "beats": [
+      {
+       "name": "Tendrils uncoil begins",
+       "normalized": 0.03,
+       "seconds": 0.057
+      },
+      {
+       "name": "Tendrils uncoil peaks",
+       "normalized": 0.2025,
+       "seconds": 0.3848
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-nettle-lash-release.wav",
+     "beats": [
+      {
+       "name": "Low hunched sprint",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-nettle-lash-impact.wav",
+     "beats": [
+      {
+       "name": "Triple nettle lash",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-nettle-lash-block.wav",
+     "beats": [
+      {
+       "name": "shield catches nettle lash",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-nettle-lash-recovery.wav",
+     "beats": [
+      {
+       "name": "Venom flecks sizzle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

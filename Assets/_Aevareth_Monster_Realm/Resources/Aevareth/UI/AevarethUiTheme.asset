@@ -261,6 +261,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 5d0d5475c5af78246976145def55af42, type: 3}
   - Id: rune_fire-pyreclaw-swipe
     Sprite: {fileID: 21300000, guid: e065ddf318e24884399eba002d0436ab, type: 3}
+  - Id: rune_poison-nettle-lash
+    Sprite: {fileID: 21300000, guid: 014e179285c35654fb0ecb284539ae14, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

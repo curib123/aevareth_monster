@@ -1,0 +1,696 @@
+fileFormatVersion: 2
+guid: 66938bf61c30e6042b9de64e05fae9bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3214878108709020835
+    second: nettle-lash-atlas_0
+  - first:
+      213: 5936436501329758720
+    second: nettle-lash-atlas_1
+  - first:
+      213: -4485883282039372385
+    second: nettle-lash-atlas_2
+  - first:
+      213: 8834412379067401965
+    second: nettle-lash-atlas_3
+  - first:
+      213: 4130222488800004396
+    second: nettle-lash-atlas_4
+  - first:
+      213: -5518523094749833561
+    second: nettle-lash-atlas_5
+  - first:
+      213: -1191538013216382419
+    second: nettle-lash-atlas_6
+  - first:
+      213: 6696346935944461943
+    second: nettle-lash-atlas_7
+  - first:
+      213: 3540179245767091196
+    second: nettle-lash-atlas_8
+  - first:
+      213: -2146369629183009628
+    second: nettle-lash-atlas_9
+  - first:
+      213: -7249267988275597212
+    second: nettle-lash-atlas_10
+  - first:
+      213: -5823844768255134824
+    second: nettle-lash-atlas_11
+  - first:
+      213: 3901098482557646381
+    second: nettle-lash-atlas_12
+  - first:
+      213: 2175118716771049090
+    second: nettle-lash-atlas_13
+  - first:
+      213: 7363634874929435667
+    second: nettle-lash-atlas_14
+  - first:
+      213: 1913021955364365859
+    second: nettle-lash-atlas_15
+  - first:
+      213: -7119485386769785928
+    second: nettle-lash-atlas_16
+  - first:
+      213: -4354346692531637797
+    second: nettle-lash-atlas_17
+  - first:
+      213: 6872107069079299563
+    second: nettle-lash-atlas_18
+  - first:
+      213: -2868467869652570964
+    second: nettle-lash-atlas_19
+  - first:
+      213: -4292177378050541109
+    second: nettle-lash-atlas_20
+  - first:
+      213: -1031185909446430154
+    second: nettle-lash-atlas_21
+  - first:
+      213: -3880461530232321207
+    second: nettle-lash-atlas_22
+  - first:
+      213: 8341259914372238255
+    second: nettle-lash-atlas_23
+  - first:
+      213: 843519404015746236
+    second: nettle-lash-atlas_24
+  - first:
+      213: 6499544185249203263
+    second: nettle-lash-atlas_25
+  - first:
+      213: -3748155545488558419
+    second: nettle-lash-atlas_26
+  - first:
+      213: 5084920578673333479
+    second: nettle-lash-atlas_27
+  - first:
+      213: -8487801947400115049
+    second: nettle-lash-atlas_28
+  - first:
+      213: 5292883778520575365
+    second: nettle-lash-atlas_29
+  - first:
+      213: -4754714611090848117
+    second: nettle-lash-atlas_30
+  - first:
+      213: 8303822643533543893
+    second: nettle-lash-atlas_31
+  - first:
+      213: -2198007115117246687
+    second: nettle-lash-atlas_32
+  - first:
+      213: -89517280633622823
+    second: nettle-lash-atlas_33
+  - first:
+      213: 836327822188040516
+    second: nettle-lash-atlas_34
+  - first:
+      213: -4826159474638290710
+    second: nettle-lash-atlas_35
+  - first:
+      213: 7803108404618757938
+    second: nettle-lash-atlas_36
+  - first:
+      213: 1001169982519698795
+    second: nettle-lash-atlas_37
+  - first:
+      213: -3883370227098555730
+    second: nettle-lash-atlas_38
+  - first:
+      213: 2256619246241669479
+    second: nettle-lash-atlas_39
+  - first:
+      213: 1318687147987097313
+    second: nettle-lash-atlas_40
+  - first:
+      213: -1818344891355304804
+    second: nettle-lash-atlas_41
+  - first:
+      213: -1246556450520352
+    second: nettle-lash-atlas_42
+  - first:
+      213: -7690094900779637164
+    second: nettle-lash-atlas_43
+  - first:
+      213: -5204834370925716873
+    second: nettle-lash-atlas_44
+  - first:
+      213: -3660583480190574799
+    second: nettle-lash-atlas_45
+  - first:
+      213: 2173034101486769860
+    second: nettle-lash-atlas_46
+  - first:
+      213: -746607718406395355
+    second: nettle-lash-atlas_47
+  - first:
+      213: -4582898168808605289
+    second: nettle-lash-atlas_48
+  - first:
+      213: -8064193135806728760
+    second: nettle-lash-atlas_49
+  - first:
+      213: -7072453448501738990
+    second: nettle-lash-atlas_50
+  - first:
+      213: -6926009704485761013
+    second: nettle-lash-atlas_51
+  - first:
+      213: -5491096011667313178
+    second: nettle-lash-atlas_52
+  - first:
+      213: -2677833151758071437
+    second: nettle-lash-atlas_53
+  - first:
+      213: 2443112462775345298
+    second: nettle-lash-atlas_54
+  - first:
+      213: 4500915474841418487
+    second: nettle-lash-atlas_55
+  - first:
+      213: -8133953684520788740
+    second: nettle-lash-atlas_56
+  - first:
+      213: 618330408668591105
+    second: nettle-lash-atlas_57
+  - first:
+      213: -8108764634468920365
+    second: nettle-lash-atlas_58
+  - first:
+      213: -8640156989763815363
+    second: nettle-lash-atlas_59
+  - first:
+      213: 8951783014370165144
+    second: nettle-lash-atlas_60
+  - first:
+      213: 1792787100917855107
+    second: nettle-lash-atlas_61
+  - first:
+      213: 6319836884684394260
+    second: nettle-lash-atlas_62
+  - first:
+      213: -7657598762173295502
+    second: nettle-lash-atlas_63
+  - first:
+      213: 6124035181423624527
+    second: nettle-lash-atlas_64
+  - first:
+      213: 81810374653029602
+    second: nettle-lash-atlas_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nettle-lash-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77823ec0c273c8a4a8e3a847181871ba
+      internalID: 1687504828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c74f99d566d90c74298dfea07b7cc95b
+      internalID: 1361457479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24eea76b5496bec44b6e2ed449eade3b
+      internalID: -1733110929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce56964c2eac12549882403c533c2aca
+      internalID: 1249335926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a97819ef14b6354f952fdc8396edcfb
+      internalID: 357087362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c0f71531a08e244a75c4d0d5224577
+      internalID: -1756078949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e50245c43aab351429cdbf83e2b6bf88
+      internalID: 396505401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a75572e0810de974781ebdd6385532a3
+      internalID: 1629157474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7a543af59651e542bb90b899b226370
+      internalID: -1577946600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83e4d9ea0aab8574d8c5745dd8c170a7
+      internalID: -128850020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 631e1b90e8be8064c8159c6b017664bb
+      internalID: 70773212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25281462be0b1434a8d40d34f355b047
+      internalID: -783480668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5134ab2333d77844eb0d112ce0f39813
+      internalID: 1270749882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a3ec0c19f221db4cbc2c43b2b2442ba
+      internalID: -1972962345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c923b700083133e45964e16cded4a8bc
+      internalID: 990262200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nettle-lash-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9b910e73937a8d48bfb85decdbed134
+      internalID: -1299099260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f59e6db8c26bf414a8c6a4c742d409dd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nettle-lash-00: 1687504828
+      nettle-lash-01: 1361457479
+      nettle-lash-02: -1733110929
+      nettle-lash-03: 1249335926
+      nettle-lash-04: 357087362
+      nettle-lash-05: -1756078949
+      nettle-lash-06: 396505401
+      nettle-lash-07: 1629157474
+      nettle-lash-08: -1577946600
+      nettle-lash-09: -128850020
+      nettle-lash-10: 70773212
+      nettle-lash-11: -783480668
+      nettle-lash-12: 1270749882
+      nettle-lash-13: -1972962345
+      nettle-lash-14: 990262200
+      nettle-lash-15: -1299099260
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
