@@ -1918,7 +1918,7 @@
    "name": "Prism Mind Ward",
    "element": "Psychic",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1947,7 +1947,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 20% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "A shimmering barrier of thought forms before the caster and turns blows back on their source. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.7 s). Anticipation: a point of light hangs in front of the caster. Forming: a prism barrier of thin triangular panes assembles before it, leaving the monster visible. Absorb: each blocked blow refracts into a spectrum of thin beams that fan back toward the attacker as a visual reaction only. Signature: panes that refract. Finish: the panes drift apart and fade when it ends or breaks. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: warbling tone and glassy pulse.",
    "placeholder": "Developer placeholder only: the shared Psychic ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
