@@ -1,0 +1,736 @@
+fileFormatVersion: 2
+guid: e69d5dc8e0621914bba92fb07b05c95b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8441481773822775034
+    second: torrent-combo-atlas_0
+  - first:
+      213: 5588222405979330572
+    second: torrent-combo-atlas_1
+  - first:
+      213: 8294657738489227859
+    second: torrent-combo-atlas_2
+  - first:
+      213: -738889234910972234
+    second: torrent-combo-atlas_3
+  - first:
+      213: -2719117855128256773
+    second: torrent-combo-atlas_4
+  - first:
+      213: -4763819576769931331
+    second: torrent-combo-atlas_5
+  - first:
+      213: 1792676488653763412
+    second: torrent-combo-atlas_6
+  - first:
+      213: -2885280074418797129
+    second: torrent-combo-atlas_7
+  - first:
+      213: -1856392969350295484
+    second: torrent-combo-atlas_8
+  - first:
+      213: 7457598868419809435
+    second: torrent-combo-atlas_9
+  - first:
+      213: 6538538703340059411
+    second: torrent-combo-atlas_10
+  - first:
+      213: -6254814074281982607
+    second: torrent-combo-atlas_11
+  - first:
+      213: 2631403016198136009
+    second: torrent-combo-atlas_12
+  - first:
+      213: -7091322704193048677
+    second: torrent-combo-atlas_13
+  - first:
+      213: 2312864144091794753
+    second: torrent-combo-atlas_14
+  - first:
+      213: 6067346928371863836
+    second: torrent-combo-atlas_15
+  - first:
+      213: -2084137545323045713
+    second: torrent-combo-atlas_16
+  - first:
+      213: -6959512994397295523
+    second: torrent-combo-atlas_17
+  - first:
+      213: 8399119376537622396
+    second: torrent-combo-atlas_18
+  - first:
+      213: 7013242276522765988
+    second: torrent-combo-atlas_19
+  - first:
+      213: -7244530249456995428
+    second: torrent-combo-atlas_20
+  - first:
+      213: 5067055904324043954
+    second: torrent-combo-atlas_21
+  - first:
+      213: -2426082737998915844
+    second: torrent-combo-atlas_22
+  - first:
+      213: 3952745315621867796
+    second: torrent-combo-atlas_23
+  - first:
+      213: -1228917123685491062
+    second: torrent-combo-atlas_24
+  - first:
+      213: -7571238322973899585
+    second: torrent-combo-atlas_25
+  - first:
+      213: -2705330854680030239
+    second: torrent-combo-atlas_26
+  - first:
+      213: -3551843788493976019
+    second: torrent-combo-atlas_27
+  - first:
+      213: 3049515722997384858
+    second: torrent-combo-atlas_28
+  - first:
+      213: -7439145092208827888
+    second: torrent-combo-atlas_29
+  - first:
+      213: 5811270265993979766
+    second: torrent-combo-atlas_30
+  - first:
+      213: 5578758139228179135
+    second: torrent-combo-atlas_31
+  - first:
+      213: 4540280870773216198
+    second: torrent-combo-atlas_32
+  - first:
+      213: 561857932132082985
+    second: torrent-combo-atlas_33
+  - first:
+      213: -7690118062449516582
+    second: torrent-combo-atlas_34
+  - first:
+      213: 890402545063108101
+    second: torrent-combo-atlas_35
+  - first:
+      213: -2433311059452884888
+    second: torrent-combo-atlas_36
+  - first:
+      213: -2211661582528264889
+    second: torrent-combo-atlas_37
+  - first:
+      213: -1068803725970988061
+    second: torrent-combo-atlas_38
+  - first:
+      213: -3451456230278196154
+    second: torrent-combo-atlas_39
+  - first:
+      213: 918162355771860921
+    second: torrent-combo-atlas_40
+  - first:
+      213: 477471674572449397
+    second: torrent-combo-atlas_41
+  - first:
+      213: 6076386774335475731
+    second: torrent-combo-atlas_42
+  - first:
+      213: -1859052888131220142
+    second: torrent-combo-atlas_43
+  - first:
+      213: -4238528286711279428
+    second: torrent-combo-atlas_44
+  - first:
+      213: -756190527426956288
+    second: torrent-combo-atlas_45
+  - first:
+      213: 7568887947054620760
+    second: torrent-combo-atlas_46
+  - first:
+      213: -3367358982814564247
+    second: torrent-combo-atlas_47
+  - first:
+      213: -3544184473159293741
+    second: torrent-combo-atlas_48
+  - first:
+      213: 2645028087036236609
+    second: torrent-combo-atlas_49
+  - first:
+      213: -3758250235319308361
+    second: torrent-combo-atlas_50
+  - first:
+      213: -1668349495768274297
+    second: torrent-combo-atlas_51
+  - first:
+      213: 6581313770514545561
+    second: torrent-combo-atlas_52
+  - first:
+      213: -6779499255708872628
+    second: torrent-combo-atlas_53
+  - first:
+      213: 1049693874667610663
+    second: torrent-combo-atlas_54
+  - first:
+      213: -2494406054826896155
+    second: torrent-combo-atlas_55
+  - first:
+      213: -4705976236031462593
+    second: torrent-combo-atlas_56
+  - first:
+      213: 7135887003287279230
+    second: torrent-combo-atlas_57
+  - first:
+      213: -6615028856038545805
+    second: torrent-combo-atlas_58
+  - first:
+      213: 3722780215801494123
+    second: torrent-combo-atlas_59
+  - first:
+      213: -7935300577482672076
+    second: torrent-combo-atlas_60
+  - first:
+      213: -2148582673358815496
+    second: torrent-combo-atlas_61
+  - first:
+      213: 3106352370786982643
+    second: torrent-combo-atlas_62
+  - first:
+      213: 7123997181237953120
+    second: torrent-combo-atlas_63
+  - first:
+      213: 1129767364371406407
+    second: torrent-combo-atlas_64
+  - first:
+      213: 1868229640746012114
+    second: torrent-combo-atlas_65
+  - first:
+      213: 7054062212505489565
+    second: torrent-combo-atlas_66
+  - first:
+      213: 6619233284706820418
+    second: torrent-combo-atlas_67
+  - first:
+      213: 6561361667283000009
+    second: torrent-combo-atlas_68
+  - first:
+      213: 869070489640026657
+    second: torrent-combo-atlas_69
+  - first:
+      213: 6078717594778603466
+    second: torrent-combo-atlas_70
+  - first:
+      213: 4416402807559784039
+    second: torrent-combo-atlas_71
+  - first:
+      213: 6167163881415135215
+    second: torrent-combo-atlas_72
+  - first:
+      213: -8668277537320591266
+    second: torrent-combo-atlas_73
+  - first:
+      213: 2087829863218189123
+    second: torrent-combo-atlas_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: torrent-combo-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdd5917d8638b6d4a9b86922fd011db7
+      internalID: -935590654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afebd8e25106d3e42b111019cc41697e
+      internalID: 1002982393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4141d8c3b32c8fc49909f5236391ed6b
+      internalID: 1875476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234719da93124fc4e8dd62e1d136d71b
+      internalID: 121609688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7a59ce9867b25248b3a58fcc0407880
+      internalID: 2103435888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d7e369608516044eabcfacbe61db490
+      internalID: 1376556239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98ac8fd88bb980b4b95bb3aecf25b732
+      internalID: 1042560310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71345c173c2395b4aaf453b3bd154bf7
+      internalID: -1716826719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbdc1fd36fe217648af80fc2ec1a9763
+      internalID: -1168757823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11b8aba1b980d0a46acf3d6c81be1c05
+      internalID: 1250204560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 594c9ff5ade09dd43831f736b63bfc30
+      internalID: -1142186313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 437eb184a4c3cb440be48631417f9990
+      internalID: 1397374074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4925b73e088fc60488fea848a2eea2fa
+      internalID: 1178462118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a84363f7e351c542bb055fc1edfd3e0
+      internalID: -660563189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b273771cff3a66843997b919cc884a67
+      internalID: 328954603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: torrent-combo-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4b9d60359a661458c918441c5bf075
+      internalID: 268206108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31cffa7846842ca429ba820baafd53de
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      torrent-combo-00: -935590654
+      torrent-combo-01: 1002982393
+      torrent-combo-02: 1875476
+      torrent-combo-03: 121609688
+      torrent-combo-04: 2103435888
+      torrent-combo-05: 1376556239
+      torrent-combo-06: 1042560310
+      torrent-combo-07: -1716826719
+      torrent-combo-08: -1168757823
+      torrent-combo-09: 1250204560
+      torrent-combo-10: -1142186313
+      torrent-combo-11: 1397374074
+      torrent-combo-12: 1178462118
+      torrent-combo-13: -660563189
+      torrent-combo-14: 328954603
+      torrent-combo-15: 268206108
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

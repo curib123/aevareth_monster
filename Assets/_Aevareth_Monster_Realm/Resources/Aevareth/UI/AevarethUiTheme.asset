@@ -293,6 +293,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 3bab324062e9c71478e8b8884f170a8c, type: 3}
   - Id: rune_ice-hailstep-volley
     Sprite: {fileID: 21300000, guid: c89dc30d7566edb48bc771c2ef28c435, type: 3}
+  - Id: rune_water-torrent-combo
+    Sprite: {fileID: 21300000, guid: 0b3b89c0013d4594e8966df94b69ed4a, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

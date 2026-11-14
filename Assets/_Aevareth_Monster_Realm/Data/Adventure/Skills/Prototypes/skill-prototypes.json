@@ -2477,7 +2477,7 @@
    "name": "Torrent Combo",
    "element": "Water",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 150,
    "uses": 15,
@@ -2510,7 +2510,7 @@
    "animation": "Sequence (~2.2 s). Anticipation: the caster coils water around its fins and rocks back. Travel: it surfs a low wave toward the target. Contact: a tail strike lands, then a returning fin strike on the rebound. Signature: the strike and rebound pair. Finish: the wave recedes as the caster glides back to its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. Multi-Hit: 2 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: splashes, wet slaps and receding water.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill water-torrent-combo (Direct Multi-Hit, Water) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-dark-nightclaw-triple",

@@ -25,6 +25,7 @@ MonoBehaviour:
   - water-tidal-hammerfin
   - water-riptide-lance
   - water-tidebloom-surge
+  - water-torrent-combo
   - electric-lightning-dash
   - grass-grove-focus
   - grass-root-aegis
@@ -38,7 +39,6 @@ MonoBehaviour:
   - fire-cinder-brand
   - ice-glacier-needle
   - light-sunpierce-ray
-  - air-swiftwing-rush
   Front: {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
   Back: {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
   EvolutionFront:

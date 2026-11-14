@@ -46,6 +46,7 @@ namespace Aevareth.Adventure
             "electric-voltpunch-chain",
             "fire-emberfist-flurry",
             "ice-hailstep-volley",
+            "water-torrent-combo",
         };
     }
 }

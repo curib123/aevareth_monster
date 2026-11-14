@@ -3807,6 +3807,76 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "water-torrent-combo",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-torrent-combo-charge.wav",
+     "beats": [
+      {
+       "name": "Water coils on fins begins",
+       "normalized": 0.03,
+       "seconds": 0.066
+      },
+      {
+       "name": "Water coils on fins peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4455
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-torrent-combo-release.wav",
+     "beats": [
+      {
+       "name": "Surfing approach",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-torrent-combo-impact.wav",
+     "beats": [
+      {
+       "name": "Two water strikes",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Two water strikes hit 2",
+       "normalized": 0.595,
+       "seconds": 0.142
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-torrent-combo-block.wav",
+     "beats": [
+      {
+       "name": "shield catches torrent combo",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-torrent-combo-recovery.wav",
+     "beats": [
+      {
+       "name": "Wake recedes",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

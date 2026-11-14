@@ -64,6 +64,7 @@ MonoBehaviour:
   - electric-voltpunch-chain
   - fire-emberfist-flurry
   - ice-hailstep-volley
+  - water-torrent-combo
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -116,3 +117,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1ab3b60bef8be29489ebf1381166b10c, type: 3}
   - {fileID: 21300000, guid: 3bab324062e9c71478e8b8884f170a8c, type: 3}
   - {fileID: 21300000, guid: c89dc30d7566edb48bc771c2ef28c435, type: 3}
+  - {fileID: 21300000, guid: 0b3b89c0013d4594e8966df94b69ed4a, type: 3}
