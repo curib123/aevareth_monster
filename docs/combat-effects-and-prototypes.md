@@ -89,8 +89,8 @@ five-phase SFX timing specification and a developer placeholder. `SkillPrototype
 
 | Readiness | Meaning | Count |
 | --- | --- | ---: |
-| `LogicOnly` | Rules defined and validated generically | 40 |
-| `ReadyForVisualProduction` | Wave one: mechanics covered by dedicated lab tests; specs ready for art, animation and audio | 9 |
+| `LogicOnly` | Rules defined and validated generically | 0 |
+| `ReadyForVisualProduction` | Mechanics validated by the lab tests (wave one has dedicated tests; every record has the generic bounded-turn test) and an authored, unique animation sequence; specs ready for art, animation and audio. Wave two records start with `Sequence (~` and name a Signature and a Finish | 49 |
 | `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 1 (Venom Rupture) |
 | `VisualsIntegrated`, `ProductionReady` | Not yet reached by any prototype | 0 |
 
