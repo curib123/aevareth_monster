@@ -1489,7 +1489,7 @@
    "name": "Blinding Glare",
    "element": "Light",
    "category": "Debuff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1518,7 +1518,7 @@
    "disrupt": 0,
    "combos": "Uses the single Debuff slot: Weaken for its duration.",
    "counterplay": "Cleansing removes Weaken; a new debuff replaces it.",
-   "animation": "A short, controlled flash dazzles the target and leaves an afterglow around its eyes. Debuff: manifests at the target (or travels to it); the target stays independently positioned and its persistent indicator ends with the effect.",
+   "animation": "Sequence (~1.7 s). Anticipation: the caster raises a hand and a bright point forms beside the target's face. Manifest: a short, controlled glare opens at the target's eye line, replaced by a soft bloom when reduced flash is on. Persist: a dim halo and motes of afterimage orbit its head until the Debuff ends. Signature: a flash that leaves an afterglow. Finish: the motes drift out. Debuff: manifests at the target (or travels to it); the target stays independently positioned and its persistent indicator ends with the effect.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s, release as the effect leaves the caster or manifests, impact when it lands on the target, block when a shield absorbs a damaging Debuff, recovery as the indicator settles. Material: bright chime and swell.",
    "placeholder": "Developer placeholder only: the shared Light ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
