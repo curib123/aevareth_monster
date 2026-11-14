@@ -865,7 +865,7 @@
    "name": "Frostbite Fang",
    "element": "Ice",
    "category": "Direct",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 150,
    "uses": 15,
@@ -894,7 +894,7 @@
    "disrupt": 0,
    "combos": "Piercing skills ignore all of a Frostbitten target's defence; Glacier Needle consumes it (Ice -> Piercing).",
    "counterplay": "Shields absorb the piercing follow-up; cleansing removes Frostbite.",
-   "animation": "Breath fogs as the caster lunges; its bite leaves a spreading frost bloom. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
+   "animation": "Sequence (~1.9 s). Anticipation: the caster's breath fogs and its jaw frosts over. Travel: a lunge along the depth lane leaves footprints of frost. Contact: the bite lands and a frost bloom spreads from the bite point along the target's edges without covering it, with a sharp cracking beat. Recovery: a bounding leap back to the anchor. Signature: a spreading bloom of frost. Finish: the footprints and bloom melt away. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: crystal ring and shatter.",
    "placeholder": "Developer placeholder only: the shared Ice ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
