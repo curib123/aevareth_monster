@@ -109,10 +109,13 @@ namespace Aevareth.Editor
                     path == "Particles.Array.size" || IsAppendedParticle(path, originalParticles))) { enter = false; continue; }
                 // Hierarchy bookkeeping changes when children are added; original order is checked separately.
                 if (isRoot && component is Transform && (path == "m_Children" || path.StartsWith("m_Children.", StringComparison.Ordinal))) { enter = false; continue; }
+                // Prefab-asset bookkeeping names the containing asset, not the cast's content.
+                if (path == "m_PrefabAsset" || path == "m_PrefabInstance" || path == "m_CorrespondingSourceObject") { enter = false; continue; }
                 switch (it.propertyType)
                 {
                     case SerializedPropertyType.ObjectReference:
-                        text.Append(path).Append('=').Append(Reference(it.objectReferenceValue, root)).Append('\n'); break;
+                        // The stable form only: the m_FileID/m_PathID children are per-session instance ids.
+                        text.Append(path).Append('=').Append(Reference(it.objectReferenceValue, root)).Append('\n'); enter = false; break;
                     case SerializedPropertyType.Float:
                         text.Append(path).Append('=').Append(it.floatValue.ToString("R", CultureInfo.InvariantCulture)).Append('\n'); break;
                     case SerializedPropertyType.Integer: case SerializedPropertyType.LayerMask: case SerializedPropertyType.ArraySize:

@@ -280,11 +280,17 @@ namespace Aevareth.Tests.EditMode
                     var (owner, root, camera) = Instance(design.Id, channels: true);
                     var score = owner.AuthoredSequence;
                     score.ConfigureCasterMotion((To - From) * .8f, new Vector2(0, 120), false, 220);
-                    // The strongest moment of this skill's first glow, on its own clock.
+                    // The strongest drawn moment of this skill's first glow, on its own clock. The runtime draws
+                    // intensity x the source frame's current alpha, so the moment is read from the sampled glow itself,
+                    // not from the intensity curve alone (a charge frame can fade out while its curve still rises).
                     var first = score.Glows[0];
                     var source = score.Sprites[first.Source];
                     float t = Enumerable.Range(0, 201).Select(k => Mathf.Lerp(source.Start, source.End - .001f, k / 200f))
-                        .OrderByDescending(x => first.Intensity.Evaluate(x)).First();
+                        .OrderByDescending(x =>
+                        {
+                            score.Sample(From, To, x, owner.Duration, owner.ReleaseTime, owner.ContactTime, false, false);
+                            return first.Image.enabled ? first.Image.color.a : 0f;
+                        }).First();
                     Rect[] lit = null;
                     Texture2D Shot(string name, bool glows)
                     {

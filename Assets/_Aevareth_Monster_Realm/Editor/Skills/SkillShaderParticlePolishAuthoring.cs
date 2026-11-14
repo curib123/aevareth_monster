@@ -133,6 +133,59 @@ namespace Aevareth.Editor
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.SkillShaderParticlePolishAuthoring.AuthorBatch</summary>
         public static void AuthorBatch() => Author();
 
+        /// <summary>
+        /// Narrow, explicit: recomputes only the Intensity curve of each authored glow from its own frame set, the cast's
+        /// release/contact markers and the design peak. Original content is fingerprinted before and after and must not change.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Skills/Refresh Elemental Glow Curves")]
+        public static void RefreshGlowCurves()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            int changedCasts = 0;
+            foreach (var design in Designs)
+            {
+                string path = SkillPresentationPolishAuthoring.PrefabPath(design.Id);
+                var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (!AssetDatabase.GetLabels(saved).Contains(Label)) throw new InvalidOperationException("Glows are not authored yet: " + design.Id);
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var owner = root.GetComponent<BattleSkillPresentation>();
+                    var score = owner.AuthoredSequence;
+                    var children = Enumerable.Range(0, root.transform.childCount).Select(i => root.transform.GetChild(i).name).ToArray();
+                    var before = SkillPrefabFingerprint.Capture(design.Id, root, score.Particles.Length, children);
+                    bool changed = false;
+                    for (int i = 0; i < score.Glows.Length; i++)
+                    {
+                        var track = score.Sprites[score.Glows[i].Source];
+                        var curve = GlowCurve(track.Start, track.End, owner.ReleaseTime, owner.ContactTime, design.Glows[i].Peak);
+                        if (SameCurve(curve, score.Glows[i].Intensity)) continue;
+                        score.Glows[i].Intensity = curve; changed = true;
+                    }
+                    if (!changed) continue;
+                    var after = SkillPrefabFingerprint.Capture(design.Id, root, score.Particles.Length, children);
+                    string[] differences = SkillPrefabFingerprint.Differences(before, after);
+                    if (differences.Length > 0) throw new InvalidOperationException(design.Id + " curve refresh would change original content: " + string.Join(", ", differences));
+                    EditorUtility.SetDirty(owner.AuthoredSequence);
+                    if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new InvalidOperationException("Could not save " + design.Id);
+                    changedCasts++;
+                    Debug.Log("AEVARETH_GLOW_CURVES_REFRESHED: " + design.Id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_GLOW_CURVE_REFRESH_DONE: " + changedCasts + " casts changed.");
+        }
+
+        private static bool SameCurve(AnimationCurve a, AnimationCurve b)
+        {
+            if (a == null || b == null || a.length != b.length) return false;
+            for (int i = 0; i < a.length; i++)
+                if (Mathf.Abs(a[i].time - b[i].time) > 1e-5f || Mathf.Abs(a[i].value - b[i].value) > 1e-5f) return false;
+            return true;
+        }
+
         private static void Preflight(Design design)
         {
             string path = SkillPresentationPolishAuthoring.PrefabPath(design.Id);
@@ -232,7 +285,9 @@ namespace Aevareth.Editor
         {
             var keys = new SortedDictionary<float, float>();
             void Key(float time, float value) { if (time >= start - 1e-5f && time <= end + 1e-5f) keys[Mathf.Clamp(time, start, end)] = Mathf.Clamp01(value) * peak; }
-            Key(start, start < release - .005f ? .12f : start < contact - .005f ? .8f : 1f);
+            Key(start, start < release - .005f ? .12f : start < contact - .005f ? .8f : .7f);
+            // A frame set that begins on the contact frame rises to its flare over a few frames instead of popping on.
+            if (start >= contact - .005f && end - start > .06f) Key(start + .05f, 1f);
             if (start < release - .005f)
             {
                 float ramp = Mathf.Min(end, release);
@@ -245,6 +300,11 @@ namespace Aevareth.Editor
                 Key(contact - .01f, .85f); Key(contact, 1f);
                 Key(Mathf.Min(end - .004f, contact + .06f), .7f);
             }
+            // A frame set that lies wholly inside the flight (after release, before contact) swells once mid-flight and
+            // returns to the hand-over level, so it builds instead of sitting flat and still meets its neighbours.
+            bool flightOnly = start >= release - .005f && end <= contact + .005f &&
+                !(release > start + .005f && release < end - .005f) && !(contact > start + .005f && contact < end - .005f);
+            if (flightOnly && end - start > .02f) Key(Mathf.Lerp(start, end, .5f), 1f);
             // Charge and flight tracks hand over to the next track at full strength (no dip between consecutive frames
             // sets); only tracks that run past contact fade out with their own final frames.
             Key(end, end <= contact + .005f ? (start >= release - .005f ? .8f : .85f) : 0f);

@@ -299,6 +299,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: d8cdf8ba17f004a4e8b8b6415a4fdf9a, type: 3}
   - {fileID: 8300000, guid: 5faa29dce2b334141a3450933bedd026, type: 3}
   _recoveryCue: {fileID: 8300000, guid: 90ee9c1b22f2bf6469f4ed42958420c8, type: 3}
+  _comboImpactCue: {fileID: 0}
   _nativeVfx: {fileID: 0}
   _cinematicCutIn: {fileID: 0}
   _impactFrameImage: {fileID: 3376824361583159905}
@@ -399,7 +400,16 @@ MonoBehaviour:
         time: 0.48064518
         value: 0.44000003
         inSlope: 0
-        outSlope: 0
+        outSlope: 4.2625036
+        tangentMode: 69
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5064516
+        value: 0.55
+        inSlope: 4.2625036
+        outSlope: -4.2624936
         tangentMode: 69
         weightedMode: 0
         inWeight: 0
@@ -407,7 +417,7 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0.5322581
         value: 0.44000003
-        inSlope: -0
+        inSlope: -4.2624936
         outSlope: 0
         tangentMode: 69
         weightedMode: 0
@@ -428,7 +438,16 @@ MonoBehaviour:
         time: 0.5322581
         value: 0.35999998
         inSlope: 0
-        outSlope: 0
+        outSlope: 1.0730772
+        tangentMode: 69
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.61612904
+        value: 0.45
+        inSlope: 1.0730772
+        outSlope: -1.0730765
         tangentMode: 69
         weightedMode: 0
         inWeight: 0
@@ -436,7 +455,7 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0.70000005
         value: 0.35999998
-        inSlope: -0
+        inSlope: -1.0730765
         outSlope: 0
         tangentMode: 69
         weightedMode: 0
