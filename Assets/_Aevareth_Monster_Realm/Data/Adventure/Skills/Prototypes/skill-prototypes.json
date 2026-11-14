@@ -826,7 +826,7 @@
    "name": "Glacier Needle",
    "element": "Ice",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 110,
    "uses": 20,
@@ -855,7 +855,7 @@
    "disrupt": 0,
    "combos": "Pays off Frostbite for +40% power and ends it. Cuts through high-defence opponents.",
    "counterplay": "Remove or avoid Frostbite before this skill lands. Shields still absorb it.",
-   "animation": "A long icicle needle grows slowly, then fires in a straight line and shatters inside brittle frost. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
+   "animation": "Sequence (~2.3 s). Anticipation: vapour condenses above the caster and a long icicle needle grows slowly over about a second while it holds a still pose with breath fog. Release: a sharp snap fires it in a perfectly straight line. Contact: a thin frost line marks the path as it passes through the guard and shatters inside the target in brittle frost. Signature: slow growth, then a precise straight shot. Finish: angular crystal fragments fall and melt. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. An impact freeze of 0.06 s only when the bonus actually triggers. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: crystal ring and shatter. A short combo accent plays only when its bonus triggers.",
    "placeholder": "Developer placeholder only: the shared Ice ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
