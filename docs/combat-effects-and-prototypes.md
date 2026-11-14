@@ -102,6 +102,10 @@ Hexfang Bite, Dawnward Purge, Venom Rupture and Psyshard Sigil.
 
 ### Promoting a prototype
 
+Every `ReadyForVisualProduction` record is now code-ready: its production rules, prefab template, audio score, art
+prompts and tests are generated, so promoting it needs only its art. Follow `docs/skill-production-pipeline.md`.
+The manual steps below are what that pipeline automates, and they still apply to hand-authored skills:
+
 1. Supply the original 16-frame transparent atlas, rune icon and five SFX phases (see `docs/strict.md`).
 2. Author its prefab with the existing explicit skill tools and register its presentation.
 3. Add its definition to `BattleSkills` with a production id and its `SkillEffects`, add HUD feedback for any condition it

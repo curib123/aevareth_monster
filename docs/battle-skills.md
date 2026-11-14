@@ -784,3 +784,12 @@ Validation, in closed scoped Unity 6000.5.6f1 batch sessions with `--burst-disab
 Not verified: Android packaging, physical-device performance and speaker playback, subjective
 audio audition, and the full PlayMode suite. These are native camera renders and signal checks,
 not device evidence.
+
+## Code-ready pipeline skills, 2026-11-14
+
+The 49 prototypes that are ready for visual production now have generated production rules
+(`BattleSkillPipeline`), a presentation/audio/art spec, a generic prefab template, an audio score and art prompts. They stay
+out of `BattleSkills`, every learnset and every save until their art is supplied and the explicit batch tool promotes them,
+after which they are appended after the fourteen skills above. Production needs art only; see `docs/skill-production-pipeline.md`.
+Production Cinder Brand ships without the lab's Burn (owner decision). Six condition-applying skills stay blocked until the
+battle HUD has a condition indicator.
