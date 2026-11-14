@@ -1294,7 +1294,7 @@
    "name": "Nightfall Pact",
    "element": "Dark",
    "category": "Buff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1323,7 +1323,7 @@
    "disrupt": 0,
    "combos": "Uses the single Buff slot: Empower.",
    "counterplay": "Debuffs and shield breakers answer the buffed attacker.",
-   "animation": "Dark sigils orbit the caster and sink one by one into its body. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
+   "animation": "Sequence (~1.8 s). Anticipation: the light dims around the caster. Forming: dark sigils orbit it in a slow ring. Activation: they sink into its body one by one while its eyes glow. Persist: a faint crescent shimmer rests above it and dims as the Buff's remaining attacks are spent. Signature: sigils that sink in. Finish: the eyes cool and the glow fades. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (gathering), release at activation (0.30 s), impact as the Buff settles (0.55 s), block unused, recovery as the glow eases (0.80 s). Material: low whoosh and hollow thud.",
    "placeholder": "Developer placeholder only: the shared Dark ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
