@@ -904,7 +904,7 @@
    "name": "Crystal Poise",
    "element": "Ice",
    "category": "Buff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -933,7 +933,7 @@
    "disrupt": 0,
    "combos": "Uses the single Buff slot: Focus.",
    "counterplay": "Debuffs and shield breakers answer the buffed attacker.",
-   "animation": "Clear facets form along the spine one by one and catch the light. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
+   "animation": "Sequence (~1.8 s). Anticipation: the caster breathes in and goes still. Forming: clear facets rise along its spine one by one, each catching light so a glint runs from tail to head. Activation: a small star of light settles near its eyes. Persist: the facets slowly rotate and dim as the Buff's remaining attacks are spent. Signature: a travelling prism glint. Finish: the star fades and the facets sink away. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (gathering), release at activation (0.30 s), impact as the Buff settles (0.55 s), block unused, recovery as the glow eases (0.80 s). Material: crystal ring and shatter.",
    "placeholder": "Developer placeholder only: the shared Ice ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
