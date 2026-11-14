@@ -28,6 +28,7 @@ namespace Aevareth.Adventure
             "grass-rootbind-crush",
             "air-emberwake-gale",
             "electric-tidecall-arc",
+            "electric-voltstride-knee",
         };
     }
 }

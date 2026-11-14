@@ -2577,6 +2577,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "electric-voltstride-knee",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltstride-knee-charge.wav",
+     "beats": [
+      {
+       "name": "Heel coil spins up begins",
+       "normalized": 0.03,
+       "seconds": 0.057
+      },
+      {
+       "name": "Heel coil spins up peaks",
+       "normalized": 0.2025,
+       "seconds": 0.3848
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltstride-knee-release.wav",
+     "beats": [
+      {
+       "name": "Zigzag strobe strides",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltstride-knee-impact.wav",
+     "beats": [
+      {
+       "name": "Discharging knee strike",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltstride-knee-block.wav",
+     "beats": [
+      {
+       "name": "shield catches voltstride knee",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltstride-knee-recovery.wav",
+     "beats": [
+      {
+       "name": "Ground arcs fade",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

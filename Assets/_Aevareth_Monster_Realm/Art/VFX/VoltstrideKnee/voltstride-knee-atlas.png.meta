@@ -1,0 +1,657 @@
+fileFormatVersion: 2
+guid: cba7bd26ad84fdd4b9479408f0fa4d6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4887830254285376366
+    second: voltstride-knee-atlas_0
+  - first:
+      213: 8367567888431097908
+    second: voltstride-knee-atlas_1
+  - first:
+      213: -1307765460600734850
+    second: voltstride-knee-atlas_2
+  - first:
+      213: 4145574496716885914
+    second: voltstride-knee-atlas_3
+  - first:
+      213: -8534769497466199945
+    second: voltstride-knee-atlas_4
+  - first:
+      213: -1078826002202537728
+    second: voltstride-knee-atlas_5
+  - first:
+      213: 609171443951127511
+    second: voltstride-knee-atlas_6
+  - first:
+      213: 5448102554049874381
+    second: voltstride-knee-atlas_7
+  - first:
+      213: 4297606241764326547
+    second: voltstride-knee-atlas_8
+  - first:
+      213: 8568554610821015468
+    second: voltstride-knee-atlas_9
+  - first:
+      213: 1182817952499544038
+    second: voltstride-knee-atlas_10
+  - first:
+      213: 2243389229729508787
+    second: voltstride-knee-atlas_11
+  - first:
+      213: -3994995575091770963
+    second: voltstride-knee-atlas_12
+  - first:
+      213: -6406706977511204583
+    second: voltstride-knee-atlas_13
+  - first:
+      213: -6929240810261138451
+    second: voltstride-knee-atlas_14
+  - first:
+      213: -19836233003521688
+    second: voltstride-knee-atlas_15
+  - first:
+      213: -8371780012047385232
+    second: voltstride-knee-atlas_16
+  - first:
+      213: -3207344718802120469
+    second: voltstride-knee-atlas_17
+  - first:
+      213: -2882587659814696634
+    second: voltstride-knee-atlas_18
+  - first:
+      213: 1407183919910380168
+    second: voltstride-knee-atlas_19
+  - first:
+      213: 1554993458528468047
+    second: voltstride-knee-atlas_20
+  - first:
+      213: 3372521522761539255
+    second: voltstride-knee-atlas_21
+  - first:
+      213: -6724676790412918653
+    second: voltstride-knee-atlas_22
+  - first:
+      213: 956721181848931675
+    second: voltstride-knee-atlas_23
+  - first:
+      213: -5176710660328820959
+    second: voltstride-knee-atlas_24
+  - first:
+      213: -7657254763677447651
+    second: voltstride-knee-atlas_25
+  - first:
+      213: 8229495398583552951
+    second: voltstride-knee-atlas_26
+  - first:
+      213: 7199080594739525009
+    second: voltstride-knee-atlas_27
+  - first:
+      213: -140598242282182331
+    second: voltstride-knee-atlas_28
+  - first:
+      213: -4592427560562977888
+    second: voltstride-knee-atlas_29
+  - first:
+      213: -5839783376100685033
+    second: voltstride-knee-atlas_30
+  - first:
+      213: -8684790341715310660
+    second: voltstride-knee-atlas_31
+  - first:
+      213: 7683429243293592649
+    second: voltstride-knee-atlas_32
+  - first:
+      213: 145952682733348914
+    second: voltstride-knee-atlas_33
+  - first:
+      213: -5446766730063931548
+    second: voltstride-knee-atlas_34
+  - first:
+      213: -6211952751444662532
+    second: voltstride-knee-atlas_35
+  - first:
+      213: -3497592564747090661
+    second: voltstride-knee-atlas_36
+  - first:
+      213: 2971431165366233690
+    second: voltstride-knee-atlas_37
+  - first:
+      213: 1270008460522532443
+    second: voltstride-knee-atlas_38
+  - first:
+      213: -8928879488080504188
+    second: voltstride-knee-atlas_39
+  - first:
+      213: 6708418694477424281
+    second: voltstride-knee-atlas_40
+  - first:
+      213: -6076898163372853861
+    second: voltstride-knee-atlas_41
+  - first:
+      213: -1767362920614568540
+    second: voltstride-knee-atlas_42
+  - first:
+      213: -7755086180986262457
+    second: voltstride-knee-atlas_43
+  - first:
+      213: 4738236971827788706
+    second: voltstride-knee-atlas_44
+  - first:
+      213: -2091783218540190600
+    second: voltstride-knee-atlas_45
+  - first:
+      213: -5089626279651748367
+    second: voltstride-knee-atlas_46
+  - first:
+      213: 7577934148342753257
+    second: voltstride-knee-atlas_47
+  - first:
+      213: 3923249839313856764
+    second: voltstride-knee-atlas_48
+  - first:
+      213: 7342153951695643283
+    second: voltstride-knee-atlas_49
+  - first:
+      213: 385051657724281045
+    second: voltstride-knee-atlas_50
+  - first:
+      213: -896618975714711909
+    second: voltstride-knee-atlas_51
+  - first:
+      213: -3223967021281332144
+    second: voltstride-knee-atlas_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: voltstride-knee-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f29a10a9a423b2489f2539d239ae169
+      internalID: 683565832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cfb3bf45a7c3a843ac2f4572002616d
+      internalID: -491846163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db00334acd43601488c4c83e0279880e
+      internalID: 1971155157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe4aa48d8b115343870d05eb97ba1ad
+      internalID: 312095616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 044bb8ab0c832d742836b2614326438f
+      internalID: -1654802642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 525d40c5a47926c4d8362c29e0e12ff9
+      internalID: -1235897676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8df4cbc4258441f468c4cd510405d2ca
+      internalID: -288856172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b35d1c9297eae24a9adc71bbd80c907
+      internalID: -1656650399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8155c7232698e3e44939929db2f6c247
+      internalID: 364051813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53d60a67bf2bb5640a3b96fede7e51e8
+      internalID: -1083371369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893539b65f5870548ba58e2800475453
+      internalID: 400930845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: debd751962cc8e34ba97df8993b3090a
+      internalID: -15155951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8091cdc9788b8084dbc4f7b320adb379
+      internalID: 1954408324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1f20be8cc9f474daaa544cb57b4a07
+      internalID: -775757550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61329b68eaceec94cb052462cfad9b6e
+      internalID: -1706698720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltstride-knee-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86fec73fa5253ea4eab06c4964cf2094
+      internalID: -2118709454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 878cc0dbb70267b44aeae86dae3ad645
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      voltstride-knee-00: 683565832
+      voltstride-knee-01: -491846163
+      voltstride-knee-02: 1971155157
+      voltstride-knee-03: 312095616
+      voltstride-knee-04: -1654802642
+      voltstride-knee-05: -1235897676
+      voltstride-knee-06: -288856172
+      voltstride-knee-07: -1656650399
+      voltstride-knee-08: 364051813
+      voltstride-knee-09: -1083371369
+      voltstride-knee-10: 400930845
+      voltstride-knee-11: -15155951
+      voltstride-knee-12: 1954408324
+      voltstride-knee-13: -775757550
+      voltstride-knee-14: -1706698720
+      voltstride-knee-15: -2118709454
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
