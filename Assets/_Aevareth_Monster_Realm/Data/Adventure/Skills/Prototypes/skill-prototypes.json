@@ -1801,7 +1801,7 @@
    "name": "Mindwave Ripple",
    "element": "Psychic",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 105,
    "uses": 20,
@@ -1830,7 +1830,7 @@
    "disrupt": 0,
    "combos": "Multi-hit: each hit checks shields separately; the cast is still one qualifying hit.",
    "counterplay": "A large shield absorbs several small hits.",
-   "animation": "Concentric rings of thought ripple outward and strike the target three times. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
+   "animation": "Sequence (~2.2 s). Anticipation: the caster closes its eyes and lifts a little off the ground in place. Release: a ring of thought spreads from its brow. Wave: three concentric rings follow, each distorting the background as it passes. Contact: the rings strike the target one after another, one per confirmed gameplay hit. Signature: rings that bend the scene. Finish: the distortion smooths out and the caster settles to the ground. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: warbling tone and glassy pulse.",
    "placeholder": "Developer placeholder only: the shared Psychic ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
