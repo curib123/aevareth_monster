@@ -1138,7 +1138,7 @@
    "name": "Mirrorpool Shield",
    "element": "Water",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1167,7 +1167,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 25% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "A still, reflective disc of water hovers before the caster and throws blows back like a mirror. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.7 s). Anticipation: the ground ripples in a ring. Forming: a still, reflective disc of water rises and hovers before the caster at an angle, leaving the monster visible beside it. Absorb: each blocked blow ripples the disc and a mirrored flash flicks back toward the attacker as a visual reaction only. Signature: a calm mirror surface. Finish: the disc shivers and drops as a splash when it breaks or ends. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: splash, pressure gush and drip.",
    "placeholder": "Developer placeholder only: the shared Water ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
