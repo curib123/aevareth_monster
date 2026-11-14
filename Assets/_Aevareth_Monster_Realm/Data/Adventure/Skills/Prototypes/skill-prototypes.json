@@ -1060,7 +1060,7 @@
    "name": "Tidal Hammerfin",
    "element": "Water",
    "category": "Direct",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 170,
    "uses": 15,
@@ -1089,7 +1089,7 @@
    "disrupt": 0,
    "combos": "Sustains long fights through lifesteal.",
    "counterplay": "A Curse halves its healing; shields reduce the damage it can drain.",
-   "animation": "Surfs in on a rising wave, slams with its tail and slides back on the receding water. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
+   "animation": "Sequence (~2.2 s). Anticipation: a wave rises under the caster and lifts it. Travel: it surfs along the depth lane with its scale following the target's depth. Contact: it rears and slams down with its tail like a hammer, with a wide splash. Recovery: it slides back on the receding water; small droplets flow from the target to the caster as a visual for the drain, while the resolver decides the healing. Signature: surfing in, hammering down. Finish: the wave drains away. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: splash, pressure gush and drip.",
    "placeholder": "Developer placeholder only: the shared Water ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
