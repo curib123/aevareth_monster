@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, RANGED Land skill "QUAKEROOT RING". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette moss green, bark brown, amber sap and stone grey; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Roots stir underfoot": frame 1 thin cracks opening in a low flat ring of dark soil around an open centre; frame 2 tiny root tips poking up through the cracks all around the ring; frame 3 the ring of root tips thickens with amber sap glints and lifted pebbles; frame 4 a tight ring of curled root tips poised around the open centre, small dust puffs on its RIGHT side.
+
+Row 2, frames 5-8 "Root ring races outward": a low, flat, open ellipse of racing root tips and soil spray seen at a shallow angle, sweeping to the RIGHT; the centre of the ring stays empty; each frame the ellipse is wider with stone chips flicking up at its leading edge; never a single projectile.
+
+Row 3, frames 9-12 "Ring closes on the target": frame 9 a wide open ring of roots surrounding an empty centre, starting to close inward; frame 10 the ring snaps tight and every root lifts at once, curling upward like a cage around the empty centre; frame 11 one bound burst: the roots clench with a single amber sap flash and bark and stone fragments scattering outward, mostly to the RIGHT; frame 12 the clenched root cage loosening, fragments falling.
+
+Row 4, frames 13-16 "Roots sink into soil": frame 13 the roots sinking back down into a broken ring of root stubs; frame 14 shorter stubs and soil crumbs; frame 15 a faint dotted ring of crumbs and two small leaves; frame 16 almost empty: three faint soil crumbs.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

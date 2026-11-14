@@ -55,7 +55,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(10));
         }
 
-        [Test] public void NewSkillsKeepTheExistingKindsAndStayCodeReadyButUnplayable()
+        [Test] public void NewSkillsKeepTheExistingKindsAndArePlayableOnlyOnceProduced()
         {
             foreach (var skill in Delivered(SkillDelivery.Area).Concat(Delivered(SkillDelivery.MultiHit)))
             {
@@ -66,8 +66,10 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(skill.PowerPercent, Is.InRange(100, 175), skill.Id);
                 Assert.That(skill.UnlockLevel % 5, Is.Zero, skill.Id);
                 Assert.That(skill.Description, Is.Not.Empty);
-                Assert.That(BattleSkillPipeline.IsPromoted(skill.Id), Is.False, skill.Id + " awaits its art.");
-                Assert.That(BattleSkills.Find(skill.Id), Is.Null, skill.Id + " is not in the production catalog.");
+                // A delivery skill joins the production catalog only when the pipeline tool promotes it with its art.
+                bool promoted = BattleSkillPipeline.IsPromoted(skill.Id);
+                Assert.That(BattleSkills.Find(skill.Id) != null, Is.EqualTo(promoted),
+                    skill.Id + (promoted ? " is in the production catalog once produced." : " awaits its art and stays out of the production catalog."));
             }
             foreach (var skill in Delivered(SkillDelivery.Area))
             {
@@ -194,8 +196,13 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void ExistingSkillsKeepStandardDeliveryAndTheirOriginalKinds()
         {
+            var delivered = Delivered(SkillDelivery.Area).Concat(Delivered(SkillDelivery.MultiHit)).ToDictionary(s => s.Id, s => s.Effects.Delivery);
             foreach (var skill in BattleSkills.All)
-                Assert.That(skill.Effects?.Delivery ?? SkillDelivery.Standard, Is.EqualTo(SkillDelivery.Standard), skill.Id);
+            {
+                // Produced Area and Multi-Hit skills keep their own delivery; every other production skill stays Standard.
+                var expected = delivered.TryGetValue(skill.Id, out var delivery) ? delivery : SkillDelivery.Standard;
+                Assert.That(skill.Effects?.Delivery ?? SkillDelivery.Standard, Is.EqualTo(expected), skill.Id);
+            }
         }
     }
 }

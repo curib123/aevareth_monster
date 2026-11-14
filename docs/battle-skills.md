@@ -1096,3 +1096,23 @@ in their next free slot. Cast duration is 1.9 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Quakeroot Ring (Land, Ranged Area), 2026-11-14
+
+`grass-quakeroot-ring` is the thirty-seventh production skill and the first Area delivery, produced through the code-ready pipeline
+(`docs/skill-production-pipeline.md`) with no skill-specific code: 115% offence, 15 uses, 1 gameplay hit, and a fifth of the hit passes
+through a shield. The caster braces; a ring of root tips races out along the ground, closes around the target and lifts as one root cage
+with a single amber sap burst (one gameplay hit), then sinks back into a ring of crumbs. Only the opposing monster takes damage.
+By the elemental learnsets the eight Land monsters learn it right after their opening moves. Cast duration is 2.3 s with release,
+contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI
+image tool from the briefs in `tools/artwork/sources/quakeroot-ring` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its
+spec and re-rendered against the saved prefab.
+
+Production fix: the Ranged template aimed its flight frame set along the travel line, which stood a level ground ring up as a tilted oval
+in the air. Area flight tracks are now unaimed in the template, and `Tools/Aevareth/Skills/Pipeline/Level Area Flight Tracks` levels
+any Area prefab saved before the change. Readability note: the brown and green root cage is low-contrast against leafy Land targets
+in green fields, like Nettle Lash; it may merit Inspector tuning.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites show only failures that also fail on `main` (by name);
+`AreaMultiHitSkillTests` now expects a delivery skill in the production catalog exactly when it is promoted. The generic PlayMode checks
+(interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera
+captures from both sides were inspected after the levelling fix; no device run.

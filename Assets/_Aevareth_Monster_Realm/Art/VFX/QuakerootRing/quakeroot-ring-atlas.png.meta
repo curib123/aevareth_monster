@@ -1,0 +1,736 @@
+fileFormatVersion: 2
+guid: c6afa23b80d6c9249baa3fabecef1415
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6430287144877831153
+    second: quakeroot-ring-atlas_0
+  - first:
+      213: -3066615011859057381
+    second: quakeroot-ring-atlas_1
+  - first:
+      213: 6577714709552360967
+    second: quakeroot-ring-atlas_2
+  - first:
+      213: -6657910217111012617
+    second: quakeroot-ring-atlas_3
+  - first:
+      213: 3686065420105901090
+    second: quakeroot-ring-atlas_4
+  - first:
+      213: 8448032908273472195
+    second: quakeroot-ring-atlas_5
+  - first:
+      213: -3782898988806947403
+    second: quakeroot-ring-atlas_6
+  - first:
+      213: 1052114851867515790
+    second: quakeroot-ring-atlas_7
+  - first:
+      213: 7699728078924478853
+    second: quakeroot-ring-atlas_8
+  - first:
+      213: 3535852524464775197
+    second: quakeroot-ring-atlas_9
+  - first:
+      213: -5494703118955565807
+    second: quakeroot-ring-atlas_10
+  - first:
+      213: 1002024649457266955
+    second: quakeroot-ring-atlas_11
+  - first:
+      213: 7477760733415843157
+    second: quakeroot-ring-atlas_12
+  - first:
+      213: -4195181585704741030
+    second: quakeroot-ring-atlas_13
+  - first:
+      213: 7354158511374085790
+    second: quakeroot-ring-atlas_14
+  - first:
+      213: 6517701774337605590
+    second: quakeroot-ring-atlas_15
+  - first:
+      213: 7816270667695721850
+    second: quakeroot-ring-atlas_16
+  - first:
+      213: -2888390919525378378
+    second: quakeroot-ring-atlas_17
+  - first:
+      213: -961920152658285255
+    second: quakeroot-ring-atlas_18
+  - first:
+      213: -2871103044442090793
+    second: quakeroot-ring-atlas_19
+  - first:
+      213: -4247672121242454316
+    second: quakeroot-ring-atlas_20
+  - first:
+      213: -3846491466681231948
+    second: quakeroot-ring-atlas_21
+  - first:
+      213: -799625005528531181
+    second: quakeroot-ring-atlas_22
+  - first:
+      213: 6453245393394660701
+    second: quakeroot-ring-atlas_23
+  - first:
+      213: 7387529771881337393
+    second: quakeroot-ring-atlas_24
+  - first:
+      213: 354851638994348159
+    second: quakeroot-ring-atlas_25
+  - first:
+      213: -1442470021537025958
+    second: quakeroot-ring-atlas_26
+  - first:
+      213: -7606216383080192272
+    second: quakeroot-ring-atlas_27
+  - first:
+      213: 8100519255120352594
+    second: quakeroot-ring-atlas_28
+  - first:
+      213: 8355766889896476544
+    second: quakeroot-ring-atlas_29
+  - first:
+      213: -5438214846892019611
+    second: quakeroot-ring-atlas_30
+  - first:
+      213: -9143881268667914495
+    second: quakeroot-ring-atlas_31
+  - first:
+      213: -5367046316970426389
+    second: quakeroot-ring-atlas_32
+  - first:
+      213: 6931704214383130740
+    second: quakeroot-ring-atlas_33
+  - first:
+      213: -4470644722500505366
+    second: quakeroot-ring-atlas_34
+  - first:
+      213: 6480526981337303224
+    second: quakeroot-ring-atlas_35
+  - first:
+      213: -6128287626920746795
+    second: quakeroot-ring-atlas_36
+  - first:
+      213: -8946821898285223523
+    second: quakeroot-ring-atlas_37
+  - first:
+      213: 4147590985971200979
+    second: quakeroot-ring-atlas_38
+  - first:
+      213: 8365248355069906759
+    second: quakeroot-ring-atlas_39
+  - first:
+      213: -8513744000552696472
+    second: quakeroot-ring-atlas_40
+  - first:
+      213: -2007833125393184135
+    second: quakeroot-ring-atlas_41
+  - first:
+      213: -7957340585612808534
+    second: quakeroot-ring-atlas_42
+  - first:
+      213: 4633589856225619542
+    second: quakeroot-ring-atlas_43
+  - first:
+      213: 8696594917209145020
+    second: quakeroot-ring-atlas_44
+  - first:
+      213: -49510087823913923
+    second: quakeroot-ring-atlas_45
+  - first:
+      213: -5469987669468300756
+    second: quakeroot-ring-atlas_46
+  - first:
+      213: -5720255119912750099
+    second: quakeroot-ring-atlas_47
+  - first:
+      213: -6433758942551682706
+    second: quakeroot-ring-atlas_48
+  - first:
+      213: 2107164858941237029
+    second: quakeroot-ring-atlas_49
+  - first:
+      213: -420801569416268485
+    second: quakeroot-ring-atlas_50
+  - first:
+      213: 1055205497347096266
+    second: quakeroot-ring-atlas_51
+  - first:
+      213: -3286759149290742126
+    second: quakeroot-ring-atlas_52
+  - first:
+      213: 5878376407237147149
+    second: quakeroot-ring-atlas_53
+  - first:
+      213: 7755835785127367514
+    second: quakeroot-ring-atlas_54
+  - first:
+      213: -9214327694773274346
+    second: quakeroot-ring-atlas_55
+  - first:
+      213: 4792066286680988260
+    second: quakeroot-ring-atlas_56
+  - first:
+      213: 6343825518793128247
+    second: quakeroot-ring-atlas_57
+  - first:
+      213: -3638442773815317594
+    second: quakeroot-ring-atlas_58
+  - first:
+      213: -8746692276693544593
+    second: quakeroot-ring-atlas_59
+  - first:
+      213: 3599595932062580388
+    second: quakeroot-ring-atlas_60
+  - first:
+      213: 3326711663689233844
+    second: quakeroot-ring-atlas_61
+  - first:
+      213: -4361831406592908928
+    second: quakeroot-ring-atlas_62
+  - first:
+      213: 1180025425987875203
+    second: quakeroot-ring-atlas_63
+  - first:
+      213: 8205893159751288919
+    second: quakeroot-ring-atlas_64
+  - first:
+      213: 3773334023662924697
+    second: quakeroot-ring-atlas_65
+  - first:
+      213: 6129766724042692697
+    second: quakeroot-ring-atlas_66
+  - first:
+      213: -2549332624558633990
+    second: quakeroot-ring-atlas_67
+  - first:
+      213: 1880010921794652392
+    second: quakeroot-ring-atlas_68
+  - first:
+      213: -8430649863688580011
+    second: quakeroot-ring-atlas_69
+  - first:
+      213: -1938801886063382852
+    second: quakeroot-ring-atlas_70
+  - first:
+      213: 4821908285085447689
+    second: quakeroot-ring-atlas_71
+  - first:
+      213: -5045241071913792442
+    second: quakeroot-ring-atlas_72
+  - first:
+      213: 4941309059268867957
+    second: quakeroot-ring-atlas_73
+  - first:
+      213: 7774334252447940604
+    second: quakeroot-ring-atlas_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: quakeroot-ring-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79b71aaf0b440154096eef4f56276267
+      internalID: -1753766298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a3af81679fbd20439664f60d33a2602
+      internalID: -1698469031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd59ad713c2299d44ba9e70845c9947c
+      internalID: 348845055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfe850786e404d142a325ff0000bf297
+      internalID: -1542294051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141ee324a9cdbd142b88dae6998bc847
+      internalID: 795164060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37c694947f29dfa4e89c667b2df60132
+      internalID: 1671567620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec469af77992fd747a012f884ed1518f
+      internalID: 2138465574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f62ff2d0a965c45a1407a56b531b16
+      internalID: 603168134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9304b023c7a633e4fa2d6651eed926f7
+      internalID: 282542988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da58f3c985aaace4991beea012a4d589
+      internalID: -2086696491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1de8402d7b141348b57cde61694a948
+      internalID: 366832951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da82149038005e428eb0eb2c8d74760
+      internalID: 1098434755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 865465ed324cc054abf091a367347b20
+      internalID: 907340967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7bc9b630915cbe48a0bc3bee4974cb4
+      internalID: 121532196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4622a05fc2507124cbf8a6c0a8da052b
+      internalID: -155755106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quakeroot-ring-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d75b7622c5ede5d459fff51cdb9c627f
+      internalID: -1849266055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e863ff5edcc25447b0fdb90de7d7575
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      quakeroot-ring-00: -1753766298
+      quakeroot-ring-01: -1698469031
+      quakeroot-ring-02: 348845055
+      quakeroot-ring-03: -1542294051
+      quakeroot-ring-04: 795164060
+      quakeroot-ring-05: 1671567620
+      quakeroot-ring-06: 2138465574
+      quakeroot-ring-07: 603168134
+      quakeroot-ring-08: 282542988
+      quakeroot-ring-09: -2086696491
+      quakeroot-ring-10: 366832951
+      quakeroot-ring-11: 1098434755
+      quakeroot-ring-12: 907340967
+      quakeroot-ring-13: 121532196
+      quakeroot-ring-14: -155755106
+      quakeroot-ring-15: -1849266055
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

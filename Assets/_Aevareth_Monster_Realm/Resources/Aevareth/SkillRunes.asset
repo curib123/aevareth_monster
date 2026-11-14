@@ -49,6 +49,7 @@ MonoBehaviour:
   - electric-voltstride-knee
   - fire-pyreclaw-swipe
   - poison-nettle-lash
+  - grass-quakeroot-ring
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -86,3 +87,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5d0d5475c5af78246976145def55af42, type: 3}
   - {fileID: 21300000, guid: e065ddf318e24884399eba002d0436ab, type: 3}
   - {fileID: 21300000, guid: 014e179285c35654fb0ecb284539ae14, type: 3}
+  - {fileID: 21300000, guid: bfadefc737d5f254daea03c7f6ce7ca5, type: 3}

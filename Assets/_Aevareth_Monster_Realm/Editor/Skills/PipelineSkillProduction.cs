@@ -298,7 +298,9 @@ namespace Aevareth.Editor
             score.Sprites = new[]
             {
                 Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, r, 430, Vector2.zero, false, Curve(0, .75f, 1, 1), Curve(0, 0, .15f, 1, 1, 1)),
-                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Projectile, r, c, 390, Vector2.zero, true, Curve(0, 1, 1, .85f), Curve(0, 1, .95f, 1, 1, .9f)),
+                // An Area flight frame set is a ground ring, curtain or dome drawn level; aiming it along the travel line would stand it
+                // up as a tilted oval. Only single projectiles are aimed.
+                Row(s, root, f, 1, 4, SkillAuthoredSequence.Anchor.Projectile, r, c, 390, Vector2.zero, s.delivery != "Area", Curve(0, 1, 1, .85f), Curve(0, 1, .95f, 1, 1, .9f)),
                 Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 450, Vector2.zero, false, Curve(0, .7f, 1, 1), Curve(0, 1, .75f, 1, 1, .65f)),
                 Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Target, .76f, .98f, 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
@@ -336,6 +338,36 @@ namespace Aevareth.Editor
             }
             AssetDatabase.SaveAssets();
             Debug.Log("AEVARETH_FLICK_LEAN: " + changed + " prefab(s) retuned.");
+        }
+
+        /// <summary>
+        /// Explicit, narrow fix for Area prefabs saved while the Ranged template still aimed its flight frame set: a level ground
+        /// ring or dome rotated along the travel line stood up as a tilted oval. Only the aim flag of the projectile-anchored
+        /// flight track changes; every other prefab value is left alone. Idempotent.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Skills/Pipeline/Level Area Flight Tracks")]
+        public static void LevelAreaFlightTracks()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            int changed = 0;
+            foreach (var spec in LoadSpecs().Where(s => s.delivery == "Area" && File.Exists(s.prefab)))
+            {
+                var root = PrefabUtility.LoadPrefabContents(spec.prefab);
+                try
+                {
+                    var score = root.GetComponent<SkillAuthoredSequence>();
+                    var flight = score != null ? score.Sprites.Where(t => t.Anchor == SkillAuthoredSequence.Anchor.Projectile && t.Aim).ToArray() : Array.Empty<SkillAuthoredSequence.SpriteTrack>();
+                    if (flight.Length == 0) continue;
+                    foreach (var track in flight) track.Aim = false;
+                    if (PrefabUtility.SaveAsPrefabAsset(root, spec.prefab) == null) throw new InvalidOperationException("Could not save " + spec.prefab + ".");
+                    changed++;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_AREA_FLIGHT_LEVEL: " + changed + " prefab(s) levelled.");
         }
 
         private static void DirectScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)

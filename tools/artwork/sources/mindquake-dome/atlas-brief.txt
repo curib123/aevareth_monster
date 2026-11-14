@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, RANGED Psychic skill "MINDQUAKE DOME". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette magenta, violet rings, pearl white and prismatic edges; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Thought rings form": frame 1 one faint magenta ring rippling around an open centre; frame 2 two concentric violet rings; frame 3 three rings rippling outward with pearl highlights; frame 4 three bright concentric thought rings around the open centre, the outer one bulging RIGHT.
+
+Row 2, frames 5-8 "Dome of rings expands": a dome of concentric magenta and violet light rings arching to the RIGHT, hollow inside, prismatic edges; each frame the dome is wider with one more ring.
+
+Row 3, frames 9-12 "Dome closes on the target": frame 9 the dome of rings arched over and around an empty centre; frame 10 the rings fold down and compress tightly around the empty centre; frame 11 one concussive burst: a single pearl-white shock ring at the centre with violet shards scattering outward, mostly to the RIGHT; frame 12 a fading thin shock ring and shards.
+
+Row 4, frames 13-16 "Rings smooth out": frame 13 the rings smoothing out into soft ripples; frame 14 faint ripples with large gaps; frame 15 two thin arcs; frame 16 almost empty: three pearl motes.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

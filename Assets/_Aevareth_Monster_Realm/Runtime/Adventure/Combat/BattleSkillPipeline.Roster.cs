@@ -31,6 +31,7 @@ namespace Aevareth.Adventure
             "electric-voltstride-knee",
             "fire-pyreclaw-swipe",
             "poison-nettle-lash",
+            "grass-quakeroot-ring",
         };
     }
 }

@@ -2772,6 +2772,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-quakeroot-ring",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-quakeroot-ring-charge.wav",
+     "beats": [
+      {
+       "name": "Roots stir underfoot begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Roots stir underfoot peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-quakeroot-ring-release.wav",
+     "beats": [
+      {
+       "name": "Root ring races outward",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-quakeroot-ring-impact.wav",
+     "beats": [
+      {
+       "name": "Ring closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-quakeroot-ring-block.wav",
+     "beats": [
+      {
+       "name": "shield catches quakeroot ring",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-quakeroot-ring-recovery.wav",
+     "beats": [
+      {
+       "name": "Roots sink into soil",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

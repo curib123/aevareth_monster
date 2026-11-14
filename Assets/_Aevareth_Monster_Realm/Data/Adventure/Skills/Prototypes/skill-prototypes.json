@@ -1957,7 +1957,7 @@
    "name": "Quakeroot Ring",
    "element": "Land",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 115,
    "uses": 15,
@@ -1990,7 +1990,7 @@
    "animation": "Sequence (~2.3 s). Anticipation: the caster plants its feet and the ground ahead of the target darkens in a ring. Release: a ring of root tips races outward along the ground from the caster's feet toward the target. Contact: the ring closes inward around the target and every root lifts at once, one bound burst at the target's body. Signature: a closing ring of roots. Finish: the roots sink back into the soil leaving a faint ring of crumbs. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Area: one resolved hit; the effect expands, surrounds or converges on the target's visible body. Only the opposing monster takes damage, never an ally or an inactive monster, and targeting never depends on particle collisions.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent once when the area closes; a micro-shake of at most 0.1 s. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: stone, earth rumble and dry roots.",
-   "placeholder": "Code-ready: area delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill grass-quakeroot-ring (Ranged Area, Land) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-air-skyspiral-cyclone",

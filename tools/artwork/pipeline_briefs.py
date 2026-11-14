@@ -147,6 +147,66 @@ DIRECTION = {
         'frame 9 the first whipping tendril lash across the centre with a venom speck; frame 10 a second crossing lash; frame 11 a third lash with a small acid splash; frame 12 venom flecks scattering',
         'frame 13 venom flecks sizzling with tiny plum smoke; frame 14 fewer flecks; frame 15 two flecks; frame 16 almost empty: three faint lime motes'],
         'three barbed stinging nettle tendrils whipping across a drop of venom'),
+    'grass-quakeroot-ring': ([
+        'frame 1 thin cracks opening in a low flat ring of dark soil around an open centre; frame 2 tiny root tips poking up through the cracks all around the ring; frame 3 the ring of root tips thickens with amber sap glints and lifted pebbles; frame 4 a tight ring of curled root tips poised around the open centre, small dust puffs on its RIGHT side',
+        'a low, flat, open ellipse of racing root tips and soil spray seen at a shallow angle, sweeping to the RIGHT; the centre of the ring stays empty; each frame the ellipse is wider with stone chips flicking up at its leading edge; never a single projectile',
+        'frame 9 a wide open ring of roots surrounding an empty centre, starting to close inward; frame 10 the ring snaps tight and every root lifts at once, curling upward like a cage around the empty centre; frame 11 one bound burst: the roots clench with a single amber sap flash and bark and stone fragments scattering outward, mostly to the RIGHT; frame 12 the clenched root cage loosening, fragments falling',
+        'frame 13 the roots sinking back down into a broken ring of root stubs; frame 14 shorter stubs and soil crumbs; frame 15 a faint dotted ring of crumbs and two small leaves; frame 16 almost empty: three faint soil crumbs'],
+        'a ring of curled root tips closing inward around a small amber sap star'),
+    'air-skyspiral-cyclone': ([
+        'frame 1 two thin silver-cyan wind ribbons curling low around an open centre; frame 2 four ribbons circling closer to the ground; frame 3 the ribbons tighten into a low swirl with a few air-feather wisps; frame 4 a compact spinning swirl of ribbons around the open centre, starting to lift on its RIGHT side',
+        'a spiral of wind ribbons travelling to the RIGHT and rising, its coils widening each frame like an opening corkscrew funnel; the middle of the spiral stays empty; small air feathers shed from its edges; never a single projectile',
+        'frame 9 a tall open cyclone of ribbons surrounding an empty centre on all sides; frame 10 the cyclone tightens hard around the empty centre, ribbons pressed close; frame 11 one buffeting burst: the ribbons snap tight with a single pale pressure ring and wind blades scattering outward, mostly to the RIGHT; frame 12 the loosening funnel with ribbons peeling away',
+        'frame 13 the ribbons unspinning into loose curls; frame 14 drifting feather-shaped wisps of air; frame 15 two thin curls and a feather wisp; frame 16 almost empty: three faint wisps'],
+        'a widening silver-cyan spiral of wind ribbons that tightens into a point at its top'),
+    'electric-stormveil-surge': ([
+        'frame 1 a few faint static sparks rising from an open centre; frame 2 sparks lifting into a thin rippling veil overhead; frame 3 the veil widening into a short hanging curtain of yellow current threads with indigo outlines; frame 4 a bright rippling curtain of current hovering above the open centre, leaning RIGHT',
+        'a broad flat sheet of current advancing to the RIGHT low over the ground, its leading edge a bright zigzag line and its threads trailing back LEFT; each frame the sheet is longer and its threads flicker differently; never a single bolt',
+        'frame 9 a hanging curtain of current threads arched over and around an empty centre; frame 10 the curtain drops down on all sides of the empty centre; frame 11 one strike: every thread hits the centre at once with a single white-hot crackle and short forked sparks scattering outward, mostly to the RIGHT; frame 12 fading threads and stray sparks',
+        'frame 13 the curtain fizzling upward into static droplets; frame 14 fewer rising droplets with large gaps; frame 15 two tiny forks and a droplet; frame 16 almost empty: three faint sparks'],
+        'a hanging curtain of zigzag current threads falling over a white-hot spark'),
+    'fire-cinderstorm-nova': ([
+        'frame 1 a faint ring of heat shimmer and two embers lifting around an open centre; frame 2 more embers rising in a loose ring; frame 3 a swelling ring of heat shimmer with orange embers and crimson sparks; frame 4 a bright full ring of embers circling the open centre, flaring on its RIGHT side',
+        'a halo of embers expanding as a growing flat ring travelling to the RIGHT, its rim dense with orange embers and golden sparks, the inside empty; each frame the ring is larger with soot specks trailing behind',
+        'frame 9 a large open ring of embers surrounding an empty centre; frame 10 the ring folds inward on all sides toward the empty centre; frame 11 one inward detonation: a single compact crimson-gold nova flare at the centre with embers bursting outward, mostly to the RIGHT; frame 12 the flare collapsing into glowing embers and soot',
+        'frame 13 cinders floating and slowly sinking; frame 14 fewer cinders going dark with large gaps; frame 15 two dim cinders and a wisp of soot; frame 16 almost empty: three faint sparks'],
+        'a ring of embers folding inward into a bright crimson-gold nova star'),
+    'ice-whiteout-basin': ([
+        'frame 1 a thin low curl of cold mist around an open centre; frame 2 the mist gathering in a low ring with tiny frost motes; frame 3 a swirling ring of white mist and small snowflakes; frame 4 a dense low ring of frost mist around the open centre, drifting RIGHT',
+        'a shallow bowl of swirling snow travelling to the RIGHT and rising at its rim, glacier-blue edges and white flurries, the inside of the bowl empty; each frame the bowl is wider and its walls higher',
+        'frame 9 tall walls of swirling snow surrounding an empty centre like a bowl; frame 10 the snow walls collapse inward on all sides toward the empty centre; frame 11 one crystalline burst: the snow freezes at the centre into a single star of angular ice crystals with shards flying outward, mostly to the RIGHT; frame 12 the crystal star cracking, shards falling',
+        'frame 13 snow melting into drifting crystal dust; frame 14 fewer glittering motes with large gaps; frame 15 two droplets and a glint; frame 16 almost empty: three faint frost motes'],
+        'a bowl of swirling snow folding shut into a star of ice crystals'),
+    'water-tidebloom-surge': ([
+        'frame 1 a small shallow pool of water around an open centre; frame 2 the pool rippling outward; frame 3 water welling up at the pool rim in small foam crests; frame 4 a low circular wall of rising water around the open centre, spilling RIGHT',
+        'a ring of tide rolling to the RIGHT and rising as it goes, teal currents and white foam on its crest, the middle of the ring empty; each frame the ring is taller and wider with spray flicking from its leading edge',
+        'frame 9 a tall ring of water surrounding an empty centre; frame 10 the water curls upward and inward like opening petals around the empty centre; frame 11 one soaking burst: the petals of water bloom shut at the centre with a single splash core and droplets scattering outward, mostly to the RIGHT; frame 12 the closed water bloom collapsing into falling spray',
+        'frame 13 spray raining down into a shrinking pool; frame 14 a small pool with a few droplets; frame 15 thin ripples and two droplets; frame 16 almost empty: three faint droplets'],
+        'petals of ocean water blooming shut like a flower around a white splash'),
+    'dark-eclipse-shroud': ([
+        'frame 1 a thin violet edge of dimmed light around an open centre; frame 2 the edge darkening into a soft ink-black ring; frame 3 shadow wisps rising from the ring with lilac edges; frame 4 a dark crescent of shadow forming over the open centre, leaning RIGHT',
+        'a low dome of shadow spreading to the RIGHT and swallowing the ground, ink-black with violet and lilac edges and a faint crimson rim, hollow inside; each frame the dome is wider with wisps peeling from its edge',
+        'frame 9 a hollow dome of shadow arching over and around an empty centre; frame 10 the dome closing over the empty centre like an eclipse with only a thin lilac ring of light left; frame 11 one dark burst: the dome pinches shut into a single violet-black flare at the centre with shadow shards scattering outward, mostly to the RIGHT; frame 12 shadow shards drifting apart',
+        'frame 13 the shadow lifting like violet smoke; frame 14 thinner smoke with large gaps; frame 15 two faint wisps; frame 16 almost empty: three faint lilac motes'],
+        'a black eclipse disk with a thin lilac corona closing over a violet star'),
+    'light-dawnbreak-halo': ([
+        'frame 1 a soft warm gold glow point above an open centre; frame 2 the glow widening into a thin ivory ring; frame 3 a gentle dawn halo ring with soft rose edges; frame 4 a bright golden halo ring hovering above the open centre, angled RIGHT',
+        'a ring of golden light expanding as it travels to the RIGHT, growing brighter, ivory radiance on its rim and short light rays pointing outward, the inside empty; each frame the halo is larger',
+        'frame 9 a large golden halo surrounding an empty centre; frame 10 the halo contracts tight around the empty centre with a shattering ring of crystalline light flakes like a broken shield; frame 11 one flash: a single compact four-pointed gold star at the centre with light needles scattering outward, mostly to the RIGHT; frame 12 the star fading with a few drifting flakes',
+        'frame 13 the glow breaking into drifting motes of light; frame 14 fewer motes with large gaps; frame 15 two soft motes; frame 16 almost empty: three faint glints'],
+        'a golden halo ring clamping shut on a four-pointed dawn star'),
+    'poison-miasma-bloom': ([
+        'frame 1 two small plum-violet spore sacs around an open centre; frame 2 the sacs swelling with acid-lime spots; frame 3 the sacs puffing out small lime spore clouds; frame 4 a loose low cloud of acid-lime miasma with spores around the open centre, drifting RIGHT',
+        'a green miasma cloud drifting to the RIGHT and spreading wider each frame, acid lime with plum shadows and floating spores, its middle thinner and open; never a single projectile',
+        'frame 9 the miasma cloud wrapping around an empty centre on all sides; frame 10 the cloud blooms into a ring of toxic plum-and-lime flowers opening around the empty centre; frame 11 one burst: the flowers snap shut at the centre with a single emerald venom splash and spores scattering outward, mostly to the RIGHT; frame 12 wilting flowers and drifting spores',
+        'frame 13 the cloud thinning into wisps of green vapour; frame 14 thin wisps with large gaps; frame 15 two spores and a wisp; frame 16 almost empty: three faint lime motes'],
+        'a toxic plum-and-lime flower blooming from a swirl of green miasma'),
+    'psychic-mindquake-dome': ([
+        'frame 1 one faint magenta ring rippling around an open centre; frame 2 two concentric violet rings; frame 3 three rings rippling outward with pearl highlights; frame 4 three bright concentric thought rings around the open centre, the outer one bulging RIGHT',
+        'a dome of concentric magenta and violet light rings arching to the RIGHT, hollow inside, prismatic edges; each frame the dome is wider with one more ring',
+        'frame 9 the dome of rings arched over and around an empty centre; frame 10 the rings fold down and compress tightly around the empty centre; frame 11 one concussive burst: a single pearl-white shock ring at the centre with violet shards scattering outward, mostly to the RIGHT; frame 12 a fading thin shock ring and shards',
+        'frame 13 the rings smoothing out into soft ripples; frame 14 faint ripples with large gaps; frame 15 two thin arcs; frame 16 almost empty: three pearl motes'],
+        'concentric violet thought rings folding into a dome over a pearl shock star'),
 }
 
 
