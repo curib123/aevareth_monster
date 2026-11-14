@@ -20,6 +20,7 @@ namespace Aevareth.Adventure
             "electric-chainspark-lash",
             "dark-gloomshard-spread",
             "poison-toxic-spore-rain",
+            "air-featherfan-flurry",
         };
     }
 }

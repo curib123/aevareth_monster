@@ -241,6 +241,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 6500ef283cb49d44888e6118861580c6, type: 3}
   - Id: rune_poison-toxic-spore-rain
     Sprite: {fileID: 21300000, guid: 01d7d985d8fe73046b5e21d62b612f9c, type: 3}
+  - Id: rune_air-featherfan-flurry
+    Sprite: {fileID: 21300000, guid: b0bcd91a827c34848bf38e5040c4d4b6, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

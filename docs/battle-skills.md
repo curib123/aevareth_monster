@@ -964,3 +964,15 @@ in their next free slot. Cast duration is 2.4 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Featherfan Flurry (Air, Ranged), 2026-11-14
+
+`air-featherfan-flurry` is the twenty-sixth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 120% offence, 20 uses, 4 gameplay hits. It is Air's third skill: the caster hops as one wingbeat spins off four razor feathers that curve outward and bend back on boomerang arcs, striking left to right, one per gameplay hit (power split across four hits, one critical roll, one turn), before unspinning into a wind ribbon. The generated rune had faint grey light rays outside its rim; they were removed from the source (only opaque gold ornament pixels are kept outside the rim) before the standard icon preparation. Only the eight Air monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Air monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.0 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/featherfan-flurry` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

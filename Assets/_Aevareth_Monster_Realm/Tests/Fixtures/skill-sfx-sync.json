@@ -2022,6 +2022,86 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "air-featherfan-flurry",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-featherfan-flurry-charge.wav",
+     "beats": [
+      {
+       "name": "Feathers lift begins",
+       "normalized": 0.02,
+       "seconds": 0.04
+      },
+      {
+       "name": "Feathers lift peaks",
+       "normalized": 0.23,
+       "seconds": 0.46
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-featherfan-flurry-release.wav",
+     "beats": [
+      {
+       "name": "Boomerang feather arcs",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-featherfan-flurry-impact.wav",
+     "beats": [
+      {
+       "name": "Left to right feather strikes",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Left to right feather strikes hit 2",
+       "normalized": 0.64,
+       "seconds": 0.145
+      },
+      {
+       "name": "Left to right feather strikes hit 3",
+       "normalized": 0.68,
+       "seconds": 0.225
+      },
+      {
+       "name": "Left to right feather strikes hit 4",
+       "normalized": 0.72,
+       "seconds": 0.305
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-featherfan-flurry-block.wav",
+     "beats": [
+      {
+       "name": "shield catches featherfan flurry",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-featherfan-flurry-recovery.wav",
+     "beats": [
+      {
+       "name": "Wind ribbon unspins",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

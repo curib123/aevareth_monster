@@ -1,0 +1,732 @@
+fileFormatVersion: 2
+guid: 19356a0dec237ac43ae9b5e8ccae3540
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6371301042647505842
+    second: featherfan-flurry-atlas_0
+  - first:
+      213: -9130710341139135556
+    second: featherfan-flurry-atlas_1
+  - first:
+      213: -5185325445486558226
+    second: featherfan-flurry-atlas_2
+  - first:
+      213: 3445727721404633083
+    second: featherfan-flurry-atlas_3
+  - first:
+      213: 469580432228071655
+    second: featherfan-flurry-atlas_4
+  - first:
+      213: 3567241737329163431
+    second: featherfan-flurry-atlas_5
+  - first:
+      213: -5405003852817872428
+    second: featherfan-flurry-atlas_6
+  - first:
+      213: 5417738095170648476
+    second: featherfan-flurry-atlas_7
+  - first:
+      213: -1916932194765287093
+    second: featherfan-flurry-atlas_8
+  - first:
+      213: 18351340403313732
+    second: featherfan-flurry-atlas_9
+  - first:
+      213: 289323453081319860
+    second: featherfan-flurry-atlas_10
+  - first:
+      213: -7949667083689834425
+    second: featherfan-flurry-atlas_11
+  - first:
+      213: 6339343679929722129
+    second: featherfan-flurry-atlas_12
+  - first:
+      213: 4261251589578819043
+    second: featherfan-flurry-atlas_13
+  - first:
+      213: -7468065956060241457
+    second: featherfan-flurry-atlas_14
+  - first:
+      213: 4084196889240688036
+    second: featherfan-flurry-atlas_15
+  - first:
+      213: -4593848498294343231
+    second: featherfan-flurry-atlas_16
+  - first:
+      213: -5551897759660976216
+    second: featherfan-flurry-atlas_17
+  - first:
+      213: -2524781921261545457
+    second: featherfan-flurry-atlas_18
+  - first:
+      213: -2940262175260977803
+    second: featherfan-flurry-atlas_19
+  - first:
+      213: -2788563975910133809
+    second: featherfan-flurry-atlas_20
+  - first:
+      213: -7391318805962921429
+    second: featherfan-flurry-atlas_21
+  - first:
+      213: -5878474647768969921
+    second: featherfan-flurry-atlas_22
+  - first:
+      213: 8484236515016653024
+    second: featherfan-flurry-atlas_23
+  - first:
+      213: -5167160106770437211
+    second: featherfan-flurry-atlas_24
+  - first:
+      213: 917223750863736057
+    second: featherfan-flurry-atlas_25
+  - first:
+      213: -7314533173289585896
+    second: featherfan-flurry-atlas_26
+  - first:
+      213: -6932036539538717878
+    second: featherfan-flurry-atlas_27
+  - first:
+      213: 2145927223819634094
+    second: featherfan-flurry-atlas_28
+  - first:
+      213: 3056387258077827587
+    second: featherfan-flurry-atlas_29
+  - first:
+      213: 2108477853247885643
+    second: featherfan-flurry-atlas_30
+  - first:
+      213: 9060131587698636926
+    second: featherfan-flurry-atlas_31
+  - first:
+      213: -667011816107010303
+    second: featherfan-flurry-atlas_32
+  - first:
+      213: -7291045247822066974
+    second: featherfan-flurry-atlas_33
+  - first:
+      213: -5426439759718454788
+    second: featherfan-flurry-atlas_34
+  - first:
+      213: -5650382762199589045
+    second: featherfan-flurry-atlas_35
+  - first:
+      213: 2104550582344548336
+    second: featherfan-flurry-atlas_36
+  - first:
+      213: -970619721952558975
+    second: featherfan-flurry-atlas_37
+  - first:
+      213: -5528964619599979751
+    second: featherfan-flurry-atlas_38
+  - first:
+      213: -5205919060604010383
+    second: featherfan-flurry-atlas_39
+  - first:
+      213: -6474968428293416119
+    second: featherfan-flurry-atlas_40
+  - first:
+      213: 2230271854392485146
+    second: featherfan-flurry-atlas_41
+  - first:
+      213: -4303262548783231935
+    second: featherfan-flurry-atlas_42
+  - first:
+      213: 8306048945379627458
+    second: featherfan-flurry-atlas_43
+  - first:
+      213: 6471167296010873452
+    second: featherfan-flurry-atlas_44
+  - first:
+      213: -2169741798482155912
+    second: featherfan-flurry-atlas_45
+  - first:
+      213: 4903939371016489748
+    second: featherfan-flurry-atlas_46
+  - first:
+      213: 3298900754482646260
+    second: featherfan-flurry-atlas_47
+  - first:
+      213: -3865379127906235334
+    second: featherfan-flurry-atlas_48
+  - first:
+      213: 8368242243571009185
+    second: featherfan-flurry-atlas_49
+  - first:
+      213: 2804078716381353300
+    second: featherfan-flurry-atlas_50
+  - first:
+      213: 3951057519926408243
+    second: featherfan-flurry-atlas_51
+  - first:
+      213: 4464266217382359186
+    second: featherfan-flurry-atlas_52
+  - first:
+      213: -4573842155399951992
+    second: featherfan-flurry-atlas_53
+  - first:
+      213: 3401518655933861270
+    second: featherfan-flurry-atlas_54
+  - first:
+      213: 401652572052251041
+    second: featherfan-flurry-atlas_55
+  - first:
+      213: 1412133336313508368
+    second: featherfan-flurry-atlas_56
+  - first:
+      213: -3678986524562251887
+    second: featherfan-flurry-atlas_57
+  - first:
+      213: -3194142452271282280
+    second: featherfan-flurry-atlas_58
+  - first:
+      213: 4255820736142016807
+    second: featherfan-flurry-atlas_59
+  - first:
+      213: 2658886313222257081
+    second: featherfan-flurry-atlas_60
+  - first:
+      213: 6189403933064781730
+    second: featherfan-flurry-atlas_61
+  - first:
+      213: -3696896031038768980
+    second: featherfan-flurry-atlas_62
+  - first:
+      213: -3188773561927630351
+    second: featherfan-flurry-atlas_63
+  - first:
+      213: -5334164993421072637
+    second: featherfan-flurry-atlas_64
+  - first:
+      213: 8940407106376744968
+    second: featherfan-flurry-atlas_65
+  - first:
+      213: -6362978159010328170
+    second: featherfan-flurry-atlas_66
+  - first:
+      213: -36141514279694751
+    second: featherfan-flurry-atlas_67
+  - first:
+      213: 1551886004632734407
+    second: featherfan-flurry-atlas_68
+  - first:
+      213: -8181701646575619017
+    second: featherfan-flurry-atlas_69
+  - first:
+      213: -8003800560017683600
+    second: featherfan-flurry-atlas_70
+  - first:
+      213: -8237605537901078622
+    second: featherfan-flurry-atlas_71
+  - first:
+      213: -9006945089767221797
+    second: featherfan-flurry-atlas_72
+  - first:
+      213: -7526074348975795287
+    second: featherfan-flurry-atlas_73
+  - first:
+      213: -9032597505372341036
+    second: featherfan-flurry-atlas_74
+  - first:
+      213: 6590016446817793539
+    second: featherfan-flurry-atlas_75
+  - first:
+      213: -6900105166510939970
+    second: featherfan-flurry-atlas_76
+  - first:
+      213: 5245195377362377170
+    second: featherfan-flurry-atlas_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: featherfan-flurry-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c953cd0dfcaba57459ee61c1358e0066
+      internalID: -1248612871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b483879d88cbce342866604273f4de0a
+      internalID: 1513623538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb17e5b29811f1b40b9f87ffcdad122a
+      internalID: 686972678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 889f4f4c18d259044b9624170d644688
+      internalID: 547490237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e88ba83005a13942942292b88517011
+      internalID: -1216863045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 239cf31c940edba42a394109ff4b0015
+      internalID: 7406718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0acb98d025057b648b988408b06611c8
+      internalID: 1659203521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72479a0281a705c479c496dcb2865574
+      internalID: 1889713147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae1081bb7fc061e4292ec9aad5cedcbb
+      internalID: 26472954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d76016cfe11ad4499818c392e38c5b
+      internalID: -51342470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98a3407ad8688c947a17d458cfb428ec
+      internalID: -926444209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c1e38120838551489e7f6a5fa9e26f4
+      internalID: -92442141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3ae1e4e3ddc4034ca765da0df630f36
+      internalID: -1373978517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 153e14d9e74090745a29d8e6a419eed0
+      internalID: 622941296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2de6a51bb2ef48f43a5d184c13430ce4
+      internalID: -2058490393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: featherfan-flurry-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31f5ba75862d4744d869fd0fab5d4767
+      internalID: -750709572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 81dd8fb6978997940b1cc3ee995ca48d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      featherfan-flurry-00: -1248612871
+      featherfan-flurry-01: 1513623538
+      featherfan-flurry-02: 686972678
+      featherfan-flurry-03: 547490237
+      featherfan-flurry-04: -1216863045
+      featherfan-flurry-05: 7406718
+      featherfan-flurry-06: 1659203521
+      featherfan-flurry-07: 1889713147
+      featherfan-flurry-08: 26472954
+      featherfan-flurry-09: -51342470
+      featherfan-flurry-10: -926444209
+      featherfan-flurry-11: -92442141
+      featherfan-flurry-12: -1373978517
+      featherfan-flurry-13: 622941296
+      featherfan-flurry-14: -2058490393
+      featherfan-flurry-15: -750709572
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
