@@ -1606,7 +1606,7 @@
    "name": "Toxic Spore Rain",
    "element": "Poison",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 100,
    "uses": 20,
@@ -1635,7 +1635,7 @@
    "disrupt": 0,
    "combos": "Multi-hit: each hit checks shields separately; the cast is still one qualifying hit.",
    "counterplay": "A large shield absorbs several small hits.",
-   "animation": "Spores puff up from the caster, drift over the target and pop in three soft bursts. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
+   "animation": "Sequence (~2.4 s). Anticipation: the caster puffs its cheeks or spore sacs. Release: pale spores puff up and drift in an arc toward the target. Gather: a small cloud forms above the target. Contact: the cloud pops three times in soft bursts and green rain falls on the target, one per confirmed gameplay hit. Signature: a drifting cloud that rains. Finish: the last spores settle and fade. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: hiss, bubble and wet pop.",
    "placeholder": "Developer placeholder only: the shared Poison ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
