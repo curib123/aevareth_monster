@@ -1723,7 +1723,7 @@
    "name": "Thornshell Ward",
    "element": "Poison",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -1752,7 +1752,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 25% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "A shell of toxic thorns closes around the caster; attackers are pricked in return. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.7 s). Anticipation: thorns sprout from the ground around the caster. Forming: they curl up and close like a pine cone into a shell of toxic thorns with open gaps so the monster stays visible. Absorb: each blocked blow makes thorns prickle outward at the attacker as a visual reaction only. Signature: a closing, spiny cone. Finish: the thorns wither and drop as green dust. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: hiss, bubble and wet pop.",
    "placeholder": "Developer placeholder only: the shared Poison ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
