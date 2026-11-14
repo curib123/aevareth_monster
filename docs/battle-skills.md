@@ -1000,3 +1000,15 @@ in their next free slot. Cast duration is 2.4 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Wraithstep Slash (Dark, Direct), 2026-11-14
+
+`dark-wraithstep-slash` is the twenty-ninth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 170% offence, 12 uses, 1 gameplay hit. It is Dark's fourth skill and the first vanish-and-reappear Direct: the caster's outline darkens, it vanishes in a smoke puff while a shadow streak slides along the depth lane (the solid monster is never visible during the slide), re-forms at the target mid-slash with crossed claw crescents, then fades and re-forms at its exact anchor with its opacity restored. It has 12 uses, as designed in the lab. Only the eight Dark monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Dark monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.0 s with release, contact and recovery markers 0.26, 0.56 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/wraithstep-slash` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

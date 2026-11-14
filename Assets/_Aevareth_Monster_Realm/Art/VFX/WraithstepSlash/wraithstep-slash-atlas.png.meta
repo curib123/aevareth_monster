@@ -1,0 +1,648 @@
+fileFormatVersion: 2
+guid: e75d36a8216b2a54f992fd92ce8850a3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1802203359824339618
+    second: wraithstep-slash-atlas_0
+  - first:
+      213: -6810792792652898851
+    second: wraithstep-slash-atlas_1
+  - first:
+      213: -4658856706079649624
+    second: wraithstep-slash-atlas_2
+  - first:
+      213: -1343605316835400158
+    second: wraithstep-slash-atlas_3
+  - first:
+      213: 575592369424895464
+    second: wraithstep-slash-atlas_4
+  - first:
+      213: 2423575584318748265
+    second: wraithstep-slash-atlas_5
+  - first:
+      213: -3859265233066827726
+    second: wraithstep-slash-atlas_6
+  - first:
+      213: 81510957900751194
+    second: wraithstep-slash-atlas_7
+  - first:
+      213: 7851583896162149220
+    second: wraithstep-slash-atlas_8
+  - first:
+      213: -1824747157482545741
+    second: wraithstep-slash-atlas_9
+  - first:
+      213: 1053158174437053423
+    second: wraithstep-slash-atlas_10
+  - first:
+      213: -2828536198863782097
+    second: wraithstep-slash-atlas_11
+  - first:
+      213: -4646915482618930973
+    second: wraithstep-slash-atlas_12
+  - first:
+      213: 9020879052531027250
+    second: wraithstep-slash-atlas_13
+  - first:
+      213: 8525923363184929014
+    second: wraithstep-slash-atlas_14
+  - first:
+      213: -8591279652218740801
+    second: wraithstep-slash-atlas_15
+  - first:
+      213: -1331497645725926897
+    second: wraithstep-slash-atlas_16
+  - first:
+      213: 8174985341791089587
+    second: wraithstep-slash-atlas_17
+  - first:
+      213: 422656569827543233
+    second: wraithstep-slash-atlas_18
+  - first:
+      213: -6463165869214636954
+    second: wraithstep-slash-atlas_19
+  - first:
+      213: 7556471792698115720
+    second: wraithstep-slash-atlas_20
+  - first:
+      213: -7902716825483437533
+    second: wraithstep-slash-atlas_21
+  - first:
+      213: -7629014656763352593
+    second: wraithstep-slash-atlas_22
+  - first:
+      213: 1008754884390411844
+    second: wraithstep-slash-atlas_23
+  - first:
+      213: 3932591719888165853
+    second: wraithstep-slash-atlas_24
+  - first:
+      213: 6066420196693672126
+    second: wraithstep-slash-atlas_25
+  - first:
+      213: 727592253476799998
+    second: wraithstep-slash-atlas_26
+  - first:
+      213: 3367140799976547918
+    second: wraithstep-slash-atlas_27
+  - first:
+      213: 2886568203589387811
+    second: wraithstep-slash-atlas_28
+  - first:
+      213: 6832436620907258729
+    second: wraithstep-slash-atlas_29
+  - first:
+      213: 4751223621622846902
+    second: wraithstep-slash-atlas_30
+  - first:
+      213: -4077554100278539336
+    second: wraithstep-slash-atlas_31
+  - first:
+      213: 5625663508808748391
+    second: wraithstep-slash-atlas_32
+  - first:
+      213: -104104147862682000
+    second: wraithstep-slash-atlas_33
+  - first:
+      213: 6191639332915420787
+    second: wraithstep-slash-atlas_34
+  - first:
+      213: -5117139450552944750
+    second: wraithstep-slash-atlas_35
+  - first:
+      213: -3513342974433849110
+    second: wraithstep-slash-atlas_36
+  - first:
+      213: 5009825101756742235
+    second: wraithstep-slash-atlas_37
+  - first:
+      213: 6044787532341706882
+    second: wraithstep-slash-atlas_38
+  - first:
+      213: -4977694616745004152
+    second: wraithstep-slash-atlas_39
+  - first:
+      213: 2842855655606822029
+    second: wraithstep-slash-atlas_40
+  - first:
+      213: -4578672586694999505
+    second: wraithstep-slash-atlas_41
+  - first:
+      213: -8657028164294003440
+    second: wraithstep-slash-atlas_42
+  - first:
+      213: -1296147785019555625
+    second: wraithstep-slash-atlas_43
+  - first:
+      213: -7318168739742157719
+    second: wraithstep-slash-atlas_44
+  - first:
+      213: -7025791497672338754
+    second: wraithstep-slash-atlas_45
+  - first:
+      213: -4157952545436827694
+    second: wraithstep-slash-atlas_46
+  - first:
+      213: 8574540046482253101
+    second: wraithstep-slash-atlas_47
+  - first:
+      213: 1004819788327165574
+    second: wraithstep-slash-atlas_48
+  - first:
+      213: -9053159561238877092
+    second: wraithstep-slash-atlas_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wraithstep-slash-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d64e03f2b86b5c4dbd63923ec4afe24
+      internalID: -807942224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b0b6ef56cf54a041a85db4ad0773a99
+      internalID: -200497691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f234a317ab708241bc2cc536bfe15ea
+      internalID: -1302518172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebc7638f3b9831d44b6e0b24a898949d
+      internalID: -824862741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13bbe9e0066deab47b2840f0f87cd9f6
+      internalID: 186171385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa0a0597dd5e69c4dbc13e279d3b080f
+      internalID: 1519493423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2546f5c5e5a39d843bfa5f958dd5c6c8
+      internalID: -627565517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7bd6888ee050b41a2de9ed78782970
+      internalID: -1133057706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c0889250fb94044599a361f72655138
+      internalID: 1563933717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0ea9d98029032942952a6d7bb1ef50d
+      internalID: -1712075737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70b3a7fe220de1c478a305ac98e6feb7
+      internalID: 1396669107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b8d215616b0b24c8128be7c7225d10
+      internalID: 1369387328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebc8628f996724c4482a54db93b09c88
+      internalID: 1877498738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a03da1bd08ea17a40a23edd53b24fd38
+      internalID: -1096874047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19fd7ff0ab8468040b0365ba90a5b941
+      internalID: -1910997754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wraithstep-slash-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 936f064fa385a354b94e2ecc3580bfa0
+      internalID: -1035143301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f045e8f593e7b8e41b95c5259375541e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wraithstep-slash-00: -807942224
+      wraithstep-slash-01: -200497691
+      wraithstep-slash-02: -1302518172
+      wraithstep-slash-03: -824862741
+      wraithstep-slash-04: 186171385
+      wraithstep-slash-05: 1519493423
+      wraithstep-slash-06: -627565517
+      wraithstep-slash-07: -1133057706
+      wraithstep-slash-08: 1563933717
+      wraithstep-slash-09: -1712075737
+      wraithstep-slash-10: 1396669107
+      wraithstep-slash-11: 1369387328
+      wraithstep-slash-12: 1877498738
+      wraithstep-slash-13: -1096874047
+      wraithstep-slash-14: -1910997754
+      wraithstep-slash-15: -1035143301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

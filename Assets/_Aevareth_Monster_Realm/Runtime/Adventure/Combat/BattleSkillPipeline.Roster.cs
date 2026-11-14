@@ -23,6 +23,7 @@ namespace Aevareth.Adventure
             "air-featherfan-flurry",
             "water-riptide-lance",
             "grass-thornspire-barrage",
+            "dark-wraithstep-slash",
         };
     }
 }

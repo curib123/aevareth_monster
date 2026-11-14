@@ -25,6 +25,7 @@ MonoBehaviour:
   - dark-moonclaw-rend
   - dark-nightraven-volley
   - dark-gloomshard-spread
+  - dark-wraithstep-slash
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - light-sunpierce-ray
   - water-tidal-hammerfin
   - air-swiftwing-rush
-  - psychic-foresight-palm
   Front: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   Back: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   EvolutionFront:
