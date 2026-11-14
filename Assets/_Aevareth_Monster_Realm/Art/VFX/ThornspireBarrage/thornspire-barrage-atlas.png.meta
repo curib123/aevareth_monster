@@ -1,0 +1,915 @@
+fileFormatVersion: 2
+guid: 81b85e6c4b88b4f4d8e4a133cd5faf8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3712503062050562894
+    second: thornspire-barrage-atlas_0
+  - first:
+      213: 4070356828158212984
+    second: thornspire-barrage-atlas_1
+  - first:
+      213: 6604948914103091365
+    second: thornspire-barrage-atlas_2
+  - first:
+      213: 1787427360198281729
+    second: thornspire-barrage-atlas_3
+  - first:
+      213: 1695065963886933171
+    second: thornspire-barrage-atlas_4
+  - first:
+      213: 5562712303642111797
+    second: thornspire-barrage-atlas_5
+  - first:
+      213: 510376541106139165
+    second: thornspire-barrage-atlas_6
+  - first:
+      213: -666294408267063068
+    second: thornspire-barrage-atlas_7
+  - first:
+      213: -885834976266973408
+    second: thornspire-barrage-atlas_8
+  - first:
+      213: 7549517172309845920
+    second: thornspire-barrage-atlas_9
+  - first:
+      213: -5408210297905555261
+    second: thornspire-barrage-atlas_10
+  - first:
+      213: 8092178753925784681
+    second: thornspire-barrage-atlas_11
+  - first:
+      213: 5942053277057025006
+    second: thornspire-barrage-atlas_12
+  - first:
+      213: -1084208834377269576
+    second: thornspire-barrage-atlas_13
+  - first:
+      213: 8354602195230113795
+    second: thornspire-barrage-atlas_14
+  - first:
+      213: -9195514711090337498
+    second: thornspire-barrage-atlas_15
+  - first:
+      213: 6254363028395970455
+    second: thornspire-barrage-atlas_16
+  - first:
+      213: -4625691668357088758
+    second: thornspire-barrage-atlas_17
+  - first:
+      213: 3545805820174898287
+    second: thornspire-barrage-atlas_18
+  - first:
+      213: 7406088633048363998
+    second: thornspire-barrage-atlas_19
+  - first:
+      213: -2362931707142846777
+    second: thornspire-barrage-atlas_20
+  - first:
+      213: 8134336541815100753
+    second: thornspire-barrage-atlas_21
+  - first:
+      213: -5741711836273139793
+    second: thornspire-barrage-atlas_22
+  - first:
+      213: -7310080359834660360
+    second: thornspire-barrage-atlas_23
+  - first:
+      213: 7151789502781844146
+    second: thornspire-barrage-atlas_24
+  - first:
+      213: -9129904120360993892
+    second: thornspire-barrage-atlas_25
+  - first:
+      213: -718647461032901253
+    second: thornspire-barrage-atlas_26
+  - first:
+      213: -2795356382500139239
+    second: thornspire-barrage-atlas_27
+  - first:
+      213: -285405143152322000
+    second: thornspire-barrage-atlas_28
+  - first:
+      213: -2319117946026566556
+    second: thornspire-barrage-atlas_29
+  - first:
+      213: 5716758899451523931
+    second: thornspire-barrage-atlas_30
+  - first:
+      213: 4655359355474632008
+    second: thornspire-barrage-atlas_31
+  - first:
+      213: -2213750300652282774
+    second: thornspire-barrage-atlas_32
+  - first:
+      213: -354426061373169527
+    second: thornspire-barrage-atlas_33
+  - first:
+      213: -4706708655807456856
+    second: thornspire-barrage-atlas_34
+  - first:
+      213: -3520922179655944698
+    second: thornspire-barrage-atlas_35
+  - first:
+      213: 595970677240819502
+    second: thornspire-barrage-atlas_36
+  - first:
+      213: -6756782084512722151
+    second: thornspire-barrage-atlas_37
+  - first:
+      213: 5129457748526539001
+    second: thornspire-barrage-atlas_38
+  - first:
+      213: -5509880289884744549
+    second: thornspire-barrage-atlas_39
+  - first:
+      213: 7454502575785825050
+    second: thornspire-barrage-atlas_40
+  - first:
+      213: 6587796622709451930
+    second: thornspire-barrage-atlas_41
+  - first:
+      213: 7051799621427085173
+    second: thornspire-barrage-atlas_42
+  - first:
+      213: 2886396408036241027
+    second: thornspire-barrage-atlas_43
+  - first:
+      213: -9172795338905796038
+    second: thornspire-barrage-atlas_44
+  - first:
+      213: 6692319700206478585
+    second: thornspire-barrage-atlas_45
+  - first:
+      213: 8471969546391287823
+    second: thornspire-barrage-atlas_46
+  - first:
+      213: -7085986294835270086
+    second: thornspire-barrage-atlas_47
+  - first:
+      213: 8967804096262050058
+    second: thornspire-barrage-atlas_48
+  - first:
+      213: -7116490001105400290
+    second: thornspire-barrage-atlas_49
+  - first:
+      213: -7205347487861674098
+    second: thornspire-barrage-atlas_50
+  - first:
+      213: -4634771042666988299
+    second: thornspire-barrage-atlas_51
+  - first:
+      213: 179899970984551645
+    second: thornspire-barrage-atlas_52
+  - first:
+      213: 6732299837031011461
+    second: thornspire-barrage-atlas_53
+  - first:
+      213: 5469533153527645045
+    second: thornspire-barrage-atlas_54
+  - first:
+      213: -5761566547183699711
+    second: thornspire-barrage-atlas_55
+  - first:
+      213: 3252822569758083567
+    second: thornspire-barrage-atlas_56
+  - first:
+      213: -5313111441595459172
+    second: thornspire-barrage-atlas_57
+  - first:
+      213: 3044016264468716255
+    second: thornspire-barrage-atlas_58
+  - first:
+      213: 4749012237988955469
+    second: thornspire-barrage-atlas_59
+  - first:
+      213: 4333921169101806957
+    second: thornspire-barrage-atlas_60
+  - first:
+      213: 3360148368519361944
+    second: thornspire-barrage-atlas_61
+  - first:
+      213: -9032654422359345058
+    second: thornspire-barrage-atlas_62
+  - first:
+      213: -5935777682326988637
+    second: thornspire-barrage-atlas_63
+  - first:
+      213: -5176326921179098416
+    second: thornspire-barrage-atlas_64
+  - first:
+      213: -8487455757209107282
+    second: thornspire-barrage-atlas_65
+  - first:
+      213: -2254358666718316619
+    second: thornspire-barrage-atlas_66
+  - first:
+      213: -423421263658910530
+    second: thornspire-barrage-atlas_67
+  - first:
+      213: -7289402722888359497
+    second: thornspire-barrage-atlas_68
+  - first:
+      213: 519933860648412922
+    second: thornspire-barrage-atlas_69
+  - first:
+      213: -8499631289252389133
+    second: thornspire-barrage-atlas_70
+  - first:
+      213: 1493233867233278102
+    second: thornspire-barrage-atlas_71
+  - first:
+      213: 1871637807077183823
+    second: thornspire-barrage-atlas_72
+  - first:
+      213: 2238964968412796954
+    second: thornspire-barrage-atlas_73
+  - first:
+      213: 849364837894626164
+    second: thornspire-barrage-atlas_74
+  - first:
+      213: -5154214851107341499
+    second: thornspire-barrage-atlas_75
+  - first:
+      213: -8227534907160251362
+    second: thornspire-barrage-atlas_76
+  - first:
+      213: -4257873660248410986
+    second: thornspire-barrage-atlas_77
+  - first:
+      213: -515830145731282001
+    second: thornspire-barrage-atlas_78
+  - first:
+      213: -8423611873125045114
+    second: thornspire-barrage-atlas_79
+  - first:
+      213: 6437975554155063810
+    second: thornspire-barrage-atlas_80
+  - first:
+      213: -9090396658274061600
+    second: thornspire-barrage-atlas_81
+  - first:
+      213: 7536208820185755832
+    second: thornspire-barrage-atlas_82
+  - first:
+      213: 1809362049377659664
+    second: thornspire-barrage-atlas_83
+  - first:
+      213: 8119329105782478425
+    second: thornspire-barrage-atlas_84
+  - first:
+      213: -2004528893890405896
+    second: thornspire-barrage-atlas_85
+  - first:
+      213: 6353544695513484779
+    second: thornspire-barrage-atlas_86
+  - first:
+      213: -6745883624227836163
+    second: thornspire-barrage-atlas_87
+  - first:
+      213: -1338376783719685325
+    second: thornspire-barrage-atlas_88
+  - first:
+      213: 4834965211011156185
+    second: thornspire-barrage-atlas_89
+  - first:
+      213: -7262994109515064791
+    second: thornspire-barrage-atlas_90
+  - first:
+      213: -5082031690349951095
+    second: thornspire-barrage-atlas_91
+  - first:
+      213: 2087694232980770803
+    second: thornspire-barrage-atlas_92
+  - first:
+      213: -3804619057692872117
+    second: thornspire-barrage-atlas_93
+  - first:
+      213: -4633668583844415303
+    second: thornspire-barrage-atlas_94
+  - first:
+      213: -8471759918197604124
+    second: thornspire-barrage-atlas_95
+  - first:
+      213: 5306707264561905588
+    second: thornspire-barrage-atlas_96
+  - first:
+      213: 4738754838393628913
+    second: thornspire-barrage-atlas_97
+  - first:
+      213: 7517662075513332329
+    second: thornspire-barrage-atlas_98
+  - first:
+      213: -7703600868168804361
+    second: thornspire-barrage-atlas_99
+  - first:
+      213: -869914425651872675
+    second: thornspire-barrage-atlas_100
+  - first:
+      213: -4077039755756305910
+    second: thornspire-barrage-atlas_101
+  - first:
+      213: 7861877918805250103
+    second: thornspire-barrage-atlas_102
+  - first:
+      213: -8604638974456440027
+    second: thornspire-barrage-atlas_103
+  - first:
+      213: 3472286447256087388
+    second: thornspire-barrage-atlas_104
+  - first:
+      213: 733340012163248537
+    second: thornspire-barrage-atlas_105
+  - first:
+      213: 5678798553746482569
+    second: thornspire-barrage-atlas_106
+  - first:
+      213: -4346364436926793830
+    second: thornspire-barrage-atlas_107
+  - first:
+      213: -691214845402590493
+    second: thornspire-barrage-atlas_108
+  - first:
+      213: -2064788147746499995
+    second: thornspire-barrage-atlas_109
+  - first:
+      213: -8573689545077751624
+    second: thornspire-barrage-atlas_110
+  - first:
+      213: 5089263232302240920
+    second: thornspire-barrage-atlas_111
+  - first:
+      213: -3173991352427173300
+    second: thornspire-barrage-atlas_112
+  - first:
+      213: 7502830909519878267
+    second: thornspire-barrage-atlas_113
+  - first:
+      213: -4400957858935382136
+    second: thornspire-barrage-atlas_114
+  - first:
+      213: 2222195556776291286
+    second: thornspire-barrage-atlas_115
+  - first:
+      213: -6835707430125762868
+    second: thornspire-barrage-atlas_116
+  - first:
+      213: -7633700435589272969
+    second: thornspire-barrage-atlas_117
+  - first:
+      213: -6662426886888394727
+    second: thornspire-barrage-atlas_118
+  - first:
+      213: -4796139893834156612
+    second: thornspire-barrage-atlas_119
+  - first:
+      213: 2087602623871278782
+    second: thornspire-barrage-atlas_120
+  - first:
+      213: 7403809605938164320
+    second: thornspire-barrage-atlas_121
+  - first:
+      213: -4281393150414787240
+    second: thornspire-barrage-atlas_122
+  - first:
+      213: -6796709670778519615
+    second: thornspire-barrage-atlas_123
+  - first:
+      213: 2488181945261762993
+    second: thornspire-barrage-atlas_124
+  - first:
+      213: -6360016129009845440
+    second: thornspire-barrage-atlas_125
+  - first:
+      213: -5392031512997642472
+    second: thornspire-barrage-atlas_126
+  - first:
+      213: 2385785861342182851
+    second: thornspire-barrage-atlas_127
+  - first:
+      213: 7926385716910961742
+    second: thornspire-barrage-atlas_128
+  - first:
+      213: 9023788474776016396
+    second: thornspire-barrage-atlas_129
+  - first:
+      213: 1576939107007475837
+    second: thornspire-barrage-atlas_130
+  - first:
+      213: -7797437447200709738
+    second: thornspire-barrage-atlas_131
+  - first:
+      213: 8217137057840720288
+    second: thornspire-barrage-atlas_132
+  - first:
+      213: -316149887431108375
+    second: thornspire-barrage-atlas_133
+  - first:
+      213: 6482353189006042749
+    second: thornspire-barrage-atlas_134
+  - first:
+      213: 5060530710583205505
+    second: thornspire-barrage-atlas_135
+  - first:
+      213: 838738547372175431
+    second: thornspire-barrage-atlas_136
+  - first:
+      213: -5527778861470645806
+    second: thornspire-barrage-atlas_137
+  - first:
+      213: -4179051192003826395
+    second: thornspire-barrage-atlas_138
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thornspire-barrage-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 319d8f87993efc147b5fbec6bc4605e6
+      internalID: -420631450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f418fa573bbbd94da28fa9f17923b22
+      internalID: 457266695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 590ea2c746f2b3040a19f18719df317d
+      internalID: -1110295156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0bef74a32406b4481af26c1fde4f4c
+      internalID: 1147272737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b01df2aee260ce146b240ae0d8ebefe5
+      internalID: -1845810222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddaf497248e9f2644a85e343ce0ce8f8
+      internalID: 1749578357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db8d693409a4fb49884aacfefe2e158
+      internalID: 856946268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da582ed4890d3a749a02ccbd2a52e895
+      internalID: 1137227142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98da916e400501f489fa3d5760548110
+      internalID: -902721561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105a2a989940bdb4abc083497e28efba
+      internalID: 1294266689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eee9e31d12b1494890dd2599fb9783b
+      internalID: 326735038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5018373b63c757e47991e98d56fb299a
+      internalID: -726038391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e56ae5e4beb8e5346b27522ae6146065
+      internalID: -1916820835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e5c73668978a2949a767475fc2b7d71
+      internalID: -687201649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74952cb31ea064344ab703d4f92b45bf
+      internalID: -2066781311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornspire-barrage-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a613a4b1a81f4a743b4f427ea7aaee0d
+      internalID: 312758213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 22d68a11c3fb85c48af317707b012a92
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thornspire-barrage-00: -420631450
+      thornspire-barrage-01: 457266695
+      thornspire-barrage-02: -1110295156
+      thornspire-barrage-03: 1147272737
+      thornspire-barrage-04: -1845810222
+      thornspire-barrage-05: 1749578357
+      thornspire-barrage-06: 856946268
+      thornspire-barrage-07: 1137227142
+      thornspire-barrage-08: -902721561
+      thornspire-barrage-09: 1294266689
+      thornspire-barrage-10: 326735038
+      thornspire-barrage-11: -726038391
+      thornspire-barrage-12: -1916820835
+      thornspire-barrage-13: -687201649
+      thornspire-barrage-14: -2066781311
+      thornspire-barrage-15: 312758213
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -24,6 +24,7 @@ MonoBehaviour:
   - grass-root-aegis
   - grass-thornbind
   - grass-seed-lance
+  - grass-thornspire-barrage
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
@@ -38,7 +39,6 @@ MonoBehaviour:
   - water-tidal-hammerfin
   - air-swiftwing-rush
   - psychic-foresight-palm
-  - fire-flarecaster-salvo
   Front: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   Back: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   EvolutionFront:

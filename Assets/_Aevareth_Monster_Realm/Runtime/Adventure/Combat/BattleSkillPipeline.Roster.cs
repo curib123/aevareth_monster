@@ -22,6 +22,7 @@ namespace Aevareth.Adventure
             "poison-toxic-spore-rain",
             "air-featherfan-flurry",
             "water-riptide-lance",
+            "grass-thornspire-barrage",
         };
     }
 }

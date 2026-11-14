@@ -2167,6 +2167,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-thornspire-barrage",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-thornspire-barrage-charge.wav",
+     "beats": [
+      {
+       "name": "Seed pods swell begins",
+       "normalized": 0.02,
+       "seconds": 0.048
+      },
+      {
+       "name": "Seed pods swell peaks",
+       "normalized": 0.23,
+       "seconds": 0.552
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-thornspire-barrage-release.wav",
+     "beats": [
+      {
+       "name": "Thorn spike fan",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-thornspire-barrage-impact.wav",
+     "beats": [
+      {
+       "name": "Spike strikes and stalks",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Spike strikes and stalks hit 2",
+       "normalized": 0.64,
+       "seconds": 0.161
+      },
+      {
+       "name": "Spike strikes and stalks hit 3",
+       "normalized": 0.68,
+       "seconds": 0.257
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-thornspire-barrage-block.wav",
+     "beats": [
+      {
+       "name": "shield catches thornspire barrage",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-thornspire-barrage-recovery.wav",
+     "beats": [
+      {
+       "name": "Stalks crumble to leaves",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

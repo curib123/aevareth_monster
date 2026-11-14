@@ -46,7 +46,7 @@
    "name": "Thornspire Barrage",
    "element": "Land",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 105,
    "uses": 20,
@@ -78,7 +78,7 @@
    "animation": "Sequence (~2.4 s). Anticipation: the caster squats and presses its back low while three seed pods swell between its shoulder blades. Release: it arches and recoils on the spot, the pods burst, and three thorn spikes fan out left, centre and right on different arcs. Contact: each spike strikes the contact area 0.15 s apart, then sticks in the ground behind the target as a short thorn stalk. Signature: a widening three-spike fan that leaves a fence of stalks. Finish: the stalks crumble into dry leaves and soil that blow away. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: stone, roots and dry leaves.",
-   "placeholder": "Developer placeholder only: the shared Land ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill grass-thornspire-barrage (Ranged, Land) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-land-rootbind-crush",

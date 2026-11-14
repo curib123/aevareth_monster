@@ -988,3 +988,15 @@ in their next free slot. Cast duration is 2.1 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Thornspire Barrage (Land, Ranged), 2026-11-14
+
+`grass-thornspire-barrage` is the twenty-eighth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 105% offence, 20 uses, 3 gameplay hits. It is the sixth Land skill: seed pods swell on the caster's back and burst as it recoils, firing three thorn spikes in a widening fan that strike a beat apart, one per gameplay hit (power split, one critical roll, one turn), and stick up as thorn stalks that crumble into leaves. Brown-and-green contact against leafy Land targets reads subtly and may merit Inspector tuning. Only the eight Land monsters learn it, each giving up its last other-element skill.
+By the elemental learnsets, the eight Land monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.4 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/thornspire-barrage` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

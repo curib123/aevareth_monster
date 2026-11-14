@@ -245,6 +245,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: b0bcd91a827c34848bf38e5040c4d4b6, type: 3}
   - Id: rune_water-riptide-lance
     Sprite: {fileID: 21300000, guid: f20a20480599ab94e866ad7fe4107bbb, type: 3}
+  - Id: rune_grass-thornspire-barrage
+    Sprite: {fileID: 21300000, guid: d38154a26a8054b4dafec9880c6d8970, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
