@@ -748,7 +748,7 @@
    "name": "Ember Mantle",
    "element": "Fire",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -777,7 +777,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 20% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "A cloak of drifting embers wraps the caster; anything that strikes it is singed in return. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.6 s). Anticipation: sparks drift up from the ground around the caster. Forming: a cloak of embers sweeps up and wraps its shoulders like a cape, leaving the face and body visible. Absorb: each blocked strike makes the embers flare and a singe spark flick back toward the attacker as a visual reaction only. Signature: a cape of rising embers. Finish: the embers dim to ash and blow away when it ends or breaks. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: roar, ember crackle and pop.",
    "placeholder": "Developer placeholder only: the shared Fire ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
