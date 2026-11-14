@@ -1327,6 +1327,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "ice-glacier-needle",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacier-needle-charge.wav",
+     "beats": [
+      {
+       "name": "Icicle needle grows begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Icicle needle grows peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacier-needle-release.wav",
+     "beats": [
+      {
+       "name": "Straight needle shot",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacier-needle-impact.wav",
+     "beats": [
+      {
+       "name": "Brittle frost shatter",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacier-needle-block.wav",
+     "beats": [
+      {
+       "name": "shield catches glacier needle",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacier-needle-recovery.wav",
+     "beats": [
+      {
+       "name": "Crystal fragments melt",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

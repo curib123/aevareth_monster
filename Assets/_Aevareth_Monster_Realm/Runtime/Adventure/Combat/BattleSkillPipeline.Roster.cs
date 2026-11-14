@@ -10,6 +10,7 @@ namespace Aevareth.Adventure
         private static string[] RosterIds() => new string[]
         {
             "fire-cinder-brand",
+            "ice-glacier-needle",
         };
     }
 }

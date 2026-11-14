@@ -844,3 +844,15 @@ Verification: in scoped batch Editors the learnset, catalog, pipeline, per-skill
 Codex, growth and experience suites show no failure that does not also occur on the commit before this change and on the
 commit before Cinder Brand (19 identical pre-existing failures in AdventureAssetTests, BattleExperienceTests and the
 PlayMode CompanionTrainingFlowTests, plus the 20 recorded earlier); PlayMode pipeline and Venom casts pass. No device run.
+
+## Glacier Needle (Ice, Ranged), 2026-11-14
+
+`ice-glacier-needle` is the sixteenth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 110% offence, 20 uses, 1 gameplay hit. It is a Piercing Ice ranged hit and the first Ice skill: a slowly grown icicle needle fires in a straight line, shatters in brittle frost and melts. Its lab bonus against Frostbite cannot trigger yet, because both Frostbite sources are condition skills still blocked on the HUD indicator.
+By the elemental learnsets, the eight Ice monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.3 s with release, contact and recovery markers 0.3, 0.6 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/glacier-needle` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

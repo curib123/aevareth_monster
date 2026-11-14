@@ -28,6 +28,7 @@ MonoBehaviour:
   - poison-venomglass-dart
   - poison-venom-rupture
   - fire-cinder-brand
+  - ice-glacier-needle
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -44,3 +45,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d316bbf45240f78479bb05ea9090467f, type: 3}
   - {fileID: 21300000, guid: 8b23de509f1d2e2478ce0a0d5a992782, type: 3}
   - {fileID: 21300000, guid: 2fa791ffddff99d4f93720a5e961ed3b, type: 3}
+  - {fileID: 21300000, guid: 74338062acb04414793f0ddfc780a675, type: 3}

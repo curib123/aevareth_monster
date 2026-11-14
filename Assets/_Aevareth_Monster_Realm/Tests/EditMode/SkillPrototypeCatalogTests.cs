@@ -67,7 +67,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(authored.Length, Is.EqualTo(40));
             foreach (var prototype in authored)
             {
-                Assert.That(prototype.Readiness, Is.EqualTo(SkillReadiness.ReadyForVisualProduction), prototype.Skill.Id);
+                // Ready for visual production, or Tested once the code-ready pipeline has produced and promoted it.
+                var promoted = BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf).Contains(prototype.Record.id);
+                Assert.That(prototype.Readiness, Is.EqualTo(promoted ? SkillReadiness.Tested : SkillReadiness.ReadyForVisualProduction), prototype.Skill.Id);
                 StringAssert.Contains("Signature:", prototype.Record.animation, prototype.Skill.Id);
                 StringAssert.Contains("Finish:", prototype.Record.animation, prototype.Skill.Id);
             }

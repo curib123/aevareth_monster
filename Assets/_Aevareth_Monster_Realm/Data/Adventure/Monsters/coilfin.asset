@@ -33,6 +33,7 @@ MonoBehaviour:
   - poison-venomglass-dart
   - poison-venom-rupture
   - fire-cinder-brand
+  - ice-glacier-needle
   Front: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
   Back: {fileID: -3811724037486702110, guid: b4b2e3775057dd14ea46e477ed10fd9a, type: 3}
   EvolutionFront:

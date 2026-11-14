@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 2dbef8db99b46414f8176eee0426d8d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 856055613330870536
+    second: glacier-needle-atlas_0
+  - first:
+      213: -8862620627348255263
+    second: glacier-needle-atlas_1
+  - first:
+      213: 482074638758449689
+    second: glacier-needle-atlas_2
+  - first:
+      213: -5981659756196965104
+    second: glacier-needle-atlas_3
+  - first:
+      213: 3798096209309446674
+    second: glacier-needle-atlas_4
+  - first:
+      213: 2490755172887620209
+    second: glacier-needle-atlas_5
+  - first:
+      213: -4800736292633960331
+    second: glacier-needle-atlas_6
+  - first:
+      213: -8137455735307270147
+    second: glacier-needle-atlas_7
+  - first:
+      213: -6328278948815783288
+    second: glacier-needle-atlas_8
+  - first:
+      213: -3978532146666086162
+    second: glacier-needle-atlas_9
+  - first:
+      213: -6139413571121002803
+    second: glacier-needle-atlas_10
+  - first:
+      213: -6428430648071904954
+    second: glacier-needle-atlas_11
+  - first:
+      213: -477187237129787439
+    second: glacier-needle-atlas_12
+  - first:
+      213: 1800854117568877108
+    second: glacier-needle-atlas_13
+  - first:
+      213: -7909073239799531174
+    second: glacier-needle-atlas_14
+  - first:
+      213: 6223262749401363653
+    second: glacier-needle-atlas_15
+  - first:
+      213: 5216650469107016270
+    second: glacier-needle-atlas_16
+  - first:
+      213: -8026340047024015019
+    second: glacier-needle-atlas_17
+  - first:
+      213: -1572337190185072607
+    second: glacier-needle-atlas_18
+  - first:
+      213: 3782758657462926633
+    second: glacier-needle-atlas_19
+  - first:
+      213: -5033346500786403478
+    second: glacier-needle-atlas_20
+  - first:
+      213: -1185623676183646179
+    second: glacier-needle-atlas_21
+  - first:
+      213: -5028488574021451600
+    second: glacier-needle-atlas_22
+  - first:
+      213: -3825838565981621712
+    second: glacier-needle-atlas_23
+  - first:
+      213: -2842176209579423500
+    second: glacier-needle-atlas_24
+  - first:
+      213: -4586277566281535702
+    second: glacier-needle-atlas_25
+  - first:
+      213: -4938378895791715324
+    second: glacier-needle-atlas_26
+  - first:
+      213: -3423512482432413675
+    second: glacier-needle-atlas_27
+  - first:
+      213: 4720460719871839523
+    second: glacier-needle-atlas_28
+  - first:
+      213: 3789542577311638333
+    second: glacier-needle-atlas_29
+  - first:
+      213: -9081575348310336204
+    second: glacier-needle-atlas_30
+  - first:
+      213: -1893667528607526457
+    second: glacier-needle-atlas_31
+  - first:
+      213: -5060979606683529009
+    second: glacier-needle-atlas_32
+  - first:
+      213: -6831630848552128334
+    second: glacier-needle-atlas_33
+  - first:
+      213: -9025891978682026809
+    second: glacier-needle-atlas_34
+  - first:
+      213: 984313738468100019
+    second: glacier-needle-atlas_35
+  - first:
+      213: 6431237510400356027
+    second: glacier-needle-atlas_36
+  - first:
+      213: 7406030018176373880
+    second: glacier-needle-atlas_37
+  - first:
+      213: -7981483917402914528
+    second: glacier-needle-atlas_38
+  - first:
+      213: 5281772416408914730
+    second: glacier-needle-atlas_39
+  - first:
+      213: -803293281093967436
+    second: glacier-needle-atlas_40
+  - first:
+      213: -5505094080615966877
+    second: glacier-needle-atlas_41
+  - first:
+      213: -6974890735112766157
+    second: glacier-needle-atlas_42
+  - first:
+      213: -5694598134679183178
+    second: glacier-needle-atlas_43
+  - first:
+      213: 3070974817262946154
+    second: glacier-needle-atlas_44
+  - first:
+      213: 2376295891503405846
+    second: glacier-needle-atlas_45
+  - first:
+      213: -9044912546423286818
+    second: glacier-needle-atlas_46
+  - first:
+      213: 1910990846050773161
+    second: glacier-needle-atlas_47
+  - first:
+      213: 7080171167760301065
+    second: glacier-needle-atlas_48
+  - first:
+      213: 6581623599585940568
+    second: glacier-needle-atlas_49
+  - first:
+      213: -5159514747166982183
+    second: glacier-needle-atlas_50
+  - first:
+      213: 6592157574479541543
+    second: glacier-needle-atlas_51
+  - first:
+      213: 4864925201627650507
+    second: glacier-needle-atlas_52
+  - first:
+      213: 4752734908679030534
+    second: glacier-needle-atlas_53
+  - first:
+      213: -7282201615837979063
+    second: glacier-needle-atlas_54
+  - first:
+      213: -4917836047261585149
+    second: glacier-needle-atlas_55
+  - first:
+      213: 1563539270179689274
+    second: glacier-needle-atlas_56
+  - first:
+      213: 6003677937948903915
+    second: glacier-needle-atlas_57
+  - first:
+      213: -2515122200489266918
+    second: glacier-needle-atlas_58
+  - first:
+      213: 7640861748842901296
+    second: glacier-needle-atlas_59
+  - first:
+      213: -2787822962174714177
+    second: glacier-needle-atlas_60
+  - first:
+      213: 5297634680744837561
+    second: glacier-needle-atlas_61
+  - first:
+      213: 2528359550976127183
+    second: glacier-needle-atlas_62
+  - first:
+      213: -3135804363980991854
+    second: glacier-needle-atlas_63
+  - first:
+      213: 5086212474420586184
+    second: glacier-needle-atlas_64
+  - first:
+      213: 8688831288041188937
+    second: glacier-needle-atlas_65
+  - first:
+      213: -2381193984275481616
+    second: glacier-needle-atlas_66
+  - first:
+      213: -7926499094994512820
+    second: glacier-needle-atlas_67
+  - first:
+      213: -2661466888573077353
+    second: glacier-needle-atlas_68
+  - first:
+      213: -6005266564694527612
+    second: glacier-needle-atlas_69
+  - first:
+      213: 5303575711544424113
+    second: glacier-needle-atlas_70
+  - first:
+      213: -5204583176398272735
+    second: glacier-needle-atlas_71
+  - first:
+      213: -6676259340359387164
+    second: glacier-needle-atlas_72
+  - first:
+      213: -8334117214195395430
+    second: glacier-needle-atlas_73
+  - first:
+      213: -1784859114958288929
+    second: glacier-needle-atlas_74
+  - first:
+      213: 975210935097226217
+    second: glacier-needle-atlas_75
+  - first:
+      213: -6305060442706047342
+    second: glacier-needle-atlas_76
+  - first:
+      213: 7589490265811533139
+    second: glacier-needle-atlas_77
+  - first:
+      213: 7202950434793568304
+    second: glacier-needle-atlas_78
+  - first:
+      213: -648398325374684049
+    second: glacier-needle-atlas_79
+  - first:
+      213: 5351246831926008421
+    second: glacier-needle-atlas_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: glacier-needle-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13e69f534df0fa246802258ece913bf7
+      internalID: 2079299483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2e89054282691345be6e03fdf6f7666
+      internalID: 875731023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d603c6deb44fe444b93fd45c8c26f71
+      internalID: 2133400493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05e63a63c7d09f0468e030ee7b0818bb
+      internalID: 119875333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb95eb31b1264d46a943f9225158ff1
+      internalID: -2040888911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbf0d026929f64e4fbc0169784168fec
+      internalID: 1853159054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488aabe0a29efb84b995f64a7a04ad73
+      internalID: -26304802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf838837f28c58d41868d8b40a60595b
+      internalID: 1633739118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 249267a1b30094b49b08c4b071109e86
+      internalID: 84875475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa17e29c996fe1e48b0185fc0c0ba3c0
+      internalID: -1060470718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d308c739d0b4a64186e5b69acb6e37c
+      internalID: 392056408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a92d5773a57af7f4aa166b5d8b0a95d3
+      internalID: -1103865118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22fda4358c8853541909d6933f83e3a4
+      internalID: -1730630420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f0e0a4911b27fc47b93d62773ff46a0
+      internalID: -493182029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27b3b8aa448b63f4ba735f495caed442
+      internalID: -1364883012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glacier-needle-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33ad4fd509b919f459ddc485d3131fc1
+      internalID: -153406389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c8b702c301dd1ad44aadc55f10fcedb5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      glacier-needle-00: 2079299483
+      glacier-needle-01: 875731023
+      glacier-needle-02: 2133400493
+      glacier-needle-03: 119875333
+      glacier-needle-04: -2040888911
+      glacier-needle-05: 1853159054
+      glacier-needle-06: -26304802
+      glacier-needle-07: 1633739118
+      glacier-needle-08: 84875475
+      glacier-needle-09: -1060470718
+      glacier-needle-10: 392056408
+      glacier-needle-11: -1103865118
+      glacier-needle-12: -1730630420
+      glacier-needle-13: -493182029
+      glacier-needle-14: -1364883012
+      glacier-needle-15: -153406389
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
