@@ -81,6 +81,23 @@ def _material(kind, seed, blocked=False):
         attack = _noise(.24, seed, 1000, 6900, .007)
         body = _body(n, seed + 1, 155, .06) * .5 + _norm(foley.knock(n, 0, seed + 3, f=980, decay=.008)) * .19
         tail = _noise(.24, seed + 2, 350, 2700, .055) * .2
+    # Materials for the code-ready pipeline elements (anime_sfx.pipeline); the kinds above are unchanged.
+    elif kind == 'fire':
+        attack = _noise(.24, seed, 800, 6600, .011)
+        body = _body(n, seed + 1, 120, .07) * .55 + _noise(.24, seed + 3, 180, 1500, .06) * .28
+        tail = _norm(foley.crackle(n, 520, seed + 2, lo=1400, hi=5600, cluster=3, ring_q=1.4)) * dsp.expdecay(n, .05) * .2
+    elif kind == 'ice':
+        attack = _noise(.24, seed, 1700, 7200, .006)
+        body = _norm(foley.glass(n, 0, 1450, seed + 1, decay=.06)) * .3 + _body(n, seed + 3, 210, .04) * .3
+        tail = _norm(foley.crumple(n, 900, seed + 2, lo=1600, hi=6400, bands=4, grain=.0014)) * dsp.expdecay(n, .03) * .16
+    elif kind == 'light':
+        attack = _noise(.24, seed, 1300, 6400, .007) * .8
+        body = _norm(foley.glass(n, 0, 980, seed + 1, decay=.05)) * .24 + _body(n, seed + 3, 190, .045) * .3
+        tail = _noise(.24, seed + 2, 900, 4200, .05) * .15
+    elif kind == 'poison':
+        attack = _noise(.24, seed, 700, 5600, .01)
+        body = _norm(dsp.lp(foley.splash(n, 0, seed + 1, size=.45, droplets=4, spread=.08), 4200)) * dsp.expdecay(n, .05) * .34 +             _body(n, seed + 3, 150, .05) * .3
+        tail = _norm(foley.bubbles(n, 80, seed + 2, r_min=.8, r_max=3.0)) * dsp.expdecay(n, .04) * .13
     else:
         raise ValueError('No crisp material for ' + kind)
     if blocked:
@@ -99,8 +116,8 @@ def _position(cue, marker):
     return cue.at(marker)
 
 
-def score(skill_id, kind, seed, arrangement):
-    s = SkillScore(skill_id)
+def score(skill_id, kind, seed, arrangement, s=None):
+    s = s if s is not None else SkillScore(skill_id)
     for phase, events in arrangement.items():
         cue = s.cue(phase)
         n = cue.n
@@ -110,7 +127,8 @@ def score(skill_id, kind, seed, arrangement):
         if charge or release:
             spectra = {'root': (220, 1400), 'focus': (650, 2300), 'leaf': (1000, 4000), 'thorn': (500, 2700),
                        'seed': (480, 2600), 'water': (1100, 4400), 'dash': (800, 3500), 'bolt': (450, 2300),
-                       'air': (600, 4100), 'claw': (180, 1700), 'raven': (450, 2900), 'psychic': (350, 2100)}
+                       'air': (600, 4100), 'claw': (180, 1700), 'raven': (450, 2900), 'psychic': (350, 2100),
+                       'fire': (300, 2200), 'ice': (900, 4200), 'light': (800, 3600), 'poison': (400, 2500)}
             lo, hi = spectra[kind]
             wind = foley.whoosh(n, .015, cue.length * (.88 if charge else .66), cue.length,
                                seed + 10, f_lo=lo, f_hi=hi, q=.6,
@@ -129,7 +147,8 @@ def score(skill_id, kind, seed, arrangement):
             if phase == 'impact':
                 midrange = {'leaf': (650, 4200), 'focus': (600, 3400), 'root': (220, 2500), 'thorn': (500, 4100),
                             'seed': (400, 3100), 'water': (450, 4500), 'dash': (500, 4100), 'bolt': (180, 2700),
-                            'air': (400, 3600), 'claw': (300, 3000), 'raven': (900, 4100), 'psychic': (380, 3300)}
+                            'air': (400, 3600), 'claw': (300, 3000), 'raven': (900, 4100), 'psychic': (380, 3300),
+                            'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200)}
                 lo, hi = midrange[kind]
                 # A wet slap needs a longer pressure body beneath its fine droplets.
                 body += _noise(.24, event_seed + 1000, lo, hi, .075 if kind == 'water' else .038, .0015) * .8

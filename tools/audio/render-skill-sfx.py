@@ -20,14 +20,25 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from anime_sfx import preview, score  # noqa: E402
+from anime_sfx import pipeline, preview, score  # noqa: E402
 from anime_sfx.unity_yaml import ROOT  # noqa: E402
 
-SKILLS = ['grass-leaf-dart', 'electric-lightning-dash', 'grass-grove-focus', 'grass-root-aegis', 'grass-thornbind',
-          'grass-seed-lance', 'water-pressure-needle', 'electric-lightning-strike', 'air-skyfang-blitz',
-          'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley', 'poison-venomglass-dart',
-          'poison-venom-rupture']
+HAND_AUTHORED = ['grass-leaf-dart', 'electric-lightning-dash', 'grass-grove-focus', 'grass-root-aegis', 'grass-thornbind',
+                 'grass-seed-lance', 'water-pressure-needle', 'electric-lightning-strike', 'air-skyfang-blitz',
+                 'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley', 'poison-venomglass-dart',
+                 'poison-venom-rupture']
+ROSTER = os.path.join(ROOT, 'Runtime', 'Adventure', 'Combat', 'BattleSkillPipeline.Roster.cs')
 FIXTURE = os.path.join(ROOT, 'Tests', 'Fixtures', 'skill-sfx-sync.json')
+
+
+def promoted_pipeline_skills():
+    """Pipeline skills the production tool has promoted, in roster order (the same order as BattleSkills.All)."""
+    import re
+    with open(ROSTER, encoding='utf8') as handle:
+        return re.findall(r'^\s*"([a-z]+-[a-z0-9-]+)",\s*$', handle.read(), re.M)
+
+
+SKILLS = HAND_AUTHORED + promoted_pipeline_skills()
 
 
 def module_name(skill_id):
@@ -36,6 +47,8 @@ def module_name(skill_id):
 
 def load(skill_id):
     path = os.path.join(HERE, module_name(skill_id) + '.py')
+    if not os.path.exists(path) and skill_id in pipeline.specs():
+        return pipeline.Module(skill_id)   # Code-ready pipeline skill: composed from its production spec.
     spec = importlib.util.spec_from_file_location('skill_' + module_name(skill_id).replace('-', '_'), path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

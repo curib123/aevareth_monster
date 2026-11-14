@@ -64,22 +64,27 @@ def _guid_paths():
 class SkillScore:
     """Timing authority for one skill; creates cues and writes the finished files."""
 
-    def __init__(self, skill_id):
+    def __init__(self, skill_id, timeline=None, paths=None):
+        """`timeline` and `paths` let a code-ready pipeline skill compose its first cues from its spec before its
+        prefab exists (anime_sfx.pipeline); every saved skill reads both from its prefab, as before."""
         self.skill_id = skill_id
-        self.tl = SkillTimeline(skill_id)
+        self.tl = timeline if timeline is not None else SkillTimeline(skill_id)
         tl = self.tl
         # Ranged (0), Direct (1) and damaging Debuffs (4) hold at contact; Buff (2) and Shield (3) do not.
         self.attacking = tl.kind in (0, 1, 4)
         self.hold = IMPACT_HOLD if self.attacking else 0.0
         self.cues = {}
-        paths = _guid_paths()
-        guids = list(tl.cue_guids) + [tl.recovery_guid]
-        self.paths = {phase: paths.get(guid) for phase, guid in zip(PHASES, guids)}
-        if tl.combo_impact_guid:
-            self.paths['combo-impact'] = paths.get(tl.combo_impact_guid)
-        for phase, guid in zip(STATUS, self._status_guids()):
-            if guid:
-                self.paths[phase] = paths.get(guid)
+        if paths is not None:
+            self.paths = dict(paths)
+        else:
+            paths = _guid_paths()
+            guids = list(tl.cue_guids) + [tl.recovery_guid]
+            self.paths = {phase: paths.get(guid) for phase, guid in zip(PHASES, guids)}
+            if tl.combo_impact_guid:
+                self.paths['combo-impact'] = paths.get(tl.combo_impact_guid)
+            for phase, guid in zip(STATUS, self._status_guids()):
+                if guid:
+                    self.paths[phase] = paths.get(guid)
         missing = [p for p, path in self.paths.items() if not path]
         if missing:
             raise RuntimeError(skill_id + ' has no saved clip for ' + ', '.join(missing))

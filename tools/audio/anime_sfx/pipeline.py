@@ -1,0 +1,119 @@
+"""Original five-phase (plus status) cues for every code-ready pipeline skill, composed from its production spec.
+
+The spec (Data/Adventure/Skills/Pipeline/skill-production-specs.json) names the element, category, motion, markers and
+the four sprite tracks that PipelineSkillProduction.cs saves into the prefab. Before the prefab exists the score uses a
+timeline rebuilt from the spec with the same track timings (bootstrap); afterwards the regular renderer reads the saved
+prefab, so the cues stay locked to whatever the designer tunes in the Inspector. Each skill gets its own seeds,
+beats and material blend: no skill reuses another skill's sequence.
+"""
+import json
+import os
+import zlib
+
+from . import crisp
+from .score import SkillScore
+from .unity_yaml import REPO, ROOT
+
+SPECS = os.path.join(ROOT, 'Data', 'Adventure', 'Skills', 'Pipeline', 'skill-production-specs.json')
+KINDS = {'Ranged': 0, 'Direct': 1, 'Buff': 2, 'Shield': 3, 'Debuff': 4}
+# Element -> crisp material; Land and Dark alternate by category so a ranged and a direct skill never share a palette.
+MATERIALS = {'Land': ('thorn', 'root'), 'Air': ('air', 'air'), 'Electric': ('bolt', 'dash'), 'Fire': ('fire', 'fire'),
+             'Ice': ('ice', 'ice'), 'Water': ('water', 'water'), 'Dark': ('raven', 'claw'), 'Light': ('light', 'light'),
+             'Poison': ('poison', 'poison'), 'Psychic': ('psychic', 'psychic')}
+
+
+def specs():
+    with open(SPECS, encoding='utf-8') as handle:
+        return {s['productionId']: s for s in json.load(handle)['skills']}
+
+
+def spec(skill_id):
+    found = specs().get(skill_id)
+    if found is None:
+        raise KeyError(skill_id + ' is not a pipeline skill')
+    return found
+
+
+def track_windows(s):
+    """(start, end, frames) per cast sprite track, mirroring PipelineSkillProduction.cs."""
+    r, c, v, p = s['release'], s['contact'], s['recovery'], s['preparation']
+    category = s['category']
+    if category == 'Ranged':
+        return [(.02, r, 4), (r, c, 4), (c, .76, 4), (.76, .98, 4)]
+    if category == 'Direct':
+        return [(.03, r, 4), (r, c, 4), (c, .70, 4), (v, .98, 4)]
+    if category == 'Debuff':
+        return [(.02, r, 4), (r, c, 4), (c, .95, 4)]
+    return [(p, r, 4), (r, c, 4), (c, .92, 4)]
+
+
+class SpecTimeline:
+    """The subset of unity_yaml.SkillTimeline that SkillScore and Cue use, rebuilt from a spec."""
+
+    def __init__(self, s):
+        self.skill_id = s['productionId']
+        self.kind = KINDS[s['category']]
+        self.duration = float(s['duration'])
+        self.preparation, self.release = float(s['preparation']), float(s['release'])
+        self.contact, self.recovery = float(s['contact']), float(s['recovery'])
+        self.sprites = []
+        for name, (start, end, frames) in zip(s['tracks'], track_windows(s)):
+            fps = frames / max(.05, (end - start) * self.duration)
+            self.sprites.append({'name': name, 'start': start, 'end': end, 'fps': fps, 'frames': frames,
+                                 'suppressed': False, 'end_at_contact': False, 'anchor': 0, 'loop': False})
+
+    def frame_time(self, track, frame):
+        return track['start'] + frame / (track['fps'] * self.duration)
+
+    def sprite(self, fragment):
+        for track in self.sprites:
+            if fragment.lower() in track['name'].lower():
+                return track
+        raise KeyError(self.skill_id + ' has no sprite track named like ' + fragment)
+
+
+def _paths(s):
+    prefix = os.path.join(REPO, *s['audioPrefix'].split('/'))
+    return {phase: prefix + phase + '.wav' for phase in s['phases']}
+
+
+def arrangement(s):
+    t = s['tracks']
+    attack = s['category'] in ('Ranged', 'Direct') or s['category'] == 'Debuff'
+    events = {
+        'charge': [(t[0] + ' begins', (t[0], 0), True), (t[0] + ' peaks', (t[0], 3), True)],
+        'release': [(t[1], 'release', True)],
+        'impact': [(t[2], 'impact', True)],
+        'block': [('shield catches ' + s['name'].lower(), 'block', True)],
+        'recovery': [(t[3] if attack else t[2] + ' settles', 'recovery', True)],
+    }
+    if s['category'] == 'Direct':
+        events['release'].append((t[1] + ' travel', (t[1], 2), False))
+    for hit in range(1, max(1, int(s['hits']))):
+        events['impact'].append((t[2] + ' hit ' + str(hit + 1), (t[2], hit), True))
+    if s['persistent']:
+        events['status-hit'] = [(t[3] + ' reacts', 'status-hit', True)]
+        events['status-exit'] = [(t[3] + ' fades', 'status-exit', True)]
+    return events
+
+
+def score(skill_id, bootstrap=None):
+    """Compose the skill's cues. `bootstrap` (default: when the prefab does not exist yet) times them from the spec."""
+    s = spec(skill_id)
+    if bootstrap is None:
+        bootstrap = not os.path.exists(os.path.join(REPO, *s['prefab'].split('/')))
+    melee = s['category'] == 'Direct'
+    kind = MATERIALS[s['element']][1 if melee else 0]
+    seed = 40000 + zlib.crc32(skill_id.encode('utf-8')) % 50000
+    designed = SkillScore(skill_id, SpecTimeline(s), _paths(s)) if bootstrap else SkillScore(skill_id)
+    return crisp.score(skill_id, kind, seed, arrangement(s), s=designed)
+
+
+class Module:
+    """Duck-typed stand-in for a tools/audio/<skill>.py module, used by render-skill-sfx.py."""
+
+    def __init__(self, skill_id):
+        self.SKILL_ID = skill_id
+
+    def score(self):
+        return score(self.SKILL_ID)
