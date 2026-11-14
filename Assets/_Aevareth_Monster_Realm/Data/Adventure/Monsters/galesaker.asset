@@ -37,6 +37,7 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - water-tidal-hammerfin
+  - psychic-foresight-palm
   Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   EvolutionFront:

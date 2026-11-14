@@ -14,6 +14,7 @@ namespace Aevareth.Adventure
             "light-sunpierce-ray",
             "water-tidal-hammerfin",
             "air-swiftwing-rush",
+            "psychic-foresight-palm",
         };
     }
 }

@@ -1592,6 +1592,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "psychic-foresight-palm",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-foresight-palm-charge.wav",
+     "beats": [
+      {
+       "name": "Foresight echo appears begins",
+       "normalized": 0.03,
+       "seconds": 0.06
+      },
+      {
+       "name": "Foresight echo appears peaks",
+       "normalized": 0.2025,
+       "seconds": 0.405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-foresight-palm-release.wav",
+     "beats": [
+      {
+       "name": "Footless glide",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-foresight-palm-impact.wav",
+     "beats": [
+      {
+       "name": "Palm strike on echo",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-foresight-palm-block.wav",
+     "beats": [
+      {
+       "name": "shield catches foresight palm",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-foresight-palm-recovery.wav",
+     "beats": [
+      {
+       "name": "Force ring fades",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

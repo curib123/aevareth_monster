@@ -37,6 +37,7 @@ MonoBehaviour:
   - light-sunpierce-ray
   - water-tidal-hammerfin
   - air-swiftwing-rush
+  - psychic-foresight-palm
   Front: {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
   Back: {fileID: -7813102268451743204, guid: d5b5e563a6ee8aa499dd4f5f19a536fd, type: 3}
   EvolutionFront:

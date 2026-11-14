@@ -1840,7 +1840,7 @@
    "name": "Foresight Palm",
    "element": "Psychic",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 160,
    "uses": 15,
@@ -1872,7 +1872,7 @@
    "animation": "Sequence (~2.0 s). Anticipation: a faint translucent outline of the target appears one beat ahead of it as a decorative echo. Travel: the caster glides, without footsteps, along the depth lane to the echo. Contact: its palm strikes the echo's spot and the real target is struck as the echo snaps back onto it. Recovery: it drifts back to the exact anchor. Signature: striking where the target will be. Finish: a soft ring of force fades out. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: warbling tone and glassy pulse.",
-   "placeholder": "Developer placeholder only: the shared Psychic ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill psychic-foresight-palm (Direct, Psychic) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-psychic-thought-siphon",

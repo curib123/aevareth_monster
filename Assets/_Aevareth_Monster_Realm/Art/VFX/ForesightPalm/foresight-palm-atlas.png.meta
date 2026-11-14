@@ -1,0 +1,681 @@
+fileFormatVersion: 2
+guid: 63552d0d6831aaf4f967fc25cb7d6e9a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 648565010251088433
+    second: foresight-palm-atlas_0
+  - first:
+      213: 7847304951269808581
+    second: foresight-palm-atlas_1
+  - first:
+      213: -7074261074599072574
+    second: foresight-palm-atlas_2
+  - first:
+      213: 7127982877905906622
+    second: foresight-palm-atlas_3
+  - first:
+      213: -7296698747300249083
+    second: foresight-palm-atlas_4
+  - first:
+      213: 5374072407341245572
+    second: foresight-palm-atlas_5
+  - first:
+      213: -8187888313484165124
+    second: foresight-palm-atlas_6
+  - first:
+      213: -8040824114248479674
+    second: foresight-palm-atlas_7
+  - first:
+      213: 7642158553755715945
+    second: foresight-palm-atlas_8
+  - first:
+      213: -1540067592104216625
+    second: foresight-palm-atlas_9
+  - first:
+      213: 3375945369853593556
+    second: foresight-palm-atlas_10
+  - first:
+      213: -7299498788695488637
+    second: foresight-palm-atlas_11
+  - first:
+      213: 8133816315963756131
+    second: foresight-palm-atlas_12
+  - first:
+      213: -7237374545306224870
+    second: foresight-palm-atlas_13
+  - first:
+      213: -2482223247381364780
+    second: foresight-palm-atlas_14
+  - first:
+      213: 6391272959829934449
+    second: foresight-palm-atlas_15
+  - first:
+      213: 2868151301098330250
+    second: foresight-palm-atlas_16
+  - first:
+      213: 7321744621531721541
+    second: foresight-palm-atlas_17
+  - first:
+      213: -1490121646140909663
+    second: foresight-palm-atlas_18
+  - first:
+      213: 3716741821808080331
+    second: foresight-palm-atlas_19
+  - first:
+      213: -5361405478416552724
+    second: foresight-palm-atlas_20
+  - first:
+      213: -659793345956689232
+    second: foresight-palm-atlas_21
+  - first:
+      213: -3540293164601927843
+    second: foresight-palm-atlas_22
+  - first:
+      213: 3041823333958111125
+    second: foresight-palm-atlas_23
+  - first:
+      213: -6206883884095431432
+    second: foresight-palm-atlas_24
+  - first:
+      213: -8948342011422379204
+    second: foresight-palm-atlas_25
+  - first:
+      213: -6401048532124303572
+    second: foresight-palm-atlas_26
+  - first:
+      213: 1186266784789260214
+    second: foresight-palm-atlas_27
+  - first:
+      213: -1272598854534278957
+    second: foresight-palm-atlas_28
+  - first:
+      213: 7949450046634989444
+    second: foresight-palm-atlas_29
+  - first:
+      213: 4622022853204996575
+    second: foresight-palm-atlas_30
+  - first:
+      213: 1748113485649680703
+    second: foresight-palm-atlas_31
+  - first:
+      213: -2431665048398177652
+    second: foresight-palm-atlas_32
+  - first:
+      213: -7980836684585979506
+    second: foresight-palm-atlas_33
+  - first:
+      213: 7594787603337114033
+    second: foresight-palm-atlas_34
+  - first:
+      213: -6021828910575519442
+    second: foresight-palm-atlas_35
+  - first:
+      213: 6231309289630844421
+    second: foresight-palm-atlas_36
+  - first:
+      213: 838148419331115303
+    second: foresight-palm-atlas_37
+  - first:
+      213: -8511526731383647508
+    second: foresight-palm-atlas_38
+  - first:
+      213: 7323889075402124888
+    second: foresight-palm-atlas_39
+  - first:
+      213: -3079807813579150146
+    second: foresight-palm-atlas_40
+  - first:
+      213: 1555865724451218462
+    second: foresight-palm-atlas_41
+  - first:
+      213: 6593214270644411383
+    second: foresight-palm-atlas_42
+  - first:
+      213: -4359141664946841064
+    second: foresight-palm-atlas_43
+  - first:
+      213: 5276705439568267694
+    second: foresight-palm-atlas_44
+  - first:
+      213: 3603553959742961579
+    second: foresight-palm-atlas_45
+  - first:
+      213: 3662724676834549993
+    second: foresight-palm-atlas_46
+  - first:
+      213: -465754243896103905
+    second: foresight-palm-atlas_47
+  - first:
+      213: 224143617316680623
+    second: foresight-palm-atlas_48
+  - first:
+      213: -2011858843175083544
+    second: foresight-palm-atlas_49
+  - first:
+      213: -5861210675519589198
+    second: foresight-palm-atlas_50
+  - first:
+      213: 5476459357190499237
+    second: foresight-palm-atlas_51
+  - first:
+      213: -561366616609483725
+    second: foresight-palm-atlas_52
+  - first:
+      213: 2670097025004823339
+    second: foresight-palm-atlas_53
+  - first:
+      213: -7331682585198056257
+    second: foresight-palm-atlas_54
+  - first:
+      213: 1240416920466930261
+    second: foresight-palm-atlas_55
+  - first:
+      213: 6155700950674419899
+    second: foresight-palm-atlas_56
+  - first:
+      213: -5998788437775608152
+    second: foresight-palm-atlas_57
+  - first:
+      213: -5664132162367445201
+    second: foresight-palm-atlas_58
+  - first:
+      213: -2535308404265716199
+    second: foresight-palm-atlas_59
+  - first:
+      213: -2224711260917502299
+    second: foresight-palm-atlas_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: foresight-palm-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4b760d0322c2443b01de97a1ca9889
+      internalID: -128552386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7afcfb9c69226c34595c7ba45c87c98b
+      internalID: 913876521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 974eaccd416cc1344ba4b48bd6adb1ed
+      internalID: -461964584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02556fbbea53cef4db47918bc5978faf
+      internalID: 1829858387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c49310e6571d37147b359740144d7bbe
+      internalID: -107651717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef53bd68be6dd74cae2dc5104dd59b7
+      internalID: 1866695014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b04005ff26b36f545bf7689f1ac3a7a4
+      internalID: -1668092115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef818a9f8a00d274497c09225048b58a
+      internalID: -997837313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 322e69fd00842a5409ac761e218a025d
+      internalID: -486696035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed8c2d0fff0daa44a9aeab074dc73a84
+      internalID: -1500658649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82ae2713892907b46ad72067290ef815
+      internalID: 1931338220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f79ffd3921763748b59a03a31321743
+      internalID: -1243790944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03558871f1eff7c47a4bf9d3b5450ea3
+      internalID: 1180509679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14f2363973cc7b4cbbd656597d32a89
+      internalID: 780181006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb29e3e26e7c70841b0f91cbde6f800b
+      internalID: -638259888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: foresight-palm-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45e7ed4fcba9e744f9e46ef61cecab28
+      internalID: 1377824794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3304701cee7593b43b7bb0f1038a7b37
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      foresight-palm-00: -128552386
+      foresight-palm-01: 913876521
+      foresight-palm-02: -461964584
+      foresight-palm-03: 1829858387
+      foresight-palm-04: -107651717
+      foresight-palm-05: 1866695014
+      foresight-palm-06: -1668092115
+      foresight-palm-07: -997837313
+      foresight-palm-08: -486696035
+      foresight-palm-09: -1500658649
+      foresight-palm-10: 1931338220
+      foresight-palm-11: -1243790944
+      foresight-palm-12: 1180509679
+      foresight-palm-13: 780181006
+      foresight-palm-14: -638259888
+      foresight-palm-15: 1377824794
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

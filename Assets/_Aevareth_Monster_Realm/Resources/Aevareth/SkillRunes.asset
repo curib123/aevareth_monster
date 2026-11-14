@@ -32,6 +32,7 @@ MonoBehaviour:
   - light-sunpierce-ray
   - water-tidal-hammerfin
   - air-swiftwing-rush
+  - psychic-foresight-palm
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -52,3 +53,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c1902d62c71004444ab21f4cd560feb1, type: 3}
   - {fileID: 21300000, guid: 6c859c936e304a344b2dde948701ed80, type: 3}
   - {fileID: 21300000, guid: f977ea25b4451db47a91feca5b9b90cc, type: 3}
+  - {fileID: 21300000, guid: 1719428630478f347b006827e5ccf692, type: 3}
