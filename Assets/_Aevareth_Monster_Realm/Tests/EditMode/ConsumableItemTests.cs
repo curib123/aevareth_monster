@@ -343,6 +343,54 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_path).Progress.GetSkillUses("m0", skill), Is.EqualTo(skill.MaxUses - 1));
         }
 
+        private BattleState CinematicFixture(out WorldSession session)
+        {
+            session = Load(new[] { "m1" });
+            _monsters[0].SkillProgression = new[] { "grass-rootfist-barrage" };
+            _monsters[50].MaxHp = 4000; _monsters[50].Attack = 1;
+            session.SelectMap(_map); session.VisitNode(_map, "wild", 1);
+            return session.CreateBattle("m0", _monsters, 42);
+        }
+
+        private static bool DeferredSkill(WorldSession session, BattleState battle, string receipt, int turn)
+        {
+            var method = typeof(WorldSession).GetMethod("TryExecuteBattleCommand");
+            Assert.That(method.GetParameters().Length, Is.EqualTo(6), "The transaction owner must support deferred hit publication.");
+            return (bool)method.Invoke(session, new object[] { battle, BattleCommandKind.Skill, 0, receipt, turn, true });
+        }
+
+        [Test] public void DeferredHitsSecureTheWholeTurnBeforePublishingAndReceiptRetriesDoNotAdvanceIt()
+        {
+            var battle = CinematicFixture(out var session);
+            int hp = battle.EnemyHp, uses = battle.GetSkillUses(0), turn = battle.TurnNumber;
+            Assert.That(DeferredSkill(session, battle, "cinematic-turn", turn), Is.True, session.LastError);
+            Assert.That(battle.EnemyHp, Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses));
+            string secured = File.ReadAllText(_path);
+            var reloaded = new WorldSession(_path);
+            var saved = (ItemBattleCheckpoint)typeof(WorldProgress).GetProperty("PendingItemBattle", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reloaded.Progress);
+            Assert.That(saved.state.enemy.hp, Is.LessThan(hp));
+            Assert.That(DeferredSkill(session, battle, "cinematic-turn", turn), Is.True);
+            Assert.That(battle.EnemyHp, Is.EqualTo(hp), "Retry is a receipt, never another strike.");
+            Assert.That(session.TryExecuteBattleCommand(battle, BattleCommandKind.Skill, 0, "another-turn", turn), Is.False);
+            var publish = typeof(WorldSession).GetMethod("TryPublishBattleHit", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(publish, Is.Not.Null);
+            Assert.That((bool)publish.Invoke(session, new object[] { battle, false, 0 }), Is.True);
+            Assert.That(battle.EnemyHp, Is.InRange(saved.state.enemy.hp + 1, hp - 1));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(secured), "A marker never persists an intermediate checkpoint.");
+            session.CancelEncounter();
+            Assert.That(battle.EnemyHp, Is.EqualTo(saved.state.enemy.hp));
+        }
+
+        [Test] public void FailedCinematicSavePublishesNoHealthUsesOrPendingTurn()
+        {
+            var battle = CinematicFixture(out var session);
+            int hp = battle.EnemyHp, uses = battle.GetSkillUses(0), turn = battle.TurnNumber;
+            File.Delete(_path); Directory.CreateDirectory(_path);
+            Assert.That(DeferredSkill(session, battle, "failed-cinematic", turn), Is.False);
+            Assert.That(battle.EnemyHp, Is.EqualTo(hp)); Assert.That(battle.GetSkillUses(0), Is.EqualTo(uses));
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn));
+        }
+
         [Test] public void InventoryUseRevivesAFaintedMonsterAndRefusesAHealthyOne()
         {
             var session = Load(new[] { "m1" }, ",\"monsterHealth\":[{\"monsterId\":\"m1\",\"hp\":0}]");

@@ -999,6 +999,7 @@ namespace Aevareth.Adventure
 
         public void CancelEncounter()
         {
+            _activeBattle?.CompleteHitPlayback();
             if(HasPendingItemBattle)
             {
                 Encounter=null;_activeBattle=null;_activeBattleEncounter=null;

@@ -95,11 +95,13 @@ namespace Aevareth.Adventure
             {
                 int share = (int)Math.Min(int.MaxValue, power / hits + (hit == 0 ? power % hits : 0));
                 int before = caster.Hp;
-                damage += AbsorbAndHurt(target, Damage(caster, target, skill, critical, share, effects.PiercePercent), out int blocked,
+                int dealt = AbsorbAndHurt(target, Damage(caster, target, skill, critical, share, effects.PiercePercent), out int blocked,
                     caster, effects.ShieldPiercePercent);
+                damage += dealt;
                 reflected += before - caster.Hp;
                 absorbed += blocked;
                 landed++;
+                RecordResolvedHit(player, dealt, blocked, critical, combo);
             }
             if (damage > 0 || absorbed > 0)
             {

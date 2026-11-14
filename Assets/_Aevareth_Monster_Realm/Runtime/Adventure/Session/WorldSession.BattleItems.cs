@@ -10,6 +10,7 @@ namespace Aevareth.Adventure
         public string BattleItemUseError(BattleState battle,ItemDefinition item,int targetIndex)
         {
             if(battle==null||!ReferenceEquals(battle,_activeBattle)||Encounter==null||!ReferenceEquals(Encounter,_activeBattleEncounter)) return "This battle is unavailable.";
+            if(battle.HasPendingHitPlayback)return "The current battle turn is still being presented.";
             var canonical=item==null?null:CanonicalItem(item.Id);
             if(canonical==null||!canonical.IsValid)return "This item is unavailable.";
             if(Progress.GetItemCount(canonical.Id)<=0)return "No items remaining.";
@@ -20,7 +21,7 @@ namespace Aevareth.Adventure
         }
         public bool TryUseBattleItem(BattleState battle,ItemDefinition item,string transactionId) =>
             TryUseBattleItem(battle,item,battle?.ActivePlayerIndex??0,transactionId,battle?.TurnNumber??0);
-        public bool TryUseBattleItem(BattleState battle,ItemDefinition item,int targetIndex,string transactionId,int expectedTurn)
+        public bool TryUseBattleItem(BattleState battle,ItemDefinition item,int targetIndex,string transactionId,int expectedTurn,bool deferPresentation=false)
         {
             item=item==null?null:CanonicalItem(item.Id);
             if(item==null||Encounter==null||battle==null||expectedTurn<0)return CommerceFail("This battle item is unavailable.");
@@ -39,26 +40,26 @@ namespace Aevareth.Adventure
             if(expectedTurn!=battle.TurnNumber)return CommerceFail("This confirmation belongs to an earlier turn.");
             string error=BattleItemUseError(battle,item,targetIndex);if(error.Length>0)return CommerceFail(error);
             bool guaranteed=item.Effect==ItemEffect.Capture&&IsTutorialCaptureGuaranteed(battle,item);
-            var preview=battle.CopyForTransaction();
+            var preview=deferPresentation?battle.CreateCinematicPreview():battle.CopyForTransaction();
             if(!(guaranteed?preview.TryUseGuaranteedCaptureItem(item,targetIndex):preview.TryUseItem(item,targetIndex)))return CommerceFail("This item cannot be used now.");
             var updated=Progress.Copy();if(!updated.ChangeItem(item.Id,-1))return CommerceFail("No items remaining.");
-            updated.RecordCommerceReceipt(transactionId,operation);return CommitBattleTurn(battle,preview,updated);
+            updated.RecordCommerceReceipt(transactionId,operation);return CommitBattleTurn(battle,preview,updated,deferPresentation);
         }
 
-        public bool TryBattleAttack(BattleState battle)
-        { return TryExecuteBattleCommand(battle,BattleCommandKind.Attack,-1,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0); }
+        public bool TryBattleAttack(BattleState battle,bool deferPresentation=false)
+        { return TryExecuteBattleCommand(battle,BattleCommandKind.Attack,-1,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0,deferPresentation); }
         public bool TryBattleCapture(BattleState battle)
         { return CommerceFail("Choose an elemental Prism from your inventory to attempt capture."); }
         public bool TryBattleRetreat(BattleState battle)
         { return TryExecuteBattleCommand(battle,BattleCommandKind.Retreat,-1,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0); }
         private bool ValidateBattleCommand(BattleState battle)
         {
-            return battle!=null&&ReferenceEquals(battle,_activeBattle)&&ReferenceEquals(Encounter,_activeBattleEncounter)&&Encounter?.CompanionDefinition!=null&&!battle.IsOver ||
+            return battle!=null&&!battle.HasPendingHitPlayback&&ReferenceEquals(battle,_activeBattle)&&ReferenceEquals(Encounter,_activeBattleEncounter)&&Encounter?.CompanionDefinition!=null&&!battle.IsOver ||
                 CommerceFail("This battle action is unavailable.");
         }
         private bool TryCheckpointedSkill(BattleState battle,int slot)
         { return TryExecuteBattleCommand(battle,BattleCommandKind.Skill,slot,Guid.NewGuid().ToString("N"),battle?.TurnNumber??0); }
-        private bool CommitBattleTurn(BattleState battle,BattleState preview,WorldProgress updated)
+        private bool CommitBattleTurn(BattleState battle,BattleState preview,WorldProgress updated,bool deferPresentation=false)
         {
             if(preview.LastEnemyReplaced && preview.EnemyMonster!=null)updated.SeeMonster(preview.EnemyMonster.Id);
             if(preview.IsOver)
@@ -73,7 +74,17 @@ namespace Aevareth.Adventure
                 if(!updated.PendingItemBattle.IsValid)return CommerceFail("This battle cannot be checkpointed safely.");
                 if(!CommitCommerce(updated,true))return false;
             }
-            battle.PublishTransaction(preview);RecoveryRevision++;return true;
+            if(deferPresentation&&preview.HasMultiHitOutcome)battle.BeginHitPlayback(preview);
+            else battle.PublishTransaction(preview);
+            RecoveryRevision++;return true;
+        }
+
+        internal bool TryPublishBattleHit(BattleState battle,bool enemy,int index) => battle!=null &&
+            (ReferenceEquals(battle,_activeBattle)||ReferenceEquals(battle,_committedItemBattle)) && battle.TryPublishHit(enemy,index);
+
+        internal void CompleteBattleHitPlayback(BattleState battle)
+        {
+            if(battle!=null&&(ReferenceEquals(battle,_activeBattle)||ReferenceEquals(battle,_committedItemBattle)))battle.CompleteHitPlayback();
         }
 
         private ItemBattleCheckpoint MakeBattleCheckpoint(BattleState battle)=>new ItemBattleCheckpoint{mapId=Encounter.Map.Id,nodeId=Encounter.Node.Id,enemyId=Encounter.Enemy.Id,

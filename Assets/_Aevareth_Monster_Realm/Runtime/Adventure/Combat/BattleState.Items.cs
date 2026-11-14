@@ -322,6 +322,7 @@ namespace Aevareth.Adventure
         internal BattleState CopyForTransaction()
         {
             var copy=(BattleState)MemberwiseClone();copy._player=CopyFighter(_player);copy._enemy=CopyFighter(_enemy);copy._random=_random.Copy();
+            copy._captureHits=false;copy._playerHitFrames=copy._enemyHitFrames=null;copy._hitOutcome=null;
             copy._playerUses=new Dictionary<string,int>(_playerUses,StringComparer.Ordinal);copy._enemyUses=new Dictionary<string,int>(_enemyUses,StringComparer.Ordinal);
             if(_playerParty!=null)
             {

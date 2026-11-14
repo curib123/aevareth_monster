@@ -289,6 +289,7 @@ namespace Aevareth.Adventure
                 LastMessage += " " + _enemy.Name + " attacked.";
             }
             ResolveMove(_enemy, _player, move, false);
+            SealHitPhase(false);
             if (CheckKnockout()) return;
             if (TickBurns()) return;
             Decay(_player);
@@ -302,6 +303,7 @@ namespace Aevareth.Adventure
             EnemyHpAfterPlayerAction = EnemyHp;
             _playerStatusAfterPlayerAction=CaptureStatusFrame(_player);
             _enemyStatusAfterPlayerAction=CaptureStatusFrame(_enemy);
+            SealHitPhase(true);
         }
 
         private void ResolveMove(Fighter caster, Fighter target, BattleSkill skill, bool player)
