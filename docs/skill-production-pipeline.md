@@ -39,11 +39,15 @@ A pipeline skill is not in `BattleSkills`, any learnset, the presentation catalo
    Then run `python tools/artwork/pipeline-skill.py <id>` to write and validate the 2048 atlas and both runes.
 2. **Audio.** Run `python tools/audio/pipeline-skill.py <id>`. It writes the five cast cues (plus `status-hit` and
    `status-exit` for Buff, Debuff and Shield) at the spec's paths, timed from the spec, and fails on any sync or
-   loudness problem.
+   loudness problem. Skills with multiple real hits also write `impact-hit-N` and `block-hit-N` clips. These are
+   silent-ended slices of the original phase masters, bound in the saved prefab and played only after each accepted
+   contact marker. They preserve the five-phase structure and cannot play future impacts during a frame stall.
 3. **Prefab and roster.** In a closed, clean batch Editor:
    `AEVARETH_TEST_SESSION=<token> AEVARETH_PIPELINE_SKILL=<id> Unity.exe -batchmode -nographics -quit -projectPath <project> -executeMethod Aevareth.Editor.PipelineSkillProduction.ProduceFromEnvironment -logFile <log>`.
    It imports the art and cues, builds the saved prefab from the category template (only when it does not exist),
    validates it and adds the id to the roster. `AEVARETH_PIPELINE_SKILL=all` takes every skill whose assets are complete.
+   For existing promoted prefabs, the narrow batch operation
+   `Aevareth.Editor.PipelineSkillProduction.BindPromotedStrikeCues` binds the authored clips without rebuilding trees.
 4. **Registration.** Run the same command again. The roster is now compiled into `BattleSkills`. The tool registers the
    presentation and rune and appends the id to all 80 monster progressions, after the existing skills.
 5. **Resync audio** with the saved prefab: `python tools/audio/render-skill-sfx.py <id>`. This also refreshes
