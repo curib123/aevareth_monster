@@ -20,9 +20,9 @@ namespace Aevareth.Tests.PlayMode
         private static IEnumerable<string> PromotedPipelineAttacks() =>
             BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id)?.DealsDamage == true);
 
-        // The fixture is Bramblekin when it can learn the skill, otherwise the first monster of the skill's own element (elemental
-        // learnsets give every skill to its own element). It casts at the learn level, as the Venom Rupture check does, which keeps
-        // the wild opponent alive through the cast, so no victory motion runs on the measured clock.
+        // The fixture is the monster that learns the skill earliest (usually one of its own element, by the elemental learnsets;
+        // Bramblekin wins ties), casting at exactly that learn level: a stronger caster can knock the wild opponent out mid-cast,
+        // and the victory motion would then run on the measured clock.
         private static (string monster, int level) Fixture(BattleSkill skill)
         {
 #if UNITY_EDITOR
@@ -30,9 +30,9 @@ namespace Aevareth.Tests.PlayMode
             var monsters = UnityEditor.AssetDatabase.FindAssets("t:MonsterDefinition", new[] { folder })
                 .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid)))
                 .Where(m => m != null).OrderBy(m => m.Id, StringComparer.Ordinal).ToArray();
-            var monster = monsters.FirstOrDefault(m => m.Id == "bramblekin" && SkillLearning.UnlockLevel(m, skill) > 0) ??
-                monsters.First(m => m.Element == skill.Element && SkillLearning.UnlockLevel(m, skill) > 0);
-            return (monster.Id, Math.Max(60, SkillLearning.UnlockLevel(monster, skill)));
+            var monster = monsters.Where(m => SkillLearning.UnlockLevel(m, skill) > 0)
+                .OrderBy(m => SkillLearning.UnlockLevel(m, skill)).ThenBy(m => m.Id == "bramblekin" ? 0 : 1).First();
+            return (monster.Id, SkillLearning.UnlockLevel(monster, skill));
 #else
             return ("bramblekin", MonsterGrowth.MaxLevel);
 #endif

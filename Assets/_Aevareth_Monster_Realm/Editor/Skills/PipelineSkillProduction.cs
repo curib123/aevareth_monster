@@ -284,7 +284,9 @@ namespace Aevareth.Editor
                 case "levitate": score.CasterLift = Curve(0, 0, .14f, 12, c, 16, s.recovery, 8, .96f, 0, 1, 0); break;
                 case "recoil": score.CasterLean = Curve(0, 0, r - .06f, 3, r, -8, r + .05f, -2, r + .12f, -7, r + .2f, 0, 1, 0); break;
                 case "squash": score.CasterScaleY = Curve(0, 1, r - .1f, .93f, r, 1.06f, r + .1f, 1, 1, 1); break;
-                case "flick": score.CasterLean = Curve(0, 0, r - .08f, -9, r, 10, r + .1f, 0, 1, 0); break;
+                // Ranged leans stay small: the stage keeps each monster's feet grounded, so a large lean on a big evolved
+                // sprite becomes a visible slide toward the enemy. Flick was -9/+10 before 2026-11-14 (see RetuneFlickLean).
+                case "flick": score.CasterLean = FlickLean(r); break;
                 case "brace": score.CasterScaleX = Curve(0, 1, r - .1f, 1.05f, r, .98f, r + .12f, 1, 1, 1); break;
                 case "still": score.CasterLean = Curve(0, 0, r, -2, r + .06f, 1, r + .16f, 0, 1, 0); break;
                 case "puff": score.CasterScaleX = Curve(0, 1, r - .1f, 1.06f, r, .97f, r + .1f, 1, 1, 1); break;
@@ -300,6 +302,40 @@ namespace Aevareth.Editor
                 Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 450, Vector2.zero, false, Curve(0, .7f, 1, 1), Curve(0, 1, .75f, 1, 1, .65f)),
                 Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Target, .76f, .98f, 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
+        }
+
+        private static AnimationCurve FlickLean(float release) => Curve(0, 0, release - .08f, -6, release, 4, release + .1f, 0, 1, 0);
+
+        /// <summary>
+        /// Explicit, narrow fix for prefabs saved with the original flick lean (-9 then +10 degrees), which made large evolved
+        /// casters slide toward the enemy through grounding. Only an untouched original curve is replaced; Inspector-tuned curves
+        /// and every other prefab value are left alone.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Skills/Pipeline/Retune Flick Lean")]
+        public static void RetuneFlickLean()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            int changed = 0;
+            foreach (var spec in LoadSpecs().Where(s => s.motion == "flick" && File.Exists(s.prefab)))
+            {
+                var root = PrefabUtility.LoadPrefabContents(spec.prefab);
+                try
+                {
+                    var score = root.GetComponent<SkillAuthoredSequence>();
+                    var keys = score != null ? score.CasterLean.keys : Array.Empty<Keyframe>();
+                    bool original = keys.Length == 5 && Mathf.Approximately(keys[1].value, -9) && Mathf.Approximately(keys[2].value, 10) &&
+                        Mathf.Approximately(keys[2].time, spec.release);
+                    if (!original) continue;
+                    score.CasterLean = FlickLean(spec.release);
+                    if (PrefabUtility.SaveAsPrefabAsset(root, spec.prefab) == null) throw new InvalidOperationException("Could not save " + spec.prefab + ".");
+                    changed++;
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_FLICK_LEAN: " + changed + " prefab(s) retuned.");
         }
 
         private static void DirectScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)

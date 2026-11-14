@@ -314,7 +314,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.22000001
-      value: -9
+      value: -6
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -323,7 +323,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 0.3
-      value: 10
+      value: 4
       inSlope: 0
       outSlope: 0
       tangentMode: 0
