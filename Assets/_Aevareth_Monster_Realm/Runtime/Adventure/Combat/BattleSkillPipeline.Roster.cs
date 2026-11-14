@@ -48,6 +48,7 @@ namespace Aevareth.Adventure
             "ice-hailstep-volley",
             "water-torrent-combo",
             "dark-nightclaw-triple",
+            "light-prism-lance-salvo",
         };
     }
 }

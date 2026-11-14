@@ -3952,6 +3952,86 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "light-prism-lance-salvo",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-prism-lance-salvo-charge.wav",
+     "beats": [
+      {
+       "name": "Prism lances form begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Prism lances form peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-prism-lance-salvo-release.wav",
+     "beats": [
+      {
+       "name": "Four lances fly",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-prism-lance-salvo-impact.wav",
+     "beats": [
+      {
+       "name": "Lances strike in turn",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Lances strike in turn hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "Lances strike in turn hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
+      },
+      {
+       "name": "Lances strike in turn hit 4",
+       "normalized": 0.72,
+       "seconds": 0.341
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-prism-lance-salvo-block.wav",
+     "beats": [
+      {
+       "name": "shield catches prism lance salvo",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-prism-lance-salvo-recovery.wav",
+     "beats": [
+      {
+       "name": "Light disperses",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

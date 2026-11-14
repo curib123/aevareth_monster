@@ -297,6 +297,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 0b3b89c0013d4594e8966df94b69ed4a, type: 3}
   - Id: rune_dark-nightclaw-triple
     Sprite: {fileID: 21300000, guid: ed4a0a823b5c5f44d8410fcfc4fe4637, type: 3}
+  - Id: rune_light-prism-lance-salvo
+    Sprite: {fileID: 21300000, guid: 9330060995240aa46a7eeeb3ff8cc9f5, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
