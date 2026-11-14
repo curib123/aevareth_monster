@@ -47,6 +47,7 @@ namespace Aevareth.Adventure
             "fire-emberfist-flurry",
             "ice-hailstep-volley",
             "water-torrent-combo",
+            "dark-nightclaw-triple",
         };
     }
 }

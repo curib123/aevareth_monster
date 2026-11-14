@@ -1,0 +1,646 @@
+fileFormatVersion: 2
+guid: 533708479b8c2204d9b17b6e4d807823
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1272448415472668610
+    second: nightclaw-triple-atlas_0
+  - first:
+      213: -8298842818736328328
+    second: nightclaw-triple-atlas_1
+  - first:
+      213: -6007933247159410643
+    second: nightclaw-triple-atlas_2
+  - first:
+      213: -2339858155406657135
+    second: nightclaw-triple-atlas_3
+  - first:
+      213: 2189545120631621886
+    second: nightclaw-triple-atlas_4
+  - first:
+      213: 8796662812043114341
+    second: nightclaw-triple-atlas_5
+  - first:
+      213: -713746851195764569
+    second: nightclaw-triple-atlas_6
+  - first:
+      213: -8983654921167613717
+    second: nightclaw-triple-atlas_7
+  - first:
+      213: 6241836372735268773
+    second: nightclaw-triple-atlas_8
+  - first:
+      213: 5857300602716388443
+    second: nightclaw-triple-atlas_9
+  - first:
+      213: 1276497317650009698
+    second: nightclaw-triple-atlas_10
+  - first:
+      213: 5236113537040833817
+    second: nightclaw-triple-atlas_11
+  - first:
+      213: -9137906578490207726
+    second: nightclaw-triple-atlas_12
+  - first:
+      213: -3221943348602106509
+    second: nightclaw-triple-atlas_13
+  - first:
+      213: 8327495102970606789
+    second: nightclaw-triple-atlas_14
+  - first:
+      213: -2549214317262914797
+    second: nightclaw-triple-atlas_15
+  - first:
+      213: -8844296764523076371
+    second: nightclaw-triple-atlas_16
+  - first:
+      213: -2794147088067095419
+    second: nightclaw-triple-atlas_17
+  - first:
+      213: 8774632038087148820
+    second: nightclaw-triple-atlas_18
+  - first:
+      213: 3358550751678998372
+    second: nightclaw-triple-atlas_19
+  - first:
+      213: 8682305781269820660
+    second: nightclaw-triple-atlas_20
+  - first:
+      213: 4161888721406576963
+    second: nightclaw-triple-atlas_21
+  - first:
+      213: -7315434663011965554
+    second: nightclaw-triple-atlas_22
+  - first:
+      213: -4218569640585907262
+    second: nightclaw-triple-atlas_23
+  - first:
+      213: -6774666156040278856
+    second: nightclaw-triple-atlas_24
+  - first:
+      213: 5042377181590098821
+    second: nightclaw-triple-atlas_25
+  - first:
+      213: -7300154470883997557
+    second: nightclaw-triple-atlas_26
+  - first:
+      213: 2117401891376113560
+    second: nightclaw-triple-atlas_27
+  - first:
+      213: -3829587964964085750
+    second: nightclaw-triple-atlas_28
+  - first:
+      213: -2290801535972091606
+    second: nightclaw-triple-atlas_29
+  - first:
+      213: -466094994925454758
+    second: nightclaw-triple-atlas_30
+  - first:
+      213: -2175658796385756842
+    second: nightclaw-triple-atlas_31
+  - first:
+      213: -9009166139788806101
+    second: nightclaw-triple-atlas_32
+  - first:
+      213: 271563259062629491
+    second: nightclaw-triple-atlas_33
+  - first:
+      213: 5783318917258842343
+    second: nightclaw-triple-atlas_34
+  - first:
+      213: 169150071779421184
+    second: nightclaw-triple-atlas_35
+  - first:
+      213: 402737741473546827
+    second: nightclaw-triple-atlas_36
+  - first:
+      213: 7654380066678929439
+    second: nightclaw-triple-atlas_37
+  - first:
+      213: -7200822365898145325
+    second: nightclaw-triple-atlas_38
+  - first:
+      213: -7053919069043153169
+    second: nightclaw-triple-atlas_39
+  - first:
+      213: 8686870497000831807
+    second: nightclaw-triple-atlas_40
+  - first:
+      213: 8528375238597317776
+    second: nightclaw-triple-atlas_41
+  - first:
+      213: -3097497253236406418
+    second: nightclaw-triple-atlas_42
+  - first:
+      213: 2760976838917236681
+    second: nightclaw-triple-atlas_43
+  - first:
+      213: 5514745313625860255
+    second: nightclaw-triple-atlas_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nightclaw-triple-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ca2ac9053f2b5c45899f90edfdc2e15
+      internalID: 1786858063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cef46ad309a032429416ab8d5e4ec0a
+      internalID: 720711084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 903cb04457957d043bda3813b7e42c66
+      internalID: -676968596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 881e06ce7b244c54b8e05671f3b7d6ea
+      internalID: -219499577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c7600d10dee3cd488e77be477e98b5b
+      internalID: -1177559051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75e5fb4655b777547be584d2ee1d2a31
+      internalID: -772657997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adfda1c27b3816642aca23a607f3a0c8
+      internalID: 850234263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39fa11d898b200e46ae8f4781dd406e1
+      internalID: -626995695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf30597adf6b513439dbd61ec47919a9
+      internalID: 894354138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca18be31def76b143a6d896eec15747b
+      internalID: 786925288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17a399b6744195d4ba29eb8d9b531ade
+      internalID: 1315802364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 167996a9261903e488e042fe496de656
+      internalID: 1366366555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e0bffb5e668c34c9ebe80ad3e89ce7
+      internalID: 1292818481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74bd5974edaf4f84a84ef17ef1e6039d
+      internalID: -1667668208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38f31ae127d59de48af0db3aa59a7df1
+      internalID: 1804637695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightclaw-triple-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 116986592f5c9ef4683c6c6760dadf78
+      internalID: 816627495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bd713f40b9edd8347b3103acb18de64d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nightclaw-triple-00: 1786858063
+      nightclaw-triple-01: 720711084
+      nightclaw-triple-02: -676968596
+      nightclaw-triple-03: -219499577
+      nightclaw-triple-04: -1177559051
+      nightclaw-triple-05: -772657997
+      nightclaw-triple-06: 850234263
+      nightclaw-triple-07: -626995695
+      nightclaw-triple-08: 894354138
+      nightclaw-triple-09: 786925288
+      nightclaw-triple-10: 1315802364
+      nightclaw-triple-11: 1366366555
+      nightclaw-triple-12: 1292818481
+      nightclaw-triple-13: -1667668208
+      nightclaw-triple-14: 1804637695
+      nightclaw-triple-15: 816627495
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

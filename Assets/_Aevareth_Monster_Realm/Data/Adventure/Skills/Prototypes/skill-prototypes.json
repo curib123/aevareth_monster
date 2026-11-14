@@ -2517,7 +2517,7 @@
    "name": "Nightclaw Triple",
    "element": "Dark",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 160,
    "uses": 12,
@@ -2550,7 +2550,7 @@
    "animation": "Sequence (~2.2 s). Anticipation: the caster's outline darkens and its claws stretch into violet shadow. Travel: it melts into shadow and slides along the target's flank. Contact: three diagonal claw slashes land one after another, each trailing a violet streak. Signature: the three-slash triangle of shadow. Finish: the shadow curls home and the caster re-forms at its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: whispers, cloth-like slashes and a soft shadow thud.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill dark-nightclaw-triple (Direct Multi-Hit, Dark) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-psychic-echo-palm-series",

@@ -70,10 +70,10 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PromotedPipelineSkillsLiveCastsRenderFromBothSides()
+        public IEnumerator PromotedPipelineSkillsLiveCastsRenderFromBothSides(
+            [ValueSource(typeof(BattleSkillPipeline), nameof(BattleSkillPipeline.Promoted))] string id)
         {
-            if (BattleSkillPipeline.Promoted.Count == 0) Assert.Ignore("No pipeline skill is promoted yet.");
-            yield return CaptureLiveSkillCasts(BattleSkillPipeline.Promoted.ToArray(), true, MapElement.Grass, true, stillTolerance: 10f);
+            yield return CaptureLiveSkillCasts(new[] { id }, true, MapElement.Grass, true, stillTolerance: 10f);
         }
     }
 }

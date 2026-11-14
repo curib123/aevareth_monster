@@ -3877,6 +3877,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "dark-nightclaw-triple",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightclaw-triple-charge.wav",
+     "beats": [
+      {
+       "name": "Outline darkens begins",
+       "normalized": 0.03,
+       "seconds": 0.066
+      },
+      {
+       "name": "Outline darkens peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4455
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightclaw-triple-release.wav",
+     "beats": [
+      {
+       "name": "Vanish and flank",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightclaw-triple-impact.wav",
+     "beats": [
+      {
+       "name": "Three shadow slashes",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Three shadow slashes hit 2",
+       "normalized": 0.595,
+       "seconds": 0.142
+      },
+      {
+       "name": "Three shadow slashes hit 3",
+       "normalized": 0.63,
+       "seconds": 0.219
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightclaw-triple-block.wav",
+     "beats": [
+      {
+       "name": "shield catches nightclaw triple",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightclaw-triple-recovery.wav",
+     "beats": [
+      {
+       "name": "Shadow re-forms home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
