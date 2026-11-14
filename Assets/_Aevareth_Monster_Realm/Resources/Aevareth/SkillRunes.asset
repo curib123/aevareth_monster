@@ -52,6 +52,7 @@ MonoBehaviour:
   - grass-quakeroot-ring
   - air-skyspiral-cyclone
   - electric-stormveil-surge
+  - fire-cinderstorm-nova
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -92,3 +93,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bfadefc737d5f254daea03c7f6ce7ca5, type: 3}
   - {fileID: 21300000, guid: 3d6f326ebf128f64a8f780e0adeae743, type: 3}
   - {fileID: 21300000, guid: 19eb421947884ae4ea3f4848a0676b8c, type: 3}
+  - {fileID: 21300000, guid: e2175df2233dff14f86c24de5f0e6dbc, type: 3}

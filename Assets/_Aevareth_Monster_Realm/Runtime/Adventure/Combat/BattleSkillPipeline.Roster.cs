@@ -34,6 +34,7 @@ namespace Aevareth.Adventure
             "grass-quakeroot-ring",
             "air-skyspiral-cyclone",
             "electric-stormveil-surge",
+            "fire-cinderstorm-nova",
         };
     }
 }

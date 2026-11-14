@@ -25,6 +25,7 @@ MonoBehaviour:
   - fire-cinder-brand
   - fire-flarecaster-salvo
   - fire-pyreclaw-swipe
+  - fire-cinderstorm-nova
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - water-tidal-hammerfin
-  - air-swiftwing-rush
   Front: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   Back: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   EvolutionFront:

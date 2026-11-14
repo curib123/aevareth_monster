@@ -2967,6 +2967,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "fire-cinderstorm-nova",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinderstorm-nova-charge.wav",
+     "beats": [
+      {
+       "name": "Heat shimmer swells begins",
+       "normalized": 0.02,
+       "seconds": 0.048
+      },
+      {
+       "name": "Heat shimmer swells peaks",
+       "normalized": 0.23,
+       "seconds": 0.552
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinderstorm-nova-release.wav",
+     "beats": [
+      {
+       "name": "Ember halo expands",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinderstorm-nova-impact.wav",
+     "beats": [
+      {
+       "name": "Nova closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinderstorm-nova-block.wav",
+     "beats": [
+      {
+       "name": "shield catches cinderstorm nova",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinderstorm-nova-recovery.wav",
+     "beats": [
+      {
+       "name": "Cinders settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

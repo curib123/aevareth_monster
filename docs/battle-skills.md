@@ -1137,3 +1137,13 @@ elemental learnsets the eight Electric monsters learn it right after their openi
 Readability note: the yellow curtain reads softly against sunlit meadow arenas.
 Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/stormveil-surge` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Cinderstorm Nova (Fire, Ranged Area), 2026-11-14
+
+`fire-cinderstorm-nova` is the fortieth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the fourth Area delivery: 130% offence, 12 uses, 1 gameplay hit, and
+25% more power against targets at or below 30% HP. The caster crouches as heat shimmer swells; a ring of embers expands
+from the cast point toward the target, folds in around it and detonates inward in one nova flare (one gameplay hit), then the
+cinders sink and go dark. Only the opposing monster takes damage. By the elemental learnsets the eight Fire monsters learn it
+right after their opening moves.
+Cast duration is 2.4 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/cinderstorm-nova` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

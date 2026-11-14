@@ -2077,7 +2077,7 @@
    "name": "Cinderstorm Nova",
    "element": "Fire",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 130,
    "uses": 12,
@@ -2110,7 +2110,7 @@
    "animation": "Sequence (~2.4 s). Anticipation: the caster crouches and heat shimmer swells around it while embers lift off the ground. Release: a halo of embers expands from the caster in a growing ring toward the target. Contact: the ring folds in around the target and detonates inward in one flare, a single burst at the body. Signature: the ring folding inward into a nova. Finish: floating cinders sink and go dark. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Area: one resolved hit; the effect expands, surrounds or converges on the target's visible body. Only the opposing monster takes damage, never an ally or an inactive monster, and targeting never depends on particle collisions.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent once when the area closes; a micro-shake of at most 0.1 s. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: low roar, ember crackle and a hollow pop.",
-   "placeholder": "Code-ready: area delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill fire-cinderstorm-nova (Ranged Area, Fire) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-ice-whiteout-basin",

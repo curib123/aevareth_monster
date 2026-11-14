@@ -1,0 +1,940 @@
+fileFormatVersion: 2
+guid: a6b16c04abb47904fb788caaeb9583ee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7630404043102905526
+    second: cinderstorm-nova-atlas_0
+  - first:
+      213: -92892411815750981
+    second: cinderstorm-nova-atlas_1
+  - first:
+      213: 4876771268543524020
+    second: cinderstorm-nova-atlas_2
+  - first:
+      213: 6830233998515418414
+    second: cinderstorm-nova-atlas_3
+  - first:
+      213: 4588171802757657297
+    second: cinderstorm-nova-atlas_4
+  - first:
+      213: -7214428575609163114
+    second: cinderstorm-nova-atlas_5
+  - first:
+      213: 3612806862958926448
+    second: cinderstorm-nova-atlas_6
+  - first:
+      213: -7788272552357636607
+    second: cinderstorm-nova-atlas_7
+  - first:
+      213: -2077914918885705787
+    second: cinderstorm-nova-atlas_8
+  - first:
+      213: 6752588190940427017
+    second: cinderstorm-nova-atlas_9
+  - first:
+      213: -1558105887734627866
+    second: cinderstorm-nova-atlas_10
+  - first:
+      213: -3003755266980343583
+    second: cinderstorm-nova-atlas_11
+  - first:
+      213: 19037895066560261
+    second: cinderstorm-nova-atlas_12
+  - first:
+      213: 7802492977853979762
+    second: cinderstorm-nova-atlas_13
+  - first:
+      213: -2972555706691287219
+    second: cinderstorm-nova-atlas_14
+  - first:
+      213: 4043690713317603033
+    second: cinderstorm-nova-atlas_15
+  - first:
+      213: 2840305411805838243
+    second: cinderstorm-nova-atlas_16
+  - first:
+      213: -2218492643196586261
+    second: cinderstorm-nova-atlas_17
+  - first:
+      213: 7086829114442399052
+    second: cinderstorm-nova-atlas_18
+  - first:
+      213: -5212766547486109781
+    second: cinderstorm-nova-atlas_19
+  - first:
+      213: 8246819015409810572
+    second: cinderstorm-nova-atlas_20
+  - first:
+      213: -4944107732698615825
+    second: cinderstorm-nova-atlas_21
+  - first:
+      213: -7244341553149943648
+    second: cinderstorm-nova-atlas_22
+  - first:
+      213: 7194917977083773846
+    second: cinderstorm-nova-atlas_23
+  - first:
+      213: -5797506541390964135
+    second: cinderstorm-nova-atlas_24
+  - first:
+      213: 6564246370083244420
+    second: cinderstorm-nova-atlas_25
+  - first:
+      213: -5665900069160963862
+    second: cinderstorm-nova-atlas_26
+  - first:
+      213: 6820195540529043641
+    second: cinderstorm-nova-atlas_27
+  - first:
+      213: 5156391281956304058
+    second: cinderstorm-nova-atlas_28
+  - first:
+      213: -106155396695771465
+    second: cinderstorm-nova-atlas_29
+  - first:
+      213: -3068466241954613476
+    second: cinderstorm-nova-atlas_30
+  - first:
+      213: -8499599291516209198
+    second: cinderstorm-nova-atlas_31
+  - first:
+      213: 992085588797947816
+    second: cinderstorm-nova-atlas_32
+  - first:
+      213: 8474032566154776062
+    second: cinderstorm-nova-atlas_33
+  - first:
+      213: 3456532095373372267
+    second: cinderstorm-nova-atlas_34
+  - first:
+      213: 6221975335101401656
+    second: cinderstorm-nova-atlas_35
+  - first:
+      213: 4748037736167246377
+    second: cinderstorm-nova-atlas_36
+  - first:
+      213: 7337242207125910416
+    second: cinderstorm-nova-atlas_37
+  - first:
+      213: 4753267155207762104
+    second: cinderstorm-nova-atlas_38
+  - first:
+      213: 4528027950504695198
+    second: cinderstorm-nova-atlas_39
+  - first:
+      213: 1371548473475308768
+    second: cinderstorm-nova-atlas_40
+  - first:
+      213: -2541635119306039737
+    second: cinderstorm-nova-atlas_41
+  - first:
+      213: -9068211552774142075
+    second: cinderstorm-nova-atlas_42
+  - first:
+      213: 5960147418480402912
+    second: cinderstorm-nova-atlas_43
+  - first:
+      213: -4984358373298638759
+    second: cinderstorm-nova-atlas_44
+  - first:
+      213: -1025170831156693023
+    second: cinderstorm-nova-atlas_45
+  - first:
+      213: 4728065841535715275
+    second: cinderstorm-nova-atlas_46
+  - first:
+      213: 3125985163944933714
+    second: cinderstorm-nova-atlas_47
+  - first:
+      213: 2022270042963394878
+    second: cinderstorm-nova-atlas_48
+  - first:
+      213: 3558487925778455659
+    second: cinderstorm-nova-atlas_49
+  - first:
+      213: -6655751310102332434
+    second: cinderstorm-nova-atlas_50
+  - first:
+      213: 14036763162764259
+    second: cinderstorm-nova-atlas_51
+  - first:
+      213: -1806851837676679758
+    second: cinderstorm-nova-atlas_52
+  - first:
+      213: -6809768638996143156
+    second: cinderstorm-nova-atlas_53
+  - first:
+      213: 1658710113750558993
+    second: cinderstorm-nova-atlas_54
+  - first:
+      213: 3120678364207128142
+    second: cinderstorm-nova-atlas_55
+  - first:
+      213: -727549415056816860
+    second: cinderstorm-nova-atlas_56
+  - first:
+      213: -6874987416670952232
+    second: cinderstorm-nova-atlas_57
+  - first:
+      213: -6601143545745214358
+    second: cinderstorm-nova-atlas_58
+  - first:
+      213: -5099335829834073810
+    second: cinderstorm-nova-atlas_59
+  - first:
+      213: -702329064801906110
+    second: cinderstorm-nova-atlas_60
+  - first:
+      213: 2596219652344300104
+    second: cinderstorm-nova-atlas_61
+  - first:
+      213: 575818586925950717
+    second: cinderstorm-nova-atlas_62
+  - first:
+      213: 696294707360683527
+    second: cinderstorm-nova-atlas_63
+  - first:
+      213: 1722517381290892870
+    second: cinderstorm-nova-atlas_64
+  - first:
+      213: -5115168176877398910
+    second: cinderstorm-nova-atlas_65
+  - first:
+      213: 2745554020821942102
+    second: cinderstorm-nova-atlas_66
+  - first:
+      213: 6524795794531419546
+    second: cinderstorm-nova-atlas_67
+  - first:
+      213: 7810739219538921421
+    second: cinderstorm-nova-atlas_68
+  - first:
+      213: -1006009512542503404
+    second: cinderstorm-nova-atlas_69
+  - first:
+      213: -8705104909247154427
+    second: cinderstorm-nova-atlas_70
+  - first:
+      213: -8385411111513111138
+    second: cinderstorm-nova-atlas_71
+  - first:
+      213: -3295634158250436135
+    second: cinderstorm-nova-atlas_72
+  - first:
+      213: 299259202935007024
+    second: cinderstorm-nova-atlas_73
+  - first:
+      213: 1590612517842620031
+    second: cinderstorm-nova-atlas_74
+  - first:
+      213: 3067750457479068848
+    second: cinderstorm-nova-atlas_75
+  - first:
+      213: 4733899616857676761
+    second: cinderstorm-nova-atlas_76
+  - first:
+      213: -9074219321733364922
+    second: cinderstorm-nova-atlas_77
+  - first:
+      213: -2361922452314205730
+    second: cinderstorm-nova-atlas_78
+  - first:
+      213: 1951112209485753687
+    second: cinderstorm-nova-atlas_79
+  - first:
+      213: -7448328408912244840
+    second: cinderstorm-nova-atlas_80
+  - first:
+      213: -8425404790032754683
+    second: cinderstorm-nova-atlas_81
+  - first:
+      213: -3350751604973544642
+    second: cinderstorm-nova-atlas_82
+  - first:
+      213: 6376412535722657161
+    second: cinderstorm-nova-atlas_83
+  - first:
+      213: 1633142218004701306
+    second: cinderstorm-nova-atlas_84
+  - first:
+      213: -2054403958668943768
+    second: cinderstorm-nova-atlas_85
+  - first:
+      213: 6227929323418422013
+    second: cinderstorm-nova-atlas_86
+  - first:
+      213: -3897874846107240361
+    second: cinderstorm-nova-atlas_87
+  - first:
+      213: -2067413308486244246
+    second: cinderstorm-nova-atlas_88
+  - first:
+      213: 5396602762062765401
+    second: cinderstorm-nova-atlas_89
+  - first:
+      213: -3081811666913394403
+    second: cinderstorm-nova-atlas_90
+  - first:
+      213: -5765317209204511622
+    second: cinderstorm-nova-atlas_91
+  - first:
+      213: -1205966334506551966
+    second: cinderstorm-nova-atlas_92
+  - first:
+      213: -1983768589941158175
+    second: cinderstorm-nova-atlas_93
+  - first:
+      213: -177067527223236701
+    second: cinderstorm-nova-atlas_94
+  - first:
+      213: 4311354736262833177
+    second: cinderstorm-nova-atlas_95
+  - first:
+      213: -2016120040620341552
+    second: cinderstorm-nova-atlas_96
+  - first:
+      213: -4901205058165249344
+    second: cinderstorm-nova-atlas_97
+  - first:
+      213: 5530060498826902027
+    second: cinderstorm-nova-atlas_98
+  - first:
+      213: -1488277789263971575
+    second: cinderstorm-nova-atlas_99
+  - first:
+      213: -7929028864434378993
+    second: cinderstorm-nova-atlas_100
+  - first:
+      213: 940811088932577028
+    second: cinderstorm-nova-atlas_101
+  - first:
+      213: -763000294148007226
+    second: cinderstorm-nova-atlas_102
+  - first:
+      213: -6666945828045653722
+    second: cinderstorm-nova-atlas_103
+  - first:
+      213: -6827936201004296823
+    second: cinderstorm-nova-atlas_104
+  - first:
+      213: -712610352742674644
+    second: cinderstorm-nova-atlas_105
+  - first:
+      213: -3645473196988852978
+    second: cinderstorm-nova-atlas_106
+  - first:
+      213: 6844102992362593080
+    second: cinderstorm-nova-atlas_107
+  - first:
+      213: -509085749663157231
+    second: cinderstorm-nova-atlas_108
+  - first:
+      213: -7504294060649423764
+    second: cinderstorm-nova-atlas_109
+  - first:
+      213: 682362601430946581
+    second: cinderstorm-nova-atlas_110
+  - first:
+      213: -6468623172280835760
+    second: cinderstorm-nova-atlas_111
+  - first:
+      213: -7944635444913107586
+    second: cinderstorm-nova-atlas_112
+  - first:
+      213: 8043694269482769024
+    second: cinderstorm-nova-atlas_113
+  - first:
+      213: -572744542339683034
+    second: cinderstorm-nova-atlas_114
+  - first:
+      213: -3247177383664642022
+    second: cinderstorm-nova-atlas_115
+  - first:
+      213: -4305928033370597405
+    second: cinderstorm-nova-atlas_116
+  - first:
+      213: -5407629496798295567
+    second: cinderstorm-nova-atlas_117
+  - first:
+      213: 4781292202280633801
+    second: cinderstorm-nova-atlas_118
+  - first:
+      213: -3559789311472969266
+    second: cinderstorm-nova-atlas_119
+  - first:
+      213: 5491543043270840710
+    second: cinderstorm-nova-atlas_120
+  - first:
+      213: 1691673356402141775
+    second: cinderstorm-nova-atlas_121
+  - first:
+      213: 6742166874290873943
+    second: cinderstorm-nova-atlas_122
+  - first:
+      213: 8104169759569163931
+    second: cinderstorm-nova-atlas_123
+  - first:
+      213: 3864297379008602450
+    second: cinderstorm-nova-atlas_124
+  - first:
+      213: -2750000999701856825
+    second: cinderstorm-nova-atlas_125
+  - first:
+      213: 2980513353346686111
+    second: cinderstorm-nova-atlas_126
+  - first:
+      213: -2789400812371810346
+    second: cinderstorm-nova-atlas_127
+  - first:
+      213: 2834117207266873246
+    second: cinderstorm-nova-atlas_128
+  - first:
+      213: -1089412612278984734
+    second: cinderstorm-nova-atlas_129
+  - first:
+      213: 3946150975165125387
+    second: cinderstorm-nova-atlas_130
+  - first:
+      213: 2909196817576872175
+    second: cinderstorm-nova-atlas_131
+  - first:
+      213: -7407588636917919963
+    second: cinderstorm-nova-atlas_132
+  - first:
+      213: 3246519508641085893
+    second: cinderstorm-nova-atlas_133
+  - first:
+      213: -7812264876721695502
+    second: cinderstorm-nova-atlas_134
+  - first:
+      213: 2927548583037172935
+    second: cinderstorm-nova-atlas_135
+  - first:
+      213: 327519809274454977
+    second: cinderstorm-nova-atlas_136
+  - first:
+      213: -8463948065926012462
+    second: cinderstorm-nova-atlas_137
+  - first:
+      213: 1877791967046465523
+    second: cinderstorm-nova-atlas_138
+  - first:
+      213: 4799157405904056028
+    second: cinderstorm-nova-atlas_139
+  - first:
+      213: -6338794855519311424
+    second: cinderstorm-nova-atlas_140
+  - first:
+      213: 1985550772073016372
+    second: cinderstorm-nova-atlas_141
+  - first:
+      213: 9033395908708770898
+    second: cinderstorm-nova-atlas_142
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cinderstorm-nova-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64a0c284f3f89f845801ad604a41598b
+      internalID: -302401732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23e1a8670198ab14e8b83923f513c095
+      internalID: 654748915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf53408411a5334ab2fdfd268df638c
+      internalID: 1253374286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a79b3b9de767f48b9e6160cd7b4dd7
+      internalID: 1070131626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbd052cc12d2bc143b09de2f371640e1
+      internalID: 1856485825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef256a6e5bab9284bb4120328109d652
+      internalID: -1062670460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a37a9e62980bfd54d9f7ca2d82d765b0
+      internalID: -722173806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da9244c15a01e6147a4607e334670a40
+      internalID: -586304164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8628ebb7319cea48a5e25d25f39cd61
+      internalID: 91777200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d90f98fa1ebbc5149bf27ad2841547b3
+      internalID: 1609977029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca916af23f7d7de4f865164aa165467d
+      internalID: 1015279750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ccb2deffbbb27499e0cb23632f469b
+      internalID: 1212723039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 235cdab4173185a46ab106dd4ed68628
+      internalID: -1536416863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09aeab184f7d4b2439fadf8d3163c101
+      internalID: 114032008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 372bf73ed0325a343b43febc437c59d7
+      internalID: 1217049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinderstorm-nova-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4869c7bcbc2b7344b6627492cbfb910
+      internalID: 1056056803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: da51d009f10aa8f4a884192557ec72e4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cinderstorm-nova-00: -302401732
+      cinderstorm-nova-01: 654748915
+      cinderstorm-nova-02: 1253374286
+      cinderstorm-nova-03: 1070131626
+      cinderstorm-nova-04: 1856485825
+      cinderstorm-nova-05: -1062670460
+      cinderstorm-nova-06: -722173806
+      cinderstorm-nova-07: -586304164
+      cinderstorm-nova-08: 91777200
+      cinderstorm-nova-09: 1609977029
+      cinderstorm-nova-10: 1015279750
+      cinderstorm-nova-11: 1212723039
+      cinderstorm-nova-12: -1536416863
+      cinderstorm-nova-13: 114032008
+      cinderstorm-nova-14: 1217049
+      cinderstorm-nova-15: 1056056803
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
