@@ -1,0 +1,8 @@
+{
+  "skill": "Cinder Brand",
+  "production_id": "fire-cinder-brand",
+  "generator": "Codex CLI 0.167.0-alpha.4.1 (codex exec), built-in image_gen tool with transparent background, 2026-11-14",
+  "briefs": ["atlas-brief.txt", "rune-brief.txt"],
+  "sources": ["atlas-source.png (1254x1254 RGBA, original generated pixels)", "rune-source.png (1254x1254 RGBA, original generated pixels)"],
+  "preparation": "python tools/artwork/pipeline-skill.py fire-cinder-brand (existing alpha cleanup, edge-colour bleed, per-cell confinement and premultiplied resampling)"
+}

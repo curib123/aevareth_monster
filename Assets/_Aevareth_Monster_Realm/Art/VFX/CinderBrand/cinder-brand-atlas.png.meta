@@ -1,0 +1,744 @@
+fileFormatVersion: 2
+guid: 81cf7553620c29a488f5c5ce0c3a7f7f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5852197756028755486
+    second: cinder-brand-atlas_0
+  - first:
+      213: -7972024676250857135
+    second: cinder-brand-atlas_1
+  - first:
+      213: -8561050665957680394
+    second: cinder-brand-atlas_2
+  - first:
+      213: 1195261779648861632
+    second: cinder-brand-atlas_3
+  - first:
+      213: 9166181024963237974
+    second: cinder-brand-atlas_4
+  - first:
+      213: -6740973578993177157
+    second: cinder-brand-atlas_5
+  - first:
+      213: 3013232175077573777
+    second: cinder-brand-atlas_6
+  - first:
+      213: -3526047218000301372
+    second: cinder-brand-atlas_7
+  - first:
+      213: -4159978594719615763
+    second: cinder-brand-atlas_8
+  - first:
+      213: 1671787370765846896
+    second: cinder-brand-atlas_9
+  - first:
+      213: -604573723013618833
+    second: cinder-brand-atlas_10
+  - first:
+      213: -4601652924763542107
+    second: cinder-brand-atlas_11
+  - first:
+      213: 6651427434715787200
+    second: cinder-brand-atlas_12
+  - first:
+      213: -3699126359701017817
+    second: cinder-brand-atlas_13
+  - first:
+      213: 5352203423550246923
+    second: cinder-brand-atlas_14
+  - first:
+      213: -56107769924528137
+    second: cinder-brand-atlas_15
+  - first:
+      213: -1700092268402417478
+    second: cinder-brand-atlas_16
+  - first:
+      213: -2900977062371623796
+    second: cinder-brand-atlas_17
+  - first:
+      213: 8079016910582425865
+    second: cinder-brand-atlas_18
+  - first:
+      213: 4428986377898797703
+    second: cinder-brand-atlas_19
+  - first:
+      213: -657870424435029964
+    second: cinder-brand-atlas_20
+  - first:
+      213: 6489410766105700440
+    second: cinder-brand-atlas_21
+  - first:
+      213: -1553434542177935779
+    second: cinder-brand-atlas_22
+  - first:
+      213: 7361298208738022854
+    second: cinder-brand-atlas_23
+  - first:
+      213: -3613703971991969493
+    second: cinder-brand-atlas_24
+  - first:
+      213: -6178876263681823558
+    second: cinder-brand-atlas_25
+  - first:
+      213: -2597403001769846883
+    second: cinder-brand-atlas_26
+  - first:
+      213: 6332047327523983954
+    second: cinder-brand-atlas_27
+  - first:
+      213: -7027006827232964396
+    second: cinder-brand-atlas_28
+  - first:
+      213: -6144870851938834690
+    second: cinder-brand-atlas_29
+  - first:
+      213: 8015300283199437567
+    second: cinder-brand-atlas_30
+  - first:
+      213: -1721249351017893171
+    second: cinder-brand-atlas_31
+  - first:
+      213: 8443443811703096952
+    second: cinder-brand-atlas_32
+  - first:
+      213: -543277894234224745
+    second: cinder-brand-atlas_33
+  - first:
+      213: -7074607688948967934
+    second: cinder-brand-atlas_34
+  - first:
+      213: 7139708675818160505
+    second: cinder-brand-atlas_35
+  - first:
+      213: -7355949213304506231
+    second: cinder-brand-atlas_36
+  - first:
+      213: 1720908480719978107
+    second: cinder-brand-atlas_37
+  - first:
+      213: -8838769593590810590
+    second: cinder-brand-atlas_38
+  - first:
+      213: -5286711076982033803
+    second: cinder-brand-atlas_39
+  - first:
+      213: -3428080605143765846
+    second: cinder-brand-atlas_40
+  - first:
+      213: -5397149254310831831
+    second: cinder-brand-atlas_41
+  - first:
+      213: 5455080960423496743
+    second: cinder-brand-atlas_42
+  - first:
+      213: 223369764231807285
+    second: cinder-brand-atlas_43
+  - first:
+      213: -1675408986734803402
+    second: cinder-brand-atlas_44
+  - first:
+      213: 1522876337872412326
+    second: cinder-brand-atlas_45
+  - first:
+      213: 6053409506923070971
+    second: cinder-brand-atlas_46
+  - first:
+      213: 752864222777041412
+    second: cinder-brand-atlas_47
+  - first:
+      213: -1233829520257651712
+    second: cinder-brand-atlas_48
+  - first:
+      213: 7096530762651538343
+    second: cinder-brand-atlas_49
+  - first:
+      213: 2358059148206438102
+    second: cinder-brand-atlas_50
+  - first:
+      213: -8914339227265284891
+    second: cinder-brand-atlas_51
+  - first:
+      213: -9039723384483809473
+    second: cinder-brand-atlas_52
+  - first:
+      213: -72670430798966191
+    second: cinder-brand-atlas_53
+  - first:
+      213: -1980121406774488390
+    second: cinder-brand-atlas_54
+  - first:
+      213: 4486729030942132956
+    second: cinder-brand-atlas_55
+  - first:
+      213: -5797074823757739509
+    second: cinder-brand-atlas_56
+  - first:
+      213: 2173729719387454562
+    second: cinder-brand-atlas_57
+  - first:
+      213: 904553983321549914
+    second: cinder-brand-atlas_58
+  - first:
+      213: -2206032524925609470
+    second: cinder-brand-atlas_59
+  - first:
+      213: 7873638958159013581
+    second: cinder-brand-atlas_60
+  - first:
+      213: 8364183567497150317
+    second: cinder-brand-atlas_61
+  - first:
+      213: -4081114611559710004
+    second: cinder-brand-atlas_62
+  - first:
+      213: -1262508072744618458
+    second: cinder-brand-atlas_63
+  - first:
+      213: -8250729135882720936
+    second: cinder-brand-atlas_64
+  - first:
+      213: 8294559545100291482
+    second: cinder-brand-atlas_65
+  - first:
+      213: -7642674932323814715
+    second: cinder-brand-atlas_66
+  - first:
+      213: 2138500694662745391
+    second: cinder-brand-atlas_67
+  - first:
+      213: 842891196621614576
+    second: cinder-brand-atlas_68
+  - first:
+      213: 1606512053613106178
+    second: cinder-brand-atlas_69
+  - first:
+      213: 6948246926429064069
+    second: cinder-brand-atlas_70
+  - first:
+      213: -3839710145127805016
+    second: cinder-brand-atlas_71
+  - first:
+      213: -8770778170879925804
+    second: cinder-brand-atlas_72
+  - first:
+      213: 6501086173433959639
+    second: cinder-brand-atlas_73
+  - first:
+      213: -5661317042844772480
+    second: cinder-brand-atlas_74
+  - first:
+      213: -6740555789307655525
+    second: cinder-brand-atlas_75
+  - first:
+      213: 5982016417687664639
+    second: cinder-brand-atlas_76
+  - first:
+      213: -3085498498002132718
+    second: cinder-brand-atlas_77
+  - first:
+      213: -6372696393508363278
+    second: cinder-brand-atlas_78
+  - first:
+      213: -1234623623308409272
+    second: cinder-brand-atlas_79
+  - first:
+      213: 8852733361936470463
+    second: cinder-brand-atlas_80
+  - first:
+      213: -7614434047573589064
+    second: cinder-brand-atlas_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cinder-brand-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3c225cb91ba5cd4b874da153f28b3a8
+      internalID: -928642542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdd9f48bb7837034eaa53b79d3c9ea58
+      internalID: -939173165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d60bfeeace01a4ab179daffac91149
+      internalID: -1853592039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 726e87524b87c064dacbe4cf874042f2
+      internalID: -839271250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce9199448920a474c93b56215950d061
+      internalID: -1008193667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cd1e09291f2a154fbe539f22166e6fa
+      internalID: -857422570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a94d1c7f7b4c90b40b148a2108a27286
+      internalID: -1796566051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4492074d24bcaa34e8684547a1655b06
+      internalID: 2003513962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52078caaa0b05342a23e09dcd200cbc
+      internalID: -1316811538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fd16a22f8b1d954a896a9d58e3a1525
+      internalID: -1722236983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef70876cae8d0b14fa4da2b2704f41a0
+      internalID: -2130123504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c69783e3754a34eb8f6dbef6721f97
+      internalID: -1792259594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdab0e798f281e8439a08d8440ef7ee6
+      internalID: 198232072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a6d37642c58c5f42b3696fd898019ba
+      internalID: -1236415302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ac1d8d2aafd0c4b902697190cc2089
+      internalID: 2117699574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cinder-brand-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ef683762f71b8e4f870cb5934a87156
+      internalID: 1192730872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: baf3e6edb632323489bb0f4112f83d42
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cinder-brand-00: -928642542
+      cinder-brand-01: -939173165
+      cinder-brand-02: -1853592039
+      cinder-brand-03: -839271250
+      cinder-brand-04: -1008193667
+      cinder-brand-05: -857422570
+      cinder-brand-06: -1796566051
+      cinder-brand-07: 2003513962
+      cinder-brand-08: -1316811538
+      cinder-brand-09: -1722236983
+      cinder-brand-10: -2130123504
+      cinder-brand-11: -1792259594
+      cinder-brand-12: 198232072
+      cinder-brand-13: -1236415302
+      cinder-brand-14: 2117699574
+      cinder-brand-15: 1192730872
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

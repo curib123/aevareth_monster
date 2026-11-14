@@ -93,8 +93,8 @@ five-phase SFX timing specification and a developer placeholder. `SkillPrototype
 | Readiness | Meaning | Count |
 | --- | --- | ---: |
 | `LogicOnly` | Rules defined and validated generically | 0 |
-| `ReadyForVisualProduction` | Mechanics validated by the lab tests (the original ten wave-one plans have dedicated tests; every record has the generic bounded-turn test); specs ready for art, animation and audio. Forty records carry an authored sequence that starts with `Sequence (~` and names a Signature and a Finish | 49 |
-| `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 1 (Venom Rupture) |
+| `ReadyForVisualProduction` | Mechanics validated by the lab tests (the original ten wave-one plans have dedicated tests; every record has the generic bounded-turn test); specs ready for art, animation and audio. Forty records carry an authored sequence that starts with `Sequence (~` and names a Signature and a Finish | 48 |
+| `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 2 (Venom Rupture; Cinder Brand through the pipeline) |
 | `VisualsIntegrated`, `ProductionReady` | Not yet reached by any prototype | 0 |
 
 Original wave-one plans (one per element, with dedicated lab tests): Bramblequake Stomp, Emberwake Gale, Tidecall Arc, Cinder Brand, Rimeshard Volley, Brine Veil,

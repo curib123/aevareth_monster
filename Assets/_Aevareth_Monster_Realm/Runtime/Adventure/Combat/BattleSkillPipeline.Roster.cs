@@ -9,6 +9,7 @@ namespace Aevareth.Adventure
         // A method, not a field: static field initializers in different partial files have no defined order.
         private static string[] RosterIds() => new string[]
         {
+            "fire-cinder-brand",
         };
     }
 }

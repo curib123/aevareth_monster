@@ -219,6 +219,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: d316bbf45240f78479bb05ea9090467f, type: 3}
   - Id: rune_poison-venom-rupture
     Sprite: {fileID: 21300000, guid: 8b23de509f1d2e2478ce0a0d5a992782, type: 3}
+  - Id: rune_fire-cinder-brand
+    Sprite: {fileID: 21300000, guid: 2fa791ffddff99d4f93720a5e961ed3b, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

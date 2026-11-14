@@ -32,6 +32,7 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
+  - fire-cinder-brand
   Front: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   Back: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   EvolutionFront:

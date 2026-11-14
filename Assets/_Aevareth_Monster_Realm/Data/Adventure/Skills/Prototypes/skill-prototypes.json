@@ -592,7 +592,7 @@
    "name": "Cinder Brand",
    "element": "Fire",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 90,
    "uses": 20,
@@ -624,7 +624,7 @@
    "animation": "Flicks a branding ember that sticks to the target and smoulders in a slow glow. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: roar, ember crackle and pop.",
-   "placeholder": "Developer placeholder only: the shared Fire ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill fire-cinder-brand (Ranged, Fire, unlock level 15) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and five composed cues. Production drops the lab Burn (owner decision); this record keeps it for lab combos. The lab milestone above is unchanged."
   },
   {
    "id": "proto-fire-flarecaster-salvo",

@@ -1262,6 +1262,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "fire-cinder-brand",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinder-brand-charge.wav",
+     "beats": [
+      {
+       "name": "Branding ember kindles begins",
+       "normalized": 0.02,
+       "seconds": 0.04
+      },
+      {
+       "name": "Branding ember kindles peaks",
+       "normalized": 0.23,
+       "seconds": 0.46
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinder-brand-release.wav",
+     "beats": [
+      {
+       "name": "Ember brand flight",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinder-brand-impact.wav",
+     "beats": [
+      {
+       "name": "Brand sticks and smoulders",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinder-brand-block.wav",
+     "beats": [
+      {
+       "name": "shield catches cinder brand",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinder-brand-recovery.wav",
+     "beats": [
+      {
+       "name": "Smoulder cools to ash",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

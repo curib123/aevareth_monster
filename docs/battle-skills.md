@@ -793,3 +793,23 @@ out of `BattleSkills`, every learnset and every save until their art is supplied
 after which they are appended after the fourteen skills above. Production needs art only; see `docs/skill-production-pipeline.md`.
 Production Cinder Brand ships without the lab's Burn (owner decision). Six condition-applying skills stay blocked until the
 battle HUD has a condition indicator.
+
+## Cinder Brand (Fire, Ranged), 2026-11-14
+
+`fire-cinder-brand` is the fifteenth production skill and the first produced through the code-ready pipeline
+(`docs/skill-production-pipeline.md`), with no skill-specific code. It is a plain Fire ranged hit: 90% offence, one gameplay
+hit, twenty uses. Production drops the lab's Burn by owner decision; the lab record `proto-fire-cinder-brand` keeps it
+and is now marked `Tested`. It is appended to the shared pool on all 80 monster definitions after Venom Rupture, so it is
+learned at level 70 (learn levels follow the progression slot, index x 5; its definition's level-15 milestone is not the
+learn level); no existing unlock or starter moves. It is the first Fire skill in the catalog.
+
+The caster stays at its anchor and flicks its wrist (a short lean) while a branding ember kindles into a triangular fire
+sigil inside a ring of sparks. The sigil flies right on a short flame trail, stamps onto the target's contact area with a
+burst of embers, smoulders with two smoke wisps and cools to drifting ash. Cast duration is 2.0 seconds; normalized release,
+contact and recovery markers are 0.30, 0.60 and 0.82. Contact particles, the target reaction and the restrained camera
+accent use the shared reduced-motion, reduced-flash and cancellation behaviour.
+
+The 16-frame atlas and the rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/cinder-brand` (provenance in `generation.json`), prepared by `tools/artwork/pipeline-skill.py`.
+The five cues (charge, release, impact, block, recovery) are composed by `tools/audio/anime_sfx/pipeline.py` with the new
+Fire material (heated thump, crackle tail) and re-rendered against the saved prefab.
