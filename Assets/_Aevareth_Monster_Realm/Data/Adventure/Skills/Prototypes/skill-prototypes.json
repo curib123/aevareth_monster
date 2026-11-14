@@ -241,7 +241,7 @@
    "name": "Featherfan Flurry",
    "element": "Air",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 120,
    "uses": 20,
@@ -270,7 +270,7 @@
    "disrupt": 0,
    "combos": "Multi-hit: each hit checks shields separately; the cast is still one qualifying hit.",
    "counterplay": "A large shield absorbs several small hits.",
-   "animation": "Four razor feathers fan out from a single wingbeat and strike the target in a quick left-to-right sweep. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 4 readable contact beats, one per confirmed gameplay hit.",
+   "animation": "Sequence (~2.0 s). Anticipation: the caster hops up and spreads its arms or wings, feathers lifting. Release: one hard wingbeat spins off four razor feathers in a fan. Flight: each feather curves outward, then bends back inward on a boomerang arc. Contact: they strike left to right about 0.1 s apart, one per confirmed gameplay hit. Signature: the curving, returning arcs. Finish: the feathers unspin into one curling wind ribbon that drifts away. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 4 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: wind whoosh and feather rustle.",
    "placeholder": "Developer placeholder only: the shared Air ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
