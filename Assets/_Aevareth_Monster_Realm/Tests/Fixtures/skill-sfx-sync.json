@@ -3497,6 +3497,86 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "air-gale-talon-volley",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-gale-talon-volley-charge.wav",
+     "beats": [
+      {
+       "name": "Talons of wind form begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Talons of wind form peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-gale-talon-volley-release.wav",
+     "beats": [
+      {
+       "name": "Four feathers fly",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-gale-talon-volley-impact.wav",
+     "beats": [
+      {
+       "name": "Feathers strike in turn",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Feathers strike in turn hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "Feathers strike in turn hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
+      },
+      {
+       "name": "Feathers strike in turn hit 4",
+       "normalized": 0.72,
+       "seconds": 0.329
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-gale-talon-volley-block.wav",
+     "beats": [
+      {
+       "name": "shield catches gale talon volley",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-gale-talon-volley-recovery.wav",
+     "beats": [
+      {
+       "name": "Wind unspins",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

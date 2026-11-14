@@ -42,6 +42,7 @@ namespace Aevareth.Adventure
             "poison-miasma-bloom",
             "psychic-mindquake-dome",
             "grass-rootfist-barrage",
+            "air-gale-talon-volley",
         };
     }
 }

@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 6060917da3f827e4e9fcf78c84546eb8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 788974944047934887
+    second: gale-talon-volley-atlas_0
+  - first:
+      213: -2449851532340785456
+    second: gale-talon-volley-atlas_1
+  - first:
+      213: 676448304186237919
+    second: gale-talon-volley-atlas_2
+  - first:
+      213: -7904587817145465969
+    second: gale-talon-volley-atlas_3
+  - first:
+      213: 7244689046520905690
+    second: gale-talon-volley-atlas_4
+  - first:
+      213: -2524918428078527244
+    second: gale-talon-volley-atlas_5
+  - first:
+      213: 5569155466397559133
+    second: gale-talon-volley-atlas_6
+  - first:
+      213: 4847295358320739646
+    second: gale-talon-volley-atlas_7
+  - first:
+      213: 7624688849538861309
+    second: gale-talon-volley-atlas_8
+  - first:
+      213: 6489056445769652579
+    second: gale-talon-volley-atlas_9
+  - first:
+      213: -6773740096476079362
+    second: gale-talon-volley-atlas_10
+  - first:
+      213: -2392889395435901731
+    second: gale-talon-volley-atlas_11
+  - first:
+      213: -5874206146085436686
+    second: gale-talon-volley-atlas_12
+  - first:
+      213: -562164890097281931
+    second: gale-talon-volley-atlas_13
+  - first:
+      213: -2240404493230167045
+    second: gale-talon-volley-atlas_14
+  - first:
+      213: 9179156749818184249
+    second: gale-talon-volley-atlas_15
+  - first:
+      213: -1737070131419085005
+    second: gale-talon-volley-atlas_16
+  - first:
+      213: -7924378095174219344
+    second: gale-talon-volley-atlas_17
+  - first:
+      213: 7338728634160800354
+    second: gale-talon-volley-atlas_18
+  - first:
+      213: -4215567000179482537
+    second: gale-talon-volley-atlas_19
+  - first:
+      213: -9088505965328148007
+    second: gale-talon-volley-atlas_20
+  - first:
+      213: -3527823223342129213
+    second: gale-talon-volley-atlas_21
+  - first:
+      213: -4013536366774388819
+    second: gale-talon-volley-atlas_22
+  - first:
+      213: 1602458125056501747
+    second: gale-talon-volley-atlas_23
+  - first:
+      213: 7601874599442524209
+    second: gale-talon-volley-atlas_24
+  - first:
+      213: -5324147095356626902
+    second: gale-talon-volley-atlas_25
+  - first:
+      213: -5440986523371536802
+    second: gale-talon-volley-atlas_26
+  - first:
+      213: 3328470441073748892
+    second: gale-talon-volley-atlas_27
+  - first:
+      213: -4039690677778531498
+    second: gale-talon-volley-atlas_28
+  - first:
+      213: 1660379912105224913
+    second: gale-talon-volley-atlas_29
+  - first:
+      213: -813029477722348850
+    second: gale-talon-volley-atlas_30
+  - first:
+      213: 2078801856693948704
+    second: gale-talon-volley-atlas_31
+  - first:
+      213: 8604455848961981731
+    second: gale-talon-volley-atlas_32
+  - first:
+      213: 9054205511388589316
+    second: gale-talon-volley-atlas_33
+  - first:
+      213: 2196132511026828137
+    second: gale-talon-volley-atlas_34
+  - first:
+      213: -3316952407895038071
+    second: gale-talon-volley-atlas_35
+  - first:
+      213: -4027349473024924323
+    second: gale-talon-volley-atlas_36
+  - first:
+      213: 2548422698295570332
+    second: gale-talon-volley-atlas_37
+  - first:
+      213: -9119925963005510721
+    second: gale-talon-volley-atlas_38
+  - first:
+      213: -247826221562820598
+    second: gale-talon-volley-atlas_39
+  - first:
+      213: 3427846621180996678
+    second: gale-talon-volley-atlas_40
+  - first:
+      213: -3379166430284094931
+    second: gale-talon-volley-atlas_41
+  - first:
+      213: -6266515757480113933
+    second: gale-talon-volley-atlas_42
+  - first:
+      213: -191766238531932015
+    second: gale-talon-volley-atlas_43
+  - first:
+      213: 932384944512360105
+    second: gale-talon-volley-atlas_44
+  - first:
+      213: 9071221628458862252
+    second: gale-talon-volley-atlas_45
+  - first:
+      213: 5869493030353444860
+    second: gale-talon-volley-atlas_46
+  - first:
+      213: -6512056140482158878
+    second: gale-talon-volley-atlas_47
+  - first:
+      213: -982172512205067397
+    second: gale-talon-volley-atlas_48
+  - first:
+      213: 8012081204931846560
+    second: gale-talon-volley-atlas_49
+  - first:
+      213: -8150118496201028971
+    second: gale-talon-volley-atlas_50
+  - first:
+      213: -1784926307243419481
+    second: gale-talon-volley-atlas_51
+  - first:
+      213: 4559276901013369383
+    second: gale-talon-volley-atlas_52
+  - first:
+      213: 4052892998277540894
+    second: gale-talon-volley-atlas_53
+  - first:
+      213: -7044424684253080444
+    second: gale-talon-volley-atlas_54
+  - first:
+      213: 517295145153869093
+    second: gale-talon-volley-atlas_55
+  - first:
+      213: -4235407594039820362
+    second: gale-talon-volley-atlas_56
+  - first:
+      213: -913855110163004937
+    second: gale-talon-volley-atlas_57
+  - first:
+      213: 6773698981927751991
+    second: gale-talon-volley-atlas_58
+  - first:
+      213: -4026189025697960314
+    second: gale-talon-volley-atlas_59
+  - first:
+      213: -2210738220824716394
+    second: gale-talon-volley-atlas_60
+  - first:
+      213: 4042999199171937768
+    second: gale-talon-volley-atlas_61
+  - first:
+      213: -3044094023931896285
+    second: gale-talon-volley-atlas_62
+  - first:
+      213: -7213111729391921164
+    second: gale-talon-volley-atlas_63
+  - first:
+      213: -6375935667454822796
+    second: gale-talon-volley-atlas_64
+  - first:
+      213: -6347480982131769171
+    second: gale-talon-volley-atlas_65
+  - first:
+      213: 2639287287384687769
+    second: gale-talon-volley-atlas_66
+  - first:
+      213: -4235695802687376957
+    second: gale-talon-volley-atlas_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gale-talon-volley-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a93c3857e99cfd1439c4692e00cea06b
+      internalID: 1795796867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7035f8d69f92eb458ed2bc4e618e398
+      internalID: 574919614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2276ae7d50056c341b9e30edf579cf43
+      internalID: 30622917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c98b11a68aba9d4cbeac4b513b5713f
+      internalID: 1489251102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d0f91dd05afbea4998361f12d91d9cd
+      internalID: 857119970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d55c4c4ea07cc147b264e0de4d98a83
+      internalID: -394745360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d53836b821588244bd2dec23109c80e
+      internalID: 941218382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d00e24a5b61fa054894cf35c0b438076
+      internalID: 2009630570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8c14ef8dd84ce43bc3cd7fe50f0b66
+      internalID: -1535572145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0570d10421a95a64ca30c96e90ca764f
+      internalID: -820637385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 307c2fb0e1eeb20429e2e6f41a471c67
+      internalID: -174564054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3db29a5e7b7aa834183a1ab0a26fdf12
+      internalID: 1399011239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca0d717cf4476e45b07416d86e24d40
+      internalID: -471208619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e270a6f66c7884b4c902deb852040765
+      internalID: -989275015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08a96bc46f48804e9edf8cb826c9732
+      internalID: -391017588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gale-talon-volley-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba96ee32f50d88f43b25894f5a5097f5
+      internalID: -1046346750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 65f1c089a890fea4fa762bce4db16bb3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gale-talon-volley-00: 1795796867
+      gale-talon-volley-01: 574919614
+      gale-talon-volley-02: 30622917
+      gale-talon-volley-03: 1489251102
+      gale-talon-volley-04: 857119970
+      gale-talon-volley-05: -394745360
+      gale-talon-volley-06: 941218382
+      gale-talon-volley-07: 2009630570
+      gale-talon-volley-08: -1535572145
+      gale-talon-volley-09: -820637385
+      gale-talon-volley-10: -174564054
+      gale-talon-volley-11: 1399011239
+      gale-talon-volley-12: -471208619
+      gale-talon-volley-13: -989275015
+      gale-talon-volley-14: -391017588
+      gale-talon-volley-15: -1046346750
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

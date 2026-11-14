@@ -285,6 +285,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 68f5e1d6bd04a4349a76ddfc99bb6911, type: 3}
   - Id: rune_grass-rootfist-barrage
     Sprite: {fileID: 21300000, guid: 1a98f49eca7618040939f0b80b91a1ac, type: 3}
+  - Id: rune_air-gale-talon-volley
+    Sprite: {fileID: 21300000, guid: 1df19906d6c71b9498042644d2584a92, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

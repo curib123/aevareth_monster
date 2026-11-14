@@ -1218,3 +1218,13 @@ monsters learn it right after their opening moves.
 Readability note: the bark-brown strikes are low-contrast on leafy Land targets, like Quakeroot Ring.
 Cast duration is 2.4 s with release, contact and recovery markers 0.26, 0.56 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/rootfist-barrage` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Gale Talon Volley (Air, Ranged Multi-Hit), 2026-11-14
+
+`air-gale-talon-volley` is the forty-eighth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the second Multi-Hit delivery: 140% offence, 15 uses, 4 gameplay hits. Its power is split across the hits with one critical roll, resolved together at the contact marker as one turn that spends one use; the drawn strikes play out right after it.
+The caster stays at its anchor as four talon-shaped wind blades form; they fly in a staggered line, strike the target one
+after another at rising height and unspin into wisps. By the elemental learnsets the eight Air monsters learn it right after
+their opening moves.
+Readability note: the pale cyan wind cuts are small and soft against bright meadow arenas.
+Cast duration is 2.2 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/gale-talon-volley` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

@@ -2597,7 +2597,7 @@
    "name": "Gale Talon Volley",
    "element": "Air",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 140,
    "uses": 15,
@@ -2630,7 +2630,7 @@
    "animation": "Sequence (~2.2 s). Anticipation: the caster hops and four talon-shaped wind blades form beside it. Release: the blades launch one at a time on slightly different arcs toward the target. Contact: each blade strikes the target in turn, 0.12 s apart, at rising height. Signature: a rising four-blade rhythm. Finish: the wind unspins into drifting feathers. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Multi-Hit: 4 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: whistles, slices and thin wind snaps.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill air-gale-talon-volley (Ranged Multi-Hit, Air) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-ice-hailstep-volley",
