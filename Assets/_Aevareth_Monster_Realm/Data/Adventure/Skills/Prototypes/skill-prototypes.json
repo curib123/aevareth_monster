@@ -1411,7 +1411,7 @@
    "name": "Sunpierce Ray",
    "element": "Light",
    "category": "Ranged",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 115,
    "uses": 20,
@@ -1440,7 +1440,7 @@
    "disrupt": 0,
    "combos": "Cuts through high-defence opponents.",
    "counterplay": "Shields still absorb it.",
-   "animation": "Light gathers to a single point and fires as a focused ray that pins through armor. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
+   "animation": "Sequence (~2.0 s). Anticipation: light gathers to a point in front of the caster as thin lensing rings tighten around it. Release: a hard flash-free pulse fires a needle-thin ray. Contact: the ray pins through the target's armour in a straight line and a small star flare opens at the contact point. Signature: tightening rings and a single thin line. Finish: the star flare folds into drifting motes of light. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: bright chime and swell.",
    "placeholder": "Developer placeholder only: the shared Light ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
