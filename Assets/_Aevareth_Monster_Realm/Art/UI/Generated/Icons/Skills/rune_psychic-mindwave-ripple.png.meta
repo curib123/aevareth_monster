@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: 99526d73ed62b98429bd0ed138cd909e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8179401020756763956
+    second: rune_psychic-mindwave-ripple_0
+  - first:
+      213: -9212128771036002172
+    second: rune_psychic-mindwave-ripple_1
+  - first:
+      213: -4522143148242773906
+    second: rune_psychic-mindwave-ripple_2
+  - first:
+      213: -3906904591665822368
+    second: rune_psychic-mindwave-ripple_3
+  - first:
+      213: 3120628513120170959
+    second: rune_psychic-mindwave-ripple_4
+  - first:
+      213: 8992161083783495659
+    second: rune_psychic-mindwave-ripple_5
+  - first:
+      213: -6506720954033463613
+    second: rune_psychic-mindwave-ripple_6
+  - first:
+      213: 5986668788836068965
+    second: rune_psychic-mindwave-ripple_7
+  - first:
+      213: -2978503935524931957
+    second: rune_psychic-mindwave-ripple_8
+  - first:
+      213: 2722286360540154543
+    second: rune_psychic-mindwave-ripple_9
+  - first:
+      213: -6182579779206834341
+    second: rune_psychic-mindwave-ripple_10
+  - first:
+      213: -9208566851799706591
+    second: rune_psychic-mindwave-ripple_11
+  - first:
+      213: -4571536226022341449
+    second: rune_psychic-mindwave-ripple_12
+  - first:
+      213: -8521914190548366220
+    second: rune_psychic-mindwave-ripple_13
+  - first:
+      213: -3841629013047546571
+    second: rune_psychic-mindwave-ripple_14
+  - first:
+      213: -8739285625347102960
+    second: rune_psychic-mindwave-ripple_15
+  - first:
+      213: 497582658662437322
+    second: rune_psychic-mindwave-ripple_16
+  - first:
+      213: -464697778953059129
+    second: rune_psychic-mindwave-ripple_17
+  - first:
+      213: 3064580982597986636
+    second: rune_psychic-mindwave-ripple_18
+  - first:
+      213: 3311784061692097111
+    second: rune_psychic-mindwave-ripple_19
+  - first:
+      213: -288736162879765813
+    second: rune_psychic-mindwave-ripple_20
+  - first:
+      213: -4250274106720623333
+    second: rune_psychic-mindwave-ripple_21
+  - first:
+      213: -4399840450500904275
+    second: rune_psychic-mindwave-ripple_22
+  - first:
+      213: -1674795126406393241
+    second: rune_psychic-mindwave-ripple_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_0
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 467
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca5352ab1eec7e80800000000000000
+      internalID: -8179401020756763956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_1
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 486
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4884e31d0b1f72080800000000000000
+      internalID: -9212128771036002172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_2
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 484
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68d58914ce1e31c0800000000000000
+      internalID: -4522143148242773906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 498
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0658a6a39f2e7c9c0800000000000000
+      internalID: -3906904591665822368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_4
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 464
+        width: 97
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3bb705913be4b20800000000000000
+      internalID: 3120628513120170959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 9
+        width: 484
+        height: 484
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befb10afcd29acc70800000000000000
+      internalID: 8992161083783495659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_6
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 479
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce9e3234cb73b5a0800000000000000
+      internalID: -6506720954033463613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_7
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 488
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56eed727b8be41350800000000000000
+      internalID: 5986668788836068965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 387
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86fee0937a3aa6d0800000000000000
+      internalID: -2978503935524931957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_9
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 360
+        width: 85
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa03e8850187c520800000000000000
+      internalID: 2722286360540154543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_10
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 373
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b571dd09270133aa0800000000000000
+      internalID: -6182579779206834341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_11
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 332
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1249a04cc39943080800000000000000
+      internalID: -9208566851799706591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_12
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 348
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4cb120604ae80c0800000000000000
+      internalID: -4571536226022341449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_13
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 178
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c010ad1341cb980800000000000000
+      internalID: -8521914190548366220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_14
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 13
+        width: 172
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d677634cacfaac0800000000000000
+      internalID: -3841629013047546571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_15
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 182
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0172286c602d7b680800000000000000
+      internalID: -8739285625347102960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_16
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 154
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac118ffaac4c7e600800000000000000
+      internalID: 497582658662437322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_17
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 143
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c4079505df0d89f0800000000000000
+      internalID: -464697778953059129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_18
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 116
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49ab25ba24978a20800000000000000
+      internalID: 3064580982597986636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_19
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75235f9be02d5fd20800000000000000
+      internalID: 3311784061692097111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_20
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 94
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc20eb95df33efbf0800000000000000
+      internalID: -288736162879765813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_21
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 26
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1560e6083ef305c0800000000000000
+      internalID: -4250274106720623333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_22
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 12
+        width: 37
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daabf7feb60a0f2c0800000000000000
+      internalID: -4399840450500904275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-mindwave-ripple_23
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 27
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762ddfab4bee1c8e0800000000000000
+      internalID: -1674795126406393241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_psychic-mindwave-ripple_0: -8179401020756763956
+      rune_psychic-mindwave-ripple_1: -9212128771036002172
+      rune_psychic-mindwave-ripple_10: -6182579779206834341
+      rune_psychic-mindwave-ripple_11: -9208566851799706591
+      rune_psychic-mindwave-ripple_12: -4571536226022341449
+      rune_psychic-mindwave-ripple_13: -8521914190548366220
+      rune_psychic-mindwave-ripple_14: -3841629013047546571
+      rune_psychic-mindwave-ripple_15: -8739285625347102960
+      rune_psychic-mindwave-ripple_16: 497582658662437322
+      rune_psychic-mindwave-ripple_17: -464697778953059129
+      rune_psychic-mindwave-ripple_18: 3064580982597986636
+      rune_psychic-mindwave-ripple_19: 3311784061692097111
+      rune_psychic-mindwave-ripple_2: -4522143148242773906
+      rune_psychic-mindwave-ripple_20: -288736162879765813
+      rune_psychic-mindwave-ripple_21: -4250274106720623333
+      rune_psychic-mindwave-ripple_22: -4399840450500904275
+      rune_psychic-mindwave-ripple_23: -1674795126406393241
+      rune_psychic-mindwave-ripple_3: -3906904591665822368
+      rune_psychic-mindwave-ripple_4: 3120628513120170959
+      rune_psychic-mindwave-ripple_5: 8992161083783495659
+      rune_psychic-mindwave-ripple_6: -6506720954033463613
+      rune_psychic-mindwave-ripple_7: 5986668788836068965
+      rune_psychic-mindwave-ripple_8: -2978503935524931957
+      rune_psychic-mindwave-ripple_9: 2722286360540154543
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

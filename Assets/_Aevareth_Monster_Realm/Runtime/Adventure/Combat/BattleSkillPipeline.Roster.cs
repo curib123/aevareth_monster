@@ -24,6 +24,7 @@ namespace Aevareth.Adventure
             "water-riptide-lance",
             "grass-thornspire-barrage",
             "dark-wraithstep-slash",
+            "psychic-mindwave-ripple",
         };
     }
 }

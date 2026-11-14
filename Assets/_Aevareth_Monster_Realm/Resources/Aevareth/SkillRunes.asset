@@ -42,6 +42,7 @@ MonoBehaviour:
   - water-riptide-lance
   - grass-thornspire-barrage
   - dark-wraithstep-slash
+  - psychic-mindwave-ripple
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -72,3 +73,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f20a20480599ab94e866ad7fe4107bbb, type: 3}
   - {fileID: 21300000, guid: d38154a26a8054b4dafec9880c6d8970, type: 3}
   - {fileID: 21300000, guid: 5086e429df6b1e6498aeb6857dc26657, type: 3}
+  - {fileID: 21300000, guid: 99526d73ed62b98429bd0ed138cd909e, type: 3}

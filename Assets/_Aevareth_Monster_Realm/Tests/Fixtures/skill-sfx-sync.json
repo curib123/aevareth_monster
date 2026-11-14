@@ -2307,6 +2307,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "psychic-mindwave-ripple",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindwave-ripple-charge.wav",
+     "beats": [
+      {
+       "name": "Brow ring forms begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Brow ring forms peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindwave-ripple-release.wav",
+     "beats": [
+      {
+       "name": "Concentric thought rings",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindwave-ripple-impact.wav",
+     "beats": [
+      {
+       "name": "Ring strikes",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Ring strikes hit 2",
+       "normalized": 0.64,
+       "seconds": 0.153
+      },
+      {
+       "name": "Ring strikes hit 3",
+       "normalized": 0.68,
+       "seconds": 0.241
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindwave-ripple-block.wav",
+     "beats": [
+      {
+       "name": "shield catches mindwave ripple",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindwave-ripple-recovery.wav",
+     "beats": [
+      {
+       "name": "Distortion smooths",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

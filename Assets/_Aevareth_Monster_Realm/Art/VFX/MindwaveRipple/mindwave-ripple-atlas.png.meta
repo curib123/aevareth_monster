@@ -1,0 +1,651 @@
+fileFormatVersion: 2
+guid: ca5ae4c3403654e44801b8bd8aa26119
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1402755091997545217
+    second: mindwave-ripple-atlas_0
+  - first:
+      213: -2958094656696546911
+    second: mindwave-ripple-atlas_1
+  - first:
+      213: -4492912839274006972
+    second: mindwave-ripple-atlas_2
+  - first:
+      213: -5452439549679446986
+    second: mindwave-ripple-atlas_3
+  - first:
+      213: -2274677075546626337
+    second: mindwave-ripple-atlas_4
+  - first:
+      213: -4953326723978756170
+    second: mindwave-ripple-atlas_5
+  - first:
+      213: -4790206894046354400
+    second: mindwave-ripple-atlas_6
+  - first:
+      213: 7915926856430892669
+    second: mindwave-ripple-atlas_7
+  - first:
+      213: -5740393536082867723
+    second: mindwave-ripple-atlas_8
+  - first:
+      213: 3052598966663417160
+    second: mindwave-ripple-atlas_9
+  - first:
+      213: -2228131346191727286
+    second: mindwave-ripple-atlas_10
+  - first:
+      213: 2863971170796911655
+    second: mindwave-ripple-atlas_11
+  - first:
+      213: 6407387769193051456
+    second: mindwave-ripple-atlas_12
+  - first:
+      213: 2746555826048186166
+    second: mindwave-ripple-atlas_13
+  - first:
+      213: 5851134186237644451
+    second: mindwave-ripple-atlas_14
+  - first:
+      213: 3908813453569319907
+    second: mindwave-ripple-atlas_15
+  - first:
+      213: -8320273947896052720
+    second: mindwave-ripple-atlas_16
+  - first:
+      213: 8728633001265498675
+    second: mindwave-ripple-atlas_17
+  - first:
+      213: -4168367957391503498
+    second: mindwave-ripple-atlas_18
+  - first:
+      213: -8904374272592512186
+    second: mindwave-ripple-atlas_19
+  - first:
+      213: -2875720249818259125
+    second: mindwave-ripple-atlas_20
+  - first:
+      213: 3313434948911710562
+    second: mindwave-ripple-atlas_21
+  - first:
+      213: 4845463071207392260
+    second: mindwave-ripple-atlas_22
+  - first:
+      213: -9213847235483452381
+    second: mindwave-ripple-atlas_23
+  - first:
+      213: 7392163868457812963
+    second: mindwave-ripple-atlas_24
+  - first:
+      213: -7202483237108808663
+    second: mindwave-ripple-atlas_25
+  - first:
+      213: -2194328589692392146
+    second: mindwave-ripple-atlas_26
+  - first:
+      213: 4058580825407463721
+    second: mindwave-ripple-atlas_27
+  - first:
+      213: 6771311508751763598
+    second: mindwave-ripple-atlas_28
+  - first:
+      213: 6420718554351217186
+    second: mindwave-ripple-atlas_29
+  - first:
+      213: -3065401112914019165
+    second: mindwave-ripple-atlas_30
+  - first:
+      213: -1877550334827104881
+    second: mindwave-ripple-atlas_31
+  - first:
+      213: -2223378304878310295
+    second: mindwave-ripple-atlas_32
+  - first:
+      213: -2934840651012041184
+    second: mindwave-ripple-atlas_33
+  - first:
+      213: 8259189069067707246
+    second: mindwave-ripple-atlas_34
+  - first:
+      213: -8731328561375301077
+    second: mindwave-ripple-atlas_35
+  - first:
+      213: 4380835143438171784
+    second: mindwave-ripple-atlas_36
+  - first:
+      213: 1062531076074142492
+    second: mindwave-ripple-atlas_37
+  - first:
+      213: 7168841817238807157
+    second: mindwave-ripple-atlas_38
+  - first:
+      213: -7430358798545085569
+    second: mindwave-ripple-atlas_39
+  - first:
+      213: 803951573648080571
+    second: mindwave-ripple-atlas_40
+  - first:
+      213: -2592080081046445186
+    second: mindwave-ripple-atlas_41
+  - first:
+      213: -3353281893595010822
+    second: mindwave-ripple-atlas_42
+  - first:
+      213: 3302496091460635921
+    second: mindwave-ripple-atlas_43
+  - first:
+      213: 8156140445199770315
+    second: mindwave-ripple-atlas_44
+  - first:
+      213: 5629579544750418846
+    second: mindwave-ripple-atlas_45
+  - first:
+      213: -1249724080949936423
+    second: mindwave-ripple-atlas_46
+  - first:
+      213: 1348651951553124801
+    second: mindwave-ripple-atlas_47
+  - first:
+      213: -4731603666032048243
+    second: mindwave-ripple-atlas_48
+  - first:
+      213: 8725468070952727237
+    second: mindwave-ripple-atlas_49
+  - first:
+      213: -863082872451340702
+    second: mindwave-ripple-atlas_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mindwave-ripple-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 896968507f33f1f48ab8608b18fd3bd4
+      internalID: -1463410130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08b72debc1d95f43976fe337524992a
+      internalID: -35727723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b81a804786a23c49bd2d83099210a16
+      internalID: -1407558786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa38941afba76954292f693a345371d8
+      internalID: -1570895188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2513339e266ae5847ba51b66733cbcc3
+      internalID: 422448164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14ae100d58766284e8ec4524955368f6
+      internalID: 567169463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99d3bc3467b8f7148bb25f38e2d0491b
+      internalID: 1969343309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68fd61a76bab7ab46ab6f8936b8129c5
+      internalID: 1005286160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 587aca2cf6df34f43b91684a8cd82521
+      internalID: -1961352983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6a2b4be618546d4f960de3b097f5e71
+      internalID: 1844507020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a14f6652259cf04f91ab7b38bcdf4b1
+      internalID: -2000943879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e91e05b593c1d484fba4e676c1f3b78d
+      internalID: 1643316352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf94a2399b8047640890a7f3f57f2219
+      internalID: -47545886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6983ff96263d4084c96a432ab430e91d
+      internalID: -936142757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa6f3f77a6758054fb8e8a1978049f32
+      internalID: -1367272788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindwave-ripple-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be7b15a5be79421408b683fe978c3911
+      internalID: 491545565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cf84e54a4fd366d4da2c0e7216f75add
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mindwave-ripple-00: -1463410130
+      mindwave-ripple-01: -35727723
+      mindwave-ripple-02: -1407558786
+      mindwave-ripple-03: -1570895188
+      mindwave-ripple-04: 422448164
+      mindwave-ripple-05: 567169463
+      mindwave-ripple-06: 1969343309
+      mindwave-ripple-07: 1005286160
+      mindwave-ripple-08: -1961352983
+      mindwave-ripple-09: 1844507020
+      mindwave-ripple-10: -2000943879
+      mindwave-ripple-11: 1643316352
+      mindwave-ripple-12: -47545886
+      mindwave-ripple-13: -936142757
+      mindwave-ripple-14: -1367272788
+      mindwave-ripple-15: 491545565
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
