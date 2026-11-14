@@ -1228,3 +1228,13 @@ their opening moves.
 Readability note: the pale cyan wind cuts are small and soft against bright meadow arenas.
 Cast duration is 2.2 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/gale-talon-volley` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Voltpunch Chain (Electric, Direct Multi-Hit), 2026-11-14
+
+`electric-voltpunch-chain` is the forty-ninth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the third Multi-Hit delivery: 165% offence, 12 uses, 3 gameplay hits, with 10 extra points of critical chance. Its power is split across the hits with one critical roll, resolved together at the contact marker as one turn that spends one use; the drawn strikes play out right after it.
+The caster crackles with current, zigzags to the target in strobing steps, lands three punches whose sparks chain from
+each impact to the next, and returns to its exact anchor as the sparks bleed off. By the elemental learnsets the eight
+Electric monsters learn it right after their opening moves.
+Its first generated atlas carried a grey storm-cloud wash and was regenerated with one extra line in the brief (recorded in its generation.json).
+Cast duration is 2.1 s with release, contact and recovery markers 0.26, 0.56 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/voltpunch-chain` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

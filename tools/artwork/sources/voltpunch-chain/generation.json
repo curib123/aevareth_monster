@@ -1,0 +1,16 @@
+{
+  "skill": "Voltpunch Chain",
+  "production_id": "electric-voltpunch-chain",
+  "generator": "Codex CLI 0.167.0 (codex exec), built-in image_gen tool with transparent background, 2026-11-14",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": [
+    "atlas-source.png (original generated pixels)",
+    "rune-source.png (original generated pixels)"
+  ],
+  "preparation": "python tools/artwork/pipeline-skill.py electric-voltpunch-chain",
+  "regeneration": "The first atlas carried a semi-transparent grey storm-cloud wash behind rows 1-3 (faint-alpha ratio 0.124, over the 0.12 limit) and was rejected. The atlas was generated again from atlas-brief.txt with one line appended: 'Critical: the background must be 100% transparent alpha. Do not paint any storm cloud, smoke, mist, sky or grey wash behind the effects; only the lightning effects themselves carry pixels.'"
+}

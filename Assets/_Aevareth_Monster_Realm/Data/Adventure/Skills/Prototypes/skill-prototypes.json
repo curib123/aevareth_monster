@@ -2397,7 +2397,7 @@
    "name": "Voltpunch Chain",
    "element": "Electric",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 165,
    "uses": 12,
@@ -2430,7 +2430,7 @@
    "animation": "Sequence (~2.1 s). Anticipation: the caster crackles with current and its fists glow white. Travel: it zigzags toward the target in strobing steps. Contact: three punches land in a chain, a spark jumping from each hit to the next. Signature: the chained sparks between punches. Finish: residual sparks bleed off as the caster returns to its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: zaps, thumps and a tight spark relay.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill electric-voltpunch-chain (Direct Multi-Hit, Electric) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-fire-emberfist-flurry",

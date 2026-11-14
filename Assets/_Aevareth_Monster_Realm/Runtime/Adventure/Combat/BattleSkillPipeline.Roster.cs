@@ -43,6 +43,7 @@ namespace Aevareth.Adventure
             "psychic-mindquake-dome",
             "grass-rootfist-barrage",
             "air-gale-talon-volley",
+            "electric-voltpunch-chain",
         };
     }
 }

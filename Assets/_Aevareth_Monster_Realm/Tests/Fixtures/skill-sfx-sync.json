@@ -3577,6 +3577,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "electric-voltpunch-chain",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltpunch-chain-charge.wav",
+     "beats": [
+      {
+       "name": "Fists crackle begins",
+       "normalized": 0.03,
+       "seconds": 0.063
+      },
+      {
+       "name": "Fists crackle peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4252
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltpunch-chain-release.wav",
+     "beats": [
+      {
+       "name": "Zigzag strobe approach",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltpunch-chain-impact.wav",
+     "beats": [
+      {
+       "name": "Three chained punches",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Three chained punches hit 2",
+       "normalized": 0.595,
+       "seconds": 0.1385
+      },
+      {
+       "name": "Three chained punches hit 3",
+       "normalized": 0.63,
+       "seconds": 0.212
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltpunch-chain-block.wav",
+     "beats": [
+      {
+       "name": "shield catches voltpunch chain",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltpunch-chain-recovery.wav",
+     "beats": [
+      {
+       "name": "Sparks bleed off",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

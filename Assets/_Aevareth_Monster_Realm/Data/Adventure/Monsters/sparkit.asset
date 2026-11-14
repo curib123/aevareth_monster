@@ -27,6 +27,7 @@ MonoBehaviour:
   - electric-tidecall-arc
   - electric-voltstride-knee
   - electric-stormveil-surge
+  - electric-voltpunch-chain
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - poison-venom-rupture
   - fire-cinder-brand
   - ice-glacier-needle
-  - light-sunpierce-ray
   Front: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   Back: {fileID: -2690792559708188323, guid: ee296c677b5c6e746b31debf5c60daac, type: 3}
   EvolutionFront:

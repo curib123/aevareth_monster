@@ -1,0 +1,700 @@
+fileFormatVersion: 2
+guid: af40631917ed79e4c9932881d8feaab3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2079885144392314563
+    second: voltpunch-chain-atlas_0
+  - first:
+      213: -875697995824519246
+    second: voltpunch-chain-atlas_1
+  - first:
+      213: -4493332799147738679
+    second: voltpunch-chain-atlas_2
+  - first:
+      213: -275625615253585995
+    second: voltpunch-chain-atlas_3
+  - first:
+      213: -7124522454494834458
+    second: voltpunch-chain-atlas_4
+  - first:
+      213: -7565764104331618305
+    second: voltpunch-chain-atlas_5
+  - first:
+      213: 5267085092214804408
+    second: voltpunch-chain-atlas_6
+  - first:
+      213: 2734090529433005856
+    second: voltpunch-chain-atlas_7
+  - first:
+      213: 4162307878191888524
+    second: voltpunch-chain-atlas_8
+  - first:
+      213: 4125713040028525422
+    second: voltpunch-chain-atlas_9
+  - first:
+      213: 8443402195979086441
+    second: voltpunch-chain-atlas_10
+  - first:
+      213: -3002931751999376790
+    second: voltpunch-chain-atlas_11
+  - first:
+      213: -7101473920346169498
+    second: voltpunch-chain-atlas_12
+  - first:
+      213: -6352705952364356665
+    second: voltpunch-chain-atlas_13
+  - first:
+      213: 606713490897987724
+    second: voltpunch-chain-atlas_14
+  - first:
+      213: 9136147626499734178
+    second: voltpunch-chain-atlas_15
+  - first:
+      213: 7441211880588100628
+    second: voltpunch-chain-atlas_16
+  - first:
+      213: 8229637635161542026
+    second: voltpunch-chain-atlas_17
+  - first:
+      213: -1972004092719477718
+    second: voltpunch-chain-atlas_18
+  - first:
+      213: 3226074368768658572
+    second: voltpunch-chain-atlas_19
+  - first:
+      213: 940484333115369372
+    second: voltpunch-chain-atlas_20
+  - first:
+      213: 392748671270102255
+    second: voltpunch-chain-atlas_21
+  - first:
+      213: -4588285901487756190
+    second: voltpunch-chain-atlas_22
+  - first:
+      213: 1241930051584865807
+    second: voltpunch-chain-atlas_23
+  - first:
+      213: 8859976899813868202
+    second: voltpunch-chain-atlas_24
+  - first:
+      213: -6193214263819634325
+    second: voltpunch-chain-atlas_25
+  - first:
+      213: -7901528141733478533
+    second: voltpunch-chain-atlas_26
+  - first:
+      213: -1040949244387911326
+    second: voltpunch-chain-atlas_27
+  - first:
+      213: -5538807377970343964
+    second: voltpunch-chain-atlas_28
+  - first:
+      213: 3608199142749773798
+    second: voltpunch-chain-atlas_29
+  - first:
+      213: -3617990705165653432
+    second: voltpunch-chain-atlas_30
+  - first:
+      213: 9085279944003799986
+    second: voltpunch-chain-atlas_31
+  - first:
+      213: 7435248120557873443
+    second: voltpunch-chain-atlas_32
+  - first:
+      213: 6039922989843987488
+    second: voltpunch-chain-atlas_33
+  - first:
+      213: -2192612351799599270
+    second: voltpunch-chain-atlas_34
+  - first:
+      213: 2197614989749567064
+    second: voltpunch-chain-atlas_35
+  - first:
+      213: 7107403208563986077
+    second: voltpunch-chain-atlas_36
+  - first:
+      213: -2899713182563861496
+    second: voltpunch-chain-atlas_37
+  - first:
+      213: -5713232703367923873
+    second: voltpunch-chain-atlas_38
+  - first:
+      213: 7035321014464481221
+    second: voltpunch-chain-atlas_39
+  - first:
+      213: -3829548143634160164
+    second: voltpunch-chain-atlas_40
+  - first:
+      213: -6126461737913237591
+    second: voltpunch-chain-atlas_41
+  - first:
+      213: -7651281307371954742
+    second: voltpunch-chain-atlas_42
+  - first:
+      213: 5646056901487975316
+    second: voltpunch-chain-atlas_43
+  - first:
+      213: -8788484509468238893
+    second: voltpunch-chain-atlas_44
+  - first:
+      213: -3817130297529062155
+    second: voltpunch-chain-atlas_45
+  - first:
+      213: 7682425445827821233
+    second: voltpunch-chain-atlas_46
+  - first:
+      213: -1206620351725906176
+    second: voltpunch-chain-atlas_47
+  - first:
+      213: 5756909812951144658
+    second: voltpunch-chain-atlas_48
+  - first:
+      213: 8632664154134418475
+    second: voltpunch-chain-atlas_49
+  - first:
+      213: 3736684613377789007
+    second: voltpunch-chain-atlas_50
+  - first:
+      213: -1444980054446760327
+    second: voltpunch-chain-atlas_51
+  - first:
+      213: 8564358226501705432
+    second: voltpunch-chain-atlas_52
+  - first:
+      213: -4239589113603718599
+    second: voltpunch-chain-atlas_53
+  - first:
+      213: 6842324957790646317
+    second: voltpunch-chain-atlas_54
+  - first:
+      213: 5211059677440870934
+    second: voltpunch-chain-atlas_55
+  - first:
+      213: -5511117921701344346
+    second: voltpunch-chain-atlas_56
+  - first:
+      213: 3819014659511391900
+    second: voltpunch-chain-atlas_57
+  - first:
+      213: -4595374868861366125
+    second: voltpunch-chain-atlas_58
+  - first:
+      213: -3175941637464293073
+    second: voltpunch-chain-atlas_59
+  - first:
+      213: -3301903358321961271
+    second: voltpunch-chain-atlas_60
+  - first:
+      213: -1221577717760920915
+    second: voltpunch-chain-atlas_61
+  - first:
+      213: -420800935861070254
+    second: voltpunch-chain-atlas_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: voltpunch-chain-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ab4c4017966c0e4483938d7712c5743
+      internalID: -124218352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afd19266c57f2a844b8d6a97adc1e2af
+      internalID: -1820200992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b265d37b277ca46a36b87ce6cfea5b
+      internalID: -340039259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf165494a07002e4eb0acfd1db0aea5e
+      internalID: 999816013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 225c0b6e011f02745b5fcda1e9d8d558
+      internalID: 1423365173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35e5478e629c56046aec038a5b2700a2
+      internalID: 491435274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f7d42c5c63592240ae070f2df9f661c
+      internalID: 1025417737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e817296c88d9f847aa012f8e4d14f2f
+      internalID: -1518152111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4de6222abb35c948930d862666e513f
+      internalID: -270894785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d32308e7ff515f346a1365c45a2b68df
+      internalID: 1651987021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd77510f5d2f0c547923f146514a96fc
+      internalID: -6370364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2129ad6d3e3a0d34f8f4836b4e9051bd
+      internalID: 1656809686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0db75730acce05141841d73a78ce5764
+      internalID: 1582690800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8ac2e229668d54a9529904ab6718bf
+      internalID: 1965361771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 408ca6bd3169c474b96796889bbe7281
+      internalID: -195019047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: voltpunch-chain-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e014b1903796d8428addec3ac2cb6df
+      internalID: -1849938845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 75aadc2a24344c74d98bb8b33a0f88de
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      voltpunch-chain-00: -124218352
+      voltpunch-chain-01: -1820200992
+      voltpunch-chain-02: -340039259
+      voltpunch-chain-03: 999816013
+      voltpunch-chain-04: 1423365173
+      voltpunch-chain-05: 491435274
+      voltpunch-chain-06: 1025417737
+      voltpunch-chain-07: -1518152111
+      voltpunch-chain-08: -270894785
+      voltpunch-chain-09: 1651987021
+      voltpunch-chain-10: -6370364
+      voltpunch-chain-11: 1656809686
+      voltpunch-chain-12: 1582690800
+      voltpunch-chain-13: 1965361771
+      voltpunch-chain-14: -195019047
+      voltpunch-chain-15: -1849938845
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

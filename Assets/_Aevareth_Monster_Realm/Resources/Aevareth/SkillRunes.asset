@@ -61,6 +61,7 @@ MonoBehaviour:
   - psychic-mindquake-dome
   - grass-rootfist-barrage
   - air-gale-talon-volley
+  - electric-voltpunch-chain
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -110,3 +111,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 68f5e1d6bd04a4349a76ddfc99bb6911, type: 3}
   - {fileID: 21300000, guid: 1a98f49eca7618040939f0b80b91a1ac, type: 3}
   - {fileID: 21300000, guid: 1df19906d6c71b9498042644d2584a92, type: 3}
+  - {fileID: 21300000, guid: 1ab3b60bef8be29489ebf1381166b10c, type: 3}
