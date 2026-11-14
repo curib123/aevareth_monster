@@ -880,3 +880,15 @@ in their next free slot. Cast duration is 2.2 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Swiftwing Rush (Air, Direct), 2026-11-14
+
+`air-swiftwing-rush` is the nineteenth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 160% offence, 15 uses, 2 gameplay hits. It is Air's second skill and the first true multi-hit pipeline skill: its power is split across two gameplay hits with one critical roll, resolved as one turn that spends one use. The caster crouches as the air thins, sweeps low on speed streaks, rises into an aerial strike (lift kept separate from depth) that lands crossed wind blades on the target, and spirals back to its exact perch.
+By the elemental learnsets, the eight Air monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.0 s with release, contact and recovery markers 0.26, 0.56 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/swiftwing-rush` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

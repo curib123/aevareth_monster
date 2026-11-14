@@ -36,6 +36,7 @@ MonoBehaviour:
   - fire-cinder-brand
   - ice-glacier-needle
   - light-sunpierce-ray
+  - air-swiftwing-rush
   Front: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   Back: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   EvolutionFront:

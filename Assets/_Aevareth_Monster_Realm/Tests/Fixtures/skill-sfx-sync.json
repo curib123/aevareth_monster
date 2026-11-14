@@ -1522,6 +1522,76 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "air-swiftwing-rush",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-swiftwing-rush-charge.wav",
+     "beats": [
+      {
+       "name": "Air thins begins",
+       "normalized": 0.03,
+       "seconds": 0.06
+      },
+      {
+       "name": "Air thins peaks",
+       "normalized": 0.2025,
+       "seconds": 0.405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-swiftwing-rush-release.wav",
+     "beats": [
+      {
+       "name": "Low sweep afterimages",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-swiftwing-rush-impact.wav",
+     "beats": [
+      {
+       "name": "Rising strike",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Rising strike hit 2",
+       "normalized": 0.595,
+       "seconds": 0.135
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-swiftwing-rush-block.wav",
+     "beats": [
+      {
+       "name": "shield catches swiftwing rush",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-swiftwing-rush-recovery.wav",
+     "beats": [
+      {
+       "name": "Spiral return trails",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -36,6 +36,7 @@ MonoBehaviour:
   - fire-cinder-brand
   - ice-glacier-needle
   - water-tidal-hammerfin
+  - air-swiftwing-rush
   Front: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
   Back: {fileID: 21300000, guid: 1df03a6d8b5976b4bad92f2c24aa4d39, type: 3}
   EvolutionFront:

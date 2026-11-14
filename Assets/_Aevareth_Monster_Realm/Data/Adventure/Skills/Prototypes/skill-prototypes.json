@@ -280,7 +280,7 @@
    "name": "Swiftwing Rush",
    "element": "Air",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 160,
    "uses": 15,
@@ -312,7 +312,7 @@
    "animation": "Sequence (~2.0 s). Anticipation: the caster crouches low and the air thins. Pass one: a blurred low sweep leaves two fading afterimages. Pass two: a rising strike carries it into a short aerial arc, with vertical lift kept separate from depth. Recovery: a tumbling return spirals down to the exact perch. Signature: ghost afterimages that fade smoothly and never overlap the solid monster. Finish: two thin wind trails curl off the target. The two visual passes resolve as the skill's two gameplay hits only. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. 2 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: wind whoosh and feather rustle.",
-   "placeholder": "Developer placeholder only: the shared Air ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Promoted to the production skill air-swiftwing-rush (Direct, Air) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-air-vortex-snare",

@@ -36,6 +36,7 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - water-tidal-hammerfin
+  - air-swiftwing-rush
   Front: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   Back: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   EvolutionFront:

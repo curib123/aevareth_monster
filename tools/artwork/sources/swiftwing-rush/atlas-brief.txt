@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, DIRECT Air skill "SWIFTWING RUSH". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette pale sky cyan, white wind ribbons and silver edges; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Air thins": frame 1 a faint swirl of thin air ribbons around an open centre; frame 2 the ribbons tighten low to the ground; frame 3 pressure lines compress around the open centre; frame 4 crisp wind blades poised, leaning RIGHT.
+
+Row 2, frames 5-8 "Low sweep afterimages": two passes of motion: frames 5-6 a low horizontal sweep of silver-cyan speed streaks and two faint translucent afterimage outlines of motion (abstract streaks, not a creature) heading RIGHT; frames 7-8 a rising diagonal streak curving upward to the RIGHT.
+
+Row 3, frames 9-12 "Rising strike": frame 9 a sharp crossed slash of wind at the centre; frame 10 a second rising slash arc with a burst of pressure; frame 11 wind ribbons and leaf-like air shards scattering right and up; frame 12 thinning ribbons.
+
+Row 4, frames 13-16 "Spiral return trails": frame 13 a spiralling return trail curling LEFT and down; frame 14 a thinner spiral; frame 15 two short curls; frame 16 almost empty: three faint wisps.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

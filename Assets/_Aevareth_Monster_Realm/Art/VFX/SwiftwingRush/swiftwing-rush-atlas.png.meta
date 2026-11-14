@@ -1,0 +1,681 @@
+fileFormatVersion: 2
+guid: c31848b60b3fce94686bd9cda0a6ddff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2456860239078142494
+    second: swiftwing-rush-atlas_0
+  - first:
+      213: 4138338891773307358
+    second: swiftwing-rush-atlas_1
+  - first:
+      213: 8939751182195486106
+    second: swiftwing-rush-atlas_2
+  - first:
+      213: 6627307357921802733
+    second: swiftwing-rush-atlas_3
+  - first:
+      213: 3499402503785102588
+    second: swiftwing-rush-atlas_4
+  - first:
+      213: 6610271464387499662
+    second: swiftwing-rush-atlas_5
+  - first:
+      213: 135504960781871427
+    second: swiftwing-rush-atlas_6
+  - first:
+      213: 5328446891462633318
+    second: swiftwing-rush-atlas_7
+  - first:
+      213: 14142791453933731
+    second: swiftwing-rush-atlas_8
+  - first:
+      213: -1814875339200237868
+    second: swiftwing-rush-atlas_9
+  - first:
+      213: 6838712908663461056
+    second: swiftwing-rush-atlas_10
+  - first:
+      213: 5320950230544250357
+    second: swiftwing-rush-atlas_11
+  - first:
+      213: 2068595566307098799
+    second: swiftwing-rush-atlas_12
+  - first:
+      213: -3423273703457075074
+    second: swiftwing-rush-atlas_13
+  - first:
+      213: 8471832849232128297
+    second: swiftwing-rush-atlas_14
+  - first:
+      213: 7872458497177169449
+    second: swiftwing-rush-atlas_15
+  - first:
+      213: 7569254284782115113
+    second: swiftwing-rush-atlas_16
+  - first:
+      213: 3204702482006624189
+    second: swiftwing-rush-atlas_17
+  - first:
+      213: -6314726225918390286
+    second: swiftwing-rush-atlas_18
+  - first:
+      213: -745940479288406738
+    second: swiftwing-rush-atlas_19
+  - first:
+      213: -5624380008872665105
+    second: swiftwing-rush-atlas_20
+  - first:
+      213: 7384596333480932208
+    second: swiftwing-rush-atlas_21
+  - first:
+      213: 2338024358312414177
+    second: swiftwing-rush-atlas_22
+  - first:
+      213: -3344356082596404232
+    second: swiftwing-rush-atlas_23
+  - first:
+      213: 8213197213211467260
+    second: swiftwing-rush-atlas_24
+  - first:
+      213: -414521368028692941
+    second: swiftwing-rush-atlas_25
+  - first:
+      213: 8244292834285348095
+    second: swiftwing-rush-atlas_26
+  - first:
+      213: 5176532284757369569
+    second: swiftwing-rush-atlas_27
+  - first:
+      213: 4651008364376725214
+    second: swiftwing-rush-atlas_28
+  - first:
+      213: 8025320369258612123
+    second: swiftwing-rush-atlas_29
+  - first:
+      213: -5738524625635026193
+    second: swiftwing-rush-atlas_30
+  - first:
+      213: 8255853589777642315
+    second: swiftwing-rush-atlas_31
+  - first:
+      213: 7168017534877372526
+    second: swiftwing-rush-atlas_32
+  - first:
+      213: 6938298174479615881
+    second: swiftwing-rush-atlas_33
+  - first:
+      213: 6096802830738429171
+    second: swiftwing-rush-atlas_34
+  - first:
+      213: -5979549731887192357
+    second: swiftwing-rush-atlas_35
+  - first:
+      213: 1814686198147390600
+    second: swiftwing-rush-atlas_36
+  - first:
+      213: 8876835523443934896
+    second: swiftwing-rush-atlas_37
+  - first:
+      213: -1439358760906822218
+    second: swiftwing-rush-atlas_38
+  - first:
+      213: 3616552210236477033
+    second: swiftwing-rush-atlas_39
+  - first:
+      213: -4447896587523105133
+    second: swiftwing-rush-atlas_40
+  - first:
+      213: 5881766323493293689
+    second: swiftwing-rush-atlas_41
+  - first:
+      213: 7712181442799050753
+    second: swiftwing-rush-atlas_42
+  - first:
+      213: -8733943653495475577
+    second: swiftwing-rush-atlas_43
+  - first:
+      213: -6741159840878228427
+    second: swiftwing-rush-atlas_44
+  - first:
+      213: 5397456681745340007
+    second: swiftwing-rush-atlas_45
+  - first:
+      213: 6417309716089402900
+    second: swiftwing-rush-atlas_46
+  - first:
+      213: -439420986481170433
+    second: swiftwing-rush-atlas_47
+  - first:
+      213: 3599445961967058127
+    second: swiftwing-rush-atlas_48
+  - first:
+      213: 1724333515416355206
+    second: swiftwing-rush-atlas_49
+  - first:
+      213: -2322211245523292400
+    second: swiftwing-rush-atlas_50
+  - first:
+      213: 6565852285340821052
+    second: swiftwing-rush-atlas_51
+  - first:
+      213: 9175396804355341317
+    second: swiftwing-rush-atlas_52
+  - first:
+      213: -6801192067034515713
+    second: swiftwing-rush-atlas_53
+  - first:
+      213: 9098543029223148689
+    second: swiftwing-rush-atlas_54
+  - first:
+      213: 7815855700221068187
+    second: swiftwing-rush-atlas_55
+  - first:
+      213: -750735376162088851
+    second: swiftwing-rush-atlas_56
+  - first:
+      213: 397190192395782800
+    second: swiftwing-rush-atlas_57
+  - first:
+      213: 6972197589514477976
+    second: swiftwing-rush-atlas_58
+  - first:
+      213: 3984760433317097496
+    second: swiftwing-rush-atlas_59
+  - first:
+      213: 2891053668630633742
+    second: swiftwing-rush-atlas_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: swiftwing-rush-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dae23bcd37356ff41b4bdf50301a91e8
+      internalID: -757907228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5536a6b3ed04be42aa00a59510f04b0
+      internalID: -2099962766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c6c474b71847df40b018155ae412389
+      internalID: 1693154337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dfb14023904a8e49ae18fb02c1123a5
+      internalID: -412680129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a908e49b06b1f4585a23d15946e687
+      internalID: -430357066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1d49cd01b26484458ce7ddebb73bc50
+      internalID: 1136591543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5fd573750a5c5e47a5cd649a7f6fb34
+      internalID: 656124255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6865b6d3733609b479d34c955ab32367
+      internalID: 1871523503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65f634538fc065a4486278f237e28985
+      internalID: -1055461487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab588b157f4a38741b58016c6e58029f
+      internalID: -336055338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d91715533447c1e47acecce36db429f8
+      internalID: -2048394489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9ddc371e691ded48a317d88c7fb7955
+      internalID: 163837608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f66d005e83eb3e743a680b864a11614e
+      internalID: 420093672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bbb2c8c9ea489e46a68a51415d4b681
+      internalID: 120785878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e59661a8a12cadf46b06865e886e47cc
+      internalID: 721569114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: swiftwing-rush-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6adf197880cc4f4d89434b98cf9c41d
+      internalID: 2032252871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7a5db5d78298c614aaf0ee6aad9175c8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      swiftwing-rush-00: -757907228
+      swiftwing-rush-01: -2099962766
+      swiftwing-rush-02: 1693154337
+      swiftwing-rush-03: -412680129
+      swiftwing-rush-04: -430357066
+      swiftwing-rush-05: 1136591543
+      swiftwing-rush-06: 656124255
+      swiftwing-rush-07: 1871523503
+      swiftwing-rush-08: -1055461487
+      swiftwing-rush-09: -336055338
+      swiftwing-rush-10: -2048394489
+      swiftwing-rush-11: 163837608
+      swiftwing-rush-12: 420093672
+      swiftwing-rush-13: 120785878
+      swiftwing-rush-14: 721569114
+      swiftwing-rush-15: 2032252871
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

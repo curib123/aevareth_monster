@@ -36,6 +36,7 @@ MonoBehaviour:
   - fire-cinder-brand
   - light-sunpierce-ray
   - water-tidal-hammerfin
+  - air-swiftwing-rush
   Front: {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
   Back: {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
   EvolutionFront:

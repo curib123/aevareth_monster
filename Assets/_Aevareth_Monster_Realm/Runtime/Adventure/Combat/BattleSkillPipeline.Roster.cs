@@ -13,6 +13,7 @@ namespace Aevareth.Adventure
             "ice-glacier-needle",
             "light-sunpierce-ray",
             "water-tidal-hammerfin",
+            "air-swiftwing-rush",
         };
     }
 }
