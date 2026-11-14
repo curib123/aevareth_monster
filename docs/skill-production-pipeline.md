@@ -1,6 +1,6 @@
 # Skill production pipeline (code-ready skills)
 
-Every prototype marked `ReadyForVisualProduction` (49 on 2026-11-14) is code-ready: its production rules, prefab
+Every prototype marked `ReadyForVisualProduction` (69 on 2026-11-14: the original 49 plus ten Area and ten Multi-Hit skills) is code-ready: its production rules, prefab
 template, audio score, art prompts and tests already exist. Producing one needs **its art and nothing else**: no new
 C#, no per-skill authoring class, no per-skill audio script and no test edits. `docs/strict.md` still applies to every
 skill produced this way, including its acceptance criteria.
@@ -53,6 +53,30 @@ A pipeline skill is not in `BattleSkills`, any learnset, the presentation catalo
    any timing change. Mark the lab record `Tested` and commit.
 
 Run `Tools/Aevareth/Skills/Pipeline/Report Pipeline Skill Assets` at any time to list each skill's state and missing files.
+
+## Area and Multi-Hit skills (twenty, code-ready)
+
+Twenty skills carry a `delivery` in their lab record: ten **Area** (one Ranged skill per element) and ten **Multi-Hit** (one per
+element; six Direct, four Ranged; two to four hits). They are ordinary pipeline entries: generated rules, spec and art prompts,
+no art yet, so they stay out of `BattleSkills`, every learnset and every save until produced. The art prompts add the delivery
+requirement (area expansion, or one distinct strike beat per hit), and the spec carries `delivery` and `hits`.
+
+| Element | Area (Ranged) | Multi-Hit |
+| --- | --- | --- |
+| Land | Quakeroot Ring | Rootfist Barrage (Direct, 3) |
+| Air | Skyspiral Cyclone | Gale Talon Volley (Ranged, 4) |
+| Electric | Stormveil Surge | Voltpunch Chain (Direct, 3) |
+| Fire | Cinderstorm Nova | Emberfist Flurry (Direct, 4) |
+| Ice | Whiteout Basin | Hailstep Volley (Ranged, 3) |
+| Water | Tidebloom Surge | Torrent Combo (Direct, 2) |
+| Dark | Eclipse Shroud | Nightclaw Triple (Direct, 3) |
+| Light | Dawnbreak Halo | Prism Lance Salvo (Ranged, 4) |
+| Poison | Miasma Bloom | Venomthorn Spray (Ranged, 3) |
+| Psychic | Mindquake Dome | Echo Palm Series (Direct, 2) |
+
+Each Area skill uses the existing modular effects for its identity (shield pierce, defence pierce, critical bonus, finisher,
+lifesteal, disruption, Break Shield or Poison consumption). No skill applies an elemental condition, so none is blocked by the
+missing condition indicator. `AreaMultiHitSkillTests` covers the rules, isolation, hit resolution and shield behaviour.
 
 ## Learnable slots and elemental learnsets
 

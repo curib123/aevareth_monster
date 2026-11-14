@@ -30,7 +30,7 @@ namespace Aevareth.Editor
         [Serializable]
         public sealed class Spec
         {
-            public string productionId, prototypeId, name, element, category, motion;
+            public string productionId, prototypeId, name, element, category, motion, delivery;
             public float duration, preparation, release, contact, recovery;
             public int hits;
             public string[] tracks, phases;

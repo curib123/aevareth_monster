@@ -1,0 +1,18 @@
+{
+  "skill": "Cinderstorm Nova",
+  "source_prototype": "proto-fire-cinderstorm-nova",
+  "production_id": "fire-cinderstorm-nova",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Heat shimmer swells\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Ember halo expands\": the projectile or effect in flight, leading RIGHT.",
+    "Row 3 frames 8-11 \"Nova closes on the target\": contact at the target: a centred hit and directional scatter.",
+    "Row 4 frames 12-15 \"Cinders settle\": the remnants dissipating with large transparent gaps."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, RANGED Fire skill CINDERSTORM NOVA. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: ember orange, crimson cores, golden sparks and soot; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~2.4 s). Anticipation: the caster crouches and heat shimmer swells around it while embers lift off the ground. Release: a halo of embers expands from the caster in a growing ring toward the target. Contact: the ring folds in around the target and detonates inward in one flare, a single burst at the body. Signature: the ring folding inward into a nova. Finish: floating cinders sink and go dark. Row 1 frames 0-3 \"Heat shimmer swells\": caster-side charge around an open centre for the still-visible caster. Row 2 frames 4-7 \"Ember halo expands\": the projectile or effect in flight, leading RIGHT. Row 3 frames 8-11 \"Nova closes on the target\": contact at the target: a centred hit and directional scatter. Row 4 frames 12-15 \"Cinders settle\": the remnants dissipating with large transparent gaps. AREA delivery: the effect must visibly expand, surround or converge on the target in rows 2 and 3, with one closing contact beat. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, CINDERSTORM NOVA, a Fire Ranged skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in ember orange, crimson cores, golden sparks and soot. Centre motif: the skill's signature, \"Nova closes on the target\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py fire-cinderstorm-nova",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CinderstormNova/cinderstorm-nova-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinderstorm-nova.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinderstorm-nova-small.png"
+}

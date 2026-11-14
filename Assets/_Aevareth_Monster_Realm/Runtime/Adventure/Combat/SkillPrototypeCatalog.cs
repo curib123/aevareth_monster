@@ -13,7 +13,7 @@ namespace Aevareth.Adventure
     [Serializable]
     public sealed class SkillPrototypeRecord
     {
-        public string id, name, element, category, readiness, status, behavior, applies, exploits;
+        public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery;
         public int wave, power, uses, unlockLevel, minimumOffence, statusTurns;
         public int hits = 1, pierce, shieldPierce, lifesteal, critBonus, finisherThreshold, finisherBonus, conditionTurns, exploitBonus, selfHeal, reflect, disrupt;
         public bool breakShield, consumes, consumesPoison, cleanseSelf;
@@ -87,18 +87,19 @@ namespace Aevareth.Adventure
             var behavior = Parse<SkillBehavior>(r.behavior, where);
             var applies = Parse<ElementalCondition>(r.applies, where);
             var exploits = Parse<ElementalCondition>(r.exploits, where);
+            var delivery = string.IsNullOrEmpty(r.delivery) ? SkillDelivery.Standard : Parse<SkillDelivery>(r.delivery, where);
             bool damaging = kind == SkillKind.Ranged || kind == SkillKind.Direct || kind == SkillKind.Debuff && r.power > 0;
             if (damaging ? r.power < 40 || r.power > 220 : r.power != 0) throw new InvalidDataException(where + ": power is outside the supported range.");
             if (r.uses < 1 || r.uses > 30 || r.statusTurns < 0 || r.statusTurns > 5) throw new InvalidDataException(where + ": uses or duration out of range.");
             bool anyEffect = r.hits != 1 || r.pierce > 0 || r.breakShield || r.shieldPierce > 0 || r.lifesteal > 0 || r.critBonus > 0 ||
                 r.finisherBonus > 0 || r.finisherThreshold > 0 || applies != ElementalCondition.None || r.conditionTurns > 0 ||
                 exploits != ElementalCondition.None || r.exploitBonus > 0 || r.consumes || r.consumesPoison || r.selfHeal > 0 ||
-                r.cleanseSelf || r.reflect > 0 || r.disrupt > 0;
+                r.cleanseSelf || r.reflect > 0 || r.disrupt > 0 || delivery != SkillDelivery.Standard;
             try
             {
                 var effects = anyEffect ? new SkillEffects(r.hits, r.pierce, r.breakShield, r.shieldPierce, r.lifesteal, r.critBonus,
                     r.finisherThreshold, r.finisherBonus, applies, r.conditionTurns, exploits, r.exploitBonus, r.consumes, r.consumesPoison,
-                    r.selfHeal, r.cleanseSelf, r.reflect, r.disrupt) : null;
+                    r.selfHeal, r.cleanseSelf, r.reflect, r.disrupt, delivery) : null;
                 return new BattleSkill(r.id, r.name, element, 0, r.power, kind, status, r.statusTurns, r.unlockLevel, behavior,
                     r.minimumOffence, maxUses: r.uses, effects: effects);
             }

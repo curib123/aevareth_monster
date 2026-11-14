@@ -27,6 +27,20 @@ namespace Aevareth.Adventure
     }
 
     /// <summary>
+    /// How a damaging skill reaches its target. It is a presentation and authoring contract layered on the existing Ranged
+    /// and Direct kinds, so classifications, saves and the battle resolver stay as they were. Gameplay stays single-target:
+    /// an Area skill never damages anything but the one opposing monster, and every Multi-Hit strike is a real resolved hit.
+    /// </summary>
+    public enum SkillDelivery
+    {
+        Standard = 0,
+        /// <summary>One resolved hit whose effect expands, surrounds or converges on the target; the caster never moves toward it.</summary>
+        Area = 1,
+        /// <summary>Two to four distinct strikes, each one a confirmed hit with its own contact beat.</summary>
+        MultiHit = 2
+    }
+
+    /// <summary>
     /// Immutable, bounded modular effects layered on one skill. The battle resolver stays the single authority: these values
     /// only change how that resolver calculates the one confirmed turn. Production skills carry none until their presentation,
     /// HUD feedback and tests exist; developer prototypes use them in Editor lab battles.
@@ -69,13 +83,18 @@ namespace Aevareth.Adventure
         public int ReflectPercent { get; }
         /// <summary>Removes one use from the opponent's planned or last skill when it has more than one left (0 or 1).</summary>
         public int DisruptUses { get; }
+        /// <summary>Area or Multi-Hit delivery; Standard for every skill authored before the two were introduced.</summary>
+        public SkillDelivery Delivery { get; }
 
         public SkillEffects(int hits = 1, int piercePercent = 0, bool breakShield = false, int shieldPiercePercent = 0,
             int lifestealPercent = 0, int criticalBonusPoints = 0, int finisherThresholdPercent = 0, int finisherBonusPercent = 0,
             ElementalCondition applies = ElementalCondition.None, int conditionTurns = 0,
             ElementalCondition exploits = ElementalCondition.None, int exploitBonusPercent = 0, bool consumesCondition = false,
-            bool consumesPoison = false, int selfHealPercent = 0, bool cleanseSelf = false, int reflectPercent = 0, int disruptUses = 0)
+            bool consumesPoison = false, int selfHealPercent = 0, bool cleanseSelf = false, int reflectPercent = 0, int disruptUses = 0,
+            SkillDelivery delivery = SkillDelivery.Standard)
         {
+            if (!Enum.IsDefined(typeof(SkillDelivery), delivery)) throw new ArgumentOutOfRangeException(nameof(delivery));
+            Delivery = delivery;
             Hits = Range(hits, 1, MaxHits, nameof(hits));
             PiercePercent = Range(piercePercent, 0, 100, nameof(piercePercent));
             BreakShield = breakShield;
@@ -118,6 +137,12 @@ namespace Aevareth.Adventure
             if (ReflectPercent > 0 && kind != SkillKind.Shield) throw new ArgumentException("Only a shield reflects damage.");
             if (Applies != ElementalCondition.None && kind != SkillKind.Debuff && !damaging)
                 throw new ArgumentException("A condition is applied by a damaging hit or a Debuff cast.");
+            if (Delivery != SkillDelivery.Standard && kind != SkillKind.Ranged && kind != SkillKind.Direct)
+                throw new ArgumentException("Area and Multi-Hit delivery belong to Ranged and Direct attacks.");
+            if (Delivery == SkillDelivery.Area && (Hits != 1 || kind != SkillKind.Ranged))
+                throw new ArgumentException("An Area skill is one resolved hit from a caster that stays at its anchor.");
+            if (Delivery == SkillDelivery.MultiHit && Hits < 2)
+                throw new ArgumentException("A Multi-Hit skill resolves at least two hits.");
             if (SelfHealPercent > 0 && damaging) throw new ArgumentException("Controlled recovery belongs to support casts; attacks use lifesteal.");
         }
 
@@ -125,6 +150,7 @@ namespace Aevareth.Adventure
         public string Describe()
         {
             var parts = new List<string>();
+            if (Delivery == SkillDelivery.Area) parts.Add("Area: the effect engulfs the target.");
             if (Hits > 1) parts.Add("Hits " + Hits + " times.");
             if (BreakShield) parts.Add("Breaks the enemy shield first.");
             if (ShieldPiercePercent > 0) parts.Add(ShieldPiercePercent + "% of each hit passes through shields.");

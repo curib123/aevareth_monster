@@ -15,6 +15,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Bramble roots coil",
     "Heavy double bound",
@@ -67,6 +68,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Seed pods swell",
     "Thorn spike fan",
@@ -119,6 +121,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Ground shivers",
     "Racing dirt ridge",
@@ -171,6 +174,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Bark creaks",
     "Bark plates assemble",
@@ -225,6 +229,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Ground cracks ahead",
     "Monolith rises",
@@ -279,6 +284,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Cyclone spins up",
     "Tight cyclone flight",
@@ -331,6 +337,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 4,
+   "delivery": "Standard",
    "tracks": [
     "Feathers lift",
     "Boomerang feather arcs",
@@ -383,6 +390,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 2,
+   "delivery": "Standard",
    "tracks": [
     "Air thins",
     "Low sweep afterimages",
@@ -435,6 +443,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Pinprick of wind",
     "Whirlwind climbs limbs",
@@ -489,6 +498,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Leaves swirl inward",
     "Breeze ribbons coil",
@@ -543,6 +553,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Moisture drawn upward",
     "Bright tide arc",
@@ -595,6 +606,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Three motes crackle",
     "Spark relay",
@@ -647,6 +659,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Heel coil spins up",
     "Zigzag strobe strides",
@@ -699,6 +712,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Grounding hum",
     "Coil rings lock",
@@ -753,6 +767,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Pylons spark",
     "Lattice snaps together",
@@ -807,6 +822,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Branding ember kindles",
     "Ember brand flight",
@@ -859,6 +875,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Heat shimmer gathers",
     "Fireball fountain",
@@ -911,6 +928,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Claws ignite",
     "Low flame dash",
@@ -963,6 +981,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Ember-lit puff",
     "Smoke ring rolls",
@@ -1017,6 +1036,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Sparks drift up",
     "Ember cape sweeps",
@@ -1071,6 +1091,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Crystal lattice forms",
     "Three shard volley",
@@ -1123,6 +1144,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Icicle needle grows",
     "Straight needle shot",
@@ -1175,6 +1197,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Jaw frosts over",
     "Frost footprint lunge",
@@ -1227,6 +1250,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Stillness breath",
     "Spine facets rise",
@@ -1281,6 +1305,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Frost half ring",
     "Ice slabs rise",
@@ -1335,6 +1360,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Salt spray gathers",
     "Brine curtain rises",
@@ -1389,6 +1415,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Whirlpool spins",
     "Corkscrew spear flight",
@@ -1441,6 +1468,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Wave lifts caster",
     "Surfing approach",
@@ -1493,6 +1521,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Heavy swell gathers",
     "Water sheet pours",
@@ -1547,6 +1576,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Ground ripples",
     "Mirror disc rises",
@@ -1601,6 +1631,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Melts into shadow",
     "Shadow flank slide",
@@ -1653,6 +1684,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Shadow splits in three",
     "Shards fan wide",
@@ -1705,6 +1737,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Outline darkens",
     "Smoke vanish streak",
@@ -1757,6 +1790,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Light dims",
     "Sigils orbit and sink",
@@ -1811,6 +1845,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Shadow lifts",
     "Veil folds around",
@@ -1865,6 +1900,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Dawn ring rises",
     "Curses burn away",
@@ -1919,6 +1955,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Lensing rings tighten",
     "Needle-thin ray",
@@ -1971,6 +2008,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Caster glows",
     "Lance of light streak",
@@ -2023,6 +2061,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Bright point forms",
     "Controlled glare",
@@ -2077,6 +2116,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Light petals fall",
     "Glyph dome closes",
@@ -2131,6 +2171,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Spore sacs puff",
     "Drifting spore arc",
@@ -2183,6 +2224,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Tendrils uncoil",
     "Low hunched sprint",
@@ -2235,6 +2277,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Flanks twitch",
     "Glands swell",
@@ -2289,6 +2332,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Thorns sprout",
     "Thorn cone closes",
@@ -2343,6 +2387,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Psyshards orbit",
     "Shards lance together",
@@ -2395,6 +2440,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 3,
+   "delivery": "Standard",
    "tracks": [
     "Brow ring forms",
     "Concentric thought rings",
@@ -2447,6 +2493,7 @@
    "contact": 0.56,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Foresight echo appears",
     "Footless glide",
@@ -2499,6 +2546,7 @@
    "contact": 0.6,
    "recovery": 0.82,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Palm lifts",
     "Thought thread drawn",
@@ -2553,6 +2601,7 @@
    "contact": 0.7,
    "recovery": 0.86,
    "hits": 1,
+   "delivery": "Standard",
    "tracks": [
     "Light point hangs",
     "Prism panes assemble",
@@ -2593,6 +2642,1066 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/psychic-prism-mind-ward.prefab",
    "artSource": "tools/artwork/sources/prism-mind-ward"
+  },
+  {
+   "productionId": "grass-quakeroot-ring",
+   "prototypeId": "proto-land-quakeroot-ring",
+   "name": "Quakeroot Ring",
+   "element": "Land",
+   "category": "Ranged",
+   "motion": "brace",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Roots stir underfoot",
+    "Root ring races outward",
+    "Ring closes on the target",
+    "Roots sink into soil"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.55,
+    0.78,
+    0.28
+   ],
+   "edge": [
+    0.16,
+    0.1,
+    0.04,
+    0.55
+   ],
+   "core": [
+    0.92,
+    1,
+    0.62,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/QuakerootRing/quakeroot-ring-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-quakeroot-ring.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-quakeroot-ring-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-quakeroot-ring-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/grass-quakeroot-ring.prefab",
+   "artSource": "tools/artwork/sources/quakeroot-ring"
+  },
+  {
+   "productionId": "air-skyspiral-cyclone",
+   "prototypeId": "proto-air-skyspiral-cyclone",
+   "name": "Skyspiral Cyclone",
+   "element": "Air",
+   "category": "Ranged",
+   "motion": "hop",
+   "duration": 2.2,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Wind ribbons gather",
+    "Spiral widens upward",
+    "Cyclone closes on the target",
+    "Ribbons unspin"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.9,
+    0.96
+   ],
+   "edge": [
+    0.1,
+    0.2,
+    0.3,
+    0.45
+   ],
+   "core": [
+    0.94,
+    1,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SkyspiralCyclone/skyspiral-cyclone-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-skyspiral-cyclone.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-skyspiral-cyclone-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-skyspiral-cyclone-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/air-skyspiral-cyclone.prefab",
+   "artSource": "tools/artwork/sources/skyspiral-cyclone"
+  },
+  {
+   "productionId": "electric-stormveil-surge",
+   "prototypeId": "proto-electric-stormveil-surge",
+   "name": "Stormveil Surge",
+   "element": "Electric",
+   "category": "Ranged",
+   "motion": "lean",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Static veil rises",
+    "Current sheet advances",
+    "Veil falls on the target",
+    "Static drains away"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.86,
+    0.22
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.02,
+    0.5
+   ],
+   "core": [
+    1,
+    1,
+    0.75,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/StormveilSurge/stormveil-surge-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-stormveil-surge.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-stormveil-surge-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-stormveil-surge-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/electric-stormveil-surge.prefab",
+   "artSource": "tools/artwork/sources/stormveil-surge"
+  },
+  {
+   "productionId": "fire-cinderstorm-nova",
+   "prototypeId": "proto-fire-cinderstorm-nova",
+   "name": "Cinderstorm Nova",
+   "element": "Fire",
+   "category": "Ranged",
+   "motion": "recoil",
+   "duration": 2.4,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Heat shimmer swells",
+    "Ember halo expands",
+    "Nova closes on the target",
+    "Cinders settle"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.52,
+    0.14
+   ],
+   "edge": [
+    0.22,
+    0.05,
+    0.02,
+    0.55
+   ],
+   "core": [
+    1,
+    0.92,
+    0.58,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CinderstormNova/cinderstorm-nova-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinderstorm-nova.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-cinderstorm-nova-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-cinderstorm-nova-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/fire-cinderstorm-nova.prefab",
+   "artSource": "tools/artwork/sources/cinderstorm-nova"
+  },
+  {
+   "productionId": "ice-whiteout-basin",
+   "prototypeId": "proto-ice-whiteout-basin",
+   "name": "Whiteout Basin",
+   "element": "Ice",
+   "category": "Ranged",
+   "motion": "brace",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Frost mist gathers",
+    "Snow basin spreads",
+    "Frost closes on the target",
+    "Snow melts away"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.88,
+    1
+   ],
+   "edge": [
+    0.06,
+    0.14,
+    0.28,
+    0.5
+   ],
+   "core": [
+    0.92,
+    0.98,
+    1,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/WhiteoutBasin/whiteout-basin-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-whiteout-basin.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-whiteout-basin-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-whiteout-basin-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-whiteout-basin.prefab",
+   "artSource": "tools/artwork/sources/whiteout-basin"
+  },
+  {
+   "productionId": "water-tidebloom-surge",
+   "prototypeId": "proto-water-tidebloom-surge",
+   "name": "Tidebloom Surge",
+   "element": "Water",
+   "category": "Ranged",
+   "motion": "squash",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Water wells up",
+    "Tide ring rolls out",
+    "Bloom closes on the target",
+    "Spray rains down"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.66,
+    0.96
+   ],
+   "edge": [
+    0.03,
+    0.12,
+    0.26,
+    0.5
+   ],
+   "core": [
+    0.82,
+    0.96,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/TidebloomSurge/tidebloom-surge-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-tidebloom-surge.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-tidebloom-surge-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-tidebloom-surge-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-tidebloom-surge.prefab",
+   "artSource": "tools/artwork/sources/tidebloom-surge"
+  },
+  {
+   "productionId": "dark-eclipse-shroud",
+   "prototypeId": "proto-dark-eclipse-shroud",
+   "name": "Eclipse Shroud",
+   "element": "Dark",
+   "category": "Ranged",
+   "motion": "levitate",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Light dims around caster",
+    "Shadow dome spreads",
+    "Shroud closes on the target",
+    "Shadow lifts"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.56,
+    0.36,
+    0.86
+   ],
+   "edge": [
+    0.06,
+    0.02,
+    0.12,
+    0.6
+   ],
+   "core": [
+    0.86,
+    0.76,
+    1,
+    0.55
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/EclipseShroud/eclipse-shroud-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-eclipse-shroud.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-eclipse-shroud-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-eclipse-shroud-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dark-eclipse-shroud.prefab",
+   "artSource": "tools/artwork/sources/eclipse-shroud"
+  },
+  {
+   "productionId": "light-dawnbreak-halo",
+   "prototypeId": "proto-light-dawnbreak-halo",
+   "name": "Dawnbreak Halo",
+   "element": "Light",
+   "category": "Ranged",
+   "motion": "still",
+   "duration": 2.2,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Dawn glow gathers",
+    "Halo ring expands",
+    "Light closes on the target",
+    "Glow fades to motes"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.9,
+    0.52
+   ],
+   "edge": [
+    0.24,
+    0.17,
+    0.04,
+    0.45
+   ],
+   "core": [
+    1,
+    1,
+    0.9,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/DawnbreakHalo/dawnbreak-halo-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-dawnbreak-halo.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-dawnbreak-halo-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnbreak-halo-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/light-dawnbreak-halo.prefab",
+   "artSource": "tools/artwork/sources/dawnbreak-halo"
+  },
+  {
+   "productionId": "poison-miasma-bloom",
+   "prototypeId": "proto-poison-miasma-bloom",
+   "name": "Miasma Bloom",
+   "element": "Poison",
+   "category": "Ranged",
+   "motion": "puff",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Spore sacs swell",
+    "Miasma cloud drifts",
+    "Bloom closes on the target",
+    "Cloud thins away"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.6,
+    0.86,
+    0.16
+   ],
+   "edge": [
+    0.12,
+    0.02,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.86,
+    1,
+    0.56,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MiasmaBloom/miasma-bloom-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-miasma-bloom.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-miasma-bloom-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-miasma-bloom-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/poison-miasma-bloom.prefab",
+   "artSource": "tools/artwork/sources/miasma-bloom"
+  },
+  {
+   "productionId": "psychic-mindquake-dome",
+   "prototypeId": "proto-psychic-mindquake-dome",
+   "name": "Mindquake Dome",
+   "element": "Psychic",
+   "category": "Ranged",
+   "motion": "levitate",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Thought rings form",
+    "Dome of rings expands",
+    "Dome closes on the target",
+    "Rings smooth out"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.86,
+    0.48,
+    0.98
+   ],
+   "edge": [
+    0.14,
+    0.04,
+    0.24,
+    0.5
+   ],
+   "core": [
+    0.98,
+    0.86,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MindquakeDome/mindquake-dome-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-mindquake-dome.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-mindquake-dome-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindquake-dome-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/psychic-mindquake-dome.prefab",
+   "artSource": "tools/artwork/sources/mindquake-dome"
+  },
+  {
+   "productionId": "grass-rootfist-barrage",
+   "prototypeId": "proto-land-rootfist-barrage",
+   "name": "Rootfist Barrage",
+   "element": "Land",
+   "category": "Direct",
+   "motion": "bound",
+   "duration": 2.4,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Fists wrap in roots",
+    "Bounding approach",
+    "Three rooted punches",
+    "Roots shed and return"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.55,
+    0.78,
+    0.28
+   ],
+   "edge": [
+    0.16,
+    0.1,
+    0.04,
+    0.55
+   ],
+   "core": [
+    0.92,
+    1,
+    0.62,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/RootfistBarrage/rootfist-barrage-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-rootfist-barrage.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-rootfist-barrage-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootfist-barrage-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/grass-rootfist-barrage.prefab",
+   "artSource": "tools/artwork/sources/rootfist-barrage"
+  },
+  {
+   "productionId": "electric-voltpunch-chain",
+   "prototypeId": "proto-electric-voltpunch-chain",
+   "name": "Voltpunch Chain",
+   "element": "Electric",
+   "category": "Direct",
+   "motion": "zigzag",
+   "duration": 2.1,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Fists crackle",
+    "Zigzag strobe approach",
+    "Three chained punches",
+    "Sparks bleed off"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.86,
+    0.22
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.02,
+    0.5
+   ],
+   "core": [
+    1,
+    1,
+    0.75,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/VoltpunchChain/voltpunch-chain-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-voltpunch-chain.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-voltpunch-chain-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-voltpunch-chain-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/electric-voltpunch-chain.prefab",
+   "artSource": "tools/artwork/sources/voltpunch-chain"
+  },
+  {
+   "productionId": "fire-emberfist-flurry",
+   "prototypeId": "proto-fire-emberfist-flurry",
+   "name": "Emberfist Flurry",
+   "element": "Fire",
+   "category": "Direct",
+   "motion": "dash",
+   "duration": 2.3,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 4,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Fists ignite",
+    "Low flame dash",
+    "Four flame punches",
+    "Ash flakes fall"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.52,
+    0.14
+   ],
+   "edge": [
+    0.22,
+    0.05,
+    0.02,
+    0.55
+   ],
+   "core": [
+    1,
+    0.92,
+    0.58,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/EmberfistFlurry/emberfist-flurry-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-emberfist-flurry.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-emberfist-flurry-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-emberfist-flurry-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/fire-emberfist-flurry.prefab",
+   "artSource": "tools/artwork/sources/emberfist-flurry"
+  },
+  {
+   "productionId": "water-torrent-combo",
+   "prototypeId": "proto-water-torrent-combo",
+   "name": "Torrent Combo",
+   "element": "Water",
+   "category": "Direct",
+   "motion": "surf",
+   "duration": 2.2,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 2,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Water coils on fins",
+    "Surfing approach",
+    "Two water strikes",
+    "Wake recedes"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.66,
+    0.96
+   ],
+   "edge": [
+    0.03,
+    0.12,
+    0.26,
+    0.5
+   ],
+   "core": [
+    0.82,
+    0.96,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/TorrentCombo/torrent-combo-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-torrent-combo.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-torrent-combo-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-torrent-combo-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-torrent-combo.prefab",
+   "artSource": "tools/artwork/sources/torrent-combo"
+  },
+  {
+   "productionId": "dark-nightclaw-triple",
+   "prototypeId": "proto-dark-nightclaw-triple",
+   "name": "Nightclaw Triple",
+   "element": "Dark",
+   "category": "Direct",
+   "motion": "vanish",
+   "duration": 2.2,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Outline darkens",
+    "Vanish and flank",
+    "Three shadow slashes",
+    "Shadow re-forms home"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.56,
+    0.36,
+    0.86
+   ],
+   "edge": [
+    0.06,
+    0.02,
+    0.12,
+    0.6
+   ],
+   "core": [
+    0.86,
+    0.76,
+    1,
+    0.55
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/NightclawTriple/nightclaw-triple-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-nightclaw-triple.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-nightclaw-triple-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightclaw-triple-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dark-nightclaw-triple.prefab",
+   "artSource": "tools/artwork/sources/nightclaw-triple"
+  },
+  {
+   "productionId": "psychic-echo-palm-series",
+   "prototypeId": "proto-psychic-echo-palm-series",
+   "name": "Echo Palm Series",
+   "element": "Psychic",
+   "category": "Direct",
+   "motion": "glide",
+   "duration": 2.2,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 2,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Echo images appear",
+    "Footless glide",
+    "Palm and echo palm",
+    "Force rings fade"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.86,
+    0.48,
+    0.98
+   ],
+   "edge": [
+    0.14,
+    0.04,
+    0.24,
+    0.5
+   ],
+   "core": [
+    0.98,
+    0.86,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/EchoPalmSeries/echo-palm-series-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-echo-palm-series.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-echo-palm-series-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-echo-palm-series-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/psychic-echo-palm-series.prefab",
+   "artSource": "tools/artwork/sources/echo-palm-series"
+  },
+  {
+   "productionId": "air-gale-talon-volley",
+   "prototypeId": "proto-air-gale-talon-volley",
+   "name": "Gale Talon Volley",
+   "element": "Air",
+   "category": "Ranged",
+   "motion": "hop",
+   "duration": 2.2,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 4,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Talons of wind form",
+    "Four feathers fly",
+    "Feathers strike in turn",
+    "Wind unspins"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.9,
+    0.96
+   ],
+   "edge": [
+    0.1,
+    0.2,
+    0.3,
+    0.45
+   ],
+   "core": [
+    0.94,
+    1,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/GaleTalonVolley/gale-talon-volley-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-gale-talon-volley.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-gale-talon-volley-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-gale-talon-volley-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/air-gale-talon-volley.prefab",
+   "artSource": "tools/artwork/sources/gale-talon-volley"
+  },
+  {
+   "productionId": "ice-hailstep-volley",
+   "prototypeId": "proto-ice-hailstep-volley",
+   "name": "Hailstep Volley",
+   "element": "Ice",
+   "category": "Ranged",
+   "motion": "brace",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Hailstones form",
+    "Three stones arc",
+    "Stones strike in turn",
+    "Frost scatters"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.88,
+    1
+   ],
+   "edge": [
+    0.06,
+    0.14,
+    0.28,
+    0.5
+   ],
+   "core": [
+    0.92,
+    0.98,
+    1,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/HailstepVolley/hailstep-volley-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-hailstep-volley.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-hailstep-volley-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-hailstep-volley-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-hailstep-volley.prefab",
+   "artSource": "tools/artwork/sources/hailstep-volley"
+  },
+  {
+   "productionId": "light-prism-lance-salvo",
+   "prototypeId": "proto-light-prism-lance-salvo",
+   "name": "Prism Lance Salvo",
+   "element": "Light",
+   "category": "Ranged",
+   "motion": "still",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 4,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Prism lances form",
+    "Four lances fly",
+    "Lances strike in turn",
+    "Light disperses"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.9,
+    0.52
+   ],
+   "edge": [
+    0.24,
+    0.17,
+    0.04,
+    0.45
+   ],
+   "core": [
+    1,
+    1,
+    0.9,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/PrismLanceSalvo/prism-lance-salvo-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-prism-lance-salvo.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_light-prism-lance-salvo-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-prism-lance-salvo-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/light-prism-lance-salvo.prefab",
+   "artSource": "tools/artwork/sources/prism-lance-salvo"
+  },
+  {
+   "productionId": "poison-venomthorn-spray",
+   "prototypeId": "proto-poison-venomthorn-spray",
+   "name": "Venomthorn Spray",
+   "element": "Poison",
+   "category": "Ranged",
+   "motion": "puff",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Thorn sacs swell",
+    "Three thorns spit",
+    "Thorns strike in turn",
+    "Venom drips away"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.6,
+    0.86,
+    0.16
+   ],
+   "edge": [
+    0.12,
+    0.02,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.86,
+    1,
+    0.56,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/VenomthornSpray/venomthorn-spray-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-venomthorn-spray.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_poison-venomthorn-spray-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/poison-venomthorn-spray.prefab",
+   "artSource": "tools/artwork/sources/venomthorn-spray"
   }
  ]
 }

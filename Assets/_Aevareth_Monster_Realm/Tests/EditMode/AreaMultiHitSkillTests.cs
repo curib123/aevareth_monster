@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Editor;
+using NUnit.Framework;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aevareth.Tests.EditMode
+{
+    /// <summary>
+    /// The ten Area and ten Multi-Hit skills. They are Ranged or Direct attacks with an Area or Multi-Hit delivery, code-ready
+    /// in the pipeline and not promoted until their art exists. These tests cover their rules, isolation and combat resolution.
+    /// </summary>
+    public sealed class AreaMultiHitSkillTests
+    {
+        private static readonly string[] Elements = { "Land", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
+        private readonly List<Object> _assets = new List<Object>();
+
+        [TearDown] public void DestroyFixtures()
+        {
+            foreach (var asset in _assets) Object.DestroyImmediate(asset);
+            _assets.Clear();
+        }
+
+        private static BattleSkill[] Delivered(SkillDelivery delivery) => BattleSkillPipeline.All
+            .Where(skill => skill.Effects != null && skill.Effects.Delivery == delivery).ToArray();
+
+        private MonsterDefinition Monster(string id, MapElement element)
+        {
+            var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
+            monster.Id = id; monster.DisplayName = id; monster.Element = element;
+            monster.MaxHp = 600; monster.Attack = 30; monster.Defence = 12; monster.CritPercent = 0;
+            _assets.Add(monster);
+            return monster;
+        }
+
+        private BattleState Lab(BattleSkill[] player, BattleSkill enemy) =>
+            BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 7, 20, 20, player, new[] { enemy });
+
+        [Test] public void ExactlyTenAreaAndTenMultiHitSkillsExistOnePerElement()
+        {
+            foreach (var delivery in new[] { SkillDelivery.Area, SkillDelivery.MultiHit })
+            {
+                var skills = Delivered(delivery);
+                Assert.That(skills, Has.Length.EqualTo(10), delivery.ToString());
+                Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(10), delivery + " covers every element once.");
+                Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(10));
+            }
+            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(20),
+                "No skill outside the twenty uses the new deliveries.");
+            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(20));
+            Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(10));
+        }
+
+        [Test] public void NewSkillsKeepTheExistingKindsAndStayCodeReadyButUnplayable()
+        {
+            foreach (var skill in Delivered(SkillDelivery.Area).Concat(Delivered(SkillDelivery.MultiHit)))
+            {
+                Assert.That(skill.Kind, Is.EqualTo(SkillKind.Ranged).Or.EqualTo(SkillKind.Direct), skill.Id + " keeps an existing attack kind.");
+                Assert.That(skill.Type, Is.EqualTo(SkillType.Attack));
+                Assert.That(skill.EnergyCost, Is.Zero, "Usage counts only.");
+                Assert.That(skill.MaxUses, Is.InRange(10, 20), skill.Id);
+                Assert.That(skill.PowerPercent, Is.InRange(100, 175), skill.Id);
+                Assert.That(skill.UnlockLevel % 5, Is.Zero, skill.Id);
+                Assert.That(skill.Description, Is.Not.Empty);
+                Assert.That(BattleSkillPipeline.IsPromoted(skill.Id), Is.False, skill.Id + " awaits its art.");
+                Assert.That(BattleSkills.Find(skill.Id), Is.Null, skill.Id + " is not in the production catalog.");
+            }
+            foreach (var skill in Delivered(SkillDelivery.Area))
+            {
+                Assert.That(skill.Kind, Is.EqualTo(SkillKind.Ranged), skill.Id + ": the caster stays at its anchor.");
+                Assert.That(skill.Effects.Hits, Is.EqualTo(1));
+                StringAssert.Contains("Area", skill.Description);
+            }
+            foreach (var skill in Delivered(SkillDelivery.MultiHit))
+                Assert.That(skill.Effects.Hits, Is.InRange(2, SkillEffects.MaxHits), skill.Id);
+            Assert.That(Delivered(SkillDelivery.MultiHit).Select(skill => skill.Effects.Hits).Distinct().Count(), Is.GreaterThanOrEqualTo(3),
+                "Hit counts vary across the Multi-Hit set.");
+        }
+
+        [Test] public void EveryNewSkillHasItsOwnSpecWithMatchingDeliveryAndHitBeats()
+        {
+            var specs = PipelineSkillProduction.LoadSpecs().Where(spec => spec.delivery == "Area" || spec.delivery == "MultiHit").ToArray();
+            Assert.That(specs, Has.Length.EqualTo(20));
+            foreach (var spec in specs)
+            {
+                var skill = BattleSkillPipeline.Find(spec.productionId);
+                Assert.That(spec.delivery, Is.EqualTo(skill.Effects.Delivery.ToString()));
+                Assert.That(spec.hits, Is.EqualTo(skill.Effects.Hits));
+                Assert.That(spec.category, Is.EqualTo(skill.Kind.ToString()));
+                Assert.That(spec.tracks.Distinct().Count(), Is.EqualTo(4));
+                Assert.That(spec.contact, Is.InRange(.45f, .88f), spec.productionId);
+                string source = File.ReadAllText(Path.Combine(spec.artSource, "source.json"));
+                StringAssert.Contains(spec.delivery == "Area" ? "AREA delivery" : "MULTI-HIT delivery", source, spec.productionId + " art prompt");
+            }
+        }
+
+        [Test] public void EveryMultiHitCastResolvesEachStrikeAsARealHitAndSpendsOneUse()
+        {
+            foreach (var skill in Delivered(SkillDelivery.MultiHit))
+            {
+                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grove-focus"));
+                int enemyBefore = battle.EnemyHp, playerBefore = battle.PlayerHp;
+                Assert.That(battle.TryUseSkill(0), Is.True, skill.Id + ": " + battle.LastMessage);
+                Assert.That(battle.LastPlayerHits, Is.EqualTo(skill.Effects.Hits), skill.Id + " resolves every strike.");
+                Assert.That(battle.GetSkillUses(0), Is.EqualTo(skill.MaxUses - 1), skill.Id);
+                Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0), skill.Id);
+                Assert.That(enemyBefore - battle.EnemyHp, Is.EqualTo(battle.LastPlayerDamage), skill.Id + " damage equals the enemy's HP loss.");
+                Assert.That(battle.LastPlayerReflected, Is.Zero, skill.Id);
+                Assert.That(battle.PlayerHp, Is.GreaterThanOrEqualTo(playerBefore - battle.LastEnemyDamage), skill.Id + ": the caster only loses what the opponent's reply deals.");
+            }
+        }
+
+        [Test] public void EveryAreaCastIsOneHitOnTheOpponentOnly()
+        {
+            foreach (var skill in Delivered(SkillDelivery.Area))
+            {
+                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grove-focus"));
+                int enemyBefore = battle.EnemyHp, playerBefore = battle.PlayerHp;
+                Assert.That(battle.TryUseSkill(0), Is.True, skill.Id + ": " + battle.LastMessage);
+                Assert.That(battle.LastPlayerHits, Is.EqualTo(1), skill.Id);
+                Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0), skill.Id);
+                Assert.That(enemyBefore - battle.EnemyHp, Is.EqualTo(battle.LastPlayerDamage), skill.Id);
+                Assert.That(battle.LastPlayerReflected, Is.Zero, skill.Id);
+                Assert.That(battle.PlayerHp, Is.GreaterThanOrEqualTo(playerBefore - battle.LastEnemyDamage), skill.Id + ": an area effect never damages its caster or an ally.");
+                Assert.That(battle.GetSkillUses(0), Is.EqualTo(skill.MaxUses - 1), skill.Id);
+            }
+        }
+
+        private static void RaiseEnemyShield(BattleState battle, int shield)
+        {
+            const System.Reflection.BindingFlags all = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+            object enemy = typeof(BattleState).GetField("_enemy", all).GetValue(battle);
+            foreach (var pair in new[] { ("Shield", shield), ("ShieldTurns", 3), ("ShieldHits", 3) })
+            {
+                var member = enemy.GetType().GetField(pair.Item1, all);
+                if (member != null) member.SetValue(enemy, pair.Item2);
+                else enemy.GetType().GetProperty(pair.Item1, all).SetValue(enemy, pair.Item2);
+            }
+        }
+
+        [Test] public void MultiHitStrikesCheckAnEnemyShieldWhileDawnbreakHaloBreaksIt()
+        {
+            var multi = BattleSkillPipeline.Find("fire-emberfist-flurry");
+            var battle = Lab(new[] { multi }, BattleSkills.Find("grass-grove-focus"));
+            RaiseEnemyShield(battle, 20);
+            Assert.That(battle.EnemyShield, Is.EqualTo(20));
+            Assert.That(battle.TryUseSkill(0), Is.True, battle.LastMessage);
+            Assert.That(battle.LastPlayerHits, Is.EqualTo(4));
+            Assert.That(battle.LastPlayerShieldAbsorbed, Is.EqualTo(20), "A small shield soaks the opening strikes, leaving the rest for the enemy.");
+            Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0), "Later strikes still land once the shield is gone.");
+
+            var halo = BattleSkillPipeline.Find("light-dawnbreak-halo");
+            var breaker = Lab(new[] { halo }, BattleSkills.Find("grass-grove-focus"));
+            RaiseEnemyShield(breaker, 500);
+            Assert.That(breaker.TryUseSkill(0), Is.True, breaker.LastMessage);
+            Assert.That(breaker.LastPlayerShieldAbsorbed, Is.Zero, "The halo breaks the shield before damage.");
+            Assert.That(breaker.EnemyShield, Is.Zero);
+            Assert.That(breaker.LastPlayerDamage, Is.GreaterThan(0));
+        }
+
+        [Test] public void EachNewSkillHasItsOwnDistinctMechanicOrNumbers()
+        {
+            var signature = Delivered(SkillDelivery.Area).Concat(Delivered(SkillDelivery.MultiHit)).Select(skill =>
+            {
+                var fx = skill.Effects;
+                return string.Join("/", skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, fx.Hits, fx.PiercePercent,
+                    fx.ShieldPiercePercent, fx.LifestealPercent, fx.CriticalBonusPoints, fx.FinisherBonusPercent, fx.BreakShield, fx.ConsumesPoison, fx.DisruptUses, fx.Delivery);
+            }).ToArray();
+            Assert.That(signature.Distinct().Count(), Is.EqualTo(20));
+        }
+
+        [Test] public void InvalidDeliveryCombinationsAreRejected()
+        {
+            var seed = SkillPrototypeCatalog.Load().Single(p => p.Record.name == "Quakeroot Ring").Record;
+            void Reject(string label, Action<SkillPrototypeRecord> change)
+            {
+                var record = JsonUtility.FromJson<SkillPrototypeRecord>(JsonUtility.ToJson(seed));
+                record.id = "proto-fixture-" + label;
+                record.name = "Fixture " + label;
+                change(record);
+                string json = "{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[" + JsonUtility.ToJson(record) + "]}";
+                Assert.Throws<InvalidDataException>(() => SkillPrototypeCatalog.Parse(json), label);
+            }
+            Reject("area-direct", r => { r.category = "Direct"; r.animation += " returns and restores position"; });
+            Reject("area-two-hits", r => r.hits = 2);
+            Reject("multi-one-hit", r => { r.delivery = "MultiHit"; r.hits = 1; });
+            Reject("area-buff", r => { r.category = "Buff"; r.power = 0; r.status = "Empower"; r.statusTurns = 3; r.shieldPierce = 0; });
+            Reject("unknown", r => r.delivery = "Sweep");
+        }
+
+        [Test] public void ExistingSkillsKeepStandardDeliveryAndTheirOriginalKinds()
+        {
+            foreach (var skill in BattleSkills.All)
+                Assert.That(skill.Effects?.Delivery ?? SkillDelivery.Standard, Is.EqualTo(SkillDelivery.Standard), skill.Id);
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "skill": "Stormveil Surge",
+  "source_prototype": "proto-electric-stormveil-surge",
+  "production_id": "electric-stormveil-surge",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Static veil rises\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Current sheet advances\": the projectile or effect in flight, leading RIGHT.",
+    "Row 3 frames 8-11 \"Veil falls on the target\": contact at the target: a centred hit and directional scatter.",
+    "Row 4 frames 12-15 \"Static drains away\": the remnants dissipating with large transparent gaps."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, RANGED Electric skill STORMVEIL SURGE. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: electric yellow, white-hot cores and indigo outlines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~2.3 s). Anticipation: the caster leans back as static lifts from its fur into a rippling veil overhead. Release: the veil stretches into a bright sheet of current that advances over the ground toward the target. Contact: the sheet drops over the target from above and sides, every thread of current striking at once. Signature: a hanging curtain of current. Finish: the curtain fizzles upward in static droplets. Row 1 frames 0-3 \"Static veil rises\": caster-side charge around an open centre for the still-visible caster. Row 2 frames 4-7 \"Current sheet advances\": the projectile or effect in flight, leading RIGHT. Row 3 frames 8-11 \"Veil falls on the target\": contact at the target: a centred hit and directional scatter. Row 4 frames 12-15 \"Static drains away\": the remnants dissipating with large transparent gaps. AREA delivery: the effect must visibly expand, surround or converge on the target in rows 2 and 3, with one closing contact beat. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, STORMVEIL SURGE, a Electric Ranged skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in electric yellow, white-hot cores and indigo outlines. Centre motif: the skill's signature, \"Veil falls on the target\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py electric-stormveil-surge",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/StormveilSurge/stormveil-surge-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-stormveil-surge.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-stormveil-surge-small.png"
+}

@@ -1,0 +1,18 @@
+{
+  "skill": "Skyspiral Cyclone",
+  "source_prototype": "proto-air-skyspiral-cyclone",
+  "production_id": "air-skyspiral-cyclone",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Wind ribbons gather\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Spiral widens upward\": the projectile or effect in flight, leading RIGHT.",
+    "Row 3 frames 8-11 \"Cyclone closes on the target\": contact at the target: a centred hit and directional scatter.",
+    "Row 4 frames 12-15 \"Ribbons unspin\": the remnants dissipating with large transparent gaps."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, RANGED Air skill SKYSPIRAL CYCLONE. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: pale sky cyan, white wind ribbons and silver feather edges; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~2.2 s). Anticipation: the caster hops and thin wind ribbons gather around its feet. Release: a spiral of wind leaves the caster and widens as it rises toward the target. Contact: the cyclone wraps the target from all sides and snaps tight, one buffeting burst at the target's body. Signature: a widening then tightening spiral. Finish: the ribbons unspin into drifting feathers of air. Row 1 frames 0-3 \"Wind ribbons gather\": caster-side charge around an open centre for the still-visible caster. Row 2 frames 4-7 \"Spiral widens upward\": the projectile or effect in flight, leading RIGHT. Row 3 frames 8-11 \"Cyclone closes on the target\": contact at the target: a centred hit and directional scatter. Row 4 frames 12-15 \"Ribbons unspin\": the remnants dissipating with large transparent gaps. AREA delivery: the effect must visibly expand, surround or converge on the target in rows 2 and 3, with one closing contact beat. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, SKYSPIRAL CYCLONE, a Air Ranged skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in pale sky cyan, white wind ribbons and silver feather edges. Centre motif: the skill's signature, \"Cyclone closes on the target\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py air-skyspiral-cyclone",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SkyspiralCyclone/skyspiral-cyclone-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-skyspiral-cyclone.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-skyspiral-cyclone-small.png"
+}

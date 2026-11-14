@@ -100,6 +100,27 @@ SKILLS = {
     'proto-psychic-foresight-palm': (2.0, 'glide', ('Foresight echo appears', 'Footless glide', 'Palm strike on echo', 'Force ring fades')),
     'proto-psychic-thought-siphon': (1.9, 'lean', ('Palm lifts', 'Thought thread drawn', 'Broken thread loop', 'Orb dims')),
     'proto-psychic-prism-mind-ward': (1.7, 'anchored', ('Light point hangs', 'Prism panes assemble', 'Prism pane loop', 'Panes drift apart')),
+    # --- ten Area and ten Multi-Hit skills (delivery layered on Ranged and Direct; code-ready, awaiting art)
+    'proto-land-quakeroot-ring': (2.3, 'brace', ('Roots stir underfoot', 'Root ring races outward', 'Ring closes on the target', 'Roots sink into soil')),
+    'proto-air-skyspiral-cyclone': (2.2, 'hop', ('Wind ribbons gather', 'Spiral widens upward', 'Cyclone closes on the target', 'Ribbons unspin')),
+    'proto-electric-stormveil-surge': (2.3, 'lean', ('Static veil rises', 'Current sheet advances', 'Veil falls on the target', 'Static drains away')),
+    'proto-fire-cinderstorm-nova': (2.4, 'recoil', ('Heat shimmer swells', 'Ember halo expands', 'Nova closes on the target', 'Cinders settle')),
+    'proto-ice-whiteout-basin': (2.3, 'brace', ('Frost mist gathers', 'Snow basin spreads', 'Frost closes on the target', 'Snow melts away')),
+    'proto-water-tidebloom-surge': (2.3, 'squash', ('Water wells up', 'Tide ring rolls out', 'Bloom closes on the target', 'Spray rains down')),
+    'proto-dark-eclipse-shroud': (2.3, 'levitate', ('Light dims around caster', 'Shadow dome spreads', 'Shroud closes on the target', 'Shadow lifts')),
+    'proto-light-dawnbreak-halo': (2.2, 'still', ('Dawn glow gathers', 'Halo ring expands', 'Light closes on the target', 'Glow fades to motes')),
+    'proto-poison-miasma-bloom': (2.3, 'puff', ('Spore sacs swell', 'Miasma cloud drifts', 'Bloom closes on the target', 'Cloud thins away')),
+    'proto-psychic-mindquake-dome': (2.3, 'levitate', ('Thought rings form', 'Dome of rings expands', 'Dome closes on the target', 'Rings smooth out')),
+    'proto-land-rootfist-barrage': (2.4, 'bound', ('Fists wrap in roots', 'Bounding approach', 'Three rooted punches', 'Roots shed and return')),
+    'proto-electric-voltpunch-chain': (2.1, 'zigzag', ('Fists crackle', 'Zigzag strobe approach', 'Three chained punches', 'Sparks bleed off')),
+    'proto-fire-emberfist-flurry': (2.3, 'dash', ('Fists ignite', 'Low flame dash', 'Four flame punches', 'Ash flakes fall')),
+    'proto-water-torrent-combo': (2.2, 'surf', ('Water coils on fins', 'Surfing approach', 'Two water strikes', 'Wake recedes')),
+    'proto-dark-nightclaw-triple': (2.2, 'vanish', ('Outline darkens', 'Vanish and flank', 'Three shadow slashes', 'Shadow re-forms home')),
+    'proto-psychic-echo-palm-series': (2.2, 'glide', ('Echo images appear', 'Footless glide', 'Palm and echo palm', 'Force rings fade')),
+    'proto-air-gale-talon-volley': (2.2, 'hop', ('Talons of wind form', 'Four feathers fly', 'Feathers strike in turn', 'Wind unspins')),
+    'proto-ice-hailstep-volley': (2.3, 'brace', ('Hailstones form', 'Three stones arc', 'Stones strike in turn', 'Frost scatters')),
+    'proto-light-prism-lance-salvo': (2.3, 'still', ('Prism lances form', 'Four lances fly', 'Lances strike in turn', 'Light disperses')),
+    'proto-poison-venomthorn-spray': (2.3, 'puff', ('Thorn sacs swell', 'Three thorns spit', 'Thorns strike in turn', 'Venom drips away')),
 }
 
 # Normalized markers per category: (preparation, release, contact, recovery).
@@ -142,7 +163,8 @@ def has_effects(r):
     return (r['hits'] != 1 or r['pierce'] > 0 or r['breakShield'] or r['shieldPierce'] > 0 or r['lifesteal'] > 0 or
             r['critBonus'] > 0 or r['finisherBonus'] > 0 or r['finisherThreshold'] > 0 or r['applies'] != 'None' or
             r['conditionTurns'] > 0 or r['exploits'] != 'None' or r['exploitBonus'] > 0 or r['consumes'] or
-            r['consumesPoison'] or r['selfHeal'] > 0 or r['cleanseSelf'] or r['reflect'] > 0 or r['disrupt'] > 0)
+            r['consumesPoison'] or r['selfHeal'] > 0 or r['cleanseSelf'] or r['reflect'] > 0 or r['disrupt'] > 0 or
+            r.get('delivery', 'Standard') not in ('', 'Standard'))
 
 
 def cs_bool(value):
@@ -157,10 +179,11 @@ def cs_definition(record):
             f'SkillBehavior.{r["behavior"]}', str(r['minimumOffence'])]
     named = [f'maxUses: {r["uses"]}']
     if has_effects(r):
-        named.append('effects: new SkillEffects({}, {}, {}, {}, {}, {}, {}, {}, ElementalCondition.{}, {}, ElementalCondition.{}, {}, {}, {}, {}, {}, {}, {})'.format(
+        named.append('effects: new SkillEffects({}, {}, {}, {}, {}, {}, {}, {}, ElementalCondition.{}, {}, ElementalCondition.{}, {}, {}, {}, {}, {}, {}, {}{})'.format(
             r['hits'], r['pierce'], cs_bool(r['breakShield']), r['shieldPierce'], r['lifesteal'], r['critBonus'],
             r['finisherThreshold'], r['finisherBonus'], r['applies'], r['conditionTurns'], r['exploits'], r['exploitBonus'],
-            cs_bool(r['consumes']), cs_bool(r['consumesPoison']), r['selfHeal'], cs_bool(r['cleanseSelf']), r['reflect'], r['disrupt']))
+            cs_bool(r['consumes']), cs_bool(r['consumesPoison']), r['selfHeal'], cs_bool(r['cleanseSelf']), r['reflect'], r['disrupt'],
+            '' if r.get('delivery', 'Standard') in ('', 'Standard') else ', delivery: SkillDelivery.' + r['delivery']))
     return '            Entry("{}", new BattleSkill({}, {})),'.format(r['id'], ', '.join(args), ', '.join(named))
 
 
@@ -179,7 +202,7 @@ def spec(record):
         'productionId': pid, 'prototypeId': record['id'], 'name': record['name'], 'element': record['element'],
         'category': category, 'motion': motion, 'duration': duration,
         'preparation': prep, 'release': release, 'contact': contact, 'recovery': recovery,
-        'hits': record['hits'], 'tracks': list(tracks), 'phases': phases,
+        'hits': record['hits'], 'delivery': record.get('delivery') or 'Standard', 'tracks': list(tracks), 'phases': phases,
         'persistent': status,
         'conditionIndicator': rules['applies'] != 'None',
         'accent': list(primary), 'edge': list(dark), 'core': list(light),
@@ -199,6 +222,11 @@ def art_source(record, s):
     for i, (track, row) in enumerate(zip(s['tracks'], rows)):
         lines.append(f'Row {i + 1} frames {i * 4}-{i * 4 + 3} "{track}": {row}.')
     sequence = re.split(r' (Ranged|Direct|Buff|Debuff|Shield):', record['animation'])[0]
+    delivery = record.get('delivery') or 'Standard'
+    delivery_note = {
+        'Area': ' AREA delivery: the effect must visibly expand, surround or converge on the target in rows 2 and 3, with one closing contact beat.',
+        'MultiHit': f' MULTI-HIT delivery: row 3 holds {record["hits"]} clearly distinct strike beats, one per gameplay hit, each readable on its own.',
+    }.get(delivery, '')
     atlas_prompt = (
         f'Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, '
         f'{s["category"].upper()} {record["element"]} skill {record["name"].upper()}. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. '
@@ -206,7 +234,7 @@ def art_source(record, s):
         f'Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, '
         f'palette: {words}; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, '
         f'character, face, scenery or ground. Choreography: {sequence} ' + ' '.join(lines) +
-        ' Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.')
+        delivery_note + ' Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.')
     rune_prompt = (
         f'Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, '
         f'{record["name"].upper()}, a {record["element"]} {s["category"]} skill. Square PNG with genuine transparent alpha outside one round disk, '

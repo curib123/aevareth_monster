@@ -31,6 +31,11 @@ Only use existing supported gameplay skill categories:
 - **Debuff:** Applies a harmful effect to the enemy through the existing status system.
 - **Shield:** Provides defensive protection through the existing shield system.
 
+**Delivery (Area and Multi-Hit).** Area and Multi-Hit are delivery styles layered on Ranged and Direct, not additional kinds (`SkillDelivery` in `SkillEffects.cs`; `delivery` in the lab record). Every skill keeps one of the five kinds above, so cards, role icons, saves and enemy AI are unchanged.
+
+- **Area** is always a Ranged skill: one resolved hit, the caster stays at its anchor, and the effect visibly expands, surrounds or converges on the target's body. Gameplay stays single-target; only the opposing monster takes damage, never an ally or inactive monster, and targeting never depends on particle collisions.
+- **Multi-Hit** resolves two to four real hits (`SkillEffects.Hits`). Each strike has its own contact beat synchronized with resolution, shield check and damage; decorative particles never deal damage. Direct Multi-Hit skills follow the Direct execution rules; Ranged ones follow the Ranged rules.
+
 Do not reintroduce Ultimate as a separate category.
 
 Do not add Passive as an active skill category. Preserve monster-specific passive abilities separately where supported.

@@ -1,0 +1,18 @@
+{
+  "skill": "Tidebloom Surge",
+  "source_prototype": "proto-water-tidebloom-surge",
+  "production_id": "water-tidebloom-surge",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Water wells up\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Tide ring rolls out\": the projectile or effect in flight, leading RIGHT.",
+    "Row 3 frames 8-11 \"Bloom closes on the target\": contact at the target: a centred hit and directional scatter.",
+    "Row 4 frames 12-15 \"Spray rains down\": the remnants dissipating with large transparent gaps."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, RANGED Water skill TIDEBLOOM SURGE. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: ocean blue, foam white, teal currents and deep navy outlines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~2.3 s). Anticipation: the caster squashes low and water wells up around its feet in a shallow pool. Release: a ring of tide rolls out across the ground toward the target, rising as it goes. Contact: the tide curls up around the target and blooms shut like a flower, one soaking burst at the body. Signature: a blooming tide that closes on the target. Finish: spray rains down and the pool shrinks away. Row 1 frames 0-3 \"Water wells up\": caster-side charge around an open centre for the still-visible caster. Row 2 frames 4-7 \"Tide ring rolls out\": the projectile or effect in flight, leading RIGHT. Row 3 frames 8-11 \"Bloom closes on the target\": contact at the target: a centred hit and directional scatter. Row 4 frames 12-15 \"Spray rains down\": the remnants dissipating with large transparent gaps. AREA delivery: the effect must visibly expand, surround or converge on the target in rows 2 and 3, with one closing contact beat. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, TIDEBLOOM SURGE, a Water Ranged skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in ocean blue, foam white, teal currents and deep navy outlines. Centre motif: the skill's signature, \"Bloom closes on the target\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py water-tidebloom-surge",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/TidebloomSurge/tidebloom-surge-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-tidebloom-surge.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-tidebloom-surge-small.png"
+}
