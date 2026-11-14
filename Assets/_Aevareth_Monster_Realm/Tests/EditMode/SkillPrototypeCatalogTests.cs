@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>The developer-only catalog of 100 prototype skills: its shape, its isolation from the game, and that every
+    /// <summary>The developer-only catalog of 50 prototype skills: its shape, its isolation from the game, and that every
     /// definition resolves a bounded, valid turn in the Editor lab.</summary>
     public sealed class SkillPrototypeCatalogTests
     {
@@ -26,18 +26,18 @@ namespace Aevareth.Tests.EditMode
             _assets.Clear();
         }
 
-        [Test] public void CatalogHoldsOneHundredOriginalDefinitionsInTheRequestedShape()
+        [Test] public void CatalogHoldsFiftyOriginalDefinitionsInTheRequestedShape()
         {
-            Assert.That(_catalog.Count, Is.EqualTo(100));
+            Assert.That(_catalog.Count, Is.EqualTo(50));
             var byKind = _catalog.GroupBy(p => p.Skill.Kind).ToDictionary(g => g.Key, g => g.Count());
-            Assert.That(byKind[SkillKind.Ranged], Is.EqualTo(30)); Assert.That(byKind[SkillKind.Direct], Is.EqualTo(25));
-            Assert.That(byKind[SkillKind.Buff], Is.EqualTo(15)); Assert.That(byKind[SkillKind.Debuff], Is.EqualTo(20));
+            Assert.That(byKind[SkillKind.Ranged], Is.EqualTo(15)); Assert.That(byKind[SkillKind.Direct], Is.EqualTo(13));
+            Assert.That(byKind[SkillKind.Buff], Is.EqualTo(6)); Assert.That(byKind[SkillKind.Debuff], Is.EqualTo(6));
             Assert.That(byKind[SkillKind.Shield], Is.EqualTo(10));
             foreach (string element in ElementNames)
-                Assert.That(_catalog.Count(p => p.Record.element == element), Is.EqualTo(10), element + " has ten prototypes.");
-            Assert.That(_catalog.Select(p => p.Skill.Id).Distinct().Count(), Is.EqualTo(100));
-            Assert.That(_catalog.Select(p => p.Skill.DisplayName).Distinct().Count(), Is.EqualTo(100));
-            Assert.That(_catalog.Select(p => p.Record.animation).Distinct().Count(), Is.EqualTo(100), "Every skill has its own choreography.");
+                Assert.That(_catalog.Count(p => p.Record.element == element), Is.EqualTo(5), element + " has five prototypes.");
+            Assert.That(_catalog.Select(p => p.Skill.Id).Distinct().Count(), Is.EqualTo(50));
+            Assert.That(_catalog.Select(p => p.Skill.DisplayName).Distinct().Count(), Is.EqualTo(50));
+            Assert.That(_catalog.Select(p => p.Record.animation).Distinct().Count(), Is.EqualTo(50), "Every skill has its own choreography.");
             foreach (var prototype in _catalog)
             {
                 Assert.That(prototype.Readiness, Is.Not.EqualTo(SkillReadiness.ProductionReady));
@@ -56,10 +56,20 @@ namespace Aevareth.Tests.EditMode
             // A promoted record keeps its id and lab milestone and is marked Tested; see VenomRuptureTests.
             var promoted = new[] { "proto-poison-venom-rupture" };
             Assert.That(wave.All(p => p.Readiness == (promoted.Contains(p.Record.id) ? SkillReadiness.Tested : SkillReadiness.ReadyForVisualProduction)), Is.True);
-            Assert.That(_catalog.Where(p => p.Record.wave != 1).All(p => p.Readiness == SkillReadiness.LogicOnly), Is.True,
-                "Later definitions stay logic-only until their own mechanics are reviewed and visuals planned.");
+            Assert.That(_catalog.Where(p => p.Record.wave != 1).All(p => p.Readiness == SkillReadiness.LogicOnly || p.Readiness == SkillReadiness.ReadyForVisualProduction), Is.True,
+                "Later definitions are logic-only, or ready for visual production once their own animation sequence is authored.");
             var tested = typeof(ModularCombatEffectTests).GetMethods().SelectMany(m => m.GetCustomAttributes(typeof(TestAttribute), false).Length > 0 ? new[] { m } : Array.Empty<MethodInfo>()).Count();
             Assert.That(tested, Is.GreaterThanOrEqualTo(10), "Wave-one mechanics have dedicated lab tests.");
+        }
+
+        [Test] public void EveryRecordReadyForVisualProductionHasItsOwnAuthoredSequence()
+        {
+            foreach (var prototype in _catalog.Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction && p.Record.wave != 1))
+            {
+                StringAssert.StartsWith("Sequence (~", prototype.Record.animation, prototype.Skill.Id);
+                StringAssert.Contains("Signature:", prototype.Record.animation, prototype.Skill.Id);
+                StringAssert.Contains("Finish:", prototype.Record.animation, prototype.Skill.Id);
+            }
         }
 
         [Test] public void PrototypesNeverReachProductionCatalogsLearnsetsOrShippedData()

@@ -82,14 +82,14 @@ its deterministic, seed-free choices. `BattleState.Tactics.cs` adds:
 
 ## Prototype skill catalog
 
-`Data/Adventure/Skills/Prototypes/skill-prototypes.json` (outside Resources) holds **100** original definitions: Ranged 30,
-Direct 25, Buff 15, Debuff 20, Shield 10, ten per element. Each has a stable `proto-` id, element, category, power, uses,
+`Data/Adventure/Skills/Prototypes/skill-prototypes.json` (outside Resources) holds **50** original definitions: Ranged 15,
+Direct 13, Buff 6, Debuff 6, Shield 10, five per element (the ten wave-one skills plus four wave-two skills per element, trimmed from 100 on 2026-11-14). Each has a stable `proto-` id, element, category, power, uses,
 unlock level, status and effect rules, combo and counterplay notes, an animation sequence, a camera specification, a
 five-phase SFX timing specification and a developer placeholder. `SkillPrototypeCatalog` (Editor-only) validates and loads it.
 
 | Readiness | Meaning | Count |
 | --- | --- | ---: |
-| `LogicOnly` | Rules defined and validated generically | 90 |
+| `LogicOnly` | Rules defined and validated generically | 40 |
 | `ReadyForVisualProduction` | Wave one: mechanics covered by dedicated lab tests; specs ready for art, animation and audio | 9 |
 | `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 1 (Venom Rupture) |
 | `VisualsIntegrated`, `ProductionReady` | Not yet reached by any prototype | 0 |
@@ -110,6 +110,6 @@ Hexfang Bite, Dawnward Purge, Venom Rupture and Psyshard Sigil.
 ## Verification
 
 `ModularCombatEffectTests` (every combo, multi-hit counting, the shared Debuff slot, reflection, determinism, bounds, older
-checkpoints) and `SkillPrototypeCatalogTests` (shape, isolation, and a bounded, valid lab turn for all 100 definitions).
+checkpoints) and `SkillPrototypeCatalogTests` (shape, isolation, and a bounded, valid lab turn for all 50 definitions).
 These are EditMode rule tests: apart from the promoted Venom Rupture, no prototype has art, animation, audio, HUD feedback
 or a device test yet.
