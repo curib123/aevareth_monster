@@ -2102,6 +2102,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "water-riptide-lance",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-riptide-lance-charge.wav",
+     "beats": [
+      {
+       "name": "Whirlpool spins begins",
+       "normalized": 0.02,
+       "seconds": 0.042
+      },
+      {
+       "name": "Whirlpool spins peaks",
+       "normalized": 0.23,
+       "seconds": 0.483
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-riptide-lance-release.wav",
+     "beats": [
+      {
+       "name": "Corkscrew spear flight",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-riptide-lance-impact.wav",
+     "beats": [
+      {
+       "name": "Drilling contact",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-riptide-lance-block.wav",
+     "beats": [
+      {
+       "name": "shield catches riptide lance",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-riptide-lance-recovery.wav",
+     "beats": [
+      {
+       "name": "Droplet rain",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

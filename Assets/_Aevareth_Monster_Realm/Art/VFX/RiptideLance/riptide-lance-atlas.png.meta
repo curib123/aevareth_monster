@@ -1,0 +1,960 @@
+fileFormatVersion: 2
+guid: e1c69069645a40c42ab343285843e7d9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3960857487823710050
+    second: riptide-lance-atlas_0
+  - first:
+      213: -8233346438820222918
+    second: riptide-lance-atlas_1
+  - first:
+      213: 8260348616859855148
+    second: riptide-lance-atlas_2
+  - first:
+      213: -3361485658920682856
+    second: riptide-lance-atlas_3
+  - first:
+      213: -7154564184176732250
+    second: riptide-lance-atlas_4
+  - first:
+      213: 2293065966146527896
+    second: riptide-lance-atlas_5
+  - first:
+      213: 4973564291973951382
+    second: riptide-lance-atlas_6
+  - first:
+      213: -2325842497669659673
+    second: riptide-lance-atlas_7
+  - first:
+      213: 9030567576913751062
+    second: riptide-lance-atlas_8
+  - first:
+      213: -5919864304505444935
+    second: riptide-lance-atlas_9
+  - first:
+      213: 7124737915891281734
+    second: riptide-lance-atlas_10
+  - first:
+      213: -1673426930905937536
+    second: riptide-lance-atlas_11
+  - first:
+      213: 7964527813547989521
+    second: riptide-lance-atlas_12
+  - first:
+      213: -3916366975587003366
+    second: riptide-lance-atlas_13
+  - first:
+      213: -3401362658936655090
+    second: riptide-lance-atlas_14
+  - first:
+      213: -8572189979114712844
+    second: riptide-lance-atlas_15
+  - first:
+      213: 6449016100673035899
+    second: riptide-lance-atlas_16
+  - first:
+      213: 3174792018976417111
+    second: riptide-lance-atlas_17
+  - first:
+      213: 6840537614505921786
+    second: riptide-lance-atlas_18
+  - first:
+      213: 7611507968141258942
+    second: riptide-lance-atlas_19
+  - first:
+      213: -7055185078327073260
+    second: riptide-lance-atlas_20
+  - first:
+      213: -1707844012200030324
+    second: riptide-lance-atlas_21
+  - first:
+      213: 2483308833752378269
+    second: riptide-lance-atlas_22
+  - first:
+      213: -7372212476333265906
+    second: riptide-lance-atlas_23
+  - first:
+      213: 6969473644067366995
+    second: riptide-lance-atlas_24
+  - first:
+      213: 1304518096158783681
+    second: riptide-lance-atlas_25
+  - first:
+      213: 570302735951312945
+    second: riptide-lance-atlas_26
+  - first:
+      213: -8008915156305516632
+    second: riptide-lance-atlas_27
+  - first:
+      213: 3024865178768521847
+    second: riptide-lance-atlas_28
+  - first:
+      213: -4586547941036588501
+    second: riptide-lance-atlas_29
+  - first:
+      213: -408884805306180145
+    second: riptide-lance-atlas_30
+  - first:
+      213: -4373387731503915388
+    second: riptide-lance-atlas_31
+  - first:
+      213: 1055844052788512278
+    second: riptide-lance-atlas_32
+  - first:
+      213: -1643249926834352382
+    second: riptide-lance-atlas_33
+  - first:
+      213: -8476501996546704965
+    second: riptide-lance-atlas_34
+  - first:
+      213: -557681000434217731
+    second: riptide-lance-atlas_35
+  - first:
+      213: -2164261973208426276
+    second: riptide-lance-atlas_36
+  - first:
+      213: 6470187621572400103
+    second: riptide-lance-atlas_37
+  - first:
+      213: -2042513217182253384
+    second: riptide-lance-atlas_38
+  - first:
+      213: -7263854715074022820
+    second: riptide-lance-atlas_39
+  - first:
+      213: 2043669393831149110
+    second: riptide-lance-atlas_40
+  - first:
+      213: 3618572943092374379
+    second: riptide-lance-atlas_41
+  - first:
+      213: 5112050381282281726
+    second: riptide-lance-atlas_42
+  - first:
+      213: 5933761275092244687
+    second: riptide-lance-atlas_43
+  - first:
+      213: 5045935763093308177
+    second: riptide-lance-atlas_44
+  - first:
+      213: 4438259347500372323
+    second: riptide-lance-atlas_45
+  - first:
+      213: -7391125015832528998
+    second: riptide-lance-atlas_46
+  - first:
+      213: 8699447652370914723
+    second: riptide-lance-atlas_47
+  - first:
+      213: -1833258049785822401
+    second: riptide-lance-atlas_48
+  - first:
+      213: 2804200233437837458
+    second: riptide-lance-atlas_49
+  - first:
+      213: 3015227016858984283
+    second: riptide-lance-atlas_50
+  - first:
+      213: 5289969231160886765
+    second: riptide-lance-atlas_51
+  - first:
+      213: 1776026088162453604
+    second: riptide-lance-atlas_52
+  - first:
+      213: -6504701742713057181
+    second: riptide-lance-atlas_53
+  - first:
+      213: -8830884707064269497
+    second: riptide-lance-atlas_54
+  - first:
+      213: 8234717285105428943
+    second: riptide-lance-atlas_55
+  - first:
+      213: 8441309243081106661
+    second: riptide-lance-atlas_56
+  - first:
+      213: 8358034023842942385
+    second: riptide-lance-atlas_57
+  - first:
+      213: -1069896344600930825
+    second: riptide-lance-atlas_58
+  - first:
+      213: 6198114220611018093
+    second: riptide-lance-atlas_59
+  - first:
+      213: 6855336344424604528
+    second: riptide-lance-atlas_60
+  - first:
+      213: -6767130927282700151
+    second: riptide-lance-atlas_61
+  - first:
+      213: 251601533010447678
+    second: riptide-lance-atlas_62
+  - first:
+      213: 4820001239261721159
+    second: riptide-lance-atlas_63
+  - first:
+      213: -9175300028049324678
+    second: riptide-lance-atlas_64
+  - first:
+      213: 2321246753880750558
+    second: riptide-lance-atlas_65
+  - first:
+      213: 5994432633120127995
+    second: riptide-lance-atlas_66
+  - first:
+      213: -9113542233693305950
+    second: riptide-lance-atlas_67
+  - first:
+      213: 1708283580817122529
+    second: riptide-lance-atlas_68
+  - first:
+      213: 8777156723480029496
+    second: riptide-lance-atlas_69
+  - first:
+      213: -61460406498928976
+    second: riptide-lance-atlas_70
+  - first:
+      213: 5553960907135277404
+    second: riptide-lance-atlas_71
+  - first:
+      213: 1233086334246436428
+    second: riptide-lance-atlas_72
+  - first:
+      213: -1905657175082347308
+    second: riptide-lance-atlas_73
+  - first:
+      213: -1501159618199860789
+    second: riptide-lance-atlas_74
+  - first:
+      213: -629796947235543488
+    second: riptide-lance-atlas_75
+  - first:
+      213: -4368486181179924595
+    second: riptide-lance-atlas_76
+  - first:
+      213: 2249389968242094694
+    second: riptide-lance-atlas_77
+  - first:
+      213: -9093071007004974117
+    second: riptide-lance-atlas_78
+  - first:
+      213: -8829828769874966370
+    second: riptide-lance-atlas_79
+  - first:
+      213: 545353694157870049
+    second: riptide-lance-atlas_80
+  - first:
+      213: 6586249437986353559
+    second: riptide-lance-atlas_81
+  - first:
+      213: 8598873655262427053
+    second: riptide-lance-atlas_82
+  - first:
+      213: 5320794671325223746
+    second: riptide-lance-atlas_83
+  - first:
+      213: 8085185859787675831
+    second: riptide-lance-atlas_84
+  - first:
+      213: 658686356338509342
+    second: riptide-lance-atlas_85
+  - first:
+      213: -8725320812793385636
+    second: riptide-lance-atlas_86
+  - first:
+      213: -2839573256015667369
+    second: riptide-lance-atlas_87
+  - first:
+      213: -1489063138357021371
+    second: riptide-lance-atlas_88
+  - first:
+      213: -8961815530852136845
+    second: riptide-lance-atlas_89
+  - first:
+      213: -475825323421289915
+    second: riptide-lance-atlas_90
+  - first:
+      213: -7585499682680443160
+    second: riptide-lance-atlas_91
+  - first:
+      213: -2237292680471010561
+    second: riptide-lance-atlas_92
+  - first:
+      213: 3321519627382047565
+    second: riptide-lance-atlas_93
+  - first:
+      213: -5149527758040699522
+    second: riptide-lance-atlas_94
+  - first:
+      213: -7345884247846472130
+    second: riptide-lance-atlas_95
+  - first:
+      213: 8357528135113000730
+    second: riptide-lance-atlas_96
+  - first:
+      213: 7643473372268284910
+    second: riptide-lance-atlas_97
+  - first:
+      213: 2156417758440393778
+    second: riptide-lance-atlas_98
+  - first:
+      213: -5505470195819465355
+    second: riptide-lance-atlas_99
+  - first:
+      213: 4045379070359021488
+    second: riptide-lance-atlas_100
+  - first:
+      213: 3540879671836395745
+    second: riptide-lance-atlas_101
+  - first:
+      213: 8511371389210017359
+    second: riptide-lance-atlas_102
+  - first:
+      213: -1111669779030611170
+    second: riptide-lance-atlas_103
+  - first:
+      213: 2608291038750945347
+    second: riptide-lance-atlas_104
+  - first:
+      213: 7923558275638915657
+    second: riptide-lance-atlas_105
+  - first:
+      213: 4419762466669515043
+    second: riptide-lance-atlas_106
+  - first:
+      213: -2753730411730272138
+    second: riptide-lance-atlas_107
+  - first:
+      213: -1571420038472965069
+    second: riptide-lance-atlas_108
+  - first:
+      213: 7419685399503916846
+    second: riptide-lance-atlas_109
+  - first:
+      213: -6645532195837769730
+    second: riptide-lance-atlas_110
+  - first:
+      213: -5924645157995942932
+    second: riptide-lance-atlas_111
+  - first:
+      213: -5713550331862204601
+    second: riptide-lance-atlas_112
+  - first:
+      213: 2671335350853940343
+    second: riptide-lance-atlas_113
+  - first:
+      213: -1629698885805281671
+    second: riptide-lance-atlas_114
+  - first:
+      213: -7799740693450096183
+    second: riptide-lance-atlas_115
+  - first:
+      213: 2059273049277947584
+    second: riptide-lance-atlas_116
+  - first:
+      213: -5151881174642435949
+    second: riptide-lance-atlas_117
+  - first:
+      213: 2815449549615663742
+    second: riptide-lance-atlas_118
+  - first:
+      213: 152159157679061869
+    second: riptide-lance-atlas_119
+  - first:
+      213: 8346740708550775300
+    second: riptide-lance-atlas_120
+  - first:
+      213: -4344882697304017537
+    second: riptide-lance-atlas_121
+  - first:
+      213: 7045815829850378791
+    second: riptide-lance-atlas_122
+  - first:
+      213: -7621655272161979261
+    second: riptide-lance-atlas_123
+  - first:
+      213: 7201077385732938615
+    second: riptide-lance-atlas_124
+  - first:
+      213: 5901765130193342491
+    second: riptide-lance-atlas_125
+  - first:
+      213: 4893447744991622504
+    second: riptide-lance-atlas_126
+  - first:
+      213: 9060652410508214941
+    second: riptide-lance-atlas_127
+  - first:
+      213: -1293274484524740107
+    second: riptide-lance-atlas_128
+  - first:
+      213: 7389717348994419814
+    second: riptide-lance-atlas_129
+  - first:
+      213: 2103329143996201773
+    second: riptide-lance-atlas_130
+  - first:
+      213: 2391126440577896450
+    second: riptide-lance-atlas_131
+  - first:
+      213: 5763486493760412823
+    second: riptide-lance-atlas_132
+  - first:
+      213: -4257094622508814203
+    second: riptide-lance-atlas_133
+  - first:
+      213: -1090554626839831710
+    second: riptide-lance-atlas_134
+  - first:
+      213: 8260266962983383087
+    second: riptide-lance-atlas_135
+  - first:
+      213: 1201029851307471616
+    second: riptide-lance-atlas_136
+  - first:
+      213: -5741163658140926376
+    second: riptide-lance-atlas_137
+  - first:
+      213: 2222135208536395909
+    second: riptide-lance-atlas_138
+  - first:
+      213: -2455219824443498140
+    second: riptide-lance-atlas_139
+  - first:
+      213: 3207437101069822685
+    second: riptide-lance-atlas_140
+  - first:
+      213: 5804617696936662307
+    second: riptide-lance-atlas_141
+  - first:
+      213: 8028471851674142904
+    second: riptide-lance-atlas_142
+  - first:
+      213: -2892337687757072316
+    second: riptide-lance-atlas_143
+  - first:
+      213: -2990375032882425856
+    second: riptide-lance-atlas_144
+  - first:
+      213: -4174785241902179191
+    second: riptide-lance-atlas_145
+  - first:
+      213: 2754023523541020797
+    second: riptide-lance-atlas_146
+  - first:
+      213: 3782072987774649628
+    second: riptide-lance-atlas_147
+  - first:
+      213: 1289161367380117594
+    second: riptide-lance-atlas_148
+  - first:
+      213: -8908811373638974077
+    second: riptide-lance-atlas_149
+  - first:
+      213: -3516806924378359936
+    second: riptide-lance-atlas_150
+  - first:
+      213: -9214561948202963761
+    second: riptide-lance-atlas_151
+  - first:
+      213: -2167490633403559683
+    second: riptide-lance-atlas_152
+  - first:
+      213: 9145848790300365009
+    second: riptide-lance-atlas_153
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: riptide-lance-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a60d0257ed7ee7d4c88fc26eece11b91
+      internalID: 1966417102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfa80cb6d6bbb1e45ac724cb9620e161
+      internalID: 1333001444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad91edd75c72d274584c0aa425732f6f
+      internalID: -371908284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afa2b5bf31eb0e54691e1afdee9d6082
+      internalID: 1257249169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402a829e91d8cfa47a426da89e864570
+      internalID: 278873215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b9b9b3a85bcf1c4eb242db238a15100
+      internalID: 993472080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7c7ac6424f97d14fbeaf43f944dc99c
+      internalID: 430609340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56cd5213fc1388e4d92d8d8f55c84719
+      internalID: 44664410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df873f9b5897c364d8e922b8ead6b9cd
+      internalID: -1196425213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c37fd8ec5dce4944fa020c13a0bf49b2
+      internalID: 1839132200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4aefe5ce715f8448c63668072c5848
+      internalID: -728085957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2cd9c55efba38849b9c0ee76a1b862c
+      internalID: 417529068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f345ae437ebc0a042881f60ee513e68d
+      internalID: -211877296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf1cc4f3982b6c1429510a68f5e11cf8
+      internalID: -1355033944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46fa26507beec2847bf1a23f94a4bfd3
+      internalID: 816623353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: riptide-lance-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8772454dab5b1404c97c687dd321a295
+      internalID: 1016831827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1018380babd42db49af1799c70f0ef72
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      riptide-lance-00: 1966417102
+      riptide-lance-01: 1333001444
+      riptide-lance-02: -371908284
+      riptide-lance-03: 1257249169
+      riptide-lance-04: 278873215
+      riptide-lance-05: 993472080
+      riptide-lance-06: 430609340
+      riptide-lance-07: 44664410
+      riptide-lance-08: -1196425213
+      riptide-lance-09: 1839132200
+      riptide-lance-10: -728085957
+      riptide-lance-11: 417529068
+      riptide-lance-12: -211877296
+      riptide-lance-13: -1355033944
+      riptide-lance-14: 816623353
+      riptide-lance-15: 1016831827
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

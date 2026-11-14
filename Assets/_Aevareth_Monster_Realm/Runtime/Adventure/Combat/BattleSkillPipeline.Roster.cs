@@ -21,6 +21,7 @@ namespace Aevareth.Adventure
             "dark-gloomshard-spread",
             "poison-toxic-spore-rain",
             "air-featherfan-flurry",
+            "water-riptide-lance",
         };
     }
 }
