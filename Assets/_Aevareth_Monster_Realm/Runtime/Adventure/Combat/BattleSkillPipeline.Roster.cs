@@ -40,6 +40,7 @@ namespace Aevareth.Adventure
             "dark-eclipse-shroud",
             "light-dawnbreak-halo",
             "poison-miasma-bloom",
+            "psychic-mindquake-dome",
         };
     }
 }

@@ -3357,6 +3357,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "psychic-mindquake-dome",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindquake-dome-charge.wav",
+     "beats": [
+      {
+       "name": "Thought rings form begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Thought rings form peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindquake-dome-release.wav",
+     "beats": [
+      {
+       "name": "Dome of rings expands",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindquake-dome-impact.wav",
+     "beats": [
+      {
+       "name": "Dome closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindquake-dome-block.wav",
+     "beats": [
+      {
+       "name": "shield catches mindquake dome",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-mindquake-dome-recovery.wav",
+     "beats": [
+      {
+       "name": "Rings smooth out",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

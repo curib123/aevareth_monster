@@ -281,6 +281,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 1c37ef02c3021cb46b44a065673021f6, type: 3}
   - Id: rune_poison-miasma-bloom
     Sprite: {fileID: 21300000, guid: fa40fa94d90fa6d4c8b4332aabc0c0da, type: 3}
+  - Id: rune_psychic-mindquake-dome
+    Sprite: {fileID: 21300000, guid: 68f5e1d6bd04a4349a76ddfc99bb6911, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

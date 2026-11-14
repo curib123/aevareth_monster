@@ -25,6 +25,7 @@ MonoBehaviour:
   - psychic-orbitfall-breaker
   - psychic-foresight-palm
   - psychic-mindwave-ripple
+  - psychic-mindquake-dome
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - ice-glacier-needle
   - light-sunpierce-ray
   - water-tidal-hammerfin
-  - air-swiftwing-rush
   Front: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
   Back: {fileID: -7115489287273977191, guid: d446661522b534446adbe4f1613c8fb1, type: 3}
   EvolutionFront:

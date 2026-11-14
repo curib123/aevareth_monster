@@ -1,0 +1,658 @@
+fileFormatVersion: 2
+guid: dae4c052f82b94144b3031a5fedad6a6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4549784417224263967
+    second: mindquake-dome-atlas_0
+  - first:
+      213: -8600514904140775130
+    second: mindquake-dome-atlas_1
+  - first:
+      213: -3719315909838758038
+    second: mindquake-dome-atlas_2
+  - first:
+      213: -2936893085766356320
+    second: mindquake-dome-atlas_3
+  - first:
+      213: -2092472899998054971
+    second: mindquake-dome-atlas_4
+  - first:
+      213: 8879404606842181616
+    second: mindquake-dome-atlas_5
+  - first:
+      213: -4173562150925549853
+    second: mindquake-dome-atlas_6
+  - first:
+      213: -7970594777826062738
+    second: mindquake-dome-atlas_7
+  - first:
+      213: -8360342704507024885
+    second: mindquake-dome-atlas_8
+  - first:
+      213: 2270887831182207466
+    second: mindquake-dome-atlas_9
+  - first:
+      213: 1134733806835887632
+    second: mindquake-dome-atlas_10
+  - first:
+      213: -2573155476200775742
+    second: mindquake-dome-atlas_11
+  - first:
+      213: 5400764810192451390
+    second: mindquake-dome-atlas_12
+  - first:
+      213: 7863140510417036777
+    second: mindquake-dome-atlas_13
+  - first:
+      213: 6454506539428020210
+    second: mindquake-dome-atlas_14
+  - first:
+      213: -4557199924077557600
+    second: mindquake-dome-atlas_15
+  - first:
+      213: 3724349662371851143
+    second: mindquake-dome-atlas_16
+  - first:
+      213: 7347149844221440388
+    second: mindquake-dome-atlas_17
+  - first:
+      213: 4909296440843511069
+    second: mindquake-dome-atlas_18
+  - first:
+      213: -4919418120121077410
+    second: mindquake-dome-atlas_19
+  - first:
+      213: -5749705652460169466
+    second: mindquake-dome-atlas_20
+  - first:
+      213: -8998237890183629722
+    second: mindquake-dome-atlas_21
+  - first:
+      213: -8340156897381191919
+    second: mindquake-dome-atlas_22
+  - first:
+      213: -1524740859298714807
+    second: mindquake-dome-atlas_23
+  - first:
+      213: 3156610754029379278
+    second: mindquake-dome-atlas_24
+  - first:
+      213: -7635251650887430552
+    second: mindquake-dome-atlas_25
+  - first:
+      213: -8530052369310371485
+    second: mindquake-dome-atlas_26
+  - first:
+      213: -1823096218926788138
+    second: mindquake-dome-atlas_27
+  - first:
+      213: -3220257656868469076
+    second: mindquake-dome-atlas_28
+  - first:
+      213: 4585391835428239716
+    second: mindquake-dome-atlas_29
+  - first:
+      213: -5001419838586206285
+    second: mindquake-dome-atlas_30
+  - first:
+      213: 3155835073523265328
+    second: mindquake-dome-atlas_31
+  - first:
+      213: -3023495830703574871
+    second: mindquake-dome-atlas_32
+  - first:
+      213: 6088865457726124277
+    second: mindquake-dome-atlas_33
+  - first:
+      213: -9159935567159315121
+    second: mindquake-dome-atlas_34
+  - first:
+      213: -1788383192636158668
+    second: mindquake-dome-atlas_35
+  - first:
+      213: -8292569600653839319
+    second: mindquake-dome-atlas_36
+  - first:
+      213: 8960896728731038357
+    second: mindquake-dome-atlas_37
+  - first:
+      213: 1454765622328830834
+    second: mindquake-dome-atlas_38
+  - first:
+      213: -1585664771883509457
+    second: mindquake-dome-atlas_39
+  - first:
+      213: -4716371509560597495
+    second: mindquake-dome-atlas_40
+  - first:
+      213: 7479518637398366948
+    second: mindquake-dome-atlas_41
+  - first:
+      213: 3762362194924118791
+    second: mindquake-dome-atlas_42
+  - first:
+      213: 8980039278417128341
+    second: mindquake-dome-atlas_43
+  - first:
+      213: -4132481382413405046
+    second: mindquake-dome-atlas_44
+  - first:
+      213: 836348011476922351
+    second: mindquake-dome-atlas_45
+  - first:
+      213: -8761405056963759065
+    second: mindquake-dome-atlas_46
+  - first:
+      213: 263788067152837509
+    second: mindquake-dome-atlas_47
+  - first:
+      213: -3506592797159669034
+    second: mindquake-dome-atlas_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mindquake-dome-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9638dc85243526147a0e73a510c7ff1f
+      internalID: 1556019485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8761e55b24b82948b2ad58e04834280
+      internalID: 589478285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38916ef171f24074aa958abb340f0ade
+      internalID: -933046703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0a8b22fed7179547a4b889e130e7784
+      internalID: 2009629325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5629fc012fd08324398e24b470182ee6
+      internalID: -70093869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 736ff758060e029438b5d6311ac0f176
+      internalID: -577613155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea238b6eb782aaa42bca64634615920a
+      internalID: 1243950427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beeb0ae62047a6c4aa750d31851393e5
+      internalID: -929673825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ef4f444da6bad4ea4c8734c94e34b1
+      internalID: -1919807523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7f57278087426f40b44a4a944fd1316
+      internalID: 384166783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 247708a41fb74f54d82475a92c89100f
+      internalID: -1299732232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abc930ed9e333a84c8a279091a51ece6
+      internalID: -248796778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f53fa332d39f8b459454666998f6695
+      internalID: -1913015796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdc67d95b1554c4418f680e71725f72e
+      internalID: 1413273956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e313974f5211b34aabcaee6b679f131
+      internalID: -1525855433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mindquake-dome-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54388c786a9fa6a4d8a023e1de558b8e
+      internalID: 1420992531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0f3a9f4f397755745adf561590edf495
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mindquake-dome-00: 1556019485
+      mindquake-dome-01: 589478285
+      mindquake-dome-02: -933046703
+      mindquake-dome-03: 2009629325
+      mindquake-dome-04: -70093869
+      mindquake-dome-05: -577613155
+      mindquake-dome-06: 1243950427
+      mindquake-dome-07: -929673825
+      mindquake-dome-08: -1919807523
+      mindquake-dome-09: 384166783
+      mindquake-dome-10: -1299732232
+      mindquake-dome-11: -248796778
+      mindquake-dome-12: -1913015796
+      mindquake-dome-13: 1413273956
+      mindquake-dome-14: -1525855433
+      mindquake-dome-15: 1420992531
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
