@@ -19,6 +19,7 @@ namespace Aevareth.Adventure
             "light-radiant-lance-charge",
             "electric-chainspark-lash",
             "dark-gloomshard-spread",
+            "poison-toxic-spore-rain",
         };
     }
 }

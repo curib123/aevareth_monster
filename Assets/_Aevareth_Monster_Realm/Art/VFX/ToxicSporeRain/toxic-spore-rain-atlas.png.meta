@@ -1,0 +1,924 @@
+fileFormatVersion: 2
+guid: 96dcc700a8f0fe34e9caaf47d736fbd4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5818842840436557450
+    second: toxic-spore-rain-atlas_0
+  - first:
+      213: -13033454021958936
+    second: toxic-spore-rain-atlas_1
+  - first:
+      213: -1868965457524381767
+    second: toxic-spore-rain-atlas_2
+  - first:
+      213: -2018317978358001612
+    second: toxic-spore-rain-atlas_3
+  - first:
+      213: -5597000315013594194
+    second: toxic-spore-rain-atlas_4
+  - first:
+      213: -9038093102819411986
+    second: toxic-spore-rain-atlas_5
+  - first:
+      213: -5544118683789287180
+    second: toxic-spore-rain-atlas_6
+  - first:
+      213: 1033169226880971910
+    second: toxic-spore-rain-atlas_7
+  - first:
+      213: 7370860647880409705
+    second: toxic-spore-rain-atlas_8
+  - first:
+      213: 8208012833289169459
+    second: toxic-spore-rain-atlas_9
+  - first:
+      213: -8147243749173396663
+    second: toxic-spore-rain-atlas_10
+  - first:
+      213: -8438032141071604653
+    second: toxic-spore-rain-atlas_11
+  - first:
+      213: 8456485041303501956
+    second: toxic-spore-rain-atlas_12
+  - first:
+      213: -3337678018034136128
+    second: toxic-spore-rain-atlas_13
+  - first:
+      213: -6491722804411469546
+    second: toxic-spore-rain-atlas_14
+  - first:
+      213: -8531146794307771074
+    second: toxic-spore-rain-atlas_15
+  - first:
+      213: -5732862472384450292
+    second: toxic-spore-rain-atlas_16
+  - first:
+      213: -4256216727237162124
+    second: toxic-spore-rain-atlas_17
+  - first:
+      213: 90481408028465553
+    second: toxic-spore-rain-atlas_18
+  - first:
+      213: 1015234469902156424
+    second: toxic-spore-rain-atlas_19
+  - first:
+      213: 5801291971470650528
+    second: toxic-spore-rain-atlas_20
+  - first:
+      213: 5127503657832511354
+    second: toxic-spore-rain-atlas_21
+  - first:
+      213: -8943264853755899387
+    second: toxic-spore-rain-atlas_22
+  - first:
+      213: -4467990951478520398
+    second: toxic-spore-rain-atlas_23
+  - first:
+      213: -893221905376743856
+    second: toxic-spore-rain-atlas_24
+  - first:
+      213: 6186996993557192614
+    second: toxic-spore-rain-atlas_25
+  - first:
+      213: 6123806912146047165
+    second: toxic-spore-rain-atlas_26
+  - first:
+      213: 1325776726624750334
+    second: toxic-spore-rain-atlas_27
+  - first:
+      213: -2202750284177833680
+    second: toxic-spore-rain-atlas_28
+  - first:
+      213: -2921626999848764820
+    second: toxic-spore-rain-atlas_29
+  - first:
+      213: 627346828734296163
+    second: toxic-spore-rain-atlas_30
+  - first:
+      213: 4855497613998754407
+    second: toxic-spore-rain-atlas_31
+  - first:
+      213: 1061693676956211642
+    second: toxic-spore-rain-atlas_32
+  - first:
+      213: -2751516675454664903
+    second: toxic-spore-rain-atlas_33
+  - first:
+      213: 5769190983004690385
+    second: toxic-spore-rain-atlas_34
+  - first:
+      213: -6884853988807903294
+    second: toxic-spore-rain-atlas_35
+  - first:
+      213: -9595207027965787
+    second: toxic-spore-rain-atlas_36
+  - first:
+      213: 6159640266941152488
+    second: toxic-spore-rain-atlas_37
+  - first:
+      213: 2411827679845605131
+    second: toxic-spore-rain-atlas_38
+  - first:
+      213: 5186576487607744997
+    second: toxic-spore-rain-atlas_39
+  - first:
+      213: 3622705751364789676
+    second: toxic-spore-rain-atlas_40
+  - first:
+      213: -58650699932713716
+    second: toxic-spore-rain-atlas_41
+  - first:
+      213: 2243040353141970488
+    second: toxic-spore-rain-atlas_42
+  - first:
+      213: -6852957921386563010
+    second: toxic-spore-rain-atlas_43
+  - first:
+      213: 6137654939412168216
+    second: toxic-spore-rain-atlas_44
+  - first:
+      213: -1241440832254706739
+    second: toxic-spore-rain-atlas_45
+  - first:
+      213: -6647296681913957438
+    second: toxic-spore-rain-atlas_46
+  - first:
+      213: -1205334184082170294
+    second: toxic-spore-rain-atlas_47
+  - first:
+      213: -3141069335096342200
+    second: toxic-spore-rain-atlas_48
+  - first:
+      213: 7002970339053947751
+    second: toxic-spore-rain-atlas_49
+  - first:
+      213: -4938645854299990867
+    second: toxic-spore-rain-atlas_50
+  - first:
+      213: 4492049745361049941
+    second: toxic-spore-rain-atlas_51
+  - first:
+      213: 4470471369912631750
+    second: toxic-spore-rain-atlas_52
+  - first:
+      213: 3368338438927098514
+    second: toxic-spore-rain-atlas_53
+  - first:
+      213: -5438274409295556329
+    second: toxic-spore-rain-atlas_54
+  - first:
+      213: 8912669791975432657
+    second: toxic-spore-rain-atlas_55
+  - first:
+      213: 9105317651757347738
+    second: toxic-spore-rain-atlas_56
+  - first:
+      213: -2653636823576259329
+    second: toxic-spore-rain-atlas_57
+  - first:
+      213: -7940919411121182753
+    second: toxic-spore-rain-atlas_58
+  - first:
+      213: 4753781392666386291
+    second: toxic-spore-rain-atlas_59
+  - first:
+      213: 1326181808746691095
+    second: toxic-spore-rain-atlas_60
+  - first:
+      213: 1038505693885654898
+    second: toxic-spore-rain-atlas_61
+  - first:
+      213: -2931748720310755887
+    second: toxic-spore-rain-atlas_62
+  - first:
+      213: -2452534490285230929
+    second: toxic-spore-rain-atlas_63
+  - first:
+      213: 1617058281491430603
+    second: toxic-spore-rain-atlas_64
+  - first:
+      213: 4181221853622208653
+    second: toxic-spore-rain-atlas_65
+  - first:
+      213: 7801495289893200899
+    second: toxic-spore-rain-atlas_66
+  - first:
+      213: 2461228000467869339
+    second: toxic-spore-rain-atlas_67
+  - first:
+      213: -8957902641492353352
+    second: toxic-spore-rain-atlas_68
+  - first:
+      213: -2954199002976509690
+    second: toxic-spore-rain-atlas_69
+  - first:
+      213: -1698181972233524314
+    second: toxic-spore-rain-atlas_70
+  - first:
+      213: 2139668249888899722
+    second: toxic-spore-rain-atlas_71
+  - first:
+      213: 6790253667003881285
+    second: toxic-spore-rain-atlas_72
+  - first:
+      213: -5262037802355122662
+    second: toxic-spore-rain-atlas_73
+  - first:
+      213: -2716341533701245620
+    second: toxic-spore-rain-atlas_74
+  - first:
+      213: 4004019995192856005
+    second: toxic-spore-rain-atlas_75
+  - first:
+      213: 1673581294372413995
+    second: toxic-spore-rain-atlas_76
+  - first:
+      213: 6606112271597131521
+    second: toxic-spore-rain-atlas_77
+  - first:
+      213: -3044233962454078022
+    second: toxic-spore-rain-atlas_78
+  - first:
+      213: 2760191531280968157
+    second: toxic-spore-rain-atlas_79
+  - first:
+      213: 8167693495159706740
+    second: toxic-spore-rain-atlas_80
+  - first:
+      213: 838983228235411855
+    second: toxic-spore-rain-atlas_81
+  - first:
+      213: 2863146512782986868
+    second: toxic-spore-rain-atlas_82
+  - first:
+      213: 6586505198069336707
+    second: toxic-spore-rain-atlas_83
+  - first:
+      213: -2480828328860458351
+    second: toxic-spore-rain-atlas_84
+  - first:
+      213: -7182974569892318479
+    second: toxic-spore-rain-atlas_85
+  - first:
+      213: 3043128054127432153
+    second: toxic-spore-rain-atlas_86
+  - first:
+      213: -5686880186041154399
+    second: toxic-spore-rain-atlas_87
+  - first:
+      213: -2293950988403728460
+    second: toxic-spore-rain-atlas_88
+  - first:
+      213: 5617387464831875166
+    second: toxic-spore-rain-atlas_89
+  - first:
+      213: 6675634751931261608
+    second: toxic-spore-rain-atlas_90
+  - first:
+      213: -8992928458606915065
+    second: toxic-spore-rain-atlas_91
+  - first:
+      213: -7110772750859067000
+    second: toxic-spore-rain-atlas_92
+  - first:
+      213: 7632391199924918076
+    second: toxic-spore-rain-atlas_93
+  - first:
+      213: -4406111430862631199
+    second: toxic-spore-rain-atlas_94
+  - first:
+      213: -1942781653182476086
+    second: toxic-spore-rain-atlas_95
+  - first:
+      213: 1885486525946763416
+    second: toxic-spore-rain-atlas_96
+  - first:
+      213: -1378260248049278934
+    second: toxic-spore-rain-atlas_97
+  - first:
+      213: -6879669717548703051
+    second: toxic-spore-rain-atlas_98
+  - first:
+      213: -7795732439147502166
+    second: toxic-spore-rain-atlas_99
+  - first:
+      213: 6374701821955228689
+    second: toxic-spore-rain-atlas_100
+  - first:
+      213: 8900753291014094126
+    second: toxic-spore-rain-atlas_101
+  - first:
+      213: 1514263717816927365
+    second: toxic-spore-rain-atlas_102
+  - first:
+      213: -1768590827419012554
+    second: toxic-spore-rain-atlas_103
+  - first:
+      213: 7845943006399671792
+    second: toxic-spore-rain-atlas_104
+  - first:
+      213: 8667927074081351817
+    second: toxic-spore-rain-atlas_105
+  - first:
+      213: 6591304102786595285
+    second: toxic-spore-rain-atlas_106
+  - first:
+      213: -1038471043065655124
+    second: toxic-spore-rain-atlas_107
+  - first:
+      213: 1792233453529710582
+    second: toxic-spore-rain-atlas_108
+  - first:
+      213: 4123585635161173503
+    second: toxic-spore-rain-atlas_109
+  - first:
+      213: -3954478248970073626
+    second: toxic-spore-rain-atlas_110
+  - first:
+      213: -3369507643781006777
+    second: toxic-spore-rain-atlas_111
+  - first:
+      213: 7078653282007345026
+    second: toxic-spore-rain-atlas_112
+  - first:
+      213: -7155693328768715674
+    second: toxic-spore-rain-atlas_113
+  - first:
+      213: 1630378638859829180
+    second: toxic-spore-rain-atlas_114
+  - first:
+      213: -2194612235316025010
+    second: toxic-spore-rain-atlas_115
+  - first:
+      213: -2946451545830549844
+    second: toxic-spore-rain-atlas_116
+  - first:
+      213: -5767713136075590708
+    second: toxic-spore-rain-atlas_117
+  - first:
+      213: 2583043204974460729
+    second: toxic-spore-rain-atlas_118
+  - first:
+      213: -9056234664915763003
+    second: toxic-spore-rain-atlas_119
+  - first:
+      213: -4440894359095544246
+    second: toxic-spore-rain-atlas_120
+  - first:
+      213: 9087604383596242956
+    second: toxic-spore-rain-atlas_121
+  - first:
+      213: -2191463330091088158
+    second: toxic-spore-rain-atlas_122
+  - first:
+      213: 7098853067693804470
+    second: toxic-spore-rain-atlas_123
+  - first:
+      213: 5112612353535617946
+    second: toxic-spore-rain-atlas_124
+  - first:
+      213: -5551522220269645579
+    second: toxic-spore-rain-atlas_125
+  - first:
+      213: 5790028226289687485
+    second: toxic-spore-rain-atlas_126
+  - first:
+      213: -3492091476430482597
+    second: toxic-spore-rain-atlas_127
+  - first:
+      213: 309232845897607444
+    second: toxic-spore-rain-atlas_128
+  - first:
+      213: 8186479645733449443
+    second: toxic-spore-rain-atlas_129
+  - first:
+      213: -2652791993212741267
+    second: toxic-spore-rain-atlas_130
+  - first:
+      213: 792560017287941922
+    second: toxic-spore-rain-atlas_131
+  - first:
+      213: 5208638743283146254
+    second: toxic-spore-rain-atlas_132
+  - first:
+      213: -4518187635408972231
+    second: toxic-spore-rain-atlas_133
+  - first:
+      213: 7503534722515630256
+    second: toxic-spore-rain-atlas_134
+  - first:
+      213: -6477826328471290996
+    second: toxic-spore-rain-atlas_135
+  - first:
+      213: 4006139752718955068
+    second: toxic-spore-rain-atlas_136
+  - first:
+      213: 5201081581412375073
+    second: toxic-spore-rain-atlas_137
+  - first:
+      213: -2565558549415087086
+    second: toxic-spore-rain-atlas_138
+  - first:
+      213: 7690000952851171323
+    second: toxic-spore-rain-atlas_139
+  - first:
+      213: -1624381337938015021
+    second: toxic-spore-rain-atlas_140
+  - first:
+      213: 5083114794432935785
+    second: toxic-spore-rain-atlas_141
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: toxic-spore-rain-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6433f2f06a3b49648a1a4061d5aa027b
+      internalID: 1132761469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96563cefb8b852a4c8a8a25775ad0966
+      internalID: -585870443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54b590a0478226f46b067ed6da9eb8cd
+      internalID: -1562304970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 790971aa0f54b7b43b26b7c378bdfd59
+      internalID: -1841380421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cff07bb3b2f35094fb6db867c6eea21e
+      internalID: -1822181160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a1543562521429409ae7e01078a04e5
+      internalID: 365566327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48672d22a3595c447bae9b0e95f695da
+      internalID: 1167468116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d865d9961a1fb9e44826efaaa8d0678d
+      internalID: 31013238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b1467ce4227a547bf6108275ff45db
+      internalID: -1520218513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a80afa6c017ba0488eb688336cae76d
+      internalID: 818721107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aed0e9b3a72a4143bdfb376a7e55a15
+      internalID: -121882858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5b10a28025caf846ab5f1a880f3640e
+      internalID: 390872416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d73e1507ada6b4e983bfc8f5e37bae
+      internalID: -293536028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dac0cae33a437394284a61385b446e6b
+      internalID: 1662425685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c2f63800f7456b40a3afe867fbfe8eb
+      internalID: -1902857841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toxic-spore-rain-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ec40cada365cd44fb4718f8b903017c
+      internalID: -505234927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8958e5625d6325468cf6639193a7838
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      toxic-spore-rain-00: 1132761469
+      toxic-spore-rain-01: -585870443
+      toxic-spore-rain-02: -1562304970
+      toxic-spore-rain-03: -1841380421
+      toxic-spore-rain-04: -1822181160
+      toxic-spore-rain-05: 365566327
+      toxic-spore-rain-06: 1167468116
+      toxic-spore-rain-07: 31013238
+      toxic-spore-rain-08: -1520218513
+      toxic-spore-rain-09: 818721107
+      toxic-spore-rain-10: -121882858
+      toxic-spore-rain-11: 390872416
+      toxic-spore-rain-12: -293536028
+      toxic-spore-rain-13: 1662425685
+      toxic-spore-rain-14: -1902857841
+      toxic-spore-rain-15: -505234927
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

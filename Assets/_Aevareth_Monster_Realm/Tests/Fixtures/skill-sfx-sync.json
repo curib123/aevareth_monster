@@ -1947,6 +1947,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "poison-toxic-spore-rain",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxic-spore-rain-charge.wav",
+     "beats": [
+      {
+       "name": "Spore sacs puff begins",
+       "normalized": 0.02,
+       "seconds": 0.048
+      },
+      {
+       "name": "Spore sacs puff peaks",
+       "normalized": 0.23,
+       "seconds": 0.552
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxic-spore-rain-release.wav",
+     "beats": [
+      {
+       "name": "Drifting spore arc",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxic-spore-rain-impact.wav",
+     "beats": [
+      {
+       "name": "Popping spore rain",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Popping spore rain hit 2",
+       "normalized": 0.64,
+       "seconds": 0.161
+      },
+      {
+       "name": "Popping spore rain hit 3",
+       "normalized": 0.68,
+       "seconds": 0.257
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxic-spore-rain-block.wav",
+     "beats": [
+      {
+       "name": "shield catches toxic spore rain",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxic-spore-rain-recovery.wav",
+     "beats": [
+      {
+       "name": "Spores settle",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

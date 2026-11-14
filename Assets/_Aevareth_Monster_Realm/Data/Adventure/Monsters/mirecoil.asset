@@ -24,6 +24,7 @@ MonoBehaviour:
   - grass-root-aegis
   - poison-venomglass-dart
   - poison-venom-rupture
+  - poison-toxic-spore-rain
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - water-tidal-hammerfin
   - air-swiftwing-rush
   - psychic-foresight-palm
-  - fire-flarecaster-salvo
   Front: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   Back: {fileID: 4341131978036318938, guid: 594b7638b0e219d479183da14fbe5d1d, type: 3}
   EvolutionFront:

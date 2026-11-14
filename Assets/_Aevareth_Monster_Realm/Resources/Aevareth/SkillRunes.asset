@@ -37,6 +37,7 @@ MonoBehaviour:
   - light-radiant-lance-charge
   - electric-chainspark-lash
   - dark-gloomshard-spread
+  - poison-toxic-spore-rain
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -62,3 +63,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0ec2c1e3553bc6c499ab0e3ffc9baf5a, type: 3}
   - {fileID: 21300000, guid: 2fb33fee96d1caf43bec356c27666abd, type: 3}
   - {fileID: 21300000, guid: 6500ef283cb49d44888e6118861580c6, type: 3}
+  - {fileID: 21300000, guid: 01d7d985d8fe73046b5e21d62b612f9c, type: 3}
