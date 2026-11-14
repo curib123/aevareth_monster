@@ -85,7 +85,7 @@
    "name": "Rootbind Crush",
    "element": "Land",
    "category": "Direct",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 170,
    "uses": 12,
@@ -114,7 +114,7 @@
    "disrupt": 0,
    "combos": "Pays off Rooted for +30% power and ends it.",
    "counterplay": "Remove or avoid Rooted before this skill lands.",
-   "animation": "Burrows and travels as a racing dirt ridge, erupting beneath the target in a rising headbutt before sinking back home. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
+   "animation": "Sequence (~2.2 s). Anticipation: the caster stamps twice and the ground shivers. Travel: it sinks into a mound and races along the depth lane as a dirt ridge, the mound scaling with depth. Contact: the ridge erupts under the target in a rising headbutt while roots lash around its legs for one beat. Recovery: the roots snap, the caster sinks and the ridge runs home in reverse. Signature: moving earth, never a straight dash. Finish: a low dust ring and root fragments that settle. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. An impact freeze of 0.06 s only when the bonus actually triggers. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: stone, roots and dry leaves. A short combo accent plays only when its bonus triggers.",
    "placeholder": "Developer placeholder only: the shared Land ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
