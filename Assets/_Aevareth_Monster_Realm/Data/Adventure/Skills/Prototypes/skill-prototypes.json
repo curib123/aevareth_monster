@@ -2637,7 +2637,7 @@
    "name": "Hailstep Volley",
    "element": "Ice",
    "category": "Ranged",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 125,
    "uses": 15,
@@ -2670,7 +2670,7 @@
    "animation": "Sequence (~2.3 s). Anticipation: the caster braces and three hailstones condense above its shoulders. Release: the stones lob forward on high arcs, one after another. Contact: each stone drops onto the target in turn and cracks into frost. Signature: three staggered hail drops. Finish: the frost scatters and melts. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: ice clacks, thuds and brittle cracks.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill ice-hailstep-volley (Ranged Multi-Hit, Ice) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-light-prism-lance-salvo",

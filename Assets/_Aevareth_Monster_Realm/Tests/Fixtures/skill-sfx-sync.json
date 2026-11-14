@@ -3732,6 +3732,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "ice-hailstep-volley",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-hailstep-volley-charge.wav",
+     "beats": [
+      {
+       "name": "Hailstones form begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Hailstones form peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-hailstep-volley-release.wav",
+     "beats": [
+      {
+       "name": "Three stones arc",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-hailstep-volley-impact.wav",
+     "beats": [
+      {
+       "name": "Stones strike in turn",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Stones strike in turn hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "Stones strike in turn hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-hailstep-volley-block.wav",
+     "beats": [
+      {
+       "name": "shield catches hailstep volley",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-hailstep-volley-recovery.wav",
+     "beats": [
+      {
+       "name": "Frost scatters",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

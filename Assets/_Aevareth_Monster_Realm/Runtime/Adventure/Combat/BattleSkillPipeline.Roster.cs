@@ -45,6 +45,7 @@ namespace Aevareth.Adventure
             "air-gale-talon-volley",
             "electric-voltpunch-chain",
             "fire-emberfist-flurry",
+            "ice-hailstep-volley",
         };
     }
 }

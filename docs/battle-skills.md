@@ -1247,3 +1247,12 @@ rising size ending in an upward blaze, and leaps back to its exact anchor as ash
 Fire monsters learn it right after their opening moves.
 Cast duration is 2.3 s with release, contact and recovery markers 0.26, 0.56 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/emberfist-flurry` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Hailstep Volley (Ice, Ranged Multi-Hit), 2026-11-14
+
+`ice-hailstep-volley` is the fifty-first production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the fifth Multi-Hit delivery: 125% offence, 15 uses, 3 gameplay hits that ignore 20% of the target's defence. Its power is split across the hits with one critical roll, resolved together at the contact marker as one turn that spends one use; the drawn strikes play out right after it.
+Three faceted hailstones condense beside the caster, which stays at its anchor; they arc toward the target one after
+another, crack onto it in turn and scatter into melting frost. By the elemental learnsets the eight Ice monsters learn it
+right after their opening moves.
+Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/hailstep-volley` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

@@ -63,6 +63,7 @@ MonoBehaviour:
   - air-gale-talon-volley
   - electric-voltpunch-chain
   - fire-emberfist-flurry
+  - ice-hailstep-volley
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -114,3 +115,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1df19906d6c71b9498042644d2584a92, type: 3}
   - {fileID: 21300000, guid: 1ab3b60bef8be29489ebf1381166b10c, type: 3}
   - {fileID: 21300000, guid: 3bab324062e9c71478e8b8884f170a8c, type: 3}
+  - {fileID: 21300000, guid: c89dc30d7566edb48bc771c2ef28c435, type: 3}
