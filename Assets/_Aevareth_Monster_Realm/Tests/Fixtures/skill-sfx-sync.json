@@ -3227,6 +3227,71 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "light-dawnbreak-halo",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnbreak-halo-charge.wav",
+     "beats": [
+      {
+       "name": "Dawn glow gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Dawn glow gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnbreak-halo-release.wav",
+     "beats": [
+      {
+       "name": "Halo ring expands",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnbreak-halo-impact.wav",
+     "beats": [
+      {
+       "name": "Light closes on the target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnbreak-halo-block.wav",
+     "beats": [
+      {
+       "name": "shield catches dawnbreak halo",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnbreak-halo-recovery.wav",
+     "beats": [
+      {
+       "name": "Glow fades to motes",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

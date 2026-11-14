@@ -38,6 +38,7 @@ namespace Aevareth.Adventure
             "ice-whiteout-basin",
             "water-tidebloom-surge",
             "dark-eclipse-shroud",
+            "light-dawnbreak-halo",
         };
     }
 }

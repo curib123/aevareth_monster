@@ -1177,3 +1177,13 @@ Only the opposing monster takes damage. By the elemental learnsets the eight Dar
 moves.
 Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/eclipse-shroud` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Dawnbreak Halo (Light, Ranged Area), 2026-11-14
+
+`light-dawnbreak-halo` is the forty-fourth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the eighth Area delivery: 110% offence, 12 uses, 1 gameplay hit, and it
+breaks the target's shield before the hit lands. A soft dawn glow gathers above the caster; a spiked halo of golden light
+expands toward the target, clamps shut around it and flashes (one gameplay hit), then breaks into drifting motes. Only the
+opposing monster takes damage. By the elemental learnsets the eight Light monsters learn it right after their opening moves.
+Readability note: the ivory-gold halo is pale against bright meadow arenas.
+Cast duration is 2.2 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/dawnbreak-halo` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

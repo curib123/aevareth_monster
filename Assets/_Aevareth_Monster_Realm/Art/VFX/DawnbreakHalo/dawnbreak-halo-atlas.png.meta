@@ -1,0 +1,649 @@
+fileFormatVersion: 2
+guid: d42ea871b6acb8a4ba2ccb7723bf4ac8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6980128404373141004
+    second: dawnbreak-halo-atlas_0
+  - first:
+      213: 5628476234661987985
+    second: dawnbreak-halo-atlas_1
+  - first:
+      213: 6374956377543163526
+    second: dawnbreak-halo-atlas_2
+  - first:
+      213: 3176975551381563945
+    second: dawnbreak-halo-atlas_3
+  - first:
+      213: -1053217057554260557
+    second: dawnbreak-halo-atlas_4
+  - first:
+      213: 2191692859636827195
+    second: dawnbreak-halo-atlas_5
+  - first:
+      213: 6581416615999196344
+    second: dawnbreak-halo-atlas_6
+  - first:
+      213: -4410964813567926761
+    second: dawnbreak-halo-atlas_7
+  - first:
+      213: -7457784227795635320
+    second: dawnbreak-halo-atlas_8
+  - first:
+      213: -8734093282948055904
+    second: dawnbreak-halo-atlas_9
+  - first:
+      213: -1945979286216780995
+    second: dawnbreak-halo-atlas_10
+  - first:
+      213: -2795414087844597364
+    second: dawnbreak-halo-atlas_11
+  - first:
+      213: -7586734824909043763
+    second: dawnbreak-halo-atlas_12
+  - first:
+      213: 4575994769413663358
+    second: dawnbreak-halo-atlas_13
+  - first:
+      213: 4569207682483293752
+    second: dawnbreak-halo-atlas_14
+  - first:
+      213: 5445784708372464864
+    second: dawnbreak-halo-atlas_15
+  - first:
+      213: -8320849618643097056
+    second: dawnbreak-halo-atlas_16
+  - first:
+      213: 6239597693088408166
+    second: dawnbreak-halo-atlas_17
+  - first:
+      213: -8118267550372186294
+    second: dawnbreak-halo-atlas_18
+  - first:
+      213: -5531528883138912839
+    second: dawnbreak-halo-atlas_19
+  - first:
+      213: 6149042236022608480
+    second: dawnbreak-halo-atlas_20
+  - first:
+      213: -4724586673411293173
+    second: dawnbreak-halo-atlas_21
+  - first:
+      213: 8791289683756918399
+    second: dawnbreak-halo-atlas_22
+  - first:
+      213: -6298768507394909226
+    second: dawnbreak-halo-atlas_23
+  - first:
+      213: -7000589331818686191
+    second: dawnbreak-halo-atlas_24
+  - first:
+      213: 6257448001076802239
+    second: dawnbreak-halo-atlas_25
+  - first:
+      213: -8644007849670853314
+    second: dawnbreak-halo-atlas_26
+  - first:
+      213: -1501859131987325887
+    second: dawnbreak-halo-atlas_27
+  - first:
+      213: 6897990710026591663
+    second: dawnbreak-halo-atlas_28
+  - first:
+      213: -8650558231245706707
+    second: dawnbreak-halo-atlas_29
+  - first:
+      213: 6139845565834346782
+    second: dawnbreak-halo-atlas_30
+  - first:
+      213: -164240425531378745
+    second: dawnbreak-halo-atlas_31
+  - first:
+      213: -3814749285299726861
+    second: dawnbreak-halo-atlas_32
+  - first:
+      213: -1505841961678378015
+    second: dawnbreak-halo-atlas_33
+  - first:
+      213: -7851325163281539011
+    second: dawnbreak-halo-atlas_34
+  - first:
+      213: 4405119014674725967
+    second: dawnbreak-halo-atlas_35
+  - first:
+      213: 197533759143864546
+    second: dawnbreak-halo-atlas_36
+  - first:
+      213: 2428619063557210406
+    second: dawnbreak-halo-atlas_37
+  - first:
+      213: -6379627804776432806
+    second: dawnbreak-halo-atlas_38
+  - first:
+      213: -1625433214598960145
+    second: dawnbreak-halo-atlas_39
+  - first:
+      213: 3215931018012244106
+    second: dawnbreak-halo-atlas_40
+  - first:
+      213: -6316716940590132727
+    second: dawnbreak-halo-atlas_41
+  - first:
+      213: -4150615240030579519
+    second: dawnbreak-halo-atlas_42
+  - first:
+      213: 1140440583747901449
+    second: dawnbreak-halo-atlas_43
+  - first:
+      213: 1013045570147778494
+    second: dawnbreak-halo-atlas_44
+  - first:
+      213: 3332778517041156427
+    second: dawnbreak-halo-atlas_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dawnbreak-halo-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c11dd77fa3118314d818d30c98053bc8
+      internalID: -616364354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b637600bf21a0d2449992695bc00eeef
+      internalID: -1115504241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c04c5f1cfc33fa54b9b3657856cc5419
+      internalID: 5868121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30e4e292fd698aa4ebc4ae66bf5db353
+      internalID: -621681003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2ad3ff6a34fc574eab65197daaf26e7
+      internalID: 1022975646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 720f00eb355ee0f4aad66007334df5df
+      internalID: -2113497847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37417a7367fc02d419c649c6d7221fa2
+      internalID: 1217160689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcb12a90d75054b46940dfa3d81725f1
+      internalID: -1012039577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a099bf9460028a84fb00e1ea4674c99b
+      internalID: -2087500181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0c4678dd786654bbb3eb4e41baee68
+      internalID: 733838047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b608a2223e5f654497bfb005fafc98f
+      internalID: 1386429481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9929b94be94e0848a1f5584063c07e1
+      internalID: 572046647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e4127824c4bf0547a567cc28e6fe5b3
+      internalID: -683887578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a89007c7cff7a14cb9050f884ac22d7
+      internalID: 1496557161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77d112b33ffb7b94d84f4a8e1c2af430
+      internalID: -385664560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnbreak-halo-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be3116b129de85d4faaedc218b7a890f
+      internalID: 99215046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 615ae00292bad7d4f8fafe55a60a1989
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dawnbreak-halo-00: -616364354
+      dawnbreak-halo-01: -1115504241
+      dawnbreak-halo-02: 5868121
+      dawnbreak-halo-03: -621681003
+      dawnbreak-halo-04: 1022975646
+      dawnbreak-halo-05: -2113497847
+      dawnbreak-halo-06: 1217160689
+      dawnbreak-halo-07: -1012039577
+      dawnbreak-halo-08: -2087500181
+      dawnbreak-halo-09: 733838047
+      dawnbreak-halo-10: 1386429481
+      dawnbreak-halo-11: 572046647
+      dawnbreak-halo-12: -683887578
+      dawnbreak-halo-13: 1496557161
+      dawnbreak-halo-14: -385664560
+      dawnbreak-halo-15: 99215046
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
