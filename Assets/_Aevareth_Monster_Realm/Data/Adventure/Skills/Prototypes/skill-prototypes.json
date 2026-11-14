@@ -1099,7 +1099,7 @@
    "name": "Waterlogged Drag",
    "element": "Water",
    "category": "Debuff",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 50,
    "uses": 12,
@@ -1128,7 +1128,7 @@
    "disrupt": 0,
    "combos": "Uses the single Debuff slot: Weaken for its duration.",
    "counterplay": "Cleansing removes Weaken; a new debuff replaces it.",
-   "animation": "Heavy water pours over the target and weighs down every limb. Debuff: manifests at the target (or travels to it); the target stays independently positioned and its persistent indicator ends with the effect.",
+   "animation": "Sequence (~1.9 s). Anticipation: a heavy raincloud-like swell gathers above the target. Manifest: a thick sheet of water pours over it, weighing down each limb in turn while it stays in place. A puddle spreads under it. Persist: slow-dripping droplets trail from its limbs until the Debuff ends. Signature: weight, not splash. Finish: the puddle shrinks and the drip stops. Debuff: manifests at the target (or travels to it); the target stays independently positioned and its persistent indicator ends with the effect.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s, release as the effect leaves the caster or manifests, impact when it lands on the target, block when a shield absorbs a damaging Debuff, recovery as the indicator settles. Material: splash, pressure gush and drip.",
    "placeholder": "Developer placeholder only: the shared Water ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
