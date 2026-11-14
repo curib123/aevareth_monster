@@ -41,6 +41,7 @@ namespace Aevareth.Adventure
             "light-dawnbreak-halo",
             "poison-miasma-bloom",
             "psychic-mindquake-dome",
+            "grass-rootfist-barrage",
         };
     }
 }

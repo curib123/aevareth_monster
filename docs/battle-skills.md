@@ -1208,3 +1208,13 @@ into calm ripples. Only the opposing monster takes damage. By the elemental lear
 right after their opening moves.
 Cast duration is 2.3 s with release, contact and recovery markers 0.30, 0.60 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/mindquake-dome` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
 Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.
+
+## Rootfist Barrage (Land, Direct Multi-Hit), 2026-11-14
+
+`grass-rootfist-barrage` is the forty-seventh production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with no skill-specific code. It is the first Multi-Hit delivery: 150% offence, 12 uses, 3 gameplay hits. Its power is split across the hits with one critical roll, resolved together at the contact marker as one turn that spends one use; the drawn strikes play out right after it.
+The caster wraps itself in bark-hard root coils, bounds along the depth lane to the target, lands a left, a right and an
+overhead root burst, and hops back to its exact anchor as the roots flake away. By the elemental learnsets the eight Land
+monsters learn it right after their opening moves.
+Readability note: the bark-brown strikes are low-contrast on leafy Land targets, like Quakeroot Ring.
+Cast duration is 2.4 s with release, contact and recovery markers 0.26, 0.56 and 0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in `tools/artwork/sources/rootfist-barrage` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved prefab.
+Checks: the pipeline, Area/Multi-Hit, learnset, catalog and SFX EditMode suites fail only tests that also fail on `main` (by name). The generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the SFX playback tests pass. Native camera captures from both sides were inspected; no device run.

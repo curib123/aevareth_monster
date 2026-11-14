@@ -27,6 +27,7 @@ MonoBehaviour:
   - grass-thornspire-barrage
   - grass-rootbind-crush
   - grass-quakeroot-ring
+  - grass-rootfist-barrage
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
@@ -38,7 +39,6 @@ MonoBehaviour:
   - fire-cinder-brand
   - ice-glacier-needle
   - light-sunpierce-ray
-  - water-tidal-hammerfin
   Front: {fileID: 21300000, guid: 43f1bbc5db99d544e9af842b4b17e8bd, type: 3}
   Back: {fileID: 21300000, guid: 43f1bbc5db99d544e9af842b4b17e8bd, type: 3}
   EvolutionFront:

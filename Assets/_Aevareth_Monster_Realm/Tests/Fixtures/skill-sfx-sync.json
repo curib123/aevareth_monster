@@ -3422,6 +3422,81 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-rootfist-barrage",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootfist-barrage-charge.wav",
+     "beats": [
+      {
+       "name": "Fists wrap in roots begins",
+       "normalized": 0.03,
+       "seconds": 0.072
+      },
+      {
+       "name": "Fists wrap in roots peaks",
+       "normalized": 0.2025,
+       "seconds": 0.486
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootfist-barrage-release.wav",
+     "beats": [
+      {
+       "name": "Bounding approach",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootfist-barrage-impact.wav",
+     "beats": [
+      {
+       "name": "Three rooted punches",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Three rooted punches hit 2",
+       "normalized": 0.595,
+       "seconds": 0.149
+      },
+      {
+       "name": "Three rooted punches hit 3",
+       "normalized": 0.63,
+       "seconds": 0.233
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootfist-barrage-block.wav",
+     "beats": [
+      {
+       "name": "shield catches rootfist barrage",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-rootfist-barrage-recovery.wav",
+     "beats": [
+      {
+       "name": "Roots shed and return",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

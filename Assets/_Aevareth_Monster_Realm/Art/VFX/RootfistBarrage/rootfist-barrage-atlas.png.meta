@@ -1,0 +1,937 @@
+fileFormatVersion: 2
+guid: 22e91ef390c167949b170337ac265224
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6149471736037966575
+    second: rootfist-barrage-atlas_0
+  - first:
+      213: -6335917526170881934
+    second: rootfist-barrage-atlas_1
+  - first:
+      213: 4045674163932645779
+    second: rootfist-barrage-atlas_2
+  - first:
+      213: 4943856166844038730
+    second: rootfist-barrage-atlas_3
+  - first:
+      213: 6283436256789758427
+    second: rootfist-barrage-atlas_4
+  - first:
+      213: 3823611366134510442
+    second: rootfist-barrage-atlas_5
+  - first:
+      213: -1223162372752027616
+    second: rootfist-barrage-atlas_6
+  - first:
+      213: 6793022966132292474
+    second: rootfist-barrage-atlas_7
+  - first:
+      213: -7849546773713795024
+    second: rootfist-barrage-atlas_8
+  - first:
+      213: 5328751403123800532
+    second: rootfist-barrage-atlas_9
+  - first:
+      213: 5264627194468517465
+    second: rootfist-barrage-atlas_10
+  - first:
+      213: 6268738096547527583
+    second: rootfist-barrage-atlas_11
+  - first:
+      213: 5888608623069672773
+    second: rootfist-barrage-atlas_12
+  - first:
+      213: 2595476400044554758
+    second: rootfist-barrage-atlas_13
+  - first:
+      213: 8625981446475560740
+    second: rootfist-barrage-atlas_14
+  - first:
+      213: -5981424070348027696
+    second: rootfist-barrage-atlas_15
+  - first:
+      213: -1992677124594112949
+    second: rootfist-barrage-atlas_16
+  - first:
+      213: 7547242594054203076
+    second: rootfist-barrage-atlas_17
+  - first:
+      213: 8427713001750552981
+    second: rootfist-barrage-atlas_18
+  - first:
+      213: -9132604084522411040
+    second: rootfist-barrage-atlas_19
+  - first:
+      213: -2366906856424863801
+    second: rootfist-barrage-atlas_20
+  - first:
+      213: 6889710065682021001
+    second: rootfist-barrage-atlas_21
+  - first:
+      213: 3569877804634677739
+    second: rootfist-barrage-atlas_22
+  - first:
+      213: 7377838724571839172
+    second: rootfist-barrage-atlas_23
+  - first:
+      213: -5246653697943022429
+    second: rootfist-barrage-atlas_24
+  - first:
+      213: -4624965655023688181
+    second: rootfist-barrage-atlas_25
+  - first:
+      213: 5815457337659028090
+    second: rootfist-barrage-atlas_26
+  - first:
+      213: -8842085261620675823
+    second: rootfist-barrage-atlas_27
+  - first:
+      213: 1920375668517180168
+    second: rootfist-barrage-atlas_28
+  - first:
+      213: -3437739205589325888
+    second: rootfist-barrage-atlas_29
+  - first:
+      213: -7512256855152821170
+    second: rootfist-barrage-atlas_30
+  - first:
+      213: 7659301900197745394
+    second: rootfist-barrage-atlas_31
+  - first:
+      213: 6017212900236355997
+    second: rootfist-barrage-atlas_32
+  - first:
+      213: -3636701938181424033
+    second: rootfist-barrage-atlas_33
+  - first:
+      213: -5578836162846785158
+    second: rootfist-barrage-atlas_34
+  - first:
+      213: -4026675693971797304
+    second: rootfist-barrage-atlas_35
+  - first:
+      213: -5777497129683007682
+    second: rootfist-barrage-atlas_36
+  - first:
+      213: -346384901479343977
+    second: rootfist-barrage-atlas_37
+  - first:
+      213: -8366361783859374867
+    second: rootfist-barrage-atlas_38
+  - first:
+      213: -4756954071828879205
+    second: rootfist-barrage-atlas_39
+  - first:
+      213: -4998653683255339699
+    second: rootfist-barrage-atlas_40
+  - first:
+      213: -9182580475656846990
+    second: rootfist-barrage-atlas_41
+  - first:
+      213: -9073283708565818021
+    second: rootfist-barrage-atlas_42
+  - first:
+      213: -3350927619047119745
+    second: rootfist-barrage-atlas_43
+  - first:
+      213: -3502626202299390355
+    second: rootfist-barrage-atlas_44
+  - first:
+      213: -3626264085811434868
+    second: rootfist-barrage-atlas_45
+  - first:
+      213: 5779238630693801681
+    second: rootfist-barrage-atlas_46
+  - first:
+      213: 5663780408474602263
+    second: rootfist-barrage-atlas_47
+  - first:
+      213: 4204129797384798876
+    second: rootfist-barrage-atlas_48
+  - first:
+      213: -4995543538072138649
+    second: rootfist-barrage-atlas_49
+  - first:
+      213: -1405655434142106960
+    second: rootfist-barrage-atlas_50
+  - first:
+      213: -1413522327280459588
+    second: rootfist-barrage-atlas_51
+  - first:
+      213: 4822860546865971036
+    second: rootfist-barrage-atlas_52
+  - first:
+      213: 7922743591968843434
+    second: rootfist-barrage-atlas_53
+  - first:
+      213: 3574646761536046207
+    second: rootfist-barrage-atlas_54
+  - first:
+      213: 5712232243985643380
+    second: rootfist-barrage-atlas_55
+  - first:
+      213: -7368842167609556265
+    second: rootfist-barrage-atlas_56
+  - first:
+      213: 3897441303204777006
+    second: rootfist-barrage-atlas_57
+  - first:
+      213: 2787472802833006022
+    second: rootfist-barrage-atlas_58
+  - first:
+      213: -117750430522411599
+    second: rootfist-barrage-atlas_59
+  - first:
+      213: 7646886879115696319
+    second: rootfist-barrage-atlas_60
+  - first:
+      213: 1458912516976577725
+    second: rootfist-barrage-atlas_61
+  - first:
+      213: -1876727908136007664
+    second: rootfist-barrage-atlas_62
+  - first:
+      213: -2391861972447847308
+    second: rootfist-barrage-atlas_63
+  - first:
+      213: -1834696918225102761
+    second: rootfist-barrage-atlas_64
+  - first:
+      213: 7839622165555376398
+    second: rootfist-barrage-atlas_65
+  - first:
+      213: -7300090319344500889
+    second: rootfist-barrage-atlas_66
+  - first:
+      213: 8828667107368349777
+    second: rootfist-barrage-atlas_67
+  - first:
+      213: 390717406940704168
+    second: rootfist-barrage-atlas_68
+  - first:
+      213: 8747260163878541657
+    second: rootfist-barrage-atlas_69
+  - first:
+      213: 4674869687506332221
+    second: rootfist-barrage-atlas_70
+  - first:
+      213: 8997962646100823302
+    second: rootfist-barrage-atlas_71
+  - first:
+      213: -1215269933836061311
+    second: rootfist-barrage-atlas_72
+  - first:
+      213: 2011597536148627870
+    second: rootfist-barrage-atlas_73
+  - first:
+      213: -4041920978458823509
+    second: rootfist-barrage-atlas_74
+  - first:
+      213: 8788636275804499475
+    second: rootfist-barrage-atlas_75
+  - first:
+      213: -2791978472847147905
+    second: rootfist-barrage-atlas_76
+  - first:
+      213: 487591317208065126
+    second: rootfist-barrage-atlas_77
+  - first:
+      213: -8285140772136821893
+    second: rootfist-barrage-atlas_78
+  - first:
+      213: 6508967185054784896
+    second: rootfist-barrage-atlas_79
+  - first:
+      213: 1342883529457367683
+    second: rootfist-barrage-atlas_80
+  - first:
+      213: 3047665890827262457
+    second: rootfist-barrage-atlas_81
+  - first:
+      213: 6853807400386004754
+    second: rootfist-barrage-atlas_82
+  - first:
+      213: 3327919345881109139
+    second: rootfist-barrage-atlas_83
+  - first:
+      213: 7897191961947419836
+    second: rootfist-barrage-atlas_84
+  - first:
+      213: -8613651589394020247
+    second: rootfist-barrage-atlas_85
+  - first:
+      213: 1086982831392409523
+    second: rootfist-barrage-atlas_86
+  - first:
+      213: 6659512739545736319
+    second: rootfist-barrage-atlas_87
+  - first:
+      213: -2656082877560724123
+    second: rootfist-barrage-atlas_88
+  - first:
+      213: -8715449335444056628
+    second: rootfist-barrage-atlas_89
+  - first:
+      213: -6451682611286554430
+    second: rootfist-barrage-atlas_90
+  - first:
+      213: -8983680579802096493
+    second: rootfist-barrage-atlas_91
+  - first:
+      213: 261354492812007942
+    second: rootfist-barrage-atlas_92
+  - first:
+      213: 1268513013605997833
+    second: rootfist-barrage-atlas_93
+  - first:
+      213: 2098659713464976009
+    second: rootfist-barrage-atlas_94
+  - first:
+      213: -1149651332680742979
+    second: rootfist-barrage-atlas_95
+  - first:
+      213: -4758614635605531675
+    second: rootfist-barrage-atlas_96
+  - first:
+      213: -3165213058035448259
+    second: rootfist-barrage-atlas_97
+  - first:
+      213: 3394885015999646945
+    second: rootfist-barrage-atlas_98
+  - first:
+      213: 2276467117813515592
+    second: rootfist-barrage-atlas_99
+  - first:
+      213: -33703268564105342
+    second: rootfist-barrage-atlas_100
+  - first:
+      213: 74261421199712840
+    second: rootfist-barrage-atlas_101
+  - first:
+      213: 8780456331531666195
+    second: rootfist-barrage-atlas_102
+  - first:
+      213: -377531156230476450
+    second: rootfist-barrage-atlas_103
+  - first:
+      213: 2685255556743377525
+    second: rootfist-barrage-atlas_104
+  - first:
+      213: 1303808572102153122
+    second: rootfist-barrage-atlas_105
+  - first:
+      213: -582404559272218811
+    second: rootfist-barrage-atlas_106
+  - first:
+      213: -6759669623993067275
+    second: rootfist-barrage-atlas_107
+  - first:
+      213: 3979271503606027571
+    second: rootfist-barrage-atlas_108
+  - first:
+      213: -9006060043011666569
+    second: rootfist-barrage-atlas_109
+  - first:
+      213: -540906204649449368
+    second: rootfist-barrage-atlas_110
+  - first:
+      213: 4907882127038339006
+    second: rootfist-barrage-atlas_111
+  - first:
+      213: -3503287987945307390
+    second: rootfist-barrage-atlas_112
+  - first:
+      213: -2531936753223763753
+    second: rootfist-barrage-atlas_113
+  - first:
+      213: -8986715615052775340
+    second: rootfist-barrage-atlas_114
+  - first:
+      213: 8072708277220655093
+    second: rootfist-barrage-atlas_115
+  - first:
+      213: 8287881387075006219
+    second: rootfist-barrage-atlas_116
+  - first:
+      213: -37717314504197287
+    second: rootfist-barrage-atlas_117
+  - first:
+      213: -7633065751796587757
+    second: rootfist-barrage-atlas_118
+  - first:
+      213: 7164508632790688870
+    second: rootfist-barrage-atlas_119
+  - first:
+      213: 8812725598896725599
+    second: rootfist-barrage-atlas_120
+  - first:
+      213: -1440908730781235380
+    second: rootfist-barrage-atlas_121
+  - first:
+      213: 362778708937532021
+    second: rootfist-barrage-atlas_122
+  - first:
+      213: -2424422161849123395
+    second: rootfist-barrage-atlas_123
+  - first:
+      213: 2257591510889453053
+    second: rootfist-barrage-atlas_124
+  - first:
+      213: 5465677245016318639
+    second: rootfist-barrage-atlas_125
+  - first:
+      213: 4297912536995859953
+    second: rootfist-barrage-atlas_126
+  - first:
+      213: 6820149259900571720
+    second: rootfist-barrage-atlas_127
+  - first:
+      213: -6439399859338431195
+    second: rootfist-barrage-atlas_128
+  - first:
+      213: -2095411332301440432
+    second: rootfist-barrage-atlas_129
+  - first:
+      213: 6298107807334718093
+    second: rootfist-barrage-atlas_130
+  - first:
+      213: 8210618594717743012
+    second: rootfist-barrage-atlas_131
+  - first:
+      213: -4837529719697026122
+    second: rootfist-barrage-atlas_132
+  - first:
+      213: 8320005845858250853
+    second: rootfist-barrage-atlas_133
+  - first:
+      213: 268798935292738227
+    second: rootfist-barrage-atlas_134
+  - first:
+      213: -840711937741475761
+    second: rootfist-barrage-atlas_135
+  - first:
+      213: -9110780069817335562
+    second: rootfist-barrage-atlas_136
+  - first:
+      213: -7593192337267464105
+    second: rootfist-barrage-atlas_137
+  - first:
+      213: -810050278876347920
+    second: rootfist-barrage-atlas_138
+  - first:
+      213: -2790530782704852594
+    second: rootfist-barrage-atlas_139
+  - first:
+      213: 8461269136983566368
+    second: rootfist-barrage-atlas_140
+  - first:
+      213: -4134878947826593190
+    second: rootfist-barrage-atlas_141
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rootfist-barrage-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c02e91b88cadbf43a0f21476cf472c4
+      internalID: -467437389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbe8c7c6d81e47a44b80fba0508f4623
+      internalID: -1278188171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6b0afcf8ccb9174a94eaf9deb33359c
+      internalID: 63774566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcbb03a625192f54e95787dcca068e51
+      internalID: 2023934401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2803f5b0a53a326459de80d4956c9153
+      internalID: 1044080520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d368738a499dad14ea7c48b15631506b
+      internalID: 2056501310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06359469e1bc1374f85adf3e7c37bd98
+      internalID: 394931474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ee2a291263c2ce46ab04108299c454d
+      internalID: -1931356133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72a87a53b7106ad4fb8b396ac9233862
+      internalID: 579208623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad858789f9d27d1408d491382d4b5e17
+      internalID: -315555001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ee60653a2f5b0b4fb7f585b023ba885
+      internalID: 1532553121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f96554b78e8e79e48a9cbfd80fb43f75
+      internalID: 1878851931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 639f64d9f553fad4c8ccc094baf92343
+      internalID: 507188422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28f8d0f7ab4ad024096cd709f7fbaa10
+      internalID: -233962993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f527b0ad4f6cd34e997de604dc4508f
+      internalID: -531707487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rootfist-barrage-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 745d80eb69c0e434398a3297d188ae96
+      internalID: -881371409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6b7bd7eba47f44a4388d90e96bc168f7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rootfist-barrage-00: -467437389
+      rootfist-barrage-01: -1278188171
+      rootfist-barrage-02: 63774566
+      rootfist-barrage-03: 2023934401
+      rootfist-barrage-04: 1044080520
+      rootfist-barrage-05: 2056501310
+      rootfist-barrage-06: 394931474
+      rootfist-barrage-07: -1931356133
+      rootfist-barrage-08: 579208623
+      rootfist-barrage-09: -315555001
+      rootfist-barrage-10: 1532553121
+      rootfist-barrage-11: 1878851931
+      rootfist-barrage-12: 507188422
+      rootfist-barrage-13: -233962993
+      rootfist-barrage-14: -531707487
+      rootfist-barrage-15: -881371409
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -59,6 +59,7 @@ MonoBehaviour:
   - light-dawnbreak-halo
   - poison-miasma-bloom
   - psychic-mindquake-dome
+  - grass-rootfist-barrage
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -106,3 +107,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1c37ef02c3021cb46b44a065673021f6, type: 3}
   - {fileID: 21300000, guid: fa40fa94d90fa6d4c8b4332aabc0c0da, type: 3}
   - {fileID: 21300000, guid: 68f5e1d6bd04a4349a76ddfc99bb6911, type: 3}
+  - {fileID: 21300000, guid: 1a98f49eca7618040939f0b80b91a1ac, type: 3}
