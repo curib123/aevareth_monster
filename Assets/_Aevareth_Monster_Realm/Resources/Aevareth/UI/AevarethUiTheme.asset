@@ -289,6 +289,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 1df19906d6c71b9498042644d2584a92, type: 3}
   - Id: rune_electric-voltpunch-chain
     Sprite: {fileID: 21300000, guid: 1ab3b60bef8be29489ebf1381166b10c, type: 3}
+  - Id: rune_fire-emberfist-flurry
+    Sprite: {fileID: 21300000, guid: 3bab324062e9c71478e8b8884f170a8c, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

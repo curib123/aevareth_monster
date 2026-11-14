@@ -2437,7 +2437,7 @@
    "name": "Emberfist Flurry",
    "element": "Fire",
    "category": "Direct",
-   "readiness": "ReadyForVisualProduction",
+   "readiness": "Tested",
    "wave": 1,
    "power": 160,
    "uses": 12,
@@ -2470,7 +2470,7 @@
    "animation": "Sequence (~2.3 s). Anticipation: the caster ignites its fists and drops into a low guard. Travel: it dashes in a streak of flame along the depth lane. Contact: four rapid punches land with rising intensity, the fourth a bright uppercut. Signature: a rising four-beat flurry. Finish: ash flakes fall as the caster leaps back to its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. Multi-Hit: 4 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: whooshes, fire thumps and ember pops.",
-   "placeholder": "Code-ready: multi-hit delivery with temporary procedural effects until its original atlas, rune and audio are produced through the code-ready pipeline (docs/skill-production-pipeline.md)."
+   "placeholder": "Promoted to the production skill fire-emberfist-flurry (Direct Multi-Hit, Fire) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-water-torrent-combo",

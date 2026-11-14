@@ -1,0 +1,919 @@
+fileFormatVersion: 2
+guid: 125659bdbe4234a42b4a7f0a0ac2ef7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6993794685189201157
+    second: emberfist-flurry-atlas_0
+  - first:
+      213: 2969400575592699150
+    second: emberfist-flurry-atlas_1
+  - first:
+      213: -2971928176422802567
+    second: emberfist-flurry-atlas_2
+  - first:
+      213: -4689521139893886192
+    second: emberfist-flurry-atlas_3
+  - first:
+      213: 8592988317189082756
+    second: emberfist-flurry-atlas_4
+  - first:
+      213: 5188956922365206778
+    second: emberfist-flurry-atlas_5
+  - first:
+      213: 4757879495580018866
+    second: emberfist-flurry-atlas_6
+  - first:
+      213: -6908435025658957257
+    second: emberfist-flurry-atlas_7
+  - first:
+      213: 903354288594476445
+    second: emberfist-flurry-atlas_8
+  - first:
+      213: 5458343278180688587
+    second: emberfist-flurry-atlas_9
+  - first:
+      213: 1470036271169793461
+    second: emberfist-flurry-atlas_10
+  - first:
+      213: -1772526406681628229
+    second: emberfist-flurry-atlas_11
+  - first:
+      213: -2591812646858862241
+    second: emberfist-flurry-atlas_12
+  - first:
+      213: -105309871903257137
+    second: emberfist-flurry-atlas_13
+  - first:
+      213: 8244012092750657191
+    second: emberfist-flurry-atlas_14
+  - first:
+      213: -7340341730499300298
+    second: emberfist-flurry-atlas_15
+  - first:
+      213: -6171317705023582351
+    second: emberfist-flurry-atlas_16
+  - first:
+      213: -2003779835595877046
+    second: emberfist-flurry-atlas_17
+  - first:
+      213: 8826206896157023650
+    second: emberfist-flurry-atlas_18
+  - first:
+      213: -6042017802809616250
+    second: emberfist-flurry-atlas_19
+  - first:
+      213: 6594792293831781074
+    second: emberfist-flurry-atlas_20
+  - first:
+      213: 3800301647575857239
+    second: emberfist-flurry-atlas_21
+  - first:
+      213: -3088596849330054809
+    second: emberfist-flurry-atlas_22
+  - first:
+      213: 7831857267578570465
+    second: emberfist-flurry-atlas_23
+  - first:
+      213: 500913310371059111
+    second: emberfist-flurry-atlas_24
+  - first:
+      213: -2991087740054977843
+    second: emberfist-flurry-atlas_25
+  - first:
+      213: -8275412841630049504
+    second: emberfist-flurry-atlas_26
+  - first:
+      213: 5679405902411561681
+    second: emberfist-flurry-atlas_27
+  - first:
+      213: 7339385610881091145
+    second: emberfist-flurry-atlas_28
+  - first:
+      213: -8509550123597054071
+    second: emberfist-flurry-atlas_29
+  - first:
+      213: -6441752552986955732
+    second: emberfist-flurry-atlas_30
+  - first:
+      213: -8567233911695331854
+    second: emberfist-flurry-atlas_31
+  - first:
+      213: 3002737884357292039
+    second: emberfist-flurry-atlas_32
+  - first:
+      213: -6351889922538203927
+    second: emberfist-flurry-atlas_33
+  - first:
+      213: -4851223624899803688
+    second: emberfist-flurry-atlas_34
+  - first:
+      213: -200944550153479380
+    second: emberfist-flurry-atlas_35
+  - first:
+      213: -6420728883751516862
+    second: emberfist-flurry-atlas_36
+  - first:
+      213: -2547449926842807848
+    second: emberfist-flurry-atlas_37
+  - first:
+      213: -3119540711921356037
+    second: emberfist-flurry-atlas_38
+  - first:
+      213: -8333801217619080445
+    second: emberfist-flurry-atlas_39
+  - first:
+      213: -4868133761868778486
+    second: emberfist-flurry-atlas_40
+  - first:
+      213: 1212512681182797771
+    second: emberfist-flurry-atlas_41
+  - first:
+      213: -8244896766703282382
+    second: emberfist-flurry-atlas_42
+  - first:
+      213: -1273219950632645012
+    second: emberfist-flurry-atlas_43
+  - first:
+      213: -5994111594822346267
+    second: emberfist-flurry-atlas_44
+  - first:
+      213: -9141592825783295105
+    second: emberfist-flurry-atlas_45
+  - first:
+      213: -5695796119182320104
+    second: emberfist-flurry-atlas_46
+  - first:
+      213: -1687749949898881549
+    second: emberfist-flurry-atlas_47
+  - first:
+      213: 2775341659104972817
+    second: emberfist-flurry-atlas_48
+  - first:
+      213: 7806132786191015586
+    second: emberfist-flurry-atlas_49
+  - first:
+      213: 5815658401489049876
+    second: emberfist-flurry-atlas_50
+  - first:
+      213: -183202220472558420
+    second: emberfist-flurry-atlas_51
+  - first:
+      213: -7434935599240054852
+    second: emberfist-flurry-atlas_52
+  - first:
+      213: 1141904309700835545
+    second: emberfist-flurry-atlas_53
+  - first:
+      213: -2196014990169217292
+    second: emberfist-flurry-atlas_54
+  - first:
+      213: -714397994829571466
+    second: emberfist-flurry-atlas_55
+  - first:
+      213: -5323240394507386221
+    second: emberfist-flurry-atlas_56
+  - first:
+      213: -4007307086406066951
+    second: emberfist-flurry-atlas_57
+  - first:
+      213: -2976143438543315045
+    second: emberfist-flurry-atlas_58
+  - first:
+      213: -4914359179218409843
+    second: emberfist-flurry-atlas_59
+  - first:
+      213: 5801187678360869177
+    second: emberfist-flurry-atlas_60
+  - first:
+      213: 6674903194252161788
+    second: emberfist-flurry-atlas_61
+  - first:
+      213: -3238177067714521872
+    second: emberfist-flurry-atlas_62
+  - first:
+      213: -7140544610287931992
+    second: emberfist-flurry-atlas_63
+  - first:
+      213: 6205248726518708072
+    second: emberfist-flurry-atlas_64
+  - first:
+      213: -5104599356429306149
+    second: emberfist-flurry-atlas_65
+  - first:
+      213: 4763679418977880537
+    second: emberfist-flurry-atlas_66
+  - first:
+      213: 6141075706700735355
+    second: emberfist-flurry-atlas_67
+  - first:
+      213: -1724906854078819551
+    second: emberfist-flurry-atlas_68
+  - first:
+      213: -3097161726969095460
+    second: emberfist-flurry-atlas_69
+  - first:
+      213: 7608562451862273701
+    second: emberfist-flurry-atlas_70
+  - first:
+      213: -3868093680096151853
+    second: emberfist-flurry-atlas_71
+  - first:
+      213: 5301372239391575117
+    second: emberfist-flurry-atlas_72
+  - first:
+      213: -7745956847383873058
+    second: emberfist-flurry-atlas_73
+  - first:
+      213: -6485672959295356954
+    second: emberfist-flurry-atlas_74
+  - first:
+      213: 7462372610470792639
+    second: emberfist-flurry-atlas_75
+  - first:
+      213: -7369403519833188140
+    second: emberfist-flurry-atlas_76
+  - first:
+      213: 9159622280279463673
+    second: emberfist-flurry-atlas_77
+  - first:
+      213: -7960029519999119295
+    second: emberfist-flurry-atlas_78
+  - first:
+      213: -6291114360461541702
+    second: emberfist-flurry-atlas_79
+  - first:
+      213: 3357308107421021609
+    second: emberfist-flurry-atlas_80
+  - first:
+      213: 6408169927923320330
+    second: emberfist-flurry-atlas_81
+  - first:
+      213: 8374404091664448560
+    second: emberfist-flurry-atlas_82
+  - first:
+      213: 5762731508695861193
+    second: emberfist-flurry-atlas_83
+  - first:
+      213: 7933411984323357129
+    second: emberfist-flurry-atlas_84
+  - first:
+      213: -3614040742419296091
+    second: emberfist-flurry-atlas_85
+  - first:
+      213: -8397588052858835902
+    second: emberfist-flurry-atlas_86
+  - first:
+      213: 1097532510902820549
+    second: emberfist-flurry-atlas_87
+  - first:
+      213: 67768692597694112
+    second: emberfist-flurry-atlas_88
+  - first:
+      213: -681724505337228613
+    second: emberfist-flurry-atlas_89
+  - first:
+      213: -2406800408853702333
+    second: emberfist-flurry-atlas_90
+  - first:
+      213: 6538276986921181383
+    second: emberfist-flurry-atlas_91
+  - first:
+      213: -1396334869630533036
+    second: emberfist-flurry-atlas_92
+  - first:
+      213: -1858660516494659593
+    second: emberfist-flurry-atlas_93
+  - first:
+      213: 8392398572675195147
+    second: emberfist-flurry-atlas_94
+  - first:
+      213: -1190497705842114886
+    second: emberfist-flurry-atlas_95
+  - first:
+      213: 5935570189702227271
+    second: emberfist-flurry-atlas_96
+  - first:
+      213: 2994247591019945543
+    second: emberfist-flurry-atlas_97
+  - first:
+      213: -6387877084096599016
+    second: emberfist-flurry-atlas_98
+  - first:
+      213: 1145290621366959251
+    second: emberfist-flurry-atlas_99
+  - first:
+      213: 7735359706879148056
+    second: emberfist-flurry-atlas_100
+  - first:
+      213: -8981520957873191974
+    second: emberfist-flurry-atlas_101
+  - first:
+      213: -7649793772686268465
+    second: emberfist-flurry-atlas_102
+  - first:
+      213: 6175755520422410305
+    second: emberfist-flurry-atlas_103
+  - first:
+      213: -8274613712957378069
+    second: emberfist-flurry-atlas_104
+  - first:
+      213: -6992941340619886750
+    second: emberfist-flurry-atlas_105
+  - first:
+      213: 5659586987599529545
+    second: emberfist-flurry-atlas_106
+  - first:
+      213: -7698710177542676298
+    second: emberfist-flurry-atlas_107
+  - first:
+      213: 3825314290583212520
+    second: emberfist-flurry-atlas_108
+  - first:
+      213: 6909638050082591162
+    second: emberfist-flurry-atlas_109
+  - first:
+      213: 7469235792657220208
+    second: emberfist-flurry-atlas_110
+  - first:
+      213: 8107199308422856051
+    second: emberfist-flurry-atlas_111
+  - first:
+      213: -7024468059804544540
+    second: emberfist-flurry-atlas_112
+  - first:
+      213: 4522250690054993815
+    second: emberfist-flurry-atlas_113
+  - first:
+      213: 7580064990531157929
+    second: emberfist-flurry-atlas_114
+  - first:
+      213: -7284031137468002739
+    second: emberfist-flurry-atlas_115
+  - first:
+      213: 5990035773107674672
+    second: emberfist-flurry-atlas_116
+  - first:
+      213: -4229060456780499347
+    second: emberfist-flurry-atlas_117
+  - first:
+      213: -2213341464380997822
+    second: emberfist-flurry-atlas_118
+  - first:
+      213: 6143816073519433742
+    second: emberfist-flurry-atlas_119
+  - first:
+      213: 7547505459456044576
+    second: emberfist-flurry-atlas_120
+  - first:
+      213: 7385865035695609194
+    second: emberfist-flurry-atlas_121
+  - first:
+      213: -4460256879000816259
+    second: emberfist-flurry-atlas_122
+  - first:
+      213: -2474702260075544035
+    second: emberfist-flurry-atlas_123
+  - first:
+      213: 5646218263944186291
+    second: emberfist-flurry-atlas_124
+  - first:
+      213: 8854777021510143484
+    second: emberfist-flurry-atlas_125
+  - first:
+      213: 3778969903580704162
+    second: emberfist-flurry-atlas_126
+  - first:
+      213: -171583800342797634
+    second: emberfist-flurry-atlas_127
+  - first:
+      213: -6047505100714475905
+    second: emberfist-flurry-atlas_128
+  - first:
+      213: -6794614128568236591
+    second: emberfist-flurry-atlas_129
+  - first:
+      213: -1885015107231883845
+    second: emberfist-flurry-atlas_130
+  - first:
+      213: -3499211971099826060
+    second: emberfist-flurry-atlas_131
+  - first:
+      213: -6569999421060578837
+    second: emberfist-flurry-atlas_132
+  - first:
+      213: 9174605023164918880
+    second: emberfist-flurry-atlas_133
+  - first:
+      213: -6366105129305424134
+    second: emberfist-flurry-atlas_134
+  - first:
+      213: 1513637322668596645
+    second: emberfist-flurry-atlas_135
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: emberfist-flurry-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26f2ee06ee878b044af386ae8d742ea3
+      internalID: 545915384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa07800bd8121a43a11af79fa2ad1dc
+      internalID: 754250494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 481429ecf1ddc194993eedf25ab3c9d7
+      internalID: 695540635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ac716aab4c5ae439e309bb37762ffd
+      internalID: -671718138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 073ef77074e160645ad889cd2569d29c
+      internalID: 659054468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8834cded342f63843a523a8aa2967bd8
+      internalID: 1760156470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c631307df430949aed22537f23a68d
+      internalID: -1974016871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 319f29c75e1ac9d4fac57752fd7d9780
+      internalID: -1263717026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2b6a33ff23bc2c4997058efb046737d
+      internalID: -1950775858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55637ebf5293f8f4c91b36918881b53f
+      internalID: 2104811280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae2b3e58b6b9274dae80cfad0d3203c
+      internalID: -1410504122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e30f55ea77a2934da3f9546ad9233ea
+      internalID: 607696165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b4904b31cd4f1b49b5c48ccd859ad16
+      internalID: 1866122616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d086e401545c55740a19409121b2b9a5
+      internalID: -1146026690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b4de6774f798d14791bebcb4506dce6
+      internalID: -117205046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: emberfist-flurry-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c36f4fb318d0e343b8c920d7a83c121
+      internalID: -1888112539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8bdf3d6415fa2cf44a40bab629f4c515
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      emberfist-flurry-00: 545915384
+      emberfist-flurry-01: 754250494
+      emberfist-flurry-02: 695540635
+      emberfist-flurry-03: -671718138
+      emberfist-flurry-04: 659054468
+      emberfist-flurry-05: 1760156470
+      emberfist-flurry-06: -1974016871
+      emberfist-flurry-07: -1263717026
+      emberfist-flurry-08: -1950775858
+      emberfist-flurry-09: 2104811280
+      emberfist-flurry-10: -1410504122
+      emberfist-flurry-11: 607696165
+      emberfist-flurry-12: 1866122616
+      emberfist-flurry-13: -1146026690
+      emberfist-flurry-14: -117205046
+      emberfist-flurry-15: -1888112539
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

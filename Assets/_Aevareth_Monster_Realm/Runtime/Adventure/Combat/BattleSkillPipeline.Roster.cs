@@ -44,6 +44,7 @@ namespace Aevareth.Adventure
             "grass-rootfist-barrage",
             "air-gale-talon-volley",
             "electric-voltpunch-chain",
+            "fire-emberfist-flurry",
         };
     }
 }

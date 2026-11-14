@@ -3652,6 +3652,86 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "fire-emberfist-flurry",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-emberfist-flurry-charge.wav",
+     "beats": [
+      {
+       "name": "Fists ignite begins",
+       "normalized": 0.03,
+       "seconds": 0.069
+      },
+      {
+       "name": "Fists ignite peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4657
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-emberfist-flurry-release.wav",
+     "beats": [
+      {
+       "name": "Low flame dash",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-emberfist-flurry-impact.wav",
+     "beats": [
+      {
+       "name": "Four flame punches",
+       "normalized": 0.56,
+       "seconds": 0.0
+      },
+      {
+       "name": "Four flame punches hit 2",
+       "normalized": 0.595,
+       "seconds": 0.1455
+      },
+      {
+       "name": "Four flame punches hit 3",
+       "normalized": 0.63,
+       "seconds": 0.226
+      },
+      {
+       "name": "Four flame punches hit 4",
+       "normalized": 0.665,
+       "seconds": 0.3065
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-emberfist-flurry-block.wav",
+     "beats": [
+      {
+       "name": "shield catches emberfist flurry",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-emberfist-flurry-recovery.wav",
+     "beats": [
+      {
+       "name": "Ash flakes fall",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }
