@@ -358,7 +358,7 @@
    "name": "Zephyr Shell",
    "element": "Air",
    "category": "Shield",
-   "readiness": "LogicOnly",
+   "readiness": "ReadyForVisualProduction",
    "wave": 2,
    "power": 0,
    "uses": 10,
@@ -387,7 +387,7 @@
    "disrupt": 0,
    "combos": "Punishes attackers: reflects 15% of absorbed damage once.",
    "counterplay": "Break or wait out the shield; status-only moves are never reflected.",
-   "animation": "A shell of looping breezes wraps the caster; deflected blows are slung back as gusts. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
+   "animation": "Sequence (~1.6 s). Anticipation: leaves and dust swirl inward. Forming: ribbons of breeze loop around the caster and tighten into a nautilus-like shell with gaps, so the monster stays visible. Absorb: a deflected blow sends a spiral gust slinging outward as a visual reaction only. Signature: a coiled, rotating shell of ribbons. Finish: the shell loosens and unspools when it ends or breaks. Shield: forms around the caster without hiding it; reacts visibly when absorbing and disappears when the shield ends or breaks.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.25 s, release as the shield forms, impact when it locks in, block on every absorbed strike, recovery when it fades or breaks. Material: wind whoosh and feather rustle.",
    "placeholder": "Developer placeholder only: the shared Air ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
