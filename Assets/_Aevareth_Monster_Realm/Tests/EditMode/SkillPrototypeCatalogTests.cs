@@ -49,24 +49,25 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void WaveOneHasOneTestedPrototypePerElementReadyForVisualProduction()
+        [Test] public void WaveOneHoldsFivePrototypesPerElementAllReadyForVisualProductionOrPromoted()
         {
             var wave = _catalog.Where(p => p.Record.wave == 1).ToArray();
-            Assert.That(wave.Select(p => p.Record.element), Is.EquivalentTo(ElementNames));
+            Assert.That(wave.Length, Is.EqualTo(_catalog.Count), "Every remaining prototype belongs to wave one.");
+            foreach (string element in ElementNames) Assert.That(wave.Count(p => p.Record.element == element), Is.EqualTo(5), element);
             // A promoted record keeps its id and lab milestone and is marked Tested; see VenomRuptureTests.
             var promoted = new[] { "proto-poison-venom-rupture" };
             Assert.That(wave.All(p => p.Readiness == (promoted.Contains(p.Record.id) ? SkillReadiness.Tested : SkillReadiness.ReadyForVisualProduction)), Is.True);
-            Assert.That(_catalog.Where(p => p.Record.wave != 1).All(p => p.Readiness == SkillReadiness.LogicOnly || p.Readiness == SkillReadiness.ReadyForVisualProduction), Is.True,
-                "Later definitions are logic-only, or ready for visual production once their own animation sequence is authored.");
             var tested = typeof(ModularCombatEffectTests).GetMethods().SelectMany(m => m.GetCustomAttributes(typeof(TestAttribute), false).Length > 0 ? new[] { m } : Array.Empty<MethodInfo>()).Count();
-            Assert.That(tested, Is.GreaterThanOrEqualTo(10), "Wave-one mechanics have dedicated lab tests.");
+            Assert.That(tested, Is.GreaterThanOrEqualTo(10), "The original wave-one mechanics have dedicated lab tests.");
         }
 
-        [Test] public void EveryRecordReadyForVisualProductionHasItsOwnAuthoredSequence()
+        [Test] public void FortyPrototypesHaveTheirOwnAuthoredSequenceWithASignatureAndAFinish()
         {
-            foreach (var prototype in _catalog.Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction && p.Record.wave != 1))
+            var authored = _catalog.Where(p => p.Record.animation.StartsWith("Sequence (~", StringComparison.Ordinal)).ToArray();
+            Assert.That(authored.Length, Is.EqualTo(40));
+            foreach (var prototype in authored)
             {
-                StringAssert.StartsWith("Sequence (~", prototype.Record.animation, prototype.Skill.Id);
+                Assert.That(prototype.Readiness, Is.EqualTo(SkillReadiness.ReadyForVisualProduction), prototype.Skill.Id);
                 StringAssert.Contains("Signature:", prototype.Record.animation, prototype.Skill.Id);
                 StringAssert.Contains("Finish:", prototype.Record.animation, prototype.Skill.Id);
             }

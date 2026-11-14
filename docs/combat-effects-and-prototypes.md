@@ -83,18 +83,18 @@ its deterministic, seed-free choices. `BattleState.Tactics.cs` adds:
 ## Prototype skill catalog
 
 `Data/Adventure/Skills/Prototypes/skill-prototypes.json` (outside Resources) holds **50** original definitions: Ranged 15,
-Direct 13, Buff 6, Debuff 6, Shield 10, five per element (the ten wave-one skills plus four wave-two skills per element, trimmed from 100 on 2026-11-14). Each has a stable `proto-` id, element, category, power, uses,
+Direct 13, Buff 6, Debuff 6, Shield 10, five per element, all labelled wave one (trimmed from 100 on 2026-11-14; the former wave-two skills were relabelled wave one at the owner's request). Each has a stable `proto-` id, element, category, power, uses,
 unlock level, status and effect rules, combo and counterplay notes, an animation sequence, a camera specification, a
 five-phase SFX timing specification and a developer placeholder. `SkillPrototypeCatalog` (Editor-only) validates and loads it.
 
 | Readiness | Meaning | Count |
 | --- | --- | ---: |
 | `LogicOnly` | Rules defined and validated generically | 0 |
-| `ReadyForVisualProduction` | Mechanics validated by the lab tests (wave one has dedicated tests; every record has the generic bounded-turn test) and an authored, unique animation sequence; specs ready for art, animation and audio. Wave two records start with `Sequence (~` and name a Signature and a Finish | 49 |
+| `ReadyForVisualProduction` | Mechanics validated by the lab tests (the original ten wave-one plans have dedicated tests; every record has the generic bounded-turn test); specs ready for art, animation and audio. Forty records carry an authored sequence that starts with `Sequence (~` and names a Signature and a Finish | 49 |
 | `Tested` | Promoted to a production skill; the record keeps its `proto-` id and lab milestone and names the production id | 1 (Venom Rupture) |
 | `VisualsIntegrated`, `ProductionReady` | Not yet reached by any prototype | 0 |
 
-Wave one (one per element): Bramblequake Stomp, Emberwake Gale, Tidecall Arc, Cinder Brand, Rimeshard Volley, Brine Veil,
+Original wave-one plans (one per element, with dedicated lab tests): Bramblequake Stomp, Emberwake Gale, Tidecall Arc, Cinder Brand, Rimeshard Volley, Brine Veil,
 Hexfang Bite, Dawnward Purge, Venom Rupture and Psyshard Sigil.
 
 ### Promoting a prototype
