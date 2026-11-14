@@ -1,0 +1,669 @@
+fileFormatVersion: 2
+guid: b600567dfe7c74943875eae51589ba74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6668805054780720429
+    second: tidal-hammerfin-atlas_0
+  - first:
+      213: -2783717336284461385
+    second: tidal-hammerfin-atlas_1
+  - first:
+      213: -6860707476010004949
+    second: tidal-hammerfin-atlas_2
+  - first:
+      213: -9100293943222884025
+    second: tidal-hammerfin-atlas_3
+  - first:
+      213: 1623162631143388729
+    second: tidal-hammerfin-atlas_4
+  - first:
+      213: 5738625780920857011
+    second: tidal-hammerfin-atlas_5
+  - first:
+      213: -6751610519778640938
+    second: tidal-hammerfin-atlas_6
+  - first:
+      213: 8145034746432686450
+    second: tidal-hammerfin-atlas_7
+  - first:
+      213: 8705787124865139737
+    second: tidal-hammerfin-atlas_8
+  - first:
+      213: -8338662991351510306
+    second: tidal-hammerfin-atlas_9
+  - first:
+      213: -8602216291859080306
+    second: tidal-hammerfin-atlas_10
+  - first:
+      213: -4716442527952566652
+    second: tidal-hammerfin-atlas_11
+  - first:
+      213: -4234031547333250296
+    second: tidal-hammerfin-atlas_12
+  - first:
+      213: 8865924872963155827
+    second: tidal-hammerfin-atlas_13
+  - first:
+      213: 8913692853258726705
+    second: tidal-hammerfin-atlas_14
+  - first:
+      213: -7906454900145336148
+    second: tidal-hammerfin-atlas_15
+  - first:
+      213: -7745233577166423580
+    second: tidal-hammerfin-atlas_16
+  - first:
+      213: 3367536913967239110
+    second: tidal-hammerfin-atlas_17
+  - first:
+      213: 1112349830615937618
+    second: tidal-hammerfin-atlas_18
+  - first:
+      213: -2565213479481157305
+    second: tidal-hammerfin-atlas_19
+  - first:
+      213: -7503607419502566154
+    second: tidal-hammerfin-atlas_20
+  - first:
+      213: 3761486894197663464
+    second: tidal-hammerfin-atlas_21
+  - first:
+      213: -746276382171876224
+    second: tidal-hammerfin-atlas_22
+  - first:
+      213: 2803690594088284513
+    second: tidal-hammerfin-atlas_23
+  - first:
+      213: 7767019466853233745
+    second: tidal-hammerfin-atlas_24
+  - first:
+      213: -7965543293532379795
+    second: tidal-hammerfin-atlas_25
+  - first:
+      213: -4300725006836626214
+    second: tidal-hammerfin-atlas_26
+  - first:
+      213: 8892193006853656583
+    second: tidal-hammerfin-atlas_27
+  - first:
+      213: -8880103651914680239
+    second: tidal-hammerfin-atlas_28
+  - first:
+      213: -8520830936764340269
+    second: tidal-hammerfin-atlas_29
+  - first:
+      213: -2011776621401901045
+    second: tidal-hammerfin-atlas_30
+  - first:
+      213: 8009685136493894915
+    second: tidal-hammerfin-atlas_31
+  - first:
+      213: -2194969875613321064
+    second: tidal-hammerfin-atlas_32
+  - first:
+      213: 8559908089850475359
+    second: tidal-hammerfin-atlas_33
+  - first:
+      213: 1721602369077985910
+    second: tidal-hammerfin-atlas_34
+  - first:
+      213: -8919277062358545311
+    second: tidal-hammerfin-atlas_35
+  - first:
+      213: -5056918175255147771
+    second: tidal-hammerfin-atlas_36
+  - first:
+      213: -1207754318685291925
+    second: tidal-hammerfin-atlas_37
+  - first:
+      213: 8336129103084267466
+    second: tidal-hammerfin-atlas_38
+  - first:
+      213: 7301242266128857960
+    second: tidal-hammerfin-atlas_39
+  - first:
+      213: 8040716176586735204
+    second: tidal-hammerfin-atlas_40
+  - first:
+      213: -1814171410966942838
+    second: tidal-hammerfin-atlas_41
+  - first:
+      213: 2337269565663246445
+    second: tidal-hammerfin-atlas_42
+  - first:
+      213: -5381668159611826913
+    second: tidal-hammerfin-atlas_43
+  - first:
+      213: -3168419678721758094
+    second: tidal-hammerfin-atlas_44
+  - first:
+      213: 979933249801308497
+    second: tidal-hammerfin-atlas_45
+  - first:
+      213: 521287903599900805
+    second: tidal-hammerfin-atlas_46
+  - first:
+      213: -948475326798340662
+    second: tidal-hammerfin-atlas_47
+  - first:
+      213: -6720560445542500575
+    second: tidal-hammerfin-atlas_48
+  - first:
+      213: 3944161311912482730
+    second: tidal-hammerfin-atlas_49
+  - first:
+      213: 1709110619654229431
+    second: tidal-hammerfin-atlas_50
+  - first:
+      213: 3811345653063169364
+    second: tidal-hammerfin-atlas_51
+  - first:
+      213: -4052380224680244520
+    second: tidal-hammerfin-atlas_52
+  - first:
+      213: -7678310462156479344
+    second: tidal-hammerfin-atlas_53
+  - first:
+      213: 3439797059009022751
+    second: tidal-hammerfin-atlas_54
+  - first:
+      213: 2194367281418072522
+    second: tidal-hammerfin-atlas_55
+  - first:
+      213: -3016705827920781511
+    second: tidal-hammerfin-atlas_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tidal-hammerfin-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdd4c42b23b010f4b84d2fc2646ce829
+      internalID: -897653393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a6b1edbc8d60d140bbf67776dc74af6
+      internalID: 667806868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b732954fc8b9ebc448eb01f858c0f0a3
+      internalID: -1123066254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd3029164264e554e925a10a9e4bb9d9
+      internalID: 496024964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf7353be2fb598f449c07227cecb60c2
+      internalID: 64755430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66387c8b898566c48be005c28b121228
+      internalID: -295081610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4955b6cf6c77a5840b49aed99a0e2a35
+      internalID: -134412981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebbe04eb26bdec3489cf006978abd848
+      internalID: -2091673861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 422bd958ffc445d46ac2eadaa189b34d
+      internalID: 42119407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a576d873ff601db44ae1a1790e13e47e
+      internalID: 440608425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2175376f05565e24bbf0615588bd0de7
+      internalID: 295199805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d37c3d1cee5b348aa346903a37e989
+      internalID: -946620245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b6075beced5f334db1fc3546f5c1666
+      internalID: -526026942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0613faa15e7015544b057c86724109e1
+      internalID: -740183466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6abb3de85c882740b42e92b174b64f1
+      internalID: -1375493275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tidal-hammerfin-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0c0849a9ba375b45872ba264e53d1e5
+      internalID: -2074731089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0116ff032d5cf884cafeba02221a3b7b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tidal-hammerfin-00: -897653393
+      tidal-hammerfin-01: 667806868
+      tidal-hammerfin-02: -1123066254
+      tidal-hammerfin-03: 496024964
+      tidal-hammerfin-04: 64755430
+      tidal-hammerfin-05: -295081610
+      tidal-hammerfin-06: -134412981
+      tidal-hammerfin-07: -2091673861
+      tidal-hammerfin-08: 42119407
+      tidal-hammerfin-09: 440608425
+      tidal-hammerfin-10: 295199805
+      tidal-hammerfin-11: -946620245
+      tidal-hammerfin-12: -526026942
+      tidal-hammerfin-13: -740183466
+      tidal-hammerfin-14: -1375493275
+      tidal-hammerfin-15: -2074731089
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

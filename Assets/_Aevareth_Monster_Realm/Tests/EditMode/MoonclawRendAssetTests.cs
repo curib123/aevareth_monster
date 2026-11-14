@@ -113,7 +113,9 @@ namespace Aevareth.Tests.EditMode
         public void OnlyTheSkillsThatChoreographTheirCasterAfterContactOptIn()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
-            var optedIn = new[] { MoonclawRendAuthoring.Id, OrbitfallBreakerAuthoring.Id, VenomRuptureAuthoring.Id };
+            // Promoted pipeline Direct skills opt in by template: their caster animates its return after contact.
+            var optedIn = new[] { MoonclawRendAuthoring.Id, OrbitfallBreakerAuthoring.Id, VenomRuptureAuthoring.Id }
+                .Concat(BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id).Kind == SkillKind.Direct)).ToArray();
             foreach (var skill in BattleSkills.All)
                 Assert.That(catalog.Find(skill.Id).AuthoredSequence.CasterAnimatesAfterContact, Is.EqualTo(optedIn.Contains(skill.Id)),
                     skill.Id + ": every other skill keeps holding its at-contact pose, exactly as before.");

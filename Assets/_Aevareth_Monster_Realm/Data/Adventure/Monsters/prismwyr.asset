@@ -35,6 +35,7 @@ MonoBehaviour:
   - poison-venom-rupture
   - fire-cinder-brand
   - ice-glacier-needle
+  - water-tidal-hammerfin
   Front: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   Back: {fileID: -2690792559708188323, guid: e71b1e49a4a17fb4fa7b28feb32be099, type: 3}
   EvolutionFront:

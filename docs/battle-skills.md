@@ -868,3 +868,15 @@ in their next free slot. Cast duration is 2.0 s with release, contact and recove
 prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
 generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
 SFX playback tests pass. Native camera captures were inspected; no device run.
+
+## Tidal Hammerfin (Water, Direct), 2026-11-14
+
+`water-tidal-hammerfin` is the eighteenth production skill, produced through the code-ready pipeline (`docs/skill-production-pipeline.md`) with
+no skill-specific code: 170% offence, 15 uses, 1 gameplay hit. It is the first Direct skill through the pipeline and Water's second skill: a wave lifts the caster, it surfs along the depth lane to the target, slams down with a fin-shaped tail and rides the receding water back to its exact anchor; 15% of the damage dealt returns as HP (resolved by the battle engine). The template opts the caster into animating its return after contact.
+By the elemental learnsets, the eight Water monsters learn it right after their opening moves; other monsters learn it
+in their next free slot. Cast duration is 2.2 s with release, contact and recovery markers 0.26, 0.56 and
+0.82. Its 16-frame atlas and rune are original images generated with the local Codex CLI image tool from the briefs in
+`tools/artwork/sources/tidal-hammerfin` (`tools/artwork/pipeline_briefs.py`); its cues are composed from its spec and re-rendered against the saved
+prefab. Checks: the pipeline, learnset, catalog, SFX and per-skill EditMode suites show only known pre-existing failures; the
+generic PlayMode checks (interruption then one hit at contact, reduced motion and flash, live casts from both sides) and the
+SFX playback tests pass. Native camera captures were inspected; no device run.

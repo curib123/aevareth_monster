@@ -53,7 +53,8 @@ namespace Aevareth.Tests.PlayMode
             {
                 PlayerPrefs.SetInt(key, 1);
                 AevarethUiPreferences.ReducedMotion = true;
-                yield return NewSkillCastsOnceAtContact(id, skill.MaxUses, skill.Kind == SkillKind.Direct, true, LearnLevel(skill));
+                // Reduced motion keeps every pose still, so no skill travels here (Direct travel is checked by the test above).
+                yield return NewSkillCastsOnceAtContact(id, skill.MaxUses, false, true, LearnLevel(skill));
             }
             finally
             {

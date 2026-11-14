@@ -35,6 +35,7 @@ MonoBehaviour:
   - poison-venom-rupture
   - ice-glacier-needle
   - light-sunpierce-ray
+  - water-tidal-hammerfin
   Front: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
   Back: {fileID: -3811724037486702110, guid: dd2842c9948203346bd8b47646a84eb6, type: 3}
   EvolutionFront:
