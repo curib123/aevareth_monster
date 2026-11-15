@@ -321,6 +321,10 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     - roaming-wild-3
     - roaming-wild-4
+    - roaming-wild-5
+    - roaming-wild-6
+    - roaming-wild-7
+    - roaming-wild-8
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -5225,6 +5229,154 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
+    Level: 39
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-5
+    Title: Zephmoth Habitat
+    Position: {x: 0.4751167, y: 0.5927585}
+    FieldPosition: {x: 0.4751167, y: 0.5927585}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 21
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    Level: 39
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-6
+    Title: Aerogryph Habitat
+    Position: {x: 0.4751167, y: 0.5927585}
+    FieldPosition: {x: 0.4751167, y: 0.5927585}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 21
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
+    Level: 39
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-7
+    Title: Bronzeling Habitat
+    Position: {x: 0.4751167, y: 0.5927585}
+    FieldPosition: {x: 0.4751167, y: 0.5927585}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 21
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
+    Level: 39
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-8
+    Title: Galesaker Habitat
+    Position: {x: 0.4751167, y: 0.5927585}
+    FieldPosition: {x: 0.4751167, y: 0.5927585}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 21
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
     Level: 39
     AdventureId: 
     AdventureRequiredFlags: []

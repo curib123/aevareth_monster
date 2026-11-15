@@ -319,6 +319,10 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-4
     - roaming-wild-3
     - roaming-wild-4
+    - roaming-wild-5
+    - roaming-wild-6
+    - roaming-wild-7
+    - roaming-wild-8
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -5001,6 +5005,154 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-5
+    Title: Pyrekit Habitat
+    Position: {x: 0.32783654, y: 0.6175783}
+    FieldPosition: {x: 0.32783654, y: 0.6175783}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 18
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-6
+    Title: Flampio Habitat
+    Position: {x: 0.32783654, y: 0.6175783}
+    FieldPosition: {x: 0.32783654, y: 0.6175783}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 18
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-7
+    Title: Broncalf Habitat
+    Position: {x: 0.32783654, y: 0.6175783}
+    FieldPosition: {x: 0.32783654, y: 0.6175783}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 18
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
+    Level: 29
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-8
+    Title: Emberlyn Habitat
+    Position: {x: 0.32783654, y: 0.6175783}
+    FieldPosition: {x: 0.32783654, y: 0.6175783}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 18
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     Level: 29
     AdventureId: 
     AdventureRequiredFlags: []
