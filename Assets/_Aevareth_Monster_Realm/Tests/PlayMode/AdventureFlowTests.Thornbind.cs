@@ -15,7 +15,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ThornbindShowsApplicationThenConsumesOnlyRealEnemyHitsAndWithers()
         {
-            yield return OpenAuthoredSkillBattle("lumink","grass-thornbind",35,9,true);
+            yield return OpenAuthoredSkillBattle("lumink","grass-thornbind",55,9,true,new[]{"light-sanctum-aegis"});
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
             var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-thornbind");
@@ -45,7 +45,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(battle.GetStatusHits(true,StatusKind.Weaken),Is.EqualTo(2),"Idle time does not expire the curse.");
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"thornbind","enemy-loop");
 
-            int support=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="light-halo-shield");
+            int support=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="light-sanctum-aegis");
             yield return Click(FindButton("BattleMoveButton"+support));
             yield return WaitFor(()=>view.Artwork.Reaction.enabled,"An enemy hit must snap a thorn knot.");
             if(!string.IsNullOrEmpty(directory))CaptureSkillFrame(cinematic,directory,"thornbind","knot-snap");
@@ -67,7 +67,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ThornbindPostImpactInterruptionReconcilesTheSavedCounterWithoutAnotherHit()
         {
-            yield return OpenAuthoredSkillBattle("lumink","grass-thornbind",35);
+            yield return OpenAuthoredSkillBattle("lumink","grass-thornbind",55);
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
             var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-thornbind");
