@@ -1,0 +1,781 @@
+fileFormatVersion: 2
+guid: 1f0d6cd439f4ffd4ab87aaa92d11d2ae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7356979430069378034
+    second: smoke-screen-hex-atlas_0
+  - first:
+      213: 22997881300402544
+    second: smoke-screen-hex-atlas_1
+  - first:
+      213: 6114315757234854902
+    second: smoke-screen-hex-atlas_2
+  - first:
+      213: 6427606743007477117
+    second: smoke-screen-hex-atlas_3
+  - first:
+      213: -2976781397315383336
+    second: smoke-screen-hex-atlas_4
+  - first:
+      213: -8783677534968308743
+    second: smoke-screen-hex-atlas_5
+  - first:
+      213: -2267286116486917920
+    second: smoke-screen-hex-atlas_6
+  - first:
+      213: 2718283577086435757
+    second: smoke-screen-hex-atlas_7
+  - first:
+      213: -5759860370143107563
+    second: smoke-screen-hex-atlas_8
+  - first:
+      213: 278394078103117827
+    second: smoke-screen-hex-atlas_9
+  - first:
+      213: 6713586137670217473
+    second: smoke-screen-hex-atlas_10
+  - first:
+      213: 1376220524922819984
+    second: smoke-screen-hex-atlas_11
+  - first:
+      213: -4694145652444980012
+    second: smoke-screen-hex-atlas_12
+  - first:
+      213: -3480397179550263633
+    second: smoke-screen-hex-atlas_13
+  - first:
+      213: -3464326060881119527
+    second: smoke-screen-hex-atlas_14
+  - first:
+      213: 5919451290024995155
+    second: smoke-screen-hex-atlas_15
+  - first:
+      213: -1843324591791214755
+    second: smoke-screen-hex-atlas_16
+  - first:
+      213: 5437985061381181194
+    second: smoke-screen-hex-atlas_17
+  - first:
+      213: 1321547615708764195
+    second: smoke-screen-hex-atlas_18
+  - first:
+      213: -4535124601017349241
+    second: smoke-screen-hex-atlas_19
+  - first:
+      213: 1130142544454601302
+    second: smoke-screen-hex-atlas_20
+  - first:
+      213: -7646829786067546925
+    second: smoke-screen-hex-atlas_21
+  - first:
+      213: 3527630068391580035
+    second: smoke-screen-hex-atlas_22
+  - first:
+      213: 1995457419332197479
+    second: smoke-screen-hex-atlas_23
+  - first:
+      213: 8991912025717338746
+    second: smoke-screen-hex-atlas_24
+  - first:
+      213: -3526087787744089229
+    second: smoke-screen-hex-atlas_25
+  - first:
+      213: 6026606297644694443
+    second: smoke-screen-hex-atlas_26
+  - first:
+      213: -8830848868369614995
+    second: smoke-screen-hex-atlas_27
+  - first:
+      213: 5981008814443590199
+    second: smoke-screen-hex-atlas_28
+  - first:
+      213: -322291173818506125
+    second: smoke-screen-hex-atlas_29
+  - first:
+      213: -3516172313980217654
+    second: smoke-screen-hex-atlas_30
+  - first:
+      213: 1488103298707548102
+    second: smoke-screen-hex-atlas_31
+  - first:
+      213: -8457125436666327328
+    second: smoke-screen-hex-atlas_32
+  - first:
+      213: 713989753139867085
+    second: smoke-screen-hex-atlas_33
+  - first:
+      213: 2693641364228906505
+    second: smoke-screen-hex-atlas_34
+  - first:
+      213: -7482024450995074175
+    second: smoke-screen-hex-atlas_35
+  - first:
+      213: -4603134329253748675
+    second: smoke-screen-hex-atlas_36
+  - first:
+      213: 7517148763416775414
+    second: smoke-screen-hex-atlas_37
+  - first:
+      213: -5109884298774125604
+    second: smoke-screen-hex-atlas_38
+  - first:
+      213: -3962889427826820591
+    second: smoke-screen-hex-atlas_39
+  - first:
+      213: -8881593978514877446
+    second: smoke-screen-hex-atlas_40
+  - first:
+      213: 3235583584523001155
+    second: smoke-screen-hex-atlas_41
+  - first:
+      213: -7058883658905314963
+    second: smoke-screen-hex-atlas_42
+  - first:
+      213: -97372409203580608
+    second: smoke-screen-hex-atlas_43
+  - first:
+      213: 3748808521694732187
+    second: smoke-screen-hex-atlas_44
+  - first:
+      213: 5128635011869982995
+    second: smoke-screen-hex-atlas_45
+  - first:
+      213: -8083601545425498671
+    second: smoke-screen-hex-atlas_46
+  - first:
+      213: 7574698319963352230
+    second: smoke-screen-hex-atlas_47
+  - first:
+      213: 8017435500553699914
+    second: smoke-screen-hex-atlas_48
+  - first:
+      213: 6797398207049708282
+    second: smoke-screen-hex-atlas_49
+  - first:
+      213: -6148060515255639761
+    second: smoke-screen-hex-atlas_50
+  - first:
+      213: 2033412830851857980
+    second: smoke-screen-hex-atlas_51
+  - first:
+      213: -3771256998085296588
+    second: smoke-screen-hex-atlas_52
+  - first:
+      213: -6498795176141661643
+    second: smoke-screen-hex-atlas_53
+  - first:
+      213: 2106971477455162822
+    second: smoke-screen-hex-atlas_54
+  - first:
+      213: -8544353807437472817
+    second: smoke-screen-hex-atlas_55
+  - first:
+      213: 7748949896102954949
+    second: smoke-screen-hex-atlas_56
+  - first:
+      213: 93768495963473231
+    second: smoke-screen-hex-atlas_57
+  - first:
+      213: -4803486020640472795
+    second: smoke-screen-hex-atlas_58
+  - first:
+      213: -5635222566619621760
+    second: smoke-screen-hex-atlas_59
+  - first:
+      213: -8442920688192546226
+    second: smoke-screen-hex-atlas_60
+  - first:
+      213: -7637326809129682316
+    second: smoke-screen-hex-atlas_61
+  - first:
+      213: 4471649508842563985
+    second: smoke-screen-hex-atlas_62
+  - first:
+      213: -8380343118587489005
+    second: smoke-screen-hex-atlas_63
+  - first:
+      213: 8166650780478297999
+    second: smoke-screen-hex-atlas_64
+  - first:
+      213: -3431642632328043217
+    second: smoke-screen-hex-atlas_65
+  - first:
+      213: 5656350601643298835
+    second: smoke-screen-hex-atlas_66
+  - first:
+      213: -7596685677312582423
+    second: smoke-screen-hex-atlas_67
+  - first:
+      213: -4427329035138427228
+    second: smoke-screen-hex-atlas_68
+  - first:
+      213: 7362740405365272561
+    second: smoke-screen-hex-atlas_69
+  - first:
+      213: 3778224528645797416
+    second: smoke-screen-hex-atlas_70
+  - first:
+      213: 2953333544071959163
+    second: smoke-screen-hex-atlas_71
+  - first:
+      213: 6879737871975646861
+    second: smoke-screen-hex-atlas_72
+  - first:
+      213: -598124916584892897
+    second: smoke-screen-hex-atlas_73
+  - first:
+      213: 5759229405724785596
+    second: smoke-screen-hex-atlas_74
+  - first:
+      213: 1543360531544633886
+    second: smoke-screen-hex-atlas_75
+  - first:
+      213: 7396915562943704539
+    second: smoke-screen-hex-atlas_76
+  - first:
+      213: 578506606297071254
+    second: smoke-screen-hex-atlas_77
+  - first:
+      213: -5319855861144140440
+    second: smoke-screen-hex-atlas_78
+  - first:
+      213: 5326364680869767540
+    second: smoke-screen-hex-atlas_79
+  - first:
+      213: 6711486180286798100
+    second: smoke-screen-hex-atlas_80
+  - first:
+      213: 6772130620198809048
+    second: smoke-screen-hex-atlas_81
+  - first:
+      213: 7957351323860066677
+    second: smoke-screen-hex-atlas_82
+  - first:
+      213: 8279581479987630266
+    second: smoke-screen-hex-atlas_83
+  - first:
+      213: 9086706233067381896
+    second: smoke-screen-hex-atlas_84
+  - first:
+      213: 2643765266908638931
+    second: smoke-screen-hex-atlas_85
+  - first:
+      213: -3968349732348457907
+    second: smoke-screen-hex-atlas_86
+  - first:
+      213: -5186325969372225526
+    second: smoke-screen-hex-atlas_87
+  - first:
+      213: 577314499271298539
+    second: smoke-screen-hex-atlas_88
+  - first:
+      213: 690625031868271290
+    second: smoke-screen-hex-atlas_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: smoke-screen-hex-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e50ca32be3d364b80fb9da81949d10
+      internalID: 2082145474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5b8b5a0ef3b836488591b39d64cfe8a
+      internalID: 256028797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d33b7f3e614def541a8091f2543d6d66
+      internalID: -195272001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f42e095cb2d239459eb8d79ae9ef176
+      internalID: -1632717597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ad988d4b4036154eb21071de72a973a
+      internalID: -746133998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 996b0b05bb23ea045878ab80aa2f052b
+      internalID: -761283539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783869337a9a910499d3fb50e53ef7e5
+      internalID: 268495503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0b317066109ef44b4c7038ca564707
+      internalID: -752572141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81c83096d7abbd742991ed4d89538851
+      internalID: -524267665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5109ad266ae3684a80708eeabbe7137
+      internalID: 856664088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 791af50fd766c0c4aa078c1fc87fab12
+      internalID: 728036328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffca59952a8e29b42a38805c2c156e05
+      internalID: -1741574671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10b880b7e5476ab4f84f31e122a3de62
+      internalID: 612579962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba4fd2db98f0c054785327e6c1c5188b
+      internalID: 961250121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ef22766b8e7a6446977613b3be1eb4c
+      internalID: -146849898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smoke-screen-hex-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c637fbd37e87fc44e8e99e708f18de27
+      internalID: 435971557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cb53f4e798998714e83dc0a67dd36048
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      smoke-screen-hex-00: 2082145474
+      smoke-screen-hex-01: 256028797
+      smoke-screen-hex-02: -195272001
+      smoke-screen-hex-03: -1632717597
+      smoke-screen-hex-04: -746133998
+      smoke-screen-hex-05: -761283539
+      smoke-screen-hex-06: 268495503
+      smoke-screen-hex-07: -752572141
+      smoke-screen-hex-08: -524267665
+      smoke-screen-hex-09: 856664088
+      smoke-screen-hex-10: 728036328
+      smoke-screen-hex-11: -1741574671
+      smoke-screen-hex-12: 612579962
+      smoke-screen-hex-13: 961250121
+      smoke-screen-hex-14: -146849898
+      smoke-screen-hex-15: 435971557
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

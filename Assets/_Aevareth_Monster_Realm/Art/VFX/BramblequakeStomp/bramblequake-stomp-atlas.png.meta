@@ -1,0 +1,883 @@
+fileFormatVersion: 2
+guid: 26347061915ebbc43b6aa42f0f020d07
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1517909187378967845
+    second: bramblequake-stomp-atlas_0
+  - first:
+      213: -5415246520576983294
+    second: bramblequake-stomp-atlas_1
+  - first:
+      213: -4435353711031703494
+    second: bramblequake-stomp-atlas_2
+  - first:
+      213: 4337679224667243167
+    second: bramblequake-stomp-atlas_3
+  - first:
+      213: -6558402319977912212
+    second: bramblequake-stomp-atlas_4
+  - first:
+      213: -7343133881812615836
+    second: bramblequake-stomp-atlas_5
+  - first:
+      213: -7591057456537382126
+    second: bramblequake-stomp-atlas_6
+  - first:
+      213: -234870710694829397
+    second: bramblequake-stomp-atlas_7
+  - first:
+      213: -8142624706005349138
+    second: bramblequake-stomp-atlas_8
+  - first:
+      213: -3177290675003276739
+    second: bramblequake-stomp-atlas_9
+  - first:
+      213: 1234389942415406335
+    second: bramblequake-stomp-atlas_10
+  - first:
+      213: -3152413469634171481
+    second: bramblequake-stomp-atlas_11
+  - first:
+      213: 567714316944872206
+    second: bramblequake-stomp-atlas_12
+  - first:
+      213: -6737903440712823639
+    second: bramblequake-stomp-atlas_13
+  - first:
+      213: 4723671374136160642
+    second: bramblequake-stomp-atlas_14
+  - first:
+      213: 1307846593258946058
+    second: bramblequake-stomp-atlas_15
+  - first:
+      213: -4131577124887090826
+    second: bramblequake-stomp-atlas_16
+  - first:
+      213: 206282450029494974
+    second: bramblequake-stomp-atlas_17
+  - first:
+      213: -2664087120644557666
+    second: bramblequake-stomp-atlas_18
+  - first:
+      213: 5225548945307823365
+    second: bramblequake-stomp-atlas_19
+  - first:
+      213: -2124954491875206543
+    second: bramblequake-stomp-atlas_20
+  - first:
+      213: 8948263434317394384
+    second: bramblequake-stomp-atlas_21
+  - first:
+      213: -5456009647138060183
+    second: bramblequake-stomp-atlas_22
+  - first:
+      213: 7788674106182363589
+    second: bramblequake-stomp-atlas_23
+  - first:
+      213: 2794128249500540167
+    second: bramblequake-stomp-atlas_24
+  - first:
+      213: 8390713851923133514
+    second: bramblequake-stomp-atlas_25
+  - first:
+      213: -4582169356243315528
+    second: bramblequake-stomp-atlas_26
+  - first:
+      213: 3632608460728031746
+    second: bramblequake-stomp-atlas_27
+  - first:
+      213: 8171755578888612174
+    second: bramblequake-stomp-atlas_28
+  - first:
+      213: 7219678070955610049
+    second: bramblequake-stomp-atlas_29
+  - first:
+      213: 5125349193600670454
+    second: bramblequake-stomp-atlas_30
+  - first:
+      213: -2809238579848300072
+    second: bramblequake-stomp-atlas_31
+  - first:
+      213: -489672549287695418
+    second: bramblequake-stomp-atlas_32
+  - first:
+      213: -2824326867617079482
+    second: bramblequake-stomp-atlas_33
+  - first:
+      213: 4577765819042557182
+    second: bramblequake-stomp-atlas_34
+  - first:
+      213: 6515293091553913731
+    second: bramblequake-stomp-atlas_35
+  - first:
+      213: 871803269781663842
+    second: bramblequake-stomp-atlas_36
+  - first:
+      213: 3819407772883484136
+    second: bramblequake-stomp-atlas_37
+  - first:
+      213: -72614596016990791
+    second: bramblequake-stomp-atlas_38
+  - first:
+      213: 1173242869339979224
+    second: bramblequake-stomp-atlas_39
+  - first:
+      213: 3023438913276291503
+    second: bramblequake-stomp-atlas_40
+  - first:
+      213: 1928761807368889141
+    second: bramblequake-stomp-atlas_41
+  - first:
+      213: -8751789519616138780
+    second: bramblequake-stomp-atlas_42
+  - first:
+      213: -3136437677305394083
+    second: bramblequake-stomp-atlas_43
+  - first:
+      213: 6027727664665564043
+    second: bramblequake-stomp-atlas_44
+  - first:
+      213: -867757917472575177
+    second: bramblequake-stomp-atlas_45
+  - first:
+      213: 7697712653535582566
+    second: bramblequake-stomp-atlas_46
+  - first:
+      213: 2688819610619812200
+    second: bramblequake-stomp-atlas_47
+  - first:
+      213: -4869259838762541975
+    second: bramblequake-stomp-atlas_48
+  - first:
+      213: 5791155659809818348
+    second: bramblequake-stomp-atlas_49
+  - first:
+      213: 8598855003045016757
+    second: bramblequake-stomp-atlas_50
+  - first:
+      213: 4587802573388452708
+    second: bramblequake-stomp-atlas_51
+  - first:
+      213: 3336271024411899195
+    second: bramblequake-stomp-atlas_52
+  - first:
+      213: 5158511663449791150
+    second: bramblequake-stomp-atlas_53
+  - first:
+      213: 7453293899482544873
+    second: bramblequake-stomp-atlas_54
+  - first:
+      213: -3727174953977215735
+    second: bramblequake-stomp-atlas_55
+  - first:
+      213: 69061188891412918
+    second: bramblequake-stomp-atlas_56
+  - first:
+      213: 7922071866907751884
+    second: bramblequake-stomp-atlas_57
+  - first:
+      213: 6312338218825768085
+    second: bramblequake-stomp-atlas_58
+  - first:
+      213: -1890337395281674327
+    second: bramblequake-stomp-atlas_59
+  - first:
+      213: -6168787357803356607
+    second: bramblequake-stomp-atlas_60
+  - first:
+      213: 5825377542991976187
+    second: bramblequake-stomp-atlas_61
+  - first:
+      213: -8999991796971024854
+    second: bramblequake-stomp-atlas_62
+  - first:
+      213: 6701846107822632184
+    second: bramblequake-stomp-atlas_63
+  - first:
+      213: -9060111801109896107
+    second: bramblequake-stomp-atlas_64
+  - first:
+      213: -1369498245132159041
+    second: bramblequake-stomp-atlas_65
+  - first:
+      213: -4734851131679665967
+    second: bramblequake-stomp-atlas_66
+  - first:
+      213: -1553646539428791002
+    second: bramblequake-stomp-atlas_67
+  - first:
+      213: -2515109399142456157
+    second: bramblequake-stomp-atlas_68
+  - first:
+      213: -7752831816485023313
+    second: bramblequake-stomp-atlas_69
+  - first:
+      213: -955762297944290703
+    second: bramblequake-stomp-atlas_70
+  - first:
+      213: 8275700759154403961
+    second: bramblequake-stomp-atlas_71
+  - first:
+      213: -1531233625554898853
+    second: bramblequake-stomp-atlas_72
+  - first:
+      213: 2436953178454183911
+    second: bramblequake-stomp-atlas_73
+  - first:
+      213: 2097414043021506574
+    second: bramblequake-stomp-atlas_74
+  - first:
+      213: 2289080625043434032
+    second: bramblequake-stomp-atlas_75
+  - first:
+      213: 1103485638891651664
+    second: bramblequake-stomp-atlas_76
+  - first:
+      213: 4405038038929407448
+    second: bramblequake-stomp-atlas_77
+  - first:
+      213: -2603754153111942547
+    second: bramblequake-stomp-atlas_78
+  - first:
+      213: -1572941140223950653
+    second: bramblequake-stomp-atlas_79
+  - first:
+      213: 1458920602120779578
+    second: bramblequake-stomp-atlas_80
+  - first:
+      213: -4541976680076677547
+    second: bramblequake-stomp-atlas_81
+  - first:
+      213: 4397530305014099107
+    second: bramblequake-stomp-atlas_82
+  - first:
+      213: 8116972823931984673
+    second: bramblequake-stomp-atlas_83
+  - first:
+      213: -494219364949030714
+    second: bramblequake-stomp-atlas_84
+  - first:
+      213: -1659331544324503181
+    second: bramblequake-stomp-atlas_85
+  - first:
+      213: 2027661475373050430
+    second: bramblequake-stomp-atlas_86
+  - first:
+      213: 936562913857169942
+    second: bramblequake-stomp-atlas_87
+  - first:
+      213: -6140614263940224450
+    second: bramblequake-stomp-atlas_88
+  - first:
+      213: -3610905445793996538
+    second: bramblequake-stomp-atlas_89
+  - first:
+      213: -3353346105839829940
+    second: bramblequake-stomp-atlas_90
+  - first:
+      213: -8841843317060312034
+    second: bramblequake-stomp-atlas_91
+  - first:
+      213: -575453594569996116
+    second: bramblequake-stomp-atlas_92
+  - first:
+      213: 809442445188143965
+    second: bramblequake-stomp-atlas_93
+  - first:
+      213: -6750569478788344345
+    second: bramblequake-stomp-atlas_94
+  - first:
+      213: -1602870082291798531
+    second: bramblequake-stomp-atlas_95
+  - first:
+      213: 6004841213028874017
+    second: bramblequake-stomp-atlas_96
+  - first:
+      213: -1279910530780686604
+    second: bramblequake-stomp-atlas_97
+  - first:
+      213: 176142556492286441
+    second: bramblequake-stomp-atlas_98
+  - first:
+      213: -7565768720022746487
+    second: bramblequake-stomp-atlas_99
+  - first:
+      213: -389841267101825785
+    second: bramblequake-stomp-atlas_100
+  - first:
+      213: 3222401321581405329
+    second: bramblequake-stomp-atlas_101
+  - first:
+      213: 1428902247308998362
+    second: bramblequake-stomp-atlas_102
+  - first:
+      213: -7839985167046419137
+    second: bramblequake-stomp-atlas_103
+  - first:
+      213: -7156108667058558622
+    second: bramblequake-stomp-atlas_104
+  - first:
+      213: 8276846550847015661
+    second: bramblequake-stomp-atlas_105
+  - first:
+      213: -4026971611970478054
+    second: bramblequake-stomp-atlas_106
+  - first:
+      213: 2582181613787819078
+    second: bramblequake-stomp-atlas_107
+  - first:
+      213: 6493689223437730225
+    second: bramblequake-stomp-atlas_108
+  - first:
+      213: 5614897772359721147
+    second: bramblequake-stomp-atlas_109
+  - first:
+      213: 7256353862907268781
+    second: bramblequake-stomp-atlas_110
+  - first:
+      213: 774307083624806665
+    second: bramblequake-stomp-atlas_111
+  - first:
+      213: -3758065796517523635
+    second: bramblequake-stomp-atlas_112
+  - first:
+      213: -743285332115384473
+    second: bramblequake-stomp-atlas_113
+  - first:
+      213: 3582007028163082824
+    second: bramblequake-stomp-atlas_114
+  - first:
+      213: -2960312633882589950
+    second: bramblequake-stomp-atlas_115
+  - first:
+      213: 3410805302033050818
+    second: bramblequake-stomp-atlas_116
+  - first:
+      213: 8664058186226070799
+    second: bramblequake-stomp-atlas_117
+  - first:
+      213: -8697607321117195742
+    second: bramblequake-stomp-atlas_118
+  - first:
+      213: -8119888313975586568
+    second: bramblequake-stomp-atlas_119
+  - first:
+      213: -7548714527404544244
+    second: bramblequake-stomp-atlas_120
+  - first:
+      213: -7251096248783718982
+    second: bramblequake-stomp-atlas_121
+  - first:
+      213: -382719121929673406
+    second: bramblequake-stomp-atlas_122
+  - first:
+      213: -3567894591157864130
+    second: bramblequake-stomp-atlas_123
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bramblequake-stomp-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c3526f442768bf418374e7c3a6c7ac4
+      internalID: 609948903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4937569a6e609f74c9d081365ac991c4
+      internalID: 1691733643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03f6f8b31f705f442a1c9ca8dd103064
+      internalID: 135299006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d2e934d2edd15d4cb0d8be186ded59f
+      internalID: -649766691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda8f003af651f940b7af1788b34b69c
+      internalID: 405855790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b563b5602eb209a4fb128d4e04c49d5c
+      internalID: 900388334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c25cdee8756384c41b8a2ec2b8841c61
+      internalID: 615980365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ae3f392e82d11448bb6e179dab3d33
+      internalID: -398747860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4c187a77881a2749b13e9f69730f0c0
+      internalID: -1253929523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93ec839b64509ba48a7a94377100f21e
+      internalID: 1062972596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8e8e41dd308df47bb3744d770b670c
+      internalID: 1873225737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fd35eb6c172a0146ac4ecf1af35e330
+      internalID: -1668826891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43b95512e916ae4682ec079bc1ff67f
+      internalID: -1177916079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d0d37ae709ce44ea8b6e5be1514c6e
+      internalID: 1457101107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09bc9fb509dfbcf46abda0372e0b924b
+      internalID: -1175999028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bramblequake-stomp-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fa512c98d76f0d41bfb722085e68100
+      internalID: 845941477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 962318d3a5fec834c9af423a9194c4c7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bramblequake-stomp-00: 609948903
+      bramblequake-stomp-01: 1691733643
+      bramblequake-stomp-02: 135299006
+      bramblequake-stomp-03: -649766691
+      bramblequake-stomp-04: 405855790
+      bramblequake-stomp-05: 900388334
+      bramblequake-stomp-06: 615980365
+      bramblequake-stomp-07: -398747860
+      bramblequake-stomp-08: -1253929523
+      bramblequake-stomp-09: 1062972596
+      bramblequake-stomp-10: 1873225737
+      bramblequake-stomp-11: -1668826891
+      bramblequake-stomp-12: -1177916079
+      bramblequake-stomp-13: 1457101107
+      bramblequake-stomp-14: -1175999028
+      bramblequake-stomp-15: 845941477
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

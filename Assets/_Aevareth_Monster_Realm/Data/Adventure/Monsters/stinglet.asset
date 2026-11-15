@@ -28,6 +28,8 @@ MonoBehaviour:
   - poison-nettle-lash
   - poison-miasma-bloom
   - poison-venomthorn-spray
+  - poison-toxin-gland-surge
+  - poison-thornshell-ward
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -37,8 +39,6 @@ MonoBehaviour:
   - psychic-orbitfall-breaker
   - dark-nightraven-volley
   - fire-cinder-brand
-  - ice-glacier-needle
-  - light-sunpierce-ray
   Front: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
   Back: {fileID: -2690792559708188323, guid: fba46c03eceebc84ea9a1917cb2ebbbb, type: 3}
   EvolutionFront:

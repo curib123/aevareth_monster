@@ -1,0 +1,15 @@
+{
+  "skill": "Sanctum Aegis",
+  "production_id": "light-sanctum-aegis",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "9417954ea4d4c01cb9d3a1992abdb74276f6971026c4f2574f106f8d6518b032"
+    },
+    "rune-source.png": {
+      "sha256": "aba3fe3f89a1693e577fbef23ce9d62bc23947e19e99b6dcbdf0fa19af397348"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py light-sanctum-aegis"
+}

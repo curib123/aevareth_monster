@@ -26,6 +26,9 @@ MonoBehaviour:
   - water-riptide-lance
   - water-tidebloom-surge
   - water-torrent-combo
+  - water-brine-veil
+  - water-waterlogged-drag
+  - water-mirrorpool-shield
   - electric-lightning-dash
   - grass-grove-focus
   - grass-root-aegis
@@ -36,9 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - ice-glacier-needle
-  - light-sunpierce-ray
   Front: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
   Back: {fileID: 21300000, guid: a8e9b5c4b0c5793408011a28feb8493f, type: 3}
   EvolutionFront:

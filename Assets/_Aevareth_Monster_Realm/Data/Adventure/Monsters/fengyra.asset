@@ -27,6 +27,8 @@ MonoBehaviour:
   - fire-pyreclaw-swipe
   - fire-cinderstorm-nova
   - fire-emberfist-flurry
+  - fire-smoke-screen-hex
+  - fire-ember-mantle
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -37,8 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - ice-glacier-needle
-  - light-sunpierce-ray
   Front: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
   Back: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
   EvolutionFront:

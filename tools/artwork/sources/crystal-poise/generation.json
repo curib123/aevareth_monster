@@ -1,0 +1,15 @@
+{
+  "skill": "Crystal Poise",
+  "production_id": "ice-crystal-poise",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "954d0030d1e832722b812e3046ea8903129a6fa0e0d7b6e1d062dd2e594469f7"
+    },
+    "rune-source.png": {
+      "sha256": "3f0b42bc30d3ffbbd7e2bb7b562a726d021fc651047993b08d3e92d478c0c2c2"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py ice-crystal-poise"
+}

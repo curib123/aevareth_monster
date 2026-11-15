@@ -1,0 +1,15 @@
+{
+  "skill": "Psyshard Sigil",
+  "production_id": "psychic-psyshard-sigil",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "33a0dd6867964c89ceafc9e52f56ace6a3f603f42ad7388f61084defc0f8964f"
+    },
+    "rune-source.png": {
+      "sha256": "c0f583c1a6b9dffc0838e18080bcebd7bfb864281e53870f50c9643aa57b10ac"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py psychic-psyshard-sigil"
+}

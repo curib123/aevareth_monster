@@ -1,0 +1,808 @@
+fileFormatVersion: 2
+guid: 7469d9042a639bb4fbd492feddb39c83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -822498206224896279
+    second: waterlogged-drag-atlas_0
+  - first:
+      213: 8838370967186037442
+    second: waterlogged-drag-atlas_1
+  - first:
+      213: -4270062572565778883
+    second: waterlogged-drag-atlas_2
+  - first:
+      213: 2576328604974888169
+    second: waterlogged-drag-atlas_3
+  - first:
+      213: -8663035790211259254
+    second: waterlogged-drag-atlas_4
+  - first:
+      213: -814733518453206011
+    second: waterlogged-drag-atlas_5
+  - first:
+      213: 9017977857139425779
+    second: waterlogged-drag-atlas_6
+  - first:
+      213: -8373699895768307148
+    second: waterlogged-drag-atlas_7
+  - first:
+      213: -7763427618764165997
+    second: waterlogged-drag-atlas_8
+  - first:
+      213: -51884407818547125
+    second: waterlogged-drag-atlas_9
+  - first:
+      213: -4508552612366296736
+    second: waterlogged-drag-atlas_10
+  - first:
+      213: -7872076445040040249
+    second: waterlogged-drag-atlas_11
+  - first:
+      213: -4135519056011798546
+    second: waterlogged-drag-atlas_12
+  - first:
+      213: -114726129081951040
+    second: waterlogged-drag-atlas_13
+  - first:
+      213: -820590905848790078
+    second: waterlogged-drag-atlas_14
+  - first:
+      213: 5982362286484478192
+    second: waterlogged-drag-atlas_15
+  - first:
+      213: -2209729655134244338
+    second: waterlogged-drag-atlas_16
+  - first:
+      213: 5404882460837539076
+    second: waterlogged-drag-atlas_17
+  - first:
+      213: -4307685637928833614
+    second: waterlogged-drag-atlas_18
+  - first:
+      213: 3407704218647307716
+    second: waterlogged-drag-atlas_19
+  - first:
+      213: -7224763251555036404
+    second: waterlogged-drag-atlas_20
+  - first:
+      213: -9146856993751921816
+    second: waterlogged-drag-atlas_21
+  - first:
+      213: -1454592190562379709
+    second: waterlogged-drag-atlas_22
+  - first:
+      213: 7921083579383413367
+    second: waterlogged-drag-atlas_23
+  - first:
+      213: 1270319916399486468
+    second: waterlogged-drag-atlas_24
+  - first:
+      213: -4663578801664358952
+    second: waterlogged-drag-atlas_25
+  - first:
+      213: 2690441819562263455
+    second: waterlogged-drag-atlas_26
+  - first:
+      213: 3290045803776645589
+    second: waterlogged-drag-atlas_27
+  - first:
+      213: -9193041496699014408
+    second: waterlogged-drag-atlas_28
+  - first:
+      213: -5458231943047367015
+    second: waterlogged-drag-atlas_29
+  - first:
+      213: -2540525918958334284
+    second: waterlogged-drag-atlas_30
+  - first:
+      213: 4159030034716653203
+    second: waterlogged-drag-atlas_31
+  - first:
+      213: 1597890301734933681
+    second: waterlogged-drag-atlas_32
+  - first:
+      213: -5331097772833742382
+    second: waterlogged-drag-atlas_33
+  - first:
+      213: 5093127131728950016
+    second: waterlogged-drag-atlas_34
+  - first:
+      213: 7411126751672999734
+    second: waterlogged-drag-atlas_35
+  - first:
+      213: -3213522448137275492
+    second: waterlogged-drag-atlas_36
+  - first:
+      213: 4772522924853394432
+    second: waterlogged-drag-atlas_37
+  - first:
+      213: -134233169253679291
+    second: waterlogged-drag-atlas_38
+  - first:
+      213: 9146456123895649440
+    second: waterlogged-drag-atlas_39
+  - first:
+      213: 1888797185075436976
+    second: waterlogged-drag-atlas_40
+  - first:
+      213: -7107622533237885322
+    second: waterlogged-drag-atlas_41
+  - first:
+      213: 63157845339757323
+    second: waterlogged-drag-atlas_42
+  - first:
+      213: -9157323910512173905
+    second: waterlogged-drag-atlas_43
+  - first:
+      213: 1206834061625150652
+    second: waterlogged-drag-atlas_44
+  - first:
+      213: -1798034323228280360
+    second: waterlogged-drag-atlas_45
+  - first:
+      213: -8188146210787187153
+    second: waterlogged-drag-atlas_46
+  - first:
+      213: 2640967699558441595
+    second: waterlogged-drag-atlas_47
+  - first:
+      213: -4044365162727863790
+    second: waterlogged-drag-atlas_48
+  - first:
+      213: -1536018148921835525
+    second: waterlogged-drag-atlas_49
+  - first:
+      213: 5609521282083988779
+    second: waterlogged-drag-atlas_50
+  - first:
+      213: -2278030797301265535
+    second: waterlogged-drag-atlas_51
+  - first:
+      213: 8685795426011231074
+    second: waterlogged-drag-atlas_52
+  - first:
+      213: 463936344989437453
+    second: waterlogged-drag-atlas_53
+  - first:
+      213: 8621390330050912582
+    second: waterlogged-drag-atlas_54
+  - first:
+      213: -5741693598454434755
+    second: waterlogged-drag-atlas_55
+  - first:
+      213: 6369324722057679768
+    second: waterlogged-drag-atlas_56
+  - first:
+      213: -689874436006021344
+    second: waterlogged-drag-atlas_57
+  - first:
+      213: -3935654751469006719
+    second: waterlogged-drag-atlas_58
+  - first:
+      213: -6546776277864547626
+    second: waterlogged-drag-atlas_59
+  - first:
+      213: 8155986506669395233
+    second: waterlogged-drag-atlas_60
+  - first:
+      213: 3730250094191372045
+    second: waterlogged-drag-atlas_61
+  - first:
+      213: -8816871693924544207
+    second: waterlogged-drag-atlas_62
+  - first:
+      213: 6921677431585117524
+    second: waterlogged-drag-atlas_63
+  - first:
+      213: -8484807654991728859
+    second: waterlogged-drag-atlas_64
+  - first:
+      213: 5026947606493795797
+    second: waterlogged-drag-atlas_65
+  - first:
+      213: -4450481360103922793
+    second: waterlogged-drag-atlas_66
+  - first:
+      213: -1327422272152661880
+    second: waterlogged-drag-atlas_67
+  - first:
+      213: -2929424610617832390
+    second: waterlogged-drag-atlas_68
+  - first:
+      213: 7435483978163228110
+    second: waterlogged-drag-atlas_69
+  - first:
+      213: 1413441229739717648
+    second: waterlogged-drag-atlas_70
+  - first:
+      213: -7117888999045628618
+    second: waterlogged-drag-atlas_71
+  - first:
+      213: 3802857272921503089
+    second: waterlogged-drag-atlas_72
+  - first:
+      213: 7289415418968736439
+    second: waterlogged-drag-atlas_73
+  - first:
+      213: 98082743227468957
+    second: waterlogged-drag-atlas_74
+  - first:
+      213: -798578958591985824
+    second: waterlogged-drag-atlas_75
+  - first:
+      213: 7400797008628725233
+    second: waterlogged-drag-atlas_76
+  - first:
+      213: -4272149960883939588
+    second: waterlogged-drag-atlas_77
+  - first:
+      213: -2746225130541147133
+    second: waterlogged-drag-atlas_78
+  - first:
+      213: 8105318114366391345
+    second: waterlogged-drag-atlas_79
+  - first:
+      213: 2074877017848104853
+    second: waterlogged-drag-atlas_80
+  - first:
+      213: 3197268751275991287
+    second: waterlogged-drag-atlas_81
+  - first:
+      213: -3272436443553626660
+    second: waterlogged-drag-atlas_82
+  - first:
+      213: -1104914185268583707
+    second: waterlogged-drag-atlas_83
+  - first:
+      213: 1354192169359886516
+    second: waterlogged-drag-atlas_84
+  - first:
+      213: 7589130736638893429
+    second: waterlogged-drag-atlas_85
+  - first:
+      213: -5821589577498034312
+    second: waterlogged-drag-atlas_86
+  - first:
+      213: 6155799112143559810
+    second: waterlogged-drag-atlas_87
+  - first:
+      213: -6732752015507130634
+    second: waterlogged-drag-atlas_88
+  - first:
+      213: 5310989727573401256
+    second: waterlogged-drag-atlas_89
+  - first:
+      213: -3015200053481672772
+    second: waterlogged-drag-atlas_90
+  - first:
+      213: -6386745224766824323
+    second: waterlogged-drag-atlas_91
+  - first:
+      213: -5725236363304338355
+    second: waterlogged-drag-atlas_92
+  - first:
+      213: 7431560623273999400
+    second: waterlogged-drag-atlas_93
+  - first:
+      213: -7230149841866033328
+    second: waterlogged-drag-atlas_94
+  - first:
+      213: -7416431576547202281
+    second: waterlogged-drag-atlas_95
+  - first:
+      213: 7172409883589470570
+    second: waterlogged-drag-atlas_96
+  - first:
+      213: -1945148061497198393
+    second: waterlogged-drag-atlas_97
+  - first:
+      213: -2752596334678963537
+    second: waterlogged-drag-atlas_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: waterlogged-drag-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e605f51f62f93d4a97189fa3b30969b
+      internalID: -1856501253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33909c396bcde084f829a29fdbfc0455
+      internalID: -907430905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50f64d0baf03fc84198a1de41e1e1f91
+      internalID: -1661283337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45bcab5b314b17b4b986153b35afb72c
+      internalID: -1543746845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 121e2929a8695544088c3a792c0b1bb6
+      internalID: -714074499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbe3eaaba5a19774a85d3462fa505dec
+      internalID: 1974545216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b289aa2c66234c4db05a9a6a46b204d
+      internalID: 947699326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddc103db34c622441aff051821bb4418
+      internalID: 711340133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3ffcb0726d8c3741856da68eb7ca14d
+      internalID: 70483878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2641f9178c83c484ca40da7f5b8a4a49
+      internalID: -1951686053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb481173722f6574e961336fa0547605
+      internalID: -1475011721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0fd768ccd0d6914d85944270473ff06
+      internalID: -505089821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a00139d55c76b9469b55ac07754e49c
+      internalID: -709022153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e489695e266252418cd677543ee8955
+      internalID: 1008377392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb6357ebcd33d55478c19a88e98c4228
+      internalID: -862948305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlogged-drag-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa0c810c52ccc874b96bc591fdf02aee
+      internalID: -1531376050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9acc4b91d4428fd46a6366b9b62f36d0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      waterlogged-drag-00: -1856501253
+      waterlogged-drag-01: -907430905
+      waterlogged-drag-02: -1661283337
+      waterlogged-drag-03: -1543746845
+      waterlogged-drag-04: -714074499
+      waterlogged-drag-05: 1974545216
+      waterlogged-drag-06: 947699326
+      waterlogged-drag-07: 711340133
+      waterlogged-drag-08: 70483878
+      waterlogged-drag-09: -1951686053
+      waterlogged-drag-10: -1475011721
+      waterlogged-drag-11: -505089821
+      waterlogged-drag-12: -709022153
+      waterlogged-drag-13: 1008377392
+      waterlogged-drag-14: -862948305
+      waterlogged-drag-15: -1531376050
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

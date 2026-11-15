@@ -307,6 +307,56 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 9c39a09fb68e8374ebf6585bf6a05b7b, type: 3}
   - Id: rune_grass-monolith-ward
     Sprite: {fileID: 21300000, guid: a9cfe405a9be8a24094190274aa74c31, type: 3}
+  - Id: rune_grass-bramblequake-stomp
+    Sprite: {fileID: 21300000, guid: b2f9e0ae87a84e545abdf75470424eff, type: 3}
+  - Id: rune_air-zephyr-shell
+    Sprite: {fileID: 21300000, guid: b99149a9359a649419e936ebaebcf4e0, type: 3}
+  - Id: rune_electric-capacitor-hum
+    Sprite: {fileID: 21300000, guid: 00d34aa755ce4564d90595c89aca9d15, type: 3}
+  - Id: rune_electric-faraday-lattice
+    Sprite: {fileID: 21300000, guid: bca489cdfb7020f4f9547fddc9856d14, type: 3}
+  - Id: rune_fire-smoke-screen-hex
+    Sprite: {fileID: 21300000, guid: 94602eee056ddde438a002aa69bc1fc5, type: 3}
+  - Id: rune_fire-ember-mantle
+    Sprite: {fileID: 21300000, guid: 4b4fded3d52a2ac4486e340a58ed2eea, type: 3}
+  - Id: rune_ice-rimeshard-volley
+    Sprite: {fileID: 21300000, guid: 7a9afb61946cc734b8481389729ece1f, type: 3}
+  - Id: rune_ice-frostbite-fang
+    Sprite: {fileID: 21300000, guid: d005c1c1859ff9341989ea0de71b2d7e, type: 3}
+  - Id: rune_ice-crystal-poise
+    Sprite: {fileID: 21300000, guid: dbdd7c7daa0f17b4e9bdb3c720b83d3e, type: 3}
+  - Id: rune_ice-glacial-bastion
+    Sprite: {fileID: 21300000, guid: 11001240a19437d45943867a00a33c2a, type: 3}
+  - Id: rune_water-brine-veil
+    Sprite: {fileID: 21300000, guid: 4ca31b92f848a23459b3c4085f9fd100, type: 3}
+  - Id: rune_water-waterlogged-drag
+    Sprite: {fileID: 21300000, guid: d36a74882fdb3c248b7155b756c0bef3, type: 3}
+  - Id: rune_water-mirrorpool-shield
+    Sprite: {fileID: 21300000, guid: 3e3ee0a6fe1a97448a7b00605ad81030, type: 3}
+  - Id: rune_dark-hexfang-bite
+    Sprite: {fileID: 21300000, guid: 16ac38f1f9f1c2e47a46326a1d973939, type: 3}
+  - Id: rune_dark-nightfall-pact
+    Sprite: {fileID: 21300000, guid: 423c5e5dd39288a4ca68bfed754b2694, type: 3}
+  - Id: rune_dark-umbral-veil
+    Sprite: {fileID: 21300000, guid: 3099b55dd82e8fe4dac0ba8618eae793, type: 3}
+  - Id: rune_light-dawnward-purge
+    Sprite: {fileID: 21300000, guid: 78bc4f6c86ed4ae43bba458ff64a61d7, type: 3}
+  - Id: rune_light-blinding-glare
+    Sprite: {fileID: 21300000, guid: deb627fa116e1c94db195c8509bd7e18, type: 3}
+  - Id: rune_light-sanctum-aegis
+    Sprite: {fileID: 21300000, guid: ca1e02838b99c374e8b0eb7ac19a4493, type: 3}
+  - Id: rune_poison-toxin-gland-surge
+    Sprite: {fileID: 21300000, guid: 4bd66ca5e2c187043b437215c8e06bab, type: 3}
+  - Id: rune_poison-thornshell-ward
+    Sprite: {fileID: 21300000, guid: 0b0c9673216423b429f074c79757ac1c, type: 3}
+  - Id: rune_psychic-psyshard-sigil
+    Sprite: {fileID: 21300000, guid: 3de3c954139b2b143a62f9534f0f6a4c, type: 3}
+  - Id: rune_psychic-thought-siphon
+    Sprite: {fileID: 21300000, guid: 8d0142e4760fdd74db8b586c1b94c5b0, type: 3}
+  - Id: rune_psychic-prism-mind-ward
+    Sprite: {fileID: 21300000, guid: 2dd240f557f3ff14982f14a0fb4cf6dd, type: 3}
+  - Id: rune_air-vortex-snare
+    Sprite: {fileID: 21300000, guid: a6a19a595848a5f46bffb8f94bae0a40, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

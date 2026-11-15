@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: d06bdde5f8176d34682acc94cce7e509
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2402190253509659545
+    second: dawnward-purge-atlas_0
+  - first:
+      213: -2123385571554391406
+    second: dawnward-purge-atlas_1
+  - first:
+      213: -6924146949917037665
+    second: dawnward-purge-atlas_2
+  - first:
+      213: -2142402309236784493
+    second: dawnward-purge-atlas_3
+  - first:
+      213: 1350544218858387680
+    second: dawnward-purge-atlas_4
+  - first:
+      213: 290420155472651106
+    second: dawnward-purge-atlas_5
+  - first:
+      213: -4846258753319274484
+    second: dawnward-purge-atlas_6
+  - first:
+      213: -7355853940756536997
+    second: dawnward-purge-atlas_7
+  - first:
+      213: 5884808954961595952
+    second: dawnward-purge-atlas_8
+  - first:
+      213: 2825480683678323615
+    second: dawnward-purge-atlas_9
+  - first:
+      213: 363369343890066029
+    second: dawnward-purge-atlas_10
+  - first:
+      213: 5527483524463203237
+    second: dawnward-purge-atlas_11
+  - first:
+      213: -8918961948646661949
+    second: dawnward-purge-atlas_12
+  - first:
+      213: -7524446481762991350
+    second: dawnward-purge-atlas_13
+  - first:
+      213: 7127847193132194627
+    second: dawnward-purge-atlas_14
+  - first:
+      213: 549748026714817071
+    second: dawnward-purge-atlas_15
+  - first:
+      213: -7657520885930688683
+    second: dawnward-purge-atlas_16
+  - first:
+      213: -8424863778329317576
+    second: dawnward-purge-atlas_17
+  - first:
+      213: 8083651041905804111
+    second: dawnward-purge-atlas_18
+  - first:
+      213: -4257118264144286241
+    second: dawnward-purge-atlas_19
+  - first:
+      213: -1664741026551459267
+    second: dawnward-purge-atlas_20
+  - first:
+      213: -3381952347264426237
+    second: dawnward-purge-atlas_21
+  - first:
+      213: 7844209474201969292
+    second: dawnward-purge-atlas_22
+  - first:
+      213: -7506587003523003364
+    second: dawnward-purge-atlas_23
+  - first:
+      213: 4187565309317185362
+    second: dawnward-purge-atlas_24
+  - first:
+      213: -1307946304416075653
+    second: dawnward-purge-atlas_25
+  - first:
+      213: 2193189129990799553
+    second: dawnward-purge-atlas_26
+  - first:
+      213: 3520306284992917340
+    second: dawnward-purge-atlas_27
+  - first:
+      213: -9051125263733094249
+    second: dawnward-purge-atlas_28
+  - first:
+      213: -5909886809732775765
+    second: dawnward-purge-atlas_29
+  - first:
+      213: 2175621600676392031
+    second: dawnward-purge-atlas_30
+  - first:
+      213: 3688295863820307627
+    second: dawnward-purge-atlas_31
+  - first:
+      213: -5757585697186845969
+    second: dawnward-purge-atlas_32
+  - first:
+      213: 3370889236245027978
+    second: dawnward-purge-atlas_33
+  - first:
+      213: 1055498181635281761
+    second: dawnward-purge-atlas_34
+  - first:
+      213: -3114174207337352918
+    second: dawnward-purge-atlas_35
+  - first:
+      213: -8739234203370005171
+    second: dawnward-purge-atlas_36
+  - first:
+      213: 5631537802039144832
+    second: dawnward-purge-atlas_37
+  - first:
+      213: -6946520625871244197
+    second: dawnward-purge-atlas_38
+  - first:
+      213: -3152808693733052881
+    second: dawnward-purge-atlas_39
+  - first:
+      213: 4599967537717944340
+    second: dawnward-purge-atlas_40
+  - first:
+      213: 7059788788794241373
+    second: dawnward-purge-atlas_41
+  - first:
+      213: -3279098332769224621
+    second: dawnward-purge-atlas_42
+  - first:
+      213: -3702933674620758449
+    second: dawnward-purge-atlas_43
+  - first:
+      213: 4871922866286885205
+    second: dawnward-purge-atlas_44
+  - first:
+      213: -260188033960124539
+    second: dawnward-purge-atlas_45
+  - first:
+      213: 5339463609469989411
+    second: dawnward-purge-atlas_46
+  - first:
+      213: -7939749980135217848
+    second: dawnward-purge-atlas_47
+  - first:
+      213: -2620422255105161684
+    second: dawnward-purge-atlas_48
+  - first:
+      213: -3584993902050827520
+    second: dawnward-purge-atlas_49
+  - first:
+      213: 6143771527498694798
+    second: dawnward-purge-atlas_50
+  - first:
+      213: -304293057393493637
+    second: dawnward-purge-atlas_51
+  - first:
+      213: 5758178750192250613
+    second: dawnward-purge-atlas_52
+  - first:
+      213: 4209636568758928203
+    second: dawnward-purge-atlas_53
+  - first:
+      213: 456243847475339559
+    second: dawnward-purge-atlas_54
+  - first:
+      213: 714370653296760065
+    second: dawnward-purge-atlas_55
+  - first:
+      213: -4394269553698115719
+    second: dawnward-purge-atlas_56
+  - first:
+      213: -215502942825458980
+    second: dawnward-purge-atlas_57
+  - first:
+      213: 8828978827848130655
+    second: dawnward-purge-atlas_58
+  - first:
+      213: 1478397597534095714
+    second: dawnward-purge-atlas_59
+  - first:
+      213: -700029156817331255
+    second: dawnward-purge-atlas_60
+  - first:
+      213: -3924553935042853172
+    second: dawnward-purge-atlas_61
+  - first:
+      213: -3397007584429804649
+    second: dawnward-purge-atlas_62
+  - first:
+      213: 8785595258284601002
+    second: dawnward-purge-atlas_63
+  - first:
+      213: 1889746404703447612
+    second: dawnward-purge-atlas_64
+  - first:
+      213: 5968310637817639982
+    second: dawnward-purge-atlas_65
+  - first:
+      213: 4516560435633465369
+    second: dawnward-purge-atlas_66
+  - first:
+      213: 3381173728115230147
+    second: dawnward-purge-atlas_67
+  - first:
+      213: 8813139133057874783
+    second: dawnward-purge-atlas_68
+  - first:
+      213: -7885626645372817110
+    second: dawnward-purge-atlas_69
+  - first:
+      213: 4723909621053984411
+    second: dawnward-purge-atlas_70
+  - first:
+      213: -6743683816597289000
+    second: dawnward-purge-atlas_71
+  - first:
+      213: 5597532903161159681
+    second: dawnward-purge-atlas_72
+  - first:
+      213: 5696742563306143359
+    second: dawnward-purge-atlas_73
+  - first:
+      213: -5315522812158217276
+    second: dawnward-purge-atlas_74
+  - first:
+      213: -4268409710637083599
+    second: dawnward-purge-atlas_75
+  - first:
+      213: -4380977416980172139
+    second: dawnward-purge-atlas_76
+  - first:
+      213: -8196989160065801772
+    second: dawnward-purge-atlas_77
+  - first:
+      213: 1234801456394694401
+    second: dawnward-purge-atlas_78
+  - first:
+      213: 6487176774893226505
+    second: dawnward-purge-atlas_79
+  - first:
+      213: 4282874276200024097
+    second: dawnward-purge-atlas_80
+  - first:
+      213: -355883678960514100
+    second: dawnward-purge-atlas_81
+  - first:
+      213: 243837628316140612
+    second: dawnward-purge-atlas_82
+  - first:
+      213: 7081971471071821265
+    second: dawnward-purge-atlas_83
+  - first:
+      213: 3438077793889963303
+    second: dawnward-purge-atlas_84
+  - first:
+      213: -8811588769829963817
+    second: dawnward-purge-atlas_85
+  - first:
+      213: 2665962586829952516
+    second: dawnward-purge-atlas_86
+  - first:
+      213: 3860786367370050191
+    second: dawnward-purge-atlas_87
+  - first:
+      213: -6092323371866335170
+    second: dawnward-purge-atlas_88
+  - first:
+      213: -4833358887941942325
+    second: dawnward-purge-atlas_89
+  - first:
+      213: -2669875595308960668
+    second: dawnward-purge-atlas_90
+  - first:
+      213: 4203725135163237304
+    second: dawnward-purge-atlas_91
+  - first:
+      213: 7776425169483790652
+    second: dawnward-purge-atlas_92
+  - first:
+      213: -5391283552173637792
+    second: dawnward-purge-atlas_93
+  - first:
+      213: -5709015814026817102
+    second: dawnward-purge-atlas_94
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dawnward-purge-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16817660672e8de469b5797501782d69
+      internalID: -1707274203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94dca1afae8a99244b59a29c4c548b8c
+      internalID: 802625663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cca762d18ebf9aa43984087f8cd4c278
+      internalID: 33994243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ca111ebec93f04eac33ae680fd7528
+      internalID: 1256133431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39f8417d31a28994cb23c7cf5c1e11ac
+      internalID: -113565491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1367a78469c0bd4591662101c1426b0
+      internalID: -407830430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f84367f93fa54c645a860fdcb0d702b9
+      internalID: -1701631398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63050cf5b5d62c4439700b14b7d6bb32
+      internalID: -115083407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf2abb520f09c5f4d9396b284631246a
+      internalID: 1133893049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4fa1eeed8bf76841be097ef4d6df711
+      internalID: 1565151464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 733ecb664563f744ba71dc80a1a469d2
+      internalID: 633017410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 197ab21ec9b5bf1489c14b7d7ec8df11
+      internalID: 821663542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc21f04b13e0064439ead655d5469476
+      internalID: -777907668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67423c1ae1ae66a429cb256219e1d707
+      internalID: 2136657115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bf8168011140a247889bf2d80a634a5
+      internalID: 353153392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dawnward-purge-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c270b2ab00b795549aa9264656634dd1
+      internalID: -839296892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 21367b62fd5d5bb42bf6ee94455944d5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dawnward-purge-00: -1707274203
+      dawnward-purge-01: 802625663
+      dawnward-purge-02: 33994243
+      dawnward-purge-03: 1256133431
+      dawnward-purge-04: -113565491
+      dawnward-purge-05: -407830430
+      dawnward-purge-06: -1701631398
+      dawnward-purge-07: -115083407
+      dawnward-purge-08: 1133893049
+      dawnward-purge-09: 1565151464
+      dawnward-purge-10: 633017410
+      dawnward-purge-11: 821663542
+      dawnward-purge-12: -777907668
+      dawnward-purge-13: 2136657115
+      dawnward-purge-14: 353153392
+      dawnward-purge-15: -839296892
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

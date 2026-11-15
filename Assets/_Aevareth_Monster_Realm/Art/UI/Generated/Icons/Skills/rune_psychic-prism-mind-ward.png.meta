@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 2dd240f557f3ff14982f14a0fb4cf6dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3607791243837459925
+    second: rune_psychic-prism-mind-ward_0
+  - first:
+      213: 3094267199730310282
+    second: rune_psychic-prism-mind-ward_1
+  - first:
+      213: 1721496119408317624
+    second: rune_psychic-prism-mind-ward_2
+  - first:
+      213: -196930928459576235
+    second: rune_psychic-prism-mind-ward_3
+  - first:
+      213: -5933977335379389442
+    second: rune_psychic-prism-mind-ward_4
+  - first:
+      213: -7288460834468511814
+    second: rune_psychic-prism-mind-ward_5
+  - first:
+      213: 1047397945286576049
+    second: rune_psychic-prism-mind-ward_6
+  - first:
+      213: 1753835981332866209
+    second: rune_psychic-prism-mind-ward_7
+  - first:
+      213: 6353045467997441728
+    second: rune_psychic-prism-mind-ward_8
+  - first:
+      213: -2953584486981885497
+    second: rune_psychic-prism-mind-ward_9
+  - first:
+      213: 411871281729768712
+    second: rune_psychic-prism-mind-ward_10
+  - first:
+      213: -6000398463075780556
+    second: rune_psychic-prism-mind-ward_11
+  - first:
+      213: 8221927391921602732
+    second: rune_psychic-prism-mind-ward_12
+  - first:
+      213: 9156149092952483
+    second: rune_psychic-prism-mind-ward_13
+  - first:
+      213: -8493114579005699445
+    second: rune_psychic-prism-mind-ward_14
+  - first:
+      213: 2263081133088826360
+    second: rune_psychic-prism-mind-ward_15
+  - first:
+      213: 2575936433176992709
+    second: rune_psychic-prism-mind-ward_16
+  - first:
+      213: -4056927830180828475
+    second: rune_psychic-prism-mind-ward_17
+  - first:
+      213: 6672257587167068158
+    second: rune_psychic-prism-mind-ward_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 509
+        height: 487
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd42b87503711230800000000000000
+      internalID: 3607791243837459925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_1
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 475
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c5110cf9b01fa20800000000000000
+      internalID: 3094267199730310282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_2
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 497
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b4db87899bf3e710800000000000000
+      internalID: 1721496119408317624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_3
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 489
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c01eb2d5c544df0800000000000000
+      internalID: -196930928459576235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_4
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 360
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef31e739d0746ada0800000000000000
+      internalID: -5933977335379389442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_5
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 313
+        width: 59
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf382aac7f2ada90800000000000000
+      internalID: -7288460834468511814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_6
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 308
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7c743c1ea198e00800000000000000
+      internalID: 1047397945286576049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_7
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 293
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4e4a56880e65810800000000000000
+      internalID: 1753835981332866209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_8
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 289
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce84e9713d8a2850800000000000000
+      internalID: 6353045467997441728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_9
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 293
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1275fce82c207d0800000000000000
+      internalID: -2953584486981885497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_10
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 199
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d00b0afb247b500800000000000000
+      internalID: 411871281729768712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_11
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 176
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4387199a36d4abca0800000000000000
+      internalID: -6000398463075780556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_12
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 150
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca08a8cb6672a1270800000000000000
+      internalID: 8221927391921602732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_13
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 142
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a922361877802000800000000000000
+      internalID: 9156149092952483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_14
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 150
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a8ca1f945622a80800000000000000
+      internalID: -8493114579005699445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_15
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 131
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3e5abdc44186f10800000000000000
+      internalID: 2263081133088826360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_16
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 118
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb508fb9809fb320800000000000000
+      internalID: 2575936433176992709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_17
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 12
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5caecaa02a5e2b7c0800000000000000
+      internalID: -4056927830180828475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-prism-mind-ward_18
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 13
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff7ff4acee989c50800000000000000
+      internalID: 6672257587167068158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_psychic-prism-mind-ward_0: 3607791243837459925
+      rune_psychic-prism-mind-ward_1: 3094267199730310282
+      rune_psychic-prism-mind-ward_10: 411871281729768712
+      rune_psychic-prism-mind-ward_11: -6000398463075780556
+      rune_psychic-prism-mind-ward_12: 8221927391921602732
+      rune_psychic-prism-mind-ward_13: 9156149092952483
+      rune_psychic-prism-mind-ward_14: -8493114579005699445
+      rune_psychic-prism-mind-ward_15: 2263081133088826360
+      rune_psychic-prism-mind-ward_16: 2575936433176992709
+      rune_psychic-prism-mind-ward_17: -4056927830180828475
+      rune_psychic-prism-mind-ward_18: 6672257587167068158
+      rune_psychic-prism-mind-ward_2: 1721496119408317624
+      rune_psychic-prism-mind-ward_3: -196930928459576235
+      rune_psychic-prism-mind-ward_4: -5933977335379389442
+      rune_psychic-prism-mind-ward_5: -7288460834468511814
+      rune_psychic-prism-mind-ward_6: 1047397945286576049
+      rune_psychic-prism-mind-ward_7: 1753835981332866209
+      rune_psychic-prism-mind-ward_8: 6353045467997441728
+      rune_psychic-prism-mind-ward_9: -2953584486981885497
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

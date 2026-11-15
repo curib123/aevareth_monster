@@ -27,6 +27,9 @@ MonoBehaviour:
   - psychic-mindwave-ripple
   - psychic-mindquake-dome
   - psychic-echo-palm-series
+  - psychic-psyshard-sigil
+  - psychic-thought-siphon
+  - psychic-prism-mind-ward
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -36,9 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - ice-glacier-needle
-  - light-sunpierce-ray
   Front: {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
   Back: {fileID: 21300000, guid: 8efd2c8bbc62fa4408fc8fb797690689, type: 3}
   EvolutionFront:

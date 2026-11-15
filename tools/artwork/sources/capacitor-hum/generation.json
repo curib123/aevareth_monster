@@ -1,0 +1,15 @@
+{
+  "skill": "Capacitor Hum",
+  "production_id": "electric-capacitor-hum",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "fcf81b1d455dc56b09d3e12bfe60ef85da6aa241f0a6c35a393a8f5d16ba4186"
+    },
+    "rune-source.png": {
+      "sha256": "398ab29ac4a8d720655e659d647da76329e0e5ea3ffb961e2e297652062be7f2"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py electric-capacitor-hum"
+}

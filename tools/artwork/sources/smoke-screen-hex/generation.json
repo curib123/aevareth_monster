@@ -1,0 +1,15 @@
+{
+  "skill": "Smoke Screen Hex",
+  "production_id": "fire-smoke-screen-hex",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "579e5c2a95cee35964306ef11f3659040d561dff2b439712fd15bd870c540951"
+    },
+    "rune-source.png": {
+      "sha256": "42f81ef38a0e4e00d978232a6e9d403bfbd8eae8c1a4d81e65690288727db388"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py fire-smoke-screen-hex"
+}

@@ -1,0 +1,697 @@
+fileFormatVersion: 2
+guid: 43afdbe76b5828848976b55aba29516a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2485007751580461212
+    second: vortex-snare-atlas_0
+  - first:
+      213: -4901624231310261398
+    second: vortex-snare-atlas_1
+  - first:
+      213: 3297128566319823775
+    second: vortex-snare-atlas_2
+  - first:
+      213: -6241544357812807585
+    second: vortex-snare-atlas_3
+  - first:
+      213: 8699914010517007320
+    second: vortex-snare-atlas_4
+  - first:
+      213: 2942517559558895571
+    second: vortex-snare-atlas_5
+  - first:
+      213: 2525808965504757321
+    second: vortex-snare-atlas_6
+  - first:
+      213: 721062893975871804
+    second: vortex-snare-atlas_7
+  - first:
+      213: -1937540458228176884
+    second: vortex-snare-atlas_8
+  - first:
+      213: 840754075934073137
+    second: vortex-snare-atlas_9
+  - first:
+      213: 8028345416251392227
+    second: vortex-snare-atlas_10
+  - first:
+      213: 7969718129639286167
+    second: vortex-snare-atlas_11
+  - first:
+      213: -3644906307140413069
+    second: vortex-snare-atlas_12
+  - first:
+      213: 2933708288895389248
+    second: vortex-snare-atlas_13
+  - first:
+      213: 9176348478348317700
+    second: vortex-snare-atlas_14
+  - first:
+      213: 5347873335168454723
+    second: vortex-snare-atlas_15
+  - first:
+      213: -3695006094631681788
+    second: vortex-snare-atlas_16
+  - first:
+      213: 5902670357558947708
+    second: vortex-snare-atlas_17
+  - first:
+      213: -9050223565704482157
+    second: vortex-snare-atlas_18
+  - first:
+      213: 8657370782588932988
+    second: vortex-snare-atlas_19
+  - first:
+      213: -7163959678861690907
+    second: vortex-snare-atlas_20
+  - first:
+      213: 316109491859212359
+    second: vortex-snare-atlas_21
+  - first:
+      213: -587449505036185038
+    second: vortex-snare-atlas_22
+  - first:
+      213: -1756541621128218718
+    second: vortex-snare-atlas_23
+  - first:
+      213: -9103652663066664553
+    second: vortex-snare-atlas_24
+  - first:
+      213: -5734898585176302817
+    second: vortex-snare-atlas_25
+  - first:
+      213: 7160333692341625922
+    second: vortex-snare-atlas_26
+  - first:
+      213: 8429236207296488386
+    second: vortex-snare-atlas_27
+  - first:
+      213: 7782411115990062476
+    second: vortex-snare-atlas_28
+  - first:
+      213: 4312743579161771971
+    second: vortex-snare-atlas_29
+  - first:
+      213: 1440320448274750358
+    second: vortex-snare-atlas_30
+  - first:
+      213: 6108476945673419022
+    second: vortex-snare-atlas_31
+  - first:
+      213: 1180793812413054772
+    second: vortex-snare-atlas_32
+  - first:
+      213: -7559486170633183959
+    second: vortex-snare-atlas_33
+  - first:
+      213: 402954195166715812
+    second: vortex-snare-atlas_34
+  - first:
+      213: -6594997703348784734
+    second: vortex-snare-atlas_35
+  - first:
+      213: -1189918378082091558
+    second: vortex-snare-atlas_36
+  - first:
+      213: 4355000858761484930
+    second: vortex-snare-atlas_37
+  - first:
+      213: 5666689931282890576
+    second: vortex-snare-atlas_38
+  - first:
+      213: 2571602742037478312
+    second: vortex-snare-atlas_39
+  - first:
+      213: 9137795723250605349
+    second: vortex-snare-atlas_40
+  - first:
+      213: -8839551205221514952
+    second: vortex-snare-atlas_41
+  - first:
+      213: 8427768410210071804
+    second: vortex-snare-atlas_42
+  - first:
+      213: 4840791561794107546
+    second: vortex-snare-atlas_43
+  - first:
+      213: 6334089044347152642
+    second: vortex-snare-atlas_44
+  - first:
+      213: 3772081985831970686
+    second: vortex-snare-atlas_45
+  - first:
+      213: 6818702917367475753
+    second: vortex-snare-atlas_46
+  - first:
+      213: 7961210038823118960
+    second: vortex-snare-atlas_47
+  - first:
+      213: 5851157155414912264
+    second: vortex-snare-atlas_48
+  - first:
+      213: 665166577192115860
+    second: vortex-snare-atlas_49
+  - first:
+      213: 4135685515292003608
+    second: vortex-snare-atlas_50
+  - first:
+      213: -3100740740047291359
+    second: vortex-snare-atlas_51
+  - first:
+      213: 7348105257413375751
+    second: vortex-snare-atlas_52
+  - first:
+      213: 2446844994328945588
+    second: vortex-snare-atlas_53
+  - first:
+      213: 494069039828606149
+    second: vortex-snare-atlas_54
+  - first:
+      213: 3183088920674918122
+    second: vortex-snare-atlas_55
+  - first:
+      213: -1386183500635094764
+    second: vortex-snare-atlas_56
+  - first:
+      213: 443939939215622404
+    second: vortex-snare-atlas_57
+  - first:
+      213: -1848666092839781898
+    second: vortex-snare-atlas_58
+  - first:
+      213: -1862469708051555580
+    second: vortex-snare-atlas_59
+  - first:
+      213: 3930942543448627280
+    second: vortex-snare-atlas_60
+  - first:
+      213: 1617226521483061741
+    second: vortex-snare-atlas_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vortex-snare-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2afa04e6e7d6e324c9717fba12d4a0cf
+      internalID: -840966167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13f28b347aacf0f49ae1c87de8ec1f73
+      internalID: -1143724303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be76ed7775854e0499d0691ea258d7ef
+      internalID: -1285136921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ecba5e4a02897b4cbd57a75973a5e61
+      internalID: -940408309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c52ae5fa75f21e64ebce56e693be9954
+      internalID: -1448677580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfe0ea8a77a9cfb4c9a7b10e4cc4079d
+      internalID: 1510617696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d76bc9555e11d7b43a80d20684805cbd
+      internalID: -276969941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b9e58e41034c414f9c94f6216bad6ce
+      internalID: 711128386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8294baa0038e3594cb8c0386a1ee0de1
+      internalID: -534930930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e6098a396b999439a46f7d0428040e
+      internalID: -1612332437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d831c87aee7c04196806b15b4ca062
+      internalID: -1652008765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a435ab8858835f46ba42caeb954cebe
+      internalID: -539761991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e459696fb9ff7b4a86027529de78bc8
+      internalID: 1419335569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8718f64dacfc76642afd2c419f39fdcf
+      internalID: 1757431185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 274b699ba8516b842a45d15d312389e8
+      internalID: 519946345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vortex-snare-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa151ccebff1dd547931971208ea34dd
+      internalID: -1206445334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7811919919ca2b646af6bec3620a3181
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vortex-snare-00: -840966167
+      vortex-snare-01: -1143724303
+      vortex-snare-02: -1285136921
+      vortex-snare-03: -940408309
+      vortex-snare-04: -1448677580
+      vortex-snare-05: 1510617696
+      vortex-snare-06: -276969941
+      vortex-snare-07: 711128386
+      vortex-snare-08: -534930930
+      vortex-snare-09: -1612332437
+      vortex-snare-10: -1652008765
+      vortex-snare-11: -539761991
+      vortex-snare-12: 1419335569
+      vortex-snare-13: 1757431185
+      vortex-snare-14: 519946345
+      vortex-snare-15: -1206445334
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

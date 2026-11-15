@@ -30,6 +30,7 @@ MonoBehaviour:
   - grass-rootfist-barrage
   - grass-grovebark-bulwark
   - grass-monolith-ward
+  - grass-bramblequake-stomp
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
@@ -38,7 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
   Front: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
   Back: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}
   EvolutionFront:

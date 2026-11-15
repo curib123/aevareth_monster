@@ -1,0 +1,15 @@
+{
+  "skill": "Hexfang Bite",
+  "production_id": "dark-hexfang-bite",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "09e6dc0d1fe9de4647b17140fad6fb33d331a3ff44b375b2c9035dc7e40e092d"
+    },
+    "rune-source.png": {
+      "sha256": "af18b6444dd79e902abefef6ba2f15db98a55504eff9ece94f24b451e1a3cf95"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py dark-hexfang-bite"
+}

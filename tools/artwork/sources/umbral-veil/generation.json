@@ -1,0 +1,15 @@
+{
+  "skill": "Umbral Veil",
+  "production_id": "dark-umbral-veil",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "2a5db8faa383649fd42dd4b450b123e8e25ab865b8423fc7def5cc7034206217"
+    },
+    "rune-source.png": {
+      "sha256": "aa0f1819416c923147cb2172c0a3be6beb83c3ff3b0c2432cd17c2040a231b95"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py dark-umbral-veil"
+}

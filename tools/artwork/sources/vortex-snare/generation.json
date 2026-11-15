@@ -1,0 +1,15 @@
+{
+  "skill": "Vortex Snare",
+  "production_id": "air-vortex-snare",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "c1ff4cf6d7c3af110df5abc7139ea5ea704b7e30cf167f322333940cf8b9074b"
+    },
+    "rune-source.png": {
+      "sha256": "d03749e34ccbce36a8b393376779127287803c7a4ee8616e541ef26d9b1498d3"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py air-vortex-snare"
+}

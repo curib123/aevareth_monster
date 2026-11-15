@@ -1,0 +1,15 @@
+{
+  "skill": "Ember Mantle",
+  "production_id": "fire-ember-mantle",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "3af0bcc139d0ff5f617721eccaab5871f26106499ba6a60f114c38093b7df606"
+    },
+    "rune-source.png": {
+      "sha256": "186d5c8afa0744d8d734de93490c3ecc9d6e8ed75886c390fc6f6d9a822c0c8b"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py fire-ember-mantle"
+}

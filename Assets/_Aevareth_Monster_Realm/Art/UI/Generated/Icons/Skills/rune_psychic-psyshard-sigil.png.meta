@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 3de3c954139b2b143a62f9534f0f6a4c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4495136985711977622
+    second: rune_psychic-psyshard-sigil_0
+  - first:
+      213: -3208221517754035768
+    second: rune_psychic-psyshard-sigil_1
+  - first:
+      213: 576992355378121658
+    second: rune_psychic-psyshard-sigil_2
+  - first:
+      213: 4297750127307136229
+    second: rune_psychic-psyshard-sigil_3
+  - first:
+      213: -765342736848447506
+    second: rune_psychic-psyshard-sigil_4
+  - first:
+      213: 2994327872712577631
+    second: rune_psychic-psyshard-sigil_5
+  - first:
+      213: 2102051790687074978
+    second: rune_psychic-psyshard-sigil_6
+  - first:
+      213: -7946811093199286096
+    second: rune_psychic-psyshard-sigil_7
+  - first:
+      213: -6571240868525622374
+    second: rune_psychic-psyshard-sigil_8
+  - first:
+      213: -687575059767148558
+    second: rune_psychic-psyshard-sigil_9
+  - first:
+      213: 1540469981649312526
+    second: rune_psychic-psyshard-sigil_10
+  - first:
+      213: 5416203477759957280
+    second: rune_psychic-psyshard-sigil_11
+  - first:
+      213: 5147309622370962471
+    second: rune_psychic-psyshard-sigil_12
+  - first:
+      213: -2430450702522416931
+    second: rune_psychic-psyshard-sigil_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6bdaed4ab01e91c0800000000000000
+      internalID: -4495136985711977622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_1
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 499
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c19189078b1a73d0800000000000000
+      internalID: -3208221517754035768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_2
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 485
+        width: 41
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abbcd6c7d73e10800800000000000000
+      internalID: 576992355378121658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_3
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 505
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec188768fca4ab30800000000000000
+      internalID: 4297750127307136229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_4
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 497
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee719b6f5d4f065f0800000000000000
+      internalID: -765342736848447506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_5
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 497
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52951ae55dfd8920800000000000000
+      internalID: 2994327872712577631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_6
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 489
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa706b67fcfb2d10800000000000000
+      internalID: 2102051790687074978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_7
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 337
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b019bc2a6147b190800000000000000
+      internalID: -7946811093199286096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_8
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 190
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b300afe334ec4a0800000000000000
+      internalID: -6571240868525622374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_9
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 159
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff3926402e3576f0800000000000000
+      internalID: -687575059767148558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_10
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 144
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b1c5b5949d06510800000000000000
+      internalID: 1540469981649312526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_11
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 15
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0291e13ed583a2b40800000000000000
+      internalID: 5416203477759957280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_12
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c0f5674daee6740800000000000000
+      internalID: 5147309622370962471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-psyshard-sigil_13
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 12
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd08d0096fd454ed0800000000000000
+      internalID: -2430450702522416931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_psychic-psyshard-sigil_0: -4495136985711977622
+      rune_psychic-psyshard-sigil_1: -3208221517754035768
+      rune_psychic-psyshard-sigil_10: 1540469981649312526
+      rune_psychic-psyshard-sigil_11: 5416203477759957280
+      rune_psychic-psyshard-sigil_12: 5147309622370962471
+      rune_psychic-psyshard-sigil_13: -2430450702522416931
+      rune_psychic-psyshard-sigil_2: 576992355378121658
+      rune_psychic-psyshard-sigil_3: 4297750127307136229
+      rune_psychic-psyshard-sigil_4: -765342736848447506
+      rune_psychic-psyshard-sigil_5: 2994327872712577631
+      rune_psychic-psyshard-sigil_6: 2102051790687074978
+      rune_psychic-psyshard-sigil_7: -7946811093199286096
+      rune_psychic-psyshard-sigil_8: -6571240868525622374
+      rune_psychic-psyshard-sigil_9: -687575059767148558
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

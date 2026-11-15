@@ -1,0 +1,706 @@
+fileFormatVersion: 2
+guid: 4a84732be9d81664abfd74c646e5489c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8374025216244312323
+    second: capacitor-hum-atlas_0
+  - first:
+      213: 2225810670502259373
+    second: capacitor-hum-atlas_1
+  - first:
+      213: -5963634146020647887
+    second: capacitor-hum-atlas_2
+  - first:
+      213: 5399549165837178355
+    second: capacitor-hum-atlas_3
+  - first:
+      213: -4921327431913300414
+    second: capacitor-hum-atlas_4
+  - first:
+      213: 826854027917713705
+    second: capacitor-hum-atlas_5
+  - first:
+      213: 3106617413910236585
+    second: capacitor-hum-atlas_6
+  - first:
+      213: -7557954638794027283
+    second: capacitor-hum-atlas_7
+  - first:
+      213: 4759055813798461742
+    second: capacitor-hum-atlas_8
+  - first:
+      213: 6636988755301282009
+    second: capacitor-hum-atlas_9
+  - first:
+      213: 6478316661065965632
+    second: capacitor-hum-atlas_10
+  - first:
+      213: 5888151654388019791
+    second: capacitor-hum-atlas_11
+  - first:
+      213: 8658758719523853971
+    second: capacitor-hum-atlas_12
+  - first:
+      213: 8606053347532187555
+    second: capacitor-hum-atlas_13
+  - first:
+      213: 6207101991206280709
+    second: capacitor-hum-atlas_14
+  - first:
+      213: 4126288220508297680
+    second: capacitor-hum-atlas_15
+  - first:
+      213: 6482469343834139506
+    second: capacitor-hum-atlas_16
+  - first:
+      213: -6198670244753108117
+    second: capacitor-hum-atlas_17
+  - first:
+      213: 3513288994713768340
+    second: capacitor-hum-atlas_18
+  - first:
+      213: 4856816309526425212
+    second: capacitor-hum-atlas_19
+  - first:
+      213: 439557060730429898
+    second: capacitor-hum-atlas_20
+  - first:
+      213: 4941382171504385055
+    second: capacitor-hum-atlas_21
+  - first:
+      213: 7179676562246121582
+    second: capacitor-hum-atlas_22
+  - first:
+      213: -7874352139319605293
+    second: capacitor-hum-atlas_23
+  - first:
+      213: 1354894160916541463
+    second: capacitor-hum-atlas_24
+  - first:
+      213: 3887830368496880886
+    second: capacitor-hum-atlas_25
+  - first:
+      213: -4787449493302505413
+    second: capacitor-hum-atlas_26
+  - first:
+      213: 6177897223850053899
+    second: capacitor-hum-atlas_27
+  - first:
+      213: 4950512805766832975
+    second: capacitor-hum-atlas_28
+  - first:
+      213: 5866422253915301448
+    second: capacitor-hum-atlas_29
+  - first:
+      213: -8661010474637750460
+    second: capacitor-hum-atlas_30
+  - first:
+      213: -9156214578479248978
+    second: capacitor-hum-atlas_31
+  - first:
+      213: 9001358774775896480
+    second: capacitor-hum-atlas_32
+  - first:
+      213: 3370750862415263803
+    second: capacitor-hum-atlas_33
+  - first:
+      213: 7231257168775067536
+    second: capacitor-hum-atlas_34
+  - first:
+      213: -2398391511647551768
+    second: capacitor-hum-atlas_35
+  - first:
+      213: -5769739890620843061
+    second: capacitor-hum-atlas_36
+  - first:
+      213: -7567434543895724390
+    second: capacitor-hum-atlas_37
+  - first:
+      213: -3794069087830900594
+    second: capacitor-hum-atlas_38
+  - first:
+      213: 6330533025673699479
+    second: capacitor-hum-atlas_39
+  - first:
+      213: 6101474930089422674
+    second: capacitor-hum-atlas_40
+  - first:
+      213: 7337829703584155296
+    second: capacitor-hum-atlas_41
+  - first:
+      213: 1247279606217081553
+    second: capacitor-hum-atlas_42
+  - first:
+      213: -1664084549846351537
+    second: capacitor-hum-atlas_43
+  - first:
+      213: -366539975100269433
+    second: capacitor-hum-atlas_44
+  - first:
+      213: -1671292334349675712
+    second: capacitor-hum-atlas_45
+  - first:
+      213: -6596542825266732366
+    second: capacitor-hum-atlas_46
+  - first:
+      213: -6920989503236761022
+    second: capacitor-hum-atlas_47
+  - first:
+      213: -2727193810360161243
+    second: capacitor-hum-atlas_48
+  - first:
+      213: -3501326537211972952
+    second: capacitor-hum-atlas_49
+  - first:
+      213: 8874730297875535585
+    second: capacitor-hum-atlas_50
+  - first:
+      213: 7479518398093889178
+    second: capacitor-hum-atlas_51
+  - first:
+      213: -6506991260799294983
+    second: capacitor-hum-atlas_52
+  - first:
+      213: -592490242143613897
+    second: capacitor-hum-atlas_53
+  - first:
+      213: 7732559369230619025
+    second: capacitor-hum-atlas_54
+  - first:
+      213: -8454263316586353776
+    second: capacitor-hum-atlas_55
+  - first:
+      213: 6602050083193536388
+    second: capacitor-hum-atlas_56
+  - first:
+      213: -1064102254717388150
+    second: capacitor-hum-atlas_57
+  - first:
+      213: 3558254666932034246
+    second: capacitor-hum-atlas_58
+  - first:
+      213: 5680533711450721421
+    second: capacitor-hum-atlas_59
+  - first:
+      213: -3965735586850962101
+    second: capacitor-hum-atlas_60
+  - first:
+      213: 6955378142448566724
+    second: capacitor-hum-atlas_61
+  - first:
+      213: -3503124801409753871
+    second: capacitor-hum-atlas_62
+  - first:
+      213: -2308359296113196441
+    second: capacitor-hum-atlas_63
+  - first:
+      213: 1262446087279725388
+    second: capacitor-hum-atlas_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: capacitor-hum-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70b57e90f5d48364d921b6f2b1cec4d5
+      internalID: 249259406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa32d352fa46e549bb6741d79372f23
+      internalID: -1330988575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c438f958967ed08428095db83651d9e3
+      internalID: 1369997172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b01a24adf3fd39f4d95fd581d2df958b
+      internalID: -114346844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f15ddf0289a37847a3e57ea58d9fb25
+      internalID: -919059596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b7c283856298e04f8c9c172d6773a23
+      internalID: 932779069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2423ba5d3dd759d49bb65fab5f406432
+      internalID: -1209901399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66df715cdd77c19498aa57002a187e49
+      internalID: -1028310428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40f78889ddb2d8d4fa35a1700d0803f7
+      internalID: -724941982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893252b54c5add24b9ea5fc431641d02
+      internalID: -886896520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f32e7fde2c63b142ab627101cf0b9c6
+      internalID: 1064178086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 945374fb86b544a42b0d60f3499c98f4
+      internalID: -1837911781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54fe2c3b39e0207419fa2e73cc80f951
+      internalID: -931469581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa1f88a1d2f52024b9d4e781f745b94e
+      internalID: -1798293642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9246c32c7db6acc4c8d0c60ea4bda1e7
+      internalID: -2064205420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: capacitor-hum-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3f36eb4eb330bc488a193c35f5de6f2
+      internalID: 1234518895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd06cfd142d521c45bddbb4a603b0a06
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      capacitor-hum-00: 249259406
+      capacitor-hum-01: -1330988575
+      capacitor-hum-02: 1369997172
+      capacitor-hum-03: -114346844
+      capacitor-hum-04: -919059596
+      capacitor-hum-05: 932779069
+      capacitor-hum-06: -1209901399
+      capacitor-hum-07: -1028310428
+      capacitor-hum-08: -724941982
+      capacitor-hum-09: -886896520
+      capacitor-hum-10: 1064178086
+      capacitor-hum-11: -1837911781
+      capacitor-hum-12: -931469581
+      capacitor-hum-13: -1798293642
+      capacitor-hum-14: -2064205420
+      capacitor-hum-15: 1234518895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

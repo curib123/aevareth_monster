@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: 713442de0d4ffc84b85db84f0415c99b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8752548686721836018
+    second: rimeshard-volley-atlas_0
+  - first:
+      213: 7213623559035454249
+    second: rimeshard-volley-atlas_1
+  - first:
+      213: 1128249795003020265
+    second: rimeshard-volley-atlas_2
+  - first:
+      213: -4544773221384343044
+    second: rimeshard-volley-atlas_3
+  - first:
+      213: -2763507839935210247
+    second: rimeshard-volley-atlas_4
+  - first:
+      213: 6565345893403089362
+    second: rimeshard-volley-atlas_5
+  - first:
+      213: -823314183744281772
+    second: rimeshard-volley-atlas_6
+  - first:
+      213: -832413381869748788
+    second: rimeshard-volley-atlas_7
+  - first:
+      213: -3411574833182469339
+    second: rimeshard-volley-atlas_8
+  - first:
+      213: -7398477767964191762
+    second: rimeshard-volley-atlas_9
+  - first:
+      213: 7173871851066959182
+    second: rimeshard-volley-atlas_10
+  - first:
+      213: -5479759755143431193
+    second: rimeshard-volley-atlas_11
+  - first:
+      213: 7821015732057515635
+    second: rimeshard-volley-atlas_12
+  - first:
+      213: -991327468002007971
+    second: rimeshard-volley-atlas_13
+  - first:
+      213: 5498678862102626559
+    second: rimeshard-volley-atlas_14
+  - first:
+      213: -6429515415017895053
+    second: rimeshard-volley-atlas_15
+  - first:
+      213: -1565512175357393193
+    second: rimeshard-volley-atlas_16
+  - first:
+      213: 6201627808977383574
+    second: rimeshard-volley-atlas_17
+  - first:
+      213: 3455312435522015447
+    second: rimeshard-volley-atlas_18
+  - first:
+      213: 4383596293514179768
+    second: rimeshard-volley-atlas_19
+  - first:
+      213: 8402301903824605706
+    second: rimeshard-volley-atlas_20
+  - first:
+      213: 1941724736799240223
+    second: rimeshard-volley-atlas_21
+  - first:
+      213: 6974955278641589289
+    second: rimeshard-volley-atlas_22
+  - first:
+      213: 6637946327176008234
+    second: rimeshard-volley-atlas_23
+  - first:
+      213: 3054150892605960559
+    second: rimeshard-volley-atlas_24
+  - first:
+      213: -9093252953579171871
+    second: rimeshard-volley-atlas_25
+  - first:
+      213: -8718230807451727837
+    second: rimeshard-volley-atlas_26
+  - first:
+      213: 5653609903682004405
+    second: rimeshard-volley-atlas_27
+  - first:
+      213: 521257294717882530
+    second: rimeshard-volley-atlas_28
+  - first:
+      213: 388867374807855052
+    second: rimeshard-volley-atlas_29
+  - first:
+      213: -5765312942583911094
+    second: rimeshard-volley-atlas_30
+  - first:
+      213: 8939450960350101582
+    second: rimeshard-volley-atlas_31
+  - first:
+      213: 2953448772740431060
+    second: rimeshard-volley-atlas_32
+  - first:
+      213: -472295785970935337
+    second: rimeshard-volley-atlas_33
+  - first:
+      213: -3147460420074624119
+    second: rimeshard-volley-atlas_34
+  - first:
+      213: 7632385862428978588
+    second: rimeshard-volley-atlas_35
+  - first:
+      213: -7293382744466354379
+    second: rimeshard-volley-atlas_36
+  - first:
+      213: -411919627688246865
+    second: rimeshard-volley-atlas_37
+  - first:
+      213: -7486664657634390678
+    second: rimeshard-volley-atlas_38
+  - first:
+      213: 796062692726629969
+    second: rimeshard-volley-atlas_39
+  - first:
+      213: -429402961489895861
+    second: rimeshard-volley-atlas_40
+  - first:
+      213: 2111117190127866104
+    second: rimeshard-volley-atlas_41
+  - first:
+      213: 6151035221998633281
+    second: rimeshard-volley-atlas_42
+  - first:
+      213: -1990133930741674970
+    second: rimeshard-volley-atlas_43
+  - first:
+      213: 4540193384454021148
+    second: rimeshard-volley-atlas_44
+  - first:
+      213: 3464643033137594184
+    second: rimeshard-volley-atlas_45
+  - first:
+      213: -3005276998590694281
+    second: rimeshard-volley-atlas_46
+  - first:
+      213: 3095015724799079266
+    second: rimeshard-volley-atlas_47
+  - first:
+      213: -7115261283506292506
+    second: rimeshard-volley-atlas_48
+  - first:
+      213: -9170784162910003621
+    second: rimeshard-volley-atlas_49
+  - first:
+      213: -2318761441265928281
+    second: rimeshard-volley-atlas_50
+  - first:
+      213: 4141199887355036611
+    second: rimeshard-volley-atlas_51
+  - first:
+      213: -7495646094190418670
+    second: rimeshard-volley-atlas_52
+  - first:
+      213: 8833120946808556479
+    second: rimeshard-volley-atlas_53
+  - first:
+      213: -2684315163044869892
+    second: rimeshard-volley-atlas_54
+  - first:
+      213: 2005041722553013999
+    second: rimeshard-volley-atlas_55
+  - first:
+      213: 3067817612491458604
+    second: rimeshard-volley-atlas_56
+  - first:
+      213: 1045308068932780494
+    second: rimeshard-volley-atlas_57
+  - first:
+      213: -3077372995017335210
+    second: rimeshard-volley-atlas_58
+  - first:
+      213: -6984254163653526148
+    second: rimeshard-volley-atlas_59
+  - first:
+      213: 224475052981692194
+    second: rimeshard-volley-atlas_60
+  - first:
+      213: 1220467383728792478
+    second: rimeshard-volley-atlas_61
+  - first:
+      213: 1761051347044382584
+    second: rimeshard-volley-atlas_62
+  - first:
+      213: -7493377354982355293
+    second: rimeshard-volley-atlas_63
+  - first:
+      213: 714254275080577340
+    second: rimeshard-volley-atlas_64
+  - first:
+      213: -8977309998452897533
+    second: rimeshard-volley-atlas_65
+  - first:
+      213: -5572407618282591258
+    second: rimeshard-volley-atlas_66
+  - first:
+      213: 1777946360525972359
+    second: rimeshard-volley-atlas_67
+  - first:
+      213: 9116828541593072036
+    second: rimeshard-volley-atlas_68
+  - first:
+      213: -3769456649625191691
+    second: rimeshard-volley-atlas_69
+  - first:
+      213: 7557314518879943447
+    second: rimeshard-volley-atlas_70
+  - first:
+      213: -7953898321299457309
+    second: rimeshard-volley-atlas_71
+  - first:
+      213: -8084311314940119585
+    second: rimeshard-volley-atlas_72
+  - first:
+      213: -2869892346056714999
+    second: rimeshard-volley-atlas_73
+  - first:
+      213: 2415875293443747651
+    second: rimeshard-volley-atlas_74
+  - first:
+      213: 3097397657656345994
+    second: rimeshard-volley-atlas_75
+  - first:
+      213: 1070326341578044212
+    second: rimeshard-volley-atlas_76
+  - first:
+      213: 6029149315145988163
+    second: rimeshard-volley-atlas_77
+  - first:
+      213: -1277082040259406277
+    second: rimeshard-volley-atlas_78
+  - first:
+      213: -4405046142632812814
+    second: rimeshard-volley-atlas_79
+  - first:
+      213: -6134810446516148476
+    second: rimeshard-volley-atlas_80
+  - first:
+      213: 832571775381953334
+    second: rimeshard-volley-atlas_81
+  - first:
+      213: 7754082325080011694
+    second: rimeshard-volley-atlas_82
+  - first:
+      213: -8671188881101480364
+    second: rimeshard-volley-atlas_83
+  - first:
+      213: 5129524034272990326
+    second: rimeshard-volley-atlas_84
+  - first:
+      213: 393553331979302106
+    second: rimeshard-volley-atlas_85
+  - first:
+      213: -1729770409626813610
+    second: rimeshard-volley-atlas_86
+  - first:
+      213: -3070976435385635139
+    second: rimeshard-volley-atlas_87
+  - first:
+      213: 7362283422001660393
+    second: rimeshard-volley-atlas_88
+  - first:
+      213: -7457123626158956428
+    second: rimeshard-volley-atlas_89
+  - first:
+      213: 3452121451849643859
+    second: rimeshard-volley-atlas_90
+  - first:
+      213: 5205066632529533511
+    second: rimeshard-volley-atlas_91
+  - first:
+      213: -2555253406838729022
+    second: rimeshard-volley-atlas_92
+  - first:
+      213: 3056436046456050651
+    second: rimeshard-volley-atlas_93
+  - first:
+      213: 4618062858483431879
+    second: rimeshard-volley-atlas_94
+  - first:
+      213: 4071650569148048626
+    second: rimeshard-volley-atlas_95
+  - first:
+      213: 2876719530966375238
+    second: rimeshard-volley-atlas_96
+  - first:
+      213: -7705180495215118252
+    second: rimeshard-volley-atlas_97
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rimeshard-volley-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0b6934217a1ff41884b2944d41e3ec
+      internalID: -330602786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 675c7440bb08c134ca06db429610041d
+      internalID: 1778019104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 265df01eb394dc54ab97cdb5cf0badd5
+      internalID: -2056020745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56ecd07b458bcff4bad6186750173f23
+      internalID: -1191294313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d8f8b4338877534eb22f60499eb2ef8
+      internalID: -2093346540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685c26aa56d739e42b34b88092c13893
+      internalID: 1823001680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421185819ec665049ba1d4b6dc31cadb
+      internalID: -696304019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5cffc2e1bf9c0141872d823350cf7a6
+      internalID: -113104276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe04e7b17da165a498abdad4b9466f5d
+      internalID: 1333973650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f012040deea01b4bb8b7b9843ead42b
+      internalID: -685940414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3601004ce2f1e5b40aabfd5518ef32bf
+      internalID: -1931460560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dd002e53ca75a4449868a02b640bf4f
+      internalID: -1491390271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 045e205749aef0c46b45ee72d71a29b8
+      internalID: 1705448375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5db45419020a1f24e98940771e5a7b1b
+      internalID: 1417526566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceea1da518850bd409346c0690f4f690
+      internalID: -1633732804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rimeshard-volley-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 940bf2a1d19e16a46808589ae3bbd84f
+      internalID: 350417160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e51b78e4c95185743af4173aae262491
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rimeshard-volley-00: -330602786
+      rimeshard-volley-01: 1778019104
+      rimeshard-volley-02: -2056020745
+      rimeshard-volley-03: -1191294313
+      rimeshard-volley-04: -2093346540
+      rimeshard-volley-05: 1823001680
+      rimeshard-volley-06: -696304019
+      rimeshard-volley-07: -113104276
+      rimeshard-volley-08: 1333973650
+      rimeshard-volley-09: -685940414
+      rimeshard-volley-10: -1931460560
+      rimeshard-volley-11: -1491390271
+      rimeshard-volley-12: 1705448375
+      rimeshard-volley-13: 1417526566
+      rimeshard-volley-14: -1633732804
+      rimeshard-volley-15: 350417160
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

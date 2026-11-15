@@ -1,0 +1,919 @@
+fileFormatVersion: 2
+guid: 013dd2f5de2cf8f4da637f36303d7a73
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6824238818936767922
+    second: psyshard-sigil-atlas_0
+  - first:
+      213: -1240341045043528080
+    second: psyshard-sigil-atlas_1
+  - first:
+      213: 284924085140745930
+    second: psyshard-sigil-atlas_2
+  - first:
+      213: 9203968190097701099
+    second: psyshard-sigil-atlas_3
+  - first:
+      213: -1107612668224307726
+    second: psyshard-sigil-atlas_4
+  - first:
+      213: -4710841372304861459
+    second: psyshard-sigil-atlas_5
+  - first:
+      213: -8966795187944979845
+    second: psyshard-sigil-atlas_6
+  - first:
+      213: 8902725286417514011
+    second: psyshard-sigil-atlas_7
+  - first:
+      213: -7627391239275198311
+    second: psyshard-sigil-atlas_8
+  - first:
+      213: -7558964281242620136
+    second: psyshard-sigil-atlas_9
+  - first:
+      213: -6364394527637713633
+    second: psyshard-sigil-atlas_10
+  - first:
+      213: -153577128906986001
+    second: psyshard-sigil-atlas_11
+  - first:
+      213: 2108209005673503227
+    second: psyshard-sigil-atlas_12
+  - first:
+      213: -1172253666842852340
+    second: psyshard-sigil-atlas_13
+  - first:
+      213: -7819778546377600496
+    second: psyshard-sigil-atlas_14
+  - first:
+      213: -8188794428989079529
+    second: psyshard-sigil-atlas_15
+  - first:
+      213: -2172298850727235583
+    second: psyshard-sigil-atlas_16
+  - first:
+      213: -3746597574549621247
+    second: psyshard-sigil-atlas_17
+  - first:
+      213: -838425731947505479
+    second: psyshard-sigil-atlas_18
+  - first:
+      213: 4905552734454417178
+    second: psyshard-sigil-atlas_19
+  - first:
+      213: -4759547459294749266
+    second: psyshard-sigil-atlas_20
+  - first:
+      213: 4162537150204881379
+    second: psyshard-sigil-atlas_21
+  - first:
+      213: 8852493857165406742
+    second: psyshard-sigil-atlas_22
+  - first:
+      213: -7476881803356423154
+    second: psyshard-sigil-atlas_23
+  - first:
+      213: 5674079951059983535
+    second: psyshard-sigil-atlas_24
+  - first:
+      213: -4940974264082122473
+    second: psyshard-sigil-atlas_25
+  - first:
+      213: 3926360407112084826
+    second: psyshard-sigil-atlas_26
+  - first:
+      213: -8640948178448025675
+    second: psyshard-sigil-atlas_27
+  - first:
+      213: -4688229931957346160
+    second: psyshard-sigil-atlas_28
+  - first:
+      213: -9008921864795967955
+    second: psyshard-sigil-atlas_29
+  - first:
+      213: -1796508682030729131
+    second: psyshard-sigil-atlas_30
+  - first:
+      213: -9218007606044776948
+    second: psyshard-sigil-atlas_31
+  - first:
+      213: -6683755712587747693
+    second: psyshard-sigil-atlas_32
+  - first:
+      213: -8321708640495132653
+    second: psyshard-sigil-atlas_33
+  - first:
+      213: 7344169003692531576
+    second: psyshard-sigil-atlas_34
+  - first:
+      213: 7708411699900007686
+    second: psyshard-sigil-atlas_35
+  - first:
+      213: 5143818894584743876
+    second: psyshard-sigil-atlas_36
+  - first:
+      213: -1121537751130061410
+    second: psyshard-sigil-atlas_37
+  - first:
+      213: -4269419328798076574
+    second: psyshard-sigil-atlas_38
+  - first:
+      213: -7586450610168557972
+    second: psyshard-sigil-atlas_39
+  - first:
+      213: 3075081861703425551
+    second: psyshard-sigil-atlas_40
+  - first:
+      213: -6682695822567776085
+    second: psyshard-sigil-atlas_41
+  - first:
+      213: 6192486830150476097
+    second: psyshard-sigil-atlas_42
+  - first:
+      213: 7968553561482039705
+    second: psyshard-sigil-atlas_43
+  - first:
+      213: 6192183644438834825
+    second: psyshard-sigil-atlas_44
+  - first:
+      213: 3593002552853626945
+    second: psyshard-sigil-atlas_45
+  - first:
+      213: -1001613046812645905
+    second: psyshard-sigil-atlas_46
+  - first:
+      213: 864201999440159117
+    second: psyshard-sigil-atlas_47
+  - first:
+      213: -4946759237168951427
+    second: psyshard-sigil-atlas_48
+  - first:
+      213: -7029691652094609162
+    second: psyshard-sigil-atlas_49
+  - first:
+      213: -5309466621867113965
+    second: psyshard-sigil-atlas_50
+  - first:
+      213: -5487724787955231825
+    second: psyshard-sigil-atlas_51
+  - first:
+      213: -7727572363734416227
+    second: psyshard-sigil-atlas_52
+  - first:
+      213: 8330866064819398759
+    second: psyshard-sigil-atlas_53
+  - first:
+      213: -4006096064381481453
+    second: psyshard-sigil-atlas_54
+  - first:
+      213: 1497920149563973102
+    second: psyshard-sigil-atlas_55
+  - first:
+      213: -4090467420097384842
+    second: psyshard-sigil-atlas_56
+  - first:
+      213: 8240341126808032559
+    second: psyshard-sigil-atlas_57
+  - first:
+      213: 5880053774551870008
+    second: psyshard-sigil-atlas_58
+  - first:
+      213: 8317102776501847429
+    second: psyshard-sigil-atlas_59
+  - first:
+      213: 2781895934870583195
+    second: psyshard-sigil-atlas_60
+  - first:
+      213: 1414761128842352622
+    second: psyshard-sigil-atlas_61
+  - first:
+      213: 5421349150483602619
+    second: psyshard-sigil-atlas_62
+  - first:
+      213: 5170665788750178995
+    second: psyshard-sigil-atlas_63
+  - first:
+      213: -49284313659014027
+    second: psyshard-sigil-atlas_64
+  - first:
+      213: 8912685738310360052
+    second: psyshard-sigil-atlas_65
+  - first:
+      213: 2519429955787112373
+    second: psyshard-sigil-atlas_66
+  - first:
+      213: 4110200613276780671
+    second: psyshard-sigil-atlas_67
+  - first:
+      213: 8338113985967124775
+    second: psyshard-sigil-atlas_68
+  - first:
+      213: -1947401175725706509
+    second: psyshard-sigil-atlas_69
+  - first:
+      213: 6665877731008561464
+    second: psyshard-sigil-atlas_70
+  - first:
+      213: -4025745251685400838
+    second: psyshard-sigil-atlas_71
+  - first:
+      213: 1348063342452026664
+    second: psyshard-sigil-atlas_72
+  - first:
+      213: -4045963815710207102
+    second: psyshard-sigil-atlas_73
+  - first:
+      213: 6921774596671922444
+    second: psyshard-sigil-atlas_74
+  - first:
+      213: -6828366743945845301
+    second: psyshard-sigil-atlas_75
+  - first:
+      213: 2201542107822485764
+    second: psyshard-sigil-atlas_76
+  - first:
+      213: 6015378678985968864
+    second: psyshard-sigil-atlas_77
+  - first:
+      213: -5617854511421628015
+    second: psyshard-sigil-atlas_78
+  - first:
+      213: 8661128973548084978
+    second: psyshard-sigil-atlas_79
+  - first:
+      213: -7376046601818934106
+    second: psyshard-sigil-atlas_80
+  - first:
+      213: 4682535729288019867
+    second: psyshard-sigil-atlas_81
+  - first:
+      213: 5583356262469462668
+    second: psyshard-sigil-atlas_82
+  - first:
+      213: -3180093931276959713
+    second: psyshard-sigil-atlas_83
+  - first:
+      213: -1180286317966287022
+    second: psyshard-sigil-atlas_84
+  - first:
+      213: 628827616321903673
+    second: psyshard-sigil-atlas_85
+  - first:
+      213: -8770651557334672144
+    second: psyshard-sigil-atlas_86
+  - first:
+      213: 1873809085165084336
+    second: psyshard-sigil-atlas_87
+  - first:
+      213: 2735961446545566878
+    second: psyshard-sigil-atlas_88
+  - first:
+      213: -2423017225694886013
+    second: psyshard-sigil-atlas_89
+  - first:
+      213: 9222896418664268285
+    second: psyshard-sigil-atlas_90
+  - first:
+      213: -3558839561150304076
+    second: psyshard-sigil-atlas_91
+  - first:
+      213: -1871471035400600388
+    second: psyshard-sigil-atlas_92
+  - first:
+      213: 3370384058464642849
+    second: psyshard-sigil-atlas_93
+  - first:
+      213: 5849093172401513610
+    second: psyshard-sigil-atlas_94
+  - first:
+      213: 2762757231636388376
+    second: psyshard-sigil-atlas_95
+  - first:
+      213: -3880269089756144402
+    second: psyshard-sigil-atlas_96
+  - first:
+      213: -8945085331330859279
+    second: psyshard-sigil-atlas_97
+  - first:
+      213: 5487715366497915665
+    second: psyshard-sigil-atlas_98
+  - first:
+      213: -5171673500727379968
+    second: psyshard-sigil-atlas_99
+  - first:
+      213: -2013653791111360020
+    second: psyshard-sigil-atlas_100
+  - first:
+      213: -6328547356459050259
+    second: psyshard-sigil-atlas_101
+  - first:
+      213: -2379605780444709505
+    second: psyshard-sigil-atlas_102
+  - first:
+      213: -6869670040353616754
+    second: psyshard-sigil-atlas_103
+  - first:
+      213: 584069101977852519
+    second: psyshard-sigil-atlas_104
+  - first:
+      213: -4856042133442805756
+    second: psyshard-sigil-atlas_105
+  - first:
+      213: -8216669812402184846
+    second: psyshard-sigil-atlas_106
+  - first:
+      213: -433976424780336527
+    second: psyshard-sigil-atlas_107
+  - first:
+      213: -3655428236823590156
+    second: psyshard-sigil-atlas_108
+  - first:
+      213: 6851066435729528705
+    second: psyshard-sigil-atlas_109
+  - first:
+      213: 3115429129439077171
+    second: psyshard-sigil-atlas_110
+  - first:
+      213: 276946459459001685
+    second: psyshard-sigil-atlas_111
+  - first:
+      213: -507862996935562485
+    second: psyshard-sigil-atlas_112
+  - first:
+      213: -7613790050583958589
+    second: psyshard-sigil-atlas_113
+  - first:
+      213: -7389232024006089261
+    second: psyshard-sigil-atlas_114
+  - first:
+      213: 9038884012805898820
+    second: psyshard-sigil-atlas_115
+  - first:
+      213: -6299115804918122196
+    second: psyshard-sigil-atlas_116
+  - first:
+      213: -4392074358693460762
+    second: psyshard-sigil-atlas_117
+  - first:
+      213: -4707045530170238884
+    second: psyshard-sigil-atlas_118
+  - first:
+      213: -9032909149149492215
+    second: psyshard-sigil-atlas_119
+  - first:
+      213: -1576938103708984134
+    second: psyshard-sigil-atlas_120
+  - first:
+      213: -3807880339643995730
+    second: psyshard-sigil-atlas_121
+  - first:
+      213: 1898561994904469290
+    second: psyshard-sigil-atlas_122
+  - first:
+      213: 6470506361237910425
+    second: psyshard-sigil-atlas_123
+  - first:
+      213: 4726580566125109268
+    second: psyshard-sigil-atlas_124
+  - first:
+      213: -6277903693299303927
+    second: psyshard-sigil-atlas_125
+  - first:
+      213: 7346685079059810376
+    second: psyshard-sigil-atlas_126
+  - first:
+      213: -6158280195512872690
+    second: psyshard-sigil-atlas_127
+  - first:
+      213: 2011815460924526192
+    second: psyshard-sigil-atlas_128
+  - first:
+      213: -4311853481628761106
+    second: psyshard-sigil-atlas_129
+  - first:
+      213: 2166695197856793899
+    second: psyshard-sigil-atlas_130
+  - first:
+      213: -8204480098553219393
+    second: psyshard-sigil-atlas_131
+  - first:
+      213: -5890291440585878037
+    second: psyshard-sigil-atlas_132
+  - first:
+      213: -6429182868033258508
+    second: psyshard-sigil-atlas_133
+  - first:
+      213: -895643481397646448
+    second: psyshard-sigil-atlas_134
+  - first:
+      213: -8735514133560755809
+    second: psyshard-sigil-atlas_135
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: psyshard-sigil-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d4ce059fbae0f4cafee065019614bd
+      internalID: 1393748426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 680c68f8c3d0f5b45a24776469034edd
+      internalID: -165996235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dde8fd7ce5d5c4642836bcdac08fb262
+      internalID: 2068154089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023c28193b1c21449b9c4f18a0ee59e7
+      internalID: -467648388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4c8f41d139fc5c4297b3d15ac361805
+      internalID: -1644532673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ebc977fb570c2b419c56525d637d194
+      internalID: 1836972667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ba68ccea7066004d8a1accabfc290ce
+      internalID: 1069263326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f27ac3e34dc8f4c4781e5a8fafd9bc08
+      internalID: -1673544538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a3ede08a0b843d43b73f1139be187ac
+      internalID: -1214327708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db91b4bc1d06cf34b85b72c0c7b28e6a
+      internalID: 975802043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c58bd74594f80254d8a691c56d348558
+      internalID: -1769506966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e26333ca618868b4180b64825fc926e6
+      internalID: -2084820040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c65d724b74a6a6d448f67ee4a936d705
+      internalID: 1178485925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402eade0f8d356248a6bc548def24149
+      internalID: 1163693318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ab6f7c8fc70744e9fe022dcdbf2db3
+      internalID: -1758992622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: psyshard-sigil-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ddbed2b63005ee4083b88869f75a52f
+      internalID: -1350533294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: baca327312148eb4c96ba01ffae3624f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      psyshard-sigil-00: 1393748426
+      psyshard-sigil-01: -165996235
+      psyshard-sigil-02: 2068154089
+      psyshard-sigil-03: -467648388
+      psyshard-sigil-04: -1644532673
+      psyshard-sigil-05: 1836972667
+      psyshard-sigil-06: 1069263326
+      psyshard-sigil-07: -1673544538
+      psyshard-sigil-08: -1214327708
+      psyshard-sigil-09: 975802043
+      psyshard-sigil-10: -1769506966
+      psyshard-sigil-11: -2084820040
+      psyshard-sigil-12: 1178485925
+      psyshard-sigil-13: 1163693318
+      psyshard-sigil-14: -1758992622
+      psyshard-sigil-15: -1350533294
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

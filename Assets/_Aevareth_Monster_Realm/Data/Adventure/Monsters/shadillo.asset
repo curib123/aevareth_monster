@@ -28,6 +28,9 @@ MonoBehaviour:
   - dark-wraithstep-slash
   - dark-eclipse-shroud
   - dark-nightclaw-triple
+  - dark-hexfang-bite
+  - dark-nightfall-pact
+  - dark-umbral-veil
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -36,9 +39,6 @@ MonoBehaviour:
   - psychic-orbitfall-breaker
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - ice-glacier-needle
-  - light-sunpierce-ray
   Front: {fileID: -2690792559708188323, guid: 1358eb6f6656deb4190f558f15c95455, type: 3}
   Back: {fileID: -2690792559708188323, guid: 1358eb6f6656deb4190f558f15c95455, type: 3}
   EvolutionFront:

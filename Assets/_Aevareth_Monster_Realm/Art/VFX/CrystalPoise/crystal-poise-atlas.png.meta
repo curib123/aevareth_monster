@@ -1,0 +1,811 @@
+fileFormatVersion: 2
+guid: 0bbfadc948e71d545ab36ccb776f9a1b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8992588334340542723
+    second: crystal-poise-atlas_0
+  - first:
+      213: 8831775830282122503
+    second: crystal-poise-atlas_1
+  - first:
+      213: -4935034968676017924
+    second: crystal-poise-atlas_2
+  - first:
+      213: -4956989343481756432
+    second: crystal-poise-atlas_3
+  - first:
+      213: -6131156998084021698
+    second: crystal-poise-atlas_4
+  - first:
+      213: -3157364271072862981
+    second: crystal-poise-atlas_5
+  - first:
+      213: 4220772830437598095
+    second: crystal-poise-atlas_6
+  - first:
+      213: -5716120195230106813
+    second: crystal-poise-atlas_7
+  - first:
+      213: -8465490948299360412
+    second: crystal-poise-atlas_8
+  - first:
+      213: -3182679715283130880
+    second: crystal-poise-atlas_9
+  - first:
+      213: 3876008813658514241
+    second: crystal-poise-atlas_10
+  - first:
+      213: -6230310075596559862
+    second: crystal-poise-atlas_11
+  - first:
+      213: 8095582413184208087
+    second: crystal-poise-atlas_12
+  - first:
+      213: -1862902620301582334
+    second: crystal-poise-atlas_13
+  - first:
+      213: -5714906412698865485
+    second: crystal-poise-atlas_14
+  - first:
+      213: -3566415311994415862
+    second: crystal-poise-atlas_15
+  - first:
+      213: -7433195231872864119
+    second: crystal-poise-atlas_16
+  - first:
+      213: 5687112876846928574
+    second: crystal-poise-atlas_17
+  - first:
+      213: -8618244567632743349
+    second: crystal-poise-atlas_18
+  - first:
+      213: -1904375384649695942
+    second: crystal-poise-atlas_19
+  - first:
+      213: 5301517325779134743
+    second: crystal-poise-atlas_20
+  - first:
+      213: 7790626307898330931
+    second: crystal-poise-atlas_21
+  - first:
+      213: 8609419119450906969
+    second: crystal-poise-atlas_22
+  - first:
+      213: 9123339520283966123
+    second: crystal-poise-atlas_23
+  - first:
+      213: 7221834980723544625
+    second: crystal-poise-atlas_24
+  - first:
+      213: -2855919501581625887
+    second: crystal-poise-atlas_25
+  - first:
+      213: -4616822194302183715
+    second: crystal-poise-atlas_26
+  - first:
+      213: -2917530231479427923
+    second: crystal-poise-atlas_27
+  - first:
+      213: -922653247809557355
+    second: crystal-poise-atlas_28
+  - first:
+      213: -6254317180987304185
+    second: crystal-poise-atlas_29
+  - first:
+      213: 4092180716663314607
+    second: crystal-poise-atlas_30
+  - first:
+      213: 7858815945767538346
+    second: crystal-poise-atlas_31
+  - first:
+      213: 7342146956005211547
+    second: crystal-poise-atlas_32
+  - first:
+      213: 4985328113399080877
+    second: crystal-poise-atlas_33
+  - first:
+      213: 970142501611329686
+    second: crystal-poise-atlas_34
+  - first:
+      213: -5148801098664805101
+    second: crystal-poise-atlas_35
+  - first:
+      213: -4809096427180109530
+    second: crystal-poise-atlas_36
+  - first:
+      213: -3673388084288402077
+    second: crystal-poise-atlas_37
+  - first:
+      213: 6506743373308707281
+    second: crystal-poise-atlas_38
+  - first:
+      213: 1992076607266844496
+    second: crystal-poise-atlas_39
+  - first:
+      213: 7283967055539555035
+    second: crystal-poise-atlas_40
+  - first:
+      213: 608743156737929818
+    second: crystal-poise-atlas_41
+  - first:
+      213: -5244980242746706136
+    second: crystal-poise-atlas_42
+  - first:
+      213: -7211862634163770385
+    second: crystal-poise-atlas_43
+  - first:
+      213: -9024265113023554518
+    second: crystal-poise-atlas_44
+  - first:
+      213: 1081688062111025604
+    second: crystal-poise-atlas_45
+  - first:
+      213: 6448882014813033448
+    second: crystal-poise-atlas_46
+  - first:
+      213: 1279251962661809977
+    second: crystal-poise-atlas_47
+  - first:
+      213: -5753402040013025587
+    second: crystal-poise-atlas_48
+  - first:
+      213: 708730973159314777
+    second: crystal-poise-atlas_49
+  - first:
+      213: 3104684152809590094
+    second: crystal-poise-atlas_50
+  - first:
+      213: 6662711277182235365
+    second: crystal-poise-atlas_51
+  - first:
+      213: -337494138389509404
+    second: crystal-poise-atlas_52
+  - first:
+      213: -9071762565350306559
+    second: crystal-poise-atlas_53
+  - first:
+      213: -1091572257340048416
+    second: crystal-poise-atlas_54
+  - first:
+      213: 2187032316031655432
+    second: crystal-poise-atlas_55
+  - first:
+      213: -1412095997082922056
+    second: crystal-poise-atlas_56
+  - first:
+      213: 2083688294529785501
+    second: crystal-poise-atlas_57
+  - first:
+      213: -7952330952520896836
+    second: crystal-poise-atlas_58
+  - first:
+      213: -7328713085970287109
+    second: crystal-poise-atlas_59
+  - first:
+      213: -8682984631761193446
+    second: crystal-poise-atlas_60
+  - first:
+      213: 18702271159202910
+    second: crystal-poise-atlas_61
+  - first:
+      213: -3860845827645252044
+    second: crystal-poise-atlas_62
+  - first:
+      213: 189745180324700027
+    second: crystal-poise-atlas_63
+  - first:
+      213: -6229658955527614510
+    second: crystal-poise-atlas_64
+  - first:
+      213: -5054305679846989505
+    second: crystal-poise-atlas_65
+  - first:
+      213: 6602837515464697908
+    second: crystal-poise-atlas_66
+  - first:
+      213: 4197651600747517424
+    second: crystal-poise-atlas_67
+  - first:
+      213: -1409776360561766613
+    second: crystal-poise-atlas_68
+  - first:
+      213: 1231080940726130763
+    second: crystal-poise-atlas_69
+  - first:
+      213: -8904040747996155959
+    second: crystal-poise-atlas_70
+  - first:
+      213: -8699863215114990937
+    second: crystal-poise-atlas_71
+  - first:
+      213: -4953862007635043103
+    second: crystal-poise-atlas_72
+  - first:
+      213: -6039704796089277387
+    second: crystal-poise-atlas_73
+  - first:
+      213: -2302891348058462901
+    second: crystal-poise-atlas_74
+  - first:
+      213: 8120970075623032766
+    second: crystal-poise-atlas_75
+  - first:
+      213: 2813129831969406709
+    second: crystal-poise-atlas_76
+  - first:
+      213: 5782692937489336495
+    second: crystal-poise-atlas_77
+  - first:
+      213: -8145351473138574290
+    second: crystal-poise-atlas_78
+  - first:
+      213: 6703726330999262583
+    second: crystal-poise-atlas_79
+  - first:
+      213: 5336941199146965933
+    second: crystal-poise-atlas_80
+  - first:
+      213: 604763573512063289
+    second: crystal-poise-atlas_81
+  - first:
+      213: -3774309853843116376
+    second: crystal-poise-atlas_82
+  - first:
+      213: 8675912265526185570
+    second: crystal-poise-atlas_83
+  - first:
+      213: 5606576149191594331
+    second: crystal-poise-atlas_84
+  - first:
+      213: -7744121659774752694
+    second: crystal-poise-atlas_85
+  - first:
+      213: 53094165471182624
+    second: crystal-poise-atlas_86
+  - first:
+      213: 3359948011569758420
+    second: crystal-poise-atlas_87
+  - first:
+      213: 7632266628992500377
+    second: crystal-poise-atlas_88
+  - first:
+      213: -8199552364712397977
+    second: crystal-poise-atlas_89
+  - first:
+      213: 2018283602055421770
+    second: crystal-poise-atlas_90
+  - first:
+      213: -8353130006530115109
+    second: crystal-poise-atlas_91
+  - first:
+      213: 1611493000845347144
+    second: crystal-poise-atlas_92
+  - first:
+      213: 6901558168519047213
+    second: crystal-poise-atlas_93
+  - first:
+      213: -4320329728859957577
+    second: crystal-poise-atlas_94
+  - first:
+      213: -1265530213022316902
+    second: crystal-poise-atlas_95
+  - first:
+      213: 9066114826588163142
+    second: crystal-poise-atlas_96
+  - first:
+      213: 6121126179139150868
+    second: crystal-poise-atlas_97
+  - first:
+      213: 2794216180288499510
+    second: crystal-poise-atlas_98
+  - first:
+      213: 6802107172771847935
+    second: crystal-poise-atlas_99
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crystal-poise-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d8d64810d57b74ea81c97413117797
+      internalID: -643870207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9200b0055b480a747915256643c135d8
+      internalID: 1263722111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2605dcd422eb60b4e85a7d70ca70c472
+      internalID: 41874258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf7a0af7df4af7458756595f2a63bd4
+      internalID: -1843976108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75e07f258c1d8df489b44c19e028784a
+      internalID: 957104093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec661d563aa8b814ea5334ca81a68a9e
+      internalID: 761729387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5866a707586043a43b9b88265e8dfce3
+      internalID: 1427586814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dc0cd05fcff1da4a921962ea4beb196
+      internalID: -1381594533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dffb6827d378ea44b243649d0d3e1c2
+      internalID: -142079890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2dfe9e6d300052439e7d574b7b53326
+      internalID: -517391875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62c23157e014b854abdef958a9063723
+      internalID: 1141490056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a0de2c45efeca4aab028eb440130fb
+      internalID: -1183117377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9409a78fb3b8ac043a828038f420ccc1
+      internalID: -107179554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f077d5ac6a72f0546be18d9b81337cef
+      internalID: -1192399053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20ef3e2bafbcc9946ad41beba10c3b76
+      internalID: 61041428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal-poise-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1e91e8c8bd91e440964eedf0e9536b6
+      internalID: -1728281180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6b973cf01326b75459a7aabe8ccbf8a5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crystal-poise-00: -643870207
+      crystal-poise-01: 1263722111
+      crystal-poise-02: 41874258
+      crystal-poise-03: -1843976108
+      crystal-poise-04: 957104093
+      crystal-poise-05: 761729387
+      crystal-poise-06: 1427586814
+      crystal-poise-07: -1381594533
+      crystal-poise-08: -142079890
+      crystal-poise-09: -517391875
+      crystal-poise-10: 1141490056
+      crystal-poise-11: -1183117377
+      crystal-poise-12: -107179554
+      crystal-poise-13: -1192399053
+      crystal-poise-14: 61041428
+      crystal-poise-15: -1728281180
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

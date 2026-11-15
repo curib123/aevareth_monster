@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: d36a74882fdb3c248b7155b756c0bef3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 326907539124972809
+    second: rune_water-waterlogged-drag_0
+  - first:
+      213: 6024625431652500620
+    second: rune_water-waterlogged-drag_1
+  - first:
+      213: 4559434022404512955
+    second: rune_water-waterlogged-drag_2
+  - first:
+      213: -4400330061808229970
+    second: rune_water-waterlogged-drag_3
+  - first:
+      213: -5502704878595907770
+    second: rune_water-waterlogged-drag_4
+  - first:
+      213: -2943100245248541105
+    second: rune_water-waterlogged-drag_5
+  - first:
+      213: 544731114686380619
+    second: rune_water-waterlogged-drag_6
+  - first:
+      213: 5721777330660725986
+    second: rune_water-waterlogged-drag_7
+  - first:
+      213: 6772210487394769800
+    second: rune_water-waterlogged-drag_8
+  - first:
+      213: -536067909521601905
+    second: rune_water-waterlogged-drag_9
+  - first:
+      213: -7056041363549885414
+    second: rune_water-waterlogged-drag_10
+  - first:
+      213: 1489103197565730928
+    second: rune_water-waterlogged-drag_11
+  - first:
+      213: 1777872015940359948
+    second: rune_water-waterlogged-drag_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 13
+        width: 503
+        height: 493
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90de0ffbca8698400800000000000000
+      internalID: 326907539124972809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_1
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 495
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c848e6609e4cb9350800000000000000
+      internalID: 6024625431652500620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_2
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 408
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc5042261d564f30800000000000000
+      internalID: 4559434022404512955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 337
+        width: 39
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1a27b6f13eee2c0800000000000000
+      internalID: -4400330061808229970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 313
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64f5b77411772a3b0800000000000000
+      internalID: -5502704878595907770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_5
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 302
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e789f8be10827d0800000000000000
+      internalID: -2943100245248541105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_6
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 302
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4afbfc00164f8700800000000000000
+      internalID: 544731114686380619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 281
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e45aedba26d76f40800000000000000
+      internalID: 5721777330660725986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_8
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 293
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b175dbe89bbfd50800000000000000
+      internalID: 6772210487394769800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_9
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 199
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a8a7593118f88f0800000000000000
+      internalID: -536067909521601905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_10
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 188
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c652da3c7e31e90800000000000000
+      internalID: -7056041363549885414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_11
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 162
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070cdc4f77b5aa410800000000000000
+      internalID: 1489103197565730928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_water-waterlogged-drag_12
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 150
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c079b3ecd254ca810800000000000000
+      internalID: 1777872015940359948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_water-waterlogged-drag_0: 326907539124972809
+      rune_water-waterlogged-drag_1: 6024625431652500620
+      rune_water-waterlogged-drag_10: -7056041363549885414
+      rune_water-waterlogged-drag_11: 1489103197565730928
+      rune_water-waterlogged-drag_12: 1777872015940359948
+      rune_water-waterlogged-drag_2: 4559434022404512955
+      rune_water-waterlogged-drag_3: -4400330061808229970
+      rune_water-waterlogged-drag_4: -5502704878595907770
+      rune_water-waterlogged-drag_5: -2943100245248541105
+      rune_water-waterlogged-drag_6: 544731114686380619
+      rune_water-waterlogged-drag_7: 5721777330660725986
+      rune_water-waterlogged-drag_8: 6772210487394769800
+      rune_water-waterlogged-drag_9: -536067909521601905
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

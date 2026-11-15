@@ -1,0 +1,931 @@
+fileFormatVersion: 2
+guid: 42c31dd972d53304ca8b644096550fc1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5008022846545025518
+    second: frostbite-fang-atlas_0
+  - first:
+      213: -6491573391495704373
+    second: frostbite-fang-atlas_1
+  - first:
+      213: 6347378780820735344
+    second: frostbite-fang-atlas_2
+  - first:
+      213: 274245513438980335
+    second: frostbite-fang-atlas_3
+  - first:
+      213: -1285332876167082947
+    second: frostbite-fang-atlas_4
+  - first:
+      213: 3913110007320088513
+    second: frostbite-fang-atlas_5
+  - first:
+      213: -4860585492440110576
+    second: frostbite-fang-atlas_6
+  - first:
+      213: -3100473303246289606
+    second: frostbite-fang-atlas_7
+  - first:
+      213: -7052943336983578634
+    second: frostbite-fang-atlas_8
+  - first:
+      213: 6717134183941289787
+    second: frostbite-fang-atlas_9
+  - first:
+      213: -3181792045329783475
+    second: frostbite-fang-atlas_10
+  - first:
+      213: 5196730275513329929
+    second: frostbite-fang-atlas_11
+  - first:
+      213: -7958153411088560552
+    second: frostbite-fang-atlas_12
+  - first:
+      213: -204410655101317641
+    second: frostbite-fang-atlas_13
+  - first:
+      213: -5364051416740419284
+    second: frostbite-fang-atlas_14
+  - first:
+      213: 4569809464031834770
+    second: frostbite-fang-atlas_15
+  - first:
+      213: -6809924966487585194
+    second: frostbite-fang-atlas_16
+  - first:
+      213: -1247243682267686784
+    second: frostbite-fang-atlas_17
+  - first:
+      213: 1382701487723836805
+    second: frostbite-fang-atlas_18
+  - first:
+      213: -2062177065307495000
+    second: frostbite-fang-atlas_19
+  - first:
+      213: -8906415204770334347
+    second: frostbite-fang-atlas_20
+  - first:
+      213: 1549455503855593937
+    second: frostbite-fang-atlas_21
+  - first:
+      213: -8512710625802949500
+    second: frostbite-fang-atlas_22
+  - first:
+      213: 3431412676074346647
+    second: frostbite-fang-atlas_23
+  - first:
+      213: 7072569988704780994
+    second: frostbite-fang-atlas_24
+  - first:
+      213: 4522765016720621423
+    second: frostbite-fang-atlas_25
+  - first:
+      213: -8908067643694131087
+    second: frostbite-fang-atlas_26
+  - first:
+      213: 5753560238133835798
+    second: frostbite-fang-atlas_27
+  - first:
+      213: 2320550063248199408
+    second: frostbite-fang-atlas_28
+  - first:
+      213: 1400124711555173692
+    second: frostbite-fang-atlas_29
+  - first:
+      213: -4013590986653883687
+    second: frostbite-fang-atlas_30
+  - first:
+      213: -3168736114596049676
+    second: frostbite-fang-atlas_31
+  - first:
+      213: -270517404793592113
+    second: frostbite-fang-atlas_32
+  - first:
+      213: -2064274540412211570
+    second: frostbite-fang-atlas_33
+  - first:
+      213: -7514653492189425364
+    second: frostbite-fang-atlas_34
+  - first:
+      213: -7482873144873687070
+    second: frostbite-fang-atlas_35
+  - first:
+      213: -7064303080339323954
+    second: frostbite-fang-atlas_36
+  - first:
+      213: -8634139718729811941
+    second: frostbite-fang-atlas_37
+  - first:
+      213: -5635258880871240179
+    second: frostbite-fang-atlas_38
+  - first:
+      213: -8623923600272099956
+    second: frostbite-fang-atlas_39
+  - first:
+      213: -2153457131142284309
+    second: frostbite-fang-atlas_40
+  - first:
+      213: -8631202015606192167
+    second: frostbite-fang-atlas_41
+  - first:
+      213: 3313361384864691165
+    second: frostbite-fang-atlas_42
+  - first:
+      213: -1502846918778819915
+    second: frostbite-fang-atlas_43
+  - first:
+      213: -1316453548599308760
+    second: frostbite-fang-atlas_44
+  - first:
+      213: 4395016367097925259
+    second: frostbite-fang-atlas_45
+  - first:
+      213: 1976551366218974218
+    second: frostbite-fang-atlas_46
+  - first:
+      213: -7152283111619409769
+    second: frostbite-fang-atlas_47
+  - first:
+      213: -6503872468960232085
+    second: frostbite-fang-atlas_48
+  - first:
+      213: -6486974072590431658
+    second: frostbite-fang-atlas_49
+  - first:
+      213: 3803755645175960863
+    second: frostbite-fang-atlas_50
+  - first:
+      213: 949428082383975032
+    second: frostbite-fang-atlas_51
+  - first:
+      213: -6783261073491922198
+    second: frostbite-fang-atlas_52
+  - first:
+      213: -4323879173128838261
+    second: frostbite-fang-atlas_53
+  - first:
+      213: 3525909917782279521
+    second: frostbite-fang-atlas_54
+  - first:
+      213: 5680191624949937579
+    second: frostbite-fang-atlas_55
+  - first:
+      213: -6236406564595354661
+    second: frostbite-fang-atlas_56
+  - first:
+      213: -6031838947322352113
+    second: frostbite-fang-atlas_57
+  - first:
+      213: 6337693601078024758
+    second: frostbite-fang-atlas_58
+  - first:
+      213: -329549349982846108
+    second: frostbite-fang-atlas_59
+  - first:
+      213: 8299443459427473055
+    second: frostbite-fang-atlas_60
+  - first:
+      213: 2090831726377339490
+    second: frostbite-fang-atlas_61
+  - first:
+      213: 8504444064367132584
+    second: frostbite-fang-atlas_62
+  - first:
+      213: 204868354304537810
+    second: frostbite-fang-atlas_63
+  - first:
+      213: -2965925473270157583
+    second: frostbite-fang-atlas_64
+  - first:
+      213: 4140585842575136206
+    second: frostbite-fang-atlas_65
+  - first:
+      213: -4943204275157485037
+    second: frostbite-fang-atlas_66
+  - first:
+      213: -694043455240263165
+    second: frostbite-fang-atlas_67
+  - first:
+      213: -8413245791839521846
+    second: frostbite-fang-atlas_68
+  - first:
+      213: 7363097029985411950
+    second: frostbite-fang-atlas_69
+  - first:
+      213: 9194794770649924154
+    second: frostbite-fang-atlas_70
+  - first:
+      213: 4895218021260480074
+    second: frostbite-fang-atlas_71
+  - first:
+      213: 2570251512156366533
+    second: frostbite-fang-atlas_72
+  - first:
+      213: -5248704169178865159
+    second: frostbite-fang-atlas_73
+  - first:
+      213: -8804412301241118739
+    second: frostbite-fang-atlas_74
+  - first:
+      213: 4228698851562626273
+    second: frostbite-fang-atlas_75
+  - first:
+      213: -7186543219017460030
+    second: frostbite-fang-atlas_76
+  - first:
+      213: 7759816705139554380
+    second: frostbite-fang-atlas_77
+  - first:
+      213: -63616185360860311
+    second: frostbite-fang-atlas_78
+  - first:
+      213: -1683105687057611722
+    second: frostbite-fang-atlas_79
+  - first:
+      213: 7570693165963621206
+    second: frostbite-fang-atlas_80
+  - first:
+      213: 555769458783889267
+    second: frostbite-fang-atlas_81
+  - first:
+      213: 7959329095698729793
+    second: frostbite-fang-atlas_82
+  - first:
+      213: -733757741731786414
+    second: frostbite-fang-atlas_83
+  - first:
+      213: -719704446293184695
+    second: frostbite-fang-atlas_84
+  - first:
+      213: 968787978347052327
+    second: frostbite-fang-atlas_85
+  - first:
+      213: 3017048351683629883
+    second: frostbite-fang-atlas_86
+  - first:
+      213: -8345850073241138148
+    second: frostbite-fang-atlas_87
+  - first:
+      213: 5671216611730876105
+    second: frostbite-fang-atlas_88
+  - first:
+      213: -2848444384688964598
+    second: frostbite-fang-atlas_89
+  - first:
+      213: 730187954383308648
+    second: frostbite-fang-atlas_90
+  - first:
+      213: 1090410339421014769
+    second: frostbite-fang-atlas_91
+  - first:
+      213: 4413632369925307033
+    second: frostbite-fang-atlas_92
+  - first:
+      213: -4461649161629826114
+    second: frostbite-fang-atlas_93
+  - first:
+      213: -7589073847355697113
+    second: frostbite-fang-atlas_94
+  - first:
+      213: -1887454168164358756
+    second: frostbite-fang-atlas_95
+  - first:
+      213: -6572317807448251839
+    second: frostbite-fang-atlas_96
+  - first:
+      213: 1357299352433403623
+    second: frostbite-fang-atlas_97
+  - first:
+      213: -4159161278666523707
+    second: frostbite-fang-atlas_98
+  - first:
+      213: -2598695328641068691
+    second: frostbite-fang-atlas_99
+  - first:
+      213: 6490632516269068476
+    second: frostbite-fang-atlas_100
+  - first:
+      213: -4203523509109246787
+    second: frostbite-fang-atlas_101
+  - first:
+      213: 5302652468007545815
+    second: frostbite-fang-atlas_102
+  - first:
+      213: 8212863284097257258
+    second: frostbite-fang-atlas_103
+  - first:
+      213: -2975265303248226018
+    second: frostbite-fang-atlas_104
+  - first:
+      213: 5436916945412286359
+    second: frostbite-fang-atlas_105
+  - first:
+      213: -6336645677125768940
+    second: frostbite-fang-atlas_106
+  - first:
+      213: -6848433832331715066
+    second: frostbite-fang-atlas_107
+  - first:
+      213: -4247195353424359291
+    second: frostbite-fang-atlas_108
+  - first:
+      213: 4302191205743361845
+    second: frostbite-fang-atlas_109
+  - first:
+      213: -4492163642493966657
+    second: frostbite-fang-atlas_110
+  - first:
+      213: 924880914457192297
+    second: frostbite-fang-atlas_111
+  - first:
+      213: 6074252195558153220
+    second: frostbite-fang-atlas_112
+  - first:
+      213: -4346825417221506772
+    second: frostbite-fang-atlas_113
+  - first:
+      213: -7962280358074082847
+    second: frostbite-fang-atlas_114
+  - first:
+      213: 3183174373441536097
+    second: frostbite-fang-atlas_115
+  - first:
+      213: 4620774028112218562
+    second: frostbite-fang-atlas_116
+  - first:
+      213: -4583808540723990140
+    second: frostbite-fang-atlas_117
+  - first:
+      213: -8275817942471910949
+    second: frostbite-fang-atlas_118
+  - first:
+      213: -4659636988002463610
+    second: frostbite-fang-atlas_119
+  - first:
+      213: 6971462359337119349
+    second: frostbite-fang-atlas_120
+  - first:
+      213: 3029160154766220635
+    second: frostbite-fang-atlas_121
+  - first:
+      213: -7318455211952092858
+    second: frostbite-fang-atlas_122
+  - first:
+      213: -5873844670724384926
+    second: frostbite-fang-atlas_123
+  - first:
+      213: 7025169717381951100
+    second: frostbite-fang-atlas_124
+  - first:
+      213: -3999759673975223561
+    second: frostbite-fang-atlas_125
+  - first:
+      213: 7359192809848396265
+    second: frostbite-fang-atlas_126
+  - first:
+      213: 8453663155578763613
+    second: frostbite-fang-atlas_127
+  - first:
+      213: 4607625963040108828
+    second: frostbite-fang-atlas_128
+  - first:
+      213: 3164314107368595866
+    second: frostbite-fang-atlas_129
+  - first:
+      213: 8390891075309108851
+    second: frostbite-fang-atlas_130
+  - first:
+      213: -8816290078141000812
+    second: frostbite-fang-atlas_131
+  - first:
+      213: -2417814575110034185
+    second: frostbite-fang-atlas_132
+  - first:
+      213: -7994218203757106447
+    second: frostbite-fang-atlas_133
+  - first:
+      213: -4368285055253501123
+    second: frostbite-fang-atlas_134
+  - first:
+      213: 2410983812044312744
+    second: frostbite-fang-atlas_135
+  - first:
+      213: 2073544948705379098
+    second: frostbite-fang-atlas_136
+  - first:
+      213: -5151254542098134743
+    second: frostbite-fang-atlas_137
+  - first:
+      213: -8139909674572065441
+    second: frostbite-fang-atlas_138
+  - first:
+      213: -3173351700928123878
+    second: frostbite-fang-atlas_139
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: frostbite-fang-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0b425da006f2c94fb18d87ca66c0678
+      internalID: -1522380953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4792083be21b36149b8ce7af774aa99b
+      internalID: 403998536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 343cad65238077645a042014b1b54667
+      internalID: 396093823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e266e909345d074d9eb78a0b7e82c27
+      internalID: 2131080854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac651fb43caa2c648ae2bbf733128184
+      internalID: -704732206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c15cdf152988c47acb501b887b634b
+      internalID: 1837615320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d837ddab718e7cc41a83e1e5f45eef24
+      internalID: -1005263724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a7f21b13613a94e834b5153d5282b1
+      internalID: 1169591604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 456aed92dcac3b6418296f86be855b78
+      internalID: 1436477071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a9f62f51416aff40817784e536e096f
+      internalID: -335247679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfcf5dd00b883944b85df75e2f45c5a7
+      internalID: 1338273370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce20ca07932c1fa43bc39400620b41c3
+      internalID: 1101181868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48f2891d9623b554c98589202069e289
+      internalID: 157217379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 544c66ce92678ab45a1974723a3c1b69
+      internalID: 816358890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f2775be668fc34c9ac55d3fe586d29
+      internalID: -1742211863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: frostbite-fang-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac4d5aa5a776eba4e85992b6ac5fb49f
+      internalID: 1979476884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1d31499fd48f6044c827e176fb2c91c7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      frostbite-fang-00: -1522380953
+      frostbite-fang-01: 403998536
+      frostbite-fang-02: 396093823
+      frostbite-fang-03: 2131080854
+      frostbite-fang-04: -704732206
+      frostbite-fang-05: 1837615320
+      frostbite-fang-06: -1005263724
+      frostbite-fang-07: 1169591604
+      frostbite-fang-08: 1436477071
+      frostbite-fang-09: -335247679
+      frostbite-fang-10: 1338273370
+      frostbite-fang-11: 1101181868
+      frostbite-fang-12: 157217379
+      frostbite-fang-13: 816358890
+      frostbite-fang-14: -1742211863
+      frostbite-fang-15: 1979476884
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

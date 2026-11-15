@@ -1,0 +1,808 @@
+fileFormatVersion: 2
+guid: 7f0ee01ccf572ed4b913dc4c90255b1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2971466973009277938
+    second: thought-siphon-atlas_0
+  - first:
+      213: -6890290746843181481
+    second: thought-siphon-atlas_1
+  - first:
+      213: 8120505973424044997
+    second: thought-siphon-atlas_2
+  - first:
+      213: 770491276629645087
+    second: thought-siphon-atlas_3
+  - first:
+      213: 5330285193574207300
+    second: thought-siphon-atlas_4
+  - first:
+      213: 1847200251829998095
+    second: thought-siphon-atlas_5
+  - first:
+      213: 3693810402067772834
+    second: thought-siphon-atlas_6
+  - first:
+      213: -929314476168489800
+    second: thought-siphon-atlas_7
+  - first:
+      213: 852024650540933204
+    second: thought-siphon-atlas_8
+  - first:
+      213: 4647000429724153638
+    second: thought-siphon-atlas_9
+  - first:
+      213: 2083908837681355403
+    second: thought-siphon-atlas_10
+  - first:
+      213: -5199341737128915314
+    second: thought-siphon-atlas_11
+  - first:
+      213: 8287646417216331077
+    second: thought-siphon-atlas_12
+  - first:
+      213: -4459345526605141268
+    second: thought-siphon-atlas_13
+  - first:
+      213: 9210267451162815094
+    second: thought-siphon-atlas_14
+  - first:
+      213: -5021425225059846094
+    second: thought-siphon-atlas_15
+  - first:
+      213: 6412222178932160459
+    second: thought-siphon-atlas_16
+  - first:
+      213: -5470202360993736790
+    second: thought-siphon-atlas_17
+  - first:
+      213: -3422805879754709713
+    second: thought-siphon-atlas_18
+  - first:
+      213: -7044583412466098923
+    second: thought-siphon-atlas_19
+  - first:
+      213: 2969239956409316004
+    second: thought-siphon-atlas_20
+  - first:
+      213: 5074739749497761004
+    second: thought-siphon-atlas_21
+  - first:
+      213: -8504416099318660203
+    second: thought-siphon-atlas_22
+  - first:
+      213: -3449559074009969972
+    second: thought-siphon-atlas_23
+  - first:
+      213: -168952420679666775
+    second: thought-siphon-atlas_24
+  - first:
+      213: -3281588796304207614
+    second: thought-siphon-atlas_25
+  - first:
+      213: -5672217229137031575
+    second: thought-siphon-atlas_26
+  - first:
+      213: 949014177292415469
+    second: thought-siphon-atlas_27
+  - first:
+      213: 3970014775164351404
+    second: thought-siphon-atlas_28
+  - first:
+      213: -8914142235622521681
+    second: thought-siphon-atlas_29
+  - first:
+      213: -7616423425354893459
+    second: thought-siphon-atlas_30
+  - first:
+      213: -3209431616897268881
+    second: thought-siphon-atlas_31
+  - first:
+      213: 3280644513435030086
+    second: thought-siphon-atlas_32
+  - first:
+      213: -7274578147751772975
+    second: thought-siphon-atlas_33
+  - first:
+      213: 5861982826380422401
+    second: thought-siphon-atlas_34
+  - first:
+      213: -3225388175344151789
+    second: thought-siphon-atlas_35
+  - first:
+      213: -608931985846838115
+    second: thought-siphon-atlas_36
+  - first:
+      213: 841429849163521880
+    second: thought-siphon-atlas_37
+  - first:
+      213: -6960257287781433137
+    second: thought-siphon-atlas_38
+  - first:
+      213: -1666087892073231990
+    second: thought-siphon-atlas_39
+  - first:
+      213: 127706799993581032
+    second: thought-siphon-atlas_40
+  - first:
+      213: 678838236468138020
+    second: thought-siphon-atlas_41
+  - first:
+      213: 984334833704418983
+    second: thought-siphon-atlas_42
+  - first:
+      213: 4423002602545616549
+    second: thought-siphon-atlas_43
+  - first:
+      213: 8102639912578211912
+    second: thought-siphon-atlas_44
+  - first:
+      213: -5380172660644371945
+    second: thought-siphon-atlas_45
+  - first:
+      213: 3965603308622830029
+    second: thought-siphon-atlas_46
+  - first:
+      213: 7516163654033841161
+    second: thought-siphon-atlas_47
+  - first:
+      213: -403629395826413015
+    second: thought-siphon-atlas_48
+  - first:
+      213: 1955389062255637367
+    second: thought-siphon-atlas_49
+  - first:
+      213: -2178413470126471767
+    second: thought-siphon-atlas_50
+  - first:
+      213: 7367677032910448423
+    second: thought-siphon-atlas_51
+  - first:
+      213: -4998140626488462415
+    second: thought-siphon-atlas_52
+  - first:
+      213: -7306101622939353267
+    second: thought-siphon-atlas_53
+  - first:
+      213: -4730056222112034589
+    second: thought-siphon-atlas_54
+  - first:
+      213: -4938789752196873910
+    second: thought-siphon-atlas_55
+  - first:
+      213: -719616061625171231
+    second: thought-siphon-atlas_56
+  - first:
+      213: 3738824382378120988
+    second: thought-siphon-atlas_57
+  - first:
+      213: 3632040329885599171
+    second: thought-siphon-atlas_58
+  - first:
+      213: -4952754490781354640
+    second: thought-siphon-atlas_59
+  - first:
+      213: -1020969208942628500
+    second: thought-siphon-atlas_60
+  - first:
+      213: 7650401683998796171
+    second: thought-siphon-atlas_61
+  - first:
+      213: 4575363522987003619
+    second: thought-siphon-atlas_62
+  - first:
+      213: 1983000188296668769
+    second: thought-siphon-atlas_63
+  - first:
+      213: 4535907416575202688
+    second: thought-siphon-atlas_64
+  - first:
+      213: 7203811679318396320
+    second: thought-siphon-atlas_65
+  - first:
+      213: -2910700631717247877
+    second: thought-siphon-atlas_66
+  - first:
+      213: 7606140127337341089
+    second: thought-siphon-atlas_67
+  - first:
+      213: 4920120821556182603
+    second: thought-siphon-atlas_68
+  - first:
+      213: 3823736027712061208
+    second: thought-siphon-atlas_69
+  - first:
+      213: 6523930008818184143
+    second: thought-siphon-atlas_70
+  - first:
+      213: 4186495811189809121
+    second: thought-siphon-atlas_71
+  - first:
+      213: 7204942383449971045
+    second: thought-siphon-atlas_72
+  - first:
+      213: 3412796323192197230
+    second: thought-siphon-atlas_73
+  - first:
+      213: -8315446419618647041
+    second: thought-siphon-atlas_74
+  - first:
+      213: -841411570117550839
+    second: thought-siphon-atlas_75
+  - first:
+      213: -8724525005939149930
+    second: thought-siphon-atlas_76
+  - first:
+      213: -2778455060496964268
+    second: thought-siphon-atlas_77
+  - first:
+      213: -6233114795046025216
+    second: thought-siphon-atlas_78
+  - first:
+      213: 5342223473669542244
+    second: thought-siphon-atlas_79
+  - first:
+      213: 8837546374059157213
+    second: thought-siphon-atlas_80
+  - first:
+      213: 5513284561925998343
+    second: thought-siphon-atlas_81
+  - first:
+      213: -2174893093057599828
+    second: thought-siphon-atlas_82
+  - first:
+      213: -8797088819643092487
+    second: thought-siphon-atlas_83
+  - first:
+      213: -2315128179850945024
+    second: thought-siphon-atlas_84
+  - first:
+      213: -6108006424959829332
+    second: thought-siphon-atlas_85
+  - first:
+      213: 9196356545429453963
+    second: thought-siphon-atlas_86
+  - first:
+      213: -545257492514201681
+    second: thought-siphon-atlas_87
+  - first:
+      213: -2437546246893992175
+    second: thought-siphon-atlas_88
+  - first:
+      213: -4002306609227206398
+    second: thought-siphon-atlas_89
+  - first:
+      213: -1943169328087263815
+    second: thought-siphon-atlas_90
+  - first:
+      213: 8365400821611094824
+    second: thought-siphon-atlas_91
+  - first:
+      213: 5797420663203503942
+    second: thought-siphon-atlas_92
+  - first:
+      213: 6352640057528249662
+    second: thought-siphon-atlas_93
+  - first:
+      213: 2936208667460217726
+    second: thought-siphon-atlas_94
+  - first:
+      213: -1451463046672286964
+    second: thought-siphon-atlas_95
+  - first:
+      213: -5134987646770032906
+    second: thought-siphon-atlas_96
+  - first:
+      213: 4841392910437650407
+    second: thought-siphon-atlas_97
+  - first:
+      213: -3796556567054412836
+    second: thought-siphon-atlas_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thought-siphon-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fc7cf328130bbd4eb67adef47194a1f
+      internalID: -1976761774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48ad262fab4a514688397d40323ae2c
+      internalID: 1786808855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9855067ac42af504c9026f4ffd689040
+      internalID: -681345030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95d40346e6a404140a616f06eabf7a75
+      internalID: -1370907347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66091fdaca08d3e429098d4daf26fbd8
+      internalID: -1015124590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d069787d237a864c93e651a38448a88
+      internalID: 545632204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32938f459c17be4893ae13f6d4d65e9
+      internalID: -494342801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18becbafc7f983248aea001208cb0074
+      internalID: 437817489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80b6a62cf9ea42049b5374f0001f71e5
+      internalID: -667204598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45e57b1e7fa25734296563cea4375511
+      internalID: -136282229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e990b35019b1b3449a1cda13bf70405b
+      internalID: -731385759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 993e38d9c6506f7468e908ce8917a305
+      internalID: 1813538543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d734aa0b4eafc4049acdc89e1059bc67
+      internalID: 1917066097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75d6f9679c0ea084aa980c186bb6685d
+      internalID: -780389018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00786fef6e1444740a9970a702f66350
+      internalID: 516790166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thought-siphon-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdae99429fd0fe343b1468424baba1a9
+      internalID: 1974437069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aeb47ec6f254f284d9e11d8e5bbd1ee9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thought-siphon-00: -1976761774
+      thought-siphon-01: 1786808855
+      thought-siphon-02: -681345030
+      thought-siphon-03: -1370907347
+      thought-siphon-04: -1015124590
+      thought-siphon-05: 545632204
+      thought-siphon-06: -494342801
+      thought-siphon-07: 437817489
+      thought-siphon-08: -667204598
+      thought-siphon-09: -136282229
+      thought-siphon-10: -731385759
+      thought-siphon-11: 1813538543
+      thought-siphon-12: 1917066097
+      thought-siphon-13: -780389018
+      thought-siphon-14: 516790166
+      thought-siphon-15: 1974437069
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,700 @@
+fileFormatVersion: 2
+guid: 19b56edb76d699942be4698c311eb9a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6759067780355939601
+    second: blinding-glare-atlas_0
+  - first:
+      213: 2831040685310798601
+    second: blinding-glare-atlas_1
+  - first:
+      213: -6877191607350807996
+    second: blinding-glare-atlas_2
+  - first:
+      213: 6671551765331937433
+    second: blinding-glare-atlas_3
+  - first:
+      213: -8520654848621606178
+    second: blinding-glare-atlas_4
+  - first:
+      213: -7890850546093431819
+    second: blinding-glare-atlas_5
+  - first:
+      213: -6848202303575997319
+    second: blinding-glare-atlas_6
+  - first:
+      213: -2233221653237037603
+    second: blinding-glare-atlas_7
+  - first:
+      213: -4296303459915476059
+    second: blinding-glare-atlas_8
+  - first:
+      213: 8238019125312998744
+    second: blinding-glare-atlas_9
+  - first:
+      213: 3861421555799641872
+    second: blinding-glare-atlas_10
+  - first:
+      213: -6625263408512355592
+    second: blinding-glare-atlas_11
+  - first:
+      213: 2752884468358613679
+    second: blinding-glare-atlas_12
+  - first:
+      213: -8709049431932694621
+    second: blinding-glare-atlas_13
+  - first:
+      213: -8214179144900961482
+    second: blinding-glare-atlas_14
+  - first:
+      213: -2971844698705179396
+    second: blinding-glare-atlas_15
+  - first:
+      213: 1756899667054930290
+    second: blinding-glare-atlas_16
+  - first:
+      213: 4448627832636246053
+    second: blinding-glare-atlas_17
+  - first:
+      213: -3886193370528746200
+    second: blinding-glare-atlas_18
+  - first:
+      213: 9193888750096418403
+    second: blinding-glare-atlas_19
+  - first:
+      213: -4606147972071330799
+    second: blinding-glare-atlas_20
+  - first:
+      213: -8473964352589962215
+    second: blinding-glare-atlas_21
+  - first:
+      213: 8481084956952912797
+    second: blinding-glare-atlas_22
+  - first:
+      213: 5752954239679067266
+    second: blinding-glare-atlas_23
+  - first:
+      213: -772015121784140716
+    second: blinding-glare-atlas_24
+  - first:
+      213: -4783761543341288330
+    second: blinding-glare-atlas_25
+  - first:
+      213: 7421874677788653011
+    second: blinding-glare-atlas_26
+  - first:
+      213: -9079794854528189438
+    second: blinding-glare-atlas_27
+  - first:
+      213: -8502726877232329190
+    second: blinding-glare-atlas_28
+  - first:
+      213: -6121294053221460556
+    second: blinding-glare-atlas_29
+  - first:
+      213: -3609872803403341543
+    second: blinding-glare-atlas_30
+  - first:
+      213: 7059580574178215293
+    second: blinding-glare-atlas_31
+  - first:
+      213: -4377342796271065642
+    second: blinding-glare-atlas_32
+  - first:
+      213: 20121043093734051
+    second: blinding-glare-atlas_33
+  - first:
+      213: 5402573139072820539
+    second: blinding-glare-atlas_34
+  - first:
+      213: 81822150462026165
+    second: blinding-glare-atlas_35
+  - first:
+      213: -6317706096164895674
+    second: blinding-glare-atlas_36
+  - first:
+      213: 7463879709550889555
+    second: blinding-glare-atlas_37
+  - first:
+      213: -6951753898022265156
+    second: blinding-glare-atlas_38
+  - first:
+      213: -5211845976306065915
+    second: blinding-glare-atlas_39
+  - first:
+      213: -5148121055991945080
+    second: blinding-glare-atlas_40
+  - first:
+      213: -4871871513145575717
+    second: blinding-glare-atlas_41
+  - first:
+      213: -8184811091671345570
+    second: blinding-glare-atlas_42
+  - first:
+      213: -1032594171302938727
+    second: blinding-glare-atlas_43
+  - first:
+      213: 9203620864167428225
+    second: blinding-glare-atlas_44
+  - first:
+      213: 4858505746418494362
+    second: blinding-glare-atlas_45
+  - first:
+      213: -8886361092061009750
+    second: blinding-glare-atlas_46
+  - first:
+      213: 4537226910288348853
+    second: blinding-glare-atlas_47
+  - first:
+      213: 6168977184782446059
+    second: blinding-glare-atlas_48
+  - first:
+      213: 1903589737537122547
+    second: blinding-glare-atlas_49
+  - first:
+      213: 3370363471748185179
+    second: blinding-glare-atlas_50
+  - first:
+      213: 2621530869265173259
+    second: blinding-glare-atlas_51
+  - first:
+      213: -6251653798455374244
+    second: blinding-glare-atlas_52
+  - first:
+      213: -4505009976241851346
+    second: blinding-glare-atlas_53
+  - first:
+      213: -2414041251118649923
+    second: blinding-glare-atlas_54
+  - first:
+      213: -3997035943349483968
+    second: blinding-glare-atlas_55
+  - first:
+      213: 8698159027889752399
+    second: blinding-glare-atlas_56
+  - first:
+      213: 6671041670323560065
+    second: blinding-glare-atlas_57
+  - first:
+      213: 2154538839038351125
+    second: blinding-glare-atlas_58
+  - first:
+      213: 4903831771979465088
+    second: blinding-glare-atlas_59
+  - first:
+      213: -6607559097092249849
+    second: blinding-glare-atlas_60
+  - first:
+      213: -8611034856419553736
+    second: blinding-glare-atlas_61
+  - first:
+      213: -1081086393933708040
+    second: blinding-glare-atlas_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: blinding-glare-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e971d9579ed35b408e052ae23473663
+      internalID: 309448852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4632408a376eec48be957cec075d4dc
+      internalID: 1567828888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 168a51eb51038da4d9a0ac4e310d153d
+      internalID: 1541206098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25df283bd087bd04cbef777ea2bebf78
+      internalID: 816154033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da20b0a316f977342bb19fb786cdf7a9
+      internalID: -1360649190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 819bef34ac7a5354f98d12a8a1989f46
+      internalID: -1641346229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 892a5094b1338a7448afa03332e049e4
+      internalID: -610940476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e546d73f2616ce04585739e4a4a03bea
+      internalID: -601713321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d242770324f828944b40d49d356ecd2e
+      internalID: 1983020588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6ff3533f0b04b6408f08c34fdfcbb52
+      internalID: -412421719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7894661509cdd3d4499d433b2e92942f
+      internalID: -1137264643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd7cb2808c2c73c4c9a7521ecd178e40
+      internalID: -1816227525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c459a7917f66dd4fb95c6584b1af372
+      internalID: -1632718510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54cb278d10b48bf41a290639b0455ecf
+      internalID: 1851141030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61c013e4b161baa48a42d34eef15aae3
+      internalID: -100630485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blinding-glare-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65b0bd01059b5a94dab62bc10558f9df
+      internalID: 1605590927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cf5ffbb96319b4041b65208d093fd82d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      blinding-glare-00: 309448852
+      blinding-glare-01: 1567828888
+      blinding-glare-02: 1541206098
+      blinding-glare-03: 816154033
+      blinding-glare-04: -1360649190
+      blinding-glare-05: -1641346229
+      blinding-glare-06: -610940476
+      blinding-glare-07: -601713321
+      blinding-glare-08: 1983020588
+      blinding-glare-09: -412421719
+      blinding-glare-10: -1137264643
+      blinding-glare-11: -1816227525
+      blinding-glare-12: -1632718510
+      blinding-glare-13: 1851141030
+      blinding-glare-14: -100630485
+      blinding-glare-15: 1605590927
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,15 @@
+{
+  "skill": "Glacial Bastion",
+  "production_id": "ice-glacial-bastion",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "02eade5fcc811e8e5758b18376397fcb7482da8ec7a293de62f797c932a91bd3"
+    },
+    "rune-source.png": {
+      "sha256": "90e35e5d97cb0bcf60864ed89e66b98a86707a639c9ab1eece3bd581fd27b8c8"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py ice-glacial-bastion"
+}

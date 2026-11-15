@@ -25,6 +25,10 @@ MonoBehaviour:
   - ice-glacier-needle
   - ice-whiteout-basin
   - ice-hailstep-volley
+  - ice-rimeshard-volley
+  - ice-frostbite-fang
+  - ice-crystal-poise
+  - ice-glacial-bastion
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -35,10 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - light-sunpierce-ray
-  - water-tidal-hammerfin
-  - air-swiftwing-rush
   Front: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   Back: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   EvolutionFront:

@@ -1,0 +1,15 @@
+{
+  "skill": "Prism Mind Ward",
+  "production_id": "psychic-prism-mind-ward",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "54435a43eca3ce5d9065c589cff294debb7c9d8dce4dd4ebef08ebb8e4f93428"
+    },
+    "rune-source.png": {
+      "sha256": "8a99bf6eef220868ee496f8eb43bcdd3e86fe14c09276233f55f1f3424bb5c09"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py psychic-prism-mind-ward"
+}

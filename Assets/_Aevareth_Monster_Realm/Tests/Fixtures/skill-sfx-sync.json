@@ -4536,6 +4536,2091 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-bramblequake-stomp",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-bramblequake-stomp-charge.wav",
+     "beats": [
+      {
+       "name": "Bramble roots coil begins",
+       "normalized": 0.03,
+       "seconds": 0.069
+      },
+      {
+       "name": "Bramble roots coil peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4657
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-bramblequake-stomp-release.wav",
+     "beats": [
+      {
+       "name": "Heavy double bound",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-bramblequake-stomp-impact.wav",
+     "beats": [
+      {
+       "name": "Foreleg slam and root burst",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-bramblequake-stomp-block.wav",
+     "beats": [
+      {
+       "name": "shield catches bramblequake stomp",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-bramblequake-stomp-recovery.wav",
+     "beats": [
+      {
+       "name": "Roots sink back",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "air-zephyr-shell",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-charge.wav",
+     "beats": [
+      {
+       "name": "Leaves swirl inward begins",
+       "normalized": 0.12,
+       "seconds": 0.192
+      },
+      {
+       "name": "Leaves swirl inward peaks",
+       "normalized": 0.33,
+       "seconds": 0.528
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-release.wav",
+     "beats": [
+      {
+       "name": "Breeze ribbons coil",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-impact.wav",
+     "beats": [
+      {
+       "name": "Nautilus shell loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-block.wav",
+     "beats": [
+      {
+       "name": "shield catches zephyr shell",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-recovery.wav",
+     "beats": [
+      {
+       "name": "Nautilus shell loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-status-hit.wav",
+     "beats": [
+      {
+       "name": "Shell unspools reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-zephyr-shell-status-exit.wav",
+     "beats": [
+      {
+       "name": "Shell unspools fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "electric-capacitor-hum",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-charge.wav",
+     "beats": [
+      {
+       "name": "Grounding hum begins",
+       "normalized": 0.12,
+       "seconds": 0.216
+      },
+      {
+       "name": "Grounding hum peaks",
+       "normalized": 0.33,
+       "seconds": 0.594
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-release.wav",
+     "beats": [
+      {
+       "name": "Coil rings lock",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-impact.wav",
+     "beats": [
+      {
+       "name": "Spine arc loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-block.wav",
+     "beats": [
+      {
+       "name": "shield catches capacitor hum",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-recovery.wav",
+     "beats": [
+      {
+       "name": "Spine arc loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-status-hit.wav",
+     "beats": [
+      {
+       "name": "Arcs ground out reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-capacitor-hum-status-exit.wav",
+     "beats": [
+      {
+       "name": "Arcs ground out fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "electric-faraday-lattice",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-charge.wav",
+     "beats": [
+      {
+       "name": "Pylons spark begins",
+       "normalized": 0.12,
+       "seconds": 0.192
+      },
+      {
+       "name": "Pylons spark peaks",
+       "normalized": 0.33,
+       "seconds": 0.528
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-release.wav",
+     "beats": [
+      {
+       "name": "Lattice snaps together",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-impact.wav",
+     "beats": [
+      {
+       "name": "Lattice current loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-block.wav",
+     "beats": [
+      {
+       "name": "shield catches faraday lattice",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-recovery.wav",
+     "beats": [
+      {
+       "name": "Lattice current loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-status-hit.wav",
+     "beats": [
+      {
+       "name": "Bars go dark reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-faraday-lattice-status-exit.wav",
+     "beats": [
+      {
+       "name": "Bars go dark fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "fire-smoke-screen-hex",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-charge.wav",
+     "beats": [
+      {
+       "name": "Ember-lit puff begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Ember-lit puff peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-release.wav",
+     "beats": [
+      {
+       "name": "Smoke ring rolls",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-impact.wav",
+     "beats": [
+      {
+       "name": "Smoke cuff loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-block.wav",
+     "beats": [
+      {
+       "name": "shield catches smoke screen hex",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-recovery.wav",
+     "beats": [
+      {
+       "name": "Soot drifts away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-status-hit.wav",
+     "beats": [
+      {
+       "name": "Soot drifts away reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-smoke-screen-hex-status-exit.wav",
+     "beats": [
+      {
+       "name": "Soot drifts away fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "fire-ember-mantle",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-charge.wav",
+     "beats": [
+      {
+       "name": "Sparks drift up begins",
+       "normalized": 0.12,
+       "seconds": 0.192
+      },
+      {
+       "name": "Sparks drift up peaks",
+       "normalized": 0.33,
+       "seconds": 0.528
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-release.wav",
+     "beats": [
+      {
+       "name": "Ember cape sweeps",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-impact.wav",
+     "beats": [
+      {
+       "name": "Ember mantle loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-block.wav",
+     "beats": [
+      {
+       "name": "shield catches ember mantle",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-recovery.wav",
+     "beats": [
+      {
+       "name": "Ember mantle loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-status-hit.wav",
+     "beats": [
+      {
+       "name": "Embers dim to ash reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-ember-mantle-status-exit.wav",
+     "beats": [
+      {
+       "name": "Embers dim to ash fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-rimeshard-volley",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-rimeshard-volley-charge.wav",
+     "beats": [
+      {
+       "name": "Crystal lattice forms begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Crystal lattice forms peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-rimeshard-volley-release.wav",
+     "beats": [
+      {
+       "name": "Three shard volley",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-rimeshard-volley-impact.wav",
+     "beats": [
+      {
+       "name": "Frosted shard impacts",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "Frosted shard impacts hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "Frosted shard impacts hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-rimeshard-volley-block.wav",
+     "beats": [
+      {
+       "name": "shield catches rimeshard volley",
+       "normalized": 0.6,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches rimeshard volley hit 2",
+       "normalized": 0.64,
+       "seconds": 0.157
+      },
+      {
+       "name": "shield catches rimeshard volley hit 3",
+       "normalized": 0.68,
+       "seconds": 0.249
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-rimeshard-volley-recovery.wav",
+     "beats": [
+      {
+       "name": "Lattice shatters away",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-frostbite-fang",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-frostbite-fang-charge.wav",
+     "beats": [
+      {
+       "name": "Jaw frosts over begins",
+       "normalized": 0.03,
+       "seconds": 0.057
+      },
+      {
+       "name": "Jaw frosts over peaks",
+       "normalized": 0.2025,
+       "seconds": 0.3848
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-frostbite-fang-release.wav",
+     "beats": [
+      {
+       "name": "Frost footprint lunge",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-frostbite-fang-impact.wav",
+     "beats": [
+      {
+       "name": "Bite and frost bloom",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-frostbite-fang-block.wav",
+     "beats": [
+      {
+       "name": "shield catches frostbite fang",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-frostbite-fang-recovery.wav",
+     "beats": [
+      {
+       "name": "Frost bloom melts",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-crystal-poise",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-charge.wav",
+     "beats": [
+      {
+       "name": "Stillness breath begins",
+       "normalized": 0.12,
+       "seconds": 0.216
+      },
+      {
+       "name": "Stillness breath peaks",
+       "normalized": 0.33,
+       "seconds": 0.594
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-release.wav",
+     "beats": [
+      {
+       "name": "Spine facets rise",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-impact.wav",
+     "beats": [
+      {
+       "name": "Facet star loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-block.wav",
+     "beats": [
+      {
+       "name": "shield catches crystal poise",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-recovery.wav",
+     "beats": [
+      {
+       "name": "Facet star loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-status-hit.wav",
+     "beats": [
+      {
+       "name": "Facets sink away reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-crystal-poise-status-exit.wav",
+     "beats": [
+      {
+       "name": "Facets sink away fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "ice-glacial-bastion",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-charge.wav",
+     "beats": [
+      {
+       "name": "Frost half ring begins",
+       "normalized": 0.12,
+       "seconds": 0.204
+      },
+      {
+       "name": "Frost half ring peaks",
+       "normalized": 0.33,
+       "seconds": 0.561
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-release.wav",
+     "beats": [
+      {
+       "name": "Ice slabs rise",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-impact.wav",
+     "beats": [
+      {
+       "name": "Bastion slab loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-block.wav",
+     "beats": [
+      {
+       "name": "shield catches glacial bastion",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-recovery.wav",
+     "beats": [
+      {
+       "name": "Bastion slab loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-status-hit.wav",
+     "beats": [
+      {
+       "name": "Slabs shatter to snow reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-status-exit.wav",
+     "beats": [
+      {
+       "name": "Slabs shatter to snow fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "water-brine-veil",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-charge.wav",
+     "beats": [
+      {
+       "name": "Salt spray gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.04
+      },
+      {
+       "name": "Salt spray gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.46
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-release.wav",
+     "beats": [
+      {
+       "name": "Brine curtain rises",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-impact.wav",
+     "beats": [
+      {
+       "name": "Brine drench",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-block.wav",
+     "beats": [
+      {
+       "name": "shield catches brine veil",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-recovery.wav",
+     "beats": [
+      {
+       "name": "Spray mist settles",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-status-hit.wav",
+     "beats": [
+      {
+       "name": "Spray mist settles reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-status-exit.wav",
+     "beats": [
+      {
+       "name": "Spray mist settles fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "water-waterlogged-drag",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-charge.wav",
+     "beats": [
+      {
+       "name": "Heavy swell gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Heavy swell gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-release.wav",
+     "beats": [
+      {
+       "name": "Water sheet pours",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-impact.wav",
+     "beats": [
+      {
+       "name": "Dripping weight loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-block.wav",
+     "beats": [
+      {
+       "name": "shield catches waterlogged drag",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-recovery.wav",
+     "beats": [
+      {
+       "name": "Puddle shrinks",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-status-hit.wav",
+     "beats": [
+      {
+       "name": "Puddle shrinks reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-waterlogged-drag-status-exit.wav",
+     "beats": [
+      {
+       "name": "Puddle shrinks fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "water-mirrorpool-shield",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-charge.wav",
+     "beats": [
+      {
+       "name": "Ground ripples begins",
+       "normalized": 0.12,
+       "seconds": 0.204
+      },
+      {
+       "name": "Ground ripples peaks",
+       "normalized": 0.33,
+       "seconds": 0.561
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-release.wav",
+     "beats": [
+      {
+       "name": "Mirror disc rises",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-impact.wav",
+     "beats": [
+      {
+       "name": "Mirror disc loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-block.wav",
+     "beats": [
+      {
+       "name": "shield catches mirrorpool shield",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-recovery.wav",
+     "beats": [
+      {
+       "name": "Mirror disc loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-status-hit.wav",
+     "beats": [
+      {
+       "name": "Disc drops as splash reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-mirrorpool-shield-status-exit.wav",
+     "beats": [
+      {
+       "name": "Disc drops as splash fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dark-hexfang-bite",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-hexfang-bite-charge.wav",
+     "beats": [
+      {
+       "name": "Melts into shadow begins",
+       "normalized": 0.03,
+       "seconds": 0.063
+      },
+      {
+       "name": "Melts into shadow peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4252
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-hexfang-bite-release.wav",
+     "beats": [
+      {
+       "name": "Shadow flank slide",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-hexfang-bite-impact.wav",
+     "beats": [
+      {
+       "name": "Hexfang bite and curse mark",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-hexfang-bite-block.wav",
+     "beats": [
+      {
+       "name": "shield catches hexfang bite",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-hexfang-bite-recovery.wav",
+     "beats": [
+      {
+       "name": "Shadow re-forms home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dark-nightfall-pact",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-charge.wav",
+     "beats": [
+      {
+       "name": "Light dims begins",
+       "normalized": 0.12,
+       "seconds": 0.216
+      },
+      {
+       "name": "Light dims peaks",
+       "normalized": 0.33,
+       "seconds": 0.594
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-release.wav",
+     "beats": [
+      {
+       "name": "Sigils orbit and sink",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-impact.wav",
+     "beats": [
+      {
+       "name": "Crescent shimmer loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-block.wav",
+     "beats": [
+      {
+       "name": "shield catches nightfall pact",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-recovery.wav",
+     "beats": [
+      {
+       "name": "Crescent shimmer loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-status-hit.wav",
+     "beats": [
+      {
+       "name": "Eyes cool reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-nightfall-pact-status-exit.wav",
+     "beats": [
+      {
+       "name": "Eyes cool fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dark-umbral-veil",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-charge.wav",
+     "beats": [
+      {
+       "name": "Shadow lifts begins",
+       "normalized": 0.12,
+       "seconds": 0.204
+      },
+      {
+       "name": "Shadow lifts peaks",
+       "normalized": 0.33,
+       "seconds": 0.561
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-release.wav",
+     "beats": [
+      {
+       "name": "Veil folds around",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-impact.wav",
+     "beats": [
+      {
+       "name": "Tendril veil loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-block.wav",
+     "beats": [
+      {
+       "name": "shield catches umbral veil",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-recovery.wav",
+     "beats": [
+      {
+       "name": "Tendril veil loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-status-hit.wav",
+     "beats": [
+      {
+       "name": "Veil unravels reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-umbral-veil-status-exit.wav",
+     "beats": [
+      {
+       "name": "Veil unravels fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "light-dawnward-purge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-charge.wav",
+     "beats": [
+      {
+       "name": "Dawn ring rises begins",
+       "normalized": 0.12,
+       "seconds": 0.24
+      },
+      {
+       "name": "Dawn ring rises peaks",
+       "normalized": 0.33,
+       "seconds": 0.66
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-release.wav",
+     "beats": [
+      {
+       "name": "Curses burn away",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-impact.wav",
+     "beats": [
+      {
+       "name": "Dawnward glow loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-block.wav",
+     "beats": [
+      {
+       "name": "shield catches dawnward purge",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-recovery.wav",
+     "beats": [
+      {
+       "name": "Dawnward glow loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-status-hit.wav",
+     "beats": [
+      {
+       "name": "Dawn glow fades reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-dawnward-purge-status-exit.wav",
+     "beats": [
+      {
+       "name": "Dawn glow fades fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "light-blinding-glare",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-charge.wav",
+     "beats": [
+      {
+       "name": "Bright point forms begins",
+       "normalized": 0.02,
+       "seconds": 0.034
+      },
+      {
+       "name": "Bright point forms peaks",
+       "normalized": 0.23,
+       "seconds": 0.391
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-release.wav",
+     "beats": [
+      {
+       "name": "Controlled glare",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-impact.wav",
+     "beats": [
+      {
+       "name": "Afterglow halo loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-block.wav",
+     "beats": [
+      {
+       "name": "shield catches blinding glare",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-recovery.wav",
+     "beats": [
+      {
+       "name": "Motes drift out",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-status-hit.wav",
+     "beats": [
+      {
+       "name": "Motes drift out reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-blinding-glare-status-exit.wav",
+     "beats": [
+      {
+       "name": "Motes drift out fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "light-sanctum-aegis",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-charge.wav",
+     "beats": [
+      {
+       "name": "Light petals fall begins",
+       "normalized": 0.12,
+       "seconds": 0.216
+      },
+      {
+       "name": "Light petals fall peaks",
+       "normalized": 0.33,
+       "seconds": 0.594
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-release.wav",
+     "beats": [
+      {
+       "name": "Glyph dome closes",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-impact.wav",
+     "beats": [
+      {
+       "name": "Sanctum ring loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-block.wav",
+     "beats": [
+      {
+       "name": "shield catches sanctum aegis",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-recovery.wav",
+     "beats": [
+      {
+       "name": "Sanctum ring loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-status-hit.wav",
+     "beats": [
+      {
+       "name": "Dome opens as petals reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/light-sanctum-aegis-status-exit.wav",
+     "beats": [
+      {
+       "name": "Dome opens as petals fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "poison-toxin-gland-surge",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-charge.wav",
+     "beats": [
+      {
+       "name": "Flanks twitch begins",
+       "normalized": 0.12,
+       "seconds": 0.216
+      },
+      {
+       "name": "Flanks twitch peaks",
+       "normalized": 0.33,
+       "seconds": 0.594
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-release.wav",
+     "beats": [
+      {
+       "name": "Glands swell",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-impact.wav",
+     "beats": [
+      {
+       "name": "Gland pulse loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-block.wav",
+     "beats": [
+      {
+       "name": "shield catches toxin gland surge",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-recovery.wav",
+     "beats": [
+      {
+       "name": "Gland pulse loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-status-hit.wav",
+     "beats": [
+      {
+       "name": "Glands shrink reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-toxin-gland-surge-status-exit.wav",
+     "beats": [
+      {
+       "name": "Glands shrink fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "poison-thornshell-ward",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-charge.wav",
+     "beats": [
+      {
+       "name": "Thorns sprout begins",
+       "normalized": 0.12,
+       "seconds": 0.204
+      },
+      {
+       "name": "Thorns sprout peaks",
+       "normalized": 0.33,
+       "seconds": 0.561
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-release.wav",
+     "beats": [
+      {
+       "name": "Thorn cone closes",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-impact.wav",
+     "beats": [
+      {
+       "name": "Thornshell loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-block.wav",
+     "beats": [
+      {
+       "name": "shield catches thornshell ward",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-recovery.wav",
+     "beats": [
+      {
+       "name": "Thornshell loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-status-hit.wav",
+     "beats": [
+      {
+       "name": "Thorns wither reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-thornshell-ward-status-exit.wav",
+     "beats": [
+      {
+       "name": "Thorns wither fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "psychic-psyshard-sigil",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-psyshard-sigil-charge.wav",
+     "beats": [
+      {
+       "name": "Psyshards orbit begins",
+       "normalized": 0.02,
+       "seconds": 0.044
+      },
+      {
+       "name": "Psyshards orbit peaks",
+       "normalized": 0.23,
+       "seconds": 0.506
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-psyshard-sigil-release.wav",
+     "beats": [
+      {
+       "name": "Shards lance together",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-psyshard-sigil-impact.wav",
+     "beats": [
+      {
+       "name": "Sigil brands target",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-psyshard-sigil-block.wav",
+     "beats": [
+      {
+       "name": "shield catches psyshard sigil",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-psyshard-sigil-recovery.wav",
+     "beats": [
+      {
+       "name": "Sigil shimmer fades",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "psychic-thought-siphon",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-charge.wav",
+     "beats": [
+      {
+       "name": "Palm lifts begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Palm lifts peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-release.wav",
+     "beats": [
+      {
+       "name": "Thought thread drawn",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-impact.wav",
+     "beats": [
+      {
+       "name": "Broken thread loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-block.wav",
+     "beats": [
+      {
+       "name": "shield catches thought siphon",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-recovery.wav",
+     "beats": [
+      {
+       "name": "Orb dims",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-status-hit.wav",
+     "beats": [
+      {
+       "name": "Orb dims reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-thought-siphon-status-exit.wav",
+     "beats": [
+      {
+       "name": "Orb dims fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "psychic-prism-mind-ward",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-charge.wav",
+     "beats": [
+      {
+       "name": "Light point hangs begins",
+       "normalized": 0.12,
+       "seconds": 0.204
+      },
+      {
+       "name": "Light point hangs peaks",
+       "normalized": 0.33,
+       "seconds": 0.561
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-release.wav",
+     "beats": [
+      {
+       "name": "Prism panes assemble",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-impact.wav",
+     "beats": [
+      {
+       "name": "Prism pane loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-block.wav",
+     "beats": [
+      {
+       "name": "shield catches prism mind ward",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-recovery.wav",
+     "beats": [
+      {
+       "name": "Prism pane loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-status-hit.wav",
+     "beats": [
+      {
+       "name": "Panes drift apart reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-prism-mind-ward-status-exit.wav",
+     "beats": [
+      {
+       "name": "Panes drift apart fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "air-vortex-snare",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-charge.wav",
+     "beats": [
+      {
+       "name": "Pinprick of wind begins",
+       "normalized": 0.02,
+       "seconds": 0.036
+      },
+      {
+       "name": "Pinprick of wind peaks",
+       "normalized": 0.23,
+       "seconds": 0.414
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-release.wav",
+     "beats": [
+      {
+       "name": "Whirlwind climbs limbs",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-impact.wav",
+     "beats": [
+      {
+       "name": "Wind ring loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-block.wav",
+     "beats": [
+      {
+       "name": "shield catches vortex snare",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-recovery.wav",
+     "beats": [
+      {
+       "name": "Wind ring unwinds",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-status-hit.wav",
+     "beats": [
+      {
+       "name": "Wind ring unwinds reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-vortex-snare-status-exit.wav",
+     "beats": [
+      {
+       "name": "Wind ring unwinds fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

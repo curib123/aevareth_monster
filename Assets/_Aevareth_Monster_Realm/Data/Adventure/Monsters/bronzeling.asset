@@ -28,6 +28,8 @@ MonoBehaviour:
   - air-emberwake-gale
   - air-skyspiral-cyclone
   - air-gale-talon-volley
+  - air-zephyr-shell
+  - air-vortex-snare
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -37,8 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - ice-glacier-needle
   Front: {fileID: -2690792559708188323, guid: 81096c32aeec2c04ba5f708b563a605a, type: 3}
   Back: {fileID: -2690792559708188323, guid: 81096c32aeec2c04ba5f708b563a605a, type: 3}
   EvolutionFront:

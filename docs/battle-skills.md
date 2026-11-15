@@ -1321,3 +1321,23 @@ The six broader legacy failures are recorded rather than counted as passing:
 All six also failed in a focused native comparison using the original `BattleCinematicPlayer.cs` from starting commit `a2a1c7fc`, with unchanged layout code and legacy test files (`legacy-baseline.{xml,log}`). The comparison retained current assets and added only an unused compatibility overload so newer callers compiled; it is not a full historical-project run. The current player was then restored byte for byte. Both broad native logs contain no compiler errors or unexpected exceptions; licensing-client and Windows Application Control/Burst environment messages remain.
 
 The restored current player passed the focused slow-save smoke test again (1/1, `restored-smoke.{xml,log}`), with no compiler error or unexpected exception. Implementation commits: `b4db88c5` (secured hit snapshots), `39b664d2` (recovery), and `1d12e7b6` (screen/audio integration).
+
+## Final pipeline wave: 27 skills, 2026-11-15
+
+The final 27 code-ready pipeline entries are now promoted: Bramblequake Stomp, Grovebark Bulwark, Monolith Ward,
+Vortex Snare, Zephyr Shell, Capacitor Hum, Faraday Lattice, Smoke Screen Hex, Ember Mantle, Rimeshard Volley,
+Frostbite Fang, Crystal Poise, Glacial Bastion, Brine Veil, Waterlogged Drag, Mirrorpool Shield, Hexfang Bite,
+Nightfall Pact, Umbral Veil, Dawnward Purge, Blinding Glare, Sanctum Aegis, Toxin Gland Surge, Thornshell Ward,
+Psyshard Sigil, Thought Siphon and Prism Mind Ward. This brings the generated pipeline roster to all 69 production
+specs; identifiers, gameplay rules, save formats and existing GUIDs are unchanged.
+
+The six condition skills use the new saved Battle condition indicator bindings. `BattleScreen` displays the authoritative
+condition and remaining-round countdown through two Inspector-owned labels; the runtime does not create the fixed HUD tree.
+All 27 source pairs retain their prompts, frame contracts and generation provenance. The atlas/rune validator accepted every
+pair, the audio composer and saved-prefab resync updated the shared fixture, and the explicit Editor tool completed its
+two-pass prefab/catalog/learnset promotion.
+
+Scoped native evidence: `Logs/SkillPipelineContinuation/remaining27-edit.{xml,log}` passed 12/12 production, audio and saved-HUD
+checks. Headless `remaining27-play.{xml,log}` passed 54/54 normal and reduced-motion cast cases, with its 27 graphics-only camera
+cases skipped by `-nographics`; graphics-enabled `remaining27-camera.{xml,log}` then passed all 81/81 cases and produced 221 PNG
+camera captures, including the five evolution frames. No Android or physical-device verification was performed.

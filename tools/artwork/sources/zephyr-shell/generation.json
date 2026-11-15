@@ -1,0 +1,15 @@
+{
+  "skill": "Zephyr Shell",
+  "production_id": "air-zephyr-shell",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "9afdd35c476d682fabbb99c1f33e677ecb7d1b788c9feaf7443c6f69f8a39f83"
+    },
+    "rune-source.png": {
+      "sha256": "392d40ec10412a2cb69dc158ee2054e968becffd65c16b0d42813ba6e3e716a5"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py air-zephyr-shell"
+}

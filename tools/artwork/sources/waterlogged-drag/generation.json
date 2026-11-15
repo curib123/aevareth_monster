@@ -1,0 +1,15 @@
+{
+  "skill": "Waterlogged Drag",
+  "production_id": "water-waterlogged-drag",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "90759d4b68d2f1b289b15ae365df7ef41c26b1ba06232965cb8ef38345f9dfef"
+    },
+    "rune-source.png": {
+      "sha256": "507d2acf425be35f0c7400551763050283d0b752c73e32ec0b9c5f7aad665122"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py water-waterlogged-drag"
+}

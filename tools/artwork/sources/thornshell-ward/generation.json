@@ -1,0 +1,15 @@
+{
+  "skill": "Thornshell Ward",
+  "production_id": "poison-thornshell-ward",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "e6ebe9a199654eb90501d5d4ec0e6ca1297875cbf9db2fba67103891fad6abf7"
+    },
+    "rune-source.png": {
+      "sha256": "c514336d7151518c869651bf4901ec66075bed8d7fd806e5f2d877e74e765064"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py poison-thornshell-ward"
+}

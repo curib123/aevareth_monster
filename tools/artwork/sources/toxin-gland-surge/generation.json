@@ -1,0 +1,15 @@
+{
+  "skill": "Toxin Gland Surge",
+  "production_id": "poison-toxin-gland-surge",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "28fe3537a168ee17b7905e2894163ccc8ebfeede80176a58f242cade0d282513"
+    },
+    "rune-source.png": {
+      "sha256": "b2cd191251ff38d814c949a0f4b53477c55623f0c62cff299b6cade02ca0f34d"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py poison-toxin-gland-surge"
+}

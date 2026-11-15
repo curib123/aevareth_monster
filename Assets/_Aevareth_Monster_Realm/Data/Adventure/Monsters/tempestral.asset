@@ -28,6 +28,8 @@ MonoBehaviour:
   - electric-voltstride-knee
   - electric-stormveil-surge
   - electric-voltpunch-chain
+  - electric-capacitor-hum
+  - electric-faraday-lattice
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -37,8 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - ice-glacier-needle
   Front: {fileID: -2690792559708188323, guid: e6a80ab90af1eae49a58cf3764f6678f, type: 3}
   Back: {fileID: -2690792559708188323, guid: e6a80ab90af1eae49a58cf3764f6678f, type: 3}
   EvolutionFront:

@@ -1,0 +1,751 @@
+fileFormatVersion: 2
+guid: e3cd96b303e0c3348b1d424c184fe521
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3689793124201464672
+    second: nightfall-pact-atlas_0
+  - first:
+      213: -2467616342066176301
+    second: nightfall-pact-atlas_1
+  - first:
+      213: 7101872736803794863
+    second: nightfall-pact-atlas_2
+  - first:
+      213: -1173933407340551037
+    second: nightfall-pact-atlas_3
+  - first:
+      213: -104277780971525131
+    second: nightfall-pact-atlas_4
+  - first:
+      213: -4385334331658399928
+    second: nightfall-pact-atlas_5
+  - first:
+      213: -8375203382923435060
+    second: nightfall-pact-atlas_6
+  - first:
+      213: 1457640672036256475
+    second: nightfall-pact-atlas_7
+  - first:
+      213: 3477661248304140690
+    second: nightfall-pact-atlas_8
+  - first:
+      213: -7869423334321745966
+    second: nightfall-pact-atlas_9
+  - first:
+      213: -3075798103581566626
+    second: nightfall-pact-atlas_10
+  - first:
+      213: 5952801952974854447
+    second: nightfall-pact-atlas_11
+  - first:
+      213: 3802927450759546554
+    second: nightfall-pact-atlas_12
+  - first:
+      213: 970879145954043949
+    second: nightfall-pact-atlas_13
+  - first:
+      213: -1832154935728178787
+    second: nightfall-pact-atlas_14
+  - first:
+      213: 857411754237280150
+    second: nightfall-pact-atlas_15
+  - first:
+      213: 3816398877252802558
+    second: nightfall-pact-atlas_16
+  - first:
+      213: 1756014047024842513
+    second: nightfall-pact-atlas_17
+  - first:
+      213: -266703159076207636
+    second: nightfall-pact-atlas_18
+  - first:
+      213: -6992329237464156033
+    second: nightfall-pact-atlas_19
+  - first:
+      213: -1924604173746383552
+    second: nightfall-pact-atlas_20
+  - first:
+      213: 1247627362393877469
+    second: nightfall-pact-atlas_21
+  - first:
+      213: -3957782274256770195
+    second: nightfall-pact-atlas_22
+  - first:
+      213: 220742453531868979
+    second: nightfall-pact-atlas_23
+  - first:
+      213: 9208549431707365483
+    second: nightfall-pact-atlas_24
+  - first:
+      213: 1471669688202898209
+    second: nightfall-pact-atlas_25
+  - first:
+      213: -3033333962153875371
+    second: nightfall-pact-atlas_26
+  - first:
+      213: -5543458199723755302
+    second: nightfall-pact-atlas_27
+  - first:
+      213: 2388807107323049532
+    second: nightfall-pact-atlas_28
+  - first:
+      213: -4450061124554160928
+    second: nightfall-pact-atlas_29
+  - first:
+      213: -6044732499853038017
+    second: nightfall-pact-atlas_30
+  - first:
+      213: 6995414876735151030
+    second: nightfall-pact-atlas_31
+  - first:
+      213: -1149856056448586152
+    second: nightfall-pact-atlas_32
+  - first:
+      213: -993609725400875398
+    second: nightfall-pact-atlas_33
+  - first:
+      213: -7886763025066021770
+    second: nightfall-pact-atlas_34
+  - first:
+      213: 5178015058941555550
+    second: nightfall-pact-atlas_35
+  - first:
+      213: -3784485604457453519
+    second: nightfall-pact-atlas_36
+  - first:
+      213: 5524397270844048600
+    second: nightfall-pact-atlas_37
+  - first:
+      213: 2443016751028497094
+    second: nightfall-pact-atlas_38
+  - first:
+      213: 4951944224881959125
+    second: nightfall-pact-atlas_39
+  - first:
+      213: 6014470594788392789
+    second: nightfall-pact-atlas_40
+  - first:
+      213: 7398500589065392839
+    second: nightfall-pact-atlas_41
+  - first:
+      213: -1115060979010015259
+    second: nightfall-pact-atlas_42
+  - first:
+      213: -4374741117001640372
+    second: nightfall-pact-atlas_43
+  - first:
+      213: -8406996716591753179
+    second: nightfall-pact-atlas_44
+  - first:
+      213: 6457753805352315915
+    second: nightfall-pact-atlas_45
+  - first:
+      213: -1518936179277998902
+    second: nightfall-pact-atlas_46
+  - first:
+      213: 7383971376087771645
+    second: nightfall-pact-atlas_47
+  - first:
+      213: -4807999754767175617
+    second: nightfall-pact-atlas_48
+  - first:
+      213: -4653192074637806584
+    second: nightfall-pact-atlas_49
+  - first:
+      213: 5172335570138941559
+    second: nightfall-pact-atlas_50
+  - first:
+      213: 5082914621512770986
+    second: nightfall-pact-atlas_51
+  - first:
+      213: -6611705081127768097
+    second: nightfall-pact-atlas_52
+  - first:
+      213: -2625212092133350378
+    second: nightfall-pact-atlas_53
+  - first:
+      213: 5846804280962455171
+    second: nightfall-pact-atlas_54
+  - first:
+      213: -5972286531580083541
+    second: nightfall-pact-atlas_55
+  - first:
+      213: 742833442107597115
+    second: nightfall-pact-atlas_56
+  - first:
+      213: -7089309750362888515
+    second: nightfall-pact-atlas_57
+  - first:
+      213: -648740619376340177
+    second: nightfall-pact-atlas_58
+  - first:
+      213: -3922640714182948201
+    second: nightfall-pact-atlas_59
+  - first:
+      213: -8556718843855776747
+    second: nightfall-pact-atlas_60
+  - first:
+      213: 4305063730320336784
+    second: nightfall-pact-atlas_61
+  - first:
+      213: 2346887233386514977
+    second: nightfall-pact-atlas_62
+  - first:
+      213: -3538645492241983083
+    second: nightfall-pact-atlas_63
+  - first:
+      213: 2505944787463418024
+    second: nightfall-pact-atlas_64
+  - first:
+      213: 1389853611955223195
+    second: nightfall-pact-atlas_65
+  - first:
+      213: -2692981823809405656
+    second: nightfall-pact-atlas_66
+  - first:
+      213: -1007232862820787605
+    second: nightfall-pact-atlas_67
+  - first:
+      213: -6124794161387432955
+    second: nightfall-pact-atlas_68
+  - first:
+      213: -8439140102372468643
+    second: nightfall-pact-atlas_69
+  - first:
+      213: -3131507967974137969
+    second: nightfall-pact-atlas_70
+  - first:
+      213: -6711080827793048775
+    second: nightfall-pact-atlas_71
+  - first:
+      213: 5609006702647026839
+    second: nightfall-pact-atlas_72
+  - first:
+      213: 9015314285684217331
+    second: nightfall-pact-atlas_73
+  - first:
+      213: 5305966276399914724
+    second: nightfall-pact-atlas_74
+  - first:
+      213: 7316780684189580875
+    second: nightfall-pact-atlas_75
+  - first:
+      213: 6799278431088440787
+    second: nightfall-pact-atlas_76
+  - first:
+      213: 4087154435006317242
+    second: nightfall-pact-atlas_77
+  - first:
+      213: -6981329114558868712
+    second: nightfall-pact-atlas_78
+  - first:
+      213: -449094616366926037
+    second: nightfall-pact-atlas_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nightfall-pact-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eef802978ad74d49b2449c0209e34b3
+      internalID: 271605346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5331062aa457d24429d44bf90efe57a8
+      internalID: -1736519895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6afd491e3deae8a43ad3134aea1a69a3
+      internalID: 395191260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c99eabed88d2934b9b09765dae9b3db
+      internalID: 1522743455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79ce60055747fd144bf37f7250d2b924
+      internalID: -1095923249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53f2bd1a6ed5f7f4dbb74f50d1edd305
+      internalID: -236273725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b750842b1d8243944958ac523b22faf0
+      internalID: -1569001047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4beae59cebeda344f8db8fcdab21ba3f
+      internalID: 428407427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f94af18d5b8333b4a9a50a466c04a2a2
+      internalID: -757974750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afea25f501a6a714c98e520462fd39a7
+      internalID: -33723320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8c85b61f625ee4689bb87c2d137d89
+      internalID: 29478626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12b6cdaf7fc99334b8495cb45e1851b6
+      internalID: 1212868768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5d419792793415489dd305e895f5a89
+      internalID: 1826365204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c344fd00e98b0498c6478781cfd079
+      internalID: 133938682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c616508c568635c4fb1082cca9758489
+      internalID: -609860696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nightfall-pact-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 745b075df229bab4e8c1d5b63587d83d
+      internalID: -1823139215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6a591b707610e204dab163b65b6feffd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nightfall-pact-00: 271605346
+      nightfall-pact-01: -1736519895
+      nightfall-pact-02: 395191260
+      nightfall-pact-03: 1522743455
+      nightfall-pact-04: -1095923249
+      nightfall-pact-05: -236273725
+      nightfall-pact-06: -1569001047
+      nightfall-pact-07: 428407427
+      nightfall-pact-08: -757974750
+      nightfall-pact-09: -33723320
+      nightfall-pact-10: 29478626
+      nightfall-pact-11: 1212868768
+      nightfall-pact-12: 1826365204
+      nightfall-pact-13: 133938682
+      nightfall-pact-14: -609860696
+      nightfall-pact-15: -1823139215
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

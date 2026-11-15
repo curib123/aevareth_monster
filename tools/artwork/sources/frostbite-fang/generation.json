@@ -1,0 +1,15 @@
+{
+  "skill": "Frostbite Fang",
+  "production_id": "ice-frostbite-fang",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "27abb10c86aacdc0d2bce40dd26968699c0398908c2f667f6f96ccdcf90dd352"
+    },
+    "rune-source.png": {
+      "sha256": "5496be538c911ca3842c6db02e8683e2fe628e996da341c823e7d39ebd67b572"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py ice-frostbite-fang"
+}

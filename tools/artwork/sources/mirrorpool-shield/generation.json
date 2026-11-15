@@ -1,0 +1,15 @@
+{
+  "skill": "Mirrorpool Shield",
+  "production_id": "water-mirrorpool-shield",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "b4cdce7a19221a246cf92cf2d0e369fa11e2120a4528e065102679998b98afc2"
+    },
+    "rune-source.png": {
+      "sha256": "47790dceaee0c962210b5c80bcf0964e276607b2135c9a6f42579e0e6ca27502"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py water-mirrorpool-shield"
+}

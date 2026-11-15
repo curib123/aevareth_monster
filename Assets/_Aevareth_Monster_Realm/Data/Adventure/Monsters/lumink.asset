@@ -26,6 +26,9 @@ MonoBehaviour:
   - light-radiant-lance-charge
   - light-dawnbreak-halo
   - light-prism-lance-salvo
+  - light-dawnward-purge
+  - light-blinding-glare
+  - light-sanctum-aegis
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -36,9 +39,6 @@ MonoBehaviour:
   - dark-nightraven-volley
   - poison-venomglass-dart
   - poison-venom-rupture
-  - fire-cinder-brand
-  - ice-glacier-needle
-  - water-tidal-hammerfin
   Front: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   Back: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   EvolutionFront:

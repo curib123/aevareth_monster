@@ -1,0 +1,15 @@
+{
+  "skill": "Blinding Glare",
+  "production_id": "light-blinding-glare",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "0bb0f1ca1961718f58386abfe6a52528892e2f8ecee79b3258a18429e3cd7a1e"
+    },
+    "rune-source.png": {
+      "sha256": "e6fc6b998aa1c4561b02b215123d2c2b5cbe2428514b53ad7024157ab05c22dd"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py light-blinding-glare"
+}

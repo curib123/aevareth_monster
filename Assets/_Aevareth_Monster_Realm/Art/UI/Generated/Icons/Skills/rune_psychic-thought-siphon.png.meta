@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: 8d0142e4760fdd74db8b586c1b94c5b0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1268399870239981908
+    second: rune_psychic-thought-siphon_0
+  - first:
+      213: 2643127379495974167
+    second: rune_psychic-thought-siphon_1
+  - first:
+      213: 5400962279363274982
+    second: rune_psychic-thought-siphon_2
+  - first:
+      213: 2567090337985549709
+    second: rune_psychic-thought-siphon_3
+  - first:
+      213: 2436721574567157319
+    second: rune_psychic-thought-siphon_4
+  - first:
+      213: -8545537838693022839
+    second: rune_psychic-thought-siphon_5
+  - first:
+      213: 3333703391623700580
+    second: rune_psychic-thought-siphon_6
+  - first:
+      213: 3067634464269431415
+    second: rune_psychic-thought-siphon_7
+  - first:
+      213: -4025059493859473225
+    second: rune_psychic-thought-siphon_8
+  - first:
+      213: 262502144214832063
+    second: rune_psychic-thought-siphon_9
+  - first:
+      213: 2183388787010875007
+    second: rune_psychic-thought-siphon_10
+  - first:
+      213: 4245235672663350424
+    second: rune_psychic-thought-siphon_11
+  - first:
+      213: -6332355685921127423
+    second: rune_psychic-thought-siphon_12
+  - first:
+      213: 3968116343675216917
+    second: rune_psychic-thought-siphon_13
+  - first:
+      213: -1469948751708350558
+    second: rune_psychic-thought-siphon_14
+  - first:
+      213: 8667553054908760772
+    second: rune_psychic-thought-siphon_15
+  - first:
+      213: -7747135571409726794
+    second: rune_psychic-thought-siphon_16
+  - first:
+      213: -9086355683263652378
+    second: rune_psychic-thought-siphon_17
+  - first:
+      213: 9173413478056420702
+    second: rune_psychic-thought-siphon_18
+  - first:
+      213: -4417038542435701151
+    second: rune_psychic-thought-siphon_19
+  - first:
+      213: -1329741072685202603
+    second: rune_psychic-thought-siphon_20
+  - first:
+      213: 3825978177038722808
+    second: rune_psychic-thought-siphon_21
+  - first:
+      213: 1103577535078776622
+    second: rune_psychic-thought-siphon_22
+  - first:
+      213: -4331131787516844154
+    second: rune_psychic-thought-siphon_23
+  - first:
+      213: -7708904750105233979
+    second: rune_psychic-thought-siphon_24
+  - first:
+      213: 2981346854073991238
+    second: rune_psychic-thought-siphon_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_0
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 483
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4514ec236f24a9110800000000000000
+      internalID: 1268399870239981908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_1
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 506
+        width: 23
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71577f609564ea420800000000000000
+      internalID: 2643127379495974167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_2
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 499
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e86bbad39214fa40800000000000000
+      internalID: 5400962279363274982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_3
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 477
+        width: 83
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8557f5bf0320a320800000000000000
+      internalID: 2567090337985549709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_4
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 9
+        width: 490
+        height: 491
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e1b9c9c59f0d120800000000000000
+      internalID: 2436721574567157319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_5
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 494
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9830b06ac96286980800000000000000
+      internalID: -8545537838693022839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_6
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 494
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460ee3c6291b34e20800000000000000
+      internalID: 3333703391623700580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_7
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 486
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772768fca4d629a20800000000000000
+      internalID: 3067634464269431415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_8
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 420
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b841bc47bd1428c0800000000000000
+      internalID: -4025059493859473225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 376
+        width: 44
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb314b23f4894a300800000000000000
+      internalID: 262502144214832063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_10
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 385
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7eaa50a884fc4e10800000000000000
+      internalID: 2183388787010875007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_11
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 371
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c5ae02a5b1aea30800000000000000
+      internalID: 4245235672663350424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 331
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1040f3dcd04fe18a0800000000000000
+      internalID: -6332355685921127423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_13
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 327
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514ee246ac4911730800000000000000
+      internalID: 3968116343675216917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_14
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 314
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a715600661b99be0800000000000000
+      internalID: -1469948751708350558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_15
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 301
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c240bda495594870800000000000000
+      internalID: 8667553054908760772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_16
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 301
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2945f6e35ac7490800000000000000
+      internalID: -7747135571409726794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_17
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 199
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edd73cc5a7c6e180800000000000000
+      internalID: -9086355683263652378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_18
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 205
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55655994f28e4f70800000000000000
+      internalID: 9173413478056420702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_19
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 124
+        width: 31
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e29ee19d683b2c0800000000000000
+      internalID: -4417038542435701151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_20
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 173
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5530a572a8fcb8de0800000000000000
+      internalID: -1329741072685202603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_21
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 188
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f62ac091ea981530800000000000000
+      internalID: 3825978177038722808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_22
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 145
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fb870dbe1b05f00800000000000000
+      internalID: 1103577535078776622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_23
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 116
+        width: 43
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687e7a9269ab4e3c0800000000000000
+      internalID: -4331131787516844154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_24
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 11
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5f7aa29f7740590800000000000000
+      internalID: -7708904750105233979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rune_psychic-thought-siphon_25
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 11
+        width: 111
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6400f4dfa2fdf5920800000000000000
+      internalID: 2981346854073991238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rune_psychic-thought-siphon_0: 1268399870239981908
+      rune_psychic-thought-siphon_1: 2643127379495974167
+      rune_psychic-thought-siphon_10: 2183388787010875007
+      rune_psychic-thought-siphon_11: 4245235672663350424
+      rune_psychic-thought-siphon_12: -6332355685921127423
+      rune_psychic-thought-siphon_13: 3968116343675216917
+      rune_psychic-thought-siphon_14: -1469948751708350558
+      rune_psychic-thought-siphon_15: 8667553054908760772
+      rune_psychic-thought-siphon_16: -7747135571409726794
+      rune_psychic-thought-siphon_17: -9086355683263652378
+      rune_psychic-thought-siphon_18: 9173413478056420702
+      rune_psychic-thought-siphon_19: -4417038542435701151
+      rune_psychic-thought-siphon_2: 5400962279363274982
+      rune_psychic-thought-siphon_20: -1329741072685202603
+      rune_psychic-thought-siphon_21: 3825978177038722808
+      rune_psychic-thought-siphon_22: 1103577535078776622
+      rune_psychic-thought-siphon_23: -4331131787516844154
+      rune_psychic-thought-siphon_24: -7708904750105233979
+      rune_psychic-thought-siphon_25: 2981346854073991238
+      rune_psychic-thought-siphon_3: 2567090337985549709
+      rune_psychic-thought-siphon_4: 2436721574567157319
+      rune_psychic-thought-siphon_5: -8545537838693022839
+      rune_psychic-thought-siphon_6: 3333703391623700580
+      rune_psychic-thought-siphon_7: 3067634464269431415
+      rune_psychic-thought-siphon_8: -4025059493859473225
+      rune_psychic-thought-siphon_9: 262502144214832063
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

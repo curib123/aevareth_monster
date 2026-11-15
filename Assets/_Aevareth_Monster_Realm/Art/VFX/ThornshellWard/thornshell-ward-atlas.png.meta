@@ -1,0 +1,670 @@
+fileFormatVersion: 2
+guid: 7440c494cd8b0c145a3295e16501db05
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7156327997399144887
+    second: thornshell-ward-atlas_0
+  - first:
+      213: 4654129325661892563
+    second: thornshell-ward-atlas_1
+  - first:
+      213: 9064992227769895093
+    second: thornshell-ward-atlas_2
+  - first:
+      213: -8876264902223409068
+    second: thornshell-ward-atlas_3
+  - first:
+      213: 6848771952023595000
+    second: thornshell-ward-atlas_4
+  - first:
+      213: -3289197384870876192
+    second: thornshell-ward-atlas_5
+  - first:
+      213: -4322618836622553772
+    second: thornshell-ward-atlas_6
+  - first:
+      213: -6715256798037219686
+    second: thornshell-ward-atlas_7
+  - first:
+      213: -8132849417217712273
+    second: thornshell-ward-atlas_8
+  - first:
+      213: 8437508841785665015
+    second: thornshell-ward-atlas_9
+  - first:
+      213: -2601102908523239324
+    second: thornshell-ward-atlas_10
+  - first:
+      213: 7865498880890849421
+    second: thornshell-ward-atlas_11
+  - first:
+      213: 5868552556814222801
+    second: thornshell-ward-atlas_12
+  - first:
+      213: -9121428551261060779
+    second: thornshell-ward-atlas_13
+  - first:
+      213: 5902476483959740464
+    second: thornshell-ward-atlas_14
+  - first:
+      213: -6355946450237190811
+    second: thornshell-ward-atlas_15
+  - first:
+      213: 7075939818827873247
+    second: thornshell-ward-atlas_16
+  - first:
+      213: 8810235149648794068
+    second: thornshell-ward-atlas_17
+  - first:
+      213: 5049198331904330646
+    second: thornshell-ward-atlas_18
+  - first:
+      213: 1529802246670775226
+    second: thornshell-ward-atlas_19
+  - first:
+      213: -2733268880620130128
+    second: thornshell-ward-atlas_20
+  - first:
+      213: -400712081320117844
+    second: thornshell-ward-atlas_21
+  - first:
+      213: -3311424966224058622
+    second: thornshell-ward-atlas_22
+  - first:
+      213: 4341001644586480072
+    second: thornshell-ward-atlas_23
+  - first:
+      213: -6889624743512286530
+    second: thornshell-ward-atlas_24
+  - first:
+      213: 6308521050230791872
+    second: thornshell-ward-atlas_25
+  - first:
+      213: -4328231587330578388
+    second: thornshell-ward-atlas_26
+  - first:
+      213: 1415184228276840962
+    second: thornshell-ward-atlas_27
+  - first:
+      213: 872427746017707136
+    second: thornshell-ward-atlas_28
+  - first:
+      213: 6206457266105166269
+    second: thornshell-ward-atlas_29
+  - first:
+      213: -8663534861185164170
+    second: thornshell-ward-atlas_30
+  - first:
+      213: 6909403943060657989
+    second: thornshell-ward-atlas_31
+  - first:
+      213: 1558365005095711273
+    second: thornshell-ward-atlas_32
+  - first:
+      213: 1834631561741742736
+    second: thornshell-ward-atlas_33
+  - first:
+      213: -542472193370778345
+    second: thornshell-ward-atlas_34
+  - first:
+      213: 6087885534161973961
+    second: thornshell-ward-atlas_35
+  - first:
+      213: -1314107798826660963
+    second: thornshell-ward-atlas_36
+  - first:
+      213: -4585380283326550613
+    second: thornshell-ward-atlas_37
+  - first:
+      213: -3406326844033389190
+    second: thornshell-ward-atlas_38
+  - first:
+      213: -6651219034751399636
+    second: thornshell-ward-atlas_39
+  - first:
+      213: 2053034779744573634
+    second: thornshell-ward-atlas_40
+  - first:
+      213: -84600115693280819
+    second: thornshell-ward-atlas_41
+  - first:
+      213: 3844961972570602316
+    second: thornshell-ward-atlas_42
+  - first:
+      213: 1385748406383348366
+    second: thornshell-ward-atlas_43
+  - first:
+      213: -1410360779796193862
+    second: thornshell-ward-atlas_44
+  - first:
+      213: -4667206700504713862
+    second: thornshell-ward-atlas_45
+  - first:
+      213: 5527008375572464602
+    second: thornshell-ward-atlas_46
+  - first:
+      213: -614935697538220597
+    second: thornshell-ward-atlas_47
+  - first:
+      213: -858659694252571338
+    second: thornshell-ward-atlas_48
+  - first:
+      213: 6046047001445540775
+    second: thornshell-ward-atlas_49
+  - first:
+      213: 446564570152032148
+    second: thornshell-ward-atlas_50
+  - first:
+      213: -8568329366930739655
+    second: thornshell-ward-atlas_51
+  - first:
+      213: 6825674021906726304
+    second: thornshell-ward-atlas_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thornshell-ward-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5862c96e0967d9f48bae1e47da19ade4
+      internalID: 650897996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d2e72dc842f0fb4abf1b880a4e6445b
+      internalID: -1058451574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 788b1dd9eb6cf6a4dbf483ec7047df27
+      internalID: 688870123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e9dbc93f4116f24da212e39d3e2e21c
+      internalID: 2108914428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b69a4ce547ece574d8e4db7c81971ee4
+      internalID: 1447063218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc07cfb60383e7449bf3658179c7e06a
+      internalID: 327425947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f04b5695ecca67b4c8e850ce82b00645
+      internalID: 344703817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8860427d314b2b74db2a1d615dbd4101
+      internalID: -133749937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c619d7ed0dcc4e41ae4abe9111424a6
+      internalID: 1369173599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d09fc8e470d4aa845a62b8fcd046ddc9
+      internalID: -913193510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebcc99a9d69695443b2b481be62112ab
+      internalID: -1858892510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7d3ce019897a044ad3ccf4e302d7b5
+      internalID: 1750164775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cfa5a813b6a6d14aad6ac234fe53e70
+      internalID: -506192088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3115dcf35fcd02c49b079db810252a35
+      internalID: -161430714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0008feb93fa1e9947807111056ba0756
+      internalID: 1531757941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornshell-ward-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6841558fecff242448c6b2c301b0a049
+      internalID: 1779947428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1a3645f1e891124409a08691657ae225
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thornshell-ward-00: 650897996
+      thornshell-ward-01: -1058451574
+      thornshell-ward-02: 688870123
+      thornshell-ward-03: 2108914428
+      thornshell-ward-04: 1447063218
+      thornshell-ward-05: 327425947
+      thornshell-ward-06: 344703817
+      thornshell-ward-07: -133749937
+      thornshell-ward-08: 1369173599
+      thornshell-ward-09: -913193510
+      thornshell-ward-10: -1858892510
+      thornshell-ward-11: 1750164775
+      thornshell-ward-12: -506192088
+      thornshell-ward-13: -161430714
+      thornshell-ward-14: 1531757941
+      thornshell-ward-15: 1779947428
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,15 @@
+{
+  "skill": "Rimeshard Volley",
+  "production_id": "ice-rimeshard-volley",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "bd8248792e55238f67b3b5183a1a2ea24b494c9f3e81832f92051fff24c83b8a"
+    },
+    "rune-source.png": {
+      "sha256": "1462669bd6fa9798b02f6c42723df7c38e82f12e841d05c09ded08b514fd84ad"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py ice-rimeshard-volley"
+}

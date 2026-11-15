@@ -1,0 +1,15 @@
+{
+  "skill": "Thought Siphon",
+  "production_id": "psychic-thought-siphon",
+  "generator": "Built-in image_gen, transparent_background=true, 2026-11-15",
+  "prompt_source": "source.json",
+  "sources": {
+    "atlas-source.png": {
+      "sha256": "33cfb3c491d7e5d5fde48a8ca036d61d578e1a72453371eedd86ba82af527fce"
+    },
+    "rune-source.png": {
+      "sha256": "7251ff481f5b12647fc95003c2aac0a84fb9188d57862fd412860b824d6c096f"
+    }
+  },
+  "preparation": "python -I tools/artwork/pipeline-skill.py psychic-thought-siphon"
+}
