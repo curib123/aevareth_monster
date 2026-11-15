@@ -104,7 +104,9 @@ def score(skill_id, bootstrap=None):
     if bootstrap is None:
         bootstrap = not os.path.exists(os.path.join(REPO, *s['prefab'].split('/')))
     melee = s['category'] == 'Direct'
-    kind = MATERIALS[s['element']][1 if melee else 0]
+    # A production spec may explicitly select an existing material language (Leaf Dart's crisp leaf texture is reused by
+    # Leafsplit Volley). The id-specific seed still makes every composed sequence unique.
+    kind = s.get('material') or MATERIALS[s['element']][1 if melee else 0]
     seed = 40000 + zlib.crc32(skill_id.encode('utf-8')) % 50000
     designed = SkillScore(skill_id, SpecTimeline(s), _paths(s)) if bootstrap else SkillScore(skill_id)
     composed = crisp.score(skill_id, kind, seed, arrangement(s), s=designed)

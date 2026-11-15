@@ -3702,6 +3702,61 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/poison-venomthorn-spray-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/poison-venomthorn-spray.prefab",
    "artSource": "tools/artwork/sources/venomthorn-spray"
+  },
+  {
+   "productionId": "grass-leafsplit-volley",
+   "prototypeId": "proto-land-leafsplit-volley",
+   "name": "Leafsplit Volley",
+   "element": "Land",
+   "category": "Ranged",
+   "motion": "leafsplit",
+   "duration": 1.85,
+   "preparation": 0.05,
+   "release": 0.28,
+   "contact": 0.5,
+   "recovery": 0.8,
+   "hits": 3,
+   "delivery": "MultiHit",
+   "tracks": [
+    "Leaf crown gathers",
+    "Three leaves release",
+    "Three-leaf contact",
+    "Leaf motes dissolve"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.55,
+    0.78,
+    0.28
+   ],
+   "edge": [
+    0.16,
+    0.1,
+    0.04,
+    0.55
+   ],
+   "core": [
+    0.92,
+    1,
+    0.62,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/LeafDart/leaf-dart-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-leafsplit-volley-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/grass-leafsplit-volley.prefab",
+   "artSource": "tools/artwork/sources/leafsplit-volley",
+   "assetReuse": "grass-leaf-dart",
+   "material": "leaf"
   }
  ]
 }

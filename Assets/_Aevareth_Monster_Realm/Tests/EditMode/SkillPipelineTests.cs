@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(69));
+            Assert.That(ready, Has.Length.EqualTo(70));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -104,9 +104,18 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(spec.conditionIndicator, Is.EqualTo(skill.Effects != null && skill.Effects.Applies != ElementalCondition.None), spec.productionId);
                 Assert.That(spec.hits, Is.EqualTo(skill.Effects?.Hits ?? 1), spec.productionId);
                 Assert.That(spec.prefab, Is.EqualTo(Root + "Prefabs/Skills/" + skill.Id + ".prefab"));
-                Assert.That(spec.icon, Is.EqualTo(Root + "Art/UI/Generated/Icons/Skills/rune_" + skill.Id + ".png"));
+                if (spec.productionId == "grass-leafsplit-volley")
+                {
+                    Assert.That(spec.atlas, Is.EqualTo(Root + "Art/VFX/LeafDart/leaf-dart-atlas.png"));
+                    Assert.That(spec.icon, Is.EqualTo(Root + "Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png"));
+                    Assert.That(spec.smallIcon, Is.EqualTo(Root + "Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png"));
+                }
+                else
+                {
+                    Assert.That(spec.icon, Is.EqualTo(Root + "Art/UI/Generated/Icons/Skills/rune_" + skill.Id + ".png"));
+                    StringAssert.EndsWith("/" + slug + "-atlas.png", spec.atlas);
+                }
                 Assert.That(spec.audioPrefix, Is.EqualTo(Root + "Audio/Skills/V2/" + skill.Id + "-"));
-                StringAssert.EndsWith("/" + slug + "-atlas.png", spec.atlas);
                 Assert.That(File.Exists(Path.Combine(spec.artSource, "source.json")), Is.True, spec.productionId + " art prompts");
                 Assert.That(spec.accent, Has.Length.EqualTo(3)); Assert.That(spec.edge, Has.Length.EqualTo(4)); Assert.That(spec.core, Has.Length.EqualTo(4));
             }
@@ -131,6 +140,24 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(PipelineSkillProduction.Validate(spec, presentation), Is.Empty, spec.productionId);
                 Assert.That(catalog.Find(spec.productionId), Is.SameAs(presentation), spec.productionId);
             }
+        }
+
+        [Test] public void LeafsplitVolleyHasTheApprovedCodeReadyContract()
+        {
+            var prototype = SkillPrototypeCatalog.Load().SingleOrDefault(p => p.Record.id == "proto-land-leafsplit-volley");
+            Assert.That(prototype, Is.Not.Null, "Leafsplit Volley lab record");
+            var skill = BattleSkillPipeline.Find("grass-leafsplit-volley");
+            Assert.That(skill, Is.Not.Null, "Leafsplit Volley generated definition");
+            Assert.That((skill.DisplayName, skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel),
+                Is.EqualTo(("Leafsplit Volley", MapElement.Grass, SkillKind.Ranged, 120, 18, 25)));
+            Assert.That(skill.Effects, Is.Not.Null);
+            Assert.That((skill.Effects.Hits, skill.Effects.Delivery), Is.EqualTo((3, SkillDelivery.MultiHit)));
+            var specs = File.ReadAllText(PipelineSkillProduction.SpecPath);
+            Assert.That(specs, Does.Contain("\"productionId\": \"grass-leafsplit-volley\""));
+            Assert.That(specs, Does.Contain("\"assetReuse\": \"grass-leaf-dart\""));
+            Assert.That(specs, Does.Contain("Art/VFX/LeafDart/leaf-dart-atlas.png"));
+            Assert.That(specs, Does.Contain("Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png"));
+            Assert.That(specs, Does.Contain("Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png"));
         }
     }
 }

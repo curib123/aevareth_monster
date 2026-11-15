@@ -1,0 +1,18 @@
+{
+  "skill": "Leafsplit Volley",
+  "source_prototype": "proto-land-leafsplit-volley",
+  "production_id": "grass-leafsplit-volley",
+  "generation": "Reuse the existing Leaf Dart atlas, imported 16 sprite subassets, rune, small battle artwork and serialized material bindings; do not generate or write any new image or sprite assets.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Leaf crown gathers\": caster-side charge around an open centre for the still-visible caster.",
+    "Row 2 frames 4-7 \"Three leaves release\": the projectile or effect in flight, leading RIGHT.",
+    "Row 3 frames 8-11 \"Three-leaf contact\": contact at the target: a centred hit and directional scatter.",
+    "Row 4 frames 12-15 \"Leaf motes dissolve\": the remnants dissipating with large transparent gaps."
+  ],
+  "atlas_prompt": "Reuse-only provenance: Assets/_Aevareth_Monster_Realm/Art/VFX/LeafDart/leaf-dart-atlas.png. Do not generate an atlas or alter its sprite slicing.",
+  "rune_prompt": "Reuse-only provenance: Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png and Assets/_Aevareth_Monster_Realm/Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png. Do not generate a rune or small icon.",
+  "preparation": "No artwork generation: the explicit Editor pipeline consumes the retained Leaf Dart assets.",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/LeafDart/leaf-dart-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png"
+}

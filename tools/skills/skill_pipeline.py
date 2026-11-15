@@ -112,6 +112,7 @@ SKILLS = {
     'proto-poison-miasma-bloom': (2.3, 'puff', ('Spore sacs swell', 'Miasma cloud drifts', 'Bloom closes on the target', 'Cloud thins away')),
     'proto-psychic-mindquake-dome': (2.3, 'levitate', ('Thought rings form', 'Dome of rings expands', 'Dome closes on the target', 'Rings smooth out')),
     'proto-land-rootfist-barrage': (2.4, 'bound', ('Fists wrap in roots', 'Bounding approach', 'Three rooted punches', 'Roots shed and return')),
+    'proto-land-leafsplit-volley': (1.85, 'leafsplit', ('Leaf crown gathers', 'Three leaves release', 'Three-leaf contact', 'Leaf motes dissolve')),
     'proto-electric-voltpunch-chain': (2.1, 'zigzag', ('Fists crackle', 'Zigzag strobe approach', 'Three chained punches', 'Sparks bleed off')),
     'proto-fire-emberfist-flurry': (2.3, 'dash', ('Fists ignite', 'Low flame dash', 'Four flame punches', 'Ash flakes fall')),
     'proto-water-torrent-combo': (2.2, 'surf', ('Water coils on fins', 'Surfing approach', 'Two water strikes', 'Wake recedes')),
@@ -126,6 +127,21 @@ SKILLS = {
 # Normalized markers per category: (preparation, release, contact, recovery).
 MARKERS = {'Ranged': (.06, .30, .60, .82), 'Direct': (.08, .26, .56, .82), 'Debuff': (.06, .30, .60, .82),
            'Buff': (.12, .40, .70, .86), 'Shield': (.12, .40, .70, .86)}
+
+# A short ranged signature can tighten the shared markers without introducing a runtime timing exception.
+MARKER_OVERRIDES = {'proto-land-leafsplit-volley': (.05, .28, .50, .80)}
+
+# Existing authored assets may be reused by a new production record. The override is explicit so the generated spec and
+# provenance record make it impossible to accidentally create a same-looking replacement atlas or rune.
+ASSET_REUSE = {
+    'proto-land-leafsplit-volley': {
+        'assetReuse': 'grass-leaf-dart',
+        'atlas': 'Assets/_Aevareth_Monster_Realm/Art/VFX/LeafDart/leaf-dart-atlas.png',
+        'icon': 'Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-leaf-dart.png',
+        'smallIcon': 'Assets/_Aevareth_Monster_Realm/Resources/Aevareth/BattleHud/Skills/grass-leaf-dart.png',
+        'material': 'leaf',
+    },
+}
 
 # Frame-row contract per category, written into every art prompt and enforced by the Editor tool.
 ROWS = {
@@ -193,12 +209,12 @@ def spec(record):
     pid = production_id(record)
     slug = pid.split('-', 1)[1]
     category = record['category']
-    prep, release, contact, recovery = MARKERS[category]
+    prep, release, contact, recovery = MARKER_OVERRIDES.get(record['id'], MARKERS[category])
     primary, dark, light, words = PALETTE[record['element']]
     status = category in ('Buff', 'Shield') or category == 'Debuff'
     base = 'Assets/_Aevareth_Monster_Realm/'
     phases = ['charge', 'release', 'impact', 'block', 'recovery'] + (['status-hit', 'status-exit'] if status else [])
-    return {
+    result = {
         'productionId': pid, 'prototypeId': record['id'], 'name': record['name'], 'element': record['element'],
         'category': category, 'motion': motion, 'duration': duration,
         'preparation': prep, 'release': release, 'contact': contact, 'recovery': recovery,
@@ -213,6 +229,8 @@ def spec(record):
         'prefab': base + f'Prefabs/Skills/{pid}.prefab',
         'artSource': f'tools/artwork/sources/{slug}',
     }
+    result.update(ASSET_REUSE.get(record['id'], {}))
+    return result
 
 
 def art_source(record, s):
@@ -240,11 +258,20 @@ def art_source(record, s):
         f'{record["name"].upper()}, a {record["element"]} {s["category"]} skill. Square PNG with genuine transparent alpha outside one round disk, '
         f'circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in {words}. Centre motif: the skill\'s signature, '
         f'"{s["tracks"][2]}", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.')
+    if s.get('assetReuse'):
+        generation = ('Reuse the existing Leaf Dart atlas, imported 16 sprite subassets, rune, small battle artwork and '
+                      'serialized material bindings; do not generate or write any new image or sprite assets.')
+        preparation = 'No artwork generation: the explicit Editor pipeline consumes the retained Leaf Dart assets.'
+        atlas_prompt = 'Reuse-only provenance: ' + s['atlas'] + '. Do not generate an atlas or alter its sprite slicing.'
+        rune_prompt = 'Reuse-only provenance: ' + s['icon'] + ' and ' + s['smallIcon'] + '. Do not generate a rune or small icon.'
+    else:
+        generation = 'Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.'
+        preparation = 'python tools/artwork/pipeline-skill.py ' + s['productionId']
     return {
         'skill': record['name'], 'source_prototype': record['id'], 'production_id': s['productionId'],
-        'generation': 'Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.',
+        'generation': generation,
         'frame_contract': lines, 'atlas_prompt': atlas_prompt, 'rune_prompt': rune_prompt,
-        'preparation': 'python tools/artwork/pipeline-skill.py ' + s['productionId'],
+        'preparation': preparation,
         'atlas': s['atlas'], 'icon': s['icon'], 'small_icon': s['smallIcon'],
     }
 
