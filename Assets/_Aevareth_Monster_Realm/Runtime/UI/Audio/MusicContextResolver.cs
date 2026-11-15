@@ -126,8 +126,8 @@ namespace Aevareth.UI
             return new Context(cue, state.Loading ? .35f : state.ModalVisible || state.TutorialVisible ? Mathf.Min(bed, .48f) : bed);
         }
 
-        /// <summary>Music level during battle, before the player's music volume (about -7 dB).</summary>
-        public const float BattleMusicLevel = .45f;
+        /// <summary>Music level during battle, before the player's music volume (about -6.4 dB).</summary>
+        public const float BattleMusicLevel = .48f;
 
         public static string WorldCue(string mapId)
         {
