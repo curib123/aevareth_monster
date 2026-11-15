@@ -159,6 +159,13 @@ namespace Aevareth.Editor
                 Text enemyStatus = BattleLabel("EnemyBattleStatus", content,
                     string.Empty, 540, 1773, 900, 22, 17);
                 enemyStatus.color = Ivory;
+                Text enemyCondition = BattleLabel("EnemyConditionIndicator", content,
+                    string.Empty, 540, 1740, 900, 28, 20);
+                enemyCondition.color = Gold;
+                enemyCondition.fontStyle = FontStyle.Bold;
+                enemyCondition.alignment = TextAnchor.MiddleCenter;
+                enemyCondition.raycastTarget = false;
+                enemyCondition.gameObject.SetActive(false);
 
                 Button muteButton = ActionButton("BattleSoundButton", content, "SOUND: ON", 166, 1870, 180, 38);
                 Button motionButton = ActionButton("BattleMotionButton", content, "MOTION: FULL", 863, 1870, 270, 38);
@@ -200,6 +207,13 @@ namespace Aevareth.Editor
                 RectTransform playerFill = HpTrack("Player", content, 332, 700, 435, 18);
                 Text playerHp = BattleLabel("PlayerHp", content,
                     player.MaxHp + " / " + player.MaxHp, 623, 700, 132, 30, 23);
+                Text playerCondition = BattleLabel("PlayerConditionIndicator", content,
+                    string.Empty, 388, 660, 590, 28, 20);
+                playerCondition.color = Gold;
+                playerCondition.fontStyle = FontStyle.Bold;
+                playerCondition.alignment = TextAnchor.MiddleLeft;
+                playerCondition.raycastTarget = false;
+                playerCondition.gameObject.SetActive(false);
                 Text energyCaption = BattleLabel("PlayerEnergyCaption", content,
                     "EP", 126, 686, 54, 34, 22);
                 energyCaption.color = Cyan;
@@ -270,6 +284,8 @@ namespace Aevareth.Editor
                 Set(serialized, "_playerName", playerName);
                 Set(serialized, "_enemyHp", enemyHp);
                 Set(serialized, "_playerHp", playerHp);
+                Set(serialized, "_enemyCondition", enemyCondition);
+                Set(serialized, "_playerCondition", playerCondition);
                 Set(serialized, "_enemyHpFill", enemyFill);
                 Set(serialized, "_playerHpFill", playerFill);
                 Set(serialized, "_energyText", energyText);

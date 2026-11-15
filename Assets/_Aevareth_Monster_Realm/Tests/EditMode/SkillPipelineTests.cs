@@ -116,6 +116,7 @@ namespace Aevareth.Tests.EditMode
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath);
             Assert.That(catalog, Is.Not.Null);
+            bool conditionHudReady = BattleConditionHudAuthoring.HasSavedBindings();
             foreach (var spec in PipelineSkillProduction.LoadSpecs())
             {
                 if (!BattleSkillPipeline.IsPromoted(spec.productionId))
@@ -123,7 +124,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(catalog.Find(spec.productionId), Is.Null, spec.productionId + " must not be registered before promotion.");
                     continue;
                 }
-                Assert.That(spec.conditionIndicator, Is.False, spec.productionId + " needs the condition HUD indicator first.");
+                if (spec.conditionIndicator)
+                    Assert.That(conditionHudReady, Is.True, spec.productionId + " needs the saved condition HUD indicator.");
                 Assert.That(PipelineSkillProduction.MissingAssets(spec), Is.Empty, spec.productionId);
                 var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
                 Assert.That(PipelineSkillProduction.Validate(spec, presentation), Is.Empty, spec.productionId);

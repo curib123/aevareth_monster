@@ -114,7 +114,10 @@ namespace Aevareth.Editor
         {
             string requested = Environment.GetEnvironmentVariable(SkillVariable);
             if (string.IsNullOrWhiteSpace(requested)) throw new InvalidOperationException("Set " + SkillVariable + " to a pipeline skill id or 'all'.");
-            var specs = requested.Trim() == "all" ? LoadSpecs().Where(s => MissingAssets(s).Count == 0 && !s.conditionIndicator).ToArray()
+            var all = LoadSpecs();
+            bool conditionHudReady = !all.Any(s => s.conditionIndicator && MissingAssets(s).Count == 0) ||
+                BattleConditionHudAuthoring.HasSavedBindings();
+            var specs = requested.Trim() == "all" ? all.Where(s => MissingAssets(s).Count == 0 && (!s.conditionIndicator || conditionHudReady)).ToArray()
                 : new[] { FindSpec(requested.Trim()) ?? throw new InvalidOperationException("Unknown pipeline skill " + requested + ".") };
             Produce(specs);
         }
@@ -128,11 +131,12 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            bool conditionHudReady = !specs.Any(s => s.conditionIndicator) || BattleConditionHudAuthoring.HasSavedBindings();
             var roster = new List<string>();
             var register = new Dictionary<string, (BattleSkillPresentation presentation, string icon)>(StringComparer.Ordinal);
             foreach (var spec in specs)
             {
-                var presentation = Prepare(spec);
+                var presentation = Prepare(spec, conditionHudReady);
                 if (!BattleSkillPipeline.IsPromoted(spec.productionId)) roster.Add(spec.productionId);
                 else if (BattleSkills.Find(spec.productionId) != null) register[spec.productionId] = (presentation, spec.icon);
                 else throw new InvalidOperationException(spec.productionId + " is on the roster but not compiled into BattleSkills yet; rerun after the recompile.");
@@ -163,13 +167,13 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
-        private static BattleSkillPresentation Prepare(Spec spec)
+        private static BattleSkillPresentation Prepare(Spec spec, bool conditionHudReady)
         {
             var skill = BattleSkillPipeline.Find(spec.productionId) ??
                 throw new InvalidOperationException(spec.productionId + " has no generated production definition.");
-            if (spec.conditionIndicator)
-                throw new InvalidOperationException(spec.name + " applies an elemental condition, which the battle HUD cannot show yet. " +
-                    "Add the condition indicator before producing it.");
+            if (spec.conditionIndicator && !conditionHudReady)
+                throw new InvalidOperationException(spec.name + " applies an elemental condition, but the saved Battle condition indicators are not authored. " +
+                    "Run Tools/Aevareth/Project/Author Battle Condition Indicators first.");
             var missing = MissingAssets(spec);
             if (missing.Count > 0) throw new InvalidOperationException(spec.name + " is missing: " + string.Join(", ", missing));
             SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases);

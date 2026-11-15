@@ -28,6 +28,8 @@ namespace Aevareth.UI
         [SerializeField] private Text _playerName;
         [SerializeField] private Text _enemyHp;
         [SerializeField] private Text _playerHp;
+        [SerializeField] private Text _enemyCondition;
+        [SerializeField] private Text _playerCondition;
         [SerializeField] private MonsterHealthPanel _enemyHealthPanel, _playerHealthPanel;
         [SerializeField] private RectTransform _enemyHpFill;
         [SerializeField] private RectTransform _playerHpFill;
@@ -1158,7 +1160,7 @@ namespace Aevareth.UI
 
         private void RefreshStatusHud()
         {
-            if (_playerStatus == null) return;
+            if (_playerStatus == null) { RefreshConditionHud(); return; }
             // Colours need rich text on the authored label; without it the plain wording still reads clearly.
             bool rich = _playerStatus.supportRichText;
             string label = _statusPresentation != null ? _statusPresentation.HudSummary(false, rich) : string.Empty;
@@ -1166,6 +1168,7 @@ namespace Aevareth.UI
             if (enemy.Length > 0) label += (label.Length > 0 ? "\n" : string.Empty) + enemy;
             SetText(_playerStatus, label);
             _playerStatus.gameObject.SetActive(label.Length > 0 && !_battle.IsOver);
+            RefreshConditionHud();
         }
 
         private void SetDisplayedHp(int playerHp, int enemyHp)
