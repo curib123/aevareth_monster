@@ -8,7 +8,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class PlatformerMotorTests
     {
-        private GameObject _floor, _player;
+        private GameObject _floor, _player, _blocker;
         private Rigidbody2D _body;
         private PlatformerMotor _motor;
 
@@ -34,6 +34,7 @@ namespace Aevareth.Tests.PlayMode
         {
             Object.Destroy(_player);
             Object.Destroy(_floor);
+            Object.Destroy(_blocker);
             yield return null;
         }
 
@@ -132,6 +133,25 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
             Assert.That(_body.linearVelocity.y, Is.LessThan(before));
+        }
+
+        [UnityTest]
+        public IEnumerator MovingRightAutomaticallyJumpsOverALowBlocker()
+        {
+            _blocker = new GameObject("Low Blocker");
+            _blocker.transform.position = new Vector2(1.1f, .35f);
+            _blocker.AddComponent<BoxCollider2D>().size = new Vector2(.5f, .7f);
+            _motor.SetMove(1f);
+
+            bool launched = false;
+            for (int i = 0; i < 30; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                launched |= _body.linearVelocity.y > 2f;
+                if (launched) break;
+            }
+
+            Assert.That(launched, Is.True, "Moving right into a low authored blocker should auto-jump.");
         }
     }
 }

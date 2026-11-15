@@ -20,9 +20,17 @@ namespace Aevareth.UI
         [SerializeField, Min(1f)] private float _maximumFallSpeed = 12f;
         [SerializeField, Min(.1f)] private float _climbSpeed = 2.4f;
         [SerializeField, Min(0.001f)] private float _groundDistance = 0.08f;
+        [SerializeField] private bool _autoJumpLowBlockers = true;
+        [SerializeField, Min(0f)] private float _autoJumpLookAhead = 0.16f;
+        [SerializeField, Min(0f)] private float _autoJumpMinimumHeight = 0.08f;
+        [SerializeField, Min(0f)] private float _autoJumpMaximumHeight = 0.75f;
+        [SerializeField, Min(0f)] private float _autoJumpClearance = 0.03f;
+        [SerializeField, Min(0f)] private float _autoJumpCooldown = 0.18f;
         [SerializeField] private LayerMask _groundLayers = ~0;
 
         private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[8];
+        private readonly RaycastHit2D[] _forwardHits = new RaycastHit2D[8];
+        private readonly Collider2D[] _clearanceHits = new Collider2D[8];
         private readonly HashSet<Collider2D> _ladders = new HashSet<Collider2D>();
         private Collider2D _bodyCollider;
         private float _move, _vertical;
@@ -31,6 +39,7 @@ namespace Aevareth.UI
         private bool _running;
         private float _jumpExpiresAt = float.NegativeInfinity;
         private float _lastGroundedAt = float.NegativeInfinity;
+        private float _autoJumpBlockedUntil = float.NegativeInfinity;
         private float _slideUntil, _slideDirection;
         private bool _inputEnabled = true;
 
@@ -75,6 +84,7 @@ namespace Aevareth.UI
             _vertical = 0f;
             ExitClimb();
             _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
+            _autoJumpBlockedUntil = float.NegativeInfinity;
             _running = false;
             _slideDirection = 0f;
             _slideUntil = 0f;
@@ -105,6 +115,8 @@ namespace Aevareth.UI
             float rate = Mathf.Approximately(target, 0f) || Mathf.Sign(target) != Mathf.Sign(velocity.x) ? _braking : _acceleration;
             velocity.x = IsSliding ? _slideDirection * _slideSpeed : Mathf.MoveTowards(velocity.x, target, rate * Time.fixedDeltaTime);
             if (velocity.y <= .05f && IsGrounded()) _lastGroundedAt = Time.time;
+            if (_inputEnabled && _move > .01f && velocity.y <= .05f && IsGrounded())
+                TryRequestAutoJump();
             if (_inputEnabled && Time.time <= _jumpExpiresAt && Time.time - _lastGroundedAt <= _coyoteSeconds)
             {
                 velocity.y = _jumpSpeed;
@@ -130,6 +142,44 @@ namespace Aevareth.UI
                 return true;
             }
             return false;
+        }
+
+        private void TryRequestAutoJump()
+        {
+            if (!_autoJumpLowBlockers || _bodyCollider == null || Time.time < _autoJumpBlockedUntil ||
+                _autoJumpLookAhead <= 0f || _autoJumpMaximumHeight < _autoJumpMinimumHeight) return;
+
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
+            int count = _bodyCollider.Cast(Vector2.right, filter, _forwardHits, _autoJumpLookAhead);
+            float feet = _bodyCollider.bounds.min.y;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = _forwardHits[i];
+                var blocker = hit.collider;
+                if (blocker == null || blocker == _bodyCollider || hit.normal.x > -.5f) continue;
+                Bounds bounds = blocker.bounds;
+                float height = bounds.max.y - feet;
+                if (height < _autoJumpMinimumHeight || height > _autoJumpMaximumHeight || !HasAutoJumpClearance(bounds)) continue;
+                _autoJumpBlockedUntil = Time.time + _autoJumpCooldown;
+                RequestJump();
+                return;
+            }
+        }
+
+        private bool HasAutoJumpClearance(Bounds blockerBounds)
+        {
+            Vector2 bodySize = _bodyCollider.bounds.size;
+            Vector2 center = new Vector2(
+                blockerBounds.max.x + bodySize.x * .5f + _autoJumpClearance,
+                blockerBounds.max.y + bodySize.y * .5f + _autoJumpClearance);
+            var filter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
+            int count = Physics2D.OverlapBox(center, bodySize, 0f, filter, _clearanceHits);
+            for (int i = 0; i < count; i++)
+            {
+                var hit = _clearanceHits[i];
+                if (hit != null && hit != _bodyCollider) return false;
+            }
+            return true;
         }
 
         private void OnTriggerEnter2D(Collider2D other)
