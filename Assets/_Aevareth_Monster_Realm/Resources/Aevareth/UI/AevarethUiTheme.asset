@@ -357,6 +357,8 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 2dd240f557f3ff14982f14a0fb4cf6dd, type: 3}
   - Id: rune_air-vortex-snare
     Sprite: {fileID: 21300000, guid: a6a19a595848a5f46bffb8f94bae0a40, type: 3}
+  - Id: rune_grass-leafsplit-volley
+    Sprite: {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

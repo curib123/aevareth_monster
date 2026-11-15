@@ -17,11 +17,14 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string ThemePath = Root + "Resources/Aevareth/UI/AevarethUiTheme.asset";
 
-        internal static void ConfigureImporters(string skillName, string sheet, string icon, string smallIcon, string audioPrefix, string[] phases)
+        internal static void ConfigureImporters(string skillName, string sheet, string icon, string smallIcon, string audioPrefix, string[] phases, bool reuseArt = false)
         {
-            Sheet(skillName, sheet);
-            SingleSprite(skillName, icon, 512);
-            SingleSprite(skillName, smallIcon, 256);
+            if (!reuseArt)
+            {
+                Sheet(skillName, sheet);
+                SingleSprite(skillName, icon, 512);
+                SingleSprite(skillName, smallIcon, 256);
+            }
             foreach (string phase in phases)
             {
                 string path = audioPrefix + phase + ".wav";

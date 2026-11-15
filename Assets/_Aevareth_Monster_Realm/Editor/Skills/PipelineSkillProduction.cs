@@ -8,6 +8,7 @@ using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using static Aevareth.Editor.CinematicAssetAuthoring;
 
 namespace Aevareth.Editor
@@ -30,7 +31,7 @@ namespace Aevareth.Editor
         [Serializable]
         public sealed class Spec
         {
-            public string productionId, prototypeId, name, element, category, motion, delivery;
+            public string productionId, prototypeId, name, element, category, motion, delivery, assetReuse;
             public float duration, preparation, release, contact, recovery;
             public int hits;
             public string[] tracks, phases;
@@ -176,7 +177,7 @@ namespace Aevareth.Editor
                     "Run Tools/Aevareth/Project/Author Battle Condition Indicators first.");
             var missing = MissingAssets(spec);
             if (missing.Count > 0) throw new InvalidOperationException(spec.name + " is missing: " + string.Join(", ", missing));
-            SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases);
+            SkillAssetImport.ConfigureImporters(spec.name, spec.atlas, spec.icon, spec.smallIcon, spec.audioPrefix, spec.phases, !string.IsNullOrEmpty(spec.assetReuse));
             if (AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab) == null) CreatePrefab(spec, skill);
             var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(spec.prefab);
             BindStrikeCues(spec, presentation);
@@ -270,7 +271,7 @@ namespace Aevareth.Editor
                 switch (spec.category)
                 {
                     case "Direct": DirectScore(spec, root, score, frames); break;
-                    case "Ranged": RangedScore(spec, root, score, frames); break;
+                    case "Ranged": if (spec.motion == "leafsplit") LeafsplitScore(spec, root, score, frames); else RangedScore(spec, root, score, frames); break;
                     case "Debuff": DebuffScore(spec, root, score, frames, skill.DealsDamage); break;
                     default: SupportScore(spec, root, score, frames); break;
                 }
@@ -283,8 +284,9 @@ namespace Aevareth.Editor
                 {
                     SkillPresentationPolishAuthoring.AddContactParticles(root, view, spec.Accent, spec.Edge, spec.Core,
                         spec.category == "Direct" ? .72f : .65f, new Vector2(0, -65), "Impact " + spec.name.ToLowerInvariant() + " fragments");
-                    SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, spec.contact, spec.recovery,
-                        spec.category == "Direct" ? 23 : 16, spec.category == "Direct" ? 4 : 2, spec.category == "Direct" ? -4 : -3);
+                    if (spec.motion != "leafsplit")
+                        SkillPresentationPolishAuthoring.AddDirectTargetReaction(score, spec.contact, spec.recovery,
+                            spec.category == "Direct" ? 23 : 16, spec.category == "Direct" ? 4 : 2, spec.category == "Direct" ? -4 : -3);
                 }
                 if (spec.persistent) AuthorStatus(spec, root, skill, frames);
                 score.ResetEffect();
@@ -343,6 +345,58 @@ namespace Aevareth.Editor
                 Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 450, Vector2.zero, false, Curve(0, .7f, 1, 1), Curve(0, 1, .75f, 1, 1, .65f)),
                 Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Target, .76f, .98f, 450, Vector2.zero, false, Curve(0, 1, 1, 1.07f), Curve(0, .7f, 1, 0))
             };
+        }
+
+        private static void LeafsplitScore(Spec s, GameObject root, SkillAuthoredSequence score, Sprite[] f)
+        {
+            float r = s.release, c = s.contact, step = (.76f - c) / 4f;
+            score.EmissionOffset = new Vector2(135, 115);
+            score.CasterAnimatesAfterContact = true;
+            score.CasterAdvance = Curve(0, 0, 1, 0);
+            score.CasterLean = Curve(0, 0, r - .06f, -3, r, 3, c, 0, 1, 0);
+            score.CasterScaleX = Curve(0, 1, r - .06f, 1.025f, c, 1, 1, 1);
+            score.CasterScaleY = Curve(0, 1, r - .06f, .975f, c, 1, 1, 1);
+            score.ProjectileArc = 20;
+            Camera(score, s, .025f, 0);
+            score.CameraShake = Curve(0, 0, c - .001f, 0, c, 3, c + step * .65f, 0,
+                c + step, 3, c + step * 1.65f, 0, c + step * 2, 3, c + step * 2.65f, 0, 1, 0);
+            score.AuthoredTargetReaction = true;
+            score.TargetRecoil = Curve(0, 0, c - .001f, 0, c, 16, c + step * .65f, 2,
+                c + step, 18, c + step * 1.65f, 2, c + step * 2, 20, s.recovery, 0, 1, 0);
+            score.TargetLean = Curve(0, 0, c - .001f, 0, c, -3, c + step * .65f, 0,
+                c + step, 3, c + step * 1.65f, 0, c + step * 2, -3, s.recovery, 0, 1, 0);
+            var charge = Row(s, root, f, 0, 4, SkillAuthoredSequence.Anchor.Caster, .02f, r, 480,
+                Vector2.zero, false, Curve(0, .55f, 1, 1.15f), Curve(0, 0, .2f, .8f, 1, 1));
+            var flights = new SkillAuthoredSequence.SpriteTrack[3];
+            for (int i = 0; i < 3; i++)
+            {
+                float end = c + i * step;
+                flights[i] = Track(root, i == 0 ? s.tracks[1] : "Split leaf " + (i + 1), f.Skip(4).Take(4).ToArray(),
+                    SkillAuthoredSequence.Anchor.Projectile, r + i * .025f, end, new Vector2(270, 190),
+                    new Vector2(-i * 90, (i - 1) * 48), Fps(s, 4, r + i * .025f, end), false, true,
+                    Curve(0, .8f, 1, 1), Curve(0, 1, 1, 1));
+                flights[i].Travel = new Vector2(i * 90, -(i - 1) * 48);
+                flights[i].Rotation = Curve(0, (i - 1) * 12, 1, (i - 1) * 6);
+            }
+            var contact = Row(s, root, f, 2, 4, SkillAuthoredSequence.Anchor.Target, c, .76f, 350,
+                Vector2.zero, false, Curve(0, .8f, 1, 1), Curve(0, 1, .85f, 1, 1, 0));
+            contact.Rotation = Curve(0, -12, .33f, 10, .66f, -6, 1, 0);
+            var dissolve = Row(s, root, f, 3, 4, SkillAuthoredSequence.Anchor.Target, .76f, .98f, 360,
+                Vector2.zero, false, Curve(0, 1, 1, 1.1f), Curve(0, .8f, 1, 0));
+            score.Sprites = new[] { charge, flights[0], flights[1], flights[2], contact, dissolve };
+            var material = AssetDatabase.LoadAssetAtPath<Material>(Root + "Art/VFX/LeafDart/leaf-dart-pollen.mat") ?? throw new InvalidOperationException("Missing Leaf Dart pollen material.");
+            score.Particles = new[] {
+                Particles(root, "Leafsplit gathering pollen", material, f[15], SkillAuthoredSequence.Anchor.Caster, .08f, r, 10, 12, 18, true),
+                Particles(root, "Leafsplit flight pollen", material, f[15], SkillAuthoredSequence.Anchor.Projectile, r, c + 2 * step, 12, 20, 24, false),
+                Particles(root, "Leafsplit dissolving motes", material, f[15], SkillAuthoredSequence.Anchor.Target, .76f, .98f, 10, 0, 55, false)
+            };
+            var glowMaterial = AssetDatabase.LoadAssetAtPath<Material>(SkillShaderParticlePolishAuthoring.MaterialPath("grass-leaf-dart")) ?? throw new InvalidOperationException("Missing Leaf Dart glow material.");
+            var glowObject = new GameObject("Leafsplit charge glow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(SkillGlowLayer));
+            glowObject.layer = root.layer; glowObject.transform.SetParent(root.transform, false);
+            glowObject.transform.SetSiblingIndex(charge.Image.transform.GetSiblingIndex());
+            var image = glowObject.GetComponent<Image>(); image.sprite = f[0]; image.material = glowMaterial; image.raycastTarget = false; image.enabled = false;
+            score.Glows = new[] { new SkillAuthoredSequence.GlowTrack { Image = image, Layer = glowObject.GetComponent<SkillGlowLayer>(), Source = 0,
+                Tint = new Color(.55f, 1, .35f), Intensity = Curve(0, 0, .12f, .18f, r, .45f, 1, 0) } };
         }
 
         private static AnimationCurve FlickLean(float release) => Curve(0, 0, release - .08f, -6, release, 4, release + .1f, 0, 1, 0);

@@ -6621,6 +6621,91 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "grass-leafsplit-volley",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-leafsplit-volley-charge.wav",
+     "beats": [
+      {
+       "name": "Leaf crown gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.037
+      },
+      {
+       "name": "Leaf crown gathers peaks",
+       "normalized": 0.215,
+       "seconds": 0.3977
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-leafsplit-volley-release.wav",
+     "beats": [
+      {
+       "name": "Three leaves release",
+       "normalized": 0.28,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-leafsplit-volley-impact.wav",
+     "beats": [
+      {
+       "name": "Three-leaf contact",
+       "normalized": 0.5,
+       "seconds": 0.0
+      },
+      {
+       "name": "Three-leaf contact hit 2",
+       "normalized": 0.565,
+       "seconds": 0.1852
+      },
+      {
+       "name": "Three-leaf contact hit 3",
+       "normalized": 0.63,
+       "seconds": 0.3055
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-leafsplit-volley-block.wav",
+     "beats": [
+      {
+       "name": "shield catches leafsplit volley",
+       "normalized": 0.5,
+       "seconds": 0.0
+      },
+      {
+       "name": "shield catches leafsplit volley hit 2",
+       "normalized": 0.565,
+       "seconds": 0.1852
+      },
+      {
+       "name": "shield catches leafsplit volley hit 3",
+       "normalized": 0.63,
+       "seconds": 0.3055
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-leafsplit-volley-recovery.wav",
+     "beats": [
+      {
+       "name": "Leaf motes dissolve",
+       "normalized": 0.8,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

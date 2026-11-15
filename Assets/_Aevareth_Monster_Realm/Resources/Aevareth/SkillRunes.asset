@@ -96,6 +96,7 @@ MonoBehaviour:
   - psychic-thought-siphon
   - psychic-prism-mind-ward
   - air-vortex-snare
+  - grass-leafsplit-volley
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -180,3 +181,4 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8d0142e4760fdd74db8b586c1b94c5b0, type: 3}
   - {fileID: 21300000, guid: 2dd240f557f3ff14982f14a0fb4cf6dd, type: 3}
   - {fileID: 21300000, guid: a6a19a595848a5f46bffb8f94bae0a40, type: 3}
+  - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}

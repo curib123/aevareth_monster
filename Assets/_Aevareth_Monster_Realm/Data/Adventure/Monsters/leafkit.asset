@@ -31,6 +31,7 @@ MonoBehaviour:
   - grass-grovebark-bulwark
   - grass-monolith-ward
   - grass-bramblequake-stomp
+  - grass-leafsplit-volley
   - water-pressure-needle
   - electric-lightning-strike
   - air-skyfang-blitz
@@ -38,7 +39,6 @@ MonoBehaviour:
   - psychic-orbitfall-breaker
   - dark-nightraven-volley
   - poison-venomglass-dart
-  - poison-venom-rupture
   Front: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   Back: {fileID: -2690792559708188323, guid: 4dc916320fe8c4942bd59fa1f75fe01b, type: 3}
   EvolutionFront:

@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     {
         private static IEnumerable<string> MultiHitTimingSkills() => new[] {
             "dark-nightclaw-triple", "light-prism-lance-salvo",
-            "poison-venomthorn-spray", "psychic-echo-palm-series" };
+            "poison-venomthorn-spray", "psychic-echo-palm-series", "grass-leafsplit-volley" };
 
         private const BindingFlags HitTimingMembers = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 

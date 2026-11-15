@@ -78,6 +78,7 @@ namespace Aevareth.Adventure
             "psychic-thought-siphon",
             "psychic-prism-mind-ward",
             "air-vortex-snare",
+            "grass-leafsplit-volley",
         };
     }
 }
