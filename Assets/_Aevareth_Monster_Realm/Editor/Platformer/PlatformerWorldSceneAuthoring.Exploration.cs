@@ -16,6 +16,9 @@ namespace Aevareth.Editor
     {
         private const string ExplorationRoot = "Exploration Adventure";
         private const string ChestTemplatePath = CampaignRoot + "Prefabs/PlatformerTreasureChest.prefab";
+        private const int ExistingOptionalWildlifeCount = 4;
+        private const int OptionalWildlifeCount = 8;
+        private const int NativeCommonCount = 5;
         private static readonly string[] RefugeClues = {
             "Follow the rising seeds above the root arches.", "Pearl lights climb the dry ledges above the tide.",
             "Warm ash drifts upward through the broken chimney.", "Feathers circle the highest sheltered cloudstones.",
@@ -77,8 +80,15 @@ namespace Aevareth.Editor
                         if (!Mathf.Approximately(trigger.size.y, 2.2f)) continue;
                         trigger.size = new Vector2(trigger.size.x, .8f); changed = true;
                     }
+                    bool wildlifeChanged = EnsureAdditionalWildlife(course, map, index);
+                    changed |= wildlifeChanged;
+                    if (wildlifeChanged) EditorUtility.SetDirty(map);
                     VerifyExploration(course, map);
-                    if (changed) SaveExplorationCourse(course, path, verdantScene, index);
+                    if (changed)
+                    {
+                        SaveExplorationCourse(course, path, verdantScene, index);
+                        AssetDatabase.SaveAssets();
+                    }
                     Debug.Log("EXPLORATION_PRESERVED: " + id);
                     return;
                 }
@@ -87,7 +97,7 @@ namespace Aevareth.Editor
                 if (view == null || map.Nodes.Any(node => !view.SupportsLocation(map.Id, node.Id)) || course.GetComponent<PlatformerStoryPresentation>() == null)
                     throw new InvalidOperationException("Only complete existing course hierarchies can be extended.");
                 var commons = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common && monster.Element == map.Element).Distinct().ToArray();
-                if (commons.Length < 4) throw new InvalidOperationException("The existing world needs its native Common families.");
+                if (commons.Length < NativeCommonCount) throw new InvalidOperationException("The existing world needs its native Common families.");
                 var arrival = originalPoints.Single(point => point.Matches(id, "arrival"));
                 float groundY = ((Transform)new SerializedObject(arrival).FindProperty("_checkpoint").objectReferenceValue).position.y - .03f;
                 float east = originalPoints.Max(point => point.transform.position.x);
@@ -109,17 +119,19 @@ namespace Aevareth.Editor
                     float x = ClearExplorationX(course.GetComponentsInChildren<PlatformerStoryPoint>(true), Mathf.Lerp(12f, east - 15f, (n + .4f) / 4f));
                     AppendCourseLocations(course, map, new[] { node }, x, 8f, groundY);
                 }
-                for (int n = 0; n < 4; n++)
+                for (int n = 0; n < OptionalWildlifeCount; n++)
                 {
                     string milestone = n == 0 ? "arrival" : n == 1 ? "wild-meadow" : "wild-ruins";
                     var gate = map.Nodes.Single(node => node.Id == milestone);
-                    var node = new MapNodeDefinition { Id = "roaming-wild-" + (n + 1), Title = commons[n].DisplayName + " Habitat",
+                    var node = new MapNodeDefinition { Id = "roaming-wild-" + (n + 1), Title = commons[n % commons.Length].DisplayName + " Habitat",
                         Trigger = NodeTrigger.Wild, AllowReplay = true, PrerequisiteNodeIds = new[] { milestone },
-                        NeighborNodeIds = new[] { milestone }, WildPool = new[] { commons[n] },
+                        NeighborNodeIds = new[] { milestone }, WildPool = new[] { commons[n % commons.Length] },
                         Level = n == 0 ? Mathf.Clamp(index * 3 + 2, 2, 32) : gate.Level,
                         RewardCoins = 12 + index * 3, CaptureResistance = 1f };
                     AddExplorationNode(map, node);
-                    float preferred = n == 0 ? 3.5f : n == 3 ? Mathf.Lerp(west + 18f, -12f, .5f) : Mathf.Lerp(18f, east - 20f, .2f + n * .23f);
+                    float preferred = n < ExistingOptionalWildlifeCount ?
+                        (n == 0 ? 3.5f : n == 3 ? Mathf.Lerp(west + 18f, -12f, .5f) : Mathf.Lerp(18f, east - 20f, .2f + n * .23f)) :
+                        AdditionalWildlifePreferredX(n, west, east);
                     float x = ClearExplorationX(course.GetComponentsInChildren<PlatformerStoryPoint>(true), preferred);
                     AppendCourseLocations(course, map, new[] { node }, x, 8f, groundY);
                 }
@@ -146,7 +158,7 @@ namespace Aevareth.Editor
                 VerifyExploration(course, map);
                 SaveExplorationCourse(course, path, verdantScene, index);
                 AssetDatabase.SaveAssets();
-                Debug.Log("EXPLORATION_AUTHORED: " + id + "; chests=4; optionalWild=4; legendary=1");
+                Debug.Log("EXPLORATION_AUTHORED: " + id + "; chests=4; optionalWild=" + OptionalWildlifeCount + "; legendary=1");
             }
             finally
             {
@@ -167,6 +179,111 @@ namespace Aevareth.Editor
                 }
             }
             finally { Environment.SetEnvironmentVariable("AEVARETH_AUTHOR_WORLD", selected); }
+        }
+
+        private static bool EnsureAdditionalWildlife(GameObject course, MapDefinition map, int index)
+        {
+            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var commons = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common && monster.Element == map.Element).Distinct().ToArray();
+            if (commons.Length < NativeCommonCount) throw new InvalidOperationException("The existing world needs its five native Common families before adding habitats.");
+            var arrival = points.Single(point => point.Matches(map.Id, "arrival"));
+            float groundY = ((Transform)new SerializedObject(arrival).FindProperty("_checkpoint").objectReferenceValue).position.y - .03f;
+            float east = points.Max(point => point.transform.position.x);
+            float west = points.Min(point => point.transform.position.x);
+            var root = course.transform.Find(ExplorationRoot);
+            if (root == null) throw new InvalidOperationException("Preserve the existing exploration hierarchy before adding wildlife.");
+            var sprites = index == 0 ? VerdantExplorationSprites() : LoadElementalSprites(map);
+            float surfaceOffset = index == 0 ? 0f : PlatformerWorldArtImport.PlatformSurfaceOffset(map);
+            var habitats = new List<MapNodeDefinition>();
+            bool changed = false;
+
+            for (int n = ExistingOptionalWildlifeCount; n < OptionalWildlifeCount; n++)
+            {
+                string id = "roaming-wild-" + (n + 1);
+                var native = commons[n % commons.Length];
+                var matches = map.Nodes.Where(node => node.Id == id).ToArray();
+                if (matches.Length > 1) throw new InvalidOperationException("Preserve the duplicate wildlife node for review: " + id);
+                MapNodeDefinition node;
+                if (matches.Length == 0)
+                {
+                    var gate = map.Nodes.Single(item => item.Id == "wild-ruins");
+                    node = new MapNodeDefinition {
+                        Id = id, Title = native.DisplayName + " Habitat", Position = gate.Position, FieldPosition = gate.FieldPosition,
+                        Trigger = NodeTrigger.Wild, AllowReplay = true, PrerequisiteNodeIds = new[] { gate.Id },
+                        NeighborNodeIds = new[] { gate.Id }, WildPool = new[] { native }, Level = gate.Level,
+                        RewardCoins = 12 + index * 3, CaptureResistance = 1f
+                    };
+                    AddExplorationNode(map, node);
+                    changed = true;
+                }
+                else
+                {
+                    node = matches[0];
+                    ValidateAdditionalWildlifeNode(node, map, index, native);
+                }
+                habitats.Add(node);
+
+                var pointMatches = points.Where(point => point.Matches(map.Id, id)).ToArray();
+                if (pointMatches.Length > 1) throw new InvalidOperationException("Preserve the duplicate wildlife point for review: " + id);
+                if (pointMatches.Length == 0)
+                {
+                    float preferred = AdditionalWildlifePreferredX(n, west, east);
+                    float x = ClearExplorationX(course.GetComponentsInChildren<PlatformerStoryPoint>(true), preferred);
+                    AppendCourseLocations(course, map, new[] { node }, x, 8f, groundY);
+                    points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                    changed = true;
+                }
+            }
+
+            var presenter = course.GetComponent<PlatformerStoryPresentation>();
+            bool missingActor = presenter == null || habitats.Any(node => !HasActorBinding(presenter, map.Id, node.Id));
+            if (missingActor)
+            {
+                AppendActorBindings(course.GetComponent<PlatformerAdventureView>(), map);
+                changed = true;
+            }
+
+            foreach (var node in habitats)
+            {
+                if (root.Find("Discovery - " + node.Id) != null) continue;
+                int n = int.Parse(node.Id.Substring("roaming-wild-".Length)) - 1;
+                AuthorGroundedDiscovery(course, map, root, sprites, node, groundY,
+                    1.2f + .3f * (n - ExistingOptionalWildlifeCount), index + n, Math.Max(0, index - 1), surfaceOffset);
+                changed = true;
+            }
+            return changed;
+        }
+
+        private static void ValidateAdditionalWildlifeNode(MapNodeDefinition node, MapDefinition map, int index, MonsterDefinition native)
+        {
+            var gate = map.Nodes.Single(item => item.Id == "wild-ruins");
+            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.Legendary || !node.AllowReplay ||
+                node.WildPool == null || node.WildPool.Length != 1 || node.WildPool[0] != native || node.Level != gate.Level ||
+                node.PrerequisiteNodeIds == null || !node.PrerequisiteNodeIds.SequenceEqual(new[] { gate.Id }) ||
+                node.NeighborNodeIds == null || !node.NeighborNodeIds.SequenceEqual(new[] { gate.Id }) ||
+                node.RewardCoins != 12 + index * 3 || !Mathf.Approximately(node.CaptureResistance, 1f))
+                throw new InvalidOperationException("Preserve the existing authored wildlife node instead of rewriting it: " + node.Id);
+        }
+
+        private static bool HasActorBinding(PlatformerStoryPresentation presenter, string worldId, string locationId)
+        {
+            if (presenter == null) return false;
+            var actors = new SerializedObject(presenter).FindProperty("_actors");
+            for (int i = 0; i < actors.arraySize; i++)
+            {
+                var actor = actors.GetArrayElementAtIndex(i);
+                if (actor.FindPropertyRelative("WorldId").stringValue == worldId &&
+                    actor.FindPropertyRelative("LocationId").stringValue == locationId)
+                    return true;
+            }
+            return false;
+        }
+
+        private static float AdditionalWildlifePreferredX(int habitatIndex, float west, float east)
+        {
+            float fraction = (habitatIndex - ExistingOptionalWildlifeCount + .5f) /
+                (OptionalWildlifeCount - ExistingOptionalWildlifeCount);
+            return Mathf.Lerp(west + 12f, east - 12f, fraction);
         }
 
         private static void SaveExplorationCourse(GameObject course, string path, Scene verdantScene, int index)

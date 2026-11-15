@@ -21,7 +21,7 @@ namespace Aevareth.Tests.EditMode
             string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD")) || Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD") == id);
 
         [TestCaseSource(nameof(Worlds))]
-        public void SavedWorldHasFourAnimatedRewardBoxesAndNativeOptionalWildlife(string id)
+        public void SavedWorldHasEightAnimatedRewardBoxesAndNativeOptionalWildlife(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
             var course = Course(map);
@@ -43,7 +43,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(point.GetComponent<BoxCollider2D>().bounds.min.y, Is.GreaterThan(ground + 1.8f), "A raised box must require reaching its shelf.");
             }
             var roaming = map.Nodes.Where(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal)).ToArray();
-            Assert.That(roaming.Length, Is.EqualTo(4));
+            Assert.That(roaming.Length, Is.EqualTo(8));
+            Assert.That(roaming.Select(node => node.WildPool[0].Id).Distinct().Count(), Is.EqualTo(5));
             foreach (var node in roaming)
             {
                 Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Wild));
