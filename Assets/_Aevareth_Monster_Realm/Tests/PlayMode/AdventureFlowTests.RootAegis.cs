@@ -12,9 +12,9 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest]
-        public IEnumerator RootAegisCannotStackWithGroveFocusOrEarthguard()
+        public IEnumerator RootAegisCannotStackWithGroveFocusOrGrovebarkBulwark()
         {
-            yield return OpenAuthoredSkillBattle("bramblekin","grass-root-aegis",40,9,false,new[]{"grass-grove-focus","grass-earthguard"});
+            yield return OpenAuthoredSkillBattle("bramblekin","grass-root-aegis",50,9,false,new[]{"grass-grove-focus","grass-grovebark-bulwark"});
             var screen=CurrentBattleScreen(); var battle=screen.State; var cinematic=SceneComponent<BattleCinematicPlayer>();
             var statuses=screen.GetComponent<SkillStatusController>();
             int slot=Enumerable.Range(0,battle.Skills.Count).Single(i=>battle.Skills[i].Id=="grass-root-aegis");
@@ -62,15 +62,15 @@ namespace Aevareth.Tests.PlayMode
             if(!string.IsNullOrEmpty(directory))
                 CaptureSkillFrame(cinematic,directory,"root-aegis","replaced-by-grove-focus");
 
-            int earthguard=Enumerable.Range(0,battle.Skills.Count)
-                .Single(i=>battle.Skills[i].Id=="grass-earthguard");
-            yield return Click(FindButton("BattleMoveButton"+earthguard));
+            int grovebark=Enumerable.Range(0,battle.Skills.Count)
+                .Single(i=>battle.Skills[i].Id=="grass-grovebark-bulwark");
+            yield return Click(FindButton("BattleMoveButton"+grovebark));
             yield return WaitForBattleAction();
             Assert.That(battle.GetStatusHits(false,StatusKind.Empower),Is.Zero);
             Assert.That(statuses.Find(false,StatusKind.Empower),Is.Null);
             Assert.That(groveView.gameObject.activeSelf,Is.False,
                 "The previous buff must disappear when another buff is activated.");
-            Assert.That(statuses.Find(false,StatusKind.Focus),Is.Not.Null);
+            Assert.That(statuses.Find(false,StatusKind.Guard),Is.Not.Null);
             Assert.That(statuses.ActiveCount,Is.EqualTo(1));
             Assert.That(caster.anchoredPosition,Is.EqualTo(origin));
             Assert.That(arena.anchoredPosition,Is.EqualTo(cameraOrigin));
