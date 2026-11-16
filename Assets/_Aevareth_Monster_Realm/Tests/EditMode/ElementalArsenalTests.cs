@@ -3,6 +3,7 @@ using System.Reflection;
 using System.IO;
 using System.Collections.Generic;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEditor;
@@ -92,6 +93,26 @@ namespace Aevareth.Tests.EditMode
 
         private static BattleSnapshot Capture(BattleState battle) => (BattleSnapshot)typeof(BattleState)
             .GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(battle, null);
+
+        [Test] public void RetainedPresentationsStayBoundAndDeferredSupportsUseSavedFallbackTemplates()
+        {
+            var catalog=AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/ElementalSkillPresentations.asset");
+            Assert.That(catalog.Count,Is.EqualTo(82));
+            foreach(var skill in BattleSkills.All)
+            {
+                var prefab=catalog.Find(skill.Id);
+                if(skill.Readiness==SkillReadiness.ReadyForVisualProduction)
+                {Assert.That(prefab,Is.Null,skill.Id);continue;}
+                Assert.That(prefab,Is.Not.Null,skill.Id);Assert.That(prefab.Artwork,Is.Not.Null,skill.Id);
+                Assert.That(prefab.AuthoredSequence,Is.Not.Null,skill.Id);
+                for(int phase=0;phase<4;phase++)Assert.That(prefab.Cue(phase),Is.Not.Null,skill.Id+" phase "+phase);
+                Assert.That(prefab.RecoveryCue,Is.Not.Null,skill.Id);
+                Assert.That(SkillArtworkView.Resolve(skill),Is.Not.Null,skill.Id);
+            }
+            Assert.That(Resources.Load<SkillStatusPresentation>(SkillStatusPresentation.FallbackResource),Is.Not.Null);
+            Assert.That(Resources.Load<SkillArtworkView>(SkillArtworkView.PrefabResource),Is.Not.Null);
+        }
 
         private static MonsterDefinition[] Monsters() => AssetDatabase.FindAssets("t:MonsterDefinition",
                 new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
