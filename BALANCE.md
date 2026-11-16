@@ -22,7 +22,7 @@ The base battle reward is:
 
 `round(20 × (encounter level + 1) × BattleExperienceScale × encounter multiplier)`
 
-The current values are `BattleExperienceScale = 0.5`, trainer multiplier `1.5`, boss multiplier `2.5`, and quest scale `0.08`. Participant-level reward applies the configured ratio clamp of 0.30–1.50. These are existing production rules; the audit did not retune them without a verified gameplay defect and a target curve.
+The current values are `BattleExperienceScale = 0.5`, trainer multiplier `1.5`, boss multiplier `2.5`, and quest scale `0.08`. Participant-level reward applies the configured ratio clamp of 0.30–1.50. Quest rewards were left unchanged; the P1 progression fix uses the existing earned-catch-up authority instead of inflating story EXP.
 
 ### Capture and economy
 
@@ -54,17 +54,17 @@ The seeded campaign audit evaluated four scenarios from the actual activity cata
 | World | Guardian | Solo | Party 3 round-robin | Party 3 with earned catch-up/rest |
 | --- | ---: | ---: | ---: | ---: |
 | Verdant | 12 | 3 | 2 | 2 |
-| Tideglass | 22 | 10 | 6 | 14 |
-| Emberfall | 32 | 15 | 7 | 24 |
-| Zephyr | 42 | 21 | 11 | 34 |
-| Stormforge | 52 | 27 | 15 | 44 |
-| Frostveil | 62 | 32 | 17 | 54 |
-| Dawnspire | 72 | 38 | 21 | 64 |
-| Umbral | 82 | 43 | 24 | 74 |
-| Venomfen | 92 | 49 | 27 | 84 |
-| Astral | 99 | 55 | 30 | 94 |
+| Tideglass | 22 | 10 | 6 | 17 |
+| Emberfall | 32 | 15 | 7 | 27 |
+| Zephyr | 42 | 21 | 11 | 37 |
+| Stormforge | 52 | 27 | 15 | 47 |
+| Frostveil | 62 | 32 | 17 | 57 |
+| Dawnspire | 72 | 38 | 21 | 67 |
+| Umbral | 82 | 43 | 24 | 77 |
+| Venomfen | 92 | 49 | 27 | 87 |
+| Astral | 99 | 55 | 30 | 97 |
 
-There was no level cap hit in these projections, but the first three columns show a clear gap between mandatory story XP and the authored guardian level. This is a product/balance decision point: adding arbitrary XP or lowering guardian levels would change the intended economy and combat curve without human-play evidence. The next tuning pass should choose an intended player policy—optional encounters, repeat training, party catch-up, or a deliberate guardian challenge—then rerun the same deterministic audit against that target.
+There was no level cap hit in these projections. The selected policy is optional-training progression with earned camp catch-up: `CatchUpLevelOffset` is now **5** (the supported upper bound), so a later-world camp floors owned companions at the world minimum plus five levels, capped below that world’s maximum. The deterministic party-with-catch-up path is now within five levels of every Guardian after Verdant; Astral is within two. Verdant intentionally remains the beginner opening where optional wilds and trainers teach the full loop. A person still needs to play this route before beta approval.
 
 ## Simulation results
 
@@ -76,11 +76,12 @@ The corrected seeded audit used 50 Common species, 10 worlds, levels 1/10/20/40/
 - 0 illegal actions.
 - 0 stress stalls after the authored Zephmoth Momentum fix; the five level-80 defence/native-mirror cases now finish within the 120-round cap.
 - 360 authored tactical-policy cases, with 0 stalls and 0 illegal actions.
+- P1 campaign/content contract: 28/28 focused EditMode cases pass; the saved-course audit set passes 45/45.
 
 The audit’s own limitation is important: these are reproducible comparisons, not optimal-play win rates, statistical certification, or a substitute for a human/mobile playthrough.
 
-## Balance decision backlog
+## Remaining validation
 
-1. Decide the intended campaign leveling policy before changing `GameBalance` or map levels.
-2. Measure encounter pacing on a device before increasing the current flat 13-wild-node world pattern.
+- Human progression pacing and Android encounter frequency remain unverified; the authored density now rises from 13 total wild nodes in the first two worlds to 17 in the final two, using only existing native Common assets and saved course sockets.
+- Full native-suite, physical-device, performance and build gates remain release blockers in `BETA_READINESS.md`.
 

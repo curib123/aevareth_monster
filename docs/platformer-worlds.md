@@ -55,10 +55,10 @@ stable. Successor main-story routes extend east and regional optional paths
 extend west, with boundary walls and bounded cameras. Shared player and HUD
 prefabs retain movement, touch, portrait safe-area and pause behavior.
 
-The exploration extension adds 27 boxes and 40 visible native Common habitats
-to the 13 retained treasure locations. Each world has four boxes and four new
-habitats: one near arrival and three on optional raised branches. Existing wild
-encounters remain. Saved `Exploration Adventure` branches use each world's
+The exploration extension adds 27 boxes and 60 visible native Common habitats
+to the retained treasure locations. Each world has four boxes and a width-scaled
+set of four to eight new replayable habitats: one near arrival and the remainder
+on optional raised branches. Existing wild encounters remain. Saved `Exploration Adventure` branches use each world's
 platform artwork, short ascents, supported shelves and low route obstacles.
 Verdant Reach is one linear, horizontal road. Its floating platforms, vines and
 raised walks remain as scenery only: their colliders, platform effectors and

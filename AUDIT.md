@@ -7,9 +7,9 @@ Validation project: `C:\Users\studi\aevareth-sigil-validation` (disposable copy)
 
 ## Result
 
-The audit fixes three validator defects and leaves the production checkout clean. No gameplay formula, identifier, save format, scene GUID, monster asset, evolution stage, or skill category was changed.
+This pass fixes the validator defects, resolves the two remaining P1 implementation decisions, and leaves the production checkout clean at handoff. No gameplay formula, identifier, save format, scene GUID, monster asset, evolution stage, or skill category was changed; the authored catch-up offset and saved exploration habitats were tuned through their existing authorities.
 
-The beta is **not ready**. The repository has strong authored-content and deterministic-simulation evidence, but the full native suite is not green, an Android/device validation gate is incomplete, and the campaign-only progression projection is below the authored guardian levels without a product decision about catch-up pacing.
+The beta is **not ready**. The repository has strong authored-content and deterministic-simulation evidence, but the full native suite is not green and Android/device validation is incomplete. The campaign policy is now explicit: mandatory story steps are not the sole leveling route; earned camp catch-up prepares later-world parties, while the first world remains the optional-training introduction.
 
 ## Source-of-truth inventory
 
@@ -42,20 +42,20 @@ Commit: `e4f5cab2` — `Correct tactical audit case count`
 
 ## Verified authored-world evidence
 
-The read-only exploration audit completed all 10 canonical worlds with zero reported findings. Each world had authored points/actors and four treasure chests; each had 13 wild encounter nodes, one boss, and 12–14 trainer nodes. The audit did not prove that higher worlds should have more wild nodes—the current authored count is flat—so density remains a design/measurement follow-up rather than an arbitrary content expansion.
+The explicit saved-course authoring pass completed all 10 canonical worlds with zero reported findings. Each world has authored points/actors and four treasure chests; replayable roaming habitats now scale from 8 in the first two worlds to 12 in the final two, for 13–17 total wild nodes including the existing story/secret encounters. The widening is additive, rotates the existing five native Common families, and is covered by the saved-binding tests; no runtime spawner was introduced.
 
 | World | Nodes | Wild | Trainers | Boss | Chests |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Verdant Reach | 114 | 13 | 14 | 1 | 4 |
 | Tideglass Coast | 118 | 13 | 13 | 1 | 4 |
-| Emberfall Peaks | 136 | 13 | 12 | 1 | 4 |
-| Zephyr Heights | 142 | 13 | 12 | 1 | 4 |
-| Stormforge Reach | 145 | 13 | 12 | 1 | 4 |
-| Frostveil Expanse | 151 | 13 | 12 | 1 | 4 |
-| Dawnspire Sanctuary | 154 | 13 | 12 | 1 | 4 |
-| Umbral Hollow | 160 | 13 | 12 | 1 | 4 |
-| Venomfen Marsh | 163 | 13 | 12 | 1 | 4 |
-| Astral Reverie | 171 | 13 | 13 | 1 | 4 |
+| Emberfall Peaks | 137 | 14 | 12 | 1 | 4 |
+| Zephyr Heights | 143 | 14 | 12 | 1 | 4 |
+| Stormforge Reach | 147 | 15 | 12 | 1 | 4 |
+| Frostveil Expanse | 153 | 15 | 12 | 1 | 4 |
+| Dawnspire Sanctuary | 157 | 16 | 12 | 1 | 4 |
+| Umbral Hollow | 163 | 16 | 12 | 1 | 4 |
+| Venomfen Marsh | 167 | 17 | 12 | 1 | 4 |
+| Astral Reverie | 175 | 17 | 13 | 1 | 4 |
 
 The tactical policy audit covered 360 authored-progression battles in Zephyr Heights and Umbral Hollow. It reported zero illegal actions and zero stalls; the former five Zephmoth stalls in the broad stress simulation did not reproduce in the authored policy matrix.
 
@@ -63,15 +63,17 @@ The five level-80 Zephmoth defence/native-mirror stress cases were rerun after a
 
 ## Remaining findings
 
-- The campaign-only projection is diagnostic, optimistic, and excludes optional/repeat encounters. It reaches the authored guardian levels only with the configured earned catch-up/rest behavior; see `BALANCE.md`.
-- The selected core EditMode run now passes 337 tests with one intentional skip after the authored-content contract fixes. The full unfiltered EditMode suite was not run and is not counted as a pass.
+- The campaign-only projection is diagnostic, optimistic, and excludes optional/repeat encounters. The selected earned catch-up/rest policy now brings later-world parties to within five levels of each Guardian before the fight; the first-world opening gap and the missing human progression playthrough remain explicit limitations.
+- The selected core EditMode run now passes 338 tests with one intentional skip and no failures after the authored-content contract fixes. The full unfiltered EditMode suite was not run and is not counted as a pass.
 - No physical Android device, real ad-network delivery, clean-install/upgrade-install test, Android performance profile, or human progression playthrough was completed.
 
 ## Evidence locations
 
-- Seeded simulation after the Zephmoth fix: `C:\Users\studi\aevareth-sigil-validation\Logs\P1-zephmoth-momentum\realm-balance-audit.json`
+- Seeded simulation after the P1 tuning: `C:\Users\studi\aevareth-sigil-validation\Logs\P1-all-balance\realm-balance-audit.json`
 - Tactical matrix: `C:\Users\studi\aevareth-sigil-validation\Logs\RealmExpansion\realm-loadout-policy-audit.json`
 - World audit: `C:\Users\studi\aevareth-sigil-validation\Logs\WorldAudit-20261116-r2\`
 - Selected core EditMode receipt: `C:\Users\studi\aevareth-sigil-validation\Logs\open-beta-core-editmode-r3.xml`
+- P1 campaign/content receipt: `C:\Users\studi\aevareth_monster\Logs\p1-contracts-editmode.xml`
+- P1 saved-course audit receipt: `C:\Users\studi\aevareth_monster\Logs\p1-exploration-audit.xml`
 - Full-suite diagnostic log: `C:\Users\studi\aevareth-sigil-validation\Logs\open-beta-editmode-full.log`
 

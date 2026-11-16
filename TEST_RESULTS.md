@@ -1,45 +1,27 @@
 # Aevareth: Monster Realm — Test Results
 
-Date: 2026-11-16. All native Unity validation was run in the disposable validation project with an explicit `AEVARETH_TEST_SESSION`; production saves and preference keys were not used.
+Date: 2026-11-16. Seeded balance validation ran in the disposable validation project; P1 saved-content checks ran against the production checkout in closed batch Editors. Every run used an explicit `AEVARETH_TEST_SESSION`; production saves and preference keys were not used.
 
 ## Results matrix
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Corrected seeded balance audit | Pass with 5 reported stress stalls | `RealmExpansion/realm-balance-audit.json` |
+| Corrected seeded balance audit | 13,200 battles; 0 stalls; 0 illegal actions; final catch-up path within five levels after Verdant | `C:\Users\studi\aevareth-sigil-validation\Logs\P1-all-balance\realm-balance-audit.json` |
 | Allocation bound contract | 300/300 pass | `RoleBounds` in seeded receipt |
 | Authored tactical policy matrix | 360 rows; 0 stalls; 0 illegal actions | `RealmExpansion/realm-loadout-policy-audit.json` |
 | Ten-world exploration audit | 10/10; 0 reported findings | `WorldAudit-20261116-r2`, `open-beta-world-audit-r2.log` |
-| Focused `RealmBalanceSimulationTests` | 4 pass, 2 fail | `focused-editmode-r2.xml` |
-| Core non-rendering EditMode selection | 302 pass, 34 fail, 1 skipped of 337 | `open-beta-core-editmode.xml` |
+| Focused P1 contracts (`RealmBalanceSimulationTests`, `ExplorationCourseContentTests`) | 28/28 pass | `Logs/p1-contracts-editmode.xml` |
+| Saved-course audit set | 45/45 pass across world/state/parallax/presentation/content checks | `Logs/p1-exploration-audit.xml` |
+| Core non-rendering EditMode selection | 338 pass, 0 fail, 1 skipped of 339 | `Logs/p1-core-editmode.xml` |
+| All-world exploration authoring idempotence | Pass; second fresh-token run preserved all authored assets | `Logs/p1-wild-density-idempotence.log` |
 | Existing advertising regression receipt | 278 pass, 7 fail; all 29 ad cases pass | `docs/ADS_TEST_REPORT.md`, `Logs/Ads/finish-editmode.xml` |
 | Full EditMode suite | Incomplete; no XML result | `open-beta-editmode-full.log` |
 | Android playtest build | Incomplete; no APK or receipt emitted | `open-beta-android-playtest.log` |
 | Physical Android/device validation | Not run | No device evidence |
 
-## Focused balance-test failures
+## P1 verification note
 
-`RealmBalanceSimulationTests` ran six cases. Four passed. Two existing fixture contracts failed:
-
-- `SeededBotUsesAnActualLegalFinishingSkill`: expected one recorded move, actual two.
-- `StallingFightStopsAtCapWithoutInventingOrRefillingMoveUses`: expected 15–60 uses spent, actual 5.
-
-The corrected seeded audit itself used the current legal skill/equipment path and reported zero illegal actions. The fixtures need review; they were not changed merely to make the run green.
-
-## Core selection failures
-
-The 337-case regex selection intentionally covered world, combat, skills, rewards, ads, saves, progression, and content. Its 34 failures include:
-
-- incomplete-skill progression fixture rejection;
-- an evolution-art path expectation mismatch;
-- habitat tests still expecting only the three original habitats although authored roaming-wild nodes now exist;
-- a monster texture memory test expecting 800 where the current receipt reports 400;
-- save and level-up fixture counts based on older contracts;
-- the two balance fixture failures above;
-- several skill execution expected-value/status assertions, including smoke screen, vortex snare, static interference, permafrost seal, hollow curse, lucid focus, and multi-hit totals;
-- an authored skill-polish prompt expectation for `grass-bramblequake-stomp`.
-
-These are actionable regression/contract-review items, not passes. No production skill or save identifier was altered to silence them.
+The campaign policy is intentionally not “story-only reaches every Guardian.” The shipped route uses optional/replayable encounters and the existing camp catch-up authority; the new regression asserts that later-world parties enter each Guardian within five levels. The first-world opening gap and a human/device progression session remain unverified.
 
 ## Full-suite limitation
 

@@ -9,7 +9,10 @@ progression and persistence authorities unchanged.
 ## Scope
 
 - Keep the existing `roaming-wild-1` through `roaming-wild-4` nodes unchanged.
-- Add `roaming-wild-5` through `roaming-wild-8` to each of the ten worlds.
+- Add `roaming-wild-5` through `roaming-wild-8` to each of the ten worlds, then
+  add one more authored habitat every two successor worlds (`roaming-wild-9`
+  through `roaming-wild-12`) so the widest courses carry the most optional
+  wildlife.
 - Use the existing five native Common `MonsterDefinition` assets for each world,
   rotating the additional habitats so the fifth native family is represented.
 - Author each new node as a saved `PlatformerStoryPoint`, checkpoint, visible
@@ -36,7 +39,8 @@ and remain idempotent on rerun.
 
 ## Verification
 
-EditMode coverage will require eight optional habitats per world, five distinct
-native Common families across those habitats, one saved point per node and valid
-monster bindings. Focused native EditMode and PlayMode checks will verify the
-saved course bindings and an existing wild capture journey remains functional.
+EditMode coverage requires eight roaming habitats in the first two worlds and
+eight to twelve in later worlds, five distinct native Common families across
+each habitat set, one saved point per node and valid monster bindings. Focused
+native EditMode and PlayMode checks will verify the saved course bindings and
+an existing wild capture journey remains functional.
