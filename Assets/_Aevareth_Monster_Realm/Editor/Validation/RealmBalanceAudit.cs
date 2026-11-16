@@ -82,7 +82,8 @@ namespace Aevareth.Editor
             var maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
             if(maps.Any(m=>m==null))throw new InvalidOperationException("The ten canonical maps must be authored before the audit.");
             var species=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(AssetDatabase.GUIDToAssetPath)
-                .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(m=>m!=null).OrderBy(m=>(int)m.Element).ThenBy(m=>m.Id,StringComparer.Ordinal).ToArray();
+                .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(m=>m!=null&&m.Type==MonsterType.Common)
+                .OrderBy(m=>(int)m.Element).ThenBy(m=>m.Id,StringComparer.Ordinal).ToArray();
             if(species.Length!=50||species.Select(m=>m.Id).Distinct(StringComparer.Ordinal).Count()!=50)throw new InvalidOperationException("Audit needs all fifty canonical unique species.");
             var catalog=RealmAdventureCatalog.Load();if(catalog==null)throw new InvalidOperationException("Build the realm adventure resource before the audit.");
             var expected=RealmAdventureContent.CreateDefaults();
