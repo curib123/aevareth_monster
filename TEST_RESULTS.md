@@ -14,6 +14,7 @@ Date: 2026-11-16. All native Unity validation was run in the disposable validati
 | Core non-rendering EditMode selection | 302 pass, 34 fail, 1 skipped of 337 | `open-beta-core-editmode.xml` |
 | Existing advertising regression receipt | 278 pass, 7 fail; all 29 ad cases pass | `docs/ADS_TEST_REPORT.md`, `Logs/Ads/finish-editmode.xml` |
 | Full EditMode suite | Incomplete; no XML result | `open-beta-editmode-full.log` |
+| Android playtest build | Incomplete; no APK or receipt emitted | `open-beta-android-playtest.log` |
 | Physical Android/device validation | Not run | No device evidence |
 
 ## Focused balance-test failures
@@ -46,7 +47,7 @@ The all-EditMode batch was launched cleanly in Unity batch mode without `-quit`,
 
 ## Android and ads
 
-The Android module is installed in Unity. A playtest APK build was attempted in the disposable project using the existing explicit `Aevareth.Editor.AndroidPlaytestBuild.Build` entry point; its final receipt is recorded in the continuation update to this report if the batch build completes. No signed release APK/AAB, device install, physical performance profile, clean-install test, or upgrade-install test is claimed here.
+The Android module is installed in Unity. A playtest APK build was attempted in the disposable project using the existing explicit `Aevareth.Editor.AndroidPlaytestBuild.Build` entry point. The run reached Android shader/player compilation and then stalled in the IL2CPP/Burst Bee stage without producing an APK or receipt; the known disposable process tree was stopped after the bounded wait. No signed release APK/AAB, device install, physical performance profile, clean-install test, or upgrade-install test is claimed here.
 
 The advertising implementation remains test-only. Existing receipts cover offline mock outcomes, callback idempotency, persistence, disabled production calls, and build safety. No real network advertisement was requested.
 

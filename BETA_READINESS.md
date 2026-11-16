@@ -18,7 +18,7 @@ The project has authored ten-world content and reproducible deterministic eviden
 | Priority | Blocker | Required evidence/action |
 | --- | --- | --- |
 | P0 | Full native EditMode suite did not produce a result and the selected core slice has 34 failures plus one skip | Establish a graphics-enabled/native-safe full-suite run, classify each failure against the current contracts, and fix verified regressions without weakening tests |
-| P0 | No real Android install/device run | Build an isolated APK/AAB, install on supported portrait Android devices, and verify clean install, upgrade install, save migration, touch, safe area, offline play, and restart recovery |
+| P0 | The isolated Android playtest build stalled in IL2CPP/Burst and emitted no APK/receipt; no real Android install/device run exists | Resolve the build-stage stall, produce an isolated APK/AAB, install on supported portrait Android devices, and verify clean install, upgrade install, save migration, touch, safe area, offline play, and restart recovery |
 | P0 | No Android performance evidence | Profile representative low/medium/high devices for CPU, GPU, memory, allocations, loading, audio, particles, and scene transitions |
 | P1 | Mandatory-story projection is below guardian levels in early and late worlds | Choose the intended catch-up/optional-training policy, then tune data only against that target and rerun seeded simulations plus human progression playthroughs |
 | P1 | Five level-80 Zephmoth native-mirror stress stalls | Decide whether the sustain interaction is acceptable; if not, fix the authoritative combat rule or encounter data and rerun the stress matrix |
