@@ -52,6 +52,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(remaining, Is.EqualTo(started - spent));
             }
         }
+        [Test] public void ZephmothDefenceMirrorStressFinishesWithinTheAuditCap()
+        {
+            var zephmoth=UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/zephmoth.asset");
+            Assert.That(zephmoth,Is.Not.Null);
+            var method=AuditType().GetMethod("Simulate",BindingFlags.Public|BindingFlags.Static);
+            foreach(int seed in new[]{0,7,47,143,2026})
+            {
+                object row=method.Invoke(null,new object[]{zephmoth,zephmoth,80,80,"defence",EnemyStrategy.Balanced,1,seed,120,false});
+                Assert.That(Field<bool>(row,"Stalled"),Is.False,"seed "+seed);
+                Assert.That(Field<int>(row,"Turns"),Is.LessThan(120),"seed "+seed);
+            }
+        }
         [Test] public void AuditEntryPointRequiresDisposableIdentityAndExternalOutput()
         {
             var method=AuditType().GetMethod("ValidateTarget",BindingFlags.Public|BindingFlags.Static);Assert.That(method,Is.Not.Null);

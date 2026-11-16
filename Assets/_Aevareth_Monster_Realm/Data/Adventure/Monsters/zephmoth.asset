@@ -77,7 +77,7 @@ MonoBehaviour:
   Attack: 11
   Defence: 13
   CritPercent: 4
-  Passive: 2
+  Passive: 3
   Rarity: 2
   Type: 0
   AcquisitionMethods: 0
