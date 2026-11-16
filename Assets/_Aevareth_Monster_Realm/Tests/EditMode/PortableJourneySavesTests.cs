@@ -130,7 +130,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.TryAllocateStat("leafkit", MonsterStat.Offence, "leafkit", new[] { monster }), Is.True);
                 var reopened = new WorldSession(where.WorldPath); // "closing and reopening the game"
                 Assert.That(reopened.LastError, Is.Empty);
-                Assert.That(reopened.LoadedSaveVersion, Is.EqualTo(14));
+                Assert.That(reopened.LoadedSaveVersion, Is.EqualTo(15));
                 Assert.That(reopened.Progress.GetAllocation("leafkit").Total, Is.EqualTo(1));
                 Assert.That(PortableJourneySaves.GetAutosaveStatus(where).HasSave, Is.True);
             }

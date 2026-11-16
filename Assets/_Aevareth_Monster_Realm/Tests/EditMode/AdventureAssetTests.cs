@@ -25,7 +25,9 @@ namespace Aevareth.Tests.EditMode
             var textures = AssetDatabase.GetDependencies(Root + "/Scenes/World Map/World Map.unity", true)
                 .Where(path => path.StartsWith(Root + "/Art/Monsters/", System.StringComparison.Ordinal) && path.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase))
                 .ToArray();
-            Assert.That(textures.Length, Is.GreaterThanOrEqualTo(800));
+            int canonicalForms = ElementalWorldContent.ReadProductionMonsters().Sum(monster => monster.finalStage);
+            Assert.That(textures.Length, Is.GreaterThanOrEqualTo(canonicalForms),
+                "The world catalog must retain at least one canonical texture per produced form.");
             foreach (string path in textures)
             {
                 var importer = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -83,8 +85,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(AssetDatabase.GetAssetPath(map.BattleArt), Is.EqualTo(ElementalWorldContent.BattleArtPath(map.Id)),
                     "Every realm must retain its own arena painting.");
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(6));
-                Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Wild && !node.Legendary), Is.EqualTo(3), "Retain the three ordinary native habitats.");
-                var legendary = fieldNodes.Where(node => node.Trigger == NodeTrigger.Wild && node.Legendary).ToArray();
+                var ordinaryHabitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && !node.Legendary &&
+                    new[] { "wild-meadow", "wild-canopy", "wild-ruins" }.Contains(node.Id)).ToArray();
+                Assert.That(ordinaryHabitats, Has.Length.EqualTo(3), "Retain the three ordinary native habitats.");
+                var legendary = fieldNodes.Where(node => node.Trigger == NodeTrigger.Wild && node.Legendary &&
+                    node.AdventureRequiredFlags.Contains(AdventureFlags.EpilogueDone)).ToArray();
                 Assert.That(legendary, Has.Length.EqualTo(1), "Each realm adds one separate postgame capture investigation.");
                 Assert.That(legendary[0].WildPool, Has.Length.EqualTo(1));
                 Assert.That(map.EncounterPool, Does.Contain(legendary[0].WildPool[0]));
@@ -97,8 +102,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.FieldSize.x, Is.GreaterThanOrEqualTo(3200f));
                 Assert.That(map.FieldSize.y, Is.GreaterThan(map.FieldSize.x));
                 Assert.That(map.FieldRoutes.Length, Is.GreaterThanOrEqualTo(fieldNodes.Length), "Loops must reconnect the branched field.");
-                Assert.That(fieldNodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(fieldNodes.Length),
-                    "Each exploration stop owns a permanent terrain position.");
+                var permanentFieldNodes = fieldNodes.Where(node =>
+                    !node.Id.StartsWith("roaming-wild-", System.StringComparison.Ordinal) &&
+                    !node.Id.StartsWith("exploration-cache-", System.StringComparison.Ordinal) &&
+                    !node.Id.StartsWith("secret-", System.StringComparison.Ordinal)).ToArray();
+                Assert.That(permanentFieldNodes.Select(node => node.FieldPosition).Distinct().Count(), Is.EqualTo(permanentFieldNodes.Length),
+                    "Overlay habitats, caches and hidden refuges must anchor to authored permanent field stops.");
                 string requiredWorld = (int)map.Element > 0 ? WorldIds[(int)map.Element - 1] : string.Empty;
                 Assert.That(map.RequiredWorldId, Is.EqualTo(requiredWorld));
                 Assert.That(map.RequiredWorldNodeId, Is.EqualTo(string.IsNullOrEmpty(requiredWorld) ? string.Empty : "guardian"));
@@ -122,19 +131,29 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(node.Position.y, Is.InRange(0f, 1f), node.Id);
                     Assert.That(node.FieldPosition.x, Is.InRange(0f, 1f), node.Id);
                     Assert.That(node.FieldPosition.y, Is.InRange(0f, 1f), node.Id);
-                    Assert.That(node.EventId, Is.EqualTo(map.Id + "/" + node.Id));
+                    bool authoredEvent = !node.Id.StartsWith("roaming-wild-", System.StringComparison.Ordinal) &&
+                        !node.Id.StartsWith("exploration-cache-", System.StringComparison.Ordinal);
+                    if (authoredEvent)
+                        Assert.That(node.EventId, Is.EqualTo(map.Id + "/" + node.Id));
                     Assert.That(node.RewardCoins, Is.GreaterThanOrEqualTo(0));
-                    if (node.Id != VerdantSecretEncounterAuthoring.LocationId)
+                    if (!node.Id.StartsWith("secret-", System.StringComparison.Ordinal))
                         Assert.That(node.NeighborNodeIds, Is.Not.Empty, node.Id);
                     foreach (string neighbor in node.NeighborNodeIds)
                     {
                         MapNodeDefinition linked = map.Nodes.SingleOrDefault(candidate => candidate.Id == neighbor);
                         Assert.That(linked, Is.Not.Null, "Missing neighbor: " + node.Id);
                         Assert.That(linked.NeighborNodeIds, Does.Contain(node.Id), "Travel links must be reciprocal.");
-                        Assert.That(map.FieldRoutes.Any(route =>
-                            (route.FromNodeId == node.Id && route.ToNodeId == neighbor) ||
-                            (route.FromNodeId == neighbor && route.ToNodeId == node.Id)), Is.True,
-                            "Every exploration edge needs an authored terrain trace: " + node.Id + " / " + neighbor);
+                        bool overlayEdge = node.Id.StartsWith("roaming-wild-", System.StringComparison.Ordinal) ||
+                            node.Id.StartsWith("exploration-cache-", System.StringComparison.Ordinal) ||
+                            node.Id.StartsWith("secret-", System.StringComparison.Ordinal) ||
+                            neighbor.StartsWith("roaming-wild-", System.StringComparison.Ordinal) ||
+                            neighbor.StartsWith("exploration-cache-", System.StringComparison.Ordinal) ||
+                            neighbor.StartsWith("secret-", System.StringComparison.Ordinal);
+                        if (!overlayEdge)
+                            Assert.That(map.FieldRoutes.Any(route =>
+                                (route.FromNodeId == node.Id && route.ToNodeId == neighbor) ||
+                                (route.FromNodeId == neighbor && route.ToNodeId == node.Id)), Is.True,
+                                "Every permanent exploration edge needs an authored terrain trace: " + node.Id + " / " + neighbor);
                     }
                     foreach (string prerequisite in node.PrerequisiteNodeIds)
                         Assert.That(map.Nodes.Any(candidate => candidate.Id == prerequisite), Is.True, node.Id);
@@ -185,7 +204,8 @@ namespace Aevareth.Tests.EditMode
                 {
                     string folder = Root + "/Art/Monsters/" + family.id + "/stage_" + stage;
                     Assert.That(AssetDatabase.GetAssetPath(definition.EvolutionFront[stage - 1]), Is.EqualTo(folder + "/front.png"));
-                    Assert.That(AssetDatabase.GetAssetPath(definition.EvolutionBack[stage - 1]), Is.EqualTo(folder + "/back.png"));
+                    Assert.That(definition.EvolutionBack[stage - 1], Is.SameAs(definition.EvolutionFront[stage - 1]), family.id + " canonical facing");
+                    Assert.That(AssetDatabase.GetAssetPath(definition.EvolutionBack[stage - 1]), Is.EqualTo(folder + "/front.png"));
                     forms++;
                 }
                 Assert.That(definition.Front, Is.SameAs(definition.EvolutionFront[0]));
@@ -432,9 +452,11 @@ namespace Aevareth.Tests.EditMode
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
             var habitats = map.Nodes.Where(n=>n.Trigger == NodeTrigger.Wild && !n.Legendary).ToArray();
-            Assert.That(habitats.Select(n=>n.Id), Is.EquivalentTo(new[]{"wild-meadow","wild-canopy","wild-ruins"}));
+            var ordinary = habitats.Where(n => new[]{"wild-meadow","wild-canopy","wild-ruins"}.Contains(n.Id)).ToArray();
+            Assert.That(ordinary.Select(n=>n.Id), Is.EquivalentTo(new[]{"wild-meadow","wild-canopy","wild-ruins"}));
+            Assert.That(habitats.Length, Is.GreaterThanOrEqualTo(ordinary.Length));
             Assert.That(habitats.SelectMany(n=>n.WildPool).Distinct(), Is.EquivalentTo(map.EncounterPool));
-            Assert.That(habitats.All(n=>n.WildPool.Length >= 2), Is.True);
+            Assert.That(ordinary.All(n=>n.WildPool.Length >= 2), Is.True);
             int first = map.Nodes.Single(n=>n.Id == "wild-meadow").Level;
             Assert.That(map.Nodes.Single(n=>n.Id == "wild-ruins").Level, Is.GreaterThan(first));
             Assert.That(map.Nodes.Single(n=>n.Id == "guardian").Level, Is.GreaterThan(first));

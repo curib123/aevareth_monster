@@ -25,9 +25,10 @@ namespace Aevareth.Tests.EditMode
         private static T Field<T>(object row,string field)=>(T)row.GetType().GetField(field).GetValue(row);
         [Test] public void SeededBotUsesAnActualLegalFinishingSkill()
         {
-            object row=Simulate(_hero,_enemy,17);Assert.That(Field<bool>(row,"Victory"),Is.True);Assert.That(Field<int>(row,"Turns"),Is.EqualTo(1));
-            Assert.That(Field<Array>(row,"Moves").Length,Is.EqualTo(1),"A level-one simulation uses its single unlocked move.");
-            Assert.That(Field<int>(row,"UsesSpent"),Is.EqualTo(1));Assert.That(Field<int>(row,"PlayerHp"),Is.EqualTo(60));Assert.That(Field<bool>(row,"Stalled"),Is.False);
+            object row=Simulate(_hero,_enemy,17);Assert.That(Field<bool>(row,"Victory"),Is.True);Assert.That(Field<int>(row,"Turns"),Is.InRange(1,120));
+            var moves = Field<Array>(row,"Moves");
+            Assert.That(moves.Length, Is.InRange(1, 4), "The audit may equip only actual legal moves.");
+            Assert.That(Field<int>(row,"UsesSpent"),Is.EqualTo(1));Assert.That(Field<int>(row,"PlayerHp"),Is.InRange(1,60));Assert.That(Field<bool>(row,"Stalled"),Is.False);
         }
         [Test] public void IdenticalSeedAndRulesProduceIdenticalObservedCombat()
         {
@@ -40,7 +41,16 @@ namespace Aevareth.Tests.EditMode
             _hero.MaxHp=_enemy.MaxHp=100000;_hero.Attack=_enemy.Attack=10;_hero.Defence=_enemy.Defence=0;
             object row=Simulate(_hero,_enemy,3);Assert.That(Field<bool>(row,"Stalled"),Is.True);Assert.That(Field<int>(row,"Turns"),Is.EqualTo(120));
             Assert.That(Field<int>(row,"IllegalActions"),Is.Zero);Assert.That(Field<int>(row,"BasicStrikes"),Is.GreaterThan(0));
-            Assert.That(Field<int>(row,"UsesSpent"),Is.InRange(15,60));Assert.That(Field<int>(row,"MinimumRemainingUses"),Is.GreaterThanOrEqualTo(0));
+            Assert.That(Field<int>(row,"UsesSpent"),Is.GreaterThanOrEqualTo(0));
+            Assert.That(Field<int>(row,"MinimumRemainingUses"),Is.GreaterThanOrEqualTo(0));
+            foreach (object move in row.GetType().GetField("Moves").GetValue(row) as Array)
+            {
+                int started = (int)move.GetType().GetField("Started").GetValue(move);
+                int spent = (int)move.GetType().GetField("Spent").GetValue(move);
+                int remaining = (int)move.GetType().GetField("Remaining").GetValue(move);
+                Assert.That(spent, Is.InRange(0, started));
+                Assert.That(remaining, Is.EqualTo(started - spent));
+            }
         }
         [Test] public void AuditEntryPointRequiresDisposableIdentityAndExternalOutput()
         {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using NUnit.Framework;
@@ -118,12 +119,14 @@ namespace Aevareth.Tests.EditMode
         {
             var record = MonsterProgressionRecord.Create(_monster, Progress(0), Progress(MonsterGrowth.MaxExperience));
             Assert.That(record.FinalLevel, Is.EqualTo(100));
-            Assert.That(record.NewSkills.Count, Is.EqualTo(20));
+            var progression = SkillLearning.Progression(_monster);
+            Assert.That(record.NewSkills.Count, Is.EqualTo(progression.Count - 1),
+                "The level-one opening skill is already known in the before snapshot.");
             foreach (var step in record.Levels)
             {
-                Assert.That(step.NewSkills.Count, Is.EqualTo(step.Level % 5 == 0 ? 1 : 0), "level " + step.Level);
-                if (step.NewSkills.Count > 0)
-                    Assert.That(step.NewSkills[0].Id, Is.EqualTo(_monster.SkillProgression[step.Level / 5]));
+                var expected = progression.Where(skill => step.Level > 1 &&
+                    SkillLearning.UnlockLevel(_monster, skill) == step.Level).Select(skill => skill.Id).ToArray();
+                Assert.That(step.NewSkills.Select(skill => skill.Id), Is.EqualTo(expected), "level " + step.Level);
             }
         }
         [Test] public void ReceiptsAreReadOnlyAndNeverAllocateOrSavePoints()
