@@ -18,27 +18,15 @@ MonoBehaviour:
     makes a quiet glade feel even more serene.
   Element: 9
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - psychic-orbitfall-breaker
-  - psychic-foresight-palm
-  - psychic-mindwave-ripple
-  - psychic-mindquake-dome
-  - psychic-echo-palm-series
   - psychic-psyshard-sigil
+  - psychic-mindwave-ripple
   - psychic-thought-siphon
+  - grass-thornspire-barrage
+  - psychic-mindquake-dome
   - psychic-prism-mind-ward
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - water-torrent-combo
+  - psychic-echo-palm-series
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   Back: {fileID: 9207541054723020084, guid: 7d6d8ba54a34e1043994842b6fad2aa3, type: 3}
   EvolutionFront:

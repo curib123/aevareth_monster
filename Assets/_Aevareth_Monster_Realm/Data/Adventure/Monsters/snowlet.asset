@@ -18,27 +18,15 @@ MonoBehaviour:
     before scampering after their friends.
   Element: 5
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
   - ice-glacier-needle
-  - ice-whiteout-basin
-  - ice-hailstep-volley
-  - ice-rimeshard-volley
-  - ice-frostbite-fang
+  - electric-tidecall-arc
   - ice-crystal-poise
-  - ice-glacial-bastion
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
+  - ice-rimeshard-volley
   - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - ice-whiteout-basin
+  - ice-glacial-bastion
+  - ice-hailstep-volley
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   Back: {fileID: 9207541054723020084, guid: 3cd0139b765a9aa49bfe992aeb99c146, type: 3}
   EvolutionFront:

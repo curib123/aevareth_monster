@@ -233,8 +233,11 @@ namespace Aevareth.UI
 
         }
 
-        private static string Name(StatusKind status)
+        private string Name(StatusKind status)
         {
+            var source = BattleSkills.Find(_sourceSkillId);
+            if (source != null && source.SupportCriticalPoints < 0)
+                return source.SupportOffencePercent < 0 ? "Attack / Critical Down" : "Critical Down";
             switch (status)
             {
                 case StatusKind.Empower: return "Attack Up";

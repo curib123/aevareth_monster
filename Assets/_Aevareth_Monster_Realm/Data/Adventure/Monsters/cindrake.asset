@@ -18,27 +18,15 @@ MonoBehaviour:
     associated with the fire realm.
   Element: 2
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
   - fire-cinder-brand
+  - fire-kiln-heart
   - fire-flarecaster-salvo
-  - fire-pyreclaw-swipe
+  - water-riptide-lance
   - fire-cinderstorm-nova
+  - poison-venomthorn-spray
   - fire-emberfist-flurry
-  - fire-smoke-screen-hex
-  - fire-ember-mantle
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - fire-pyreclaw-swipe
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
   Back: {fileID: 21300000, guid: 510bad7ce3635104dbb87f528f64806c, type: 3}
   EvolutionFront:

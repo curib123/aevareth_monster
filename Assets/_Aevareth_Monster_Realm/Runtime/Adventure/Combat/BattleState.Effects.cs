@@ -14,6 +14,8 @@ namespace Aevareth.Adventure
         public ElementalCondition EnemyCondition => _enemy.Condition;
         public int PlayerConditionTurns => _player.ConditionTurns;
         public int EnemyConditionTurns => _enemy.ConditionTurns;
+        public int PlayerConditionHits => _player.ConditionHits;
+        public int EnemyConditionHits => _enemy.ConditionHits;
         public int PlayerShieldReflect => _player.ShieldReflect;
         public int EnemyShieldReflect => _enemy.ShieldReflect;
         /// <summary>Confirmed gameplay hits of the latest cast (presentation evidence for multi-hit timing).</summary>
@@ -55,7 +57,8 @@ namespace Aevareth.Adventure
             {
                 if (ShieldBlocks(target)) { LastMessage += " The shield blocked it."; return; }
                 if (skill.Status != StatusKind.None) InstallSupport(caster, target, skill);
-                if (effects.Applies != ElementalCondition.None) ApplyCondition(target, effects.Applies, effects.ConditionTurns);
+                if (effects.Applies != ElementalCondition.None && SupportApplicationSucceeds(caster, target, skill))
+                    ApplyCondition(target, effects.Applies, effects.ConditionTurns, effects.ConditionHits);
                 return;
             }
             // Buff or Shield: cleanse first, then install the support, then any controlled recovery.
@@ -95,7 +98,7 @@ namespace Aevareth.Adventure
             {
                 int share = (int)Math.Min(int.MaxValue, power / hits + (hit == 0 ? power % hits : 0));
                 int before = caster.Hp;
-                int dealt = AbsorbAndHurt(target, Damage(caster, target, skill, critical, share, effects.PiercePercent), out int blocked,
+                int dealt = AbsorbAndHurt(target, Damage(caster, target, skill, critical, share, effects.PiercePercent, hits), out int blocked,
                     caster, effects.ShieldPiercePercent);
                 damage += dealt;
                 reflected += before - caster.Hp;
@@ -115,7 +118,8 @@ namespace Aevareth.Adventure
                 if (effects.Applies != ElementalCondition.None && target.Hp > 0)
                 {
                     if (Blocked(damage, absorbed)) LastMessage += " The shield blocked the " + ConditionWord(effects.Applies) + " condition.";
-                    else ApplyCondition(target, effects.Applies, effects.ConditionTurns);
+                    else if (skill.Kind != SkillKind.Debuff || SupportApplicationSucceeds(caster, target, skill))
+                        ApplyCondition(target, effects.Applies, effects.ConditionTurns, effects.ConditionHits);
                 }
             }
             int steal = effects.LifestealPercent + (skill.Behavior == SkillBehavior.Drain ? 20 : 0);
@@ -162,13 +166,15 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>A condition is a debuff: it replaces the target's current effect of any kind; re-applying refreshes, never stacks.</summary>
-        private void ApplyCondition(Fighter target, ElementalCondition condition, int turns)
+        private void ApplyCondition(Fighter target, ElementalCondition condition, int turns, int hits = 0)
         {
             if (condition == ElementalCondition.None || turns <= 0) return;
             ClearEffects(target);
             target.Condition = condition;
             target.ConditionTurns = Math.Min(SkillEffects.MaxConditionTurns, turns);
-            LastMessage += " " + target.Name + " is " + ConditionWord(condition) + " for " + target.ConditionTurns + (target.ConditionTurns == 1 ? " round." : " rounds.");
+            target.ConditionHits = hits;
+            LastMessage += " " + target.Name + " is " + ConditionWord(condition) + " for " +
+                (hits > 0 ? hits + " incoming attacks." : target.ConditionTurns + (target.ConditionTurns == 1 ? " round." : " rounds."));
         }
 
         private static string ConditionWord(ElementalCondition condition) =>
@@ -180,6 +186,7 @@ namespace Aevareth.Adventure
         {
             fighter.Condition = ElementalCondition.None;
             fighter.ConditionTurns = 0;
+            fighter.ConditionHits = 0;
         }
 
         /// <summary>A landed hit spends a Psychic mark (its critical bonus applied to that hit).</summary>

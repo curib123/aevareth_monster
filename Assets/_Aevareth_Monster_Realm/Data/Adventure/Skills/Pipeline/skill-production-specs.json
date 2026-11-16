@@ -217,61 +217,6 @@
    "artSource": "tools/artwork/sources/grovebark-bulwark"
   },
   {
-   "productionId": "grass-monolith-ward",
-   "prototypeId": "proto-land-monolith-ward",
-   "name": "Monolith Ward",
-   "element": "Land",
-   "category": "Shield",
-   "motion": "anchored",
-   "duration": 1.6,
-   "preparation": 0.12,
-   "release": 0.4,
-   "contact": 0.7,
-   "recovery": 0.86,
-   "hits": 1,
-   "delivery": "Standard",
-   "tracks": [
-    "Ground cracks ahead",
-    "Monolith rises",
-    "Monolith rune loop",
-    "Monolith chips and sinks"
-   ],
-   "phases": [
-    "charge",
-    "release",
-    "impact",
-    "block",
-    "recovery",
-    "status-hit",
-    "status-exit"
-   ],
-   "persistent": true,
-   "conditionIndicator": false,
-   "accent": [
-    0.55,
-    0.78,
-    0.28
-   ],
-   "edge": [
-    0.16,
-    0.1,
-    0.04,
-    0.55
-   ],
-   "core": [
-    0.92,
-    1,
-    0.62,
-    0.6
-   ],
-   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MonolithWard/monolith-ward-atlas.png",
-   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-monolith-ward.png",
-   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_grass-monolith-ward-small.png",
-   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/grass-monolith-ward-",
-   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/grass-monolith-ward.prefab",
-   "artSource": "tools/artwork/sources/monolith-ward"
-  },
-  {
    "productionId": "air-emberwake-gale",
    "prototypeId": "proto-air-emberwake-gale",
    "name": "Emberwake Gale",
@@ -1346,61 +1291,6 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-glacial-bastion-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-glacial-bastion.prefab",
    "artSource": "tools/artwork/sources/glacial-bastion"
-  },
-  {
-   "productionId": "water-brine-veil",
-   "prototypeId": "proto-water-brine-veil",
-   "name": "Brine Veil",
-   "element": "Water",
-   "category": "Debuff",
-   "motion": "lean",
-   "duration": 2.0,
-   "preparation": 0.06,
-   "release": 0.3,
-   "contact": 0.6,
-   "recovery": 0.82,
-   "hits": 1,
-   "delivery": "Standard",
-   "tracks": [
-    "Salt spray gathers",
-    "Brine curtain rises",
-    "Brine drench",
-    "Spray mist settles"
-   ],
-   "phases": [
-    "charge",
-    "release",
-    "impact",
-    "block",
-    "recovery",
-    "status-hit",
-    "status-exit"
-   ],
-   "persistent": true,
-   "conditionIndicator": true,
-   "accent": [
-    0.22,
-    0.66,
-    0.96
-   ],
-   "edge": [
-    0.03,
-    0.12,
-    0.26,
-    0.5
-   ],
-   "core": [
-    0.82,
-    0.96,
-    1,
-    0.6
-   ],
-   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/BrineVeil/brine-veil-atlas.png",
-   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-brine-veil.png",
-   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-brine-veil-small.png",
-   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-brine-veil-",
-   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-brine-veil.prefab",
-   "artSource": "tools/artwork/sources/brine-veil"
   },
   {
    "productionId": "water-riptide-lance",

@@ -18,27 +18,15 @@ MonoBehaviour:
     patches of sunlight and welcoming company.
   Element: 6
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
   - light-sunpierce-ray
-  - light-radiant-lance-charge
-  - light-dawnbreak-halo
-  - light-prism-lance-salvo
-  - light-dawnward-purge
+  - dark-gloomshard-spread
   - light-blinding-glare
+  - light-dawnbreak-halo
   - light-sanctum-aegis
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - light-prism-lance-salvo
+  - light-radiant-lance-charge
+  - fire-pyreclaw-swipe
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   Back: {fileID: -2690792559708188323, guid: d09a4129a4073bc429a2e69d9b750c11, type: 3}
   EvolutionFront:

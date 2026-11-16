@@ -22,8 +22,10 @@ namespace Aevareth.Adventure
         public int[] statusHits;
         // Missing in older saves: no elemental condition and an ordinary shield.
         public int condition,conditionTurns,shieldReflect;
+        public int conditionHits;
+        public string supportSkillId;
         internal BattleFighterSnapshot Copy() => new BattleFighterSnapshot{hp=hp,energy=energy,shield=shield,shieldTurns=shieldTurns,statuses=statuses==null?null:(int[])statuses.Clone(),shieldHits=shieldHits,statusHits=statusHits==null?null:(int[])statusHits.Clone(),
-            condition=condition,conditionTurns=conditionTurns,shieldReflect=shieldReflect};
+            condition=condition,conditionTurns=conditionTurns,shieldReflect=shieldReflect,conditionHits=conditionHits,supportSkillId=supportSkillId};
         internal bool IsValid => Valid(false);
         internal bool Valid(bool allowFainted)
         {
@@ -38,6 +40,8 @@ namespace Aevareth.Adventure
                 for(int i=1;i<statusHits.Length;i++)
                     if(statusHits[i]<0||statusHits[i]>100||(statusHits[i]>0&&statuses[i]!=1))return false;
             }
+            if (conditionHits < 0 || conditionHits > SkillEffects.MaxConditionTurns || conditionHits > 0 && condition == 0 ||
+                supportSkillId != null && supportSkillId.Length > 128) return false;
             return true;
         }
     }
@@ -46,7 +50,8 @@ namespace Aevareth.Adventure
     {
         public string id;
         public int uses;
-        internal BattleMoveSnapshot Copy() => new BattleMoveSnapshot{id=id,uses=uses};
+        public int maxUses;
+        internal BattleMoveSnapshot Copy() => new BattleMoveSnapshot{id=id,uses=uses,maxUses=maxUses};
     }
     [Serializable]
     public sealed class BattleStatsSnapshot
@@ -154,6 +159,7 @@ namespace Aevareth.Adventure
         {
             if(a==null||b==null||a.hp!=b.hp||a.energy!=b.energy||a.shield!=b.shield||a.shieldTurns!=b.shieldTurns||a.shieldHits!=b.shieldHits||
                 a.condition!=b.condition||a.conditionTurns!=b.conditionTurns||a.shieldReflect!=b.shieldReflect||
+                a.conditionHits!=b.conditionHits||a.supportSkillId!=b.supportSkillId||
                 a.statuses==null||b.statuses==null||a.statuses.Length!=b.statuses.Length)return false;
             for(int i=0;i<a.statuses.Length;i++)if(a.statuses[i]!=b.statuses[i]||
                 (a.statusHits==null?0:a.statusHits[i])!=(b.statusHits==null?0:b.statusHits[i]))return false;
@@ -162,14 +168,15 @@ namespace Aevareth.Adventure
         private static bool SameMoves(BattleMoveSnapshot[] a,BattleMoveSnapshot[] b)
         {
             if(a==null||b==null||a.Length!=b.Length)return false;
-            for(int i=0;i<a.Length;i++)if(a[i]==null||b[i]==null||a[i].id!=b[i].id||a[i].uses!=b[i].uses)return false;
+            for(int i=0;i<a.Length;i++)if(a[i]==null||b[i]==null||a[i].id!=b[i].id||a[i].uses!=b[i].uses||a[i].maxUses!=b[i].maxUses)return false;
             return true;
         }
         internal static bool ValidMoves(BattleMoveSnapshot[] moves,int required)
         {
             if(moves==null||moves.Length>120||(required>0&&moves.Length!=required)) return false;
             var ids=new HashSet<string>(StringComparer.Ordinal);
-            foreach(var move in moves) if(move==null||string.IsNullOrEmpty(move.id)||move.id.Length>128||move.uses<0||!ids.Add(move.id)) return false;
+            foreach(var move in moves) if(move==null||string.IsNullOrEmpty(move.id)||move.id.Length>128||move.uses<0||move.maxUses<0||move.maxUses>99||
+                move.maxUses>0&&move.uses>move.maxUses||!ids.Add(move.id)) return false;
             return true;
         }
         public BattleSnapshot Copy()
@@ -393,9 +400,10 @@ namespace Aevareth.Adventure
             return snapshot;
         }
         private static BattleFighterSnapshot SnapshotFighter(Fighter fighter)=>new BattleFighterSnapshot{hp=fighter.Hp,energy=fighter.Energy,shield=fighter.Shield,shieldTurns=fighter.ShieldTurns,statuses=(int[])fighter.StatusTurns.Clone(),shieldHits=fighter.ShieldHits,statusHits=(int[])fighter.StatusHits.Clone(),
-            condition=(int)fighter.Condition,conditionTurns=fighter.ConditionTurns,shieldReflect=fighter.ShieldReflect};
+            condition=(int)fighter.Condition,conditionTurns=fighter.ConditionTurns,shieldReflect=fighter.ShieldReflect,
+            conditionHits=fighter.ConditionHits,supportSkillId=fighter.SupportSkillId};
         private static BattleMoveSnapshot[] SnapshotMoves(IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
-        {var moves=new BattleMoveSnapshot[skills.Count];for(int i=0;i<skills.Count;i++)moves[i]=new BattleMoveSnapshot{id=skills[i].Id,uses=uses[skills[i].Id]};return moves;}
+        {var moves=new BattleMoveSnapshot[skills.Count];for(int i=0;i<skills.Count;i++)moves[i]=new BattleMoveSnapshot{id=skills[i].Id,uses=uses[skills[i].Id],maxUses=skills[i].MaxUses};return moves;}
         internal static BattleState RestoreSnapshot(BattleSnapshot state,MonsterDefinition player,MonsterDefinition enemy,MonsterStats stats)
         {
             if(state==null||!state.IsValid)throw new ArgumentException("This battle checkpoint is invalid.");
@@ -477,9 +485,13 @@ namespace Aevareth.Adventure
         private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)
         {
             var skills=new List<BattleSkill>();
-            foreach(var move in saved){var skill=BattleSkills.Find(move.id);if(SkillLearning.Eligible(skill,monster,level,stats)&&skills.Count<4)skills.Add(skill);}
-            if(skills.Count==0)
-                foreach(var skill in SkillLearning.Generate(monster,level,stats,0)){skills.Add(skill);break;}
+            foreach(var move in saved)
+            {
+                var skill=BattleSkills.Find(BattleSkills.MigrateRetiredId(move.id));
+                if(SkillLearning.Eligible(skill,monster,level,stats)&&skills.Count<4&&!skills.Contains(skill))skills.Add(skill);
+            }
+            foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
+                if(skills.Count<4&&!skills.Contains(skill))skills.Add(skill);
             return skills.AsReadOnly();
         }
         internal void ReconcileRestoredSkillUses(WorldProgress progress,BattleSnapshot snapshot)
@@ -500,7 +512,7 @@ namespace Aevareth.Adventure
         {
             foreach(var skill in skills)
             {
-                bool existed=false;foreach(var move in saved)if(move.id==skill.Id){existed=true;break;}
+                bool existed=false;foreach(var move in saved)if(BattleSkills.MigrateRetiredId(move.id)==skill.Id){existed=true;break;}
                 if(!existed)uses[skill.Id]=progress.GetSkillUses(monster.Id,skill);
             }
         }
@@ -512,16 +524,20 @@ namespace Aevareth.Adventure
             Array.Clear(fighter.StatusHits,0,fighter.StatusHits.Length);
             if(snapshot.statusHits!=null)Array.Copy(snapshot.statusHits,fighter.StatusHits,fighter.StatusHits.Length);
             fighter.Condition=(ElementalCondition)snapshot.condition;fighter.ConditionTurns=snapshot.conditionTurns;fighter.ShieldReflect=snapshot.shieldReflect;
+            fighter.ConditionHits=snapshot.conditionHits;fighter.SupportSkillId=BattleSkills.MigrateRetiredId(snapshot.supportSkillId);
             KeepSingleEffect(fighter);
         }
         private static void RestoreMoves(BattleMoveSnapshot[] saved,IReadOnlyList<BattleSkill> skills,Dictionary<string,int> uses)
         {
             foreach(var move in saved)
             {
-                BattleSkill found=null;foreach(var skill in skills)if(skill.Id==move.id){found=skill;break;}
+                string id=BattleSkills.MigrateRetiredId(move.id);
+                BattleSkill found=null;foreach(var skill in skills)if(skill.Id==id){found=skill;break;}
                 if(found==null)continue;
-                if(move.uses>found.MaxUses)throw new ArgumentException("Saved battle moves are unavailable.");
-                uses[move.id]=move.uses;
+                int oldCap=move.maxUses>0?move.maxUses:BattleSkills.MaximumUsesBeforeArsenal(move.id);
+                if(move.uses>oldCap)throw new ArgumentException("Saved battle uses exceed their original cap.");
+                int remaining=Math.Max(0,found.MaxUses-(oldCap-move.uses));
+                uses[id]=Math.Min(uses[id],remaining);
             }
         }
     }

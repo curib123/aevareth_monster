@@ -7,10 +7,11 @@ namespace Aevareth.UI
     public sealed partial class BattleScreen
     {
         /// <summary>Formats the saved condition and its remaining round countdown for the authored battle HUD.</summary>
-        public static string FormatConditionLabel(ElementalCondition condition, int rounds)
+        public static string FormatConditionLabel(ElementalCondition condition, int rounds, int hits = 0)
         {
             if (condition == ElementalCondition.None || rounds <= 0 || !Enum.IsDefined(typeof(ElementalCondition), condition))
                 return string.Empty;
+            if (hits > 0) return condition.ToString().ToUpperInvariant() + " · " + hits + (hits == 1 ? " HIT LEFT" : " HITS LEFT");
             return condition.ToString().ToUpperInvariant() + " · " + rounds +
                 (rounds == 1 ? " ROUND LEFT" : " ROUNDS LEFT");
         }
@@ -19,15 +20,15 @@ namespace Aevareth.UI
         {
             bool visible = _battle != null && !_battle.IsOver;
             SetCondition(_playerCondition, visible ? _battle.PlayerCondition : ElementalCondition.None,
-                visible ? _battle.PlayerConditionTurns : 0);
+                visible ? _battle.PlayerConditionTurns : 0, visible ? _battle.PlayerConditionHits : 0);
             SetCondition(_enemyCondition, visible ? _battle.EnemyCondition : ElementalCondition.None,
-                visible ? _battle.EnemyConditionTurns : 0);
+                visible ? _battle.EnemyConditionTurns : 0, visible ? _battle.EnemyConditionHits : 0);
         }
 
-        private static void SetCondition(Text target, ElementalCondition condition, int rounds)
+        private static void SetCondition(Text target, ElementalCondition condition, int rounds, int hits = 0)
         {
             if (target == null) return;
-            string label = FormatConditionLabel(condition, rounds);
+            string label = FormatConditionLabel(condition, rounds, hits);
             target.text = label;
             target.gameObject.SetActive(label.Length > 0);
         }

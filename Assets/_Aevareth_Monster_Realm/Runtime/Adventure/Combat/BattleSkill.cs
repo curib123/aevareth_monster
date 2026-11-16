@@ -13,6 +13,7 @@ namespace Aevareth.Adventure
     public enum SkillRole { Ranged, Direct, Buff, Shield, Debuff }
     public enum SkillTier { Beginner, Intermediate, Advanced }
     public enum SkillBehavior { Standard, Piercing, Drain, Stance, Cleanse, Sunder, Shatter }
+    public enum SkillReadiness { LogicOnly = 0, ReadyForVisualProduction = 1, VisualsIntegrated = 2, Tested = 3, ProductionReady = 4 }
 
     /// <summary>Immutable shared rules. Each definition has a reusable presentation prefab.</summary>
     public sealed class BattleSkill
@@ -42,6 +43,14 @@ namespace Aevareth.Adventure
         public SkillBehavior Behavior { get; }
         /// <summary>Optional modular effects resolved by the battle engine; null keeps the standard path.</summary>
         public SkillEffects Effects { get; }
+        public int SupportOffencePercent { get; }
+        public int SupportDefencePercent { get; }
+        public int SupportCriticalPoints { get; }
+        public int ShieldHpPercent { get; }
+        public int ApplicationChancePercent { get; }
+        public SkillReadiness Readiness { get; }
+        public string VisualProductionSpecification { get; }
+        public bool HasSupportModifiers => SupportOffencePercent != 0 || SupportDefencePercent != 0 || SupportCriticalPoints != 0;
         public SkillRole Role => (SkillRole)Kind;
         public SkillTier Tier => UnlockLevel >= 20 ? SkillTier.Advanced :
             UnlockLevel >= 10 ? SkillTier.Intermediate : SkillTier.Beginner;
@@ -57,9 +66,31 @@ namespace Aevareth.Adventure
             SkillKind kind = SkillKind.Ranged, StatusKind status = StatusKind.None, int durationTurns = 0,
             int unlockLevel = 1, SkillBehavior behavior = SkillBehavior.Standard,
             int minimumOffence = 0, int minimumDefence = 0, int minimumEvolutionStage = 1, int durationHits = 0, int maxUses = 0,
-            SkillEffects effects = null)
+            SkillEffects effects = null, int supportOffencePercent = 0, int supportDefencePercent = 0,
+            int supportCriticalPoints = 0, int shieldHpPercent = 0, int applicationChancePercent = 100,
+            SkillReadiness readiness = SkillReadiness.ProductionReady, string visualProductionSpecification = null)
         {
             if (maxUses < 0 || maxUses > 99) throw new ArgumentOutOfRangeException(nameof(maxUses));
+            if (Math.Abs(supportOffencePercent) > 60 || Math.Abs(supportDefencePercent) > 60 ||
+                Math.Abs(supportCriticalPoints) > 30 || shieldHpPercent < 0 || shieldHpPercent > 50 ||
+                applicationChancePercent < 1 || applicationChancePercent > 100)
+                throw new ArgumentOutOfRangeException(nameof(supportOffencePercent));
+            bool modifiers = supportOffencePercent != 0 || supportDefencePercent != 0 || supportCriticalPoints != 0;
+            if (modifiers && (kind != SkillKind.Buff && kind != SkillKind.Debuff || status == StatusKind.None))
+                throw new ArgumentException("Support modifiers require a buff or debuff status.");
+            if (kind == SkillKind.Buff && (supportOffencePercent < 0 || supportDefencePercent < 0 || supportCriticalPoints < 0) ||
+                kind == SkillKind.Debuff && (supportOffencePercent > 0 || supportDefencePercent > 0 || supportCriticalPoints > 0) ||
+                shieldHpPercent > 0 && kind != SkillKind.Shield)
+                throw new ArgumentException("Support modifiers must match their category.");
+            if (readiness == SkillReadiness.ReadyForVisualProduction && string.IsNullOrWhiteSpace(visualProductionSpecification))
+                throw new ArgumentException("Deferred visuals require a production specification.");
+            SupportOffencePercent = supportOffencePercent;
+            SupportDefencePercent = supportDefencePercent;
+            SupportCriticalPoints = supportCriticalPoints;
+            ShieldHpPercent = shieldHpPercent > 0 ? shieldHpPercent : behavior == SkillBehavior.Cleanse ? 20 : 30;
+            ApplicationChancePercent = applicationChancePercent;
+            Readiness = readiness;
+            VisualProductionSpecification = visualProductionSpecification;
             effects?.Validate(kind, powerPercent);
             if (effects != null && effects.Applies != ElementalCondition.None && kind == SkillKind.Debuff && status != StatusKind.None)
                 throw new ArgumentException("A condition and a debuff status would compete for the single Debuff slot.");
@@ -96,6 +127,22 @@ namespace Aevareth.Adventure
                 bool conditionOnly = (kind == SkillKind.Debuff || kind == SkillKind.Buff) && powerPercent <= 0 && status == StatusKind.None;
                 Description = conditionOnly ? extra : extra.Length > 0 ? Description + " " + extra : Description;
             }
+            if (modifiers)
+            {
+                var changes = new List<string>();
+                if (supportOffencePercent != 0) changes.Add(supportOffencePercent.ToString("+0;-0") + "% Offense");
+                if (supportDefencePercent != 0) changes.Add(supportDefencePercent.ToString("+0;-0") + "% Defense");
+                if (supportCriticalPoints != 0) changes.Add(supportCriticalPoints.ToString("+0;-0") + " points Critical Chance");
+                Description = (powerPercent > 0 ? powerPercent + "% Offense damage. " : string.Empty) +
+                    string.Join(", ", changes) + " for " + duration + "." +
+                    (effects != null ? " " + effects.Describe() : string.Empty);
+            }
+            if (kind == SkillKind.Shield)
+                Description = (behavior == SkillBehavior.Cleanse ? "Cleanse harmful effects. " : string.Empty) +
+                    "Absorb " + ShieldHpPercent + "% maximum HP for " + duration + "." +
+                    (effects != null ? " " + effects.Describe() : string.Empty);
+            if (kind == SkillKind.Debuff)
+                Description += " " + applicationChancePercent + "% application chance; elemental resistance reduces this to 75% of that chance. Shields block application.";
         }
 
         private static string Describe(SkillKind kind, StatusKind status, int power, string duration)
@@ -127,46 +174,40 @@ namespace Aevareth.Adventure
             // Preserve the original combat rule definitions; Lightning Strike (Electric ranged, 180% offence) is appended.
             var active = new[]
             {
-                new BattleSkill("grass-leaf-dart","Leaf Dart",MapElement.Grass,0,125),
-                new BattleSkill("electric-lightning-dash","Lightning Dash",MapElement.Electric,0,200,SkillKind.Direct),
-                new BattleSkill("grass-grove-focus","Grove Focus",MapElement.Grass,0,0,
-                    SkillKind.Buff,StatusKind.Empower,3),
+                new BattleSkill("grass-leaf-dart","Leaf Dart",MapElement.Grass,0,85),
+                new BattleSkill("electric-lightning-dash","Lightning Dash",MapElement.Electric,0,200,SkillKind.Direct,unlockLevel:100,maxUses:6),
                 new BattleSkill("grass-root-aegis","Root Aegis",MapElement.Grass,0,0,
-                    SkillKind.Shield,StatusKind.None,3),
+                    SkillKind.Shield,StatusKind.None,4,15,maxUses:4,shieldHpPercent:40),
                 new BattleSkill("grass-thornbind","Thornbind",MapElement.Grass,0,75,
-                    SkillKind.Debuff,StatusKind.Weaken,3,10),
+                    SkillKind.Debuff,StatusKind.Weaken,3,10,maxUses:5,supportOffencePercent:-25,applicationChancePercent:90),
                 new BattleSkill("grass-seed-lance","Seed Lance",MapElement.Grass,0,100,
+                    SkillKind.Ranged,StatusKind.None,0,15,SkillBehavior.Piercing,8,maxUses:20),
+                new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,90,
                     SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
-                new BattleSkill("water-pressure-needle","Pressure Needle",MapElement.Water,0,100,
-                    SkillKind.Ranged,StatusKind.None,0,1,SkillBehavior.Piercing,8),
-                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180),
-                new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct),
+                new BattleSkill("electric-lightning-strike","Lightning Strike",MapElement.Electric,0,180,unlockLevel:85,maxUses:8),
+                new BattleSkill("air-skyfang-blitz","Skyfang Blitz",MapElement.Air,0,200,SkillKind.Direct,unlockLevel:100,maxUses:6),
                 // Distinct roles (2026-11-12): Moonclaw Rend is Dark's lifesteal strike (180% + Drain) and Orbitfall Breaker
                 // the shield breaker (Shatter); both keep one gameplay hit, their uses and their presentation.
-                new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,180,SkillKind.Direct,behavior:SkillBehavior.Drain),
-                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,behavior:SkillBehavior.Shatter,maxUses:5),
-                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,160),
+                new BattleSkill("dark-moonclaw-rend","Moonclaw Rend",MapElement.Dark,0,180,SkillKind.Direct,unlockLevel:100,behavior:SkillBehavior.Drain,maxUses:6),
+                new BattleSkill("psychic-orbitfall-breaker","Orbitfall Breaker",MapElement.Psychic,0,200,SkillKind.Direct,unlockLevel:100,behavior:SkillBehavior.Shatter,maxUses:5),
+                new BattleSkill("dark-nightraven-volley","Nightraven Volley",MapElement.Dark,0,140,unlockLevel:30,maxUses:15),
                 new BattleSkill("poison-venomglass-dart","Venomglass Dart",MapElement.Poison,0,75,
-                    SkillKind.Debuff,StatusKind.Poison,3,60),
+                    SkillKind.Debuff,StatusKind.Poison,3,20,maxUses:5,applicationChancePercent:90),
                 new BattleSkill("poison-venom-rupture","Venom Rupture",MapElement.Poison,0,130,
-                    SkillKind.Direct,unlockLevel:65,maxUses:12,
+                    SkillKind.Direct,unlockLevel:100,maxUses:8,
                     effects:new SkillEffects(finisherThresholdPercent:35,finisherBonusPercent:30,consumesPoison:true)),
-                new BattleSkill("dark-abyssal-orb","Abyssal Orb",MapElement.Dark,0,160)
+                new BattleSkill("dark-abyssal-orb","Abyssal Orb",MapElement.Dark,0,160,unlockLevel:45,maxUses:12)
             };
             // Code-ready pipeline skills join after the hand-authored catalog only once the explicit production tool has
             // validated their saved presentation and added them to the roster (BattleSkillPipeline.Roster.cs).
-            active=active.Concat(BattleSkillPipeline.PromotedSkills()).ToArray();
+            active=active.Concat(BattleSkillPipeline.PromotedSkills()).Concat(MissingSupportSkills()).ToArray();
             All=Array.AsReadOnly(active);
             foreach(var skill in active)ById.Add(skill.Id,skill);
             foreach(MapElement element in Elements.All)
             {
-                // Temporary shared prototypes: all worlds remain battle-playable.
-                Native.Add(element,All);
-                Initial.Add(element,Array.AsReadOnly(new[]
-                {
-                    element==MapElement.Water?active[6]:active[0],
-                    active[1],active[2],active[3]
-                }));
+                var own = active.Where(s => s.Element == element).OrderBy(s => s.UnlockLevel).ToArray();
+                Native.Add(element, Array.AsReadOnly(own));
+                Initial.Add(element, Array.AsReadOnly(own.Where(s => s.DealsDamage).Take(4).ToArray()));
             }
         }
 
@@ -174,6 +215,9 @@ namespace Aevareth.Adventure
         // Verdant Surge and the Ultimate tier were removed; its slot falls back to Seed Lance,
         // another retained Grass ranged move.
         public static string MigrateRetiredId(string id) =>
+            id == "grass-grove-focus" ? "grass-grovebark-bulwark" :
+            id == "grass-monolith-ward" ? "grass-root-aegis" :
+            id == "water-brine-veil" ? "water-waterlogged-drag" :
             id == "grass-vine-lash" ? "electric-lightning-dash" :
             id == "grass-verdant-surge" ? "grass-seed-lance" : id;
         public static bool IsAvailable(string id) =>

@@ -104,22 +104,30 @@ namespace Aevareth.Adventure
 
         internal bool MaterializeSkills(MonsterDefinition monster)
         {
-            if (monster == null || !HasRandomSkills(monster.Id)) return false;
+            if (monster == null) return false;
             bool changed = false;
             IReadOnlyList<BattleSkill> equipment = GetEquippedSkills(monster);
-            foreach (string id in GetKnownSkillIds(monster))
+            var known = new List<string>(GetKnownSkillIds(monster));
+            if (!_learnedSkills.TryGetValue(monster.Id, out var stored) || !SameSkills(stored, known))
             {
-                if (!_learnedSkills.TryGetValue(monster.Id, out var stored) || !stored.Contains(id)) changed = true;
-                LearnSkill(monster.Id, id);
+                _learnedSkills[monster.Id] = known;
+                changed = true;
             }
-            if (!_equippedSkills.ContainsKey(monster.Id))
+            var slots = new string[4];
+            for (int i = 0; i < slots.Length; i++) slots[i] = equipment[i]?.Id ?? string.Empty;
+            if (!_equippedSkills.TryGetValue(monster.Id, out var saved) || !SameSkills(saved, slots))
             {
-                var slots = new string[4];
-                for (int i = 0; i < slots.Length; i++) slots[i] = equipment[i]?.Id ?? string.Empty;
-                _equippedSkills.Add(monster.Id, slots);
+                _equippedSkills[monster.Id] = slots;
                 changed = true;
             }
             return changed;
+        }
+
+        private static bool SameSkills(IReadOnlyList<string> left, IReadOnlyList<string> right)
+        {
+            if (left.Count != right.Count) return false;
+            for (int i = 0; i < left.Count; i++) if (left[i] != right[i]) return false;
+            return true;
         }
 
         internal void SetAllocation(string monsterId, StatAllocation allocation) => _statAllocations[monsterId] = allocation;

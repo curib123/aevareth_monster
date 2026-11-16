@@ -68,6 +68,7 @@ namespace Aevareth.Adventure
         /// <summary>Condition installed on the target by a landed hit (or by a non-damaging Debuff cast).</summary>
         public ElementalCondition Applies { get; }
         public int ConditionTurns { get; }
+        public int ConditionHits { get; }
         /// <summary>Combo: if the target carries this condition, the cast gains <see cref="ExploitBonusPercent"/> power.</summary>
         public ElementalCondition Exploits { get; }
         public int ExploitBonusPercent { get; }
@@ -91,7 +92,7 @@ namespace Aevareth.Adventure
             ElementalCondition applies = ElementalCondition.None, int conditionTurns = 0,
             ElementalCondition exploits = ElementalCondition.None, int exploitBonusPercent = 0, bool consumesCondition = false,
             bool consumesPoison = false, int selfHealPercent = 0, bool cleanseSelf = false, int reflectPercent = 0, int disruptUses = 0,
-            SkillDelivery delivery = SkillDelivery.Standard)
+            SkillDelivery delivery = SkillDelivery.Standard, int conditionHits = 0)
         {
             if (!Enum.IsDefined(typeof(SkillDelivery), delivery)) throw new ArgumentOutOfRangeException(nameof(delivery));
             Delivery = delivery;
@@ -107,6 +108,7 @@ namespace Aevareth.Adventure
             if (!Enum.IsDefined(typeof(ElementalCondition), applies) || !Enum.IsDefined(typeof(ElementalCondition), exploits))
                 throw new ArgumentOutOfRangeException(nameof(applies));
             Applies = applies;
+            ConditionHits = Range(conditionHits, 0, applies == ElementalCondition.None ? 0 : MaxConditionTurns, nameof(conditionHits));
             ConditionTurns = applies == ElementalCondition.None ? Range(conditionTurns, 0, 0, nameof(conditionTurns)) :
                 Range(conditionTurns, 1, MaxConditionTurns, nameof(conditionTurns));
             Exploits = exploits;
@@ -161,7 +163,8 @@ namespace Aevareth.Adventure
             if (Exploits != ElementalCondition.None)
                 parts.Add("+" + ExploitBonusPercent + "% power against " + Exploits + (ConsumesCondition ? ", ending it." : "."));
             if (ConsumesPoison) parts.Add("Consumes Poison for +" + PoisonChargeBonusPercent + "% power per charge.");
-            if (Applies != ElementalCondition.None) parts.Add("Inflicts " + Applies + " for " + ConditionTurns + (ConditionTurns == 1 ? " round." : " rounds."));
+            if (Applies != ElementalCondition.None) parts.Add("Inflicts " + Applies + " for " +
+                (ConditionHits > 0 ? ConditionHits + " incoming attacks." : ConditionTurns + (ConditionTurns == 1 ? " round." : " rounds.")));
             if (DisruptUses > 0) parts.Add("Removes one use from the opponent's next skill.");
             if (SelfHealPercent > 0) parts.Add("Restores " + SelfHealPercent + "% maximum HP.");
             if (CleanseSelf) parts.Add("Cleanses the caster's harmful effects.");

@@ -19,26 +19,15 @@ MonoBehaviour:
   Element: 0
   SkillProgression:
   - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
+  - water-pressure-needle
   - grass-thornbind
   - grass-seed-lance
-  - grass-thornspire-barrage
-  - grass-rootbind-crush
-  - grass-quakeroot-ring
-  - grass-rootfist-barrage
   - grass-grovebark-bulwark
-  - grass-monolith-ward
-  - grass-bramblequake-stomp
-  - grass-leafsplit-volley
-  - water-pressure-needle
-  - electric-lightning-strike
+  - grass-thornspire-barrage
+  - grass-quakeroot-ring
+  - grass-rootbind-crush
   - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 21300000, guid: 24f890ac2cd75f8468b70ce164b23d17, type: 3}
   Back: {fileID: 21300000, guid: 24f890ac2cd75f8468b70ce164b23d17, type: 3}
   EvolutionFront:

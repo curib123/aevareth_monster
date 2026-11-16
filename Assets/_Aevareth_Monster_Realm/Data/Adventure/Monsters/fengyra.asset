@@ -18,27 +18,16 @@ MonoBehaviour:
     with an elegant fire-feather crest, associated with the fire realm.
   Element: 2
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
   - fire-cinder-brand
+  - fire-kiln-heart
+  - dark-eclipse-shroud
   - fire-flarecaster-salvo
-  - fire-pyreclaw-swipe
+  - grass-thornspire-barrage
+  - fire-ember-mantle
   - fire-cinderstorm-nova
   - fire-emberfist-flurry
-  - fire-smoke-screen-hex
-  - fire-ember-mantle
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - fire-pyreclaw-swipe
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
   Back: {fileID: 21300000, guid: 72f60054bb3ac6b46bf3d31414542994, type: 3}
   EvolutionFront:

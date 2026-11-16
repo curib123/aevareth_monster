@@ -18,27 +18,16 @@ MonoBehaviour:
     wings tracing familiar routes beneath the evening sky.
   Element: 7
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - dark-moonclaw-rend
-  - dark-nightraven-volley
   - dark-gloomshard-spread
-  - dark-wraithstep-slash
+  - psychic-psyshard-sigil
   - dark-eclipse-shroud
-  - dark-nightclaw-triple
-  - dark-hexfang-bite
-  - dark-nightfall-pact
+  - electric-chainspark-lash
+  - dark-hollow-curse
   - dark-umbral-veil
   - dark-abyssal-orb
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - psychic-orbitfall-breaker
-  - poison-venomglass-dart
+  - dark-nightclaw-triple
+  - dark-moonclaw-rend
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   Back: {fileID: 4333283870218021683, guid: 4e5bda926dc682c4181cfe48df6bc9a5, type: 3}
   EvolutionFront:

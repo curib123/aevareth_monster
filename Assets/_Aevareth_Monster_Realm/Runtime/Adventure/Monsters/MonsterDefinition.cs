@@ -56,6 +56,8 @@ namespace Aevareth.Adventure
         public MapElement Element;
         [Tooltip("Skill IDs in learning order: level 1, then every five levels through level 100.")]
         public string[] SkillProgression = System.Array.Empty<string>();
+        [Tooltip("Optional unlock level for each skill above: level 1 or a multiple of five through 100. Empty retains legacy slot-based levels.")]
+        public int[] SkillUnlockLevels = System.Array.Empty<int>();
         public Sprite Front;
         [HideInInspector, Tooltip("Legacy artwork until canonical presentation is admitted; then references Front.")]
         public Sprite Back;

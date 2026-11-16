@@ -55,7 +55,6 @@ SKILLS = {
     'proto-electric-tidecall-arc': (2.1, 'lean', ('Moisture drawn upward', 'Bright tide arc', 'Single snapback discharge', 'Static droplets fade')),
     'proto-fire-cinder-brand': (2.0, 'flick', ('Branding ember kindles', 'Ember brand flight', 'Brand sticks and smoulders', 'Smoulder cools to ash')),
     'proto-ice-rimeshard-volley': (2.3, 'brace', ('Crystal lattice forms', 'Three shard volley', 'Frosted shard impacts', 'Lattice shatters away')),
-    'proto-water-brine-veil': (2.0, 'lean', ('Salt spray gathers', 'Brine curtain rises', 'Brine drench', 'Spray mist settles')),
     'proto-dark-hexfang-bite': (2.1, 'vanish', ('Melts into shadow', 'Shadow flank slide', 'Hexfang bite and curse mark', 'Shadow re-forms home')),
     'proto-light-dawnward-purge': (2.0, 'anchored', ('Dawn ring rises', 'Curses burn away', 'Dawnward glow loop', 'Dawn glow fades')),
     'proto-psychic-psyshard-sigil': (2.2, 'levitate', ('Psyshards orbit', 'Shards lance together', 'Sigil brands target', 'Sigil shimmer fades')),
@@ -63,7 +62,6 @@ SKILLS = {
     'proto-land-thornspire-barrage': (2.4, 'recoil', ('Seed pods swell', 'Thorn spike fan', 'Spike strikes and stalks', 'Stalks crumble to leaves')),
     'proto-land-rootbind-crush': (2.2, 'burrow', ('Ground shivers', 'Racing dirt ridge', 'Erupting root headbutt', 'Ridge runs home')),
     'proto-land-grovebark-bulwark': (1.8, 'anchored', ('Bark creaks', 'Bark plates assemble', 'Shoulder plates loop', 'Plates flake away')),
-    'proto-land-monolith-ward': (1.6, 'anchored', ('Ground cracks ahead', 'Monolith rises', 'Monolith rune loop', 'Monolith chips and sinks')),
     'proto-air-featherfan-flurry': (2.0, 'hop', ('Feathers lift', 'Boomerang feather arcs', 'Left to right feather strikes', 'Wind ribbon unspins')),
     'proto-air-swiftwing-rush': (2.0, 'aerial', ('Air thins', 'Low sweep afterimages', 'Rising strike', 'Spiral return trails')),
     'proto-air-vortex-snare': (1.8, 'lean', ('Pinprick of wind', 'Whirlwind climbs limbs', 'Wind ring loop', 'Wind ring unwinds')),
@@ -194,6 +192,9 @@ def cs_definition(record):
             f'SkillKind.{r["category"]}', f'StatusKind.{r["status"]}', str(r['statusTurns']), str(r['unlockLevel']),
             f'SkillBehavior.{r["behavior"]}', str(r['minimumOffence'])]
     named = [f'maxUses: {r["uses"]}']
+    for field in ('supportOffencePercent', 'supportDefencePercent', 'supportCriticalPoints', 'shieldHpPercent', 'applicationChancePercent'):
+        if r.get(field, 0):
+            named.append(f'{field}: {r[field]}')
     if has_effects(r):
         named.append('effects: new SkillEffects({}, {}, {}, {}, {}, {}, {}, {}, ElementalCondition.{}, {}, ElementalCondition.{}, {}, {}, {}, {}, {}, {}, {}{})'.format(
             r['hits'], r['pierce'], cs_bool(r['breakShield']), r['shieldPierce'], r['lifesteal'], r['critBonus'],

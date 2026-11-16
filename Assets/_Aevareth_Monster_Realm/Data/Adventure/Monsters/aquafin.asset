@@ -18,27 +18,14 @@ MonoBehaviour:
     their bright fins glimmering beneath the water.
   Element: 1
   SkillProgression:
-  - electric-lightning-strike
   - water-pressure-needle
-  - air-skyfang-blitz
-  - grass-leaf-dart
-  - water-tidal-hammerfin
+  - water-restoring-current
+  - dark-hollow-curse
   - water-riptide-lance
+  - light-dawnbreak-halo
   - water-tidebloom-surge
-  - water-torrent-combo
-  - water-brine-veil
-  - water-waterlogged-drag
-  - water-mirrorpool-shield
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - grass-thornbind
-  - grass-seed-lance
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - water-tidal-hammerfin
+  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
   Front: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   Back: {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
   EvolutionFront:

@@ -123,22 +123,20 @@ namespace Aevareth.Editor
         }
 
         /// <summary>
-        /// Adds the skill to monster progressions by the hybrid elemental learnset rule (ElementalLearnsets.Add): into the
-        /// own-element block of every monster of its element, appended for other monsters while a learnable slot remains.
+        /// Counts existing reviewed assignments. Producing visuals never adds a move to every monster automatically.
         /// </summary>
         internal static int AssignToMonsters(string id)
         {
-            int added = 0;
+            int assigned = 0;
             foreach (string guid in AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" }))
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
-                if (monster == null || monster.SkillProgression.Contains(id)) continue;
-                string[] progression = ElementalLearnsets.Add(monster.Element, monster.SkillProgression, id);
-                if (!progression.Contains(id)) continue;
-                ElementalLearnsetAuthoring.Write(monster, progression);
-                added++;
+                if (monster == null || !monster.SkillProgression.Contains(id)) continue;
+                if (!BattleSkills.IsAvailable(id))
+                    throw new InvalidOperationException(monster.Id + " has an unavailable assignment: " + id);
+                assigned++;
             }
-            return added;
+            return assigned;
         }
     }
 }

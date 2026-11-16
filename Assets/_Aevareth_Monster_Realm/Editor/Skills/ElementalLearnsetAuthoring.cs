@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
@@ -17,6 +18,66 @@ namespace Aevareth.Editor
     public static class ElementalLearnsetAuthoring
     {
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
+        [Serializable] private sealed class Plan { public Family[] monsters; }
+        [Serializable] private sealed class Family { public string monsterId; public string[] skills; public int[] levels; }
+
+        public static void RandomizeCrossElementChoices()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!int.TryParse(Environment.GetEnvironmentVariable("AEVARETH_ARSENAL_SEED"), out int seed))
+                throw new InvalidOperationException("Set AEVARETH_ARSENAL_SEED to the reviewed authoring seed.");
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Monsters })
+                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+            // Validate the complete draft before mutating any asset.
+            var drafts = monsters.Select(m => ElementalLearnsets.Randomize(m,seed)).ToArray();
+            for (int m = 0; m < monsters.Length; m++)
+            {
+                var levels = new int[drafts[m].Length];
+                for (int i = 0; i < levels.Length; i++)
+                    levels[i] = i == 0 ? 1 : i < 4 ? i * 5 :
+                        20 + (int)Math.Round((i - 3) * 16.0 / (levels.Length - 4)) * 5;
+                Write(monsters[m],drafts[m],levels);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_MIXED_ARSENALS: " + monsters.Length + " native-priority seeded family drafts saved.");
+        }
+
+        /// <summary>Apply reviewed family choices, never a catalog-wide automatic arsenal. Writes only the two Inspector arrays.</summary>
+        public static void AuthorReviewedPlan()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string path = Environment.GetEnvironmentVariable("AEVARETH_LEARNSET_PLAN");
+            if (string.IsNullOrEmpty(path)) throw new InvalidOperationException("Set AEVARETH_LEARNSET_PLAN to the reviewed family plan JSON.");
+            var plan = JsonUtility.FromJson<Plan>(File.ReadAllText(path));
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Monsters })
+                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToDictionary(m => m.Id);
+            if (plan?.monsters == null || plan.monsters.Length != monsters.Count ||
+                plan.monsters.Select(f => f.monsterId).Distinct().Count() != monsters.Count)
+                throw new InvalidOperationException("Review exactly one arsenal per existing family.");
+            foreach (var family in plan.monsters)
+            {
+                if (!monsters.TryGetValue(family.monsterId, out var monster) || family.skills == null || family.levels == null ||
+                    family.skills.Length < 4 || family.skills.Length > SkillLearning.MaximumAutomaticSkills ||
+                    family.skills.Length != family.levels.Length || !ElementalLearnsets.IsOrdered(monster.Element, family.skills) ||
+                    family.skills.Any(id => !BattleSkills.IsAvailable(id)) || !BattleSkills.Find(family.skills[0]).DealsDamage ||
+                    family.levels[0] != 1 || family.levels.Distinct().Count() != family.levels.Length ||
+                    !family.levels.SequenceEqual(family.levels.OrderBy(n => n)) ||
+                    family.levels.Any(n => n < 1 || n > 100 || n > 1 && n % 5 != 0))
+                    throw new InvalidOperationException("Invalid reviewed arsenal: " + family.monsterId);
+            }
+            foreach (var family in plan.monsters)
+            {
+                var monster = monsters[family.monsterId];
+                if (monster.SkillProgression.SequenceEqual(family.skills) && monster.SkillUnlockLevels.SequenceEqual(family.levels)) continue;
+                Write(monster, family.skills, family.levels);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_REVIEWED_ARSENALS: " + monsters.Count + " element-exclusive family arsenals saved.");
+        }
 
         [MenuItem("Tools/Aevareth/Skills/Order Elemental Learnsets")]
         public static void Author()
@@ -43,12 +104,18 @@ namespace Aevareth.Editor
             Debug.Log("AEVARETH_ELEMENTAL_LEARNSETS: " + changed + " of " + total + " monster progressions reordered.");
         }
 
-        internal static void Write(MonsterDefinition monster, string[] progression)
+        internal static void Write(MonsterDefinition monster, string[] progression, int[] levels = null)
         {
             var serialized = new SerializedObject(monster);
             var list = serialized.FindProperty("SkillProgression");
             list.arraySize = progression.Length;
             for (int i = 0; i < progression.Length; i++) list.GetArrayElementAtIndex(i).stringValue = progression[i];
+            if (levels != null)
+            {
+                var unlocks = serialized.FindProperty("SkillUnlockLevels");
+                unlocks.arraySize = levels.Length;
+                for (int i = 0; i < levels.Length; i++) unlocks.GetArrayElementAtIndex(i).intValue = levels[i];
+            }
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(monster);
         }

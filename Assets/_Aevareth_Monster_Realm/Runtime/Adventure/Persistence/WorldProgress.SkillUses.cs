@@ -16,7 +16,9 @@ namespace Aevareth.Adventure
         private void InitializeSkillUses(IEnumerable<SkillUseRecord> records)
         { if(records!=null) foreach(var r in records)
             { string current=BattleSkills.MigrateRetiredId(r.SkillId);
-              _skillUses[NodeKey(r.MonsterId,current)]=new SkillUseRecord(r.MonsterId,current,r.Spent); } }
+              string key=NodeKey(r.MonsterId,current);
+              int spent=_skillUses.TryGetValue(key,out var previous)?Math.Max(previous.Spent,r.Spent):r.Spent;
+              _skillUses[key]=new SkillUseRecord(r.MonsterId,current,spent); } }
         public int GetSkillUses(string monsterId,BattleSkill skill)
         {
             if(string.IsNullOrEmpty(monsterId) || skill==null) return 0;

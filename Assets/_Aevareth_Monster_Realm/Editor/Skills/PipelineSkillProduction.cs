@@ -150,18 +150,7 @@ namespace Aevareth.Editor
             }
             if (roster.Count > 0)
             {
-                // Learn levels come from a skill's slot (index x 5) and only SkillLearning.MaximumAutomaticSkills slots are
-                // learnable. Every monster of the skill's own element must be able to learn it (ElementalLearnsets.Add).
-                var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
-                    .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                    .Where(m => m != null).ToArray();
-                foreach (string id in roster)
-                {
-                    var element = BattleSkillPipeline.Find(id).Element;
-                    var blocked = monsters.Where(m => m.Element == element && !ElementalLearnsets.Add(element, m.SkillProgression, id).Contains(id)).ToArray();
-                    if (blocked.Length > 0)
-                        throw new InvalidOperationException(id + " would not fit the learnable slots of " + string.Join(", ", blocked.Select(m => m.Id)) + ".");
-                }
+                // Admission and family learnsets are separate reviewed authoring decisions.
                 WriteRoster(BattleSkillPipeline.Promoted.Concat(roster));
                 Debug.Log("AEVARETH_PIPELINE_ROSTER: added " + string.Join(", ", roster) + "; run the tool again after the recompile to register.");
             }

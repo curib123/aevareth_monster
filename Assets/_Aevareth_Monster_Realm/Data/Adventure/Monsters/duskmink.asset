@@ -18,27 +18,15 @@ MonoBehaviour:
     along the quiet edges of the forest.
   Element: 7
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - dark-moonclaw-rend
-  - dark-nightraven-volley
   - dark-gloomshard-spread
-  - dark-wraithstep-slash
   - dark-eclipse-shroud
-  - dark-nightclaw-triple
+  - dark-hollow-curse
+  - dark-nightraven-volley
+  - light-dawnbreak-halo
+  - poison-venomthorn-spray
   - dark-hexfang-bite
-  - dark-nightfall-pact
-  - dark-umbral-veil
-  - dark-abyssal-orb
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - psychic-orbitfall-breaker
-  - poison-venomglass-dart
+  - dark-moonclaw-rend
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   Back: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   EvolutionFront:

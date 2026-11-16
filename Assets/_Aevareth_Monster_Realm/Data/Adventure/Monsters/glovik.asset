@@ -18,27 +18,15 @@ MonoBehaviour:
     the evening air cools around them.
   Element: 2
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
   - fire-cinder-brand
   - fire-flarecaster-salvo
-  - fire-pyreclaw-swipe
+  - fire-smoke-screen-hex
+  - grass-thornspire-barrage
   - fire-cinderstorm-nova
   - fire-emberfist-flurry
-  - fire-smoke-screen-hex
-  - fire-ember-mantle
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - ice-hailstep-volley
+  - fire-pyreclaw-swipe
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   Back: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   EvolutionFront:

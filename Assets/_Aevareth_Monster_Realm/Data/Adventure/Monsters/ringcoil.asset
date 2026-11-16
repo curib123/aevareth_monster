@@ -19,26 +19,14 @@ MonoBehaviour:
   Element: 1
   SkillProgression:
   - water-pressure-needle
-  - electric-lightning-strike
-  - air-skyfang-blitz
-  - grass-leaf-dart
-  - water-tidal-hammerfin
+  - water-restoring-current
   - water-riptide-lance
-  - water-tidebloom-surge
-  - water-torrent-combo
-  - water-brine-veil
+  - ice-rimeshard-volley
   - water-waterlogged-drag
-  - water-mirrorpool-shield
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - grass-thornbind
-  - grass-seed-lance
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - psychic-mindquake-dome
+  - water-tidebloom-surge
+  - water-tidal-hammerfin
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
   Back: {fileID: -2690792559708188323, guid: 71083f1ff7e519a43b0ff783aeb835ce, type: 3}
   EvolutionFront:

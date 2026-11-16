@@ -27,7 +27,8 @@ namespace Aevareth.Adventure
             if (DifficultyTier >= 3)
             {
                 bool playerEmpowered = _player.StatusTurns[(int)StatusKind.Empower] > 0;
-                if (playerEmpowered && skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Weaken) score += 300;
+                if (playerEmpowered && skill.Kind == SkillKind.Debuff && skill.Status == StatusKind.Weaken &&
+                    (!skill.HasSupportModifiers || skill.SupportOffencePercent < 0)) score += 300;
                 bool breaksThrough = skill.Behavior == SkillBehavior.Shatter || skill.Effects != null &&
                     (skill.Effects.BreakShield || skill.Effects.ShieldPiercePercent > 0);
                 if (_player.Shield > 0 && IsDamaging(skill) && !breaksThrough) score -= Math.Min(150, _player.Shield / 4);

@@ -18,27 +18,15 @@ MonoBehaviour:
     when the clouds begin to race across the horizon.
   Element: 3
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - air-skyfang-blitz
-  - air-swiftwing-rush
   - air-featherfan-flurry
-  - air-emberwake-gale
+  - ice-crystal-poise
+  - psychic-mindwave-ripple
+  - air-vortex-snare
   - air-skyspiral-cyclone
   - air-gale-talon-volley
-  - air-zephyr-shell
-  - air-vortex-snare
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - air-swiftwing-rush
+  - air-skyfang-blitz
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   Back: {fileID: -2690792559708188323, guid: 172152458234d3045ad41e38f225fd6c, type: 3}
   EvolutionFront:

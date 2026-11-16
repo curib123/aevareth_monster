@@ -22,7 +22,7 @@ namespace Aevareth.Adventure
             for (int i = 0; i < Math.Min(monster.SkillProgression.Length, MaximumAutomaticSkills); i++)
             {
                 BattleSkill skill = BattleSkills.Find(monster.SkillProgression[i]);
-                if (skill != null) skills.Add(skill);
+                if (skill != null && !skills.Contains(skill)) skills.Add(skill);
             }
             return skills.AsReadOnly();
         }
@@ -36,14 +36,21 @@ namespace Aevareth.Adventure
 #endif
             if (monster?.SkillProgression == null || skill == null || BattleSkills.Find(skill.Id) != skill) return 0;
             int index = Array.IndexOf(monster.SkillProgression, skill.Id);
-            return index < 0 || index >= MaximumAutomaticSkills ? 0 : index == 0 ? 1 : index * 5;
+            if (index < 0 || index >= MaximumAutomaticSkills) return 0;
+            if (monster.SkillUnlockLevels != null && monster.SkillUnlockLevels.Length > 0)
+            {
+                if (monster.SkillUnlockLevels.Length != monster.SkillProgression.Length) return 0;
+                int level = monster.SkillUnlockLevels[index];
+                return level >= 1 && level <= 100 && (level == 1 || level % 5 == 0) ? level : 0;
+            }
+            return index == 0 ? 1 : index * 5;
         }
 
         public static bool Eligible(BattleSkill skill, MonsterDefinition monster, int level, MonsterStats stats, bool nativeOnly = false)
         {
             int unlockLevel = UnlockLevel(monster, skill);
             return unlockLevel > 0 && unlockLevel <= MonsterGrowth.ClampLevel(level) &&
-                (!nativeOnly || BattleSkills.IsAvailable(skill.Id)); // shared temporary eight-skill set
+                (!nativeOnly || skill.Element == monster.Element) && BattleSkills.IsAvailable(skill.Id);
         }
 
         // Retained for save and encounter identity compatibility; it does not select skills.

@@ -18,27 +18,16 @@ MonoBehaviour:
     violet spark markings, associated with the electric realm.
   Element: 4
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - electric-lightning-strike
-  - electric-chainspark-lash
   - electric-tidecall-arc
-  - electric-voltstride-knee
-  - electric-stormveil-surge
-  - electric-voltpunch-chain
   - electric-capacitor-hum
+  - electric-chainspark-lash
+  - poison-miasma-bloom
   - electric-faraday-lattice
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - poison-venomglass-dart
-  - poison-venom-rupture
+  - electric-voltpunch-chain
+  - electric-voltstride-knee
+  - psychic-echo-palm-series
+  - electric-lightning-dash
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 21300000, guid: e8e7f7b307d62924dbd38d55c2cf1d85, type: 3}
   Back: {fileID: 21300000, guid: e8e7f7b307d62924dbd38d55c2cf1d85, type: 3}
   EvolutionFront:

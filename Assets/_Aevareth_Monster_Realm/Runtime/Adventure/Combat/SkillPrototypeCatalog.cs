@@ -6,15 +6,14 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
-    /// <summary>Production pipeline stage of a developer prototype skill.</summary>
-    public enum SkillReadiness { LogicOnly = 0, ReadyForVisualProduction = 1, VisualsIntegrated = 2, Tested = 3, ProductionReady = 4 }
-
     /// <summary>One authored prototype definition as stored in <c>skill-prototypes.json</c>.</summary>
     [Serializable]
     public sealed class SkillPrototypeRecord
     {
         public string id, name, element, category, readiness, status, behavior, applies, exploits, delivery;
         public int wave, power, uses, unlockLevel, minimumOffence, statusTurns;
+        public int supportOffencePercent, supportDefencePercent, supportCriticalPoints, shieldHpPercent;
+        public int applicationChancePercent = 100;
         public int hits = 1, pierce, shieldPierce, lifesteal, critBonus, finisherThreshold, finisherBonus, conditionTurns, exploitBonus, selfHeal, reflect, disrupt;
         public bool breakShield, consumes, consumesPoison, cleanseSelf;
         public string combos, counterplay, animation, camera, sfx, placeholder;
@@ -101,7 +100,10 @@ namespace Aevareth.Adventure
                     r.finisherThreshold, r.finisherBonus, applies, r.conditionTurns, exploits, r.exploitBonus, r.consumes, r.consumesPoison,
                     r.selfHeal, r.cleanseSelf, r.reflect, r.disrupt, delivery) : null;
                 return new BattleSkill(r.id, r.name, element, 0, r.power, kind, status, r.statusTurns, r.unlockLevel, behavior,
-                    r.minimumOffence, maxUses: r.uses, effects: effects);
+                    r.minimumOffence, maxUses: r.uses, effects: effects,
+                    supportOffencePercent:r.supportOffencePercent, supportDefencePercent:r.supportDefencePercent,
+                    supportCriticalPoints:r.supportCriticalPoints, shieldHpPercent:r.shieldHpPercent,
+                    applicationChancePercent:r.applicationChancePercent);
             }
             catch (ArgumentException error)
             {

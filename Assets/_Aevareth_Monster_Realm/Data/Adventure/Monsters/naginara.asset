@@ -18,27 +18,16 @@ MonoBehaviour:
     with jewel scales and a gentle dragonlike face, associated with the poison realm.
   Element: 8
   SkillProgression:
-  - grass-leaf-dart
-  - electric-lightning-dash
-  - grass-grove-focus
-  - grass-root-aegis
-  - poison-venomglass-dart
-  - poison-venom-rupture
   - poison-toxic-spore-rain
-  - poison-nettle-lash
+  - poison-venomglass-dart
   - poison-miasma-bloom
-  - poison-venomthorn-spray
-  - poison-toxin-gland-surge
+  - fire-flarecaster-salvo
   - poison-thornshell-ward
-  - grass-thornbind
-  - grass-seed-lance
-  - water-pressure-needle
-  - electric-lightning-strike
+  - poison-venomthorn-spray
+  - poison-nettle-lash
+  - poison-venom-rupture
   - air-skyfang-blitz
-  - dark-moonclaw-rend
-  - psychic-orbitfall-breaker
-  - dark-nightraven-volley
-  - fire-cinder-brand
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
   Back: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
   EvolutionFront:

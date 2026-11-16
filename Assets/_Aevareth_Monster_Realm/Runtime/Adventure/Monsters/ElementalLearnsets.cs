@@ -4,14 +4,7 @@ using System.Linq;
 
 namespace Aevareth.Adventure
 {
-    /// <summary>
-    /// The hybrid elemental learnset rule shared by the explicit learnset tool, skill promotion and tests. A monster keeps its
-    /// first <see cref="StarterSkills"/> authored entries (its opening moves never change), then learns every skill of its own
-    /// element, then the remaining skills in their existing relative order. Learn levels still come from the slot (index x 5)
-    /// and only the first <see cref="SkillLearning.MaximumAutomaticSkills"/> entries are learnable, so when a progression is
-    /// full the last other-element skills give way to the monster's own element. The authored MonsterDefinition data stays the
-    /// source of truth; this class only decides an order.
-    /// </summary>
+    /// <summary>Explicit authoring helpers for curated, native-priority mixed-element progressions.</summary>
     public static class ElementalLearnsets
     {
         public const int StarterSkills = 4;
@@ -20,50 +13,63 @@ namespace Aevareth.Adventure
         public static MapElement? ElementOf(string skillId) =>
             (BattleSkills.Find(skillId) ?? BattleSkillPipeline.Find(skillId))?.Element;
 
-        /// <summary>Starters first, then own-element skills, then the rest in their existing order, capped and de-duplicated.</summary>
+        /// <summary>Retain distinct known choices in authored order; migrate retired support identifiers.</summary>
         public static string[] Order(MapElement element, IReadOnlyList<string> progression)
         {
             if (progression == null) return Array.Empty<string>();
-            var unique = progression.Where(id => !string.IsNullOrEmpty(id)).Distinct(StringComparer.Ordinal).ToList();
-            var starters = unique.Take(StarterSkills).ToList();
-            var later = unique.Skip(StarterSkills).ToList();
-            var own = later.Where(id => ElementOf(id) == element);
-            var rest = later.Where(id => ElementOf(id) != element);
-            return starters.Concat(own).Concat(rest).Take(SkillLearning.MaximumAutomaticSkills).ToArray();
+            return progression.Select(BattleSkills.MigrateRetiredId).Where(id => ElementOf(id).HasValue)
+                .Distinct(StringComparer.Ordinal).Take(SkillLearning.MaximumAutomaticSkills).ToArray();
         }
 
         /// <summary>
-        /// Adds a newly promoted skill: at the end of the own-element block for a monster of its element, otherwise appended
-        /// while a learnable slot remains. Returns the progression unchanged when the skill is already present or does not fit.
+        /// Adds an explicitly selected skill while a slot remains. Promotion never selects families automatically.
         /// </summary>
         public static string[] Add(MapElement element, IReadOnlyList<string> progression, string skillId)
         {
-            var current = (progression ?? Array.Empty<string>()).ToList();
-            if (string.IsNullOrEmpty(skillId) || current.Contains(skillId)) return current.ToArray();
-            if (ElementOf(skillId) != element)
-            {
-                if (current.Count >= SkillLearning.MaximumAutomaticSkills) return current.ToArray();
+            var current = Order(element, progression).ToList();
+            if (ElementOf(skillId).HasValue && !current.Contains(skillId) && current.Count < SkillLearning.MaximumAutomaticSkills)
                 current.Add(skillId);
-                return current.ToArray();
-            }
-            int insert = Math.Min(StarterSkills, current.Count);
-            while (insert < current.Count && ElementOf(current[insert]) == element) insert++;
-            current.Insert(insert, skillId);
-            return current.Take(SkillLearning.MaximumAutomaticSkills).ToArray();
+            return current.ToArray();
         }
 
-        /// <summary>True when every own-element skill after the starters comes before every other skill after the starters.</summary>
+        /// <summary>True when entries are unique, known choices within the learnable limit.</summary>
         public static bool IsOrdered(MapElement element, IReadOnlyList<string> progression)
         {
-            if (progression == null) return true;
-            bool seenOther = false;
-            for (int i = StarterSkills; i < progression.Count; i++)
+            return progression == null || progression.SequenceEqual(Order(element, progression));
+        }
+
+        /// <summary>
+        /// Explicit Editor authoring: retain the family's native arsenal and draft roughly one foreign move per three native
+        /// moves. The family ID and authoring seed make the draft repeatable. Saved assets own the result; reads never reroll.
+        /// Supports remain role-limited (at most two total), foreign elements do not repeat, and attacks keep their power tiers.
+        /// </summary>
+        public static string[] Randomize(MonsterDefinition monster, int authoringSeed)
+        {
+            if (monster == null) throw new ArgumentNullException(nameof(monster));
+            var native = Order(monster.Element, monster.SkillProgression).Select(BattleSkills.Find)
+                .Where(s => s != null && s.Element == monster.Element)
+                .OrderBy(s => s.UnlockLevel).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();
+            if (!native.Any(s => s.Type == SkillType.Attack)) throw new ArgumentException("A family needs a native attacking starter.");
+            var random = new Random(SkillLearning.Seed(authoringSeed, monster.Id));
+            var selected = new List<BattleSkill>(native);
+            var foreignElements = new HashSet<MapElement>();
+            int quota = Math.Min((native.Count + 1) / 3, SkillLearning.MaximumAutomaticSkills - native.Count);
+            for (int i = 0; i < quota; i++)
             {
-                bool own = ElementOf(progression[i]) == element;
-                if (own && seenOther) return false;
-                seenOther |= !own;
+                bool support = selected.Count(s => s.Type != SkillType.Attack) < 2 && i == quota - 1 && random.Next(3) == 0;
+                var candidates = BattleSkills.All.Where(s => s.Element != monster.Element && !foreignElements.Contains(s.Element) &&
+                    (support ? s.Type != SkillType.Attack : s.Type == SkillType.Attack) &&
+                    (i == 0 ? s.UnlockLevel <= 35 : s.UnlockLevel >= 15)).OrderBy(s => s.Id, StringComparer.Ordinal).ToArray();
+                if (candidates.Length == 0) continue;
+                var choice = candidates[random.Next(candidates.Length)];
+                selected.Add(choice); foreignElements.Add(choice.Element);
             }
-            return progression.Count <= SkillLearning.MaximumAutomaticSkills;
+            var starter = native.First(s => s.Type == SkillType.Attack);
+            // A random tie-break within an unlock tier varies families while native moves win equal-tier priority.
+            var ordered = selected.Where(s => s != starter).Select(s => new { Skill = s, Tie = random.Next() })
+                .OrderBy(s => s.Skill.UnlockLevel).ThenBy(s => s.Skill.Element != monster.Element).ThenBy(s => s.Tie)
+                .Select(s => s.Skill.Id);
+            return new[] { starter.Id }.Concat(ordered).ToArray();
         }
     }
 }
