@@ -30,7 +30,7 @@ namespace Aevareth.Tests.PlayMode
             _target.rectTransform.anchoredPosition = new Vector2(800, 1300);
             _texture = new Texture2D(8, 8); _sprite = Sprite.Create(_texture, new Rect(0, 0, 8, 8), Vector2.one * .5f);
             _caster.sprite = _target.sprite = _sprite;
-            _skill = BattleSkills.NativeLearnset(MapElement.Grass)[1];
+            _skill = BattleSkills.Find("electric-lightning-dash");
             var prototype = Rect("Standalone shared skill", _root.transform).gameObject.AddComponent<BattleSkillPresentation>();
             prototype.Configure(_skill, prototype.gameObject.AddComponent<BattleSkillGraphic>(), null, null, null, null, null, 1f);
             prototype.ConfigureSequence(null, .09f, .35f, .64f, .84f, .8f, .08f);

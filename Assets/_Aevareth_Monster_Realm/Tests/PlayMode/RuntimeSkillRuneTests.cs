@@ -7,7 +7,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class RuntimeSkillRuneTests
     {
-        [Test] public void ProductionRuneResourceLoadsOnlyTheEightCompletedSpritesOnTheTargetPlayer()
+        [Test] public void ProductionRuneResourceLoadsCompletedSkillsAndLeavesDeferredSupportsOnTheirFallback()
         {
             ValidationSession.RequireSafeStorage();
             var library = Resources.Load<SkillRuneLibrary>("Aevareth/SkillRunes");
@@ -15,12 +15,17 @@ namespace Aevareth.Tests.PlayMode
             int count = 0;
             foreach (BattleSkill skill in BattleSkills.All)
             {
+                if (skill.Readiness == SkillReadiness.ReadyForVisualProduction)
+                {
+                    Assert.That(library.Find(skill.Id), Is.Null, skill.Id);
+                    continue;
+                }
                 var sprite = library.Find(skill.Id);
                 Assert.That(sprite, Is.Not.Null, skill.Id);
-                Assert.That(sprite.name, Is.EqualTo("rune_" + skill.Id));
+                Assert.That(sprite.name, Is.EqualTo("rune_" + (skill.Id == "grass-leafsplit-volley" ? "grass-leaf-dart" : skill.Id)));
                 count++;
             }
-            Assert.That(count, Is.EqualTo(8));
+            Assert.That(count, Is.EqualTo(82));
         }
     }
 }

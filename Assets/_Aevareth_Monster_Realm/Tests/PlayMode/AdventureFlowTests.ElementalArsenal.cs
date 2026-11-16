@@ -1,0 +1,58 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Aevareth.Tests.PlayMode
+{
+    public sealed partial class AdventureFlowTests
+    {
+        [UnityTest]
+        public IEnumerator DeferredSupportCastsInTheSavedBattleAndPersistsWithTheAuthoredFallback()
+        {
+            const string id = "fire-kiln-heart";
+            yield return OpenAuthoredSkillBattle("flampio", id, 100);
+            var screen = CurrentBattleScreen();
+            var battle = screen.State;
+            var skill = BattleSkills.Find(id);
+            int slot = Enumerable.Range(0, battle.Skills.Count).Single(i => battle.Skills[i].Id == id);
+            var cinematic = SceneComponent<BattleCinematicPlayer>();
+            Assert.That(cinematic.Catalog.Find(id), Is.Null, "Visual production is explicitly deferred.");
+            var caster = FindImage("Player Back Art");
+            var target = FindImage("Enemy Front Art");
+            Vector2 casterHome = caster.rectTransform.anchoredPosition, targetHome = target.rectTransform.anchoredPosition;
+            int turn = battle.TurnNumber, uses = battle.GetSkillUses(slot);
+            yield return Click(FindButton("BattleMoveButton" + slot));
+            yield return WaitForBattleAction();
+            Assert.That(battle.TurnNumber, Is.EqualTo(turn + 1));
+            Assert.That(battle.GetSkillUses(slot), Is.EqualTo(uses - 1));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(skill.DurationHits));
+            var status = screen.GetComponent<SkillStatusController>().Find(false, StatusKind.Empower);
+            Assert.That(status, Is.Not.Null, "The existing saved fallback presents the gameplay status.");
+            Assert.That(status.SourceSkillId, Is.EqualTo(id));
+            Assert.That(Vector2.Distance(caster.rectTransform.anchoredPosition, casterHome), Is.LessThan(.1f));
+            Assert.That(Vector2.Distance(target.rectTransform.anchoredPosition, targetHome), Is.LessThan(.1f));
+
+            string saved = File.ReadAllText(WorldPath);
+            var loaded = new WorldSession(WorldPath);
+            Assert.That(loaded.LastError, Is.Empty);
+            Assert.That(loaded.HasPendingBattle, Is.True);
+            var monsters = NativeField<MonsterDefinition[]>(screen, "_monsters");
+            string starterId = AppRoot.Instance.Profile.StarterId;
+            Assert.That(loaded.TryResumeItemBattle(new[] { screen.MusicEncounter.Map }, monsters, starterId),
+                Is.True, loaded.LastError);
+            var restored = loaded.CreateBattle(starterId, monsters, 0);
+            int restoredSlot = Enumerable.Range(0, restored.Skills.Count).Single(i => restored.Skills[i].Id == id);
+            Assert.That(restored.GetSkillUses(restoredSlot), Is.EqualTo(uses - 1));
+            Assert.That(restored.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(skill.DurationHits));
+            Assert.That(restored.PlayerAttack, Is.EqualTo(battle.PlayerAttack));
+            Assert.That(restored.TurnNumber, Is.EqualTo(turn + 1));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved), "Resuming never rewrites the save.");
+        }
+    }
+}
