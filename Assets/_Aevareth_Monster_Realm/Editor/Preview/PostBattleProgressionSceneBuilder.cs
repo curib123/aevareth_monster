@@ -22,7 +22,8 @@ namespace Aevareth.Editor
             try
             {
                 var scene=EditorSceneManager.OpenScene(AdventureUiBuilder.Root+"/Scenes/Battle/Battle.unity",OpenSceneMode.Single);
-                Canvas canvas=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Canvas>()).Single();
+                Canvas canvas=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Canvas>(true))
+                    .Single(value=>value.name=="Battle Canvas");
                 BattleScreen screen=canvas.GetComponent<BattleScreen>();
                 var controller=canvas.GetComponentInChildren<ProgressionSequenceController>(true);
                 foreach(MapElement element in Elements.All)
@@ -34,6 +35,7 @@ namespace Aevareth.Editor
                     var record=MonsterProgressionRecord.Preview(monster,before,after);
                     screen.PreviewBattleGrowth(monster,before,after,after-before);
                     Capture(element+"-level",ProgressionPhase.LevelUp,.5f,540,960);
+                    Capture(element+"-skill",ProgressionPhase.SkillUnlocked,.5f,540,960);
                     Capture(element+"-transform",ProgressionPhase.Evolution,.62f,540,960);
                     Capture(element+"-evolved",ProgressionPhase.EvolutionComplete,1f,540,960);
                     if(element==MapElement.Fire)

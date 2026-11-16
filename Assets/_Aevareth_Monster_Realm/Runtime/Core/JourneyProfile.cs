@@ -6,11 +6,11 @@ namespace Aevareth.Core
     /// <summary>Whether the interactive Home tutorial is owed to this journey. Legacy journeys are never forced into it.</summary>
     public enum HomeTutorialStatus { NotOffered=0, Pending=1, Completed=2, Skipped=3 }
     /// <summary>Guided lessons whose progress is saved in the journey profile. Home keeps its original fields.</summary>
-    public enum TutorialLesson { Home=0, Battle=1, Capture=2 }
+    public enum TutorialLesson { Home=0, Battle=1, Capture=2, MonsterManagement=3, LevelUp=4 }
     /// <summary>An immutable snapshot of the player's journey choices.</summary>
     public sealed class JourneyProfile
     {
-        public const int CurrentSchemaVersion = 5;
+        public const int CurrentSchemaVersion = 6;
         public const int MaxHomeTutorialStep = 32;
         public const int MaxLessonStep = 32;
         /// <summary>Distinct item lessons tracked in <see cref="ItemTutorialsSeen"/> (one bit each).</summary>
@@ -35,14 +35,26 @@ namespace Aevareth.Core
         /// <summary>The first-capture lesson; while it is owed, the journey's first legal wild capture is guaranteed.</summary>
         public HomeTutorialStatus CaptureTutorial { get; }
         public int CaptureTutorialStep { get; }
+        /// <summary>The first captured-team lesson; offered once the journey owns a second monster.</summary>
+        public HomeTutorialStatus MonsterManagementTutorial { get; }
+        public int MonsterManagementTutorialStep { get; }
+        /// <summary>The first level-up lesson; offered only after a real committed level-up exists.</summary>
+        public HomeTutorialStatus LevelUpTutorial { get; }
+        public int LevelUpTutorialStep { get; }
         /// <summary>Whether contextual item lessons are offered to this journey (never forced on established journeys).</summary>
         public bool ItemTutorialsOffered { get; }
         /// <summary>One bit per item lesson already shown.</summary>
         public int ItemTutorialsSeen { get; }
         public HomeTutorialStatus LessonStatus(TutorialLesson lesson) =>
-            lesson == TutorialLesson.Battle ? BattleTutorial : lesson == TutorialLesson.Capture ? CaptureTutorial : HomeTutorial;
+            lesson == TutorialLesson.Battle ? BattleTutorial :
+            lesson == TutorialLesson.Capture ? CaptureTutorial :
+            lesson == TutorialLesson.MonsterManagement ? MonsterManagementTutorial :
+            lesson == TutorialLesson.LevelUp ? LevelUpTutorial : HomeTutorial;
         public int LessonStep(TutorialLesson lesson) =>
-            lesson == TutorialLesson.Battle ? BattleTutorialStep : lesson == TutorialLesson.Capture ? CaptureTutorialStep : HomeTutorialStep;
+            lesson == TutorialLesson.Battle ? BattleTutorialStep :
+            lesson == TutorialLesson.Capture ? CaptureTutorialStep :
+            lesson == TutorialLesson.MonsterManagement ? MonsterManagementTutorialStep :
+            lesson == TutorialLesson.LevelUp ? LevelUpTutorialStep : HomeTutorialStep;
         /// <summary>True when a lesson is still owed and onboarding has finished.</summary>
         public bool ShouldOfferLesson(TutorialLesson lesson) =>
             LessonStatus(lesson) == HomeTutorialStatus.Pending && OnboardingStage == JourneyOnboardingStage.Complete;
@@ -59,7 +71,9 @@ namespace Aevareth.Core
             HomeTutorialStatus? homeTutorial = null, int homeTutorialStep = 0,
             HomeTutorialStatus? battleTutorial = null, int battleTutorialStep = 0,
             HomeTutorialStatus? captureTutorial = null, int captureTutorialStep = 0,
-            bool? itemTutorialsOffered = null, int itemTutorialsSeen = 0)
+            bool? itemTutorialsOffered = null, int itemTutorialsSeen = 0,
+            HomeTutorialStatus? monsterManagementTutorial = null, int monsterManagementTutorialStep = 0,
+            HomeTutorialStatus? levelUpTutorial = null, int levelUpTutorialStep = 0)
         {
             characterId = characterId ?? string.Empty;
             starterId = starterId ?? string.Empty;
@@ -94,13 +108,17 @@ namespace Aevareth.Core
             if(!Enum.IsDefined(typeof(HomeTutorialStatus),HomeTutorial))throw new ArgumentOutOfRangeException(nameof(homeTutorial));
             if(homeTutorialStep<0||homeTutorialStep>MaxHomeTutorialStep)throw new ArgumentOutOfRangeException(nameof(homeTutorialStep));
             HomeTutorialStep=HomeTutorial==HomeTutorialStatus.NotOffered?0:homeTutorialStep;
-            // A journey that owes the Home tutorial is new, so it also owes the battle, capture and item lessons.
-            // Established or prebuilt-complete journeys are never forced into them.
+            // A journey that owes the Home tutorial is new, so it also owes the battle, capture, management, level-up
+            // and item lessons. Established or prebuilt-complete journeys are never forced into them.
             var owed=HomeTutorial==HomeTutorialStatus.NotOffered?HomeTutorialStatus.NotOffered:HomeTutorialStatus.Pending;
             BattleTutorial=ValidStatus(battleTutorial??owed,nameof(battleTutorial));
             CaptureTutorial=ValidStatus(captureTutorial??owed,nameof(captureTutorial));
+            MonsterManagementTutorial=ValidStatus(monsterManagementTutorial??owed,nameof(monsterManagementTutorial));
+            LevelUpTutorial=ValidStatus(levelUpTutorial??owed,nameof(levelUpTutorial));
             BattleTutorialStep=BattleTutorial==HomeTutorialStatus.NotOffered?0:ValidStep(battleTutorialStep,nameof(battleTutorialStep));
             CaptureTutorialStep=CaptureTutorial==HomeTutorialStatus.NotOffered?0:ValidStep(captureTutorialStep,nameof(captureTutorialStep));
+            MonsterManagementTutorialStep=MonsterManagementTutorial==HomeTutorialStatus.NotOffered?0:ValidStep(monsterManagementTutorialStep,nameof(monsterManagementTutorialStep));
+            LevelUpTutorialStep=LevelUpTutorial==HomeTutorialStatus.NotOffered?0:ValidStep(levelUpTutorialStep,nameof(levelUpTutorialStep));
             ItemTutorialsOffered=itemTutorialsOffered??HomeTutorial!=HomeTutorialStatus.NotOffered;
             if(itemTutorialsSeen<0||itemTutorialsSeen>=(1<<MaxItemTutorials))throw new ArgumentOutOfRangeException(nameof(itemTutorialsSeen));
             ItemTutorialsSeen=itemTutorialsSeen;
@@ -124,7 +142,8 @@ namespace Aevareth.Core
 
             return new JourneyProfile(characterId, characterId == CharacterId ? StarterId : string.Empty,
                 CharacterName, CharacterAge,characterId==CharacterId?OnboardingStage:JourneyOnboardingStage.CharacterSelection,characterId==CharacterId?TutorialPage:0,HomeTutorial,HomeTutorialStep,
-                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen);
+                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);
         }
 
         public JourneyProfile WithCharacterDetails(string characterName, int characterAge)
@@ -135,7 +154,8 @@ namespace Aevareth.Core
             characterName = NormalizeCharacterName(characterName);
             ValidateCharacterDetails(characterName, characterAge);
             return new JourneyProfile(CharacterId, StarterId, characterName, characterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
-                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen);
+                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);
         }
 
         public JourneyProfile WithStarter(string starterId)
@@ -146,7 +166,8 @@ namespace Aevareth.Core
                 throw new ArgumentException("Choose a known starter.", nameof(starterId));
 
             return new JourneyProfile(CharacterId, starterId, CharacterName, CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
-                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen);
+                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);
         }
 
         public JourneyProfile ConfirmCharacter()
@@ -176,7 +197,8 @@ namespace Aevareth.Core
             return At(page==TutorialPageCount?JourneyOnboardingStage.Complete:JourneyOnboardingStage.Tutorial,page);
         }
         private JourneyProfile At(JourneyOnboardingStage stage,int page=0)=>new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,stage,page,HomeTutorial,HomeTutorialStep,
-                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen);
+                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);
 
         /// <summary>Records one more completed Home tutorial step; ignores stale, duplicate or non-pending requests.</summary>
         public JourneyProfile AdvanceHomeTutorial(int expectedStep)
@@ -189,7 +211,8 @@ namespace Aevareth.Core
         public JourneyProfile SkipHomeTutorial()=>HomeTutorial!=HomeTutorialStatus.Pending?this:WithHomeTutorial(HomeTutorialStatus.Skipped,HomeTutorialStep);
         private JourneyProfile WithHomeTutorial(HomeTutorialStatus status,int step)=>
             new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,status,step,
-                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen);
+                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);
 
         /// <summary>Records one more completed step of a pending lesson; ignores stale, duplicate or non-pending requests.</summary>
         public JourneyProfile AdvanceLesson(TutorialLesson lesson,int expectedStep)
@@ -214,14 +237,25 @@ namespace Aevareth.Core
         {
             if(lesson<0||lesson>=MaxItemTutorials||HasSeenItemTutorial(lesson))return this;
             return new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
-                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen|(1<<lesson));
+                BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen|(1<<lesson),
+                MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);
         }
         private JourneyProfile WithLesson(TutorialLesson lesson,HomeTutorialStatus status,int step)=>
             lesson==TutorialLesson.Battle?
                 new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
-                    status,step,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen):
+                    status,step,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                    MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep):
+                lesson==TutorialLesson.Capture?
                 new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
-                    BattleTutorial,BattleTutorialStep,status,step,ItemTutorialsOffered,ItemTutorialsSeen);
+                    BattleTutorial,BattleTutorialStep,status,step,ItemTutorialsOffered,ItemTutorialsSeen,
+                    MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep):
+                lesson==TutorialLesson.MonsterManagement?
+                new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
+                    BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                    status,step,LevelUpTutorial,LevelUpTutorialStep):
+                new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,OnboardingStage,TutorialPage,HomeTutorial,HomeTutorialStep,
+                    BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
+                    MonsterManagementTutorial,MonsterManagementTutorialStep,status,step);
 
         private static string NormalizeCharacterName(string characterName)
         {

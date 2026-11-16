@@ -67,6 +67,17 @@ MonoBehaviour:
     new skill every five levels and, in time, evolution.
   - Spend coins in the Shop on healing items and Prisms. Your journey is off to a
     great start!
+  LevelUpExplanation:
+  - '{companion} reached level {level}! This battle added {stats} to its growing
+    base stats.'
+  - 'Each level also grants {statpoints} manual stat point(s) to spend.
+    Open this monster''s Codex training screen whenever you want to choose where
+    the available points go.'
+  SkillUnlockExplanation:
+  - 'New skill learned: {newskills}. The progression reveal just showed its element
+    and role.'
+  - 'The skill is now in the Codex''s learned list. Equip it from Training when
+    you are ready; battles use the skills you equip, so the choice stays yours.'
   NotWon:
   - That one got away. It happens to every Wayfarer! Rest at Home to recover HP and
     skill uses, then let's try again.

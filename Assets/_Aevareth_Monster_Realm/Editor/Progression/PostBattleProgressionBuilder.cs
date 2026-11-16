@@ -1,7 +1,11 @@
+using System;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static Aevareth.Editor.StartupSceneBuilder;
 
@@ -9,6 +13,29 @@ namespace Aevareth.Editor
 {
     internal static class PostBattleProgressionBuilder
     {
+        internal static void AuthorExistingSceneBatch()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            const string scenePath = AdventureUiBuilder.Root + "/Scenes/Battle/Battle.unity";
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                var controller = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<ProgressionSequenceController>(true)).Single();
+                var fields = new SerializedObject(controller);
+                AddSkillReveal((RectTransform)controller.transform, fields);
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The Battle scene could not be saved.");
+            }
+            finally
+            {
+                if (previous.Any(item => item.isLoaded && item.isActive && !string.IsNullOrEmpty(item.path)))
+                    EditorSceneManager.RestoreSceneManagerSetup(previous);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
         internal static ProgressionSequenceController Build(RectTransform parent)
         {
             RectTransform root=CreateRect("Post Battle Progression",parent);Stretch(root);
@@ -39,12 +66,14 @@ namespace Aevareth.Editor
             Text buttonLabel=AdventureUiBuilder.Label("Label",advanceFace.transform,"SKIP ANIMATION",400,44,760,60,28);buttonLabel.raycastTarget=false;
             var audio=root.gameObject.AddComponent<AudioSource>();audio.playOnAwake=false;audio.spatialBlend=0;
             var fields=new SerializedObject(controller);
+            AddSkillReveal(root,fields);
             Set(fields,"_participantRibbon",ribbon);Set(fields,"_monsterName",name);Set(fields,"_stageLabel",stage);
             Set(fields,"_phaseLabel",phase);Set(fields,"_floatingExp",floating);Set(fields,"_growthSummary",summary);
             Set(fields,"_growthProgress",progress);Set(fields,"_growthFill",fill.rectTransform);Set(fields,"_skills",skills);
             Set(fields,"_portrait",portrait);Set(fields,"_afterPortrait",after);Set(fields,"_flash",flash);
             Set(fields,"_effects",effects);Set(fields,"_advance",advance);Set(fields,"_audio",audio);
-            Set(fields,"_levelSound",AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/light-release.wav"));
+            var levelSound=AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/light-release.wav");
+            Set(fields,"_levelSound",levelSound);Set(fields,"_skillSound",levelSound);
             var sounds=fields.FindProperty("_evolutionSounds");sounds.arraySize=10;
             string[] elements={"grass","water","fire","air","electric","ice","light","dark","poison","psychic"};
             for(int i=0;i<10;i++) sounds.GetArrayElementAtIndex(i).objectReferenceValue=
@@ -52,6 +81,28 @@ namespace Aevareth.Editor
             fields.ApplyModifiedPropertiesWithoutUndo();
             controller.Hide();
             return controller;
+        }
+
+        private static void AddSkillReveal(RectTransform root, SerializedObject fields)
+        {
+            if (fields.FindProperty("_skillRevealRoot").objectReferenceValue != null) return;
+            var theme = CommerceUiTheme.Load();
+            Image skillReveal=CommerceUi.Surface("Progression Skill Reveal",root,theme,.22f,.44f,.78f,.66f,true);
+            skillReveal.raycastTarget=false;
+            var skillArt=SkillArtworkView.Create(skillReveal.transform,"Progression Skill Artwork");
+            if(skillArt==null)throw new InvalidOperationException("The shared skill artwork socket could not be authored.");
+            CommerceUi.Region((RectTransform)skillArt.transform,.035f,.10f,.32f,.90f);
+            Text skillElementType=CommerceUi.Text("Progression Skill Element Type",skillReveal.transform,string.Empty,theme,.34f,.25f,.93f,.48f,28,true);
+            skillElementType.color=new Color(.96f,.89f,.68f);
+            var roleRoot=new GameObject("Progression Skill Role",typeof(RectTransform),typeof(CanvasRenderer),typeof(SkillRoleIcon));
+            roleRoot.layer=skillReveal.gameObject.layer;roleRoot.transform.SetParent(skillReveal.transform,false);
+            var roleIcon=roleRoot.GetComponent<SkillRoleIcon>();CommerceUi.Region(roleIcon.rectTransform,.84f,.58f,.96f,.86f);
+            skillReveal.gameObject.SetActive(false);
+            Set(fields,"_skillRevealRoot",skillReveal.gameObject);Set(fields,"_skillArt",skillArt);
+            Set(fields,"_skillElementType",skillElementType);Set(fields,"_skillRoleIcon",roleIcon);
+            var sound=AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/light-release.wav");
+            Set(fields,"_skillSound",sound);
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
         private static Text Label(RectTransform parent,string name,float y,float width,float height,int size)=>
             AdventureUiBuilder.Label(name,parent,string.Empty,540,y,width,height,size);
@@ -61,6 +112,6 @@ namespace Aevareth.Editor
             AdventureUiBuilder.Place(image.rectTransform,540,1088,340,340);image.preserveAspect=true;image.raycastTarget=false;
             return image;
         }
-        private static void Set(SerializedObject target,string name,Object value)=>target.FindProperty(name).objectReferenceValue=value;
+        private static void Set(SerializedObject target,string name,UnityEngine.Object value)=>target.FindProperty(name).objectReferenceValue=value;
     }
 }

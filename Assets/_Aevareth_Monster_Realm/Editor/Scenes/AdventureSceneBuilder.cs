@@ -52,6 +52,9 @@ namespace Aevareth.Editor
             PostBattleProgressionSceneBuilder.RenderPreviews();
         }
 
+        /// <summary>Patch only the existing saved progression owner with its authored skill reveal socket.</summary>
+        public static void AuthorBattleProgressionPresentation() => PostBattleProgressionBuilder.AuthorExistingSceneBatch();
+
         /// <summary>Authors progression UI using existing definitions; never recreates regions or monsters.</summary>
         public static void BuildProgressionAndRender()
         {
@@ -330,12 +333,13 @@ namespace Aevareth.Editor
             {
                 for (int region = 0; region < RegionIds.Length; region++)
                 {
-                    EditorSceneManager.OpenScene(BattlePath, OpenSceneMode.Single);
+                    var scene = EditorSceneManager.OpenScene(BattlePath, OpenSceneMode.Single);
                     MapDefinition map = AssetDatabase.LoadAssetAtPath<MapDefinition>(
                         Root + "/Data/Adventure/Maps/" + RegionIds[region] + ".asset");
                     MonsterDefinition player = LoadExistingMonster(Species[region][0]);
                     MonsterDefinition enemy = map.EncounterPool[map.EncounterPool.Length > 1 ? 1 : 0];
-                    Canvas canvas = CanvasInScene();
+                    Canvas canvas = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Canvas>(true))
+                        .Single(value => value.name == "Battle Canvas");
                     BattleScreen screen = canvas.GetComponent<BattleScreen>();
                     if (screen == null || !canvas.GetComponentsInChildren<Text>(true)
                         .Any(text => text.name == "BattleGrowthSummary"))

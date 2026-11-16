@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>Battle, capture and item lessons live in the journey profile (schema 5) beside the Home tutorial.</summary>
+    /// <summary>Contextual lessons live in the journey profile (schema 6) beside the Home tutorial.</summary>
     public sealed class BattleLessonPersistenceTests
     {
         private string _root;
@@ -33,11 +33,15 @@ namespace Aevareth.Tests.EditMode
             var fresh = new JourneyProfile();
             Assert.That(fresh.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
             Assert.That(fresh.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
+            Assert.That(fresh.MonsterManagementTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
+            Assert.That(fresh.LevelUpTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
             Assert.That(fresh.ItemTutorialsOffered, Is.True);
             Assert.That(fresh.ShouldOfferLesson(TutorialLesson.Battle), Is.False, "Not before onboarding finishes.");
             var home = NewJourneyAtHome();
             Assert.That(home.ShouldOfferLesson(TutorialLesson.Battle), Is.True);
             Assert.That(home.ShouldOfferLesson(TutorialLesson.Capture), Is.True);
+            Assert.That(home.ShouldOfferLesson(TutorialLesson.MonsterManagement), Is.True);
+            Assert.That(home.ShouldOfferLesson(TutorialLesson.LevelUp), Is.True);
             Assert.That(home.ShouldOfferItemTutorial(0), Is.True);
         }
 
@@ -46,6 +50,8 @@ namespace Aevareth.Tests.EditMode
             var complete = new JourneyProfile("wanderer", "leafkit", "Aelia", 21, JourneyOnboardingStage.Complete);
             Assert.That(complete.BattleTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
             Assert.That(complete.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
+            Assert.That(complete.MonsterManagementTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
+            Assert.That(complete.LevelUpTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
             Assert.That(complete.ItemTutorialsOffered, Is.False);
             Assert.That(complete.ShouldOfferLesson(TutorialLesson.Battle), Is.False);
             Assert.That(complete.ShouldOfferItemTutorial(0), Is.False);
@@ -64,6 +70,9 @@ namespace Aevareth.Tests.EditMode
             var capture = one.AdvanceLesson(TutorialLesson.Capture, 0).AdvanceLesson(TutorialLesson.Capture, 1);
             Assert.That(capture.CaptureTutorialStep, Is.EqualTo(2));
             Assert.That(capture.BattleTutorialStep, Is.EqualTo(1));
+            var management = capture.AdvanceLesson(TutorialLesson.MonsterManagement, 0);
+            Assert.That(management.MonsterManagementTutorialStep, Is.EqualTo(1));
+            Assert.That(management.LevelUpTutorialStep, Is.Zero, "Lessons keep separate progress.");
         }
 
         [Test] public void CompletingOrSkippingOneLessonLeavesTheOthersOwed()
@@ -78,6 +87,7 @@ namespace Aevareth.Tests.EditMode
             var skipped = done.SkipLesson(TutorialLesson.Capture);
             Assert.That(skipped.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.Skipped));
             Assert.That(skipped.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
+            Assert.That(skipped.MonsterManagementTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
             Assert.That(skipped.SkipLesson(TutorialLesson.Capture), Is.SameAs(skipped));
             Assert.That(skipped.HomeTutorial, Is.EqualTo(HomeTutorialStatus.Pending), "The Home tutorial is unaffected.");
         }
@@ -101,6 +111,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryLessonFieldSurvivesSaveAndLoad()
         {
             var profile = NewJourneyAtHome().AdvanceHomeTutorial(0).AdvanceLesson(TutorialLesson.Battle, 0).AdvanceLesson(TutorialLesson.Battle, 1)
+                .AdvanceLesson(TutorialLesson.MonsterManagement, 0).AdvanceLesson(TutorialLesson.LevelUp, 0)
                 .SkipLesson(TutorialLesson.Capture).MarkItemTutorialSeen(2).MarkItemTutorialSeen(5);
             Store().Save(profile);
             Assert.That(File.ReadAllText(ProfileFile), Does.Contain("\"version\": " + JourneyProfile.CurrentSchemaVersion));
@@ -109,6 +120,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.BattleTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
             Assert.That(loaded.BattleTutorialStep, Is.EqualTo(2));
             Assert.That(loaded.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.Skipped));
+            Assert.That(loaded.MonsterManagementTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
+            Assert.That(loaded.MonsterManagementTutorialStep, Is.EqualTo(1));
+            Assert.That(loaded.LevelUpTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
+            Assert.That(loaded.LevelUpTutorialStep, Is.EqualTo(1));
             Assert.That(loaded.ItemTutorialsOffered, Is.True);
             Assert.That(loaded.ItemTutorialsSeen, Is.EqualTo((1 << 2) | (1 << 5)));
             Assert.That(loaded.HomeTutorialStep, Is.EqualTo(1));
@@ -116,11 +131,13 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void DerivedProfilesKeepLessonProgress()
         {
-            var profile = NewJourneyAtHome().AdvanceLesson(TutorialLesson.Battle, 0).MarkItemTutorialSeen(3);
+            var profile = NewJourneyAtHome().AdvanceLesson(TutorialLesson.Battle, 0)
+                .AdvanceLesson(TutorialLesson.MonsterManagement, 0).MarkItemTutorialSeen(3);
             foreach (var derived in new[] { profile.WithCharacterDetails("Bryn", 30), profile.AdvanceHomeTutorial(0), profile.SkipHomeTutorial(),
                          profile.CompleteHomeTutorial(7), profile.WithStarter("aquafin") })
             {
                 Assert.That(derived.BattleTutorialStep, Is.EqualTo(1));
+                Assert.That(derived.MonsterManagementTutorialStep, Is.EqualTo(1));
                 Assert.That(derived.ItemTutorialsSeen, Is.EqualTo(1 << 3));
                 Assert.That(derived.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.Pending));
             }
@@ -138,6 +155,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.HomeTutorial, Is.EqualTo((HomeTutorialStatus)homeStatus));
             Assert.That(loaded.BattleTutorial, Is.EqualTo(expected));
             Assert.That(loaded.CaptureTutorial, Is.EqualTo(expected));
+            Assert.That(loaded.MonsterManagementTutorial, Is.EqualTo(expected));
+            Assert.That(loaded.LevelUpTutorial, Is.EqualTo(expected));
             Assert.That(loaded.ItemTutorialsOffered, Is.EqualTo(expected == HomeTutorialStatus.Pending));
             Assert.That(loaded.BattleTutorialStep, Is.Zero);
         }
@@ -148,6 +167,8 @@ namespace Aevareth.Tests.EditMode
             var loaded = Store().Load();
             Assert.That(loaded.BattleTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
             Assert.That(loaded.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
+            Assert.That(loaded.MonsterManagementTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
+            Assert.That(loaded.LevelUpTutorial, Is.EqualTo(HomeTutorialStatus.NotOffered));
             Assert.That(loaded.ItemTutorialsOffered, Is.False);
         }
 

@@ -27,6 +27,11 @@ namespace Aevareth.Core
             public int captureTutorialStep;
             public bool itemTutorialsOffered;
             public int itemTutorialsSeen;
+            // Version 6: contextual monster management and level-up lessons.
+            public int monsterManagementTutorialStatus;
+            public int monsterManagementTutorialStep;
+            public int levelUpTutorialStatus;
+            public int levelUpTutorialStep;
         }
 
         public string FilePath { get; }
@@ -75,11 +80,18 @@ namespace Aevareth.Core
                     // adventured yet, so it receives them; every other established journey keeps its familiar battles.
                     var owed=home==HomeTutorialStatus.Pending?HomeTutorialStatus.Pending:HomeTutorialStatus.NotOffered;
                     return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,onboarding,data.tutorialPage,home,data.version<4?0:data.homeTutorialStep,
-                        owed,0,owed,0,owed==HomeTutorialStatus.Pending,0);
+                        owed,0,owed,0,owed==HomeTutorialStatus.Pending,0,owed,0,owed,0);
                 }
+                var management=data.version<6
+                    ?(home==HomeTutorialStatus.Pending?HomeTutorialStatus.Pending:HomeTutorialStatus.NotOffered)
+                    :(HomeTutorialStatus)data.monsterManagementTutorialStatus;
+                var levelUp=data.version<6
+                    ?(home==HomeTutorialStatus.Pending?HomeTutorialStatus.Pending:HomeTutorialStatus.NotOffered)
+                    :(HomeTutorialStatus)data.levelUpTutorialStatus;
                 return new JourneyProfile(data.characterId,data.starterId,data.characterName,data.characterAge,onboarding,data.tutorialPage,home,data.homeTutorialStep,
                     (HomeTutorialStatus)data.battleTutorialStatus,data.battleTutorialStep,(HomeTutorialStatus)data.captureTutorialStatus,data.captureTutorialStep,
-                    data.itemTutorialsOffered,data.itemTutorialsSeen);
+                    data.itemTutorialsOffered,data.itemTutorialsSeen,management,
+                    data.version<6?0:data.monsterManagementTutorialStep,levelUp,data.version<6?0:data.levelUpTutorialStep);
             }
             catch (ArgumentException)
             {
@@ -113,7 +125,11 @@ namespace Aevareth.Core
                 captureTutorialStatus=(int)profile.CaptureTutorial,
                 captureTutorialStep=profile.CaptureTutorialStep,
                 itemTutorialsOffered=profile.ItemTutorialsOffered,
-                itemTutorialsSeen=profile.ItemTutorialsSeen
+                itemTutorialsSeen=profile.ItemTutorialsSeen,
+                monsterManagementTutorialStatus=(int)profile.MonsterManagementTutorial,
+                monsterManagementTutorialStep=profile.MonsterManagementTutorialStep,
+                levelUpTutorialStatus=(int)profile.LevelUpTutorial,
+                levelUpTutorialStep=profile.LevelUpTutorialStep
             };
             string temporaryPath = FilePath + ".tmp-" + Guid.NewGuid().ToString("N");
             try

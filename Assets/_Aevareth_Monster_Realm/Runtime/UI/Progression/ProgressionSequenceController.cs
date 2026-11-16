@@ -22,6 +22,7 @@ namespace Aevareth.UI
         [SerializeField] private SkillArtworkView _skillArt;
         [SerializeField] private Text _skillElementType;
         [SerializeField] private SkillRoleIcon _skillRoleIcon;
+        [SerializeField] private GameObject _skillRevealRoot;
         [SerializeField] private RectTransform _growthFill;
         [SerializeField] private ProgressionCelebrationGraphic _effects;
         [SerializeField] private Button _advance;
@@ -321,6 +322,7 @@ namespace Aevareth.UI
         /// <summary>Icon, element and type for the skill currently revealing, mirroring SkillCardPanel's own composition.</summary>
         private void ShowUnlockedSkillDetail(BattleSkill skill)
         {
+            if (_skillRevealRoot != null) _skillRevealRoot.SetActive(skill != null);
             if (_skillArt != null) _skillArt.Show(skill);
             if (_skillElementType != null) _skillElementType.text = skill != null ? Elements.DisplayName(skill.Element) + " · " + skill.Type : string.Empty;
             if (_skillRoleIcon != null) { _skillRoleIcon.gameObject.SetActive(skill != null); if (skill != null) _skillRoleIcon.SetRole(skill.Role); }
@@ -373,6 +375,9 @@ namespace Aevareth.UI
             if (_portrait != null) { _portrait.color = Color.white; _portrait.rectTransform.localScale = Vector3.one; }
             if (_afterPortrait != null) { _afterPortrait.color = Color.white; _afterPortrait.rectTransform.localScale = Vector3.one; _afterPortrait.gameObject.SetActive(false); }
             if (_effects != null) _effects.gameObject.SetActive(false);
+            if (_skillRevealRoot != null) _skillRevealRoot.SetActive(false);
+            if (_skillElementType != null) _skillElementType.text = string.Empty;
+            if (_skillRoleIcon != null) _skillRoleIcon.gameObject.SetActive(false);
             if (_flash != null) _flash.color = Color.clear;
             if (_floatingExp != null) { _floatingExp.text = string.Empty; _floatingExp.rectTransform.anchoredPosition = _floatOrigin; }
             if (_audio != null) _audio.Stop();

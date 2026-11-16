@@ -17,11 +17,12 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class BattleTutorialController : MonoBehaviour
     {
-        public enum Lesson { None, Battle, Capture, Item }
+        public enum Lesson { None, Battle, Capture, Item, LevelUp }
 
         // Saved step indices. Never renumber shipped steps.
         public const int BattleIntroduction = 0, BattleSkills = 1, BattleAttackResult = 2, BattleStats = 3, BattleWinning = 4, BattleStepCount = 5;
         public const int CaptureIntroduction = 0, CaptureOpenBag = 1, CaptureChoosePrism = 2, CaptureThrow = 3, CaptureCelebrate = 4, CaptureStepCount = 5;
+        public const int LevelUpExplanation = 0, LevelUpStepCount = 1;
 
         private const float SettleTimeoutSeconds = 45f;
         private static readonly ItemEffect[] ItemPriority =
@@ -92,6 +93,8 @@ namespace Aevareth.UI
 
             if (root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) && BattleLessonApplies(encounter, state))
                 yield return RunBattleLesson(root, state, world);
+            if (!_aborted && !_quiet && state.IsOver && root.SavedProfile.ShouldOfferLesson(TutorialLesson.LevelUp))
+                yield return FinishLevelUpLesson(root, state);
             if (!_aborted && !_quiet && !state.IsOver && root.SavedProfile.ShouldOfferLesson(TutorialLesson.Capture) &&
                 !root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) && world.IsTutorialCaptureGuaranteed(state))
                 yield return RunCaptureLesson(root, state, world);
@@ -229,6 +232,51 @@ namespace Aevareth.UI
                 yield return Speak(_script.NotWon, null);
                 _speakingAtResult = false;
             }
+        }
+
+        private IEnumerator FinishLevelUpLesson(AppRoot root, BattleState state)
+        {
+            yield return WaitForSettledResult();
+            if (_aborted || !_battle.ResultCommitted || !state.Victory) yield break;
+            MonsterProgressionRecord record = FindPresentedProgression();
+            if (record == null || record.Levels == null || record.Levels.Count == 0) yield break;
+
+            _lesson = Lesson.LevelUp;
+            Set("level", record.FinalLevel.ToString());
+            Set("statpoints", record.PointsEarned.ToString());
+            MonsterStats before = record.BeforeStats, after = record.AfterStats;
+            Set("stats", "HP +" + Math.Max(0, after.MaxHp - before.MaxHp) + " · Offense +" + Math.Max(0, after.Offence - before.Offence) +
+                " · Defense +" + Math.Max(0, after.Defence - before.Defence) + " · Critical +" +
+                ((after.CriticalChance - before.CriticalChance) * 100f).ToString("0.#") + "%");
+            var lines = new List<string>();
+            lines.AddRange(_script.LevelUpExplanation);
+            if (record.NewSkills != null && record.NewSkills.Count > 0)
+            {
+                var names = new List<string>();
+                foreach (BattleSkill skill in record.NewSkills) if (skill != null) names.Add(skill.DisplayName);
+                Set("newskills", string.Join(" · ", names));
+                lines.AddRange(_script.SkillUnlockExplanation);
+            }
+            if (lines.Count == 0) { _lesson = Lesson.None; yield break; }
+            // The committed progression animation has already shown the receipt; persist before the optional wording.
+            root.CompleteLesson(TutorialLesson.LevelUp, LevelUpStepCount);
+            AevarethUiRuntime.PlayCue("sfx_tutorial_complete");
+            _speakingAtResult = true;
+            yield return Speak(lines.ToArray(), null);
+            _speakingAtResult = false;
+            _lesson = Lesson.None;
+        }
+
+        private MonsterProgressionRecord FindPresentedProgression()
+        {
+            var records = _battle != null && _battle.Session != null ? _battle.Session.LastBattleProgression : null;
+            if (records == null || records.Count == 0) return null;
+            string id = _battle.PresentedPlayerMonster != null ? _battle.PresentedPlayerMonster.Id : null;
+            foreach (MonsterProgressionRecord record in records)
+                if (record != null && record.MonsterId == id) return record;
+            foreach (MonsterProgressionRecord record in records)
+                if (record != null && record.Levels != null && record.Levels.Count > 0) return record;
+            return null;
         }
 
         private IEnumerator GuideAttack(BattleState state)

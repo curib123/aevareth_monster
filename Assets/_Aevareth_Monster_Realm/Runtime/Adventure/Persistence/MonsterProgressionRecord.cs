@@ -42,7 +42,22 @@ namespace Aevareth.Adventure
 
         /// <summary>Read-only authoring sample using exactly the same thresholds and stats as saved receipts.</summary>
         public static MonsterProgressionRecord Preview(MonsterDefinition monster, int before, int after) =>
-            new MonsterProgressionRecord(monster, before, after, default, new List<BattleSkill>());
+            new MonsterProgressionRecord(monster, before, after, default, PreviewSkills(monster, before, after));
+
+        private static List<BattleSkill> PreviewSkills(MonsterDefinition monster, int before, int after)
+        {
+            // Preview receipts need one representative reveal even when a scratch definition has no authored learnset.
+            // Saved receipts use Create() and remain strictly driven by the persisted before/after skill ids.
+            int beforeLevel = MonsterGrowth.LevelFromExperience(before), afterLevel = MonsterGrowth.LevelFromExperience(after);
+            MonsterStats beforeStats = MonsterStats.For(monster, beforeLevel), afterStats = MonsterStats.For(monster, afterLevel);
+            foreach (BattleSkill skill in SkillLearning.Progression(monster))
+                if (SkillLearning.Eligible(skill, monster, afterLevel, afterStats) &&
+                    !SkillLearning.Eligible(skill, monster, beforeLevel, beforeStats))
+                    return new List<BattleSkill> { skill };
+            if (BattleSkills.NativeLearnset(monster.Element).Count > 0)
+                return new List<BattleSkill> { BattleSkills.NativeLearnset(monster.Element)[0] };
+            return BattleSkills.All.Count > 0 ? new List<BattleSkill> { BattleSkills.All[0] } : new List<BattleSkill>();
+        }
 
         private MonsterProgressionRecord(MonsterDefinition monster, int before, int after,
             StatAllocation allocation, List<BattleSkill> skills)

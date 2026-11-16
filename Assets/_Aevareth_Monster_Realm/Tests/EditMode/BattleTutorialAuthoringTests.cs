@@ -7,6 +7,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
@@ -16,7 +17,7 @@ namespace Aevareth.Tests.EditMode
         private const string BattlePath = "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         private const string ScriptPath = "Assets/_Aevareth_Monster_Realm/Data/Tutorial/BattleTutorialScript.asset";
         private static readonly string[] Placeholders =
-            { "player", "starter", "companion", "enemy", "skill", "uses", "damage", "element", "enemyelement", "hp", "offence", "defence", "critical", "coins", "experience", "prism", "chance", "item" };
+            { "player", "starter", "companion", "enemy", "skill", "uses", "damage", "element", "enemyelement", "hp", "offence", "defence", "critical", "coins", "experience", "level", "statpoints", "stats", "newskills", "prism", "chance", "item" };
 
         [Test] public void SavedBattleSceneBindsOneLessonOwnerToTheRealDialogueArrowSkipAndBattle()
         {
@@ -49,6 +50,30 @@ namespace Aevareth.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        [Test] public void SavedBattleSceneBindsTheAuthoredSkillRevealPresentation()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(BattlePath);
+            try
+            {
+                var controller = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<ProgressionSequenceController>(true)).Single();
+                var fields = new SerializedObject(controller);
+                var panel = fields.FindProperty("_skillRevealRoot").objectReferenceValue as GameObject;
+                var artwork = fields.FindProperty("_skillArt").objectReferenceValue as SkillArtworkView;
+                var elementType = fields.FindProperty("_skillElementType").objectReferenceValue as Text;
+                var role = fields.FindProperty("_skillRoleIcon").objectReferenceValue as SkillRoleIcon;
+                Assert.That(panel, Is.Not.Null, "The skill reveal owns a saved panel root.");
+                Assert.That(panel.activeSelf, Is.False, "The reveal is hidden until the SkillUnlocked phase.");
+                Assert.That(artwork, Is.Not.Null);
+                Assert.That(artwork.Icon, Is.Not.Null);
+                Assert.That(artwork.transform.IsChildOf(panel.transform), Is.True);
+                Assert.That(elementType, Is.Not.Null);
+                Assert.That(role, Is.Not.Null);
+                Assert.That(role.transform.IsChildOf(panel.transform), Is.True);
+                Assert.That(fields.FindProperty("_skillSound").objectReferenceValue, Is.Not.Null);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [Test] public void WordingCoversEveryBeatAndOnlyUsesKnownPlaceholders()
         {
             var script = AssetDatabase.LoadAssetAtPath<BattleTutorialScript>(ScriptPath);
@@ -58,6 +83,7 @@ namespace Aevareth.Tests.EditMode
             {
                 ("Introduction", script.Introduction), ("Skills", script.Skills), ("SkillPrompt", script.SkillPrompt), ("NoReadySkill", script.NoReadySkill),
                 ("Effectiveness", script.Effectiveness), ("Stats", script.Stats), ("Winning", script.Winning), ("RewardsExplained", script.RewardsExplained),
+                ("LevelUpExplanation", script.LevelUpExplanation), ("SkillUnlockExplanation", script.SkillUnlockExplanation),
                 ("NotWon", script.NotWon), ("CaptureIntroduction", script.CaptureIntroduction), ("CaptureOpenBag", script.CaptureOpenBag),
                 ("CaptureNoPrism", script.CaptureNoPrism), ("CaptureChoosePrism", script.CaptureChoosePrism), ("CaptureThrow", script.CaptureThrow),
                 ("CaptureSuccess", script.CaptureSuccess)
