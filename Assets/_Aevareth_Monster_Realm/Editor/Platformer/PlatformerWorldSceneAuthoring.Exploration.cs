@@ -17,7 +17,7 @@ namespace Aevareth.Editor
         private const string ExplorationRoot = "Exploration Adventure";
         private const string ChestTemplatePath = CampaignRoot + "Prefabs/PlatformerTreasureChest.prefab";
         private const int ExistingOptionalWildlifeCount = 4;
-        private const int OptionalWildlifeCount = 8;
+        private const int BaseOptionalWildlifeCount = 8;
         private const int NativeCommonCount = 5;
         private static readonly string[] RefugeClues = {
             "Follow the rising seeds above the root arches.", "Pearl lights climb the dry ledges above the tide.",
@@ -45,6 +45,7 @@ namespace Aevareth.Editor
             string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
             int index = Array.IndexOf(RealmAdventureContent.WorldIds, id);
             if (index < 0) throw new InvalidOperationException("Select one existing world with AEVARETH_AUTHOR_WORLD.");
+            int optionalWildlifeCount = OptionalWildlifeCountForWorld(index);
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
             if (map == null || map.Id != id || EditorUtility.IsDirty(map) || map.Nodes == null || map.EncounterPool == null || map.Nodes.Any(node => node == null) ||
                 map.Nodes.Select(node => node.Id).Distinct().Count() != map.Nodes.Length)
@@ -119,7 +120,7 @@ namespace Aevareth.Editor
                     float x = ClearExplorationX(course.GetComponentsInChildren<PlatformerStoryPoint>(true), Mathf.Lerp(12f, east - 15f, (n + .4f) / 4f));
                     AppendCourseLocations(course, map, new[] { node }, x, 8f, groundY);
                 }
-                for (int n = 0; n < OptionalWildlifeCount; n++)
+                for (int n = 0; n < optionalWildlifeCount; n++)
                 {
                     string milestone = n == 0 ? "arrival" : n == 1 ? "wild-meadow" : "wild-ruins";
                     var gate = map.Nodes.Single(node => node.Id == milestone);
@@ -131,7 +132,7 @@ namespace Aevareth.Editor
                     AddExplorationNode(map, node);
                     float preferred = n < ExistingOptionalWildlifeCount ?
                         (n == 0 ? 3.5f : n == 3 ? Mathf.Lerp(west + 18f, -12f, .5f) : Mathf.Lerp(18f, east - 20f, .2f + n * .23f)) :
-                        AdditionalWildlifePreferredX(n, west, east);
+                        AdditionalWildlifePreferredX(n, west, east, optionalWildlifeCount);
                     float x = ClearExplorationX(course.GetComponentsInChildren<PlatformerStoryPoint>(true), preferred);
                     AppendCourseLocations(course, map, new[] { node }, x, 8f, groundY);
                 }
@@ -158,7 +159,7 @@ namespace Aevareth.Editor
                 VerifyExploration(course, map);
                 SaveExplorationCourse(course, path, verdantScene, index);
                 AssetDatabase.SaveAssets();
-                Debug.Log("EXPLORATION_AUTHORED: " + id + "; chests=4; optionalWild=" + OptionalWildlifeCount + "; legendary=1");
+                Debug.Log("EXPLORATION_AUTHORED: " + id + "; chests=4; optionalWild=" + optionalWildlifeCount + "; legendary=1");
             }
             finally
             {
@@ -196,8 +197,9 @@ namespace Aevareth.Editor
             float surfaceOffset = index == 0 ? 0f : PlatformerWorldArtImport.PlatformSurfaceOffset(map);
             var habitats = new List<MapNodeDefinition>();
             bool changed = false;
+            int optionalWildlifeCount = OptionalWildlifeCountForWorld(index);
 
-            for (int n = ExistingOptionalWildlifeCount; n < OptionalWildlifeCount; n++)
+            for (int n = ExistingOptionalWildlifeCount; n < optionalWildlifeCount; n++)
             {
                 string id = "roaming-wild-" + (n + 1);
                 var native = commons[n % commons.Length];
@@ -227,7 +229,7 @@ namespace Aevareth.Editor
                 if (pointMatches.Length > 1) throw new InvalidOperationException("Preserve the duplicate wildlife point for review: " + id);
                 if (pointMatches.Length == 0)
                 {
-                    float preferred = AdditionalWildlifePreferredX(n, west, east);
+                    float preferred = AdditionalWildlifePreferredX(n, west, east, optionalWildlifeCount);
                     float x = ClearExplorationX(course.GetComponentsInChildren<PlatformerStoryPoint>(true), preferred);
                     AppendCourseLocations(course, map, new[] { node }, x, 8f, groundY);
                     points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
@@ -279,10 +281,17 @@ namespace Aevareth.Editor
             return false;
         }
 
-        private static float AdditionalWildlifePreferredX(int habitatIndex, float west, float east)
+        private static int OptionalWildlifeCountForWorld(int worldIndex)
+        {
+            // Wider successor courses receive one extra authored habitat every two worlds;
+            // Verdant and Tideglass keep their existing eight-node presentation.
+            return BaseOptionalWildlifeCount + Mathf.Max(0, worldIndex / 2);
+        }
+
+        private static float AdditionalWildlifePreferredX(int habitatIndex, float west, float east, int optionalWildlifeCount)
         {
             float fraction = (habitatIndex - ExistingOptionalWildlifeCount + .5f) /
-                (OptionalWildlifeCount - ExistingOptionalWildlifeCount);
+                (optionalWildlifeCount - ExistingOptionalWildlifeCount);
             return Mathf.Lerp(west + 12f, east - 12f, fraction);
         }
 

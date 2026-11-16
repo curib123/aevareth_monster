@@ -43,7 +43,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(point.GetComponent<BoxCollider2D>().bounds.min.y, Is.GreaterThan(ground + 1.8f), "A raised box must require reaching its shelf.");
             }
             var roaming = map.Nodes.Where(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal)).ToArray();
-            Assert.That(roaming.Length, Is.EqualTo(8));
+            int worldIndex = Array.IndexOf(RealmAdventureContent.WorldIds, id);
+            Assert.That(worldIndex, Is.GreaterThanOrEqualTo(0));
+            Assert.That(roaming.Length, Is.EqualTo(8 + Math.Max(0, worldIndex / 2)), id + " should scale authored habitat density with course width.");
             Assert.That(roaming.Select(node => node.WildPool[0].Id).Distinct().Count(), Is.EqualTo(5));
             foreach (var node in roaming)
             {

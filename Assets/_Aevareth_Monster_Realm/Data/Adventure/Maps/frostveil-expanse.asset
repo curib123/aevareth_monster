@@ -327,6 +327,8 @@ MonoBehaviour:
     - roaming-wild-6
     - roaming-wild-7
     - roaming-wild-8
+    - roaming-wild-9
+    - roaming-wild-10
     AllowReplay: 1
     RewardCoins: 40
     UseCustomTreasureRewards: 0
@@ -5715,6 +5717,80 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
+    Level: 59
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-9
+    Title: Rimeursa Habitat
+    Position: {x: 0.66313154, y: 0.62649274}
+    FieldPosition: {x: 0.66313154, y: 0.62649274}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 27
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
+    Level: 59
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: roaming-wild-10
+    Title: Snowlet Habitat
+    Position: {x: 0.66313154, y: 0.62649274}
+    FieldPosition: {x: 0.66313154, y: 0.62649274}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - wild-ruins
+    NeighborNodeIds:
+    - wild-ruins
+    AllowReplay: 1
+    RewardCoins: 27
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Level: 59
     AdventureId: 
     AdventureRequiredFlags: []
