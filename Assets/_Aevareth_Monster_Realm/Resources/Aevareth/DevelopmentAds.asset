@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7cd96bd91e42894e89fa79c7bd1355a, type: 3}
+  m_Name: DevelopmentAds
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Core.Advertising.AdsConfiguration
+  EnableNetworkTests: 0
+  AndroidAppKey: 
+  RewardedAdUnit: 
+  InterstitialAdUnit: 
+  DashboardForcesUnityTestAds: 0
+  DiagnosticLogging: 0
+  BattleBonusCoins: 15
+  ChestBonusCoins: 5
+  RecoveryPercent: 5
+  InterstitialCooldownSeconds: 180
+  InterstitialSessionLimit: 2
+  MaximumRetries: 3
+  RetryBaseSeconds: 2
+  RequestTimeoutSeconds: 30

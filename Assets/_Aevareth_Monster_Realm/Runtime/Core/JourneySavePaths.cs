@@ -28,6 +28,9 @@ namespace Aevareth.Core
                     throw new InvalidOperationException("Editor test storage must not traverse a symbolic link or junction.");
             return directory;
         }
+#elif UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS
+        // Dedicated ad-test players never read/write the normal journey documents.
+        public static string DirectoryPath { get; } = Path.Combine(Application.persistentDataPath, "AdsDevelopment");
 #else
         public static string DirectoryPath { get; } = Application.persistentDataPath;
 #endif
@@ -38,6 +41,8 @@ namespace Aevareth.Core
         {
 #if UNITY_EDITOR
             if (IsTestSession) return "Aevareth.Tests." + Session + "." + key;
+#elif UNITY_ANDROID && DEVELOPMENT_BUILD && AEVARETH_ADS_NETWORK_TESTS
+            return "Aevareth.AdsDevelopment." + key;
 #endif
             return key;
         }

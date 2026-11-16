@@ -1,0 +1,18 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.aevareth.developmentads'
+    compileSdk getProperty('unity.compileSdkVersion') as int
+    defaultConfig {
+        minSdk getProperty('unity.minSdkVersion') as int
+        targetSdk getProperty('unity.targetSdkVersion') as int
+    }
+}
+
+// Pinned official LevelPlay Network Manager dependencies. Do not install a second resolver/SDK copy.
+repositories { google(); mavenCentral() }
+dependencies {
+    api 'com.unity3d.ads-mediation:mediation-sdk:9.7.0'
+    api 'com.unity3d.ads-mediation:unityads-adapter:5.15.0'
+    api 'com.google.android.gms:play-services-ads-identifier:18.1.0'
+}

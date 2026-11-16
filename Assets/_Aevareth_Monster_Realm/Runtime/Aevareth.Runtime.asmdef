@@ -5,7 +5,8 @@
         "UnityEngine.UI",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
-        "Unity.Cinemachine"
+        "Unity.Cinemachine",
+        "Unity.LevelPlay"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -765,7 +765,9 @@ namespace Aevareth.Adventure
             WorldProgress updated = Progress.Copy();
             updated.CurrentMapId = map.Id;
             NodeStoryPhase phase = GetActiveStoryPhase(map, node);
+            bool newChestReward = node.Trigger == NodeTrigger.Treasure && !Progress.HasCompleted(map.Id, node.Id);
             CompleteConfiguredNode(updated, map, node);
+            if (newChestReward) AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.ExplorationChest);
             if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
             if (!TrySave(updated))
                 return false;
@@ -916,6 +918,7 @@ namespace Aevareth.Adventure
             else if (victory && Encounter.CompanionDefinition != null)
                 progression.Add(MonsterProgressionRecord.Create(Encounter.CompanionDefinition, Progress, updated));
             if(!ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
+            if (victory && !captured) AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
             if (!TrySave(updated, battleCheckpoint: battle != null))
                 return false;
 
