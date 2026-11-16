@@ -88,6 +88,40 @@ namespace Aevareth.Tests.EditMode
             Assert.That(authored.Single(target => target.Id == "home.codex").name, Is.EqualTo("MonsterCodexButton"));
         }
 
+        [Test] public void MonsterManagementLessonIsAuthoredAndSharesTheExistingHomePresentation()
+        {
+            var sequence = AssetDatabase.LoadAssetAtPath<HomeTutorialSequence>(MonsterManagementTutorialAuthoring.SequencePath);
+            Assert.That(sequence, Is.Not.Null);
+            Assert.That(sequence.Steps.Select(step => step.Id), Is.EqualTo(new[]
+                { "open-codex", "choose-owned", "equip", "remove", "reequip", "switch-active", "remove-active" }));
+            string all = string.Join("\n", sequence.Steps.SelectMany(step => step.Beats).SelectMany(beat => beat.Lines));
+            Assert.That(all, Does.Contain("Equip action"));
+            Assert.That(all, Does.Contain("Remove"));
+            Assert.That(all, Does.Contain("switch which one is active"));
+            var dynamicIds = sequence.Steps.SelectMany(step => step.Beats).SelectMany(beat => beat.TargetIds ?? new string[0]);
+            Assert.That(dynamicIds, Does.Contain("codex.partyAction"));
+            Assert.That(dynamicIds, Does.Contain("home.reserve"));
+
+            var scene = EditorSceneManager.OpenScene(MonsterManagementTutorialAuthoring.HomeScenePath);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var canvas = roots.Single(root => root.name == "Home Canvas");
+                var management = canvas.GetComponentsInChildren<MonsterManagementTutorialController>(true).Single();
+                var fields = new SerializedObject(management);
+                foreach (string name in new[] { "_sequence", "_dialogue", "_arrow", "_home", "_commerce", "_codex", "_skipDialog" })
+                    Assert.That(fields.FindProperty(name).objectReferenceValue, Is.Not.Null, name + " must be bound in the saved scene.");
+                Assert.That(fields.FindProperty("_sequence").objectReferenceValue, Is.SameAs(sequence));
+                var homeController = canvas.GetComponentsInChildren<HomeTutorialController>(true).Single();
+                var homeFields = new SerializedObject(homeController);
+                Assert.That(fields.FindProperty("_dialogue").objectReferenceValue, Is.SameAs(homeFields.FindProperty("_dialogue").objectReferenceValue));
+                Assert.That(fields.FindProperty("_arrow").objectReferenceValue, Is.SameAs(homeFields.FindProperty("_arrow").objectReferenceValue));
+                var authored = canvas.GetComponentsInChildren<TutorialTarget>(true).Select(target => target.Id).ToArray();
+                Assert.That(authored, Is.SupersetOf(new[] { "codex.ownedTab", "codex.allTab" }));
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
         [Test] public void ArrowPrefabNeverBlocksInputAndSortsBelowTheDialogue()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(HomeTutorialAuthoring.ArrowPrefabPath);

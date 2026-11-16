@@ -76996,7 +76996,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 52
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -127426,6 +127426,7 @@ GameObject:
   - component: {fileID: 575344297}
   - component: {fileID: 575344296}
   - component: {fileID: 575344295}
+  - component: {fileID: 575344298}
   m_Layer: 5
   m_Name: Captured Equipped Monsters
   m_TagString: Untagged
@@ -127536,6 +127537,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 575344293}
   m_CullTransparentMesh: 1
+--- !u!114 &575344298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575344293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: codex.ownedTab
+  _anchor: {fileID: 0}
 --- !u!1 &576445670
 GameObject:
   m_ObjectHideFlags: 0
@@ -147774,6 +147789,62 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 76}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!1 &677459728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 677459729}
+  - component: {fileID: 677459730}
+  m_Layer: 5
+  m_Name: Monster Management Tutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &677459729
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677459728}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1252638258}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &677459730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677459728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d1d0f6afc4848c2a7b92e2e8a8c7b17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterManagementTutorialController
+  _sequence: {fileID: 11400000, guid: 4d3472c2d2288584b95af243515985a8, type: 2}
+  _dialogue: {fileID: 366212590}
+  _arrow: {fileID: 982493097}
+  _home: {fileID: 1252638261}
+  _commerce: {fileID: 1252638267}
+  _codex: {fileID: 983188583}
+  _skipDialog: {fileID: 737308997}
+  _startDelay: 0.8
 --- !u!1 &678358712
 GameObject:
   m_ObjectHideFlags: 0
@@ -183733,7 +183804,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 81
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -274369,6 +274440,7 @@ RectTransform:
   - {fileID: 737309002}
   - {fileID: 366212589}
   - {fileID: 627932393}
+  - {fileID: 677459729}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -317795,6 +317867,7 @@ GameObject:
   - component: {fileID: 1480631416}
   - component: {fileID: 1480631415}
   - component: {fileID: 1480631414}
+  - component: {fileID: 1480631417}
   m_Layer: 5
   m_Name: All Monster Codex
   m_TagString: Untagged
@@ -317905,6 +317978,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1480631412}
   m_CullTransparentMesh: 1
+--- !u!114 &1480631417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480631412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5546c2f44a18438acfc62b8e5dadc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.TutorialTarget
+  _id: codex.allTab
+  _anchor: {fileID: 0}
 --- !u!1 &1480967582
 GameObject:
   m_ObjectHideFlags: 0
@@ -422600,7 +422687,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 66
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1

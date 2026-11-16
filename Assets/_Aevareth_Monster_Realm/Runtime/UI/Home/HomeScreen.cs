@@ -60,6 +60,8 @@ namespace Aevareth.UI
             get { var monster = ActiveMonster; return monster != null && GetRoot().World.IsMonsterSleeping(monster); }
         }
         public CompanionCollectionView CollectionView => _collectionView;
+        /// <summary>The authored catalog shared by Home party controls and contextual tutorials.</summary>
+        public MonsterDefinition[] MonsterCatalog => _monsterCatalog;
         public Button CollectionLaunchButton => _companionsButton != null && _companionsButton.gameObject.activeInHierarchy ? _companionsButton : _codexButton;
         public Button CollectionUpperButton
         {

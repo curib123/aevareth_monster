@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa9043cd9bcf03046ac9b018f838c885, type: 3}
+  m_Name: MonsterManagementTutorialSequence
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.HomeTutorialSequence
+  Speaker: Lira
+  GuidePortrait: {fileID: 21300000, guid: 7120d51a06b28744688dfbe465b34cd4, type: 3}
+  SkipLabel: Skip lesson
+  SkipTitle: Skip this lesson?
+  SkipBody: You can manage your party from the Codex any time. This lesson will not
+    interrupt you again.
+  SkipYes: Skip
+  SkipNo: Keep learning
+  FallbackSeconds: 5
+  Steps:
+  - Id: open-codex
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - A new companion joined your team! The Codex is where you manage who travels
+        with you.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.codex
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: choose-owned
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 2
+      Lines:
+      - Open Captured / Equipped to see the monsters you own. The party appears first,
+        followed by captured reserves.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.ownedTab
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: equip
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 2
+      Lines:
+      - A reserve monster is ready to join the active team. Tap its Equip action
+        when you want to bring it along.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.partyAction
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: remove
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 2
+      Lines:
+      - The same action now says Remove. Removing takes this monster out of the active
+        team, but keeps it safely in your collection.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.partyAction
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: reequip
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 2
+      Lines:
+      - You can re-equip that reserve whenever you like. The active team can hold
+        up to four companions.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.partyAction
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: switch-active
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 2
+      Lines:
+      - Equipped companions travel together. Your Home party strip lets you switch
+        which one is active for the next adventure.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.home
+      ExpectContext: 1
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 0
+      Context: 1
+      Lines:
+      - Tap the reserve companion's Home card to make it active. This changes the
+        lead monster without removing anyone from the team.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.reserve
+      ExpectContext: 1
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+  - Id: remove-active
+    Applies: 0
+    Beats:
+    - Kind: 0
+      Context: 1
+      Lines:
+      - To remove the active companion from the party, return to the Codex and use
+        its Remove action. Collection removal is a separate confirmation and is permanent.
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 1
+      Lines: []
+      TargetIds:
+      - home.codex
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.ownedTab
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 1
+      Context: 2
+      Lines: []
+      TargetIds:
+      - codex.partyAction
+      ExpectContext: 2
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
+    - Kind: 0
+      Context: 2
+      Lines:
+      - 'That is the full loop: equip a reserve, re-equip it later, switch the active
+        lead from Home, or remove it from the active team while keeping the capture.'
+      TargetIds: []
+      ExpectContext: 0
+      Expect: 0
+      Optional: 0
+      FallbackLine: 
