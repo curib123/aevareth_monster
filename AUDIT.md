@@ -57,21 +57,21 @@ The read-only exploration audit completed all 10 canonical worlds with zero repo
 | Venomfen Marsh | 163 | 13 | 12 | 1 | 4 |
 | Astral Reverie | 171 | 13 | 13 | 1 | 4 |
 
-The tactical policy audit covered 360 authored-progression battles in Zephyr Heights and Umbral Hollow. It reported zero illegal actions and zero stalls; the five Zephmoth stalls in the broad stress simulation did not reproduce in the authored policy matrix.
+The tactical policy audit covered 360 authored-progression battles in Zephyr Heights and Umbral Hollow. It reported zero illegal actions and zero stalls; the former five Zephmoth stalls in the broad stress simulation did not reproduce in the authored policy matrix.
+
+The five level-80 Zephmoth defence/native-mirror stress cases were rerun after a localized authored-data fix: Zephmoth now uses its existing Momentum passive instead of Siphon. All five now finish before the 120-round audit cap without changing the global combat rule.
 
 ## Remaining findings
 
-- The broad deterministic simulation reached the 120-round cap in five native-mirror Zephmoth defence-build cases at level 80. This is a stress finding, not an authored encounter failure; it needs a design decision or a targeted sustain/defence fix before a release gate can call combat fully verified.
 - The campaign-only projection is diagnostic, optimistic, and excludes optional/repeat encounters. It reaches the authored guardian levels only with the configured earned catch-up/rest behavior; see `BALANCE.md`.
-- Existing selected EditMode tests still fail on stale fixture and contract expectations, including habitat counts after roaming nodes were added, texture-budget assumptions, skill-use fixtures, and several skill effect/value assertions. They were not weakened.
-- The full EditMode run was stopped after repeated headless RenderTexture/log-capture failures and produced no result XML. It is not counted as a pass.
+- The selected core EditMode run now passes 337 tests with one intentional skip after the authored-content contract fixes. The full unfiltered EditMode suite was not run and is not counted as a pass.
 - No physical Android device, real ad-network delivery, clean-install/upgrade-install test, Android performance profile, or human progression playthrough was completed.
 
 ## Evidence locations
 
-- Seeded simulation: `C:\Users\studi\aevareth-sigil-validation\Logs\RealmExpansion\realm-balance-audit.json`
+- Seeded simulation after the Zephmoth fix: `C:\Users\studi\aevareth-sigil-validation\Logs\P1-zephmoth-momentum\realm-balance-audit.json`
 - Tactical matrix: `C:\Users\studi\aevareth-sigil-validation\Logs\RealmExpansion\realm-loadout-policy-audit.json`
 - World audit: `C:\Users\studi\aevareth-sigil-validation\Logs\WorldAudit-20261116-r2\`
-- Selected EditMode receipt: `C:\Users\studi\aevareth-sigil-validation\Logs\open-beta-core-editmode.xml`
+- Selected core EditMode receipt: `C:\Users\studi\aevareth-sigil-validation\Logs\open-beta-core-editmode-r3.xml`
 - Full-suite diagnostic log: `C:\Users\studi\aevareth-sigil-validation\Logs\open-beta-editmode-full.log`
 

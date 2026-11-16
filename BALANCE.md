@@ -74,7 +74,7 @@ The corrected seeded audit used 50 Common species, 10 worlds, levels 1/10/20/40/
 - 2,400 capture probability observations.
 - 300/300 allocation-bound checks passed against the fixed-gain stat contract.
 - 0 illegal actions.
-- 5 stress stalls, all the level-80 Zephmoth defence/native-mirror cases described in `AUDIT.md`.
+- 0 stress stalls after the authored Zephmoth Momentum fix; the five level-80 defence/native-mirror cases now finish within the 120-round cap.
 - 360 authored tactical-policy cases, with 0 stalls and 0 illegal actions.
 
 The audit’s own limitation is important: these are reproducible comparisons, not optimal-play win rates, statistical certification, or a substitute for a human/mobile playthrough.
@@ -82,7 +82,5 @@ The audit’s own limitation is important: these are reproducible comparisons, n
 ## Balance decision backlog
 
 1. Decide the intended campaign leveling policy before changing `GameBalance` or map levels.
-2. Re-run the native-mirror stress cases after deciding whether the Zephmoth sustain interaction is acceptable.
-3. Replace stale habitat/texture/skill fixtures with contracts that describe the current authored content, then rerun the selected and full suites.
-4. Measure encounter pacing on a device before increasing the current flat 13-wild-node world pattern.
+2. Measure encounter pacing on a device before increasing the current flat 13-wild-node world pattern.
 
