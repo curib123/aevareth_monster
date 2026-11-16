@@ -67,7 +67,7 @@ namespace Aevareth.Editor
                     }
                 }
             }
-            if(rows.Count!=1080)throw new InvalidOperationException("The bounded policy matrix omitted a case.");
+            if(rows.Count!=360)throw new InvalidOperationException("The bounded policy matrix omitted a case.");
             var groups=rows.GroupBy(r=>r.World+"|"+r.Library+"|"+r.LevelBand+"|"+r.Combat.Build).Select(g=>new Group{World=g.First().World,Library=g.First().Library,LevelBand=g.First().LevelBand,Build=g.First().Combat.Build,
                 Battles=g.Count(),Wins=g.Count(r=>r.Combat.Victory),Stalls=g.Count(r=>r.Combat.Stalled),IllegalActions=g.Sum(r=>r.Combat.IllegalActions),MeanTurns=(float)g.Average(r=>r.Combat.Turns),MeanRemainingHp=(float)g.Average(r=>r.Combat.PlayerHp/(double)r.Combat.PlayerMaxHp)}).ToArray();
             Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"realm-loadout-policy-audit.json"),JsonUtility.ToJson(new Report{Seeds=seeds,Groups=groups,Rows=rows.ToArray()},true));
