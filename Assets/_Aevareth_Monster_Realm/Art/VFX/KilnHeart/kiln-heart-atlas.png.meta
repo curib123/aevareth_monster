@@ -1,0 +1,1159 @@
+fileFormatVersion: 2
+guid: 4fe43907401d2d54dacdbb07f31c5c82
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7201724943543751070
+    second: kiln-heart-atlas_0
+  - first:
+      213: 3682051114270223028
+    second: kiln-heart-atlas_1
+  - first:
+      213: -8192445502918630970
+    second: kiln-heart-atlas_2
+  - first:
+      213: -7436392637125328697
+    second: kiln-heart-atlas_3
+  - first:
+      213: 8083546817601162636
+    second: kiln-heart-atlas_4
+  - first:
+      213: -9000794349346426572
+    second: kiln-heart-atlas_5
+  - first:
+      213: 1407995003773275211
+    second: kiln-heart-atlas_6
+  - first:
+      213: -5743225953434395348
+    second: kiln-heart-atlas_7
+  - first:
+      213: -3595397164729253241
+    second: kiln-heart-atlas_8
+  - first:
+      213: 4780116784074154449
+    second: kiln-heart-atlas_9
+  - first:
+      213: 2208390200392500748
+    second: kiln-heart-atlas_10
+  - first:
+      213: 67996129699125923
+    second: kiln-heart-atlas_11
+  - first:
+      213: -2559245175908914060
+    second: kiln-heart-atlas_12
+  - first:
+      213: -4724218424309660222
+    second: kiln-heart-atlas_13
+  - first:
+      213: -8290259389536028598
+    second: kiln-heart-atlas_14
+  - first:
+      213: -5513758354756541634
+    second: kiln-heart-atlas_15
+  - first:
+      213: 6144169562710521657
+    second: kiln-heart-atlas_16
+  - first:
+      213: -8486872267226209669
+    second: kiln-heart-atlas_17
+  - first:
+      213: -3185649829348873419
+    second: kiln-heart-atlas_18
+  - first:
+      213: -948387905466325988
+    second: kiln-heart-atlas_19
+  - first:
+      213: 8502309849980381463
+    second: kiln-heart-atlas_20
+  - first:
+      213: -2594718458570412098
+    second: kiln-heart-atlas_21
+  - first:
+      213: 6710115563855921838
+    second: kiln-heart-atlas_22
+  - first:
+      213: 6014846544358694283
+    second: kiln-heart-atlas_23
+  - first:
+      213: -3881489683409172810
+    second: kiln-heart-atlas_24
+  - first:
+      213: 1477762657153618009
+    second: kiln-heart-atlas_25
+  - first:
+      213: 3367826865317838482
+    second: kiln-heart-atlas_26
+  - first:
+      213: 3992154314949071920
+    second: kiln-heart-atlas_27
+  - first:
+      213: -1805051620116019479
+    second: kiln-heart-atlas_28
+  - first:
+      213: 8844734301621251823
+    second: kiln-heart-atlas_29
+  - first:
+      213: -7154870530275412093
+    second: kiln-heart-atlas_30
+  - first:
+      213: -1844213866848566061
+    second: kiln-heart-atlas_31
+  - first:
+      213: 2617958074587673074
+    second: kiln-heart-atlas_32
+  - first:
+      213: 6185376091982472181
+    second: kiln-heart-atlas_33
+  - first:
+      213: -7082449161590800326
+    second: kiln-heart-atlas_34
+  - first:
+      213: -8812590681878970848
+    second: kiln-heart-atlas_35
+  - first:
+      213: -7534956829186804709
+    second: kiln-heart-atlas_36
+  - first:
+      213: 7316096782204278931
+    second: kiln-heart-atlas_37
+  - first:
+      213: -3242989982871897232
+    second: kiln-heart-atlas_38
+  - first:
+      213: -3306414107296903010
+    second: kiln-heart-atlas_39
+  - first:
+      213: 1556056655794070817
+    second: kiln-heart-atlas_40
+  - first:
+      213: -5766285299997904777
+    second: kiln-heart-atlas_41
+  - first:
+      213: -7765396850801106064
+    second: kiln-heart-atlas_42
+  - first:
+      213: 6835576374672038554
+    second: kiln-heart-atlas_43
+  - first:
+      213: -5706163037900320582
+    second: kiln-heart-atlas_44
+  - first:
+      213: -5185197739649166713
+    second: kiln-heart-atlas_45
+  - first:
+      213: 8559485368384204151
+    second: kiln-heart-atlas_46
+  - first:
+      213: 8374512651753320776
+    second: kiln-heart-atlas_47
+  - first:
+      213: -8954137797294499559
+    second: kiln-heart-atlas_48
+  - first:
+      213: 8439898252244937565
+    second: kiln-heart-atlas_49
+  - first:
+      213: -542283323787004873
+    second: kiln-heart-atlas_50
+  - first:
+      213: -2143022993740630895
+    second: kiln-heart-atlas_51
+  - first:
+      213: 3611435375666206972
+    second: kiln-heart-atlas_52
+  - first:
+      213: -8073960085943998892
+    second: kiln-heart-atlas_53
+  - first:
+      213: -4804102190243048827
+    second: kiln-heart-atlas_54
+  - first:
+      213: 7133745988645461481
+    second: kiln-heart-atlas_55
+  - first:
+      213: -5374066614110031763
+    second: kiln-heart-atlas_56
+  - first:
+      213: 8693670295520135113
+    second: kiln-heart-atlas_57
+  - first:
+      213: -83541269169761291
+    second: kiln-heart-atlas_58
+  - first:
+      213: -8827953365817420818
+    second: kiln-heart-atlas_59
+  - first:
+      213: -3808504708339930598
+    second: kiln-heart-atlas_60
+  - first:
+      213: 396931574142580977
+    second: kiln-heart-atlas_61
+  - first:
+      213: -6830621523257773294
+    second: kiln-heart-atlas_62
+  - first:
+      213: 8894340271099153640
+    second: kiln-heart-atlas_63
+  - first:
+      213: -6995096083783089180
+    second: kiln-heart-atlas_64
+  - first:
+      213: 6900116243275314114
+    second: kiln-heart-atlas_65
+  - first:
+      213: -8521375460016007147
+    second: kiln-heart-atlas_66
+  - first:
+      213: -8985912706229729047
+    second: kiln-heart-atlas_67
+  - first:
+      213: 8574739119741386243
+    second: kiln-heart-atlas_68
+  - first:
+      213: -8916782532089286020
+    second: kiln-heart-atlas_69
+  - first:
+      213: 1572384205716651662
+    second: kiln-heart-atlas_70
+  - first:
+      213: 7543557618303784208
+    second: kiln-heart-atlas_71
+  - first:
+      213: -2808047882536335685
+    second: kiln-heart-atlas_72
+  - first:
+      213: 4823813394984167729
+    second: kiln-heart-atlas_73
+  - first:
+      213: 7117433682053876264
+    second: kiln-heart-atlas_74
+  - first:
+      213: 5723801856992353618
+    second: kiln-heart-atlas_75
+  - first:
+      213: -1444382476627976596
+    second: kiln-heart-atlas_76
+  - first:
+      213: -442567574749251075
+    second: kiln-heart-atlas_77
+  - first:
+      213: 8507751371980027640
+    second: kiln-heart-atlas_78
+  - first:
+      213: 5456604817465901789
+    second: kiln-heart-atlas_79
+  - first:
+      213: -3567172937969826917
+    second: kiln-heart-atlas_80
+  - first:
+      213: -6423241598438172794
+    second: kiln-heart-atlas_81
+  - first:
+      213: -6854538530051334401
+    second: kiln-heart-atlas_82
+  - first:
+      213: -2766911238989245142
+    second: kiln-heart-atlas_83
+  - first:
+      213: 4794027253626254854
+    second: kiln-heart-atlas_84
+  - first:
+      213: -4304161874216911304
+    second: kiln-heart-atlas_85
+  - first:
+      213: 7138847736038432382
+    second: kiln-heart-atlas_86
+  - first:
+      213: 8144179138543945458
+    second: kiln-heart-atlas_87
+  - first:
+      213: -6069513462025578167
+    second: kiln-heart-atlas_88
+  - first:
+      213: 5351785759840525020
+    second: kiln-heart-atlas_89
+  - first:
+      213: 2635315178208185015
+    second: kiln-heart-atlas_90
+  - first:
+      213: -4160851115780924154
+    second: kiln-heart-atlas_91
+  - first:
+      213: -5066843214460546578
+    second: kiln-heart-atlas_92
+  - first:
+      213: 4775367389904646690
+    second: kiln-heart-atlas_93
+  - first:
+      213: -866301368536327538
+    second: kiln-heart-atlas_94
+  - first:
+      213: -2166764871497322593
+    second: kiln-heart-atlas_95
+  - first:
+      213: 5991635082816096275
+    second: kiln-heart-atlas_96
+  - first:
+      213: -1405767335718862796
+    second: kiln-heart-atlas_97
+  - first:
+      213: 4038543731480638798
+    second: kiln-heart-atlas_98
+  - first:
+      213: -2873360916615810336
+    second: kiln-heart-atlas_99
+  - first:
+      213: -4071388375810087785
+    second: kiln-heart-atlas_100
+  - first:
+      213: -2656212556480262440
+    second: kiln-heart-atlas_101
+  - first:
+      213: -7813694323464489654
+    second: kiln-heart-atlas_102
+  - first:
+      213: 6058476403722383768
+    second: kiln-heart-atlas_103
+  - first:
+      213: -3308768468029389087
+    second: kiln-heart-atlas_104
+  - first:
+      213: -6246618257454690811
+    second: kiln-heart-atlas_105
+  - first:
+      213: 3813996634678382730
+    second: kiln-heart-atlas_106
+  - first:
+      213: -6054293304740346839
+    second: kiln-heart-atlas_107
+  - first:
+      213: 7625320283725531043
+    second: kiln-heart-atlas_108
+  - first:
+      213: 3514244347029894855
+    second: kiln-heart-atlas_109
+  - first:
+      213: 249099029545344562
+    second: kiln-heart-atlas_110
+  - first:
+      213: 5219290706897547022
+    second: kiln-heart-atlas_111
+  - first:
+      213: 8353288992857810368
+    second: kiln-heart-atlas_112
+  - first:
+      213: -4746771326523913877
+    second: kiln-heart-atlas_113
+  - first:
+      213: 2056965888270723974
+    second: kiln-heart-atlas_114
+  - first:
+      213: -103847419056741975
+    second: kiln-heart-atlas_115
+  - first:
+      213: -693199623705363652
+    second: kiln-heart-atlas_116
+  - first:
+      213: -5309613229950173709
+    second: kiln-heart-atlas_117
+  - first:
+      213: 6133770338802033492
+    second: kiln-heart-atlas_118
+  - first:
+      213: 3541076563413318981
+    second: kiln-heart-atlas_119
+  - first:
+      213: -4101571022043194024
+    second: kiln-heart-atlas_120
+  - first:
+      213: 1740616473772498868
+    second: kiln-heart-atlas_121
+  - first:
+      213: 8340028210520307568
+    second: kiln-heart-atlas_122
+  - first:
+      213: -4459302575227939328
+    second: kiln-heart-atlas_123
+  - first:
+      213: 1007921964080712381
+    second: kiln-heart-atlas_124
+  - first:
+      213: -4611982344043021059
+    second: kiln-heart-atlas_125
+  - first:
+      213: -8696332397643292339
+    second: kiln-heart-atlas_126
+  - first:
+      213: -8398468826497055310
+    second: kiln-heart-atlas_127
+  - first:
+      213: -5894019499294716721
+    second: kiln-heart-atlas_128
+  - first:
+      213: -6760979714364885390
+    second: kiln-heart-atlas_129
+  - first:
+      213: -7286711870571780164
+    second: kiln-heart-atlas_130
+  - first:
+      213: -3495811271830418057
+    second: kiln-heart-atlas_131
+  - first:
+      213: 3813053393121455071
+    second: kiln-heart-atlas_132
+  - first:
+      213: 1298145746834188344
+    second: kiln-heart-atlas_133
+  - first:
+      213: 2134331873860600412
+    second: kiln-heart-atlas_134
+  - first:
+      213: -1008829830851670355
+    second: kiln-heart-atlas_135
+  - first:
+      213: -4107722565626225769
+    second: kiln-heart-atlas_136
+  - first:
+      213: -3529537179792635972
+    second: kiln-heart-atlas_137
+  - first:
+      213: 3270799384656629917
+    second: kiln-heart-atlas_138
+  - first:
+      213: 2232963736450888460
+    second: kiln-heart-atlas_139
+  - first:
+      213: 2464765344138777463
+    second: kiln-heart-atlas_140
+  - first:
+      213: 179939868164228795
+    second: kiln-heart-atlas_141
+  - first:
+      213: -3548184029164306273
+    second: kiln-heart-atlas_142
+  - first:
+      213: -1475617329881620899
+    second: kiln-heart-atlas_143
+  - first:
+      213: 8144950124512396478
+    second: kiln-heart-atlas_144
+  - first:
+      213: 6226283591831895988
+    second: kiln-heart-atlas_145
+  - first:
+      213: -3055637965627236815
+    second: kiln-heart-atlas_146
+  - first:
+      213: 9065032351899813407
+    second: kiln-heart-atlas_147
+  - first:
+      213: 2748158699427337203
+    second: kiln-heart-atlas_148
+  - first:
+      213: -500839626315977424
+    second: kiln-heart-atlas_149
+  - first:
+      213: 4511727019075351863
+    second: kiln-heart-atlas_150
+  - first:
+      213: -524195233722055457
+    second: kiln-heart-atlas_151
+  - first:
+      213: -1479846142563001316
+    second: kiln-heart-atlas_152
+  - first:
+      213: 4371653293330891479
+    second: kiln-heart-atlas_153
+  - first:
+      213: 2414732763712223786
+    second: kiln-heart-atlas_154
+  - first:
+      213: -744116047596289505
+    second: kiln-heart-atlas_155
+  - first:
+      213: -9048629837164383094
+    second: kiln-heart-atlas_156
+  - first:
+      213: 9045637289651043832
+    second: kiln-heart-atlas_157
+  - first:
+      213: 4466778339754450943
+    second: kiln-heart-atlas_158
+  - first:
+      213: -8110112682141918094
+    second: kiln-heart-atlas_159
+  - first:
+      213: 4249217429822861872
+    second: kiln-heart-atlas_160
+  - first:
+      213: -7754786393817118114
+    second: kiln-heart-atlas_161
+  - first:
+      213: -8551030281738993778
+    second: kiln-heart-atlas_162
+  - first:
+      213: -8417023444245482778
+    second: kiln-heart-atlas_163
+  - first:
+      213: -6798547819102517569
+    second: kiln-heart-atlas_164
+  - first:
+      213: -6981434625805254291
+    second: kiln-heart-atlas_165
+  - first:
+      213: 6327684359129157291
+    second: kiln-heart-atlas_166
+  - first:
+      213: -1007661064656618028
+    second: kiln-heart-atlas_167
+  - first:
+      213: -6633694712068894345
+    second: kiln-heart-atlas_168
+  - first:
+      213: -847388039098088254
+    second: kiln-heart-atlas_169
+  - first:
+      213: 3141218897351000282
+    second: kiln-heart-atlas_170
+  - first:
+      213: 3121834186355808641
+    second: kiln-heart-atlas_171
+  - first:
+      213: 2918991130295214702
+    second: kiln-heart-atlas_172
+  - first:
+      213: 6987698840601723891
+    second: kiln-heart-atlas_173
+  - first:
+      213: 34918621783101190
+    second: kiln-heart-atlas_174
+  - first:
+      213: -2888262158218203032
+    second: kiln-heart-atlas_175
+  - first:
+      213: 1945287263320161627
+    second: kiln-heart-atlas_176
+  - first:
+      213: -2580129368423568230
+    second: kiln-heart-atlas_177
+  - first:
+      213: -3419256718407150369
+    second: kiln-heart-atlas_178
+  - first:
+      213: -2695822464968637900
+    second: kiln-heart-atlas_179
+  - first:
+      213: -2890637420515699013
+    second: kiln-heart-atlas_180
+  - first:
+      213: -8828205653079861978
+    second: kiln-heart-atlas_181
+  - first:
+      213: 745922755088134156
+    second: kiln-heart-atlas_182
+  - first:
+      213: 3192070569976106863
+    second: kiln-heart-atlas_183
+  - first:
+      213: -7557983606235174445
+    second: kiln-heart-atlas_184
+  - first:
+      213: -1174545534692024853
+    second: kiln-heart-atlas_185
+  - first:
+      213: -227822496902889355
+    second: kiln-heart-atlas_186
+  - first:
+      213: -5732571320219123105
+    second: kiln-heart-atlas_187
+  - first:
+      213: 8354103052437036519
+    second: kiln-heart-atlas_188
+  - first:
+      213: -550721636837116784
+    second: kiln-heart-atlas_189
+  - first:
+      213: 4113386030847944351
+    second: kiln-heart-atlas_190
+  - first:
+      213: 489379521249022583
+    second: kiln-heart-atlas_191
+  - first:
+      213: 1236354945123633673
+    second: kiln-heart-atlas_192
+  - first:
+      213: -7093466874767397168
+    second: kiln-heart-atlas_193
+  - first:
+      213: -4104249032932876409
+    second: kiln-heart-atlas_194
+  - first:
+      213: -8116086636828194995
+    second: kiln-heart-atlas_195
+  - first:
+      213: 6034458080699560954
+    second: kiln-heart-atlas_196
+  - first:
+      213: 6881670152003148159
+    second: kiln-heart-atlas_197
+  - first:
+      213: -469886237465579293
+    second: kiln-heart-atlas_198
+  - first:
+      213: -2902755583887829146
+    second: kiln-heart-atlas_199
+  - first:
+      213: -3561667590845564122
+    second: kiln-heart-atlas_200
+  - first:
+      213: -8108892913846816208
+    second: kiln-heart-atlas_201
+  - first:
+      213: 97791928665901209
+    second: kiln-heart-atlas_202
+  - first:
+      213: 5011343448068650813
+    second: kiln-heart-atlas_203
+  - first:
+      213: -4735904410494625954
+    second: kiln-heart-atlas_204
+  - first:
+      213: 7906438363575235808
+    second: kiln-heart-atlas_205
+  - first:
+      213: 8988050664673284054
+    second: kiln-heart-atlas_206
+  - first:
+      213: 6585157844657114588
+    second: kiln-heart-atlas_207
+  - first:
+      213: 9009596575563218327
+    second: kiln-heart-atlas_208
+  - first:
+      213: -4849345158436993961
+    second: kiln-heart-atlas_209
+  - first:
+      213: 6788863897475074557
+    second: kiln-heart-atlas_210
+  - first:
+      213: -5767273828572204284
+    second: kiln-heart-atlas_211
+  - first:
+      213: -974828786906495996
+    second: kiln-heart-atlas_212
+  - first:
+      213: 2869128712530470737
+    second: kiln-heart-atlas_213
+  - first:
+      213: -9172362189183389917
+    second: kiln-heart-atlas_214
+  - first:
+      213: 2313429955576933125
+    second: kiln-heart-atlas_215
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: kiln-heart-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac95c3f64497a68458fe332d5f172146
+      internalID: 296908858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bd4525518bbbbc4db3192bca8d32e48
+      internalID: -1773689590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c22df369c5799d4db8fa0a982f337f0
+      internalID: 1824721514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7237681c3095704fa28a47c69285e1d
+      internalID: -917616342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e407ff2fa00834ab300457cb9a595d
+      internalID: 38363757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f4308724aa2ea24499644385cc865b2
+      internalID: -269810482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eb2c8d371ee22f49ac604ecfcfebc77
+      internalID: 278452733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55550c58de546b846bad8eda371657f8
+      internalID: -540581631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d704c3166a84c2d408d96eeb697206b5
+      internalID: -1833246271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dfdd5b36013ebe4795db8afa9c30faa
+      internalID: 927981167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2676cf144b570464e98f06172793b35b
+      internalID: -848131782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 203cd3d4d07fccf488ef218556aeb78a
+      internalID: -502015454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aafe1323508bb646a698d9cb4292aa2
+      internalID: 380104689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eae8705855f894e4d929da2a1414c3eb
+      internalID: -1405579213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 577c5c62e8949a3428abdd7199bdf112
+      internalID: -1492808668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kiln-heart-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d93ef4a0b5635f24eac0fa48532a753e
+      internalID: -978015951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e02ac8da79f33d2479f2f854bea4e5f6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      kiln-heart-00: 296908858
+      kiln-heart-01: -1773689590
+      kiln-heart-02: 1824721514
+      kiln-heart-03: -917616342
+      kiln-heart-04: 38363757
+      kiln-heart-05: -269810482
+      kiln-heart-06: 278452733
+      kiln-heart-07: -540581631
+      kiln-heart-08: -1833246271
+      kiln-heart-09: 927981167
+      kiln-heart-10: -848131782
+      kiln-heart-11: -502015454
+      kiln-heart-12: 380104689
+      kiln-heart-13: -1405579213
+      kiln-heart-14: -1492808668
+      kiln-heart-15: -978015951
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

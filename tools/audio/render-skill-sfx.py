@@ -23,7 +23,7 @@ sys.path.insert(0, HERE)
 from anime_sfx import pipeline, preview, score  # noqa: E402
 from anime_sfx.unity_yaml import ROOT  # noqa: E402
 
-HAND_AUTHORED = ['grass-leaf-dart', 'electric-lightning-dash', 'grass-grove-focus', 'grass-root-aegis', 'grass-thornbind',
+HAND_AUTHORED = ['grass-leaf-dart', 'electric-lightning-dash', 'grass-root-aegis', 'grass-thornbind',
                  'grass-seed-lance', 'water-pressure-needle', 'electric-lightning-strike', 'air-skyfang-blitz',
                  'dark-moonclaw-rend', 'psychic-orbitfall-breaker', 'dark-nightraven-volley', 'poison-venomglass-dart',
                  'poison-venom-rupture', 'dark-abyssal-orb']

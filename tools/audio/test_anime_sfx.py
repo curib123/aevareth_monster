@@ -80,7 +80,7 @@ class Timeline(unittest.TestCase):
         self.assertAlmostEqual(s.window('recovery'), 0.2 * 2.6, places=6)
 
     def test_support_skills_have_no_hold(self):
-        self.assertEqual(score.SkillScore('grass-grove-focus').hold, 0.0)
+        self.assertEqual(score.SkillScore('grass-grovebark-bulwark').hold, 0.0)
 
     def test_optional_combo_impact_shares_the_contact_clock_and_mastering(self):
         skill_id = 'dark-moonclaw-rend'

@@ -120,6 +120,13 @@ SKILLS = {
     'proto-ice-hailstep-volley': (2.3, 'brace', ('Hailstones form', 'Three stones arc', 'Stones strike in turn', 'Frost scatters')),
     'proto-light-prism-lance-salvo': (2.3, 'still', ('Prism lances form', 'Four lances fly', 'Lances strike in turn', 'Light disperses')),
     'proto-poison-venomthorn-spray': (2.3, 'puff', ('Thorn sacs swell', 'Three thorns spit', 'Thorns strike in turn', 'Venom drips away')),
+    'proto-air-eagle-eye': (1.8, 'anchored', ('Sightwind gathers', 'Feathered iris aligns', 'Iris glints on hit', 'Feathers fade')),
+    'proto-electric-static-interference': (1.9, 'lean', ('Static fractures', 'Broken arc reaches', 'Interference field loops', 'Sparks discharge')),
+    'proto-fire-kiln-heart': (1.8, 'anchored', ('Banked embers breathe', 'Kiln core ignites', 'Heart pulses on hit', 'Ash cools')),
+    'proto-ice-permafrost-seal': (1.8, 'still', ('Frost seal etches', 'Cracked plate forms', 'Seal fractures on hit', 'Ice melts')),
+    'proto-water-restoring-current': (1.9, 'anchored', ('Water wells upward', 'Current closes around caster', 'Ripple answers a hit', 'Current settles')),
+    'proto-dark-hollow-curse': (1.9, 'lean', ('Shadow hollow opens', 'Curse ring travels', 'Hollow ring dims healing', 'Ring lifts away')),
+    'proto-psychic-lucid-focus': (1.8, 'anchored', ('Thought noise clears', 'Lucid rings align', 'Focus iris pulses', 'Rings soften')),
 }
 
 # Normalized markers per category: (preparation, release, contact, recovery).

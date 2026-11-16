@@ -1,0 +1,829 @@
+fileFormatVersion: 2
+guid: 0474450f19a30b8458fafe3cfe783a7f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8048773585302228034
+    second: static-interference-atlas_0
+  - first:
+      213: 1943200429533559140
+    second: static-interference-atlas_1
+  - first:
+      213: 1044675328589288434
+    second: static-interference-atlas_2
+  - first:
+      213: -5155210215346802554
+    second: static-interference-atlas_3
+  - first:
+      213: -6813447975177692510
+    second: static-interference-atlas_4
+  - first:
+      213: 8578548618030760366
+    second: static-interference-atlas_5
+  - first:
+      213: -2278196840070269528
+    second: static-interference-atlas_6
+  - first:
+      213: 4224322373112247191
+    second: static-interference-atlas_7
+  - first:
+      213: 8997250173951616472
+    second: static-interference-atlas_8
+  - first:
+      213: -772864760761248352
+    second: static-interference-atlas_9
+  - first:
+      213: -5019824178283409383
+    second: static-interference-atlas_10
+  - first:
+      213: 4340633947640039619
+    second: static-interference-atlas_11
+  - first:
+      213: 6953448776193890764
+    second: static-interference-atlas_12
+  - first:
+      213: 8934307290355011215
+    second: static-interference-atlas_13
+  - first:
+      213: -4051382341253156030
+    second: static-interference-atlas_14
+  - first:
+      213: 3030458237395274316
+    second: static-interference-atlas_15
+  - first:
+      213: 8769887954130906801
+    second: static-interference-atlas_16
+  - first:
+      213: -2887521778723816042
+    second: static-interference-atlas_17
+  - first:
+      213: -8410445634960289909
+    second: static-interference-atlas_18
+  - first:
+      213: 6333564093391498374
+    second: static-interference-atlas_19
+  - first:
+      213: 5654703141232359841
+    second: static-interference-atlas_20
+  - first:
+      213: -2488697199833524835
+    second: static-interference-atlas_21
+  - first:
+      213: -4704558662719155214
+    second: static-interference-atlas_22
+  - first:
+      213: 7061006188239745833
+    second: static-interference-atlas_23
+  - first:
+      213: -1218772366285885715
+    second: static-interference-atlas_24
+  - first:
+      213: -5837014618080067456
+    second: static-interference-atlas_25
+  - first:
+      213: 9058045376194047468
+    second: static-interference-atlas_26
+  - first:
+      213: 234625621696940258
+    second: static-interference-atlas_27
+  - first:
+      213: -2868877713913581622
+    second: static-interference-atlas_28
+  - first:
+      213: -6540120421387580586
+    second: static-interference-atlas_29
+  - first:
+      213: 8438810798465509257
+    second: static-interference-atlas_30
+  - first:
+      213: -8230446324126989361
+    second: static-interference-atlas_31
+  - first:
+      213: 8076687215263601371
+    second: static-interference-atlas_32
+  - first:
+      213: 7342922614620782895
+    second: static-interference-atlas_33
+  - first:
+      213: -5961257242292476640
+    second: static-interference-atlas_34
+  - first:
+      213: -8516000524355552026
+    second: static-interference-atlas_35
+  - first:
+      213: -7764640170920595108
+    second: static-interference-atlas_36
+  - first:
+      213: 534683320162966643
+    second: static-interference-atlas_37
+  - first:
+      213: -4685651066126829293
+    second: static-interference-atlas_38
+  - first:
+      213: 3213349238284401239
+    second: static-interference-atlas_39
+  - first:
+      213: 3676184933991285438
+    second: static-interference-atlas_40
+  - first:
+      213: -4423087756950129584
+    second: static-interference-atlas_41
+  - first:
+      213: -5227659612995084817
+    second: static-interference-atlas_42
+  - first:
+      213: -952943076561167027
+    second: static-interference-atlas_43
+  - first:
+      213: -1772844938767532972
+    second: static-interference-atlas_44
+  - first:
+      213: -707498117248819084
+    second: static-interference-atlas_45
+  - first:
+      213: -990701473109932457
+    second: static-interference-atlas_46
+  - first:
+      213: -8003081932140215228
+    second: static-interference-atlas_47
+  - first:
+      213: -19599096416226505
+    second: static-interference-atlas_48
+  - first:
+      213: -8218406660120349265
+    second: static-interference-atlas_49
+  - first:
+      213: 296199638529026784
+    second: static-interference-atlas_50
+  - first:
+      213: -1617330130821313850
+    second: static-interference-atlas_51
+  - first:
+      213: -726375397952430072
+    second: static-interference-atlas_52
+  - first:
+      213: 339617217187207739
+    second: static-interference-atlas_53
+  - first:
+      213: -7653778748346051465
+    second: static-interference-atlas_54
+  - first:
+      213: -3921826910911948509
+    second: static-interference-atlas_55
+  - first:
+      213: 6897703288394215364
+    second: static-interference-atlas_56
+  - first:
+      213: -8176576538217401439
+    second: static-interference-atlas_57
+  - first:
+      213: -310700986102997232
+    second: static-interference-atlas_58
+  - first:
+      213: -2667303925666113510
+    second: static-interference-atlas_59
+  - first:
+      213: 8825625381150851219
+    second: static-interference-atlas_60
+  - first:
+      213: 4218067418235499901
+    second: static-interference-atlas_61
+  - first:
+      213: -3176415327870755362
+    second: static-interference-atlas_62
+  - first:
+      213: -4311511560704095293
+    second: static-interference-atlas_63
+  - first:
+      213: -517221049581119114
+    second: static-interference-atlas_64
+  - first:
+      213: 8854438622358639806
+    second: static-interference-atlas_65
+  - first:
+      213: 7113973950581102952
+    second: static-interference-atlas_66
+  - first:
+      213: 301480591516054708
+    second: static-interference-atlas_67
+  - first:
+      213: 6116524226901005731
+    second: static-interference-atlas_68
+  - first:
+      213: 2590344204489898348
+    second: static-interference-atlas_69
+  - first:
+      213: -9104894792726649915
+    second: static-interference-atlas_70
+  - first:
+      213: 9105339273719135502
+    second: static-interference-atlas_71
+  - first:
+      213: -5948328046702178391
+    second: static-interference-atlas_72
+  - first:
+      213: 7468849945526661987
+    second: static-interference-atlas_73
+  - first:
+      213: -7598900189639847917
+    second: static-interference-atlas_74
+  - first:
+      213: -8714717461992907250
+    second: static-interference-atlas_75
+  - first:
+      213: -9136251759841309719
+    second: static-interference-atlas_76
+  - first:
+      213: 5816706426498439065
+    second: static-interference-atlas_77
+  - first:
+      213: 1091071112466459898
+    second: static-interference-atlas_78
+  - first:
+      213: -5417889984225924974
+    second: static-interference-atlas_79
+  - first:
+      213: 2387283758677602756
+    second: static-interference-atlas_80
+  - first:
+      213: -2975922567935426445
+    second: static-interference-atlas_81
+  - first:
+      213: -2002585345548173134
+    second: static-interference-atlas_82
+  - first:
+      213: -682013209062459266
+    second: static-interference-atlas_83
+  - first:
+      213: 7969249288043956675
+    second: static-interference-atlas_84
+  - first:
+      213: -5376838904588571584
+    second: static-interference-atlas_85
+  - first:
+      213: 2892147114527165554
+    second: static-interference-atlas_86
+  - first:
+      213: -6386381823849317271
+    second: static-interference-atlas_87
+  - first:
+      213: -742887863877985272
+    second: static-interference-atlas_88
+  - first:
+      213: -7170683299075912642
+    second: static-interference-atlas_89
+  - first:
+      213: -3521732917922946312
+    second: static-interference-atlas_90
+  - first:
+      213: 2204138000304497591
+    second: static-interference-atlas_91
+  - first:
+      213: 2178644628792375232
+    second: static-interference-atlas_92
+  - first:
+      213: -1318092103691395242
+    second: static-interference-atlas_93
+  - first:
+      213: -2022506290873434272
+    second: static-interference-atlas_94
+  - first:
+      213: 5326709285160012844
+    second: static-interference-atlas_95
+  - first:
+      213: 5350489036713050990
+    second: static-interference-atlas_96
+  - first:
+      213: 3329429791576005576
+    second: static-interference-atlas_97
+  - first:
+      213: -5050495452286529616
+    second: static-interference-atlas_98
+  - first:
+      213: 7533100980917028143
+    second: static-interference-atlas_99
+  - first:
+      213: -1926581195453760863
+    second: static-interference-atlas_100
+  - first:
+      213: 3264791201529811845
+    second: static-interference-atlas_101
+  - first:
+      213: 8624374406097076953
+    second: static-interference-atlas_102
+  - first:
+      213: 2130270055440466544
+    second: static-interference-atlas_103
+  - first:
+      213: 7675840767739224351
+    second: static-interference-atlas_104
+  - first:
+      213: 506613976741292885
+    second: static-interference-atlas_105
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: static-interference-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e39382d6a28b7554fbadb4226a4cb46f
+      internalID: 1848440801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 993d8f73c2542b2438fabaced1001db7
+      internalID: -779377341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da3fbfb53d6d35a4b847ce0814dd8afb
+      internalID: -1252744124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efacd2309e8134b47af5d010558cf263
+      internalID: 2083681985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 908bc903160118e4a8d21dc98e737eb6
+      internalID: 279372638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac6d72e0be4b4164b8568d9a2d312a0e
+      internalID: -1402966316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa57b9c5c5ac61b448c799d48a0c0248
+      internalID: -1795884462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d5d12adcbee49944958f3e9b69adaee
+      internalID: 677484541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2f7a5f4d6975ca418e08a0208a4db14
+      internalID: 1695821670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 856f133c32c853b4eac3177726c4052e
+      internalID: 1736434975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd470781d20a7a44db0920268a0dbac6
+      internalID: -1868561459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3c4a7304d7742d458aaa807c986a3c8
+      internalID: 450455102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ab4359922b48c945878ed996b72c138
+      internalID: 229488098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d818bf29234dc9488c69bf1b6f062fe
+      internalID: -1480033059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e67d2566037c2aa499d3c9a117625393
+      internalID: -1326761094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: static-interference-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7545372d7523df44eb644c9ee6c0baed
+      internalID: 1154394852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4851a2afd98021a4e98379ec31379e9e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      static-interference-00: 1848440801
+      static-interference-01: -779377341
+      static-interference-02: -1252744124
+      static-interference-03: 2083681985
+      static-interference-04: 279372638
+      static-interference-05: -1402966316
+      static-interference-06: -1795884462
+      static-interference-07: 677484541
+      static-interference-08: 1695821670
+      static-interference-09: 1736434975
+      static-interference-10: -1868561459
+      static-interference-11: 450455102
+      static-interference-12: 229488098
+      static-interference-13: -1480033059
+      static-interference-14: -1326761094
+      static-interference-15: 1154394852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

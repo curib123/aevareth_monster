@@ -25,7 +25,8 @@ MonoBehaviour:
   - ice-glacial-bastion
   - water-torrent-combo
   - water-tidal-hammerfin
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
+  - water-restoring-current
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: 135179344375432367, guid: 32e8da6101342fa419b5e92b837c4d80, type: 3}
   Back: {fileID: 135179344375432367, guid: 32e8da6101342fa419b5e92b837c4d80, type: 3}
   EvolutionFront:

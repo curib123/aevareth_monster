@@ -26,7 +26,8 @@ MonoBehaviour:
   - water-mirrorpool-shield
   - water-torrent-combo
   - psychic-echo-palm-series
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  - water-restoring-current
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   Back: {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   EvolutionFront:

@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 2d4bf5bd7b0433446807cc7d60438e47
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8482153919448035078
+    second: lucid-focus-atlas_0
+  - first:
+      213: -7231594227479668307
+    second: lucid-focus-atlas_1
+  - first:
+      213: -4303520191953251698
+    second: lucid-focus-atlas_2
+  - first:
+      213: 5357881637859981659
+    second: lucid-focus-atlas_3
+  - first:
+      213: 1085961007519289769
+    second: lucid-focus-atlas_4
+  - first:
+      213: -5684747563154470061
+    second: lucid-focus-atlas_5
+  - first:
+      213: -4929424103282187369
+    second: lucid-focus-atlas_6
+  - first:
+      213: -3553997073221359488
+    second: lucid-focus-atlas_7
+  - first:
+      213: 2475263447083598917
+    second: lucid-focus-atlas_8
+  - first:
+      213: 8266047817673059089
+    second: lucid-focus-atlas_9
+  - first:
+      213: 8473297654281648384
+    second: lucid-focus-atlas_10
+  - first:
+      213: 6625979882386483138
+    second: lucid-focus-atlas_11
+  - first:
+      213: -2191738495931864213
+    second: lucid-focus-atlas_12
+  - first:
+      213: 5193338979379564260
+    second: lucid-focus-atlas_13
+  - first:
+      213: 3673777378587479093
+    second: lucid-focus-atlas_14
+  - first:
+      213: -2805891761516203212
+    second: lucid-focus-atlas_15
+  - first:
+      213: -5249144555211619568
+    second: lucid-focus-atlas_16
+  - first:
+      213: 266870703047951497
+    second: lucid-focus-atlas_17
+  - first:
+      213: 5703599740058952494
+    second: lucid-focus-atlas_18
+  - first:
+      213: 3496009366414715704
+    second: lucid-focus-atlas_19
+  - first:
+      213: -2151467105563668473
+    second: lucid-focus-atlas_20
+  - first:
+      213: -4681243562299714778
+    second: lucid-focus-atlas_21
+  - first:
+      213: 2800841033707526912
+    second: lucid-focus-atlas_22
+  - first:
+      213: 4802924726305526190
+    second: lucid-focus-atlas_23
+  - first:
+      213: 4428406181473510530
+    second: lucid-focus-atlas_24
+  - first:
+      213: -8584071056230990969
+    second: lucid-focus-atlas_25
+  - first:
+      213: -4851016543373482385
+    second: lucid-focus-atlas_26
+  - first:
+      213: -3247607577301896297
+    second: lucid-focus-atlas_27
+  - first:
+      213: 4552002664448977909
+    second: lucid-focus-atlas_28
+  - first:
+      213: -2374302641770642337
+    second: lucid-focus-atlas_29
+  - first:
+      213: -1957704561946043714
+    second: lucid-focus-atlas_30
+  - first:
+      213: 6506752163991526200
+    second: lucid-focus-atlas_31
+  - first:
+      213: -3684937002393551327
+    second: lucid-focus-atlas_32
+  - first:
+      213: -4802058037304424570
+    second: lucid-focus-atlas_33
+  - first:
+      213: 3056683057066043651
+    second: lucid-focus-atlas_34
+  - first:
+      213: -2165851866229156017
+    second: lucid-focus-atlas_35
+  - first:
+      213: -1577320862889720790
+    second: lucid-focus-atlas_36
+  - first:
+      213: -9182937667753443066
+    second: lucid-focus-atlas_37
+  - first:
+      213: -5173814346998264751
+    second: lucid-focus-atlas_38
+  - first:
+      213: 1066997544562271694
+    second: lucid-focus-atlas_39
+  - first:
+      213: 815930997562399178
+    second: lucid-focus-atlas_40
+  - first:
+      213: -179063801455945052
+    second: lucid-focus-atlas_41
+  - first:
+      213: 8441463616016321870
+    second: lucid-focus-atlas_42
+  - first:
+      213: 7343435178482089206
+    second: lucid-focus-atlas_43
+  - first:
+      213: -1987066218849912388
+    second: lucid-focus-atlas_44
+  - first:
+      213: 2338463577068012502
+    second: lucid-focus-atlas_45
+  - first:
+      213: 8261841028992846913
+    second: lucid-focus-atlas_46
+  - first:
+      213: 8527445473719613111
+    second: lucid-focus-atlas_47
+  - first:
+      213: -3131154653432871121
+    second: lucid-focus-atlas_48
+  - first:
+      213: -5206737257751541383
+    second: lucid-focus-atlas_49
+  - first:
+      213: -3736079136958878084
+    second: lucid-focus-atlas_50
+  - first:
+      213: 7366865684183034815
+    second: lucid-focus-atlas_51
+  - first:
+      213: -3866417882946036270
+    second: lucid-focus-atlas_52
+  - first:
+      213: -7191539905616309888
+    second: lucid-focus-atlas_53
+  - first:
+      213: 401348611230877294
+    second: lucid-focus-atlas_54
+  - first:
+      213: -4080250436178975737
+    second: lucid-focus-atlas_55
+  - first:
+      213: 8006787661797695892
+    second: lucid-focus-atlas_56
+  - first:
+      213: 3905054464773843348
+    second: lucid-focus-atlas_57
+  - first:
+      213: 3437436924972777386
+    second: lucid-focus-atlas_58
+  - first:
+      213: 5805875972125729481
+    second: lucid-focus-atlas_59
+  - first:
+      213: 7782638562919761863
+    second: lucid-focus-atlas_60
+  - first:
+      213: -5884128315073154683
+    second: lucid-focus-atlas_61
+  - first:
+      213: -6059736836714479125
+    second: lucid-focus-atlas_62
+  - first:
+      213: -4293617061448720727
+    second: lucid-focus-atlas_63
+  - first:
+      213: -7054851294595335741
+    second: lucid-focus-atlas_64
+  - first:
+      213: -1812711129693920001
+    second: lucid-focus-atlas_65
+  - first:
+      213: -1641997450431476965
+    second: lucid-focus-atlas_66
+  - first:
+      213: -2483508373397251985
+    second: lucid-focus-atlas_67
+  - first:
+      213: 2830324524141821775
+    second: lucid-focus-atlas_68
+  - first:
+      213: -2518656537433357665
+    second: lucid-focus-atlas_69
+  - first:
+      213: -2149205841713837999
+    second: lucid-focus-atlas_70
+  - first:
+      213: -5138064374125430465
+    second: lucid-focus-atlas_71
+  - first:
+      213: -5028821083031757930
+    second: lucid-focus-atlas_72
+  - first:
+      213: 1759856548604481689
+    second: lucid-focus-atlas_73
+  - first:
+      213: -5913090195937511998
+    second: lucid-focus-atlas_74
+  - first:
+      213: -5153373155836078943
+    second: lucid-focus-atlas_75
+  - first:
+      213: 1493857387386599916
+    second: lucid-focus-atlas_76
+  - first:
+      213: -7422360031064929984
+    second: lucid-focus-atlas_77
+  - first:
+      213: 928224077390040084
+    second: lucid-focus-atlas_78
+  - first:
+      213: -7430712305325666568
+    second: lucid-focus-atlas_79
+  - first:
+      213: -7133615151300026437
+    second: lucid-focus-atlas_80
+  - first:
+      213: -1892149252773801089
+    second: lucid-focus-atlas_81
+  - first:
+      213: 3700692310368793255
+    second: lucid-focus-atlas_82
+  - first:
+      213: 2938315213688173835
+    second: lucid-focus-atlas_83
+  - first:
+      213: -6600253115714210533
+    second: lucid-focus-atlas_84
+  - first:
+      213: 4562415252082322455
+    second: lucid-focus-atlas_85
+  - first:
+      213: 4792271188404299024
+    second: lucid-focus-atlas_86
+  - first:
+      213: -6167060881947494410
+    second: lucid-focus-atlas_87
+  - first:
+      213: 2231807724658061056
+    second: lucid-focus-atlas_88
+  - first:
+      213: -2752179421703564912
+    second: lucid-focus-atlas_89
+  - first:
+      213: 2840499407464265669
+    second: lucid-focus-atlas_90
+  - first:
+      213: -5648028336236823233
+    second: lucid-focus-atlas_91
+  - first:
+      213: -8796061188849278458
+    second: lucid-focus-atlas_92
+  - first:
+      213: 5536520665845265628
+    second: lucid-focus-atlas_93
+  - first:
+      213: 2229533395660579504
+    second: lucid-focus-atlas_94
+  - first:
+      213: 6935382678287168749
+    second: lucid-focus-atlas_95
+  - first:
+      213: 3050184973812722658
+    second: lucid-focus-atlas_96
+  - first:
+      213: 7726964794435666657
+    second: lucid-focus-atlas_97
+  - first:
+      213: -5988759935323563994
+    second: lucid-focus-atlas_98
+  - first:
+      213: 1854713722714659062
+    second: lucid-focus-atlas_99
+  - first:
+      213: -2171126985603028504
+    second: lucid-focus-atlas_100
+  - first:
+      213: -6235255349890797346
+    second: lucid-focus-atlas_101
+  - first:
+      213: -4862743351379898953
+    second: lucid-focus-atlas_102
+  - first:
+      213: -4114837117795309243
+    second: lucid-focus-atlas_103
+  - first:
+      213: 638604529574981318
+    second: lucid-focus-atlas_104
+  - first:
+      213: 7083077550090260755
+    second: lucid-focus-atlas_105
+  - first:
+      213: 2487315894424861378
+    second: lucid-focus-atlas_106
+  - first:
+      213: -3697135106592649767
+    second: lucid-focus-atlas_107
+  - first:
+      213: 1688708279374609787
+    second: lucid-focus-atlas_108
+  - first:
+      213: -4269910583131632192
+    second: lucid-focus-atlas_109
+  - first:
+      213: -2256253945851726878
+    second: lucid-focus-atlas_110
+  - first:
+      213: -5492780452956264920
+    second: lucid-focus-atlas_111
+  - first:
+      213: -3075904068864189384
+    second: lucid-focus-atlas_112
+  - first:
+      213: -4092855716221850484
+    second: lucid-focus-atlas_113
+  - first:
+      213: 1038443869239792230
+    second: lucid-focus-atlas_114
+  - first:
+      213: -3873399116685767863
+    second: lucid-focus-atlas_115
+  - first:
+      213: 6667560916417893477
+    second: lucid-focus-atlas_116
+  - first:
+      213: -2505594911558384743
+    second: lucid-focus-atlas_117
+  - first:
+      213: 6146195181455224432
+    second: lucid-focus-atlas_118
+  - first:
+      213: -4429229766127022097
+    second: lucid-focus-atlas_119
+  - first:
+      213: 4098827542722741097
+    second: lucid-focus-atlas_120
+  - first:
+      213: 747974973317429488
+    second: lucid-focus-atlas_121
+  - first:
+      213: 2998529523826449806
+    second: lucid-focus-atlas_122
+  - first:
+      213: 9198744443669997709
+    second: lucid-focus-atlas_123
+  - first:
+      213: -9098112405646968199
+    second: lucid-focus-atlas_124
+  - first:
+      213: -7566991058759087158
+    second: lucid-focus-atlas_125
+  - first:
+      213: -7336905858443643588
+    second: lucid-focus-atlas_126
+  - first:
+      213: 3838459293676036079
+    second: lucid-focus-atlas_127
+  - first:
+      213: -7321867400197002522
+    second: lucid-focus-atlas_128
+  - first:
+      213: 4501380614527504415
+    second: lucid-focus-atlas_129
+  - first:
+      213: 3451661799890814303
+    second: lucid-focus-atlas_130
+  - first:
+      213: 8175824906280642349
+    second: lucid-focus-atlas_131
+  - first:
+      213: 9101367671972335340
+    second: lucid-focus-atlas_132
+  - first:
+      213: 8239143566945458105
+    second: lucid-focus-atlas_133
+  - first:
+      213: -939858548341939407
+    second: lucid-focus-atlas_134
+  - first:
+      213: -7896302336872090884
+    second: lucid-focus-atlas_135
+  - first:
+      213: 7608990456918181964
+    second: lucid-focus-atlas_136
+  - first:
+      213: -6896746353034336025
+    second: lucid-focus-atlas_137
+  - first:
+      213: -6411841417791721863
+    second: lucid-focus-atlas_138
+  - first:
+      213: -8882459571550316384
+    second: lucid-focus-atlas_139
+  - first:
+      213: 3788021155365535642
+    second: lucid-focus-atlas_140
+  - first:
+      213: 6094323782713707196
+    second: lucid-focus-atlas_141
+  - first:
+      213: 6472195403791677357
+    second: lucid-focus-atlas_142
+  - first:
+      213: 316630939809098123
+    second: lucid-focus-atlas_143
+  - first:
+      213: 356149250633516287
+    second: lucid-focus-atlas_144
+  - first:
+      213: -6373748705098687796
+    second: lucid-focus-atlas_145
+  - first:
+      213: -8477577072759205936
+    second: lucid-focus-atlas_146
+  - first:
+      213: 2608467657812832872
+    second: lucid-focus-atlas_147
+  - first:
+      213: 942457763689164356
+    second: lucid-focus-atlas_148
+  - first:
+      213: 437449476747538705
+    second: lucid-focus-atlas_149
+  - first:
+      213: 154234660448784498
+    second: lucid-focus-atlas_150
+  - first:
+      213: 100450110838611009
+    second: lucid-focus-atlas_151
+  - first:
+      213: -7005744793810557384
+    second: lucid-focus-atlas_152
+  - first:
+      213: 2361956788599359401
+    second: lucid-focus-atlas_153
+  - first:
+      213: 6512356845464657144
+    second: lucid-focus-atlas_154
+  - first:
+      213: 5939607844521924977
+    second: lucid-focus-atlas_155
+  - first:
+      213: 5629643615919111878
+    second: lucid-focus-atlas_156
+  - first:
+      213: 8406498160846441848
+    second: lucid-focus-atlas_157
+  - first:
+      213: 1480728112605685761
+    second: lucid-focus-atlas_158
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lucid-focus-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 001f049a1bef2844bb0460e75761ade8
+      internalID: -418705797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dec92d9f4786a9a4792d23bb317289bc
+      internalID: -2052747419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d571fd74429b64b46bbe5ab4ad49ecd5
+      internalID: 1417926489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70bee0e72f3c1214b9b40bdc583d81e1
+      internalID: -132770765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a0894f9d1344d4bb19b9b42047f186
+      internalID: -77497565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71478fa7dbd0b314a85fbcf52a2d76cb
+      internalID: 192696358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 078f6a0955e2f0141bdf31776e00f0cd
+      internalID: -1474608458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9589db9918ea1c547b4cbcb38fc79202
+      internalID: -1307648929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b425c74c8ccba409cef67ac67a5cc3
+      internalID: 232129444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d27856e84e6525438df233ab727bb6f
+      internalID: 883307102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6884fc4bcc439ed4db2187fd917f4b80
+      internalID: 1727688162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae60baa10e5f1f349a7ce1b1471c4fe4
+      internalID: 1961068003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca65a67c2286ff746be0d299e140130a
+      internalID: -1419424786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b54b9bd398696a84d82661777f3a3f71
+      internalID: -1149957760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 270e3a8077cb92249a9da6b3bdc3309d
+      internalID: -527313877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lucid-focus-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 991d0b4cb831ea24dbb41583ae76e252
+      internalID: -579347931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d38134dea9a0c9444a0251630eefa7e9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lucid-focus-00: -418705797
+      lucid-focus-01: -2052747419
+      lucid-focus-02: 1417926489
+      lucid-focus-03: -132770765
+      lucid-focus-04: -77497565
+      lucid-focus-05: 192696358
+      lucid-focus-06: -1474608458
+      lucid-focus-07: -1307648929
+      lucid-focus-08: 232129444
+      lucid-focus-09: 883307102
+      lucid-focus-10: 1727688162
+      lucid-focus-11: 1961068003
+      lucid-focus-12: -1419424786
+      lucid-focus-13: -1149957760
+      lucid-focus-14: -527313877
+      lucid-focus-15: -579347931
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

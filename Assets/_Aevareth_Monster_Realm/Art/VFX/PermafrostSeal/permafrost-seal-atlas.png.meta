@@ -1,0 +1,649 @@
+fileFormatVersion: 2
+guid: 9e2b20a8bec8a9e4daa0ff8b4131756d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2401260010766129584
+    second: permafrost-seal-atlas_0
+  - first:
+      213: 3779877249048823534
+    second: permafrost-seal-atlas_1
+  - first:
+      213: 6655292482584919474
+    second: permafrost-seal-atlas_2
+  - first:
+      213: 4584304978733955650
+    second: permafrost-seal-atlas_3
+  - first:
+      213: 8262266424046748986
+    second: permafrost-seal-atlas_4
+  - first:
+      213: -2835658803193133897
+    second: permafrost-seal-atlas_5
+  - first:
+      213: -4991886594931982621
+    second: permafrost-seal-atlas_6
+  - first:
+      213: -7706191335087964720
+    second: permafrost-seal-atlas_7
+  - first:
+      213: -6026898550465126774
+    second: permafrost-seal-atlas_8
+  - first:
+      213: 8022186035115396477
+    second: permafrost-seal-atlas_9
+  - first:
+      213: 3184271278404688376
+    second: permafrost-seal-atlas_10
+  - first:
+      213: -2230554366280207339
+    second: permafrost-seal-atlas_11
+  - first:
+      213: 5230934427842542687
+    second: permafrost-seal-atlas_12
+  - first:
+      213: 306047521556819749
+    second: permafrost-seal-atlas_13
+  - first:
+      213: -1415581518780161726
+    second: permafrost-seal-atlas_14
+  - first:
+      213: 5974370516119989235
+    second: permafrost-seal-atlas_15
+  - first:
+      213: 4625430118286759512
+    second: permafrost-seal-atlas_16
+  - first:
+      213: -9173058909552069588
+    second: permafrost-seal-atlas_17
+  - first:
+      213: -8447425809216064583
+    second: permafrost-seal-atlas_18
+  - first:
+      213: -2641621281006291523
+    second: permafrost-seal-atlas_19
+  - first:
+      213: -4224829286741631126
+    second: permafrost-seal-atlas_20
+  - first:
+      213: 2240302177585233230
+    second: permafrost-seal-atlas_21
+  - first:
+      213: 7152312090579668971
+    second: permafrost-seal-atlas_22
+  - first:
+      213: -2763942985383520212
+    second: permafrost-seal-atlas_23
+  - first:
+      213: 8976503464583346609
+    second: permafrost-seal-atlas_24
+  - first:
+      213: -6367593872676126634
+    second: permafrost-seal-atlas_25
+  - first:
+      213: 2568690818701640538
+    second: permafrost-seal-atlas_26
+  - first:
+      213: 7185820918420558179
+    second: permafrost-seal-atlas_27
+  - first:
+      213: -539967925179621131
+    second: permafrost-seal-atlas_28
+  - first:
+      213: -8182482596852034690
+    second: permafrost-seal-atlas_29
+  - first:
+      213: -2003410464576123718
+    second: permafrost-seal-atlas_30
+  - first:
+      213: -5438184946618765822
+    second: permafrost-seal-atlas_31
+  - first:
+      213: -7731204250697464429
+    second: permafrost-seal-atlas_32
+  - first:
+      213: 4630998715727128382
+    second: permafrost-seal-atlas_33
+  - first:
+      213: -449104004548569913
+    second: permafrost-seal-atlas_34
+  - first:
+      213: 4996559024806917441
+    second: permafrost-seal-atlas_35
+  - first:
+      213: -24439290512451646
+    second: permafrost-seal-atlas_36
+  - first:
+      213: 8473891578604509680
+    second: permafrost-seal-atlas_37
+  - first:
+      213: 1101859859293233486
+    second: permafrost-seal-atlas_38
+  - first:
+      213: 5894194263249111135
+    second: permafrost-seal-atlas_39
+  - first:
+      213: 3884563075468604188
+    second: permafrost-seal-atlas_40
+  - first:
+      213: 7087567761237866025
+    second: permafrost-seal-atlas_41
+  - first:
+      213: 2090490534433556255
+    second: permafrost-seal-atlas_42
+  - first:
+      213: 4044215379929177362
+    second: permafrost-seal-atlas_43
+  - first:
+      213: -1229324089000614684
+    second: permafrost-seal-atlas_44
+  - first:
+      213: -849977380553158863
+    second: permafrost-seal-atlas_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: permafrost-seal-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 994af0a47e61c1a4498fe6b98c96fe04
+      internalID: -1684407778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ad890e21153334587b0d512c88d5e5
+      internalID: -1444078236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fca7d5db366bc849b2dd2a3f0ffc162
+      internalID: -854763283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2aaf7008d11844f8ff84a05f8f5dce
+      internalID: 1602405631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ac8713f2aeee84439f44af2d474a76f
+      internalID: 1545536196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94f984e9b27bf0441a0cc7f3fa137ea5
+      internalID: -1389638444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a5bba8f8b9fa114399e43e9f6aa9fcc
+      internalID: -767571608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12acabbdd5a05744bba354c48c580282
+      internalID: 1858365127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0422d99c1494e74b8894f6c92bc296a
+      internalID: -1562927940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f7a8dad18b19824a95a1ed7995616ec
+      internalID: 2115467426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cd6fed9385527a4e9f17220e313dc45
+      internalID: 1054496687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da474cf4254d6984a9167b46565e6fad
+      internalID: 1881322084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 895adb4bfa30c304385966d584daecdb
+      internalID: -1547208640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc181bb277e818945a67a07c029c0db4
+      internalID: -1735112985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1874509e4eeb3a94dadddbc35209f26b
+      internalID: -1329994819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: permafrost-seal-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2477d94c6b3e974e87b604178f14f3e
+      internalID: 847343012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9eb89cd66c5384f43bcfbfb3b9c4ef5e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      permafrost-seal-00: -1684407778
+      permafrost-seal-01: -1444078236
+      permafrost-seal-02: -854763283
+      permafrost-seal-03: 1602405631
+      permafrost-seal-04: 1545536196
+      permafrost-seal-05: -1389638444
+      permafrost-seal-06: -767571608
+      permafrost-seal-07: 1858365127
+      permafrost-seal-08: -1562927940
+      permafrost-seal-09: 2115467426
+      permafrost-seal-10: 1054496687
+      permafrost-seal-11: 1881322084
+      permafrost-seal-12: -1547208640
+      permafrost-seal-13: -1735112985
+      permafrost-seal-14: -1329994819
+      permafrost-seal-15: 847343012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

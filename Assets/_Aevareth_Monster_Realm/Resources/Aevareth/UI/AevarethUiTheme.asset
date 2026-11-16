@@ -355,6 +355,20 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - Id: rune_dark-abyssal-orb
     Sprite: {fileID: 21300000, guid: 63fba334ff217b948a12cf2d31397fb8, type: 3}
+  - Id: rune_air-eagle-eye
+    Sprite: {fileID: 21300000, guid: 99efa40e88bda5349a04d48751443446, type: 3}
+  - Id: rune_electric-static-interference
+    Sprite: {fileID: 21300000, guid: 2e5d0200e644dcb4897029e03881705a, type: 3}
+  - Id: rune_fire-kiln-heart
+    Sprite: {fileID: 21300000, guid: 5b7cfb2fd0182b14f8f1124e9bc4d987, type: 3}
+  - Id: rune_ice-permafrost-seal
+    Sprite: {fileID: 21300000, guid: 26666f447d182a342a24e5139d4037f8, type: 3}
+  - Id: rune_water-restoring-current
+    Sprite: {fileID: 21300000, guid: 0a5cb3ab655280c4a84c70c7443c2d12, type: 3}
+  - Id: rune_dark-hollow-curse
+    Sprite: {fileID: 21300000, guid: 6fe9a1c60a0a6bb499f463bb15abda9d, type: 3}
+  - Id: rune_psychic-lucid-focus
+    Sprite: {fileID: 21300000, guid: 6209065ed388ff446af398805f57c34d, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}

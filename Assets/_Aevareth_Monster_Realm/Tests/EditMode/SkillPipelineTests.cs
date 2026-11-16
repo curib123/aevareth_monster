@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(68));
+            Assert.That(ready, Has.Length.EqualTo(75));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void PipelineSkillsAreUnplayableUntilPromoted()
         {
             var handAuthored = BattleSkills.All.Where(s => !BattleSkillPipeline.IsPromoted(s.Id)).Select(s => s.Id).ToArray();
-            Assert.That(handAuthored, Has.Length.EqualTo(21));
+            Assert.That(handAuthored, Has.Length.EqualTo(14));
             Assert.That(BattleSkills.All.Where(s => BattleSkillPipeline.IsPromoted(s.Id)).Select(s => s.Id), Is.EqualTo(BattleSkillPipeline.Promoted), "Promoted skills follow in roster order.");
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Distinct().Count(), Is.EqualTo(BattleSkillPipeline.All.Count));
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Intersect(handAuthored), Is.Empty, "Pipeline ids never collide with hand-authored skills.");
@@ -78,6 +78,60 @@ namespace Aevareth.Tests.EditMode
                     if (learns) Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.InRange(1, MonsterGrowth.MaxLevel),
                         monster.Id + ": a promoted skill must be learnable from its progression slot.");
                 }
+            }
+        }
+
+        [Test] public void FormerDeferredSupportsKeepTheirGameplayContracts()
+        {
+            var expected = new[]
+            {
+                (Id: "air-eagle-eye", Element: MapElement.Air, Kind: SkillKind.Buff, Status: StatusKind.Focus, Duration: 3, Uses: 5, Offence: 0, Defence: 0, Critical: 18),
+                (Id: "electric-static-interference", Element: MapElement.Electric, Kind: SkillKind.Debuff, Status: StatusKind.Weaken, Duration: 3, Uses: 5, Offence: 0, Defence: 0, Critical: -25),
+                (Id: "fire-kiln-heart", Element: MapElement.Fire, Kind: SkillKind.Buff, Status: StatusKind.Empower, Duration: 4, Uses: 4, Offence: 20, Defence: 0, Critical: 0),
+                (Id: "ice-permafrost-seal", Element: MapElement.Ice, Kind: SkillKind.Debuff, Status: StatusKind.Sunder, Duration: 3, Uses: 4, Offence: 0, Defence: -30, Critical: 0),
+                (Id: "water-restoring-current", Element: MapElement.Water, Kind: SkillKind.Buff, Status: StatusKind.Guard, Duration: 2, Uses: 3, Offence: 0, Defence: 20, Critical: 0),
+                (Id: "dark-hollow-curse", Element: MapElement.Dark, Kind: SkillKind.Debuff, Status: StatusKind.None, Duration: 3, Uses: 4, Offence: 0, Defence: 0, Critical: 0),
+                (Id: "psychic-lucid-focus", Element: MapElement.Psychic, Kind: SkillKind.Buff, Status: StatusKind.Focus, Duration: 2, Uses: 3, Offence: 0, Defence: 0, Critical: 25),
+            };
+            foreach (var item in expected)
+            {
+                var skill = BattleSkills.Find(item.Id);
+                Assert.That(skill, Is.Not.Null, item.Id);
+                Assert.That(BattleSkillPipeline.IsPromoted(item.Id), Is.True, item.Id);
+                Assert.That((skill.Element, skill.Kind, skill.Status, skill.DurationTurns, skill.MaxUses,
+                    skill.SupportOffencePercent, skill.SupportDefencePercent, skill.SupportCriticalPoints),
+                    Is.EqualTo((item.Element, item.Kind, item.Status, item.Duration, item.Uses, item.Offence, item.Defence, item.Critical)), item.Id);
+            }
+            var restoring = BattleSkills.Find("water-restoring-current");
+            Assert.That(restoring.Effects.SelfHealPercent, Is.EqualTo(20));
+            var hollow = BattleSkills.Find("dark-hollow-curse");
+            Assert.That((hollow.Effects.Applies, hollow.Effects.ConditionTurns, hollow.Effects.ConditionHits),
+                Is.EqualTo((ElementalCondition.Curse, 3, 3)));
+            Assert.That(BattleSkills.Find("psychic-lucid-focus").Effects.CleanseSelf, Is.True);
+        }
+
+        [Test] public void FormerDeferredSupportsAreAuthoredIntoNativeLearnsets()
+        {
+            var assignments = new[]
+            {
+                (Element: MapElement.Air, Id: "air-eagle-eye"),
+                (Element: MapElement.Electric, Id: "electric-static-interference"),
+                (Element: MapElement.Fire, Id: "fire-kiln-heart"),
+                (Element: MapElement.Ice, Id: "ice-permafrost-seal"),
+                (Element: MapElement.Water, Id: "water-restoring-current"),
+                (Element: MapElement.Dark, Id: "dark-hollow-curse"),
+                (Element: MapElement.Psychic, Id: "psychic-lucid-focus")
+            };
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            foreach (var assignment in assignments)
+            {
+                var native = monsters.Where(monster => monster.Element == assignment.Element).ToArray();
+                Assert.That(native, Is.Not.Empty, assignment.Id);
+                Assert.That(native.All(monster => monster.SkillProgression.Count(id => id == assignment.Id) == 1), Is.True, assignment.Id);
+                Assert.That(native.All(monster => monster.SkillUnlockLevels.Length == monster.SkillProgression.Length &&
+                    monster.SkillUnlockLevels.Last() == MonsterGrowth.MaxLevel), Is.True, assignment.Id);
+                Assert.That(native.All(monster => ElementalLearnsets.IsOrdered(monster.Element, monster.SkillProgression)), Is.True, assignment.Id);
             }
         }
 

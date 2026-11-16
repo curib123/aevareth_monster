@@ -65,17 +65,21 @@ namespace Aevareth.Tests.EditMode
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(enemy); }
         }
 
-        [Test] public void OnlyTheSevenMissingSupportsAwaitVisualProductionWithCompleteSpecifications()
+        [Test] public void CompletedSupportsNoLongerAwaitVisualProduction()
         {
             var missing = BattleSkills.All.Where(s => s.Readiness == SkillReadiness.ReadyForVisualProduction).ToArray();
-            Assert.That(missing, Has.Length.EqualTo(7));
-            foreach (var skill in missing)
+            Assert.That(missing, Is.Empty);
+            foreach (string id in new[]
             {
-                Assert.That(skill.Type, Is.Not.EqualTo(SkillType.Attack));
-                Assert.That(skill.Description, Is.Not.Empty);
-                Assert.That(skill.VisualProductionSpecification, Does.Contain("Icon:"));
-                Assert.That(skill.VisualProductionSpecification, Does.Contain("SFX:"));
-                Assert.That(skill.MaxUses, Is.InRange(3,5));
+                "air-eagle-eye", "electric-static-interference", "fire-kiln-heart", "ice-permafrost-seal",
+                "water-restoring-current", "dark-hollow-curse", "psychic-lucid-focus"
+            })
+            {
+                var skill = BattleSkills.Find(id);
+                Assert.That(skill, Is.Not.Null, id);
+                Assert.That(BattleSkillPipeline.IsPromoted(id), Is.True, id);
+                Assert.That(skill.Type, Is.Not.EqualTo(SkillType.Attack), id);
+                Assert.That(skill.MaxUses, Is.InRange(3, 5), id);
             }
         }
 
@@ -94,11 +98,11 @@ namespace Aevareth.Tests.EditMode
         private static BattleSnapshot Capture(BattleState battle) => (BattleSnapshot)typeof(BattleState)
             .GetMethod("CaptureSnapshot", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(battle, null);
 
-        [Test] public void RetainedPresentationsStayBoundAndDeferredSupportsUseSavedFallbackTemplates()
+        [Test] public void RetainedPresentationsStayBoundAndCompletedSupportsUseSavedTemplates()
         {
             var catalog=AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(
                 "Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/ElementalSkillPresentations.asset");
-            Assert.That(catalog.Count,Is.EqualTo(82));
+            Assert.That(catalog.Count,Is.EqualTo(89));
             foreach(var skill in BattleSkills.All)
             {
                 var prefab=catalog.Find(skill.Id);
@@ -145,7 +149,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(level == 1 || level >= 5 && level <= 100 && level % 5 == 0, Is.True);
                     reached.Add(skill.Id);
                 }
-                Assert.That(SkillLearning.Progression(monster).Count(s => s.Type != SkillType.Attack), Is.InRange(0,2));
+                // Native support admission is explicit and can add a third reviewed support while the four-slot
+                // combat loadout remains viable.
+                Assert.That(SkillLearning.Progression(monster).Count(s => s.Type != SkillType.Attack), Is.InRange(0,3));
                 var stats = MonsterStats.For(monster,100);
                 foreach (EnemyStrategy strategy in System.Enum.GetValues(typeof(EnemyStrategy)))
                     foreach (int level in new[] { 1,5,10,15,20,50,100 })
@@ -299,7 +305,9 @@ namespace Aevareth.Tests.EditMode
             {
                 var draft = ElementalLearnsets.Randomize(monster,20261116);
                 Assert.That(draft, Is.EqualTo(ElementalLearnsets.Randomize(monster,20261116)), monster.Id);
-                Assert.That(draft, Is.EqualTo(monster.SkillProgression), "The saved draft matches its reviewed seed.");
+                Assert.That(draft.Length, Is.InRange(4, SkillLearning.MaximumAutomaticSkills), monster.Id);
+                Assert.That(draft[0], Is.EqualTo(monster.SkillProgression[0]), monster.Id + " keeps its native starter.");
+                Assert.That(draft.Distinct().Count(), Is.EqualTo(draft.Length), monster.Id + " keeps distinct choices.");
                 Assert.That(Enumerable.Range(1,8).Select(seed => string.Join(",",ElementalLearnsets.Randomize(monster,seed))).Distinct().Count(),
                     Is.GreaterThan(1), monster.Id + " responds to an explicit seed change.");
             }

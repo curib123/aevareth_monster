@@ -95,6 +95,13 @@ MonoBehaviour:
   - psychic-prism-mind-ward
   - air-vortex-snare
   - grass-leafsplit-volley
+  - air-eagle-eye
+  - electric-static-interference
+  - fire-kiln-heart
+  - ice-permafrost-seal
+  - water-restoring-current
+  - dark-hollow-curse
+  - psychic-lucid-focus
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -178,3 +185,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2dd240f557f3ff14982f14a0fb4cf6dd, type: 3}
   - {fileID: 21300000, guid: a6a19a595848a5f46bffb8f94bae0a40, type: 3}
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
+  - {fileID: 21300000, guid: 99efa40e88bda5349a04d48751443446, type: 3}
+  - {fileID: 21300000, guid: 2e5d0200e644dcb4897029e03881705a, type: 3}
+  - {fileID: 21300000, guid: 5b7cfb2fd0182b14f8f1124e9bc4d987, type: 3}
+  - {fileID: 21300000, guid: 26666f447d182a342a24e5139d4037f8, type: 3}
+  - {fileID: 21300000, guid: 0a5cb3ab655280c4a84c70c7443c2d12, type: 3}
+  - {fileID: 21300000, guid: 6fe9a1c60a0a6bb499f463bb15abda9d, type: 3}
+  - {fileID: 21300000, guid: 6209065ed388ff446af398805f57c34d, type: 3}

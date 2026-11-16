@@ -1,0 +1,682 @@
+fileFormatVersion: 2
+guid: 8cb49b57734538b4ea67da594374330d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1727192584450490946
+    second: hollow-curse-atlas_0
+  - first:
+      213: 5163324365366652582
+    second: hollow-curse-atlas_1
+  - first:
+      213: -3601646151907735593
+    second: hollow-curse-atlas_2
+  - first:
+      213: 296002075925036661
+    second: hollow-curse-atlas_3
+  - first:
+      213: -2777256571116939364
+    second: hollow-curse-atlas_4
+  - first:
+      213: -7563623808771710321
+    second: hollow-curse-atlas_5
+  - first:
+      213: 4829110474841481463
+    second: hollow-curse-atlas_6
+  - first:
+      213: -8445075185201055867
+    second: hollow-curse-atlas_7
+  - first:
+      213: 2828877932515004274
+    second: hollow-curse-atlas_8
+  - first:
+      213: -6310943227238337469
+    second: hollow-curse-atlas_9
+  - first:
+      213: 3417914911679484590
+    second: hollow-curse-atlas_10
+  - first:
+      213: -8808057002309400717
+    second: hollow-curse-atlas_11
+  - first:
+      213: 4080560961693264720
+    second: hollow-curse-atlas_12
+  - first:
+      213: 1957123264115403436
+    second: hollow-curse-atlas_13
+  - first:
+      213: 1627342708017969493
+    second: hollow-curse-atlas_14
+  - first:
+      213: 4932463061071453000
+    second: hollow-curse-atlas_15
+  - first:
+      213: 7901301483534639497
+    second: hollow-curse-atlas_16
+  - first:
+      213: 1620084493568713935
+    second: hollow-curse-atlas_17
+  - first:
+      213: 3666622719794631104
+    second: hollow-curse-atlas_18
+  - first:
+      213: 8547275472413802166
+    second: hollow-curse-atlas_19
+  - first:
+      213: 2545288769131001778
+    second: hollow-curse-atlas_20
+  - first:
+      213: -1800896271528089163
+    second: hollow-curse-atlas_21
+  - first:
+      213: 8970059960408554709
+    second: hollow-curse-atlas_22
+  - first:
+      213: 5264252863230147103
+    second: hollow-curse-atlas_23
+  - first:
+      213: -2395637322368661539
+    second: hollow-curse-atlas_24
+  - first:
+      213: -1335152982788029487
+    second: hollow-curse-atlas_25
+  - first:
+      213: 2768420130486782116
+    second: hollow-curse-atlas_26
+  - first:
+      213: 8593089995265668158
+    second: hollow-curse-atlas_27
+  - first:
+      213: 214409528043429135
+    second: hollow-curse-atlas_28
+  - first:
+      213: -1544624874056164707
+    second: hollow-curse-atlas_29
+  - first:
+      213: 1337741905398455669
+    second: hollow-curse-atlas_30
+  - first:
+      213: 5154906798144373736
+    second: hollow-curse-atlas_31
+  - first:
+      213: -4856476555825921163
+    second: hollow-curse-atlas_32
+  - first:
+      213: -7675233672689305858
+    second: hollow-curse-atlas_33
+  - first:
+      213: -2470504140314940170
+    second: hollow-curse-atlas_34
+  - first:
+      213: 2930662663834623380
+    second: hollow-curse-atlas_35
+  - first:
+      213: -7534683069141923859
+    second: hollow-curse-atlas_36
+  - first:
+      213: 366677397541269134
+    second: hollow-curse-atlas_37
+  - first:
+      213: 4967223039314676168
+    second: hollow-curse-atlas_38
+  - first:
+      213: -1280205511066578866
+    second: hollow-curse-atlas_39
+  - first:
+      213: -9156804101559765849
+    second: hollow-curse-atlas_40
+  - first:
+      213: 2845190169061597071
+    second: hollow-curse-atlas_41
+  - first:
+      213: 4513318213844114106
+    second: hollow-curse-atlas_42
+  - first:
+      213: 3822974986889509561
+    second: hollow-curse-atlas_43
+  - first:
+      213: 5585726960662373157
+    second: hollow-curse-atlas_44
+  - first:
+      213: 4111407164831317595
+    second: hollow-curse-atlas_45
+  - first:
+      213: 7978370324439509582
+    second: hollow-curse-atlas_46
+  - first:
+      213: 715043939890105929
+    second: hollow-curse-atlas_47
+  - first:
+      213: -1197636037517345255
+    second: hollow-curse-atlas_48
+  - first:
+      213: 1478545891613061648
+    second: hollow-curse-atlas_49
+  - first:
+      213: 616886205093395769
+    second: hollow-curse-atlas_50
+  - first:
+      213: 125701166434436262
+    second: hollow-curse-atlas_51
+  - first:
+      213: 61361039776255491
+    second: hollow-curse-atlas_52
+  - first:
+      213: -8082950364879031250
+    second: hollow-curse-atlas_53
+  - first:
+      213: 6230828434527169466
+    second: hollow-curse-atlas_54
+  - first:
+      213: -5589511145107013422
+    second: hollow-curse-atlas_55
+  - first:
+      213: -8075759694811222756
+    second: hollow-curse-atlas_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hollow-curse-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d098a1952474c940b1d335444037eda
+      internalID: 498815702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f095c84a1caf4e48949dcf73ce4c8bf
+      internalID: 466138988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a02fa9a6a06a8648871237da414f40b
+      internalID: 1696814942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67164c81dd3c93f48ab037fca3d7b02c
+      internalID: -1273391463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8600e19707f9bb14eb89aecf6cf13a00
+      internalID: -1032180248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ee77a5f224fdb847914f372f42653eb
+      internalID: 1243422656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ef2531332aa6244e9a6d6484c920cff
+      internalID: -1324243286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86804b5612475ea4889af22b79e76db1
+      internalID: 797787310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc3c22405fd0e3549a2484a77a2d9342
+      internalID: -1265325384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1abe2b2f52c31974d8eee3d49871fb1d
+      internalID: 2038113064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b27cff42a03cd5f438b1de8500968345
+      internalID: 1839854842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83d5e9c967a894548af65dfc74927933
+      internalID: 589781281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ce1e707cbb6b3e4ba5fbfb41262ee9f
+      internalID: -1201167995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33bd7922b69752f4584da18bb32a58fa
+      internalID: -363050866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d77cc5fe9666d954994e0ffea273bd08
+      internalID: 1552639999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow-curse-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e038414691f5043bf6b4b900c52d10
+      internalID: 757036064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9661645e80f1e3d47b09197f661c9f22
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hollow-curse-00: 498815702
+      hollow-curse-01: 466138988
+      hollow-curse-02: 1696814942
+      hollow-curse-03: -1273391463
+      hollow-curse-04: -1032180248
+      hollow-curse-05: 1243422656
+      hollow-curse-06: -1324243286
+      hollow-curse-07: 797787310
+      hollow-curse-08: -1265325384
+      hollow-curse-09: 2038113064
+      hollow-curse-10: 1839854842
+      hollow-curse-11: 589781281
+      hollow-curse-12: -1201167995
+      hollow-curse-13: -363050866
+      hollow-curse-14: 1552639999
+      hollow-curse-15: 757036064
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

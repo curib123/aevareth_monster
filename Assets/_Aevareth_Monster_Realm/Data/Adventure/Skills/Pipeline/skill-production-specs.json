@@ -3647,6 +3647,391 @@
    "artSource": "tools/artwork/sources/leafsplit-volley",
    "assetReuse": "grass-leaf-dart",
    "material": "leaf"
+  },
+  {
+   "productionId": "air-eagle-eye",
+   "prototypeId": "proto-air-eagle-eye",
+   "name": "Eagle Eye",
+   "element": "Air",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.8,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Sightwind gathers",
+    "Feathered iris aligns",
+    "Iris glints on hit",
+    "Feathers fade"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.9,
+    0.96
+   ],
+   "edge": [
+    0.1,
+    0.2,
+    0.3,
+    0.45
+   ],
+   "core": [
+    0.94,
+    1,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/EagleEye/eagle-eye-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-eagle-eye.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_air-eagle-eye-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/air-eagle-eye-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/air-eagle-eye.prefab",
+   "artSource": "tools/artwork/sources/eagle-eye"
+  },
+  {
+   "productionId": "electric-static-interference",
+   "prototypeId": "proto-electric-static-interference",
+   "name": "Static Interference",
+   "element": "Electric",
+   "category": "Debuff",
+   "motion": "lean",
+   "duration": 1.9,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Static fractures",
+    "Broken arc reaches",
+    "Interference field loops",
+    "Sparks discharge"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.86,
+    0.22
+   ],
+   "edge": [
+    0.2,
+    0.12,
+    0.02,
+    0.5
+   ],
+   "core": [
+    1,
+    1,
+    0.75,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/StaticInterference/static-interference-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-static-interference.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_electric-static-interference-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/electric-static-interference-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/electric-static-interference.prefab",
+   "artSource": "tools/artwork/sources/static-interference"
+  },
+  {
+   "productionId": "fire-kiln-heart",
+   "prototypeId": "proto-fire-kiln-heart",
+   "name": "Kiln Heart",
+   "element": "Fire",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.8,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Banked embers breathe",
+    "Kiln core ignites",
+    "Heart pulses on hit",
+    "Ash cools"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    1,
+    0.52,
+    0.14
+   ],
+   "edge": [
+    0.22,
+    0.05,
+    0.02,
+    0.55
+   ],
+   "core": [
+    1,
+    0.92,
+    0.58,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/KilnHeart/kiln-heart-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-kiln-heart.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-kiln-heart-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/fire-kiln-heart-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/fire-kiln-heart.prefab",
+   "artSource": "tools/artwork/sources/kiln-heart"
+  },
+  {
+   "productionId": "ice-permafrost-seal",
+   "prototypeId": "proto-ice-permafrost-seal",
+   "name": "Permafrost Seal",
+   "element": "Ice",
+   "category": "Debuff",
+   "motion": "still",
+   "duration": 1.8,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Frost seal etches",
+    "Cracked plate forms",
+    "Seal fractures on hit",
+    "Ice melts"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.62,
+    0.88,
+    1
+   ],
+   "edge": [
+    0.06,
+    0.14,
+    0.28,
+    0.5
+   ],
+   "core": [
+    0.92,
+    0.98,
+    1,
+    0.65
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/PermafrostSeal/permafrost-seal-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-permafrost-seal.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-permafrost-seal-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/ice-permafrost-seal-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/ice-permafrost-seal.prefab",
+   "artSource": "tools/artwork/sources/permafrost-seal"
+  },
+  {
+   "productionId": "water-restoring-current",
+   "prototypeId": "proto-water-restoring-current",
+   "name": "Restoring Current",
+   "element": "Water",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.9,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Water wells upward",
+    "Current closes around caster",
+    "Ripple answers a hit",
+    "Current settles"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.22,
+    0.66,
+    0.96
+   ],
+   "edge": [
+    0.03,
+    0.12,
+    0.26,
+    0.5
+   ],
+   "core": [
+    0.82,
+    0.96,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/RestoringCurrent/restoring-current-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-restoring-current.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-restoring-current-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/water-restoring-current-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/water-restoring-current.prefab",
+   "artSource": "tools/artwork/sources/restoring-current"
+  },
+  {
+   "productionId": "dark-hollow-curse",
+   "prototypeId": "proto-dark-hollow-curse",
+   "name": "Hollow Curse",
+   "element": "Dark",
+   "category": "Debuff",
+   "motion": "lean",
+   "duration": 1.9,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Shadow hollow opens",
+    "Curse ring travels",
+    "Hollow ring dims healing",
+    "Ring lifts away"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": true,
+   "accent": [
+    0.56,
+    0.36,
+    0.86
+   ],
+   "edge": [
+    0.06,
+    0.02,
+    0.12,
+    0.6
+   ],
+   "core": [
+    0.86,
+    0.76,
+    1,
+    0.55
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/HollowCurse/hollow-curse-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-hollow-curse.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dark-hollow-curse-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-hollow-curse-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dark-hollow-curse.prefab",
+   "artSource": "tools/artwork/sources/hollow-curse"
+  },
+  {
+   "productionId": "psychic-lucid-focus",
+   "prototypeId": "proto-psychic-lucid-focus",
+   "name": "Lucid Focus",
+   "element": "Psychic",
+   "category": "Buff",
+   "motion": "anchored",
+   "duration": 1.8,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Thought noise clears",
+    "Lucid rings align",
+    "Focus iris pulses",
+    "Rings soften"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.86,
+    0.48,
+    0.98
+   ],
+   "edge": [
+    0.14,
+    0.04,
+    0.24,
+    0.5
+   ],
+   "core": [
+    0.98,
+    0.86,
+    1,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/LucidFocus/lucid-focus-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-lucid-focus.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_psychic-lucid-focus-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-lucid-focus-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/psychic-lucid-focus.prefab",
+   "artSource": "tools/artwork/sources/lucid-focus"
   }
  ]
 }

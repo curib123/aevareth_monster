@@ -26,7 +26,8 @@ MonoBehaviour:
   - fire-emberfist-flurry
   - ice-hailstep-volley
   - fire-pyreclaw-swipe
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  - fire-kiln-heart
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   Back: {fileID: -204359854808501785, guid: 0dacfb0539cee504e8a0844a6e861429, type: 3}
   EvolutionFront:

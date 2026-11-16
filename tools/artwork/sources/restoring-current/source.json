@@ -1,0 +1,18 @@
+{
+  "skill": "Restoring Current",
+  "source_prototype": "proto-water-restoring-current",
+  "production_id": "water-restoring-current",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Water wells upward\": energy gathering around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Current closes around caster\": the activation forming around the caster.",
+    "Row 3 frames 8-11 \"Ripple answers a hit\": a compact looping indicator that sits above the caster (four loop frames).",
+    "Row 4 frames 12-15 \"Current settles\": the indicator reacting to a hit, then fading out."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, BUFF Water skill RESTORING CURRENT. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: ocean blue, foam white, teal currents and deep navy outlines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~1.9 s). Anticipation: the caster plants its feet as a bead of water rises from beneath it. Activation: the bead unfolds into an upward spiral that passes through the caster and leaves two small orbiting droplets at shoulder height. Persist: the droplets ripple once on each qualifying incoming hit, then return to the spiral. Signature: a restorative current that travels upward through the body rather than splashing outward. Finish: the spiral settles into a quiet ring and falls as rain. Row 1 frames 0-3 \"Water wells upward\": energy gathering around an open centre for the caster. Row 2 frames 4-7 \"Current closes around caster\": the activation forming around the caster. Row 3 frames 8-11 \"Ripple answers a hit\": a compact looping indicator that sits above the caster (four loop frames). Row 4 frames 12-15 \"Current settles\": the indicator reacting to a hit, then fading out. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, RESTORING CURRENT, a Water Buff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in ocean blue, foam white, teal currents and deep navy outlines. Centre motif: the skill's signature, \"Ripple answers a hit\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py water-restoring-current",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/RestoringCurrent/restoring-current-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-restoring-current.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_water-restoring-current-small.png"
+}

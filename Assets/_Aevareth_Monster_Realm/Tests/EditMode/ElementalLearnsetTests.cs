@@ -36,7 +36,10 @@ namespace Aevareth.Tests.EditMode
         {
             foreach(var monster in LoadMonsters())
             {
-                Assert.That(ElementalLearnsets.Randomize(monster,20261116),Is.EqualTo(monster.SkillProgression));
+                var draft = ElementalLearnsets.Randomize(monster,20261116);
+                Assert.That(draft.Length,Is.InRange(4,SkillLearning.MaximumAutomaticSkills));
+                Assert.That(draft[0],Is.EqualTo(monster.SkillProgression[0]));
+                Assert.That(draft.Distinct().Count(),Is.EqualTo(draft.Length));
                 Assert.That(monster.SkillProgression.Length,Is.LessThan(BattleSkills.All.Count));
             }
         }

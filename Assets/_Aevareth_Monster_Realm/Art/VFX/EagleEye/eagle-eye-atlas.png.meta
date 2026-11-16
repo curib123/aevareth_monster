@@ -1,0 +1,841 @@
+fileFormatVersion: 2
+guid: 4c6a9d9a75dfd5f4abfad26bfc898a6b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2014534656458342089
+    second: eagle-eye-atlas_0
+  - first:
+      213: 5158991542026646238
+    second: eagle-eye-atlas_1
+  - first:
+      213: 8742626925624454068
+    second: eagle-eye-atlas_2
+  - first:
+      213: -1756953205534748478
+    second: eagle-eye-atlas_3
+  - first:
+      213: 1336427387958314497
+    second: eagle-eye-atlas_4
+  - first:
+      213: -692572834467813967
+    second: eagle-eye-atlas_5
+  - first:
+      213: 4240182617432728176
+    second: eagle-eye-atlas_6
+  - first:
+      213: -7086269782879462383
+    second: eagle-eye-atlas_7
+  - first:
+      213: 2403519916067246724
+    second: eagle-eye-atlas_8
+  - first:
+      213: 3029949094375359739
+    second: eagle-eye-atlas_9
+  - first:
+      213: -279709603477745102
+    second: eagle-eye-atlas_10
+  - first:
+      213: 8716885385911306324
+    second: eagle-eye-atlas_11
+  - first:
+      213: 5982462754706559486
+    second: eagle-eye-atlas_12
+  - first:
+      213: -3482624493020844833
+    second: eagle-eye-atlas_13
+  - first:
+      213: -3681280214830874297
+    second: eagle-eye-atlas_14
+  - first:
+      213: 4808577636476634820
+    second: eagle-eye-atlas_15
+  - first:
+      213: 7132930457466361758
+    second: eagle-eye-atlas_16
+  - first:
+      213: 1562042576710090630
+    second: eagle-eye-atlas_17
+  - first:
+      213: 495912633755802157
+    second: eagle-eye-atlas_18
+  - first:
+      213: -6989678062849713925
+    second: eagle-eye-atlas_19
+  - first:
+      213: -4110218581300096201
+    second: eagle-eye-atlas_20
+  - first:
+      213: -2197617137750305281
+    second: eagle-eye-atlas_21
+  - first:
+      213: 8693864478455207069
+    second: eagle-eye-atlas_22
+  - first:
+      213: -2900780559923150729
+    second: eagle-eye-atlas_23
+  - first:
+      213: -3113183623782228821
+    second: eagle-eye-atlas_24
+  - first:
+      213: -6462727122337157627
+    second: eagle-eye-atlas_25
+  - first:
+      213: -703698540369721964
+    second: eagle-eye-atlas_26
+  - first:
+      213: -3820065550067814577
+    second: eagle-eye-atlas_27
+  - first:
+      213: 9163111178995488597
+    second: eagle-eye-atlas_28
+  - first:
+      213: 7006129692030289279
+    second: eagle-eye-atlas_29
+  - first:
+      213: -2914920136161305110
+    second: eagle-eye-atlas_30
+  - first:
+      213: -6002931182023551691
+    second: eagle-eye-atlas_31
+  - first:
+      213: 7547323256087546340
+    second: eagle-eye-atlas_32
+  - first:
+      213: -4609567158252918076
+    second: eagle-eye-atlas_33
+  - first:
+      213: 401060664863678748
+    second: eagle-eye-atlas_34
+  - first:
+      213: 367213058130825011
+    second: eagle-eye-atlas_35
+  - first:
+      213: 7936900824249691883
+    second: eagle-eye-atlas_36
+  - first:
+      213: -6816796984956565095
+    second: eagle-eye-atlas_37
+  - first:
+      213: 2841290449960451445
+    second: eagle-eye-atlas_38
+  - first:
+      213: 1342344365078441693
+    second: eagle-eye-atlas_39
+  - first:
+      213: -3899926411763081770
+    second: eagle-eye-atlas_40
+  - first:
+      213: 3384513386967327870
+    second: eagle-eye-atlas_41
+  - first:
+      213: -4237961088668063623
+    second: eagle-eye-atlas_42
+  - first:
+      213: 1335600927357219025
+    second: eagle-eye-atlas_43
+  - first:
+      213: -8109382088039479223
+    second: eagle-eye-atlas_44
+  - first:
+      213: -8331248644869582394
+    second: eagle-eye-atlas_45
+  - first:
+      213: -7219248832761968319
+    second: eagle-eye-atlas_46
+  - first:
+      213: -2228000934874531669
+    second: eagle-eye-atlas_47
+  - first:
+      213: 3403207181216010875
+    second: eagle-eye-atlas_48
+  - first:
+      213: -216091068598056068
+    second: eagle-eye-atlas_49
+  - first:
+      213: -5557298839285764567
+    second: eagle-eye-atlas_50
+  - first:
+      213: -121983270490706020
+    second: eagle-eye-atlas_51
+  - first:
+      213: -7143019523826063889
+    second: eagle-eye-atlas_52
+  - first:
+      213: -263898252074975714
+    second: eagle-eye-atlas_53
+  - first:
+      213: -7736143673554365685
+    second: eagle-eye-atlas_54
+  - first:
+      213: -2851923569809554678
+    second: eagle-eye-atlas_55
+  - first:
+      213: -4484542151680738615
+    second: eagle-eye-atlas_56
+  - first:
+      213: 7815259665842423872
+    second: eagle-eye-atlas_57
+  - first:
+      213: -769102973590493461
+    second: eagle-eye-atlas_58
+  - first:
+      213: 4603583027230307725
+    second: eagle-eye-atlas_59
+  - first:
+      213: 4760073011092038605
+    second: eagle-eye-atlas_60
+  - first:
+      213: -8037719245377144096
+    second: eagle-eye-atlas_61
+  - first:
+      213: -4443298507459775371
+    second: eagle-eye-atlas_62
+  - first:
+      213: -3999332895707031337
+    second: eagle-eye-atlas_63
+  - first:
+      213: -402932885129749663
+    second: eagle-eye-atlas_64
+  - first:
+      213: -6982154132648484818
+    second: eagle-eye-atlas_65
+  - first:
+      213: -1965014138122766276
+    second: eagle-eye-atlas_66
+  - first:
+      213: 4096056998343253205
+    second: eagle-eye-atlas_67
+  - first:
+      213: -1060639962091886234
+    second: eagle-eye-atlas_68
+  - first:
+      213: -1356039634122131197
+    second: eagle-eye-atlas_69
+  - first:
+      213: 4692560487402651715
+    second: eagle-eye-atlas_70
+  - first:
+      213: 8120860928402962198
+    second: eagle-eye-atlas_71
+  - first:
+      213: 7367804530424568209
+    second: eagle-eye-atlas_72
+  - first:
+      213: -140321243965085465
+    second: eagle-eye-atlas_73
+  - first:
+      213: -2968985681597645147
+    second: eagle-eye-atlas_74
+  - first:
+      213: 1142980463118395964
+    second: eagle-eye-atlas_75
+  - first:
+      213: -8155292127369131612
+    second: eagle-eye-atlas_76
+  - first:
+      213: -3831733611317974470
+    second: eagle-eye-atlas_77
+  - first:
+      213: 8294712067443961043
+    second: eagle-eye-atlas_78
+  - first:
+      213: 3925222742617842709
+    second: eagle-eye-atlas_79
+  - first:
+      213: 1205873247403932802
+    second: eagle-eye-atlas_80
+  - first:
+      213: 7281949684611757134
+    second: eagle-eye-atlas_81
+  - first:
+      213: 3349438732802824316
+    second: eagle-eye-atlas_82
+  - first:
+      213: -2422004670915544582
+    second: eagle-eye-atlas_83
+  - first:
+      213: 764802424207660693
+    second: eagle-eye-atlas_84
+  - first:
+      213: -2995542502214474950
+    second: eagle-eye-atlas_85
+  - first:
+      213: -8323759993090071594
+    second: eagle-eye-atlas_86
+  - first:
+      213: 7076944076607405246
+    second: eagle-eye-atlas_87
+  - first:
+      213: -1584042060104877585
+    second: eagle-eye-atlas_88
+  - first:
+      213: -7068478411553102485
+    second: eagle-eye-atlas_89
+  - first:
+      213: 1227163479203624685
+    second: eagle-eye-atlas_90
+  - first:
+      213: -2874593750403151027
+    second: eagle-eye-atlas_91
+  - first:
+      213: -826850875416318613
+    second: eagle-eye-atlas_92
+  - first:
+      213: -8058709339236927228
+    second: eagle-eye-atlas_93
+  - first:
+      213: 7264081707189803662
+    second: eagle-eye-atlas_94
+  - first:
+      213: 2192340581053330695
+    second: eagle-eye-atlas_95
+  - first:
+      213: -4487274783177135759
+    second: eagle-eye-atlas_96
+  - first:
+      213: 5845033414198807228
+    second: eagle-eye-atlas_97
+  - first:
+      213: -6342579762825492338
+    second: eagle-eye-atlas_98
+  - first:
+      213: 2053225689559391095
+    second: eagle-eye-atlas_99
+  - first:
+      213: -2439718610821654267
+    second: eagle-eye-atlas_100
+  - first:
+      213: 656854608701045089
+    second: eagle-eye-atlas_101
+  - first:
+      213: 5850745685715243537
+    second: eagle-eye-atlas_102
+  - first:
+      213: -513413164014191037
+    second: eagle-eye-atlas_103
+  - first:
+      213: -8926481832164874746
+    second: eagle-eye-atlas_104
+  - first:
+      213: 3988746730352000334
+    second: eagle-eye-atlas_105
+  - first:
+      213: 1310925551108340898
+    second: eagle-eye-atlas_106
+  - first:
+      213: 1624320549257126765
+    second: eagle-eye-atlas_107
+  - first:
+      213: -3403664251827134964
+    second: eagle-eye-atlas_108
+  - first:
+      213: -2339763091821099889
+    second: eagle-eye-atlas_109
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 65
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: eagle-eye-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 736ebd386fe40ae4a83020e6650a87e1
+      internalID: -265737055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40259faa18ae56441be45db5ea97083a
+      internalID: 42757550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97686cc6c6e16284dbd5a83ae772b5d7
+      internalID: 1544394774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f144a2aaf2a811142b3b3d408bacb910
+      internalID: 64547870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc55713caf5ee4c489011f47030fcfbf
+      internalID: 677604905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-05
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dd6a1fd257d1c04ca1f2cd15c67c7cf
+      internalID: 44664926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-06
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea0b02d883065574f8eb11e25bbf7876
+      internalID: -1437611280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-07
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f1f22fe496111043b377168fe05553d
+      internalID: 1660965785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ede7745e72dcc58408a37a427c7deeef
+      internalID: -530969266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14a49d565c6e8944d9ee8d6c0782d38d
+      internalID: -1989272191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18b28809df0b74545bdf84d1ed10b4d7
+      internalID: 694229407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba0611f3cb185a84194c5c98dfd34d00
+      internalID: 1053785299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 200b0c51631f68c40bdbbec21f118a59
+      internalID: -154471955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82a9a0a39bf3ba4c95a49965f420888
+      internalID: 1195292582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98f2aa854f4ec3748ae3b00abe18ea67
+      internalID: -787591926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eagle-eye-15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b5cd108175048744aaa06b20e41704c
+      internalID: -1908209775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fded7d94a15daaa4f877c34d112ff891
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      eagle-eye-00: -265737055
+      eagle-eye-01: 42757550
+      eagle-eye-02: 1544394774
+      eagle-eye-03: 64547870
+      eagle-eye-04: 677604905
+      eagle-eye-05: 44664926
+      eagle-eye-06: -1437611280
+      eagle-eye-07: 1660965785
+      eagle-eye-08: -530969266
+      eagle-eye-09: -1989272191
+      eagle-eye-10: 694229407
+      eagle-eye-11: 1053785299
+      eagle-eye-12: -154471955
+      eagle-eye-13: 1195292582
+      eagle-eye-14: -787591926
+      eagle-eye-15: -1908209775
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

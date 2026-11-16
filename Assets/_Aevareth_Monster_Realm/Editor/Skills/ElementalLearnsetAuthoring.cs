@@ -18,6 +18,16 @@ namespace Aevareth.Editor
     public static class ElementalLearnsetAuthoring
     {
         private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters";
+        private static readonly (MapElement Element, string SkillId)[] CompletedSupportAssignments =
+        {
+            (MapElement.Air, "air-eagle-eye"),
+            (MapElement.Electric, "electric-static-interference"),
+            (MapElement.Fire, "fire-kiln-heart"),
+            (MapElement.Ice, "ice-permafrost-seal"),
+            (MapElement.Water, "water-restoring-current"),
+            (MapElement.Dark, "dark-hollow-curse"),
+            (MapElement.Psychic, "psychic-lucid-focus")
+        };
         [Serializable] private sealed class Plan { public Family[] monsters; }
         [Serializable] private sealed class Family { public string monsterId; public string[] skills; public int[] levels; }
 
@@ -34,11 +44,7 @@ namespace Aevareth.Editor
             var drafts = monsters.Select(m => ElementalLearnsets.Randomize(m,seed)).ToArray();
             for (int m = 0; m < monsters.Length; m++)
             {
-                var levels = new int[drafts[m].Length];
-                for (int i = 0; i < levels.Length; i++)
-                    levels[i] = i == 0 ? 1 : i < 4 ? i * 5 :
-                        20 + (int)Math.Round((i - 3) * 16.0 / (levels.Length - 4)) * 5;
-                Write(monsters[m],drafts[m],levels);
+                Write(monsters[m], drafts[m], BuildUnlockLevels(drafts[m].Length));
             }
             AssetDatabase.SaveAssets();
             Debug.Log("AEVARETH_MIXED_ARSENALS: " + monsters.Length + " native-priority seeded family drafts saved.");
@@ -102,6 +108,54 @@ namespace Aevareth.Editor
             }
             AssetDatabase.SaveAssets();
             Debug.Log("AEVARETH_ELEMENTAL_LEARNSETS: " + changed + " of " + total + " monster progressions reordered.");
+        }
+
+        /// <summary>
+        /// Explicit reviewed admission of the seven completed support skills. Each support is assigned to native families
+        /// of its own element only; this is intentionally separate from visual promotion and never fills every catalog slot.
+        /// </summary>
+        [MenuItem("Tools/Aevareth/Skills/Assign Completed Support Skills To Native Learnsets")]
+        public static void AuthorCompletedSupportSkills()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var assignments = CompletedSupportAssignments.ToDictionary(pair => pair.Element, pair => pair.SkillId);
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Monsters })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(monster => monster != null).ToArray();
+            int changed = 0, added = 0;
+            foreach (var monster in monsters)
+            {
+                if (!assignments.TryGetValue(monster.Element, out string skillId)) continue;
+                var skill = BattleSkills.Find(skillId);
+                if (skill == null || skill.Element != monster.Element || !BattleSkills.IsAvailable(skillId))
+                    throw new InvalidOperationException("Completed support is not a promoted native skill: " + skillId);
+                string[] progression = ElementalLearnsets.Add(monster.Element, monster.SkillProgression, skillId);
+                if (!progression.Contains(skillId)) throw new InvalidOperationException("No learnset slot for " + monster.Id + ".");
+                if (monster.SkillProgression.Contains(skillId))
+                {
+                    if (monster.SkillProgression.SequenceEqual(progression) &&
+                        monster.SkillUnlockLevels.SequenceEqual(BuildUnlockLevels(progression.Length))) continue;
+                }
+                else added++;
+                Write(monster, progression, BuildUnlockLevels(progression.Length));
+                changed++;
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("AEVARETH_COMPLETED_SUPPORT_LEARNSETS: assigned " + added + " native support entries across " +
+                changed + " family assets.");
+        }
+
+        private static int[] BuildUnlockLevels(int length)
+        {
+            if (length < 1 || length > SkillLearning.MaximumAutomaticSkills)
+                throw new ArgumentOutOfRangeException(nameof(length));
+            var levels = new int[length];
+            for (int i = 0; i < levels.Length; i++)
+                levels[i] = i == 0 ? 1 : i < 4 ? i * 5 :
+                    20 + (int)Math.Round((i - 3) * 16.0 / (levels.Length - 4)) * 5;
+            return levels;
         }
 
         internal static void Write(MonsterDefinition monster, string[] progression, int[] levels = null)

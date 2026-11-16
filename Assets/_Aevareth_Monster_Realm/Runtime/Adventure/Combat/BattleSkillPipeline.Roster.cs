@@ -77,6 +77,13 @@ namespace Aevareth.Adventure
             "psychic-prism-mind-ward",
             "air-vortex-snare",
             "grass-leafsplit-volley",
+            "air-eagle-eye",
+            "electric-static-interference",
+            "fire-kiln-heart",
+            "ice-permafrost-seal",
+            "water-restoring-current",
+            "dark-hollow-curse",
+            "psychic-lucid-focus",
         };
     }
 }

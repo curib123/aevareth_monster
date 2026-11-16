@@ -1,0 +1,18 @@
+{
+  "skill": "Kiln Heart",
+  "source_prototype": "proto-fire-kiln-heart",
+  "production_id": "fire-kiln-heart",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Banked embers breathe\": energy gathering around an open centre for the caster.",
+    "Row 2 frames 4-7 \"Kiln core ignites\": the activation forming around the caster.",
+    "Row 3 frames 8-11 \"Heart pulses on hit\": a compact looping indicator that sits above the caster (four loop frames).",
+    "Row 4 frames 12-15 \"Ash cools\": the indicator reacting to a hit, then fading out."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, BUFF Fire skill KILN HEART. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: ember orange, crimson cores, golden sparks and soot; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~1.8 s). Anticipation: the caster stays anchored and exhales a coal-red breath. Activation: banked embers gather at its chest, compress into a small kiln core and flare with a warm ring. Persist: the core pulses once on each qualifying outgoing attack, shedding a few sparks without covering the monster. Signature: a contained furnace-heart that breathes rather than explodes. Finish: the core cools from gold to red and crumbles into ash. Row 1 frames 0-3 \"Banked embers breathe\": energy gathering around an open centre for the caster. Row 2 frames 4-7 \"Kiln core ignites\": the activation forming around the caster. Row 3 frames 8-11 \"Heart pulses on hit\": a compact looping indicator that sits above the caster (four loop frames). Row 4 frames 12-15 \"Ash cools\": the indicator reacting to a hit, then fading out. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, KILN HEART, a Fire Buff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in ember orange, crimson cores, golden sparks and soot. Centre motif: the skill's signature, \"Heart pulses on hit\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py fire-kiln-heart",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/KilnHeart/kiln-heart-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-kiln-heart.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_fire-kiln-heart-small.png"
+}

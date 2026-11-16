@@ -26,7 +26,8 @@ MonoBehaviour:
   - air-skyspiral-cyclone
   - air-zephyr-shell
   - air-gale-talon-volley
-  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  - air-eagle-eye
+  SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
   Front: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   Back: {fileID: -204359854808501785, guid: cae74bf8eb2c5a6459d990eed97de272, type: 3}
   EvolutionFront:

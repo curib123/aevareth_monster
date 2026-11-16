@@ -1,0 +1,18 @@
+{
+  "skill": "Permafrost Seal",
+  "source_prototype": "proto-ice-permafrost-seal",
+  "production_id": "ice-permafrost-seal",
+  "generation": "Pending: supply atlas-source.png (4x4 transparent) and rune-source.png (1024 round rune) generated from these prompts.",
+  "frame_contract": [
+    "Row 1 frames 0-3 \"Frost seal etches\": caster-side gathering around an open centre.",
+    "Row 2 frames 4-7 \"Cracked plate forms\": the effect manifesting over a target, open centre for the target.",
+    "Row 3 frames 8-11 \"Seal fractures on hit\": a compact looping indicator that sits above the target (four loop frames).",
+    "Row 4 frames 12-15 \"Ice melts\": the indicator reacting to a hit, then dispersing."
+  ],
+  "atlas_prompt": "Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, DEBUFF Ice skill PERMAFROST SEAL. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, palette: glacier blue, white frost, cyan facets and deep navy outlines; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, character, face, scenery or ground. Choreography: Sequence (~1.8 s). Anticipation: the caster remains grounded as a thin frost thread sketches a circle in the air. Manifest: the thread reaches the target and crystallizes into a cracked ice plate just above its shoulders. Persist: the plate stays offset from the target's body, with three visible fracture lines that deepen on incoming hits while Sunder lasts. Signature: a precise seal that weakens by cracking instead of covering the monster. Finish: the plate breaks into angular shards that melt before reaching the floor. Row 1 frames 0-3 \"Frost seal etches\": caster-side gathering around an open centre. Row 2 frames 4-7 \"Cracked plate forms\": the effect manifesting over a target, open centre for the target. Row 3 frames 8-11 \"Seal fractures on hit\": a compact looping indicator that sits above the target (four loop frames). Row 4 frames 12-15 \"Ice melts\": the indicator reacting to a hit, then dispersing. Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.",
+  "rune_prompt": "Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, PERMAFROST SEAL, a Ice Debuff skill. Square PNG with genuine transparent alpha outside one round disk, circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in glacier blue, white frost, cyan facets and deep navy outlines. Centre motif: the skill's signature, \"Seal fractures on hit\", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.",
+  "preparation": "python tools/artwork/pipeline-skill.py ice-permafrost-seal",
+  "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/PermafrostSeal/permafrost-seal-atlas.png",
+  "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-permafrost-seal.png",
+  "small_icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_ice-permafrost-seal-small.png"
+}

@@ -25,7 +25,8 @@ MonoBehaviour:
   - dark-umbral-veil
   - ice-whiteout-basin
   - ice-frostbite-fang
-  SkillUnlockLevels: 01000000050000000a0000000f0000002d0000004b00000064000000
+  - ice-permafrost-seal
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
   Front: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   Back: {fileID: -2690792559708188323, guid: e1db6941fa4ab5b4daa4cfc71da7e906, type: 3}
   EvolutionFront:
