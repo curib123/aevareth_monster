@@ -112,12 +112,40 @@ and its metadata matches Git history byte-for-byte.
 
 ## Validation
 
-The saved November 16 native results report 300/300 EditMode checks passed
+The initial November 16 native results reported 300/300 EditMode checks passed
 (`final-edit-2.xml`) and 51/60 PlayMode checks passed (`final-play-1.xml`).
-The deferred-support cast/persistence test and production rune resource test
-passed. Nine PlayMode failures remain, including three authored cinematic
-checks; this is not a clean PlayMode acceptance run. These are existing local
-run receipts inspected when committing, not a fresh rerun or device validation.
+The follow-up PlayMode run passes 141/141 (`fix-play-2.xml`). This covers the
+same suites, with the production audio loop separated into 82 independent
+skill cases so the expanded catalog does not exceed one test's timeout.
+
+The nine original failures were resolved as follows:
+
+| Failing check | Cause and correction |
+| --- | --- |
+| Authored attack opponent world pose | Shared camera windup moved the waiting opponent; shared framing now waits for attack contact. |
+| Authored buff/shield opponent pose | Old learnset indices selected the wrong role; fixtures now select explicit skill IDs, and support casts keep shared framing still. |
+| First-cast cue preload | The unrelated Ember Shot clip was removed; use an existing Emberfist Flurry clip to verify selective loading. |
+| Critical directional recoil | Additive shake exceeded the bound; rebalance fallback recoil so critical reactions remain stronger in both directions within the existing limit. |
+| Direct strike reaches defender | A reordered learnset selected a debuff; use the explicit Lightning Dash fixture. |
+| Direct strike silhouette separation | The same stale fixture never approached; exercise the actual direct skill. |
+| Authored visible bounds and existing overlap | A forced minimum dash ignored silhouette clearance; reserve clearance instead of pushing touching monsters farther together. |
+| Direct strike depth and recovery | Replace the stale learnset index with the explicit direct-skill fixture. |
+| Production cue timing and audible tails | Zero-power debuffs do not duck music; assert that behavior, test completed presentations only, and run each skill independently. |
+
+Deferred-support cast/persistence and production rune resource checks also pass.
+These are native batch results, not device or visual camera-preview evidence.
+
+The broader follow-up EditMode probe (`fix-edit.xml`) also exposed four
+additional `ReferenceBattleHudTests` failures outside these cinematic fixes:
+`BuffDebuffShieldTextHasDedicatedHudPositionAboveRetreatAndSwitch`,
+`EveryKnownSkillResolvesItsCanonicalSharedRune`,
+`OnlyDamagingSkillsShowMatchupIconsAndAllUseTheSkillElement`, and
+`ReadyBattleCardsMatchMonsterViewWithEffectivenessAtRight`. They remain open.
+Five saved-camera-rig cases were inconclusive because their optional authored
+rigs are absent; no structural authoring was run to change those assets.
+After correcting the stale eight-skill assertion to the six retained IDs,
+the focused camera/strike EditMode rerun (`fix-edit-2.xml`) reports seven
+passes, zero failures and the same five inconclusive saved-rig cases.
 Raw XML and logs live locally in `Logs/ElementalArsenal/`. Batch runs use fresh
 `AEVARETH_TEST_SESSION` values, which scope test documents and preferences away
 from real player saves.
