@@ -201,6 +201,8 @@ def cs_definition(record):
             r['finisherThreshold'], r['finisherBonus'], r['applies'], r['conditionTurns'], r['exploits'], r['exploitBonus'],
             cs_bool(r['consumes']), cs_bool(r['consumesPoison']), r['selfHeal'], cs_bool(r['cleanseSelf']), r['reflect'], r['disrupt'],
             '' if r.get('delivery', 'Standard') in ('', 'Standard') else ', delivery: SkillDelivery.' + r['delivery']))
+    if r.get('conditionHits', 0):
+        named[-1] = named[-1][:-1] + ', conditionHits: ' + str(r['conditionHits']) + ')'
     return '            Entry("{}", new BattleSkill({}, {})),'.format(r['id'], ', '.join(args), ', '.join(named))
 
 

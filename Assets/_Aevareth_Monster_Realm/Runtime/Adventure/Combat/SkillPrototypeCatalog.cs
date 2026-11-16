@@ -14,7 +14,7 @@ namespace Aevareth.Adventure
         public int wave, power, uses, unlockLevel, minimumOffence, statusTurns;
         public int supportOffencePercent, supportDefencePercent, supportCriticalPoints, shieldHpPercent;
         public int applicationChancePercent = 100;
-        public int hits = 1, pierce, shieldPierce, lifesteal, critBonus, finisherThreshold, finisherBonus, conditionTurns, exploitBonus, selfHeal, reflect, disrupt;
+        public int hits = 1, pierce, shieldPierce, lifesteal, critBonus, finisherThreshold, finisherBonus, conditionTurns, conditionHits, exploitBonus, selfHeal, reflect, disrupt;
         public bool breakShield, consumes, consumesPoison, cleanseSelf;
         public string combos, counterplay, animation, camera, sfx, placeholder;
     }
@@ -98,7 +98,7 @@ namespace Aevareth.Adventure
             {
                 var effects = anyEffect ? new SkillEffects(r.hits, r.pierce, r.breakShield, r.shieldPierce, r.lifesteal, r.critBonus,
                     r.finisherThreshold, r.finisherBonus, applies, r.conditionTurns, exploits, r.exploitBonus, r.consumes, r.consumesPoison,
-                    r.selfHeal, r.cleanseSelf, r.reflect, r.disrupt, delivery) : null;
+                    r.selfHeal, r.cleanseSelf, r.reflect, r.disrupt, delivery, conditionHits:r.conditionHits) : null;
                 return new BattleSkill(r.id, r.name, element, 0, r.power, kind, status, r.statusTurns, r.unlockLevel, behavior,
                     r.minimumOffence, maxUses: r.uses, effects: effects,
                     supportOffencePercent:r.supportOffencePercent, supportDefencePercent:r.supportDefencePercent,

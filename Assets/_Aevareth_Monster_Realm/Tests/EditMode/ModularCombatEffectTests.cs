@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
 
         private BattleState Lab(BattleSkill[] player, params BattleSkill[] enemy) =>
             BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 11, 20, 20, player,
-                enemy.Length > 0 ? enemy : new[] { Production("grass-grove-focus") });
+                enemy.Length > 0 ? enemy : new[] { Production("grass-grovebark-bulwark") });
 
         private static int Use(BattleState battle, int slot)
         {
@@ -68,7 +68,8 @@ namespace Aevareth.Tests.EditMode
         [Test] public void OnlyTheFinishedVenomRuptureUsesProductionModularEffects()
         {
             var promoted = BattleSkillPipeline.Promoted.Where(id => BattleSkills.Find(id).Effects != null);
-            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.EqualTo(new[] { "poison-venom-rupture" }.Concat(promoted)),
+            var deferred=BattleSkills.All.Where(s=>s.Readiness==SkillReadiness.ReadyForVisualProduction&&s.Effects!=null).Select(s=>s.Id);
+            Assert.That(BattleSkills.All.Where(skill => skill.Effects != null).Select(skill => skill.Id), Is.EqualTo(new[] { "poison-venom-rupture" }.Concat(promoted).Concat(deferred)),
                 "Unpromoted prototypes remain isolated; every existing production skill retains its standard path.");
         }
 
@@ -84,13 +85,13 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void WaterSoakedAmplifiesElectricAndTidecallArcConsumesIt()
         {
-            var combo = Lab(new[] { P("Brine Veil"), P("Tidecall Arc") });
+            var combo = Lab(new[] { P("Waterlogged Drag"), P("Tidecall Arc") });
             Use(combo, 0);
             Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
             int amplified = Use(combo, 1);
             Assert.That(combo.LastPlayerCombo, Is.True);
             Assert.That(combo.EnemyCondition, Is.EqualTo(ElementalCondition.None), "The combo consumes Soaked.");
-            int plain = Use(Lab(new[] { P("Brine Veil"), P("Tidecall Arc") }), 1);
+            int plain = Use(Lab(new[] { P("Waterlogged Drag"), P("Tidecall Arc") }), 1);
             Assert.That(amplified, Is.InRange(plain * 1.55, plain * 2.0), "Soaked (+30%) and the exploit (+35%) stack once; bonuses scale offence before defence.");
         }
 
@@ -183,7 +184,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void AReflectingShieldReturnsPartOfAbsorbedDamageOnce()
         {
-            var battle = Lab(new[] { P("Monolith Ward") }, Production("grass-leaf-dart"));
+            var battle = Lab(new[] { P("Thornshell Ward") }, Production("grass-leaf-dart"));
             Use(battle, 0);
             Assert.That(battle.LastEnemyShieldAbsorbed, Is.GreaterThan(0));
             Assert.That(battle.LastEnemyReflected, Is.EqualTo(Math.Max(1, battle.LastEnemyShieldAbsorbed * 25 / 100)));

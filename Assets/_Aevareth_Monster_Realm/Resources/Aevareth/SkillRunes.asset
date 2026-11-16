@@ -15,7 +15,6 @@ MonoBehaviour:
   _ids:
   - grass-leaf-dart
   - electric-lightning-dash
-  - grass-grove-focus
   - grass-root-aegis
   - grass-thornbind
   - grass-seed-lance
@@ -71,7 +70,6 @@ MonoBehaviour:
   - poison-venomthorn-spray
   - psychic-echo-palm-series
   - grass-grovebark-bulwark
-  - grass-monolith-ward
   - grass-bramblequake-stomp
   - air-zephyr-shell
   - electric-capacitor-hum
@@ -82,7 +80,6 @@ MonoBehaviour:
   - ice-frostbite-fang
   - ice-crystal-poise
   - ice-glacial-bastion
-  - water-brine-veil
   - water-waterlogged-drag
   - water-mirrorpool-shield
   - dark-hexfang-bite
@@ -101,7 +98,6 @@ MonoBehaviour:
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
-  - {fileID: 21300000, guid: cc1a3a6d518a5fb2aa1ae96be1cd67db, type: 3}
   - {fileID: 21300000, guid: 68c87b50bce25c1dbccbe885af1873d4, type: 3}
   - {fileID: 21300000, guid: 08456f8ec4f95fd5ad6672867252eac9, type: 3}
   - {fileID: 21300000, guid: ee40a88ddbcc5002b7003fdf252be04e, type: 3}
@@ -157,7 +153,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 1d5a914cbe3d7854ba8469e78093400d, type: 3}
   - {fileID: 21300000, guid: 9ffe231433e71754fb774e9badc96ccd, type: 3}
   - {fileID: 21300000, guid: 9c39a09fb68e8374ebf6585bf6a05b7b, type: 3}
-  - {fileID: 21300000, guid: a9cfe405a9be8a24094190274aa74c31, type: 3}
   - {fileID: 21300000, guid: b2f9e0ae87a84e545abdf75470424eff, type: 3}
   - {fileID: 21300000, guid: b99149a9359a649419e936ebaebcf4e0, type: 3}
   - {fileID: 21300000, guid: 00d34aa755ce4564d90595c89aca9d15, type: 3}
@@ -168,7 +163,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d005c1c1859ff9341989ea0de71b2d7e, type: 3}
   - {fileID: 21300000, guid: dbdd7c7daa0f17b4e9bdb3c720b83d3e, type: 3}
   - {fileID: 21300000, guid: 11001240a19437d45943867a00a33c2a, type: 3}
-  - {fileID: 21300000, guid: 4ca31b92f848a23459b3c4085f9fd100, type: 3}
   - {fileID: 21300000, guid: d36a74882fdb3c248b7155b756c0bef3, type: 3}
   - {fileID: 21300000, guid: 3e3ee0a6fe1a97448a7b00605ad81030, type: 3}
   - {fileID: 21300000, guid: 16ac38f1f9f1c2e47a46326a1d973939, type: 3}

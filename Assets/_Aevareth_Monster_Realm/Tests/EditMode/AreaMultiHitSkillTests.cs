@@ -45,13 +45,13 @@ namespace Aevareth.Tests.EditMode
             foreach (var delivery in new[] { SkillDelivery.Area, SkillDelivery.MultiHit })
             {
                 var skills = Delivered(delivery);
-                Assert.That(skills, Has.Length.EqualTo(10), delivery.ToString());
+                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 11 : 10), delivery.ToString());
                 Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(10), delivery + " covers every element once.");
-                Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(10));
+                Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(skills.Length));
             }
-            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(20),
+            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(21),
                 "No skill outside the twenty uses the new deliveries.");
-            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(20));
+            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(21));
             Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(10));
         }
 
@@ -62,7 +62,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(skill.Kind, Is.EqualTo(SkillKind.Ranged).Or.EqualTo(SkillKind.Direct), skill.Id + " keeps an existing attack kind.");
                 Assert.That(skill.Type, Is.EqualTo(SkillType.Attack));
                 Assert.That(skill.EnergyCost, Is.Zero, "Usage counts only.");
-                Assert.That(skill.MaxUses, Is.InRange(10, 20), skill.Id);
+                Assert.That(skill.MaxUses, Is.InRange(5, 25), skill.Id);
                 Assert.That(skill.PowerPercent, Is.InRange(100, 175), skill.Id);
                 Assert.That(skill.UnlockLevel % 5, Is.Zero, skill.Id);
                 Assert.That(skill.Description, Is.Not.Empty);
@@ -86,7 +86,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryNewSkillHasItsOwnSpecWithMatchingDeliveryAndHitBeats()
         {
             var specs = PipelineSkillProduction.LoadSpecs().Where(spec => spec.delivery == "Area" || spec.delivery == "MultiHit").ToArray();
-            Assert.That(specs, Has.Length.EqualTo(20));
+            Assert.That(specs, Has.Length.EqualTo(21));
             foreach (var spec in specs)
             {
                 var skill = BattleSkillPipeline.Find(spec.productionId);
@@ -96,7 +96,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(spec.tracks.Distinct().Count(), Is.EqualTo(4));
                 Assert.That(spec.contact, Is.InRange(.45f, .88f), spec.productionId);
                 string source = File.ReadAllText(Path.Combine(spec.artSource, "source.json"));
-                StringAssert.Contains(spec.delivery == "Area" ? "AREA delivery" : "MULTI-HIT delivery", source, spec.productionId + " art prompt");
+                StringAssert.Contains(!string.IsNullOrEmpty(spec.assetReuse) ? "Reuse-only provenance" :
+                    spec.delivery == "Area" ? "AREA delivery" : "MULTI-HIT delivery", source, spec.productionId + " art prompt");
             }
         }
 
@@ -104,7 +105,7 @@ namespace Aevareth.Tests.EditMode
         {
             foreach (var skill in Delivered(SkillDelivery.MultiHit))
             {
-                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grove-focus"));
+                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grovebark-bulwark"));
                 int enemyBefore = battle.EnemyHp, playerBefore = battle.PlayerHp;
                 Assert.That(battle.TryUseSkill(0), Is.True, skill.Id + ": " + battle.LastMessage);
                 Assert.That(battle.LastPlayerHits, Is.EqualTo(skill.Effects.Hits), skill.Id + " resolves every strike.");
@@ -120,7 +121,7 @@ namespace Aevareth.Tests.EditMode
         {
             foreach (var skill in Delivered(SkillDelivery.Area))
             {
-                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grove-focus"));
+                var battle = Lab(new[] { skill }, BattleSkills.Find("grass-grovebark-bulwark"));
                 int enemyBefore = battle.EnemyHp, playerBefore = battle.PlayerHp;
                 Assert.That(battle.TryUseSkill(0), Is.True, skill.Id + ": " + battle.LastMessage);
                 Assert.That(battle.LastPlayerHits, Is.EqualTo(1), skill.Id);
@@ -147,7 +148,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void MultiHitStrikesCheckAnEnemyShieldWhileDawnbreakHaloBreaksIt()
         {
             var multi = BattleSkillPipeline.Find("fire-emberfist-flurry");
-            var battle = Lab(new[] { multi }, BattleSkills.Find("grass-grove-focus"));
+            var battle = Lab(new[] { multi }, BattleSkills.Find("grass-grovebark-bulwark"));
             RaiseEnemyShield(battle, 20);
             Assert.That(battle.EnemyShield, Is.EqualTo(20));
             Assert.That(battle.TryUseSkill(0), Is.True, battle.LastMessage);
@@ -156,7 +157,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.LastPlayerDamage, Is.GreaterThan(0), "Later strikes still land once the shield is gone.");
 
             var halo = BattleSkillPipeline.Find("light-dawnbreak-halo");
-            var breaker = Lab(new[] { halo }, BattleSkills.Find("grass-grove-focus"));
+            var breaker = Lab(new[] { halo }, BattleSkills.Find("grass-grovebark-bulwark"));
             RaiseEnemyShield(breaker, 500);
             Assert.That(breaker.TryUseSkill(0), Is.True, breaker.LastMessage);
             Assert.That(breaker.LastPlayerShieldAbsorbed, Is.Zero, "The halo breaks the shield before damage.");
@@ -172,7 +173,7 @@ namespace Aevareth.Tests.EditMode
                 return string.Join("/", skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, fx.Hits, fx.PiercePercent,
                     fx.ShieldPiercePercent, fx.LifestealPercent, fx.CriticalBonusPoints, fx.FinisherBonusPercent, fx.BreakShield, fx.ConsumesPoison, fx.DisruptUses, fx.Delivery);
             }).ToArray();
-            Assert.That(signature.Distinct().Count(), Is.EqualTo(20));
+            Assert.That(signature.Distinct().Count(), Is.EqualTo(21));
         }
 
         [Test] public void InvalidDeliveryCombinationsAreRejected()

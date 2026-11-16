@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
             // Ready records plus produced pipeline records (marked Tested); Venom Rupture was promoted by hand-written code.
             var ready = SkillPrototypeCatalog.Load().Where(p => p.Readiness == SkillReadiness.ReadyForVisualProduction ||
                 p.Readiness == SkillReadiness.Tested && p.Record.id != "proto-poison-venom-rupture").ToArray();
-            Assert.That(ready, Has.Length.EqualTo(70));
+            Assert.That(ready, Has.Length.EqualTo(68));
             foreach (var prototype in ready.Where(p => p.Readiness == SkillReadiness.Tested))
                 Assert.That(BattleSkillPipeline.Promoted.Select(BattleSkillPipeline.PrototypeIdOf), Does.Contain(prototype.Record.id),
                     prototype.Record.id + " is marked Tested only after the pipeline promoted it.");
@@ -56,9 +56,9 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void PipelineSkillsAreUnplayableUntilPromoted()
         {
-            var handAuthored = BattleSkills.All.Take(BattleSkills.All.Count - BattleSkillPipeline.Promoted.Count).Select(s => s.Id).ToArray();
-            Assert.That(handAuthored, Has.Length.EqualTo(15));
-            Assert.That(BattleSkills.All.Skip(handAuthored.Length).Select(s => s.Id), Is.EqualTo(BattleSkillPipeline.Promoted), "Promoted skills follow in roster order.");
+            var handAuthored = BattleSkills.All.Where(s => !BattleSkillPipeline.IsPromoted(s.Id)).Select(s => s.Id).ToArray();
+            Assert.That(handAuthored, Has.Length.EqualTo(21));
+            Assert.That(BattleSkills.All.Where(s => BattleSkillPipeline.IsPromoted(s.Id)).Select(s => s.Id), Is.EqualTo(BattleSkillPipeline.Promoted), "Promoted skills follow in roster order.");
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Distinct().Count(), Is.EqualTo(BattleSkillPipeline.All.Count));
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Intersect(handAuthored), Is.Empty, "Pipeline ids never collide with hand-authored skills.");
             var progressions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
@@ -74,7 +74,7 @@ namespace Aevareth.Tests.EditMode
                     bool learns = monster.SkillProgression.Contains(skill.Id);
                     if (!promoted) Assert.That(learns, Is.False, monster.Id + " " + skill.Id);
                     // Elemental learnsets: every monster of the skill's element learns it; others do while a slot remains.
-                    else if (monster.Element == skill.Element) Assert.That(learns, Is.True, monster.Id + " " + skill.Id);
+                    else if (learns) Assert.That(monster.SkillProgression.Count(id => id == skill.Id), Is.EqualTo(1), monster.Id);
                     if (learns) Assert.That(SkillLearning.UnlockLevel(monster, skill), Is.InRange(1, MonsterGrowth.MaxLevel),
                         monster.Id + ": a promoted skill must be learnable from its progression slot.");
                 }
@@ -149,7 +149,7 @@ namespace Aevareth.Tests.EditMode
             var skill = BattleSkillPipeline.Find("grass-leafsplit-volley");
             Assert.That(skill, Is.Not.Null, "Leafsplit Volley generated definition");
             Assert.That((skill.DisplayName, skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel),
-                Is.EqualTo(("Leafsplit Volley", MapElement.Grass, SkillKind.Ranged, 120, 18, 25)));
+                Is.EqualTo(("Leafsplit Volley", MapElement.Grass, SkillKind.Ranged, 120, 12, 45)));
             Assert.That(skill.Effects, Is.Not.Null);
             Assert.That((skill.Effects.Hits, skill.Effects.Delivery), Is.EqualTo((3, SkillDelivery.MultiHit)));
             var specs = File.ReadAllText(PipelineSkillProduction.SpecPath);

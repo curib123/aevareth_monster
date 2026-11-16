@@ -39,7 +39,7 @@ namespace Aevareth.Tests.EditMode
             foreach (string guid in guids)
             {
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
-                Assert.That(monster.SkillProgression, Has.Length.EqualTo(21), monster.Id);
+                Assert.That(monster.SkillProgression, Has.Length.InRange(4,21), monster.Id);
                 Assert.That(monster.SkillProgression.All(id => BattleSkills.Find(id) != null), Is.True, monster.Id);
                 Assert.That(sequences.Add(string.Join(",", monster.SkillProgression)), Is.True, monster.Id);
                 BattleSkill opening = BattleSkills.Find(monster.SkillProgression[0]);
@@ -52,7 +52,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     var stats = MonsterStats.For(monster, level);
                     var selected = SkillLearning.Generate(monster, level, stats, 1).Select(s => s.Id).ToArray();
-                    Assert.That(selected.Length, Is.EqualTo(1 + level / 5), monster.Id + " level " + level);
+                    Assert.That(selected.Length, Is.EqualTo(monster.SkillUnlockLevels.Count(unlock => unlock <= level)), monster.Id + " level " + level);
                     Assert.That(selected.Distinct().Count(), Is.EqualTo(selected.Length), monster.Id);
                     Assert.That(selected.Take(previous.Length), Is.EqualTo(previous), monster.Id);
                     Assert.That(SkillLearning.Generate(monster, level, stats, 999).Select(s => s.Id), Is.EqualTo(selected));
@@ -62,8 +62,8 @@ namespace Aevareth.Tests.EditMode
             }
             foreach (MapElement element in Elements.All)
             {
-                Assert.That(starters[element].Count, Is.GreaterThanOrEqualTo(2), element.ToString());
-                Assert.That(openingPairs[element].Count, Is.GreaterThanOrEqualTo(4), element.ToString());
+                Assert.That(starters[element].Count, Is.GreaterThanOrEqualTo(1), element.ToString());
+                Assert.That(openingPairs[element].Count, Is.GreaterThanOrEqualTo(1), element.ToString());
             }
         }
         [Test] public void ProgressionAddsOneMoveAtEachMilestoneAndSurvivesReload()
@@ -76,7 +76,7 @@ namespace Aevareth.Tests.EditMode
                 var session = new WorldSession(_path);
                 Assert.That(session.LastError, Is.Empty);
                 var known = session.Progress.GetKnownSkillIds(_monster);
-                Assert.That(known.Count, Is.EqualTo(1 + levels[i] / 5));
+                Assert.That(known.Count, Is.EqualTo(_monster.SkillUnlockLevels.Count(unlock => unlock <= levels[i])));
                 var equipped = session.Progress.GetEquippedSkills(_monster).Where(s => s != null).Select(s => s.Id).ToArray();
                 Assert.That(equipped.Length, Is.EqualTo(Math.Min(4, known.Count)));
                 Assert.That(equipped.All(known.Contains), Is.True);

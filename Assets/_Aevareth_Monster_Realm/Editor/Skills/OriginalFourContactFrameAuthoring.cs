@@ -21,21 +21,21 @@ namespace Aevareth.Editor
         public static readonly string[] SkillIds =
         {
             LeafDartAuthoring.Id,PressureNeedleAuthoring.Id,
-            GroveFocusAuthoring.Id,SeedLanceAuthoring.Id
+            SeedLanceAuthoring.Id
         };
         private static readonly string[] Sheets =
         {
             LeafDartAuthoring.Sheet,PressureNeedleAuthoring.Sheet,
-            GroveFocusAuthoring.Sheet,SeedLanceAuthoring.Sheet
+            SeedLanceAuthoring.Sheet
         };
         private static readonly string[] Prefixes =
         {
-            "leaf-dart","pressure","grove","seed-lance"
+            "leaf-dart","pressure","seed-lance"
         };
         private static readonly Vector2[] Sizes =
         {
             new Vector2(335,325),new Vector2(410,405),
-            new Vector2(190,195),new Vector2(415,410)
+            new Vector2(415,410)
         };
 
         [MenuItem("Tools/Aevareth/Skills/Repair Original Four Contact Animations")]
@@ -114,12 +114,6 @@ namespace Aevareth.Editor
                             track.Suppressed=true;
                             if(track.Image!=null)track.Image.enabled=false;
                         }
-                    // Grove Focus is a self-buff. Its original late pollen emitter
-                    // incorrectly aimed at the opponent; keep it on the caster.
-                    if(SkillIds[i]==GroveFocusAuthoring.Id)
-                        foreach(var particles in score.Particles)
-                            if(particles.Anchor==SkillAuthoredSequence.Anchor.Target)
-                                particles.Anchor=SkillAuthoredSequence.Anchor.Caster;
                     owner.ConfigureImpactFrames(overlay,null,
                         all.Skip(8).Take(8).ToArray(),Sizes[i]);
                     score.ResetEffect();

@@ -129,8 +129,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 3ea31e8621f85753a010caa3b1fe6522, type: 3}
   - Id: readability_gradient
     Sprite: {fileID: 21300000, guid: 9d8ae14324d0516baeb552da47a20dc6, type: 3}
-  - Id: rune_grass-grove-focus
-    Sprite: {fileID: 21300000, guid: cc1a3a6d518a5fb2aa1ae96be1cd67db, type: 3}
   - Id: rune_grass-leaf-dart
     Sprite: {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - Id: rune_grass-root-aegis
@@ -305,8 +303,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 9ffe231433e71754fb774e9badc96ccd, type: 3}
   - Id: rune_grass-grovebark-bulwark
     Sprite: {fileID: 21300000, guid: 9c39a09fb68e8374ebf6585bf6a05b7b, type: 3}
-  - Id: rune_grass-monolith-ward
-    Sprite: {fileID: 21300000, guid: a9cfe405a9be8a24094190274aa74c31, type: 3}
   - Id: rune_grass-bramblequake-stomp
     Sprite: {fileID: 21300000, guid: b2f9e0ae87a84e545abdf75470424eff, type: 3}
   - Id: rune_air-zephyr-shell
@@ -327,8 +323,6 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: dbdd7c7daa0f17b4e9bdb3c720b83d3e, type: 3}
   - Id: rune_ice-glacial-bastion
     Sprite: {fileID: 21300000, guid: 11001240a19437d45943867a00a33c2a, type: 3}
-  - Id: rune_water-brine-veil
-    Sprite: {fileID: 21300000, guid: 4ca31b92f848a23459b3c4085f9fd100, type: 3}
   - Id: rune_water-waterlogged-drag
     Sprite: {fileID: 21300000, guid: d36a74882fdb3c248b7155b756c0bef3, type: 3}
   - Id: rune_water-mirrorpool-shield

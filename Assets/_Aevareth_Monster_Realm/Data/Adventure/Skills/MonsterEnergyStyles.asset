@@ -13,22 +13,6 @@ MonoBehaviour:
   m_Name: MonsterEnergyStyles
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.MonsterEnergyCatalog
   Styles:
-  - Id: grass-grove-focus
-    Pattern: 0
-    Primary: {r: 0.3, g: 0.95, b: 0.48, a: 1}
-    Secondary: {r: 1, g: 0.93, b: 0.45, a: 1}
-    Buildup: 0.28
-    Hold: 0.32
-    Fade: 0.38
-    Rim: 0.85
-    Aura: 0.7
-    Speed: 0.9
-    Phase: 0
-    ActivationParticles: 10
-    AmbientRate: 4
-    ParticleRise: 0.3
-    ParticleStretch: {x: 1, y: 1}
-    ParticleMaterial: {fileID: 2100000, guid: 506ef985a61a26d44a7b2a03f377937d, type: 2}
   - Id: grass-thornbind
     Pattern: 1
     Primary: {r: 0.64, g: 0.34, b: 0.83, a: 1}

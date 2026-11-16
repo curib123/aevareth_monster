@@ -100,7 +100,8 @@ namespace Aevareth.Editor
         {
             var catalog = AssetDatabase.LoadAssetAtPath<BattleSkillPresentationCatalog>(ElementalSkillAssetBuilder.CatalogPath) ??
                 throw new InvalidOperationException("Missing the skill presentation catalog.");
-            var prefabs = BattleSkills.All.Select(s => added.TryGetValue(s.Id, out var entry) ? entry.presentation : catalog.Find(s.Id)).ToArray();
+            var prefabs = BattleSkills.All.Where(s => s.Readiness != SkillReadiness.ReadyForVisualProduction)
+                .Select(s => added.TryGetValue(s.Id, out var entry) ? entry.presentation : catalog.Find(s.Id)).ToArray();
             if (prefabs.Any(p => p == null)) throw new InvalidOperationException("A catalogued skill is missing its presentation.");
             catalog.Configure(prefabs);
             EditorUtility.SetDirty(catalog);

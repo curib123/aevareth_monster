@@ -1428,7 +1428,7 @@
     "status-exit"
    ],
    "persistent": true,
-   "conditionIndicator": false,
+   "conditionIndicator": true,
    "accent": [
     0.22,
     0.66,

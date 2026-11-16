@@ -52,7 +52,7 @@ namespace Aevareth.Tests.EditMode
                 var move = BattleSkills.ForElement(attacker)[0];
                 var battle = new BattleState(player, target, false, 0, 1, 1, null,
                     new MonsterStats(1000, 32, 0, 0f), new[] { move });
-                int damage = (35 * expected + 50) / 100;
+                int damage = ExpectedDamage(move, expected);
                 Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(damage));
                 Assert.That(battle.TryUseSkill(0), Is.True);
                 Assert.That(battle.LastPlayerDamage, Is.EqualTo(damage));
@@ -71,10 +71,10 @@ namespace Aevareth.Tests.EditMode
                 var move = BattleSkills.ForElement(MapElement.Fire)[0];
                 var battle = new BattleState(player, target, false, 0, 1, 1, null,
                     new MonsterStats(1000, 32, 0, 0f), new[] { move });
-                // Base 32 * 125% - 10 * 50% = 35; fire vs water = 150%.
-                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(53));
+                // Cinder Brand: round(32 * 90%) - 10 * 50% = 24; Fire vs Water = 150%.
+                Assert.That(battle.PreviewSkillDamage(0), Is.EqualTo(36));
                 Assert.That(battle.TryUseSkill(0), Is.True);
-                Assert.That(battle.LastPlayerDamage, Is.EqualTo(53));
+                Assert.That(battle.LastPlayerDamage, Is.EqualTo(36));
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(target); }
         }
@@ -98,12 +98,12 @@ namespace Aevareth.Tests.EditMode
                 var loaded = JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(saved));
                 Assert.That(loaded.rules.strongPercent, Is.EqualTo(125), "The legacy value remains readable in saved data.");
                 var resumed = (BattleState)restore.Invoke(null, new object[] { loaded, player, target, stats });
-                Assert.That(resumed.PreviewSkillDamage(0), Is.EqualTo(53), "Current v1 rules apply after resuming.");
+                Assert.That(resumed.PreviewSkillDamage(0), Is.EqualTo(36), "Current elemental rules apply after resuming.");
                 Assert.That(resumed.TryUseSkill(0), Is.True);
                 Assert.That(resumed.LastPlayerCritical, Is.True);
                 Assert.That(resumed.LastPlayerShieldAbsorbed, Is.EqualTo(25));
-                Assert.That(resumed.LastPlayerDamage, Is.EqualTo(55), "53 becomes 80 on a critical hit before the shield absorbs 25.");
-                Assert.That(resumed.EnemyHpAfterPlayerAction, Is.EqualTo(945));
+                Assert.That(resumed.LastPlayerDamage, Is.EqualTo(29), "36 becomes 54 on a critical hit before the shield absorbs 25.");
+                Assert.That(resumed.EnemyHpAfterPlayerAction, Is.EqualTo(971));
             }
             finally { Object.DestroyImmediate(player); Object.DestroyImmediate(target); }
         }
@@ -138,6 +138,19 @@ namespace Aevareth.Tests.EditMode
                 var error = Assert.Throws<TargetInvocationException>(() => parse.Invoke(null, new object[] { value }));
                 Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
             }
+        }
+
+        private static int ExpectedDamage(BattleSkill skill, int matchup)
+        {
+            int hits=skill.Effects?.Hits??1, defence=skill.Behavior==SkillBehavior.Piercing?5:10, result=0;
+            defence=defence*(100-(skill.Effects?.PiercePercent??0))/100;
+            for(int hit=0;hit<hits;hit++)
+            {
+                int power=skill.PowerPercent/hits+(hit==0?skill.PowerPercent%hits:0);
+                int neutral=Math.Max(1,(32*power+50)/100-defence*50/(100*hits));
+                result+=(neutral*matchup+50)/100;
+            }
+            return result;
         }
 
         private static MonsterDefinition Monster(MapElement element)

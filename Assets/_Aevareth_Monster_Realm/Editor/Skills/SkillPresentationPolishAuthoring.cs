@@ -15,7 +15,7 @@ namespace Aevareth.Editor
         public const string Label = "aevareth-authored-skill-polish";
         public static readonly string[] SkillIds =
         {
-            "grass-leaf-dart", "electric-lightning-dash", "grass-grove-focus", "grass-root-aegis",
+            "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis",
             "grass-thornbind", "grass-seed-lance", "water-pressure-needle"
         };
 

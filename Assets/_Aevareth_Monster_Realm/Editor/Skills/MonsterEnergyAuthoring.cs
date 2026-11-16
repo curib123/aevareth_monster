@@ -80,7 +80,6 @@ namespace Aevareth.Editor
             if (existing != null) return existing; // Saved palettes and timing belong to the designer.
             var catalog = ScriptableObject.CreateInstance<MonsterEnergyCatalog>();
             var styles = new List<MonsterEnergyCatalog.Style>();
-            styles.Add(Style("grass-grove-focus", MonsterEnergyPattern.Bloom, new Color(.3f, .95f, .48f), new Color(1, .93f, .45f), .28f, .9f, 10, 4));
             styles.Add(Style("grass-thornbind", MonsterEnergyPattern.Thorns, new Color(.64f, .34f, .83f), new Color(.68f, .95f, .24f), .2f, .65f, 8, 3));
             styles.Add(Style("grass-root-aegis", MonsterEnergyPattern.Barrier, new Color(.76f, .59f, .23f), new Color(.53f, 1, .63f), .32f, .6f, 12, 3));
             var items = CommerceCatalog.Load();

@@ -27,8 +27,6 @@ namespace Aevareth.Editor
         /// <summary>Skills not listed keep their authored size.</summary>
         public static readonly IReadOnlyDictionary<string, Scale> Scales = new Dictionary<string, Scale>
         {
-            // The three crowns spread across the screen and floated high above the head: compact, tight to the monster.
-            ["grass-grove-focus"] = new Scale(.8f, .5f),
             ["grass-root-aegis"] = new Scale(1f, .8f),
             // Already a compact overhead mark at the 180 px baseline cap; it stays at its authored size.
             ["grass-thornbind"] = new Scale(1f, 1f),

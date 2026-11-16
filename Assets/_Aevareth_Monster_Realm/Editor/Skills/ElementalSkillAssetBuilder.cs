@@ -54,6 +54,7 @@ namespace Aevareth.Editor
             var prefabs = new List<BattleSkillPresentation>();
             foreach (BattleSkill skill in BattleSkills.All)
             {
+                if (skill.Readiness == SkillReadiness.ReadyForVisualProduction) continue;
                 // Preserve existing prefab object identities and artist presentation tuning.
                 var existing=AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(PrefabRoot+"/"+skill.Id+".prefab");
                 if(existing!=null){prefabs.Add(existing);continue;}
@@ -136,6 +137,7 @@ namespace Aevareth.Editor
             int changed = 0;
             foreach (BattleSkill skill in BattleSkills.All)
             {
+                if (skill.Readiness == SkillReadiness.ReadyForVisualProduction) continue;
                 string path = PrefabRoot + "/" + skill.Id + ".prefab";
                 var presentation = AssetDatabase.LoadAssetAtPath<BattleSkillPresentation>(path);
                 if (presentation == null) throw new InvalidOperationException("Missing skill prefab: " + path);
