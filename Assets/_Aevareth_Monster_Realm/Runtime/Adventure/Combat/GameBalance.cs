@@ -32,6 +32,10 @@ namespace Aevareth.Adventure
         public int CatchUpLevelOffset=2;
         [Tooltip("Level the chosen first bond begins its journey at, below its first evolution. Higher saved progress is never lowered.")]
         public int StarterLevel=3;
+        [Header("Opening common opponents")]
+        [Tooltip("Balanced tier-zero Common opponents taper toward full stats over these first levels. Zero disables the allowance.")]
+        [Range(0, 10)] public int OpeningEnemyGraceLevels=5;
+        [Range(0, 10)] public int OpeningEnemyHpPenaltyPerLevel=5, OpeningEnemyOffencePenaltyPerLevel=8, OpeningEnemyDefencePenaltyPerLevel=3;
         public int[] CampaignMinimumLevels={1,12,22,32,42,52,62,72,82,92};
         public int[] CampaignMaximumLevels={12,22,32,42,52,62,72,82,92,99};
         public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
@@ -70,7 +74,10 @@ namespace Aevareth.Adventure
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
             StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&
             Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&Finite(QuestExperienceScale)&&QuestExperienceScale>=0&&QuestExperienceScale<=1&&
-            CatchUpLevelOffset>=-3&&CatchUpLevelOffset<=5&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
+            CatchUpLevelOffset>=-3&&CatchUpLevelOffset<=5&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&
+            OpeningEnemyGraceLevels>=0&&OpeningEnemyGraceLevels<=10&&OpeningEnemyHpPenaltyPerLevel>=0&&OpeningEnemyHpPenaltyPerLevel<=10&&
+            OpeningEnemyOffencePenaltyPerLevel>=0&&OpeningEnemyOffencePenaltyPerLevel<=10&&OpeningEnemyDefencePenaltyPerLevel>=0&&OpeningEnemyDefencePenaltyPerLevel<=10&&
+            RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
             Finite(TrainerExperienceMultiplier)&&TrainerExperienceMultiplier>=1&&TrainerExperienceMultiplier<=5&&Finite(BossExperienceMultiplier)&&BossExperienceMultiplier>=1&&BossExperienceMultiplier<=10&&
             Finite(MinimumExperienceRatio)&&Finite(MaximumExperienceRatio)&&MinimumExperienceRatio>0&&MaximumExperienceRatio>=MinimumExperienceRatio&&MaximumExperienceRatio<=3&&
             Finite(CaptureBase)&&CaptureBase>=0&&CaptureBase<=1&&Finite(CaptureHpBonus)&&CaptureHpBonus>=0&&CaptureHpBonus<=1&&
@@ -120,7 +127,14 @@ namespace Aevareth.Adventure
             float offence=strategy==EnemyStrategy.Aggressive?.55f:strategy==EnemyStrategy.Guardian?.20f:.35f;
             float defence=strategy==EnemyStrategy.Guardian?.45f:.25f;
             int attack=(int)(budget*offence),guard=(int)(budget*defence),critical=budget/10;
-            return MonsterStats.For(monster,level,new StatAllocation{Offence=attack,Defence=guard,Critical=critical,Hp=Math.Max(0,budget-attack-guard-critical)});
+            var stats=MonsterStats.For(monster,level,new StatAllocation{Offence=attack,Defence=guard,Critical=critical,Hp=Math.Max(0,budget-attack-guard-critical)});
+            int grace=monster.Type==MonsterType.Common&&tier==0&&strategy==EnemyStrategy.Balanced?
+                Math.Max(0,OpeningEnemyGraceLevels+1-MonsterGrowth.ClampLevel(level)):0;
+            if(grace==0)return stats;
+            return new MonsterStats(OpeningStat(stats.MaxHp,OpeningEnemyHpPenaltyPerLevel,grace),
+                OpeningStat(stats.Offence,OpeningEnemyOffencePenaltyPerLevel,grace),
+                OpeningStat(stats.Defence,OpeningEnemyDefencePenaltyPerLevel,grace),stats.CriticalChance);
         }
+        private static int OpeningStat(int value,int penalty,int grace)=>(int)Math.Max(value==0?0:1,(long)value*Math.Max(10,100-penalty*grace)/100);
     }
 }

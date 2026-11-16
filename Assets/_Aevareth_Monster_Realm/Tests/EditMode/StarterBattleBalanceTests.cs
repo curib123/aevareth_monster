@@ -31,7 +31,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var skills = SkillLearning.Generate(player, 1, MonsterStats.For(player, 1), SkillLearning.Seed(seed, player.Id));
                 var battle = new BattleState(player, enemy, false, 3, 1, 2, null, null, skills,
-                    null, SkillLearning.Seed(seed, enemy.Id));
+                    null, SkillLearning.Seed(seed, enemy.Id),enemyStats:GameBalance.Current.EnemyStats(enemy,2,EnemyStrategy.Balanced,0));
                 for (int turn = 0; turn < 15 && !battle.IsOver; turn++)
                 {
                     int choice = Enumerable.Range(0, skills.Count).Where(battle.CanUseSkill)
@@ -41,6 +41,26 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(battle.Victory, Is.True, "Seed " + seed + ": " + string.Join(",", skills.Select(s => s.Id)) +
                     "; player " + battle.PlayerHp + ", enemy " + battle.EnemyHp + ", turn " + battle.TurnNumber);
             }
+        }
+
+        [Test] public void OpeningAllowanceTapersAndDoesNotWeakenEliteEncounters()
+        {
+            var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var ordinary=UnityEngine.Object.Instantiate(GameBalance.Current);
+            try
+            {
+                ordinary.OpeningEnemyGraceLevels=0;
+                var early=GameBalance.Current.EnemyStats(monster,2,EnemyStrategy.Balanced,0);
+                var full=ordinary.EnemyStats(monster,2,EnemyStrategy.Balanced,0);
+                Assert.That(early.MaxHp,Is.LessThan(full.MaxHp));Assert.That(early.Offence,Is.LessThan(full.Offence));
+                foreach(var setting in new[]{(6,EnemyStrategy.Balanced,0),(2,EnemyStrategy.Balanced,1),(2,EnemyStrategy.Aggressive,0)})
+                {
+                    var actual=GameBalance.Current.EnemyStats(monster,setting.Item1,setting.Item2,setting.Item3);
+                    var expected=ordinary.EnemyStats(monster,setting.Item1,setting.Item2,setting.Item3);
+                    Assert.That(actual.MaxHp,Is.EqualTo(expected.MaxHp));Assert.That(actual.Offence,Is.EqualTo(expected.Offence));
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(ordinary);}
         }
     }
 }
