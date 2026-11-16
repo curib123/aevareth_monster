@@ -1,0 +1,8 @@
+{
+  "charge": "Purple Void Orb Charge Sprite Sheet (1).png supplied by user; preserved byte-for-byte as charge-source.png",
+  "frames": 24,
+  "layout": "6 columns, 4 rows, left-to-right then top-to-bottom",
+  "processing": "Remove neutral frame annotations, borders and low-alpha matte residue; pad each frame to 320 square; do not repaint",
+  "icon": "Original built-in imagegen output, transparent PNG; retained as rune-source.png",
+  "iconPrompt": "One centered black orb, deep violet core, purple rim, internal lightning and spiraling dark energy; circular antique gold framing matching Dark skill runes; transparent outside, no text or extra orbs"
+}
