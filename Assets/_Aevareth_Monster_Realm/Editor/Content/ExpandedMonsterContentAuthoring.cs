@@ -153,8 +153,7 @@ namespace Aevareth.Editor
             foreach (var family in families)
             {
                 family.Reference = originals[species[(int)family.Element][0]];
-                if (family.Reference.Element != family.Element || family.Reference.SkillProgression == null || family.Reference.SkillProgression.Length != BattleSkills.All.Count ||
-                    family.Reference.SkillProgression.Any(id => BattleSkills.Find(id) == null))
+                if (family.Reference.Element != family.Element || !IsUsableProgression(family.Reference.SkillProgression))
                     throw new InvalidOperationException("The same-element Common tuning reference is incomplete: " + family.Id);
                 for (int stage = 1; stage <= 5; stage++)
                 {
@@ -332,13 +331,11 @@ namespace Aevareth.Editor
             var used = new HashSet<string>(StringComparer.Ordinal);
             foreach (var monster in monsters)
             {
-                if (EditorUtility.IsDirty(monster) || monster.SkillProgression == null ||
-                    monster.SkillProgression.Length != BattleSkills.All.Count ||
-                    monster.SkillProgression.Any(id => BattleSkills.Find(id) == null))
+                if (EditorUtility.IsDirty(monster) || !IsUsableProgression(monster.SkillProgression))
                     throw new InvalidOperationException("The Common monster is dirty or its progression is incomplete: " + monster.Id);
                 string key = string.Join(",", monster.SkillProgression);
-                // All families intentionally share the eight finished prototypes
-                // until element-specific skills have authored art and tests.
+                // Existing Common families own their authored progression templates until
+                // a later explicit authoring pass replaces them with distinct variants.
                 if (!used.Add(key) && BattleSkills.All.Count > 8)
                     throw new InvalidOperationException("Duplicate progression for " + monster.Id);
             }
@@ -347,13 +344,12 @@ namespace Aevareth.Editor
 
         private static string[] CreateUniqueProgression(string[] inherited, HashSet<string> used)
         {
-            if (inherited == null || inherited.Length != BattleSkills.All.Count ||
-                inherited.Any(id => BattleSkills.Find(id) == null))
+            if (!IsUsableProgression(inherited))
                 throw new InvalidOperationException("Cannot derive a progression from incomplete skills.");
-            if (BattleSkills.All.Count == 8)
+            if (inherited.Length < BattleSkills.All.Count)
             {
-                // The authored eight are a shared temporary template, not an
-                // incomplete attempt to generate 21 future monster abilities.
+                // Current families intentionally retain their authored partial learnset. Do not invent
+                // future slots just because the production catalog has grown since those assets were authored.
                 used.Add(string.Join(",", inherited));
                 return (string[])inherited.Clone();
             }
@@ -369,6 +365,13 @@ namespace Aevareth.Editor
                 }
             }
             throw new InvalidOperationException("Could not create a distinct progression without changing the opening skill.");
+        }
+
+        private static bool IsUsableProgression(string[] progression)
+        {
+            return progression != null && progression.Length > 0 &&
+                progression.All(id => BattleSkills.Find(id) != null) &&
+                progression.Distinct(StringComparer.Ordinal).Count() == progression.Length;
         }
 
         private static void Guard()
