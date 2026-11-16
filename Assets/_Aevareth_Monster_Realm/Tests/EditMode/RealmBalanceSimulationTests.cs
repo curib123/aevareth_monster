@@ -93,6 +93,22 @@ namespace Aevareth.Tests.EditMode
             TestContext.WriteLine("FALLING_STAR_LEVEL_REPORT"+System.Environment.NewLine+string.Join(System.Environment.NewLine,lines));
             Assert.That(lines.Count,Is.EqualTo(10));
         }
+        [Test] public void EarnedCatchUpPolicyKeepsLaterGuardiansWithinFiveLevels()
+        {
+            Assert.That(GameBalance.Current.EarnedCatchUpEnabled, Is.True);
+            Assert.That(GameBalance.Current.CatchUpLevelOffset, Is.EqualTo(5));
+            var catalog=RealmAdventureCatalog.Load();
+            var maps=RealmAdventureContent.WorldIds.Select(id=>UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/"+id+".asset")).ToArray();
+            var method=AuditType().GetMethod("CampaignAuditWithCatchUp",BindingFlags.NonPublic|BindingFlags.Static);Assert.That(method,Is.Not.Null);
+            object curve=method.Invoke(null,new object[]{catalog,maps,"earned-catch-up-policy",3,true,true});
+            var worlds=((System.Collections.IEnumerable)curve.GetType().GetField("Worlds").GetValue(curve)).Cast<object>().ToArray();
+            Assert.That(worlds.Length,Is.EqualTo(10));
+            for(int i=1;i<worlds.Length;i++)
+            {
+                var type=worlds[i].GetType();int guardian=(int)type.GetField("GuardianLevel").GetValue(worlds[i]);int active=(int)type.GetField("ActiveBeforeGuardian").GetValue(worlds[i]);
+                Assert.That(active,Is.InRange(guardian-5,guardian),"world "+i+" uses the earned catch-up floor rather than an unbounded story reward.");
+            }
+        }
         [Test] public void CanonicalCampaignAccountsForEveryMandatoryFallingStarFightOnce()
         {
             var catalog=RealmAdventureContent.CreateDefaults();var maps=new List<MapDefinition>();
