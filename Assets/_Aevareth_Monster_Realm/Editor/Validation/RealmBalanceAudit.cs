@@ -247,9 +247,10 @@ namespace Aevareth.Editor
         private static RoleBound Bounds(MonsterDefinition monster,int level)
         {
             int budget=MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1));var basis=MonsterStats.For(monster,level);
-            var offenceBuild=MonsterStats.For(monster,level,new StatAllocation{Offence=budget});var defenceBuild=MonsterStats.For(monster,level,new StatAllocation{Defence=budget});var hpBuild=MonsterStats.For(monster,level,new StatAllocation{Hp=budget});float bound=1+GameBalance.Current.MaximumAllocationBonus+.0001f;
+            var offenceBuild=MonsterStats.For(monster,level,new StatAllocation{Offence=budget});var defenceBuild=MonsterStats.For(monster,level,new StatAllocation{Defence=budget});var hpBuild=MonsterStats.For(monster,level,new StatAllocation{Hp=budget});
             float offence=offenceBuild.Offence/(float)basis.Offence,defence=basis.Defence==0?1:defenceBuild.Defence/(float)basis.Defence,hp=hpBuild.MaxHp/(float)basis.MaxHp;
-            return new RoleBound{Species=monster.Id,Level=level,Budget=budget,OffenceRatio=offence,DefenceRatio=defence,HpRatio=hp,Bounded=offence<=bound&&defence<=bound&&hp<=bound};
+            bool fixedGains=offenceBuild.Offence-basis.Offence==budget&&defenceBuild.Defence-basis.Defence==budget&&hpBuild.MaxHp-basis.MaxHp==budget*5;
+            return new RoleBound{Species=monster.Id,Level=level,Budget=budget,OffenceRatio=offence,DefenceRatio=defence,HpRatio=hp,Bounded=fixedGains};
         }
         private static CaptureRow[] CaptureAudit()
         {
