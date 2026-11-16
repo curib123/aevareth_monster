@@ -15,11 +15,13 @@ namespace Aevareth.Tests.EditMode
         private const string Root="Assets/_Aevareth_Monster_Realm/";
 
         [Test]
-        public void OriginalEightAuthoredSkillIdsAreCoveredWithoutSpriteRegeneration()
+        public void RetainedAuthoredSkillIdsAreCoveredWithoutSpriteRegeneration()
         {
-            Assert.That(SkillExecutionCinemachineAuthoring.SkillIds,Has.Length.EqualTo(8));
+            Assert.That(SkillExecutionCinemachineAuthoring.SkillIds, Is.EquivalentTo(new[] {
+                "grass-leaf-dart", "electric-lightning-dash", "grass-root-aegis",
+                "grass-thornbind", "grass-seed-lance", "water-pressure-needle" }));
             Assert.That(SkillExecutionCinemachineAuthoring.SkillIds.Distinct().Count(),
-                Is.EqualTo(8));
+                Is.EqualTo(6));
             Assert.That(SkillPresentationPolishAuthoring.SkillIds.Except(
                 SkillExecutionCinemachineAuthoring.SkillIds),Is.Empty);
             foreach(string id in SkillExecutionCinemachineAuthoring.SkillIds)
@@ -27,7 +29,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AuthoredCameraBuildsUpThenResolvesOnContactAndReturnsToRest()
+        public void AuthoredCameraWaitsForContactAndReturnsToRest()
         {
             const float release=.35f,contact=.68f,recovery=.84f;
             float first=BattleCinematicPlayer.CinematicCameraWeight(
@@ -43,8 +45,8 @@ namespace Aevareth.Tests.EditMode
             float tail=BattleCinematicPlayer.CinematicCameraWeight(
                 .95f,release,contact,recovery,true,true);
             Assert.That(first,Is.Zero);
-            Assert.That(charge,Is.GreaterThan(first));
-            Assert.That(launch,Is.GreaterThan(charge));
+            Assert.That(charge,Is.Zero);
+            Assert.That(launch,Is.Zero);
             Assert.That(impact,Is.GreaterThan(launch));
             Assert.That(hold,Is.EqualTo(1f).Within(.001f));
             Assert.That(tail,Is.LessThan(hold));
@@ -53,14 +55,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SupportSkillCameraIsQuieterThanAttackAndReturnsToIdle()
+        public void SupportSkillCameraKeepsTheWaitingOpponentStill()
         {
             const float release=.35f,contact=.68f,recovery=.84f;
             float support=BattleCinematicPlayer.CinematicCameraWeight(
                 contact,release,contact,recovery,false,true);
             float attack=BattleCinematicPlayer.CinematicCameraWeight(
                 contact,release,contact,recovery,true,true);
-            Assert.That(support,Is.InRange(.4f,.6f));
+            Assert.That(support,Is.Zero);
             Assert.That(attack,Is.GreaterThan(support));
             Assert.That(BattleCinematicPlayer.CinematicCameraWeight(
                 1f,release,contact,recovery,false,true),Is.Zero);

@@ -10,12 +10,11 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class LightningDashAssetTests
     {
-        [Test] public void DirectPhysicalAttacksApproachEvenWithOversizedEvolutionSpriteBounds()
+        [Test] public void DirectPhysicalAttacksPreserveClearanceWithOversizedEvolutionSpriteBounds()
         {
-            // Regression: previously a visual clearance larger than the gap yielded
-            // zero displacement, so Lightning Dash showed only its electric particles.
+            // Already overlapping silhouettes must not be pushed farther together.
             Assert.That(BattleStageLayout.DirectStrikeTravelFraction(300f, 700f),
-                Is.EqualTo(.68f).Within(.001f));
+                Is.Zero);
             Assert.That(BattleStageLayout.DirectStrikeTravelFraction(300f, 30f),
                 Is.EqualTo(.9f).Within(.001f));
             Assert.That(BattleStageLayout.DirectStrikeTravelFraction(20f, 100f), Is.Zero);

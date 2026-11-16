@@ -252,45 +252,51 @@ namespace Aevareth.Tests.PlayMode
             foreach (var voice in _voices) Assert.That(voice.isPlaying, Is.False, skill.Id + " left a voice playing after the cast.");
         }
 
-        [UnityTest] public IEnumerator EveryProductionCastStartsEachCueOnItsOwnMarkerOnceAndNeverCutsAudibleSound()
+        private static IEnumerable<string> ProductionAudioCases() => BattleSkills.All
+            .Where(skill => skill.Readiness != SkillReadiness.ReadyForVisualProduction)
+            .Select(skill => skill.Id);
+
+        [UnityTest] public IEnumerator EveryProductionCastStartsEachCueOnItsOwnMarkerOnceAndNeverCutsAudibleSound(
+            [ValueSource(nameof(ProductionAudioCases))] string skillId)
         {
             var cut = new List<string>();
-            foreach (var skill in BattleSkills.All)
+            var skill = BattleSkills.Find(skillId);
+            var prefab = _catalog.Find(skill.Id);
+            Assert.That(prefab, Is.Not.Null, skill.Id);
+            foreach (var clip in new[] { prefab.Cue(0), prefab.Cue(1), prefab.Cue(2), prefab.RecoveryCue }) clip.LoadAudioData();
+            var starts = new List<Start>();
+            double duckBefore = AevarethAudioDirector.LastImpactDuckAt;
+            yield return Cast(skill, 12, starts, cut);
+            bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield ||
+                skill.Kind == SkillKind.Debuff && skill.PowerPercent == 0;
+            if (support)
+                Assert.That(AevarethAudioDirector.LastImpactDuckAt, Is.EqualTo(duckBefore), skill.Id + " is not a hit: no music duck.");
+            else
+                Assert.That(AevarethAudioDirector.LastImpactDuckAt, Is.EqualTo(starts[2].At).Within(.05),
+                    skill.Id + " ducks the music on its contact frame.");
+            var expected = new[]
             {
-                var prefab = _catalog.Find(skill.Id);
-                foreach (var clip in new[] { prefab.Cue(0), prefab.Cue(1), prefab.Cue(2), prefab.RecoveryCue }) clip.LoadAudioData();
-                var starts = new List<Start>();
-                double duckBefore = AevarethAudioDirector.LastImpactDuckAt;
-                yield return Cast(skill, 12, starts, cut);
-                bool support = skill.Kind == SkillKind.Buff || skill.Kind == SkillKind.Shield;
-                if (support)
-                    Assert.That(AevarethAudioDirector.LastImpactDuckAt, Is.EqualTo(duckBefore), skill.Id + " is not a hit: no music duck.");
-                else
-                    Assert.That(AevarethAudioDirector.LastImpactDuckAt, Is.EqualTo(starts[2].At).Within(.05),
-                        skill.Id + " ducks the music on its contact frame.");
-                var expected = new[]
-                {
-                    (voice: 0, clip: prefab.Cue(0), time: 0f),
-                    (voice: 1, clip: prefab.Cue(1), time: prefab.ReleaseTime),
-                    (voice: 2, clip: prefab.Cue(2), time: prefab.ContactTime),
-                    (voice: 0, clip: prefab.RecoveryCue, time: prefab.RecoveryTime),
-                };
-                Assert.That(starts.Count, Is.EqualTo(4), skill.Id + " should start exactly four cues (charge, release, impact, recovery).");
-                for (int i = 0; i < expected.Length; i++)
-                {
-                    Assert.That(starts[i].Voice, Is.EqualTo(expected[i].voice), skill.Id + " cue " + i + " voice");
-                    Assert.That(starts[i].Clip, Is.SameAs(expected[i].clip), skill.Id + " cue " + i + " clip");
-                    Assert.That(starts[i].Time, Is.EqualTo(expected[i].time).Within(1e-4f),
-                        skill.Id + " cue " + i + " must start on its presentation marker frame.");
-                }
-                Assert.That(starts[2].Impacted, Is.True, skill.Id + " impact plays with the resolved hit.");
-                // Real time between two mid-cast cues (both observed after a frame, so equally late): the release
-                // cue's baked flight lasts exactly this long, so the impact must not arrive early.
-                Assert.That(starts[2].At - starts[1].At, Is.GreaterThanOrEqualTo((prefab.ContactTime - prefab.ReleaseTime) * prefab.Duration - .02),
-                    skill.Id + " impact came before the release cue's flight ended.");
+                (voice: 0, clip: prefab.Cue(0), time: 0f),
+                (voice: 1, clip: prefab.Cue(1), time: prefab.ReleaseTime),
+                (voice: 2, clip: prefab.Cue(2), time: prefab.ContactTime),
+                (voice: 0, clip: prefab.RecoveryCue, time: prefab.RecoveryTime),
+            };
+            Assert.That(starts.Count, Is.EqualTo(4), skill.Id + " should start exactly four cues (charge, release, impact, recovery).");
+            for (int i = 0; i < expected.Length; i++)
+            {
+                Assert.That(starts[i].Voice, Is.EqualTo(expected[i].voice), skill.Id + " cue " + i + " voice");
+                Assert.That(starts[i].Clip, Is.SameAs(expected[i].clip), skill.Id + " cue " + i + " clip");
+                Assert.That(starts[i].Time, Is.EqualTo(expected[i].time).Within(1e-4f),
+                    skill.Id + " cue " + i + " must start on its presentation marker frame.");
             }
+            Assert.That(starts[2].Impacted, Is.True, skill.Id + " impact plays with the resolved hit.");
+            // Real time between two mid-cast cues (both observed after a frame, so equally late): the release
+            // cue's baked flight lasts exactly this long, so the impact must not arrive early.
+            Assert.That(starts[2].At - starts[1].At, Is.GreaterThanOrEqualTo((prefab.ContactTime - prefab.ReleaseTime) * prefab.Duration - .02),
+                skill.Id + " impact came before the release cue's flight ended.");
             Assert.That(cut, Is.Empty, string.Join("\n", cut));
         }
+
 
         [UnityTest] public IEnumerator ABlockedAttackPlaysItsBlockCueOnTheContactFrame()
         {

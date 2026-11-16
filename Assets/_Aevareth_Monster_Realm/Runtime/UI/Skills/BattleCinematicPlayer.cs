@@ -370,8 +370,8 @@ namespace Aevareth.UI
         }
 
         /// <summary>
-        /// The authored Cinemachine/Timeline camera has a gentle windup, a clear
-        /// contact accent, then a smooth return. This is visual only; it never
+        /// The authored Cinemachine/Timeline camera waits for attack contact,
+        /// accents the hit, then returns smoothly. This is visual only; it never
         /// changes the battle clock, camera component, or portrait HUD.
         /// </summary>
         public static float CinematicCameraWeight(float time, float release, float contact,
@@ -380,15 +380,9 @@ namespace Aevareth.UI
             time = Mathf.Clamp01(time);
             if (time <= 0f || time >= 1f) return 0f;
             if (!authored) return ContactCameraWeight(time, contact, 2.6f, attacking);
-            if (time < contact)
-            {
-                float charge = Mathf.SmoothStep(0f, 1f,
-                    Mathf.InverseLerp(0f, Mathf.Max(.01f,release), time));
-                float anticipation = Mathf.SmoothStep(0f, 1f,
-                    Mathf.InverseLerp(release, contact, time));
-                return (attacking ? .33f : .23f) * charge +
-                    (attacking ? .37f : .22f) * anticipation;
-            }
+            // Shared framing must not move the waiting opponent during windup
+            // or a self/support cast. Local caster anticipation remains authored.
+            if (!attacking || time < contact) return 0f;
             float returnStart = Mathf.Max(contact + .02f, recovery);
             if (time <= returnStart) return attacking ? 1f : .52f;
             return (attacking ? 1f : .52f) *
@@ -476,7 +470,7 @@ namespace Aevareth.UI
                 // Impact shake belongs to the struck monster alone; the arena (and the attacker) stay put.
                 _target.rectTransform.anchoredPosition += new Vector2(Mathf.Cos(hit * Mathf.PI * 5f) * 5f,
                     Mathf.Sin(hit * Mathf.PI * 3f) * 3f) * kick * (critical ? 1.35f : 1f) * _active.CameraStrength;
-                _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : critical ? 28f : 20f) * direction,
+                _target.rectTransform.anchoredPosition += new Vector2((blocked ? 5f : critical ? 21f : 13f) * direction,
                     blocked ? 0f : 9f) * kick;
                 // One brief local tint; no full-screen flash or time-scale change.
                 _target.color = AevarethUiPreferences.ReducedFlash ? _targetColor :

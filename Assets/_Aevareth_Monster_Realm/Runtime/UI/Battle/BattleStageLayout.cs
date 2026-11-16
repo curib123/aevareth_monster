@@ -704,25 +704,19 @@ namespace Aevareth.UI
             // VisualCenter includes an authored contact offset, so asymmetrical body/foot
             // overrides retain the same gap as ordinary centered sprites.
             float clearance = (casterWidth + targetWidth) * .5f + 16f;
-            // Some large evolution sprites have authoring bounds wider than the gap between
-            // monster anchors. The old clearance formula then returned ZERO, so a Direct
-            // attack played its electricity while the actual caster stood still.
-            // Use the visible clearance whenever it allows a meaningful approach; otherwise
-            // retain a bounded minimum dash, leaving at least 24 local units between anchors.
+            // Never force an approach through an already touching silhouette.
             return separation * DirectStrikeTravelFraction(horizontal, clearance);
         }
 
         /// <summary>
-        /// Physical contact needs actual actor travel even when large sprites already
-        /// overlap in their authored transparent/visual bounds. Ranged skills never call this.
+        /// Reserve the visible silhouette clearance and a minimum anchor gap.
+        /// Already touching actors stay put instead of moving farther into overlap.
         /// </summary>
         public static float DirectStrikeTravelFraction(float horizontal, float clearance)
         {
             if (horizontal <= .001f) return 0f;
-            float clearFraction = Mathf.Max(0f, horizontal - Mathf.Max(0f, clearance)) / horizontal;
-            float anchorSafeFraction = Mathf.Max(0f, horizontal - 24f) / horizontal;
-            float minimumVisibleDash = Mathf.Min(.68f, anchorSafeFraction);
-            return Mathf.Clamp(Mathf.Max(clearFraction, minimumVisibleDash), 0f, .95f);
+            float available = Mathf.Max(0f, horizontal - Mathf.Max(24f, clearance));
+            return Mathf.Clamp(available / horizontal, 0f, .95f);
         }
 
         private Vector2 VisualPoint(Image art, float height)

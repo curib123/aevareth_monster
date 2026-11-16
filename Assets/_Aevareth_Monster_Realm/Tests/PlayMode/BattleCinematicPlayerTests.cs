@@ -10,6 +10,11 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class BattleCinematicPlayerTests
     {
+        // Stable role fixtures: learnset ordering changes with authored progression.
+        private static readonly BattleSkill[] FixtureSkills = {
+            BattleSkills.Find("grass-leaf-dart"), BattleSkills.Find("electric-lightning-dash"),
+            BattleSkills.Find("grass-grovebark-bulwark"), BattleSkills.Find("grass-root-aegis"),
+            BattleSkills.Find("grass-thornbind"), BattleSkills.Find("grass-seed-lance") };
         private GameObject _root;
         private BattleSkillPresentationCatalog _catalog;
         private BattleCinematicPlayer _player;
@@ -32,7 +37,7 @@ namespace Aevareth.Tests.PlayMode
             var prototypes = new BattleSkillPresentation[6];
             for (int index = 0; index < prototypes.Length; index++)
             {
-                BattleSkill skill = BattleSkills.NativeLearnset(MapElement.Grass)[index];
+                BattleSkill skill = FixtureSkills[index];
                 var prototype = Child("Skill prototype " + index).gameObject.AddComponent<BattleSkillPresentation>();
                 var graphic = prototype.gameObject.AddComponent<BattleSkillGraphic>();
                 prototype.Configure(skill, graphic, null, null, null, null, null, 1.2f);
@@ -59,7 +64,7 @@ namespace Aevareth.Tests.PlayMode
             Vector2 casterOrigin = _caster.rectTransform.anchoredPosition;
             Vector2 targetOrigin = _target.rectTransform.anchoredPosition;
             Vector3 arenaScale = _arena.localScale;
-            IEnumerator cast = _player.PlaySkill(BattleSkills.ForElement(MapElement.Grass)[0],
+            IEnumerator cast = _player.PlaySkill(FixtureSkills[0],
                 _caster, _target, null, false, 12, true);
             Assert.That(cast.MoveNext(), Is.True);
             yield return null;
@@ -77,7 +82,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator RecastingUsesTheSamePrefabInstanceAndDisableCleansIt()
         {
-            BattleSkill skill = BattleSkills.ForElement(MapElement.Grass)[0];
+            BattleSkill skill = FixtureSkills[0];
             IEnumerator first = _player.PlaySkill(skill, _caster, _target, null, false, 4, false);
             first.MoveNext();
             yield return null;
@@ -104,7 +109,7 @@ namespace Aevareth.Tests.PlayMode
                 Vector2 defender = target.rectTransform.anchoredPosition;
                 float initialDistance = Vector2.Distance(origin, defender);
                 bool contacted = false;
-                IEnumerator cast = _player.PlaySkill(BattleSkills.ForElement(MapElement.Grass)[1],
+                IEnumerator cast = _player.PlaySkill(FixtureSkills[1],
                     caster, target, null, direction != 0, 12, false);
                 try
                 {
@@ -137,7 +142,7 @@ namespace Aevareth.Tests.PlayMode
             _target.rectTransform.sizeDelta = new Vector2(170f, 170f);
             try
             {
-                BattleSkill direct = BattleSkills.NativeLearnset(MapElement.Grass)[1];
+                BattleSkill direct = FixtureSkills[1];
                 Assert.That(direct.Kind, Is.EqualTo(SkillKind.Direct));
                 Vector2 origin = _caster.rectTransform.anchoredPosition;
                 Vector2 strike = layout.DirectStrikeDisplacement(_caster, _target);
@@ -179,7 +184,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(_caster.rectTransform.anchoredPosition, Is.EqualTo(origin));
                 Assert.That(_caster.rectTransform.localScale, Is.EqualTo(Vector3.one));
 
-                BattleSkill ranged = BattleSkills.NativeLearnset(MapElement.Grass)[0];
+                BattleSkill ranged = FixtureSkills[0];
                 Assert.That(ranged.Kind, Is.EqualTo(SkillKind.Ranged));
                 IEnumerator shot = _player.PlaySkill(ranged, _caster, _target, layout, false, 12, false);
                 try
@@ -222,7 +227,7 @@ namespace Aevareth.Tests.PlayMode
                         Vector2 home = caster.rectTransform.anchoredPosition;
                         float startDistance = Mathf.Abs(target.rectTransform.anchoredPosition.x - home.x);
                         bool impact = false;
-                        var cast = _player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Grass)[1],
+                        var cast = _player.PlaySkill(FixtureSkills[1],
                             caster, target, layout, enemy, 12, false);
                         try
                         {
@@ -281,7 +286,7 @@ namespace Aevareth.Tests.PlayMode
             // calm support lift must all happen before the impact event.
             foreach (int index in new[] { 0, 1, 2, 3, 5 })
             {
-                BattleSkill skill = BattleSkills.NativeLearnset(MapElement.Grass)[index];
+                BattleSkill skill = FixtureSkills[index];
                 Vector2 origin = _caster.rectTransform.anchoredPosition;
                 Vector2 target = _target.rectTransform.anchoredPosition;
                 Vector2 delta = target - origin;
@@ -329,7 +334,7 @@ namespace Aevareth.Tests.PlayMode
                 float normalRecoil = 0f, criticalRecoil = 0f;
                 foreach (bool critical in new[] { false, true })
                 {
-                    var cast = _player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Grass)[0],
+                    var cast = _player.PlaySkill(FixtureSkills[0],
                         caster, defender, null, enemy, 12, critical);
                     try
                     {
@@ -357,7 +362,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator CriticalContactBrieflyHoldsPresentationWithoutChangingGlobalTime()
         {
             float originalScale = Time.timeScale;
-            IEnumerator cast = _player.PlaySkill(BattleSkills.ForElement(MapElement.Grass)[0],
+            IEnumerator cast = _player.PlaySkill(FixtureSkills[0],
                 _caster, _target, null, false, 20, true);
             try
             {
@@ -390,7 +395,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 bool contacted = false;
                 float previous = -1f;
-                IEnumerator cast = _player.PlaySkill(BattleSkills.NativeLearnset(MapElement.Grass)[skillIndex],
+                IEnumerator cast = _player.PlaySkill(FixtureSkills[skillIndex],
                     _caster, _target, null, false, 8, true);
                 try
                 {
@@ -421,7 +426,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator CustomPrefabTimingControlsTheLiveImpactMarker()
         {
-            var skill = BattleSkills.ForElement(MapElement.Grass)[0];
+            var skill = FixtureSkills[0];
             _catalog.Find(skill.Id).ConfigureSequence(null, .1f, .4f, .7f, .85f, .5f, .1f);
             IEnumerator cast = _player.PlaySkill(skill, _caster, _target, null, false, 12, false);
             bool impact = false;
@@ -446,7 +451,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator DisabledTargetClearsAnticipationAndTheCachedCastCanBeReused()
         {
-            var skill = BattleSkills.ForElement(MapElement.Grass)[0];
+            var skill = FixtureSkills[0];
             var prototype = _catalog.Find(skill.Id);
             var screen = Child("Anticipation", prototype.transform).gameObject.AddComponent<ArenaAnticipationGraphic>();
             prototype.ConfigureSequence(screen, .08f, .27f, .53f, .76f, .5f, .1f);

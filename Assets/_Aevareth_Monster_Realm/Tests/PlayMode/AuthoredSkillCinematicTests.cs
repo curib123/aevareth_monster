@@ -204,7 +204,7 @@ namespace Aevareth.Tests.PlayMode
             ConfigureNonidentityStagePose();
             foreach (int skillIndex in new[] { 2, 3 })
             {
-                var selfSkill = BattleSkills.NativeLearnset(MapElement.Grass)[skillIndex];
+                var selfSkill = BattleSkills.Find(skillIndex == 2 ? "grass-grovebark-bulwark" : "grass-root-aegis");
                 Assert.That(selfSkill.Kind, Is.EqualTo(skillIndex == 2 ? SkillKind.Buff : SkillKind.Shield));
                 prototype.Configure(selfSkill, prototype.Graphic, null, null, null, null, null, 1f);
                 foreach (bool enemy in new[] { false, true })
@@ -752,7 +752,7 @@ namespace Aevareth.Tests.PlayMode
         {
             const string root = "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/";
             var selected = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(root + "grass-leaf-dart-release.wav");
-            var unrelated = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(root + "fire-ember-shot-release.wav");
+            var unrelated = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(root + "fire-emberfist-flurry-release.wav");
             Assert.That(selected, Is.Not.Null);
             Assert.That(unrelated, Is.Not.Null);
             bool selectedWasLoaded = selected.loadState == AudioDataLoadState.Loaded;
