@@ -1264,6 +1264,71 @@
    ]
   },
   {
+   "skill": "dark-abyssal-orb",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-abyssal-orb-charge.wav",
+     "beats": [
+      {
+       "name": "vortex opens",
+       "normalized": 0.03,
+       "seconds": 0.081
+      },
+      {
+       "name": "orb seals",
+       "normalized": 0.555556,
+       "seconds": 1.5
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-abyssal-orb-release.wav",
+     "beats": [
+      {
+       "name": "abyssal launch",
+       "normalized": 0.62963,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-abyssal-orb-impact.wav",
+     "beats": [
+      {
+       "name": "orb contact",
+       "normalized": 0.777778,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-abyssal-orb-block.wav",
+     "beats": [
+      {
+       "name": "orb absorbed by guard",
+       "normalized": 0.777778,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dark-abyssal-orb-recovery.wav",
+     "beats": [
+      {
+       "name": "shadow disperses",
+       "normalized": 0.925926,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
    "skill": "fire-cinder-brand",
    "cues": [
     {

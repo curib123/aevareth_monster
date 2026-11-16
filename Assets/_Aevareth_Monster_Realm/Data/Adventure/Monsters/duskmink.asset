@@ -31,6 +31,7 @@ MonoBehaviour:
   - dark-hexfang-bite
   - dark-nightfall-pact
   - dark-umbral-veil
+  - dark-abyssal-orb
   - grass-thornbind
   - grass-seed-lance
   - water-pressure-needle
@@ -38,7 +39,6 @@ MonoBehaviour:
   - air-skyfang-blitz
   - psychic-orbitfall-breaker
   - poison-venomglass-dart
-  - poison-venom-rupture
   Front: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   Back: {fileID: -2690792559708188323, guid: dfcab685c079e1d489b100e4d7013cf7, type: 3}
   EvolutionFront:

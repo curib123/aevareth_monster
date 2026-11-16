@@ -150,7 +150,8 @@ namespace Aevareth.Adventure
                     SkillKind.Debuff,StatusKind.Poison,3,60),
                 new BattleSkill("poison-venom-rupture","Venom Rupture",MapElement.Poison,0,130,
                     SkillKind.Direct,unlockLevel:65,maxUses:12,
-                    effects:new SkillEffects(finisherThresholdPercent:35,finisherBonusPercent:30,consumesPoison:true))
+                    effects:new SkillEffects(finisherThresholdPercent:35,finisherBonusPercent:30,consumesPoison:true)),
+                new BattleSkill("dark-abyssal-orb","Abyssal Orb",MapElement.Dark,0,160)
             };
             // Code-ready pipeline skills join after the hand-authored catalog only once the explicit production tool has
             // validated their saved presentation and added them to the roster (BattleSkillPipeline.Roster.cs).

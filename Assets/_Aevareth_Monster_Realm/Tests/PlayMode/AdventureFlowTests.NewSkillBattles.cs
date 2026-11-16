@@ -15,6 +15,20 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest] public IEnumerator NightravenVolleyInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("dark-nightraven-volley", 25, false);
         [UnityTest] public IEnumerator VenomglassDartInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venomglass-dart", 10, false);
         [UnityTest] public IEnumerator VenomRuptureInterruptionThenOneHitAtContactRestoresTheBattle() => NewSkillCastsOnceAtContact("poison-venom-rupture", 12, true, level: 70);
+        [UnityTest] public IEnumerator AbyssalOrbInterruptionThenOneHitAtContactRestoresTheBattle()
+        {
+            var fixture = Fixture(BattleSkills.Find("dark-abyssal-orb"));
+            yield return NewSkillCastsOnceAtContact("dark-abyssal-orb", 25, false, level: fixture.level, monsterId: fixture.monster);
+        }
+
+        [UnityTest] public IEnumerator AbyssalOrbReducedMotionKeepsOneHitAndRestoresTheBattle()
+        {
+            var fixture = Fixture(BattleSkills.Find("dark-abyssal-orb"));
+            yield return NewSkillCastsOnceAtContact("dark-abyssal-orb", 25, false, true, fixture.level, fixture.monster);
+        }
+
+        [UnityTest] public IEnumerator AbyssalOrbLiveCastsRenderFromBothSides()
+            => CaptureLiveSkillCasts(new[] { "dark-abyssal-orb" }, false, MapElement.Dark, true);
 
         // The monster's idle breathing moves its scale by about one percent; anything more is a leftover cast offset.
         private static void AssertIdlePose(RectTransform caster, Vector3 scale, Quaternion rotation)

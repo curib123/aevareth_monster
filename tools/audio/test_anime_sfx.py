@@ -140,9 +140,20 @@ class Catalog(unittest.TestCase):
         source = Path(ROOT, 'Runtime', 'Adventure', 'Combat', 'BattleSkill.cs').read_text(encoding='utf8')
         active = source[source.index('var active = new[]'):source.index('All=Array.AsReadOnly(active)')]
         ids = re.findall(r'new BattleSkill\("([a-z-]+)"', active)
-        self.assertEqual(sorted(ids), sorted(runner.SKILLS))
+        self.assertEqual(sorted(ids + runner.promoted_pipeline_skills()), sorted(runner.SKILLS))
         for skill_id in runner.SKILLS:
-            self.assertTrue(os.path.exists(os.path.join(HERE, runner.module_name(skill_id) + '.py')), skill_id)
+            if skill_id in ids:
+                self.assertTrue(os.path.exists(os.path.join(HERE, runner.module_name(skill_id) + '.py')), skill_id)
+            else:
+                self.assertIn(skill_id, runner.pipeline.specs())
+
+    def test_abyssal_orb_original_score_is_synchronized_and_keeps_impact_body(self):
+        designed = runner.load('dark-abyssal-orb').score()
+        self.assertAlmostEqual(designed.tl.duration * designed.tl.release, 1.7, places=5)
+        self.assertAlmostEqual(designed.tl.duration * designed.tl.contact, 2.1, places=5)
+        self.assertEqual(set(designed.cues), set(score.PHASES))
+        self.assertEqual(runner.check(designed.finish(write=False)), [])
+        self.assertGreater(dsp.momentary_lufs(designed.cues['impact'].master(), .15), -19.5)
 
 
 class Render(unittest.TestCase):

@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void PipelineSkillsAreUnplayableUntilPromoted()
         {
             var handAuthored = BattleSkills.All.Take(BattleSkills.All.Count - BattleSkillPipeline.Promoted.Count).Select(s => s.Id).ToArray();
-            Assert.That(handAuthored, Has.Length.EqualTo(14));
+            Assert.That(handAuthored, Has.Length.EqualTo(15));
             Assert.That(BattleSkills.All.Skip(handAuthored.Length).Select(s => s.Id), Is.EqualTo(BattleSkillPipeline.Promoted), "Promoted skills follow in roster order.");
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Distinct().Count(), Is.EqualTo(BattleSkillPipeline.All.Count));
             Assert.That(BattleSkillPipeline.All.Select(s => s.Id).Intersect(handAuthored), Is.Empty, "Pipeline ids never collide with hand-authored skills.");

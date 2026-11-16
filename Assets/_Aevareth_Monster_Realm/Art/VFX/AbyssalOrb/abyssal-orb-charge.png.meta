@@ -219,7 +219,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 1
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -268,12 +268,12 @@ TextureImporter:
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 50
     textureCompression: 1
-    compressionQuality: 50
+    compressionQuality: 65
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -281,1255 +281,529 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: abyssal-orb-charge_0
+      name: abyssal-orb-00
       rect:
         serializedVersion: 2
-        x: 823
-        y: 1096
-        width: 65
-        height: 108
+        x: 0
+        y: 960
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 52d4a28fe589f0b50800000000000000
-      internalID: 6561630715759971621
+      spriteID: b689e2c7ce260bb45a0c000a9cd04fb4
+      internalID: -1609333805
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_1
+      name: abyssal-orb-01
       rect:
         serializedVersion: 2
-        x: 1085
-        y: 1087
-        width: 130
-        height: 128
+        x: 320
+        y: 960
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 993ae1e07b6c86960800000000000000
-      internalID: 7595539261078545305
+      spriteID: aa4c9ddc97aa2c040be8acb289bf474c
+      internalID: 727602555
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_2
+      name: abyssal-orb-02
       rect:
         serializedVersion: 2
-        x: 1410
-        y: 1179
-        width: 83
-        height: 36
+        x: 640
+        y: 960
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ebfb7eb9939b85e60800000000000000
-      internalID: 7951308799202541502
+      spriteID: ccbe1e4e21a5ac94898855333af1cf5e
+      internalID: 81845301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_3
+      name: abyssal-orb-03
       rect:
         serializedVersion: 2
-        x: 1491
-        y: 1188
-        width: 20
-        height: 18
+        x: 960
+        y: 960
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5d648ac237470d3d0800000000000000
-      internalID: -3183916898531653931
+      spriteID: e177e1881e56b0643a0e5e9cdcc9d316
+      internalID: -1611380491
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_4
+      name: abyssal-orb-04
       rect:
         serializedVersion: 2
-        x: 1660
-        y: 1025
-        width: 203
-        height: 183
+        x: 1280
+        y: 960
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4854bfef0f1542b80800000000000000
-      internalID: -8420515307764103804
+      spriteID: 937ffe096d6af2d4483d0e39240ef373
+      internalID: -799670731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_5
+      name: abyssal-orb-05
       rect:
         serializedVersion: 2
-        x: 1738
-        y: 1202
-        width: 30
-        height: 13
+        x: 1600
+        y: 960
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 35c6481b616548b80800000000000000
-      internalID: -8393489150044246957
+      spriteID: 1650ad144cf40ee45a9623e913c4107b
+      internalID: -1503086655
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_6
+      name: abyssal-orb-06
       rect:
         serializedVersion: 2
-        x: 186
-        y: 1117
-        width: 46
-        height: 67
+        x: 0
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ee9799cda62d544b0800000000000000
-      internalID: -5456724017080075794
+      spriteID: 3d325e255fc824541b4c2dfe28222979
+      internalID: -1746133651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_7
+      name: abyssal-orb-07
       rect:
         serializedVersion: 2
-        x: 471
-        y: 1165
-        width: 55
-        height: 33
+        x: 320
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 899fcb772f44aeb50800000000000000
-      internalID: 6623182010183383448
+      spriteID: 80ef40f1ee0399343bbd1237d2ed1b61
+      internalID: -1914677772
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_8
+      name: abyssal-orb-08
       rect:
         serializedVersion: 2
-        x: 504
-        y: 1104
-        width: 55
-        height: 87
+        x: 640
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7528e901c8dbeba60800000000000000
-      internalID: 7691793622867280471
+      spriteID: 2294f698fb52d594988d90a9c1ee800b
+      internalID: 950665396
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_9
+      name: abyssal-orb-09
       rect:
         serializedVersion: 2
-        x: 722
-        y: 1151
-        width: 30
-        height: 24
+        x: 960
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 614c6825c92ae1500800000000000000
-      internalID: 368911011774120982
+      spriteID: c2c3be1aa5c9183459090631044caa88
+      internalID: 2139899839
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_10
+      name: abyssal-orb-10
       rect:
         serializedVersion: 2
-        x: 777
-        y: 1167
-        width: 73
-        height: 33
+        x: 1280
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 90955b295817a2ca0800000000000000
-      internalID: -6040891131658151671
+      spriteID: a615b3c6a8cd6404aaaa99455b3f26f4
+      internalID: 649570895
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_11
+      name: abyssal-orb-11
       rect:
         serializedVersion: 2
-        x: 1032
-        y: 1147
-        width: 31
-        height: 28
+        x: 1600
+        y: 640
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 584ad4d30ba8a9f80800000000000000
-      internalID: -8099008490325039995
+      spriteID: 0ab24475aad324f4eb7edcde4975a172
+      internalID: -1554058984
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_12
+      name: abyssal-orb-12
       rect:
         serializedVersion: 2
-        x: 1079
-        y: 1159
-        width: 22
-        height: 15
+        x: 0
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3b58dd9df6a5d12a0800000000000000
-      internalID: -6765151628797573709
+      spriteID: 2be83af8dd01fbc4e9a8caac0a9016f3
+      internalID: 1849771345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_13
+      name: abyssal-orb-13
       rect:
         serializedVersion: 2
-        x: 1342
-        y: 1029
-        width: 203
-        height: 160
+        x: 320
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 663ac27f7704d2f10800000000000000
-      internalID: 2246522673119929190
+      spriteID: 9b5fd2d01687c364ea03431a0931a820
+      internalID: 1861808322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_14
+      name: abyssal-orb-14
       rect:
         serializedVersion: 2
-        x: 159
-        y: 1154
-        width: 22
-        height: 11
+        x: 640
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1142c31b373f9de30800000000000000
-      internalID: 4528918578518041617
+      spriteID: 4dacf8d01df60324c9c186c8619472bf
+      internalID: 1866662975
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_15
+      name: abyssal-orb-15
       rect:
         serializedVersion: 2
-        x: 402
-        y: 1133
-        width: 39
-        height: 33
+        x: 960
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3a1002ac38fc03840800000000000000
-      internalID: 5201885734551683491
+      spriteID: fd54bfd06098b134bbbcb9bac0bf607b
+      internalID: -633481234
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_16
+      name: abyssal-orb-16
       rect:
         serializedVersion: 2
-        x: 94
-        y: 1117
-        width: 20
-        height: 18
+        x: 1280
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 86606d0eae327ba90800000000000000
-      internalID: -7298325179429157272
+      spriteID: f5c6bacf79925824ab3a0ee91273af83
+      internalID: 1276062167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_17
+      name: abyssal-orb-17
       rect:
         serializedVersion: 2
-        x: 405
-        y: 1050
-        width: 37
-        height: 76
+        x: 1600
+        y: 320
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 53ef1d6b3438073a0800000000000000
-      internalID: -6669686721282441675
+      spriteID: e13908905de228c4ba80c1dc2b8cc84e
+      internalID: -434876706
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_18
+      name: abyssal-orb-18
       rect:
         serializedVersion: 2
-        x: 537
-        y: 1094
-        width: 31
-        height: 35
+        x: 0
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 444ebed76ba3ac550800000000000000
-      internalID: 6181817993990497348
+      spriteID: 23f6f0cd64343984a957cab227d4033e
+      internalID: 1033661564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_19
+      name: abyssal-orb-19
       rect:
         serializedVersion: 2
-        x: 713
-        y: 1041
-        width: 54
-        height: 95
+        x: 320
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a62f25caa4b933ac0800000000000000
-      internalID: -3876584109214862742
+      spriteID: 3e17028267d64a549bee29f088f78c4a
+      internalID: 1153873468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_20
+      name: abyssal-orb-20
       rect:
         serializedVersion: 2
-        x: 836
-        y: 1071
-        width: 64
-        height: 47
+        x: 640
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 720f021e75abbd980800000000000000
-      internalID: -8513005784011837401
+      spriteID: a202136515c7a714abb73d12721c6cd3
+      internalID: -1641365842
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_21
+      name: abyssal-orb-21
       rect:
         serializedVersion: 2
-        x: 883
-        y: 1111
-        width: 11
-        height: 19
+        x: 960
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9c6ebe62bd62d69c0800000000000000
-      internalID: -3932444176931887415
+      spriteID: c69fef08658b2e34cae44a3cf1370b70
+      internalID: 841005097
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_22
+      name: abyssal-orb-22
       rect:
         serializedVersion: 2
-        x: 1028
-        y: 1039
-        width: 81
-        height: 104
+        x: 1280
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: da9345dbd4822c860800000000000000
-      internalID: 7548640239780379053
+      spriteID: f857b3321a361b543b309c74f81aa0dc
+      internalID: 632969658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: abyssal-orb-charge_23
+      name: abyssal-orb-23
       rect:
         serializedVersion: 2
-        x: 1176
-        y: 1070
-        width: 48
-        height: 48
+        x: 1600
+        y: 0
+        width: 320
+        height: 320
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2db5b904f4dd7fc00800000000000000
-      internalID: 934458780158745554
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_24
-      rect:
-        serializedVersion: 2
-        x: 80
-        y: 1059
-        width: 30
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 78a6c3cdb49c87730800000000000000
-      internalID: 3997165996945992327
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_25
-      rect:
-        serializedVersion: 2
-        x: 503
-        y: 1104
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7eb888e33504dec0800000000000000
-      internalID: -3543201286330990980
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_26
-      rect:
-        serializedVersion: 2
-        x: 198
-        y: 1085
-        width: 15
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: daf59d63336ebc3e0800000000000000
-      internalID: -2032277699189710931
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_27
-      rect:
-        serializedVersion: 2
-        x: 143
-        y: 1034
-        width: 71
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 44fe03bce5b676e40800000000000000
-      internalID: 5649602312439656260
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_28
-      rect:
-        serializedVersion: 2
-        x: 465
-        y: 1030
-        width: 82
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a9b2b166c2d071420800000000000000
-      internalID: 2600561794172529562
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_29
-      rect:
-        serializedVersion: 2
-        x: 517
-        y: 1064
-        width: 24
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3428e39b7a4529c00800000000000000
-      internalID: 905879554399044163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_30
-      rect:
-        serializedVersion: 2
-        x: 783
-        y: 1027
-        width: 90
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c7bde232dd59556a0800000000000000
-      internalID: -6461093313382524036
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_31
-      rect:
-        serializedVersion: 2
-        x: 1103
-        y: 1030
-        width: 94
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8aa0f177332292650800000000000000
-      internalID: 6208531165744138920
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_32
-      rect:
-        serializedVersion: 2
-        x: 412
-        y: 1045
-        width: 12
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 86be41d191dec7b50800000000000000
-      internalID: 6592404646681439080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_33
-      rect:
-        serializedVersion: 2
-        x: 1054
-        y: 1038
-        width: 15
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 58980a118fcb25f70800000000000000
-      internalID: 9174603164540766597
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_34
-      rect:
-        serializedVersion: 2
-        x: 62
-        y: 692
-        width: 203
-        height: 197
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 06b6dff68323b57c0800000000000000
-      internalID: -4081613419302786208
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_35
-      rect:
-        serializedVersion: 2
-        x: 141
-        y: 885
-        width: 38
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 46ffd1dd6044aa440800000000000000
-      internalID: 4947841936890134372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_36
-      rect:
-        serializedVersion: 2
-        x: 381
-        y: 692
-        width: 242
-        height: 198
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a1e6e83f429e132d0800000000000000
-      internalID: -3300600706971570662
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_37
-      rect:
-        serializedVersion: 2
-        x: 463
-        y: 885
-        width: 31
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f65b4ae13eb50f070800000000000000
-      internalID: 8138105557688300911
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_38
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 885
-        width: 29
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 286aefdeaa96a9cf0800000000000000
-      internalID: -244767046880024958
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_39
-      rect:
-        serializedVersion: 2
-        x: 1107
-        y: 888
-        width: 36
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a77fa8ba3555772b0800000000000000
-      internalID: -5586902994881153158
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_40
-      rect:
-        serializedVersion: 2
-        x: 1341
-        y: 692
-        width: 216
-        height: 208
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ac3a4d132fab744b0800000000000000
-      internalID: -5456186874155195446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_41
-      rect:
-        serializedVersion: 2
-        x: 1656
-        y: 692
-        width: 236
-        height: 207
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 528812ee053db1f80800000000000000
-      internalID: -8134675957368649691
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_42
-      rect:
-        serializedVersion: 2
-        x: 705
-        y: 692
-        width: 207
-        height: 195
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bfe33f8e04f6df640800000000000000
-      internalID: 5115367076339597051
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_43
-      rect:
-        serializedVersion: 2
-        x: 1023
-        y: 692
-        width: 241
-        height: 195
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 56609707f8ba13ba0800000000000000
-      internalID: -6110914586809399707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_44
-      rect:
-        serializedVersion: 2
-        x: 51
-        y: 384
-        width: 225
-        height: 204
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0c28a3c63a052b5a0800000000000000
-      internalID: -6507049848771280192
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_45
-      rect:
-        serializedVersion: 2
-        x: 368
-        y: 373
-        width: 229
-        height: 215
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5bf6145a8a538ed70800000000000000
-      internalID: 9072560447781171125
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_46
-      rect:
-        serializedVersion: 2
-        x: 687
-        y: 373
-        width: 234
-        height: 215
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 15b316a92ba2cb500800000000000000
-      internalID: 413252212393851729
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_47
-      rect:
-        serializedVersion: 2
-        x: 1002
-        y: 373
-        width: 246
-        height: 215
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b302c6724d69d6fb0800000000000000
-      internalID: -4652897002065223621
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_48
-      rect:
-        serializedVersion: 2
-        x: 1319
-        y: 373
-        width: 255
-        height: 215
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 83651f9931987b6f0800000000000000
-      internalID: -668915302361115080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_49
-      rect:
-        serializedVersion: 2
-        x: 1641
-        y: 373
-        width: 256
-        height: 215
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b199819800bc6d360800000000000000
-      internalID: 7194160657931475227
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_50
-      rect:
-        serializedVersion: 2
-        x: 45
-        y: 52
-        width: 256
-        height: 211
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 420fac302b4543150800000000000000
-      internalID: 5851394939405660196
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_51
-      rect:
-        serializedVersion: 2
-        x: 204
-        y: 246
-        width: 32
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1de12c62ec9c41880800000000000000
-      internalID: -8641059897766437167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_52
-      rect:
-        serializedVersion: 2
-        x: 363
-        y: 52
-        width: 253
-        height: 216
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 36d01fe4af8ecfed0800000000000000
-      internalID: -2378770341394576029
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_53
-      rect:
-        serializedVersion: 2
-        x: 680
-        y: 52
-        width: 254
-        height: 216
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bec31f2ac84962f20800000000000000
-      internalID: 3397566300647668971
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_54
-      rect:
-        serializedVersion: 2
-        x: 995
-        y: 52
-        width: 259
-        height: 216
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 79e3da8603c440450800000000000000
-      internalID: 6054047569891114647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_55
-      rect:
-        serializedVersion: 2
-        x: 1302
-        y: 52
-        width: 272
-        height: 216
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1681ad00794c09fe0800000000000000
-      internalID: -1184230549165041567
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abyssal-orb-charge_56
-      rect:
-        serializedVersion: 2
-        x: 1620
-        y: 52
-        width: 284
-        height: 216
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f0cb990e7b915fa00800000000000000
-      internalID: 789565587211271183
+      spriteID: 2458f7b777fca5142a3fc0ca94d3a359
+      internalID: -866503002
       vertices: []
       indices: 
       edges: []
@@ -1538,7 +812,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9b208ff6e03feeb43a2997fc5548e360
     internalID: 0
     vertices: []
     indices: 
@@ -1548,63 +822,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      abyssal-orb-charge_0: 6561630715759971621
-      abyssal-orb-charge_1: 7595539261078545305
-      abyssal-orb-charge_10: -6040891131658151671
-      abyssal-orb-charge_11: -8099008490325039995
-      abyssal-orb-charge_12: -6765151628797573709
-      abyssal-orb-charge_13: 2246522673119929190
-      abyssal-orb-charge_14: 4528918578518041617
-      abyssal-orb-charge_15: 5201885734551683491
-      abyssal-orb-charge_16: -7298325179429157272
-      abyssal-orb-charge_17: -6669686721282441675
-      abyssal-orb-charge_18: 6181817993990497348
-      abyssal-orb-charge_19: -3876584109214862742
-      abyssal-orb-charge_2: 7951308799202541502
-      abyssal-orb-charge_20: -8513005784011837401
-      abyssal-orb-charge_21: -3932444176931887415
-      abyssal-orb-charge_22: 7548640239780379053
-      abyssal-orb-charge_23: 934458780158745554
-      abyssal-orb-charge_24: 3997165996945992327
-      abyssal-orb-charge_25: -3543201286330990980
-      abyssal-orb-charge_26: -2032277699189710931
-      abyssal-orb-charge_27: 5649602312439656260
-      abyssal-orb-charge_28: 2600561794172529562
-      abyssal-orb-charge_29: 905879554399044163
-      abyssal-orb-charge_3: -3183916898531653931
-      abyssal-orb-charge_30: -6461093313382524036
-      abyssal-orb-charge_31: 6208531165744138920
-      abyssal-orb-charge_32: 6592404646681439080
-      abyssal-orb-charge_33: 9174603164540766597
-      abyssal-orb-charge_34: -4081613419302786208
-      abyssal-orb-charge_35: 4947841936890134372
-      abyssal-orb-charge_36: -3300600706971570662
-      abyssal-orb-charge_37: 8138105557688300911
-      abyssal-orb-charge_38: -244767046880024958
-      abyssal-orb-charge_39: -5586902994881153158
-      abyssal-orb-charge_4: -8420515307764103804
-      abyssal-orb-charge_40: -5456186874155195446
-      abyssal-orb-charge_41: -8134675957368649691
-      abyssal-orb-charge_42: 5115367076339597051
-      abyssal-orb-charge_43: -6110914586809399707
-      abyssal-orb-charge_44: -6507049848771280192
-      abyssal-orb-charge_45: 9072560447781171125
-      abyssal-orb-charge_46: 413252212393851729
-      abyssal-orb-charge_47: -4652897002065223621
-      abyssal-orb-charge_48: -668915302361115080
-      abyssal-orb-charge_49: 7194160657931475227
-      abyssal-orb-charge_5: -8393489150044246957
-      abyssal-orb-charge_50: 5851394939405660196
-      abyssal-orb-charge_51: -8641059897766437167
-      abyssal-orb-charge_52: -2378770341394576029
-      abyssal-orb-charge_53: 3397566300647668971
-      abyssal-orb-charge_54: 6054047569891114647
-      abyssal-orb-charge_55: -1184230549165041567
-      abyssal-orb-charge_56: 789565587211271183
-      abyssal-orb-charge_6: -5456724017080075794
-      abyssal-orb-charge_7: 6623182010183383448
-      abyssal-orb-charge_8: 7691793622867280471
-      abyssal-orb-charge_9: 368911011774120982
+      abyssal-orb-00: -1609333805
+      abyssal-orb-01: 727602555
+      abyssal-orb-02: 81845301
+      abyssal-orb-03: -1611380491
+      abyssal-orb-04: -799670731
+      abyssal-orb-05: -1503086655
+      abyssal-orb-06: -1746133651
+      abyssal-orb-07: -1914677772
+      abyssal-orb-08: 950665396
+      abyssal-orb-09: 2139899839
+      abyssal-orb-10: 649570895
+      abyssal-orb-11: -1554058984
+      abyssal-orb-12: 1849771345
+      abyssal-orb-13: 1861808322
+      abyssal-orb-14: 1866662975
+      abyssal-orb-15: -633481234
+      abyssal-orb-16: 1276062167
+      abyssal-orb-17: -434876706
+      abyssal-orb-18: 1033661564
+      abyssal-orb-19: 1153873468
+      abyssal-orb-20: -1641365842
+      abyssal-orb-21: 841005097
+      abyssal-orb-22: 632969658
+      abyssal-orb-23: -866503002
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
