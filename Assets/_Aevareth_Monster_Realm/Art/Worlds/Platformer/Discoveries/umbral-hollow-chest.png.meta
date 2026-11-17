@@ -1,0 +1,287 @@
+fileFormatVersion: 2
+guid: 62880eb50cfee3c478df0de0ea8bcc7f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4664084183828888341
+    second: umbral-hollow-chest_0
+  - first:
+      213: -6004733078266067829
+    second: umbral-hollow-chest_1
+  - first:
+      213: -1464490068674145543
+    second: umbral-hollow-chest_2
+  - first:
+      213: -5850058154413003781
+    second: umbral-hollow-chest_3
+  - first:
+      213: -8461889591470765734
+    second: umbral-hollow-chest_4
+  - first:
+      213: 8440286589803354737
+    second: umbral-hollow-chest_5
+  - first:
+      213: -1333102022498810356
+    second: umbral-hollow-chest_6
+  - first:
+      213: 2282255958863244664
+    second: umbral-hollow-chest_7
+  - first:
+      213: 1653955248507726253
+    second: umbral-hollow-chest_8
+  - first:
+      213: -7986364250483413794
+    second: umbral-hollow-chest_9
+  - first:
+      213: 8318076899962384838
+    second: umbral-hollow-chest_10
+  - first:
+      213: -4020666993537535414
+    second: umbral-hollow-chest_11
+  - first:
+      213: 2873041142838870246
+    second: umbral-hollow-chest_12
+  - first:
+      213: -7635098686580028368
+    second: umbral-hollow-chest_13
+  - first:
+      213: -3758117224821537689
+    second: umbral-hollow-chest_14
+  - first:
+      213: -5973127772452185556
+    second: umbral-hollow-chest_15
+  - first:
+      213: 8080995111471108024
+    second: umbral-hollow-chest_16
+  - first:
+      213: -1306546059457739379
+    second: umbral-hollow-chest_17
+  - first:
+      213: -5425325746881243708
+    second: umbral-hollow-chest_18
+  - first:
+      213: -484127265522831525
+    second: umbral-hollow-chest_19
+  - first:
+      213: 857708115177722454
+    second: umbral-hollow-chest_20
+  - first:
+      213: -7326445415534761025
+    second: umbral-hollow-chest_21
+  - first:
+      213: -5180678242620310464
+    second: umbral-hollow-chest_22
+  - first:
+      213: 1197933918136757306
+    second: umbral-hollow-chest_23
+  - first:
+      213: 7251705583400235655
+    second: umbral-hollow-chest_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Closed
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 274
+        width: 459
+        height: 495
+      alignment: 9
+      pivot: {x: 0.503268, y: 0.014141414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cecc97b4f88be184ab119e310437f067
+      internalID: -889575735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Opening
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 274
+        width: 459
+        height: 495
+      alignment: 9
+      pivot: {x: 0.503268, y: 0.014141414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d03d6758d3adb24cae402672c2993c3
+      internalID: -1400631550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 274
+        width: 459
+        height: 495
+      alignment: 9
+      pivot: {x: 0.503268, y: 0.014141414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d0b1a28ae8f596478e12d870935fb2b
+      internalID: -312211060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b8535921a415552419c9b93882ce8c56
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Closed: -889575735
+      Open: -312211060
+      Opening: -1400631550
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

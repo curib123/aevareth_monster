@@ -1,0 +1,419 @@
+fileFormatVersion: 2
+guid: f306c6ab16a368e4bbde6b9fef403637
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5376926392247724091
+    second: tideglass-coast-chest_0
+  - first:
+      213: 6795780842760020805
+    second: tideglass-coast-chest_1
+  - first:
+      213: -5075405737686202927
+    second: tideglass-coast-chest_2
+  - first:
+      213: 3068314512904623153
+    second: tideglass-coast-chest_3
+  - first:
+      213: 7048590778111395082
+    second: tideglass-coast-chest_4
+  - first:
+      213: 8477683431324792540
+    second: tideglass-coast-chest_5
+  - first:
+      213: 263853955438817071
+    second: tideglass-coast-chest_6
+  - first:
+      213: -6920164531700979939
+    second: tideglass-coast-chest_7
+  - first:
+      213: 6021640823045323776
+    second: tideglass-coast-chest_8
+  - first:
+      213: 3524752894867376081
+    second: tideglass-coast-chest_9
+  - first:
+      213: -6450689581087594156
+    second: tideglass-coast-chest_10
+  - first:
+      213: 312174576296193551
+    second: tideglass-coast-chest_11
+  - first:
+      213: 548510135837080951
+    second: tideglass-coast-chest_12
+  - first:
+      213: 3872357658706853446
+    second: tideglass-coast-chest_13
+  - first:
+      213: 6365614014128990456
+    second: tideglass-coast-chest_14
+  - first:
+      213: 7082257636299486080
+    second: tideglass-coast-chest_15
+  - first:
+      213: 201263197843805801
+    second: tideglass-coast-chest_16
+  - first:
+      213: 1040393983909778954
+    second: tideglass-coast-chest_17
+  - first:
+      213: 918173483717576414
+    second: tideglass-coast-chest_18
+  - first:
+      213: 2440173917728018766
+    second: tideglass-coast-chest_19
+  - first:
+      213: -41904130251699245
+    second: tideglass-coast-chest_20
+  - first:
+      213: -1064073299102372836
+    second: tideglass-coast-chest_21
+  - first:
+      213: -1681404843587198328
+    second: tideglass-coast-chest_22
+  - first:
+      213: -6653043943259723593
+    second: tideglass-coast-chest_23
+  - first:
+      213: 952871954490766625
+    second: tideglass-coast-chest_24
+  - first:
+      213: 6723783880512817871
+    second: tideglass-coast-chest_25
+  - first:
+      213: -273413146204033981
+    second: tideglass-coast-chest_26
+  - first:
+      213: -8452107441028741316
+    second: tideglass-coast-chest_27
+  - first:
+      213: 731061323260057859
+    second: tideglass-coast-chest_28
+  - first:
+      213: -8566756169241430873
+    second: tideglass-coast-chest_29
+  - first:
+      213: 12333805669560142
+    second: tideglass-coast-chest_30
+  - first:
+      213: -5152231447348689096
+    second: tideglass-coast-chest_31
+  - first:
+      213: 4618438156061479503
+    second: tideglass-coast-chest_32
+  - first:
+      213: -634200013880603238
+    second: tideglass-coast-chest_33
+  - first:
+      213: -8140357524855869090
+    second: tideglass-coast-chest_34
+  - first:
+      213: -2563483513198384562
+    second: tideglass-coast-chest_35
+  - first:
+      213: 5562664404194688567
+    second: tideglass-coast-chest_36
+  - first:
+      213: 8101437843398264862
+    second: tideglass-coast-chest_37
+  - first:
+      213: -6561553981969981546
+    second: tideglass-coast-chest_38
+  - first:
+      213: -1951858354797930372
+    second: tideglass-coast-chest_39
+  - first:
+      213: 814954995265846727
+    second: tideglass-coast-chest_40
+  - first:
+      213: 7077674524234340521
+    second: tideglass-coast-chest_41
+  - first:
+      213: 1349020013718527390
+    second: tideglass-coast-chest_42
+  - first:
+      213: -8946553108042759418
+    second: tideglass-coast-chest_43
+  - first:
+      213: -5058070080181876227
+    second: tideglass-coast-chest_44
+  - first:
+      213: 4942270642571218255
+    second: tideglass-coast-chest_45
+  - first:
+      213: -1810326821170637742
+    second: tideglass-coast-chest_46
+  - first:
+      213: -2527304566711971538
+    second: tideglass-coast-chest_47
+  - first:
+      213: -7948627225835328388
+    second: tideglass-coast-chest_48
+  - first:
+      213: 5360251332660382838
+    second: tideglass-coast-chest_49
+  - first:
+      213: -7283850038824892687
+    second: tideglass-coast-chest_50
+  - first:
+      213: -1699825776594455255
+    second: tideglass-coast-chest_51
+  - first:
+      213: 3238624840382072358
+    second: tideglass-coast-chest_52
+  - first:
+      213: -2415694274026092398
+    second: tideglass-coast-chest_53
+  - first:
+      213: 3287476873482354630
+    second: tideglass-coast-chest_54
+  - first:
+      213: -10823907932855195
+    second: tideglass-coast-chest_55
+  - first:
+      213: 7773820401506774647
+    second: tideglass-coast-chest_56
+  - first:
+      213: -669822726525702381
+    second: tideglass-coast-chest_57
+  - first:
+      213: 4241451541976600332
+    second: tideglass-coast-chest_58
+  - first:
+      213: -856780414376364185
+    second: tideglass-coast-chest_59
+  - first:
+      213: 4310460878320717893
+    second: tideglass-coast-chest_60
+  - first:
+      213: -8292715362474165879
+    second: tideglass-coast-chest_61
+  - first:
+      213: -3802199838319211403
+    second: tideglass-coast-chest_62
+  - first:
+      213: -3976898350248796299
+    second: tideglass-coast-chest_63
+  - first:
+      213: -7483520151542705646
+    second: tideglass-coast-chest_64
+  - first:
+      213: 8906440778860479267
+    second: tideglass-coast-chest_65
+  - first:
+      213: 3630200452400882154
+    second: tideglass-coast-chest_66
+  - first:
+      213: 1124319254938961981
+    second: tideglass-coast-chest_67
+  - first:
+      213: 4335653043594712137
+    second: tideglass-coast-chest_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Closed
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 285
+        width: 459
+        height: 481
+      alignment: 9
+      pivot: {x: 0.5043573, y: 0.01871102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c86586f992009f4da9c872a8ad0307e
+      internalID: -1447413508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Opening
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 285
+        width: 459
+        height: 481
+      alignment: 9
+      pivot: {x: 0.5043573, y: 0.01871102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aea2986c7df3204aa349743fb76766b
+      internalID: 1411062473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 285
+        width: 459
+        height: 481
+      alignment: 9
+      pivot: {x: 0.5043573, y: 0.01871102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86f8993ff3c6df48995af452f4c67c7
+      internalID: -593507905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c4631f970cf08b2439d875cff81c7806
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Closed: -1447413508
+      Open: -593507905
+      Opening: 1411062473
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,386 @@
+fileFormatVersion: 2
+guid: 9beb1168a394e514b8932c8d4b9c87ce
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6784776437631534267
+    second: stormforge-reach-chest_0
+  - first:
+      213: -420421719889945819
+    second: stormforge-reach-chest_1
+  - first:
+      213: 683597138153846625
+    second: stormforge-reach-chest_2
+  - first:
+      213: -4171321827918729923
+    second: stormforge-reach-chest_3
+  - first:
+      213: -4428851125093998576
+    second: stormforge-reach-chest_4
+  - first:
+      213: -6638377343375570185
+    second: stormforge-reach-chest_5
+  - first:
+      213: -4569089436409142650
+    second: stormforge-reach-chest_6
+  - first:
+      213: -2982878085107806071
+    second: stormforge-reach-chest_7
+  - first:
+      213: 1617068271855945677
+    second: stormforge-reach-chest_8
+  - first:
+      213: 1168050527394045408
+    second: stormforge-reach-chest_9
+  - first:
+      213: -6985569762226338304
+    second: stormforge-reach-chest_10
+  - first:
+      213: 5656727909943747255
+    second: stormforge-reach-chest_11
+  - first:
+      213: 154239679630763604
+    second: stormforge-reach-chest_12
+  - first:
+      213: -8838671270959084759
+    second: stormforge-reach-chest_13
+  - first:
+      213: -7342726340886776466
+    second: stormforge-reach-chest_14
+  - first:
+      213: -1987383597489239317
+    second: stormforge-reach-chest_15
+  - first:
+      213: -7056916059081387874
+    second: stormforge-reach-chest_16
+  - first:
+      213: -987012268720190140
+    second: stormforge-reach-chest_17
+  - first:
+      213: -5364484238350434791
+    second: stormforge-reach-chest_18
+  - first:
+      213: -7067241674753703575
+    second: stormforge-reach-chest_19
+  - first:
+      213: 7105107126583449241
+    second: stormforge-reach-chest_20
+  - first:
+      213: -4705174161505450831
+    second: stormforge-reach-chest_21
+  - first:
+      213: -1582904094600207326
+    second: stormforge-reach-chest_22
+  - first:
+      213: 5776317105975635403
+    second: stormforge-reach-chest_23
+  - first:
+      213: -4499553791535426287
+    second: stormforge-reach-chest_24
+  - first:
+      213: -6659523920316606663
+    second: stormforge-reach-chest_25
+  - first:
+      213: -8859576214448664684
+    second: stormforge-reach-chest_26
+  - first:
+      213: 6811162940242457077
+    second: stormforge-reach-chest_27
+  - first:
+      213: 7149588286390644718
+    second: stormforge-reach-chest_28
+  - first:
+      213: -26238896531947387
+    second: stormforge-reach-chest_29
+  - first:
+      213: -8824640424650492311
+    second: stormforge-reach-chest_30
+  - first:
+      213: 7813487220836644739
+    second: stormforge-reach-chest_31
+  - first:
+      213: 8416173634834319256
+    second: stormforge-reach-chest_32
+  - first:
+      213: 8606084078745861281
+    second: stormforge-reach-chest_33
+  - first:
+      213: 7540199196915987567
+    second: stormforge-reach-chest_34
+  - first:
+      213: 4327507603198703613
+    second: stormforge-reach-chest_35
+  - first:
+      213: 7073285386019576081
+    second: stormforge-reach-chest_36
+  - first:
+      213: 3130640802320354073
+    second: stormforge-reach-chest_37
+  - first:
+      213: -530246665793925762
+    second: stormforge-reach-chest_38
+  - first:
+      213: 184721610103023321
+    second: stormforge-reach-chest_39
+  - first:
+      213: -5916693343754536543
+    second: stormforge-reach-chest_40
+  - first:
+      213: -9220406454722301055
+    second: stormforge-reach-chest_41
+  - first:
+      213: 1298458027971262252
+    second: stormforge-reach-chest_42
+  - first:
+      213: -1935674893087229761
+    second: stormforge-reach-chest_43
+  - first:
+      213: 6601908299205570737
+    second: stormforge-reach-chest_44
+  - first:
+      213: 313789814430793840
+    second: stormforge-reach-chest_45
+  - first:
+      213: 4788913804942357523
+    second: stormforge-reach-chest_46
+  - first:
+      213: 5275957793541520588
+    second: stormforge-reach-chest_47
+  - first:
+      213: 8124437701225690496
+    second: stormforge-reach-chest_48
+  - first:
+      213: -1832204006912842245
+    second: stormforge-reach-chest_49
+  - first:
+      213: 1596443419630688422
+    second: stormforge-reach-chest_50
+  - first:
+      213: 4322091950127535796
+    second: stormforge-reach-chest_51
+  - first:
+      213: 8434149970313342320
+    second: stormforge-reach-chest_52
+  - first:
+      213: -4126461797642893825
+    second: stormforge-reach-chest_53
+  - first:
+      213: -501622209543694419
+    second: stormforge-reach-chest_54
+  - first:
+      213: -4707161309534868988
+    second: stormforge-reach-chest_55
+  - first:
+      213: -2166347928210654019
+    second: stormforge-reach-chest_56
+  - first:
+      213: -2872633370003645877
+    second: stormforge-reach-chest_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Closed
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 280
+        width: 456
+        height: 478
+      alignment: 9
+      pivot: {x: 0.4890351, y: 0.014644352}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ffc8a2879dd67847bb183aa2123033d
+      internalID: -1076585778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Opening
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 280
+        width: 456
+        height: 478
+      alignment: 9
+      pivot: {x: 0.4890351, y: 0.014644352}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d3eb59211bc02d49a4318085367a2f6
+      internalID: 832353453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 280
+        width: 456
+        height: 478
+      alignment: 9
+      pivot: {x: 0.4890351, y: 0.014644352}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a59ba26a87307554193fed1d75b90077
+      internalID: -2037274880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9a1c9baadffae5744b37ae569ca668b7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Closed: -1076585778
+      Open: -2037274880
+      Opening: 832353453
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

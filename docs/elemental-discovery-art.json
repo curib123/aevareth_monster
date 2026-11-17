@@ -1,0 +1,77 @@
+{
+  "tool": "Built-in image_gen (transparent PNG output); original files copied into project without pixel processing",
+  "date": "2026-11-17",
+  "hiding_objects": {
+    "source_commit": "cf76f00e",
+    "paths": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Adventure/<world-id>.png",
+    "metadata": "Original .meta and sprite IDs restored byte-for-byte; no terrain or character assets restored."
+  },
+  "chests": [
+    {
+      "world": "verdant-reach",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/verdant-reach-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Forest: carved oak with leaf crest, emerald gems, gold bands, moss and white flowers. Match polished hand-painted anime fantasy game prop style. Each object fully inside cell; no text, grid, scenery or background. 1536x1024."
+    },
+    {
+      "world": "tideglass-coast",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/tideglass-coast-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Water: pearlescent clam-shell treasure chest, coral pink shell lid, turquoise mother-of-pearl base with delicate gold edging, sea glass gemstone clasp, tiny coral at corners, cyan seam light, blue-white pearls and coins inside. Coastal anime fantasy, no wooden leaf decorations. Match polished hand-painted anime fantasy game prop style. Each object fully inside cell; no text, grid, scenery or background. 1536x1024."
+    },
+    {
+      "world": "emberfall-peaks",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/emberfall-peaks-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Fire: heavy angular volcanic obsidian treasure chest, dark basalt base, hot copper-bronze bands, cracked lava seams glowing restrained warm orange, flame shaped ruby clasp, rough charcoal corners. Gold coins and red jewel inside. Strong volcanic silhouette, no leaves. Match polished hand-painted anime fantasy game prop style. Each object fully inside cell; no text, grid, scenery or background. 1536x1024."
+    },
+    {
+      "world": "zephyr-heights",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/zephyr-heights-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Air: elegant sky-blue and ivory cloudstone treasure coffer, sweeping wing shaped silver trim, feather motifs and graceful rounded lid, pale sky sapphire clasp, wisps carved into stone, subtle cool light and small silver coins inside. Airy fantasy silhouette, no leaves or plants. Match polished hand-painted anime fantasy game prop style. Each object fully inside cell; no text, grid, scenery or background. 1536x1024."
+    },
+    {
+      "world": "stormforge-reach",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/stormforge-reach-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Electric: angular gunmetal and cobalt-blue forged treasure strongbox, sharp lightning bolt crest, bright yellow topaz crystal clasp, branching blue electric inlays, distinct mechanical corners and brass rivets. Blue-white glow with gold coins and a topaz inside, no plants or leaves. Match polished hand-painted anime fantasy game prop style and clean detailed outlines of reference. Each object completely inside its cell, no touching boundaries, no text, grid, scenery or background. Keep three frames separate with ample transparent margin. 1536x1024 canvas."
+    },
+    {
+      "world": "frostveil-expanse",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/frostveil-expanse-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Ice: translucent pale glacial blue crystal treasure chest, faceted ice-crystal corners and snowflake silver filigree, frosted lid, diamond clasp, subtle cyan glow. Clear icy crystal treasures and silver coins inside. Distinct sharply faceted frozen silhouette, no plants or leaves. Match polished hand-painted anime fantasy game prop style and clean detailed outlines of reference. Each object completely inside its cell, no touching boundaries, no text, grid, scenery or background. Keep three frames separate with ample transparent margin. 1536x1024 canvas."
+    },
+    {
+      "world": "dawnspire-sanctuary",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/dawnspire-sanctuary-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Light: radiant ivory marble reliquary treasure chest, graceful cathedral arch lid and gold sunburst filigree, warm opal and amber sun-disc clasp, delicate feather engravings, elegant temple pedestal feet. Luminous pale gold interior with gold coins and white opal. No plants or leaves. Match polished hand-painted anime fantasy game prop style and clean detailed outlines of reference. Each object completely inside its cell, no touching boundaries, no text, grid, scenery or background. Keep three frames separate with ample transparent margin. 1536x1024 canvas."
+    },
+    {
+      "world": "umbral-hollow",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/umbral-hollow-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Dark: mysterious ebony and midnight-violet treasure coffer with dark silver crescent-moon trim, gothic curved lid, glowing amethyst crescent clasp, curling shadow inlays and clawlike corner feet. Violet seam light, purple gem and ancient silver coins inside, no leaves. Match polished hand-painted anime fantasy game prop style and clean detailed outlines of reference. Each object completely inside its cell, no touching boundaries, no text, grid, scenery or background. Keep three frames separate with ample transparent margin. 1536x1024 canvas."
+    },
+    {
+      "world": "venomfen-marsh",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/venomfen-marsh-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Poison: unusual fungus-covered swampwood treasure chest with purple mushroom-cap curved lid and luminous speckled spots, creeping teal roots and dark brass reinforcement, violet venom crystal clasp, small violet mushrooms at corners. Restrained green seam light, purple crystal and gold coins inside. Whimsical eerie anime fantasy, no skulls. Match polished hand-painted anime fantasy game prop style and clean detailed outlines of reference. Each object completely inside its cell, no touching boundaries, no text, grid, scenery or background. Keep three frames separate with ample transparent margin. 1536x1024 canvas."
+    },
+    {
+      "world": "astral-reverie",
+      "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/astral-reverie-chest.png",
+      "layout": "1536x1024; Closed/Opening/Open in 3 equal horizontal cells",
+      "prompt": "Edit reference to a distinct elemental treasure chest animation sheet. KEEP EXACT SAME sheet layout, three equal-width cells, camera perspective, chest base centers, ground baseline, consistent scale in all states, fully transparent background. Left CLOSED, middle lid HALFWAY OPEN, right lid FULLY OPEN. Each is SAME chest at different state. Psychic: carved floating-rune-stone style treasure chest resting on crystal feet, deep indigo polished stone, violet and pink crystalline edges, elegant constellation runes and gold orbit-ring clasp, starry crystal inlays. Violet magical seam light with star-shaped gems and silver coins inside, no leaves. Distinct mystical astral silhouette. Match polished hand-painted anime fantasy game prop style and clean detailed outlines of reference. Each object completely inside its cell, no touching boundaries, no text, grid, scenery or background. Keep three frames separate with ample transparent margin. 1536x1024 canvas."
+    }
+  ],
+  "utility_atlas": {
+    "path": "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/Discoveries/eyes-and-motes.png",
+    "layout": "4 columns x3rows; Eye,Glow,Leaf,Droplet / Ember,Wind,Spark,Shard / Ray,Shadow,Spore,Rune",
+    "prompt": "Production 2D anime fantasy game VFX utility sprite ATLAS, true transparent background, exact FOUR COLUMNS by THREE ROWS of equally sized cells on a square 1024x1024 canvas. Twelve isolated delicate sprites centered in each cell with generous transparent padding, no overlap. Top row from LEFT to RIGHT: one SINGLE narrow pointed mysterious glowing white monster EYE (one eye only, no face, elongated almond pupil and soft tiny halo), a soft circular WHITE radial glow fading to perfectly transparent at edges, a small painted green LEAF, a small cyan WATER DROPLET. Middle row left to right: orange EMBER flame mote, pale cyan curling WIND RIBBON, branched yellow ELECTRIC SPARK, pale blue angular ICE SHARD. Bottom row left to right: golden radiant four-point SUN RAY, violet curling SHADOW WISP, soft lime green SPORE mote, violet glowing tiny DIAMOND RUNE. Soft hand-painted anime RPG magical effects, beautiful clean silhouettes, sprites used at very small scale, subtle luminous cores. All twelve isolated in their own cells. Entire surrounding area transparent with no background or grid; absolutely NO labels, numbers, words, scenery, faces or bodies.",
+    "refinement": "Edit ONLY transparency and the eye orientation in this VFX atlas. Preserve all twelve sprites in exact same 4-column by 3-row cells, positions, colors, sizes, and painterly style. REMOVE the entire diffuse white cloudy backdrop everywhere BETWEEN and AROUND the twelve sprites, leaving absolutely clean alpha ZERO transparent space between cells. Keep only each individual sprite and a VERY small restrained colored glow hugging its silhouette. No broad mist or cross-cell glow. In TOP LEFT cell, change the single eye from a tall vertical slit into a short HORIZONTAL almond-shaped mysterious glowing white eye with dark narrow pupil, pointing left-to-right. In TOP row SECOND cell make a small clean white soft circular glow fading to zero alpha within its own cell, clearly isolated. Other ten cells retain leaf, water droplet / ember, wind, electric spark, ice shard / golden ray, shadow wisp, spore, diamond rune. Transparent background is essential for small in-game particles. Do NOT paint white or black background, checkerboard or grid. Preserve every sprite fully inside its own cell, no crop. Keep canvas square and 4x3 layout."
+  }
+}

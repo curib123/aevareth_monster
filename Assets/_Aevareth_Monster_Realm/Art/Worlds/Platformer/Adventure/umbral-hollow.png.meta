@@ -1,0 +1,270 @@
+fileFormatVersion: 2
+guid: 2490edaf4d2dc1b4fb7afea84c0b2e81
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1160377744772601944
+    second: umbral-hollow_0
+  - first:
+      213: -7472056195952139295
+    second: umbral-hollow_1
+  - first:
+      213: -2682898823436823991
+    second: umbral-hollow_2
+  - first:
+      213: 9160018820967389071
+    second: umbral-hollow_3
+  - first:
+      213: -1378295956210382246
+    second: umbral-hollow_4
+  - first:
+      213: 1720149515739878916
+    second: umbral-hollow_5
+  - first:
+      213: -6436578639701964314
+    second: umbral-hollow_6
+  - first:
+      213: 3786366791228864752
+    second: umbral-hollow_7
+  - first:
+      213: -2386083271213226475
+    second: umbral-hollow_8
+  - first:
+      213: -9074228061581497763
+    second: umbral-hollow_9
+  - first:
+      213: -1889817951648174515
+    second: umbral-hollow_10
+  - first:
+      213: 2898948302897512245
+    second: umbral-hollow_11
+  - first:
+      213: -5991792818001425828
+    second: umbral-hollow_12
+  - first:
+      213: 308795710668180387
+    second: umbral-hollow_13
+  - first:
+      213: 484764560895500864
+    second: umbral-hollow_14
+  - first:
+      213: 4752605460951054440
+    second: umbral-hollow_15
+  - first:
+      213: 482491374841285857
+    second: umbral-hollow_16
+  - first:
+      213: -153209098478212948
+    second: umbral-hollow_17
+  - first:
+      213: -9141858243426643277
+    second: umbral-hollow_18
+  - first:
+      213: -4386455988994854524
+    second: umbral-hollow_19
+  - first:
+      213: -4932163936881163331
+    second: umbral-hollow_20
+  - first:
+      213: 4257418992084133880
+    second: umbral-hollow_21
+  - first:
+      213: 4223784077014638513
+    second: umbral-hollow_22
+  - first:
+      213: -4360451677545940670
+    second: umbral-hollow_23
+  - first:
+      213: -6536055637555022951
+    second: umbral-hollow_24
+  - first:
+      213: -4459471651236268742
+    second: umbral-hollow_25
+  - first:
+      213: 8907476401645681557
+    second: umbral-hollow_26
+  - first:
+      213: 3461033765850403365
+    second: umbral-hollow_27
+  - first:
+      213: 1872118661100623160
+    second: umbral-hollow_28
+  - first:
+      213: -268196062166800871
+    second: umbral-hollow_29
+  - first:
+      213: 4451528989352138890
+    second: umbral-hollow_30
+  - first:
+      213: 5218635001454388017
+    second: umbral-hollow_31
+  - first:
+      213: -3059542547585927812
+    second: umbral-hollow_32
+  - first:
+      213: -8759573494655353737
+    second: umbral-hollow_33
+  - first:
+      213: -5274875904463301003
+    second: umbral-hollow_34
+  - first:
+      213: 4411413122527854783
+    second: umbral-hollow_35
+  - first:
+      213: -896101442383584449
+    second: umbral-hollow_36
+  - first:
+      213: 8505570680574921528
+    second: umbral-hollow_37
+  - first:
+      213: -3530644678681270166
+    second: umbral-hollow_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Discovery
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 35
+        width: 931
+        height: 958
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 195c977ae0d3b774f9ddd7a54db50540
+      internalID: -984219300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5f67e9f1409ab074288eeea66de67465
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Discovery: -984219300
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
