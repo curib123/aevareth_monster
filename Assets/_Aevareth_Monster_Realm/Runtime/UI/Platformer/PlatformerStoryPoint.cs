@@ -15,11 +15,34 @@ namespace Aevareth.UI
         [SerializeField] private string _alternativeLocationId;
         [SerializeField] private PlatformerTreasureChest _chest;
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
+        [SerializeField] private SpriteRenderer _tapArtwork;
+        [SerializeField, Min(.1f)] private float _interactionDistance = 2f;
         [SerializeField] private bool _onlyWhenAvailable;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
         [SerializeField, Min(0.1f)] private float _closedRetrySeconds = .5f;
         private bool _handled;
         private float _retryAt;
+
+        public bool RequiresTap => _chest != null || _legendaryReveal != null;
+
+        internal bool ContainsTap(Camera camera, Vector2 screenPosition)
+        {
+            if (!RequiresTap || !isActiveAndEnabled || camera == null || _tapArtwork == null ||
+                !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy) return false;
+            Bounds bounds = _tapArtwork.bounds;
+            bounds.Expand(new Vector3(.3f, .3f, 0f));
+            Vector3 point = camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
+                _tapArtwork.transform.position.z - camera.transform.position.z));
+            return point.x >= bounds.min.x && point.x <= bounds.max.x && point.y >= bounds.min.y && point.y <= bounds.max.y;
+        }
+
+        /// <summary>Only deliberate input may dispatch a chest or hidden refuge; the session still owns the transaction.</summary>
+        public bool TryTap()
+        {
+            if (!RequiresTap || !isActiveAndEnabled || _player == null ||
+                Vector2.Distance(_player.position, GuidePosition) > _interactionDistance) return false;
+            return TryActivate(true);
+        }
 
         public void BindOwner(WorldMapScreen owner)
         {
@@ -71,12 +94,17 @@ namespace Aevareth.UI
 
         private void TryEnter(Collider2D other)
         {
-            if (_handled || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
+            if (RequiresTap || _player == null || other.attachedRigidbody != _player) return;
+            TryActivate(false);
+        }
+
+        private bool TryActivate(bool tapped)
+        {
+            if ((!tapped && _handled) || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
                 _owner.CurrentMap == null || string.IsNullOrWhiteSpace(_worldId) ||
                 !string.Equals(_owner.CurrentMap.Id, _worldId, System.StringComparison.Ordinal) ||
-                _player == null || other.attachedRigidbody != _player ||
-                string.IsNullOrWhiteSpace(_locationId)) return;
-            if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return;
+                _player == null || string.IsNullOrWhiteSpace(_locationId)) return false;
+            if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return false;
             _handled = true;
             bool interaction = _chest != null && !_owner.IsPlatformerTreasureCollected(_worldId, _locationId);
             bool closed = false;
@@ -87,7 +115,7 @@ namespace Aevareth.UI
                 // inert and silent: nothing opens, nobody is moved, and it re-checks quietly while the player stands in it.
                 _handled = false;
                 _retryAt = Time.unscaledTime + _closedRetrySeconds;
-                return;
+                return false;
             }
             if (entered)
             {
@@ -96,7 +124,7 @@ namespace Aevareth.UI
                     _owner.HasCommittedPlatformerLegendaryEncounter(_worldId, _locationId)) _legendaryReveal.PlayDiscovery();
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
-            else if (_chest == null && _respawn != null) _respawn.ReturnToCheckpoint();
+            else if (!tapped && _chest == null && _respawn != null) _respawn.ReturnToCheckpoint();
             else if (_chest != null)
             {
                 // A chest that could not open (for example a failed save) tries again shortly instead of
@@ -104,6 +132,7 @@ namespace Aevareth.UI
                 _handled = false;
                 _retryAt = Time.unscaledTime + _chestRetrySeconds;
             }
+            return entered;
         }
     }
 }

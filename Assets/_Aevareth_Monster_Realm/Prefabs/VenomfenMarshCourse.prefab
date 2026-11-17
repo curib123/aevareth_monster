@@ -481,6 +481,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -6895,6 +6897,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -8072,6 +8076,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -9677,6 +9683,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -10648,6 +10656,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -10835,6 +10845,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -12684,6 +12696,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -12925,6 +12939,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -15169,6 +15185,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -16272,6 +16290,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -17797,6 +17817,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -18152,6 +18174,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -19263,6 +19287,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -20394,6 +20420,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -20630,6 +20658,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -21661,6 +21691,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -23090,6 +23122,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -27011,6 +27045,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -38790,6 +38826,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -39608,6 +39646,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -40209,6 +40249,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -40862,6 +40904,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -42524,6 +42568,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -42811,6 +42857,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -43365,6 +43413,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -43652,6 +43702,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -45701,6 +45753,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -45896,6 +45950,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -46909,6 +46965,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -49139,6 +49197,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -49242,6 +49302,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -49875,6 +49937,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -49978,6 +50042,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -50342,6 +50408,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -50787,6 +50855,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -51074,6 +51144,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 9114044806088284379}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 7460194480944484751}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -53225,6 +53297,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -53420,6 +53494,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -54456,6 +54532,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -55431,6 +55509,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -56094,6 +56174,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -56456,6 +56538,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -56988,6 +57072,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -57776,6 +57862,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -59839,6 +59927,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -59942,6 +60032,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -60260,6 +60352,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -62316,6 +62410,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -71659,6 +71755,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -72583,6 +72681,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -72904,6 +73004,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -75510,6 +75612,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -75613,6 +75717,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -76634,6 +76740,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -77558,6 +77666,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -77787,6 +77897,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -78881,6 +78993,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -79076,6 +79190,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -79363,6 +79479,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -80854,6 +80972,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -83359,6 +83479,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -84745,6 +84867,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 8025963484474200610}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 8547140949794560886}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -86012,6 +86136,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -89475,6 +89601,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -90901,6 +91029,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -91200,6 +91330,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -91794,6 +91926,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -94329,6 +94463,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -98378,6 +98514,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -99355,6 +99493,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -99458,6 +99598,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -100436,6 +100578,12 @@ MonoBehaviour:
   _down: {fileID: 0}
   _presentation: {fileID: 5200616102386131689}
   _camera: {fileID: 627159681998169399}
+  _tapTargets:
+  - {fileID: 3961806461928268162}
+  - {fileID: 3280587581626088725}
+  - {fileID: 80805024708880474}
+  - {fileID: 6089723825204485420}
+  - {fileID: 1696827326928796234}
   _holdSeconds: 0.4
   _tapStepSeconds: 0.16
   _swipeScreenFraction: 0.08
@@ -101750,6 +101898,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -104346,6 +104496,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -105896,6 +106048,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 5268666613001412540}
+  _tapArtwork: {fileID: 7099438562013159397}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -106248,6 +106402,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -109327,6 +109483,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -110822,6 +110980,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -111984,6 +112144,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -114311,6 +114473,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -117024,6 +117188,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -117127,6 +117293,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -119165,6 +119333,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -120105,6 +120275,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -120948,6 +121120,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -121051,6 +121225,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -121430,6 +121606,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -122491,6 +122669,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -122594,6 +122774,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -122697,6 +122879,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -123246,6 +123430,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -123887,6 +124073,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -124943,6 +125131,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -127370,6 +127560,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -128698,6 +128890,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -131135,6 +131329,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -132153,6 +132349,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -134766,6 +134964,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -136847,6 +137047,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -138623,6 +138825,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -146558,6 +146762,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -147991,6 +148197,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -148278,6 +148486,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -149806,6 +150016,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -152236,6 +152448,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -153462,6 +153676,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -153875,6 +154091,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 6096385973054711159}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 7930148260293801733}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -154595,6 +154813,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -155394,6 +155614,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -155972,6 +156194,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -156174,6 +156398,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -156966,6 +157192,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -157665,6 +157893,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -157891,6 +158121,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -158383,6 +158615,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -158592,6 +158826,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -158879,6 +159115,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -159750,6 +159988,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -160987,6 +161227,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -162017,6 +162259,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -164802,6 +165046,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -166315,6 +166561,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -167040,6 +167288,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -167728,6 +167978,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -168230,6 +168482,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -169516,6 +169770,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -170202,6 +170458,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -170831,6 +171089,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -171210,6 +171470,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -172481,6 +172743,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -177892,6 +178156,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -177995,6 +178261,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -178629,6 +178897,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -183266,6 +183536,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -185206,6 +185478,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -187709,6 +187983,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -188044,6 +188320,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -200069,6 +200347,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -207677,6 +207957,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -212096,6 +212378,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -214552,6 +214836,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -215171,6 +215457,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -217166,6 +217454,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -217875,6 +218165,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -218350,6 +218642,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -220204,6 +220498,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -226010,6 +226306,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -226955,6 +227253,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -227274,6 +227574,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -228532,6 +228834,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -228966,6 +229270,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 6121394892186538988}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 5552912040236882616}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -237222,6 +237528,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -237893,6 +238201,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -238425,6 +238735,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -240024,6 +240336,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -247927,6 +248241,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -248030,6 +248346,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -250139,6 +250457,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -250334,6 +250654,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -252724,6 +253046,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -253166,6 +253490,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -255456,6 +255782,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -267294,6 +267622,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -269971,6 +270301,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -271888,6 +272220,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -272496,6 +272830,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -274348,6 +274684,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 0
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -275167,6 +275505,8 @@ MonoBehaviour:
   _alternativeLocationId: 
   _chest: {fileID: 0}
   _legendaryReveal: {fileID: 0}
+  _tapArtwork: {fileID: 0}
+  _interactionDistance: 2
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
   _closedRetrySeconds: 0.5
@@ -286048,6 +286388,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6546584358107870379, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
   m_PrefabInstance: {fileID: 5578105159490902881}
   m_PrefabAsset: {fileID: 0}
+--- !u!212 &5552912040236882616 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 28852296913093081, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
+  m_PrefabInstance: {fileID: 5578105159490902881}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6121394892186538988 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1845060975096613005, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
@@ -288861,6 +289206,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6546584358107870379, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
   m_PrefabInstance: {fileID: 7485385380245737558}
   m_PrefabAsset: {fileID: 0}
+--- !u!212 &7460194480944484751 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 28852296913093081, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
+  m_PrefabInstance: {fileID: 7485385380245737558}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &9114044806088284379 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1845060975096613005, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
@@ -290643,6 +290993,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2516f764dcc8e2c408e027f600f0558b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerTreasureChest
+--- !u!212 &8547140949794560886 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 28852296913093081, guid: 1dc36f2dac37cc3458dbd343236cbd47, type: 3}
+  m_PrefabInstance: {fileID: 8573457767653087919}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8654092926893681543
 PrefabInstance:
   m_ObjectHideFlags: 0

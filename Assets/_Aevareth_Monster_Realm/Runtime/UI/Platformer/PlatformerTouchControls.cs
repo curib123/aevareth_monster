@@ -14,6 +14,7 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTouchButton _up, _down;
         [SerializeField] private CanvasGroup _presentation;
         [SerializeField] private Camera _camera;
+        [SerializeField] private PlatformerStoryPoint[] _tapTargets = System.Array.Empty<PlatformerStoryPoint>();
         [SerializeField, Min(.05f)] private float _holdSeconds = .4f;
         [SerializeField, Min(.01f)] private float _tapStepSeconds = .16f;
         [SerializeField, Range(.01f, .5f)] private float _swipeScreenFraction = .08f;
@@ -24,6 +25,7 @@ namespace Aevareth.UI
             public Vector2 Start;
             public float Started, Direction, Climb;
             public bool Jump, Swiped;
+            public PlatformerStoryPoint Target;
         }
         private readonly Dictionary<int, Gesture> _gestures = new Dictionary<int, Gesture>();
         private float _stepUntil, _stepDirection, _lastTapTime = -10f, _lastTapDirection;
@@ -97,6 +99,7 @@ namespace Aevareth.UI
             bool running = _stepRunning && Time.unscaledTime < _stepUntil;
             foreach (var gesture in _gestures.Values)
             {
+                if (gesture.Target != null && !gesture.Swiped && Time.unscaledTime - gesture.Started < _holdSeconds) continue;
                 if (gesture.Climb != 0f) { touchClimb += gesture.Climb; continue; }
                 if (gesture.Swiped || gesture.Jump) continue;
                 touchMove += gesture.Direction;
@@ -136,6 +139,14 @@ namespace Aevareth.UI
         }
         private void ClearButtons() { _left?.Clear(); _right?.Clear(); _jump?.Clear(); _up?.Clear(); _down?.Clear(); }
 
+        private PlatformerStoryPoint FindTapTarget(Vector2 position)
+        {
+            if (_tapTargets == null) return null;
+            foreach (var target in _tapTargets)
+                if (target != null && target.ContainsTap(_camera, position)) return target;
+            return null;
+        }
+
         public void OnPointerDown(PointerEventData eventData)
         {
             if (!_focused || Blocked || _motor == null || _gestures.ContainsKey(eventData.pointerId)) return;
@@ -151,7 +162,8 @@ namespace Aevareth.UI
                 Start = eventData.position,
                 Started = Time.unscaledTime,
                 Jump = jump,
-                Direction = eventData.position.x < Screen.width * .5f ? -1f : 1f
+                Direction = eventData.position.x < Screen.width * .5f ? -1f : 1f,
+                Target = FindTapTarget(eventData.position)
             });
             _stepUntil = 0f;
         }
@@ -178,6 +190,12 @@ namespace Aevareth.UI
             _gestures.Remove(eventData.pointerId);
             if (!_focused || Blocked || _motor == null || gesture.Swiped) return;
             float now = Time.unscaledTime;
+            if (gesture.Target != null && now - gesture.Started < _holdSeconds &&
+                Vector2.Distance(eventData.position, gesture.Start) < Screen.height * .025f)
+            {
+                if (gesture.Target.ContainsTap(_camera, eventData.position)) gesture.Target.TryTap();
+                return;
+            }
             if (gesture.Jump)
             {
                 _motor.RequestJump();

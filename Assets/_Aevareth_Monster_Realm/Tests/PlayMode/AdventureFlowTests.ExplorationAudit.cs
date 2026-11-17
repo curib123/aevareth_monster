@@ -264,10 +264,13 @@ namespace Aevareth.Tests.PlayMode
 
             yield return ReachCourseLocation(cache);
             var dialogue = SceneComponent<StoryDialogueView>();
+            Assert.That(dialogue.IsOpen, Is.False, "Walking into a chest must not open it.");
+            Assert.That(world.Progress.HasCompleted(map.Id, cache.Id), Is.False);
+            Assert.That(course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(map.Id, cache.Id)).TryTap(), Is.True);
             yield return WaitFor(() => dialogue.IsOpen, "The reward receipt appears.");
             yield return FinishStorySection();
             yield return WaitFor(() => !screen.IsModalOpen, "The receipt closes.");
-            Assert.That(world.Progress.HasCompleted(map.Id, cache.Id), Is.True, "The chest opened on contact.");
+            Assert.That(world.Progress.HasCompleted(map.Id, cache.Id), Is.True, "The chest opened after a deliberate tap.");
             int coins = world.Progress.Coins;
             Assert.That(coins, Is.GreaterThan(0), "It paid out.");
             yield return WaitFor(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), "The chest is drawn open.");

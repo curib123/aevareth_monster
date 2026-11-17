@@ -15,6 +15,48 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class PlatformerStoryPointTests
     {
+        [UnityTest]
+        public IEnumerator DeliberateDiscoveryIgnoresOverlapAndRejectsDistantTaps()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            map.Id = "tap-test-world";
+            map.Nodes = new[] {
+                new MapNodeDefinition { Id = "entry", NeighborNodeIds = new[] { "refuge" } },
+                new MapNodeDefinition { Id = "refuge", NeighborNodeIds = new[] { "entry" }, AllowReplay = false }
+            };
+            var session = new WorldSession();
+            session.SelectMap(map);
+            session.VisitNode(map, "entry", 0);
+            var ownerObject = new GameObject("Owner");
+            ownerObject.SetActive(false);
+            var owner = ownerObject.AddComponent<WorldMapScreen>();
+            Set(owner, "_session", session); Set(owner, "_currentMap", map);
+            var player = new GameObject("Player", typeof(BoxCollider2D), typeof(Rigidbody2D));
+            var body = player.GetComponent<Rigidbody2D>(); body.gravityScale = 0;
+            var pointObject = new GameObject("Refuge", typeof(BoxCollider2D), typeof(PlatformerStoryPoint), typeof(PlatformerLegendaryReveal));
+            pointObject.GetComponent<BoxCollider2D>().isTrigger = true;
+            var point = pointObject.GetComponent<PlatformerStoryPoint>();
+            Set(point, "_player", body); Set(point, "_worldId", map.Id); Set(point, "_locationId", "refuge");
+            Set(point, "_legendaryReveal", pointObject.GetComponent<PlatformerLegendaryReveal>());
+            point.BindOwner(owner);
+            try
+            {
+                Physics2D.SyncTransforms();
+                for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("entry"), "Walking through cannot discover a refuge.");
+                body.position = new Vector2(8, 0);
+                Assert.That(point.TryTap(), Is.False, "Taps must respect interaction range.");
+                body.position = Vector2.zero;
+                Assert.That(point.TryTap(), Is.True);
+                Assert.That(session.GetCurrentNode(map).Id, Is.EqualTo("refuge"));
+                Assert.That(point.TryTap(), Is.False, "A second command in the same frame cannot dispatch again.");
+            }
+            finally
+            {
+                Object.Destroy(pointObject); Object.Destroy(player); Object.Destroy(ownerObject); Object.Destroy(map);
+            }
+        }
+
 #if UNITY_EDITOR
         [UnityTest]
         public IEnumerator ReachingAStoryPointPlaysTheAuthoredInteraction()

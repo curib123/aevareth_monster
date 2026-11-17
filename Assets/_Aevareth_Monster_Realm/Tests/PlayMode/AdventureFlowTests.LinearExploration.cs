@@ -226,8 +226,10 @@ namespace Aevareth.Tests.PlayMode
 
             CompleteRequirements(map, secret, new System.Collections.Generic.HashSet<string>());
             Assert.That(world.Progress.HasCompleted(map.Id, "wild-ruins"), Is.True);
-            for (int i = 0; i < 100 && world.Encounter == null; i++) yield return new WaitForFixedUpdate();
-            Assert.That(world.Encounter, Is.Not.Null, "Walking the road must reach the unlocked hidden encounter.");
+            for (int i = 0; i < 10; i++) yield return new WaitForFixedUpdate();
+            Assert.That(world.Encounter, Is.Null, "Walking past an unlocked hiding object must remain quiet.");
+            Assert.That(point.TryTap(), Is.True, "A deliberate nearby tap discovers the Legendary.");
+            Assert.That(world.Encounter, Is.Not.Null);
             Assert.That(world.Encounter.Enemy.Id, Is.EqualTo("kodorei"));
             Assert.That(world.Encounter.Level, Is.EqualTo(1));
             Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo(secret.Id));
