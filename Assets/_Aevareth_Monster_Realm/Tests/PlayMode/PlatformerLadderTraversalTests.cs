@@ -73,5 +73,39 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(body.gravityScale, Is.EqualTo(3f));
             Assert.That(body.linearVelocity.y, Is.GreaterThan(3f));
         }
+
+        [UnityTest]
+        public IEnumerator AuthoredAutomaticConnectionStopsReversesAndHonorsJumpAndLocks()
+        {
+            var lower = new GameObject("Lower Landing").transform;
+            var upper = new GameObject("Upper Landing").transform;
+            lower.SetParent(ladder.transform); upper.SetParent(ladder.transform);
+            lower.position = new Vector2(0, -1); upper.position = new Vector2(0, 3);
+            var connection = ladder.GetComponent<PlatformerLadder>();
+            void Set(string name, object value) => typeof(PlatformerLadder).GetField(name,
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(connection, value);
+            Set("_lowerLanding", lower); Set("_upperLanding", upper); Set("_automaticTraversal", true);
+            motor.SetMove(1);
+            for (int i = 0; i < 8; i++) yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.True);
+            Assert.That(body.linearVelocity.y, Is.GreaterThan(1));
+            motor.SetMove(0);
+            yield return new WaitForFixedUpdate();
+            float stopped = body.position.y;
+            for (int i = 0; i < 5; i++) yield return new WaitForFixedUpdate();
+            Assert.That(body.position.y, Is.EqualTo(stopped).Within(.01f));
+            motor.SetMove(-1);
+            yield return new WaitForFixedUpdate();
+            Assert.That(body.linearVelocity.y, Is.LessThan(-1));
+            motor.RequestJump();
+            yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.False);
+            Assert.That(body.linearVelocity.y, Is.GreaterThan(3));
+            motor.SetInputEnabled(false);
+            motor.SetMove(1);
+            for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
+            Assert.That(motor.IsClimbing, Is.False);
+            Assert.That(body.linearVelocity.x, Is.EqualTo(0).Within(.01f));
+        }
     }
 }

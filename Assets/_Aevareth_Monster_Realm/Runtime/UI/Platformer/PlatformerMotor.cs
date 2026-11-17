@@ -36,6 +36,8 @@ namespace Aevareth.UI
         private float _move, _vertical;
         private float _normalGravityScale;
         private bool _climbing;
+        private PlatformerLadder _automaticLadder;
+        private float _autoClimbBlockedUntil;
         private bool _running;
         private float _jumpExpiresAt = float.NegativeInfinity;
         private float _lastGroundedAt = float.NegativeInfinity;
@@ -94,8 +96,26 @@ namespace Aevareth.UI
         private void FixedUpdate()
         {
             if (_body == null) return;
-            _ladders.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy);
+            _ladders.RemoveWhere(item => item == null || !item.enabled || !item.gameObject.activeInHierarchy ||
+                !item.TryGetComponent<PlatformerLadder>(out var ladder) || !ladder.isActiveAndEnabled);
             if (_ladders.Count == 0) ExitClimb();
+            if (_automaticLadder != null && _inputEnabled && Time.time <= _jumpExpiresAt)
+            {
+                ExitClimb();
+                _autoClimbBlockedUntil = Time.time + .3f;
+                _jumpExpiresAt = _lastGroundedAt = float.NegativeInfinity;
+                _body.linearVelocity = new Vector2(_move * _moveSpeed, _jumpSpeed);
+                return;
+            }
+            if (_inputEnabled && Time.time >= _autoClimbBlockedUntil && Mathf.Abs(_vertical) < .1f &&
+                Time.time > _jumpExpiresAt && TryAutomaticClimb(out Vector2 climbVelocity))
+            {
+                _climbing = true;
+                _body.gravityScale = 0f;
+                _body.linearVelocity = climbVelocity;
+                return;
+            }
+            if (_automaticLadder != null) ExitClimb();
             if (_inputEnabled && _ladders.Count > 0 && Mathf.Abs(_vertical) > .1f) _climbing = true;
             if (_climbing && _ladders.Count > 0)
             {
@@ -140,6 +160,19 @@ namespace Aevareth.UI
                     collider.TryGetComponent<PlatformEffector2D>(out var platform) && platform.useOneWay &&
                     _bodyCollider.bounds.min.y < collider.bounds.max.y - .02f) continue;
                 return true;
+            }
+            return false;
+        }
+
+        private bool TryAutomaticClimb(out Vector2 velocity)
+        {
+            velocity = Vector2.zero;
+            if (_automaticLadder != null && _automaticLadder.TryAutomaticVelocity(_body.position, _move, _climbSpeed, true, out velocity)) return true;
+            foreach (var volume in _ladders)
+            {
+                var ladder = volume.GetComponent<PlatformerLadder>();
+                if (ladder != null && ladder.TryAutomaticVelocity(_body.position, _move, _climbSpeed, false, out velocity))
+                { _automaticLadder = ladder; return true; }
             }
             return false;
         }
@@ -197,7 +230,7 @@ namespace Aevareth.UI
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other != null && other.GetComponent<PlatformerLadder>() != null)
+            if (other != null && other.TryGetComponent<PlatformerLadder>(out var ladder) && ladder.isActiveAndEnabled)
                 _ladders.Add(other);
         }
 
@@ -209,6 +242,7 @@ namespace Aevareth.UI
 
         private void ExitClimb()
         {
+            _automaticLadder = null;
             _climbing = false;
             if (_body != null) _body.gravityScale = _normalGravityScale;
         }
