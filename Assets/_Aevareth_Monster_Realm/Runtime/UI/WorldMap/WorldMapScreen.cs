@@ -53,7 +53,7 @@ namespace Aevareth.UI
         public MapDefinition CurrentMap => _currentMap;
         public string PlatformerObjective => _session?.GetQuestObjective();
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
+        public bool IsModalOpen => IsPlatformerDiscoveryPlaying || (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
         public bool IsSelectingWorld => _worldTravelRoutine != null;
@@ -203,6 +203,8 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _platformerDiscoveryOwner = null;
+            _deferringPlatformerEncounter = false;
             FinishCourseSetup();
             SuspendPlatformerCourse();
             _storyDialogue?.Close();
@@ -601,6 +603,7 @@ namespace Aevareth.UI
 
         public void MaybeLater()
         {
+            if (IsPlatformerDiscoveryPlaying) return;
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null) return;
             if (_session != null && _session.Encounter != null) _session.CancelEncounter();
@@ -609,6 +612,7 @@ namespace Aevareth.UI
 
         public void GoHome()
         {
+            if (IsPlatformerDiscoveryPlaying) return;
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
@@ -696,6 +700,7 @@ namespace Aevareth.UI
 
         private void ShowEncounter()
         {
+            if (_deferringPlatformerEncounter) return;
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
             if (encounter.Node.Trigger == NodeTrigger.Wild && !encounter.IsTrainer)

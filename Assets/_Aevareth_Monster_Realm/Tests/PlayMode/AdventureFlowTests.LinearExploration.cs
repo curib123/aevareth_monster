@@ -226,8 +226,12 @@ namespace Aevareth.Tests.PlayMode
 
             CompleteRequirements(map, secret, new System.Collections.Generic.HashSet<string>());
             Assert.That(world.Progress.HasCompleted(map.Id, "wild-ruins"), Is.True);
-            for (int i = 0; i < 100 && world.Encounter == null; i++) yield return new WaitForFixedUpdate();
-            Assert.That(world.Encounter, Is.Not.Null, "Walking the road must reach the unlocked hidden encounter.");
+            for (int i = 0; i < 10; i++) yield return new WaitForFixedUpdate();
+            Assert.That(world.Encounter, Is.Null, "An unlocked hiding object still requires a deliberate tap.");
+            Assert.That(point.TryTap(), Is.True);
+            yield return WaitFor(() => !screen.IsPlatformerDiscoveryPlaying && initialDialogue.IsOpen,
+                "The hidden object's reveal must finish before the actual Legendary introduction opens.");
+            Assert.That(world.Encounter, Is.Not.Null, "The deliberate tap must commit the existing Legendary encounter.");
             Assert.That(world.Encounter.Enemy.Id, Is.EqualTo("kodorei"));
             Assert.That(world.Encounter.Level, Is.EqualTo(1));
             Assert.That(world.GetCurrentNode(map).Id, Is.EqualTo(secret.Id));
@@ -235,6 +239,7 @@ namespace Aevareth.Tests.PlayMode
 
             yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
+            yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton"));

@@ -30,6 +30,46 @@ namespace Aevareth.UI
         private bool _previousCanvasBackgroundActive;
         private bool _resumeCourse;
         private Vector3 _resumeCourseCamera;
+        private UnityEngine.Object _platformerDiscoveryOwner;
+        private bool _deferringPlatformerEncounter;
+
+        public bool IsPlatformerDiscoveryPlaying => _platformerDiscoveryOwner != null;
+
+        internal bool BeginPlatformerDiscovery(UnityEngine.Object source)
+        {
+            if (source == null || _platformerDiscoveryOwner != null) return false;
+            _platformerDiscoveryOwner = source;
+            return true;
+        }
+
+        internal void EndPlatformerDiscovery(UnityEngine.Object source)
+        {
+            if (_platformerDiscoveryOwner == source) _platformerDiscoveryOwner = null;
+        }
+
+        internal bool TryCommitPlatformerLegendaryEncounter(string worldId, string locationId)
+        {
+            if (_currentMap == null || _currentMap.Id != worldId || _session?.Encounter != null) return false;
+            _deferringPlatformerEncounter = true;
+            try
+            {
+                return TryEnterPlatformerLocation(locationId, null, out bool interaction) && interaction &&
+                    HasCommittedPlatformerLegendaryEncounter(worldId, locationId);
+            }
+            finally { _deferringPlatformerEncounter = false; }
+        }
+
+        internal void PresentPlatformerLegendaryEncounter(string worldId, string locationId)
+        {
+            if (isActiveAndEnabled && HasCommittedPlatformerLegendaryEncounter(worldId, locationId)) ShowEncounter();
+        }
+
+        internal void CancelPlatformerLegendaryReveal(string worldId, string locationId)
+        {
+            if (!HasCommittedPlatformerLegendaryEncounter(worldId, locationId)) return;
+            _session.CancelEncounter();
+            _pendingNode = null;
+        }
 
         public bool CanOfferPlatformerCourse => _activeCourse != null && _session != null && _currentMap != null &&
             _activeCourse.SupportsLocation(_currentMap.Id, PlatformerLocationId(_currentMap));

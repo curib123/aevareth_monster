@@ -15,15 +15,43 @@ namespace Aevareth.UI
         [SerializeField] private string _alternativeLocationId;
         [SerializeField] private PlatformerTreasureChest _chest;
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
+        [SerializeField] private SpriteRenderer _tapArtwork;
+        [SerializeField, Min(.1f)] private float _interactionDistance = 2.4f;
         [SerializeField] private bool _onlyWhenAvailable;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
         [SerializeField, Min(0.1f)] private float _closedRetrySeconds = .5f;
         private bool _handled;
         private float _retryAt;
+        private bool _inDiscovery;
+
+        public bool RequiresTap => _chest != null || _legendaryReveal != null;
+
+        internal bool ContainsTap(Camera camera, Vector2 screenPosition)
+        {
+            if (!RequiresTap || !isActiveAndEnabled || camera == null || _tapArtwork == null ||
+                !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy ||
+                !TryGetComponent<BoxCollider2D>(out var hitbox) || !hitbox.enabled || !hitbox.isTrigger) return false;
+            Vector3 position = camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
+                _tapArtwork.transform.position.z - camera.transform.position.z));
+            Vector3 scale = hitbox.transform.lossyScale;
+            if (Mathf.Abs(scale.x) < .0001f || Mathf.Abs(scale.y) < .0001f) return false;
+            Vector2 local = (Vector2)hitbox.transform.InverseTransformPoint(position) - hitbox.offset;
+            Vector2 padding = new Vector2(.15f / Mathf.Abs(scale.x), .15f / Mathf.Abs(scale.y));
+            Vector2 half = hitbox.size * .5f + padding;
+            return Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y;
+        }
+
+        /// <summary>Deliberate nearby input is the only way to activate a chest or hidden Legendary.</summary>
+        public bool TryTap()
+        {
+            if (!RequiresTap || !isActiveAndEnabled || _inDiscovery || _player == null ||
+                Vector2.Distance(_player.position, GuidePosition) > _interactionDistance) return false;
+            return TryActivate(true);
+        }
 
         public void BindOwner(WorldMapScreen owner)
         {
-            if (_owner != owner) _handled = false;
+            if (_owner != owner) { CancelDiscovery(); _handled = false; }
             _owner = owner;
             if (_chest != null) _chest.Bind(owner, _worldId, _locationId);
         }
@@ -67,16 +95,51 @@ namespace Aevareth.UI
         {
             if (_player != null && other.attachedRigidbody == _player) _handled = false;
         }
-        private void OnDisable() => _handled = false;
+        private void OnDisable() { CancelDiscovery(); _handled = false; }
+
+        private void CancelDiscovery()
+        {
+            if (!_inDiscovery) return;
+            _inDiscovery = false;
+            _legendaryReveal?.CancelDiscovery();
+            if (_owner == null) return;
+            _owner.EndPlatformerDiscovery(this);
+            _owner.CancelPlatformerLegendaryReveal(_worldId, _locationId);
+        }
 
         private void TryEnter(Collider2D other)
         {
-            if (_handled || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
+            if (RequiresTap || _player == null || other.attachedRigidbody != _player) return;
+            TryActivate(false);
+        }
+
+        private bool TryActivate(bool tapped)
+        {
+            if ((!tapped && _handled) || _inDiscovery || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
                 _owner.CurrentMap == null || string.IsNullOrWhiteSpace(_worldId) ||
                 !string.Equals(_owner.CurrentMap.Id, _worldId, System.StringComparison.Ordinal) ||
-                _player == null || other.attachedRigidbody != _player ||
-                string.IsNullOrWhiteSpace(_locationId)) return;
-            if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return;
+                _player == null || string.IsNullOrWhiteSpace(_locationId)) return false;
+            if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return false;
+            if (tapped && _legendaryReveal != null)
+            {
+                if (!_owner.TryCommitPlatformerLegendaryEncounter(_worldId, _locationId)) return false;
+                if (!_owner.BeginPlatformerDiscovery(this)) return false;
+                _inDiscovery = true;
+                _handled = true;
+                _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
+                if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
+                if (!_legendaryReveal.PlayDiscovery(() =>
+                    {
+                        _inDiscovery = false;
+                        _owner.EndPlatformerDiscovery(this);
+                        _owner.PresentPlatformerLegendaryEncounter(_worldId, _locationId);
+                    }, CancelDiscovery))
+                {
+                    CancelDiscovery();
+                    return false;
+                }
+                return true;
+            }
             _handled = true;
             bool interaction = _chest != null && !_owner.IsPlatformerTreasureCollected(_worldId, _locationId);
             bool closed = false;
@@ -87,16 +150,14 @@ namespace Aevareth.UI
                 // inert and silent: nothing opens, nobody is moved, and it re-checks quietly while the player stands in it.
                 _handled = false;
                 _retryAt = Time.unscaledTime + _closedRetrySeconds;
-                return;
+                return false;
             }
             if (entered)
             {
                 if (interaction) _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
-                if (interaction && _legendaryReveal != null &&
-                    _owner.HasCommittedPlatformerLegendaryEncounter(_worldId, _locationId)) _legendaryReveal.PlayDiscovery();
                 if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
             }
-            else if (_chest == null && _respawn != null) _respawn.ReturnToCheckpoint();
+            else if (!tapped && _chest == null && _respawn != null) _respawn.ReturnToCheckpoint();
             else if (_chest != null)
             {
                 // A chest that could not open (for example a failed save) tries again shortly instead of
@@ -104,6 +165,7 @@ namespace Aevareth.UI
                 _handled = false;
                 _retryAt = Time.unscaledTime + _chestRetrySeconds;
             }
+            return entered;
         }
     }
 }

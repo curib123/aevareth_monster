@@ -343,10 +343,16 @@ namespace Aevareth.Tests.PlayMode
                         var right = (PlatformerTouchButton)typeof(PlatformerTouchControls).GetField("_right", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(controls);
                         var pointer = new PointerEventData(events) { pointerId = 41 };
                         right.OnPointerDown(pointer);
-                        float until = Time.realtimeSinceStartup + 3f;
-                        while (!session.Progress.HasCompleted(map.Id, "treasure-hollow") && Time.realtimeSinceStartup < until) yield return null;
+                        yield return new WaitForSeconds(.35f);
                         right.OnPointerUp(pointer);
-                        Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True, character + " should open the chest on contact");
+                        Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.False,
+                            character + " must be able to walk beside a chest without collecting it.");
+                        body.position = checkpoint.position;
+                        Physics2D.SyncTransforms();
+                        Assert.That(chest.GetComponent<PlatformerStoryPoint>().TryTap(), Is.True,
+                            character + " should open the nearby chest only after a deliberate tap.");
+                        float until = Time.realtimeSinceStartup + 4f;
+                        while (!session.Progress.HasCompleted(map.Id, "treasure-hollow") && Time.realtimeSinceStartup < until) yield return null;
                         Assert.That(session.Progress.HasCompleted(map.Id, "treasure-hollow"), Is.True);
                         var rewardTable = map.Nodes.Single(node => node.Id == "treasure-hollow").RandomTreasureRewards;
                         Assert.That(rewardTable, Is.Not.Null);

@@ -1812,6 +1812,12 @@ namespace Aevareth.Tests.PlayMode
             Physics2D.SyncTransforms();
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
+            if (point.RequiresTap)
+            {
+                Assert.That(point.TryTap(), Is.True, "A discovery fixture must explicitly tap its authored interaction target.");
+                yield return WaitFor(() => !screen.IsPlatformerDiscoveryPlaying,
+                    "The authored discovery reaction must finish before its conversation is acknowledged.");
+            }
             Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id, Is.EqualTo(node.Id),
                 "The authored trigger must commit the reached location. " + AppRoot.Instance.World.LastError);
         }

@@ -97,7 +97,10 @@ world/node identity give stable rolls across retries and reloads. Existing
 completion and commerce claims commit coins, inventory, overflow and story
 bonuses atomically. Already collected legacy boxes cannot claim again.
 
-Saved chest artwork/animation and the shared `StoryDialogueView` show the
+Every box now requires a deliberate short tap on its artwork within interaction
+range. Walking into it, holding to move, swiping or touching a HUD control grants
+nothing. Each world owns its elemental closed/opening/open artwork, idle motion,
+glow, particles and synchronized sound. Saved chest artwork/animation and the shared `StoryDialogueView` show the
 committed reward with icons and one acknowledgement. Larger story-bonus receipts
 retain their complete text. The open chest remains visible and its trigger
 becomes inactive. Routine template dialogue was shortened in 480 conversations
@@ -183,12 +186,16 @@ refuge is found by walking the ground road. Legendary encounter and acquisition 
 Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 
-Every canonical refuge has authored elemental clues, a short scale reveal,
-particle burst and original synchronized three-note sound. Discovery commits
-before presentation. Losing or retreating allows another attempt; defeat or
+Every canonical refuge owns an elemental hiding object with intermittent
+concealed eyes, blinking, ambient motion and occasional stronger trembling.
+A deliberate nearby tap starts strong shaking, brighter eyes and an elemental
+particle/audio reveal before the existing encounter presentation. Proximity
+never starts an encounter. Discovery commits before presentation. Losing or retreating allows another attempt; defeat or
 capture permanently closes the encounter. Existing ownership and retained
 experience also prevent reacquisition after release. Discovery, defeat and
 capture use existing story-flag storage without changing the save format.
+See [elemental discoveries](elemental-discoveries.md) for authored owners,
+explicit tools, animation tuning and validation evidence.
 Capture resistance is 3 for new encounters; interrupted saved battles retain
 their saved combat parameters. The exactly-1-HP requirement, native Prism,
 level-one acquisition, Ancient rewards and Rare Shop rules remain intact.
