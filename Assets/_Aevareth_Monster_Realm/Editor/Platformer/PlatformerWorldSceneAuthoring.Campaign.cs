@@ -210,7 +210,8 @@ namespace Aevareth.Editor
 
         internal static PlatformerStoryPoint[] AppendCourseLocations(GameObject course, MapDefinition map, MapNodeDefinition[] nodes, float startX, float step, float ground)
         {
-            if (course == null || map == null || nodes == null || Mathf.Abs(step) < 4f) throw new ArgumentException("Course locations need a map and separated authored stops.");
+            if (course == null || map == null || nodes == null || Mathf.Abs(step) < 4f)
+                throw new ArgumentException($"Course locations need a map and separated authored stops (course={course != null}, map={map != null}, nodes={nodes != null}, step={step}).");
             var view = course.GetComponent<PlatformerAdventureView>();var body = CampaignPlayerBody(course);
             var respawn = course.GetComponent<PlatformerRespawn>();
             if (view == null || body == null || respawn == null) throw new InvalidOperationException("Preserve the existing course movement and respawn owners.");

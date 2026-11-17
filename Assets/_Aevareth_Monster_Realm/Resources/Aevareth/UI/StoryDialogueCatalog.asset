@@ -21054,3 +21054,30 @@ MonoBehaviour:
   - Name: Wintergate Sentinel
     Portrait: {fileID: 0}
     Expressions: []
+  - Name: Elowen, Trail Courier
+    Portrait: {fileID: 1518007488, guid: 1b75a7215268bd548802b1f462739b5b, type: 3}
+    Expressions:
+    - Name: speaking
+      Portrait: {fileID: 1157066363, guid: 1b75a7215268bd548802b1f462739b5b, type: 3}
+    - Name: concerned
+      Portrait: {fileID: -874861828, guid: 1b75a7215268bd548802b1f462739b5b, type: 3}
+    - Name: happy
+      Portrait: {fileID: 1870005497, guid: 1b75a7215268bd548802b1f462739b5b, type: 3}
+  - Name: Torren, Traveling Trainer
+    Portrait: {fileID: -317711518, guid: 7de78a2d3a96d6140b1c2e3f6066db2e, type: 3}
+    Expressions:
+    - Name: speaking
+      Portrait: {fileID: 1861095018, guid: 7de78a2d3a96d6140b1c2e3f6066db2e, type: 3}
+    - Name: concerned
+      Portrait: {fileID: 99223601, guid: 7de78a2d3a96d6140b1c2e3f6066db2e, type: 3}
+    - Name: happy
+      Portrait: {fileID: 954036775, guid: 7de78a2d3a96d6140b1c2e3f6066db2e, type: 3}
+  - Name: Sivren, Star Researcher
+    Portrait: {fileID: -21731883, guid: 28aa02e55f0512a42a167ff0ee7b4deb, type: 3}
+    Expressions:
+    - Name: speaking
+      Portrait: {fileID: -276553045, guid: 28aa02e55f0512a42a167ff0ee7b4deb, type: 3}
+    - Name: concerned
+      Portrait: {fileID: 1519354811, guid: 28aa02e55f0512a42a167ff0ee7b4deb, type: 3}
+    - Name: happy
+      Portrait: {fileID: -779469955, guid: 28aa02e55f0512a42a167ff0ee7b4deb, type: 3}

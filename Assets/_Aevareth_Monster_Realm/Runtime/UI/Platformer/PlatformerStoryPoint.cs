@@ -17,13 +17,14 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
         [SerializeField] private SpriteRenderer _tapArtwork;
         [SerializeField, Min(.1f)] private float _interactionDistance = 2f;
+        [SerializeField] private bool _deliberateInteraction;
         [SerializeField] private bool _onlyWhenAvailable;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
         [SerializeField, Min(0.1f)] private float _closedRetrySeconds = .5f;
         private bool _handled;
         private float _retryAt;
 
-        public bool RequiresTap => _chest != null || _legendaryReveal != null;
+        public bool RequiresTap => _deliberateInteraction || _chest != null || _legendaryReveal != null;
 
         internal bool ContainsTap(Camera camera, Vector2 screenPosition)
         {
