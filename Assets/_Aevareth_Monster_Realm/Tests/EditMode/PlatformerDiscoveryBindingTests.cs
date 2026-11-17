@@ -23,7 +23,7 @@ namespace Aevareth.Tests.EditMode
                 var controls = opened.Root.GetComponentInChildren<PlatformerTouchControls>(true);
                 var targets = new SerializedObject(controls).FindProperty("_tapTargets");
                 var expected = map.Nodes.Where(n => n.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(n) != null).ToArray();
-                Assert.That(targets.arraySize, Is.EqualTo(expected.Length));
+                Assert.That(targets.arraySize, Is.EqualTo(points.Count(p => p.RequiresTap)));
                 foreach (var node in expected)
                 {
                     var point = points.Single(p => p.Matches(world, node.Id));

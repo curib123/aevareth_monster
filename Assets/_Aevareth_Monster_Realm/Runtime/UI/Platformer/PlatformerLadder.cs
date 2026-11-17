@@ -9,6 +9,7 @@ namespace Aevareth.UI
     {
         [SerializeField] private Transform _lowerLanding;
         [SerializeField] private Transform _upperLanding;
+        [SerializeField] private Transform _crestLanding;
         [SerializeField] private bool _automaticTraversal;
         [SerializeField] private bool _rightAscends = true;
 
@@ -17,12 +18,22 @@ namespace Aevareth.UI
             velocity = Vector2.zero;
             if (!isActiveAndEnabled || !_automaticTraversal || _lowerLanding == null || _upperLanding == null) return false;
             Vector2 start = _lowerLanding.position, end = _upperLanding.position;
+            if (end.y - start.y < .2f) return false;
+            float direction = input * (_rightAscends ? 1f : -1f);
+            if (_crestLanding != null)
+            {
+                Vector2 crest = _crestLanding.position;
+                float Distance(Vector2 a, Vector2 b) => Vector2.Distance(position,
+                    a + (b - a) * Mathf.Clamp01(Vector2.Dot(position - a, b - a) / (b - a).sqrMagnitude));
+                float first = Distance(start, crest), second = Distance(crest, end);
+                bool upperSegment = second < first - .001f || Mathf.Abs(first - second) <= .001f && direction >= 0;
+                if (upperSegment) start = crest; else end = crest;
+            }
             Vector2 span = end - start;
-            if (span.y < .2f) return false;
+            if (span.sqrMagnitude < .01f) return false;
             float length = span.magnitude;
             Vector2 axis = span / length;
             float along = Vector2.Dot(position - start, axis);
-            float direction = input * (_rightAscends ? 1f : -1f);
             if (!attached && (Mathf.Abs(direction) < .01f ||
                 Vector2.Distance(position, start + axis * Mathf.Clamp(along, 0, length)) > .6f)) return false;
             if ((direction > 0 && along >= length - .025f) || (direction < 0 && along <= .025f)) return false;
