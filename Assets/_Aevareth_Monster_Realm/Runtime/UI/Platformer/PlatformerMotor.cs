@@ -115,7 +115,7 @@ namespace Aevareth.UI
             float rate = Mathf.Approximately(target, 0f) || Mathf.Sign(target) != Mathf.Sign(velocity.x) ? _braking : _acceleration;
             velocity.x = IsSliding ? _slideDirection * _slideSpeed : Mathf.MoveTowards(velocity.x, target, rate * Time.fixedDeltaTime);
             if (velocity.y <= .05f && IsGrounded()) _lastGroundedAt = Time.time;
-            if (_inputEnabled && _move > .01f && velocity.y <= .05f && IsGrounded())
+            if (_inputEnabled && Mathf.Abs(_move) > .01f && velocity.y <= .05f && IsGrounded())
                 TryRequestAutoJump();
             if (_inputEnabled && Time.time <= _jumpExpiresAt && Time.time - _lastGroundedAt <= _coyoteSeconds)
             {
@@ -150,30 +150,43 @@ namespace Aevareth.UI
                 _autoJumpLookAhead <= 0f || _autoJumpMaximumHeight < _autoJumpMinimumHeight) return;
 
             var filter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
-            int count = _bodyCollider.Cast(Vector2.right, filter, _forwardHits, _autoJumpLookAhead);
+            float direction = Mathf.Sign(_move);
+            int count = _bodyCollider.Cast(Vector2.right * direction, filter, _forwardHits, _autoJumpLookAhead);
             float feet = _bodyCollider.bounds.min.y;
             for (int i = 0; i < count; i++)
             {
                 var hit = _forwardHits[i];
                 var blocker = hit.collider;
-                if (blocker == null || blocker == _bodyCollider || hit.normal.x > -.5f) continue;
+                if (blocker == null || blocker == _bodyCollider || hit.normal.x * direction > -.5f) continue;
                 Bounds bounds = blocker.bounds;
                 float height = bounds.max.y - feet;
-                if (height < _autoJumpMinimumHeight || height > _autoJumpMaximumHeight || !HasAutoJumpClearance(bounds)) continue;
+                if (height < _autoJumpMinimumHeight || height > _autoJumpMaximumHeight || !HasAutoJumpClearance(bounds, direction)) continue;
                 _autoJumpBlockedUntil = Time.time + _autoJumpCooldown;
                 RequestJump();
                 return;
             }
         }
 
-        private bool HasAutoJumpClearance(Bounds blockerBounds)
+        private bool HasAutoJumpClearance(Bounds blockerBounds, float direction)
         {
             Vector2 bodySize = _bodyCollider.bounds.size;
+            // Validate the near landing edge, not the far side of an arbitrarily wide terrace.
+            float edge = direction > 0f ? blockerBounds.min.x : blockerBounds.max.x;
             Vector2 center = new Vector2(
-                blockerBounds.max.x + bodySize.x * .5f + _autoJumpClearance,
+                edge + direction * (bodySize.x * .5f + _autoJumpClearance),
                 blockerBounds.max.y + bodySize.y * .5f + _autoJumpClearance);
             var filter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
+            float gravity = Mathf.Abs(Physics2D.gravity.y * _body.gravityScale);
+            if (gravity <= 0f) return false;
+            float rise = _jumpSpeed * _jumpSpeed / (2f * gravity);
+            if (rise < blockerBounds.max.y - _bodyCollider.bounds.min.y + _autoJumpClearance) return false;
+            // A low ceiling must not turn a held direction into repeated head impacts.
+            int overhead = _bodyCollider.Cast(Vector2.up, filter, _groundHits, rise);
+            for (int i = 0; i < overhead; i++)
+                if (_groundHits[i].collider != null && _groundHits[i].normal.y < -.5f &&
+                    !_groundHits[i].collider.usedByEffector) return false;
             int count = Physics2D.OverlapBox(center, bodySize, 0f, filter, _clearanceHits);
+            if (count == _clearanceHits.Length) return false;
             for (int i = 0; i < count; i++)
             {
                 var hit = _clearanceHits[i];

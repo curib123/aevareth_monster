@@ -153,5 +153,43 @@ namespace Aevareth.Tests.PlayMode
 
             Assert.That(launched, Is.True, "Moving right into a low authored blocker should auto-jump.");
         }
+
+        [UnityTest]
+        public IEnumerator MovingLeftAutomaticallyJumpsAndLandsOnAWideTerrace()
+        {
+            _blocker = new GameObject("Wide Left Terrace");
+            _blocker.transform.position = new Vector2(-4.85f, .35f);
+            _blocker.AddComponent<BoxCollider2D>().size = new Vector2(8f, .7f);
+            _motor.SetMove(-1f);
+            bool launched = false;
+            for (int i = 0; i < 100; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                launched |= _body.linearVelocity.y > 2f;
+                if (launched && _motor.Grounded) break;
+            }
+            Assert.That(launched, Is.True);
+            Assert.That(_motor.Grounded, Is.True);
+            Assert.That(_body.position.x, Is.LessThan(-1.25f));
+            Assert.That(_body.position.y, Is.EqualTo(1.2f).Within(.08f));
+        }
+
+        [UnityTest]
+        public IEnumerator LowCeilingPreventsAutomaticJumpLoops()
+        {
+            _blocker = new GameObject("Blocked Passage");
+            var step = _blocker.AddComponent<BoxCollider2D>();
+            step.offset = new Vector2(1.1f, .35f);
+            step.size = new Vector2(.5f, .7f);
+            var ceiling = _blocker.AddComponent<BoxCollider2D>();
+            ceiling.offset = new Vector2(0f, 1.5f);
+            ceiling.size = new Vector2(4f, .3f);
+            _motor.SetMove(1f);
+            for (int i = 0; i < 60; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                Assert.That(_body.linearVelocity.y, Is.LessThan(.2f));
+            }
+        }
     }
 }
