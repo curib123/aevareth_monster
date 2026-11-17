@@ -1,0 +1,291 @@
+fileFormatVersion: 2
+guid: 01790f49dc3b78246875072cef9a13e6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3351263632749039361
+    second: zephyr-heights_0
+  - first:
+      213: -4849634777518664997
+    second: zephyr-heights_1
+  - first:
+      213: 499162159857359496
+    second: zephyr-heights_2
+  - first:
+      213: -4884320024798974808
+    second: zephyr-heights_3
+  - first:
+      213: -7246680574765926251
+    second: zephyr-heights_4
+  - first:
+      213: -3979857530113095571
+    second: zephyr-heights_5
+  - first:
+      213: 925821234096526567
+    second: zephyr-heights_6
+  - first:
+      213: -5964993548562129263
+    second: zephyr-heights_7
+  - first:
+      213: 3506711657601839986
+    second: zephyr-heights_8
+  - first:
+      213: 1675594706213944646
+    second: zephyr-heights_9
+  - first:
+      213: -191466529934700406
+    second: zephyr-heights_10
+  - first:
+      213: 2903877079732298624
+    second: zephyr-heights_11
+  - first:
+      213: 7771819689152614355
+    second: zephyr-heights_12
+  - first:
+      213: -5070341105736923534
+    second: zephyr-heights_13
+  - first:
+      213: 5559275259446362238
+    second: zephyr-heights_14
+  - first:
+      213: 5579502131249382763
+    second: zephyr-heights_15
+  - first:
+      213: -6149931529337289662
+    second: zephyr-heights_16
+  - first:
+      213: 5299818594649948632
+    second: zephyr-heights_17
+  - first:
+      213: -5822159886204105857
+    second: zephyr-heights_18
+  - first:
+      213: -4940154608020348495
+    second: zephyr-heights_19
+  - first:
+      213: -4095621775008525565
+    second: zephyr-heights_20
+  - first:
+      213: -5069264374340078215
+    second: zephyr-heights_21
+  - first:
+      213: -7062968821809936857
+    second: zephyr-heights_22
+  - first:
+      213: -5451139844670286351
+    second: zephyr-heights_23
+  - first:
+      213: -8918319271785272773
+    second: zephyr-heights_24
+  - first:
+      213: -1611785021378399033
+    second: zephyr-heights_25
+  - first:
+      213: 289406190267703321
+    second: zephyr-heights_26
+  - first:
+      213: -2255457657984163406
+    second: zephyr-heights_27
+  - first:
+      213: -1907966575812604073
+    second: zephyr-heights_28
+  - first:
+      213: 8623799750280728182
+    second: zephyr-heights_29
+  - first:
+      213: -2291460068151168417
+    second: zephyr-heights_30
+  - first:
+      213: 499952080534424129
+    second: zephyr-heights_31
+  - first:
+      213: 8070558820668012256
+    second: zephyr-heights_32
+  - first:
+      213: -5333353877751468172
+    second: zephyr-heights_33
+  - first:
+      213: -7155375394679832230
+    second: zephyr-heights_34
+  - first:
+      213: 6095625186450242710
+    second: zephyr-heights_35
+  - first:
+      213: -633958110480970143
+    second: zephyr-heights_36
+  - first:
+      213: 7761057329841752758
+    second: zephyr-heights_37
+  - first:
+      213: 6225375370620652743
+    second: zephyr-heights_38
+  - first:
+      213: 2367016871597672973
+    second: zephyr-heights_39
+  - first:
+      213: 6740029374087687646
+    second: zephyr-heights_40
+  - first:
+      213: -97289246489309420
+    second: zephyr-heights_41
+  - first:
+      213: -333960357882464571
+    second: zephyr-heights_42
+  - first:
+      213: -3835255990339088593
+    second: zephyr-heights_43
+  - first:
+      213: 7910251950637548792
+    second: zephyr-heights_44
+  - first:
+      213: -549296476882822772
+    second: zephyr-heights_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Discovery
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 210
+        width: 881
+        height: 863
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3c092ca7e5252e48b83215613229027
+      internalID: 2062565824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 84649f4580e4502468f6b15b51357013
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Discovery: 2062565824
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,787 @@
+fileFormatVersion: 2
+guid: 7de78a2d3a96d6140b1c2e3f6066db2e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3386924971857839285
+    second: torren_0
+  - first:
+      213: -5328129197349662929
+    second: torren_1
+  - first:
+      213: -3240597383814394768
+    second: torren_2
+  - first:
+      213: -5108530939077769957
+    second: torren_3
+  - first:
+      213: 6886066436427392941
+    second: torren_4
+  - first:
+      213: -2810346411451213701
+    second: torren_5
+  - first:
+      213: 7774861001742185078
+    second: torren_6
+  - first:
+      213: -4550266377430435469
+    second: torren_7
+  - first:
+      213: 8956389421198578043
+    second: torren_8
+  - first:
+      213: -3038006795915524047
+    second: torren_9
+  - first:
+      213: 5087463329749894333
+    second: torren_10
+  - first:
+      213: 7026874273881927145
+    second: torren_11
+  - first:
+      213: 3413329784353526020
+    second: torren_12
+  - first:
+      213: 5508623001461553607
+    second: torren_13
+  - first:
+      213: 1890767318033016875
+    second: torren_14
+  - first:
+      213: -2887044178250385177
+    second: torren_15
+  - first:
+      213: 1162987793159911407
+    second: torren_16
+  - first:
+      213: 459615226808390893
+    second: torren_17
+  - first:
+      213: 5931647996504170134
+    second: torren_18
+  - first:
+      213: -9171878535533697637
+    second: torren_19
+  - first:
+      213: 5687049404376298458
+    second: torren_20
+  - first:
+      213: 9176728221547597465
+    second: torren_21
+  - first:
+      213: -244975589150502995
+    second: torren_22
+  - first:
+      213: 3758791553351653902
+    second: torren_23
+  - first:
+      213: -8381995183716718980
+    second: torren_24
+  - first:
+      213: 720989387611936488
+    second: torren_25
+  - first:
+      213: 1132370898696074711
+    second: torren_26
+  - first:
+      213: 2602894760099393497
+    second: torren_27
+  - first:
+      213: 2859138150790297821
+    second: torren_28
+  - first:
+      213: -6499479653384727124
+    second: torren_29
+  - first:
+      213: -5883525605061353962
+    second: torren_30
+  - first:
+      213: -1637724525505257928
+    second: torren_31
+  - first:
+      213: -8180008671087516916
+    second: torren_32
+  - first:
+      213: -4916682066593349729
+    second: torren_33
+  - first:
+      213: 7848623528504470264
+    second: torren_34
+  - first:
+      213: 5052072635987727542
+    second: torren_35
+  - first:
+      213: -7745630073942076136
+    second: torren_36
+  - first:
+      213: -7997971500264448541
+    second: torren_37
+  - first:
+      213: -8777190339691127521
+    second: torren_38
+  - first:
+      213: -6049210155814976620
+    second: torren_39
+  - first:
+      213: 2128606048412113008
+    second: torren_40
+  - first:
+      213: -6727131633330858346
+    second: torren_41
+  - first:
+      213: 4652944689617315090
+    second: torren_42
+  - first:
+      213: -2114730208261351820
+    second: torren_43
+  - first:
+      213: 6255366699438462909
+    second: torren_44
+  - first:
+      213: 70471692857481866
+    second: torren_45
+  - first:
+      213: -6962493709152738935
+    second: torren_46
+  - first:
+      213: 6710364460342254443
+    second: torren_47
+  - first:
+      213: -5341510009424046659
+    second: torren_48
+  - first:
+      213: -4167806718771156216
+    second: torren_49
+  - first:
+      213: 8086336926419974412
+    second: torren_50
+  - first:
+      213: 2985989503422628903
+    second: torren_51
+  - first:
+      213: -6721201464522818533
+    second: torren_52
+  - first:
+      213: 825523902896062719
+    second: torren_53
+  - first:
+      213: 7286902580843984546
+    second: torren_54
+  - first:
+      213: 3535530969946872189
+    second: torren_55
+  - first:
+      213: -4203994107205154831
+    second: torren_56
+  - first:
+      213: 1640251147003179632
+    second: torren_57
+  - first:
+      213: 896750658987790807
+    second: torren_58
+  - first:
+      213: 8236810241630126267
+    second: torren_59
+  - first:
+      213: -8666100907526528246
+    second: torren_60
+  - first:
+      213: -3865678138074399235
+    second: torren_61
+  - first:
+      213: -8593029430616189904
+    second: torren_62
+  - first:
+      213: -8562486913095159453
+    second: torren_63
+  - first:
+      213: 823320195756006493
+    second: torren_64
+  - first:
+      213: -4008217706630566245
+    second: torren_65
+  - first:
+      213: 5547776512879073269
+    second: torren_66
+  - first:
+      213: 36602373753718024
+    second: torren_67
+  - first:
+      213: 4865639788142399730
+    second: torren_68
+  - first:
+      213: 4461909523692499656
+    second: torren_69
+  - first:
+      213: -5396808606141053119
+    second: torren_70
+  - first:
+      213: 4926100922141819562
+    second: torren_71
+  - first:
+      213: -7911178930845492599
+    second: torren_72
+  - first:
+      213: -6486831591662247792
+    second: torren_73
+  - first:
+      213: -7465833974817196220
+    second: torren_74
+  - first:
+      213: -6989402668248715221
+    second: torren_75
+  - first:
+      213: -4248142601294080587
+    second: torren_76
+  - first:
+      213: -5875172443866061518
+    second: torren_77
+  - first:
+      213: -5401089844679499847
+    second: torren_78
+  - first:
+      213: -3324313809578553743
+    second: torren_79
+  - first:
+      213: 5433117396467914559
+    second: torren_80
+  - first:
+      213: 1383974315382833840
+    second: torren_81
+  - first:
+      213: 3330719673311951271
+    second: torren_82
+  - first:
+      213: -2499488748105729210
+    second: torren_83
+  - first:
+      213: 1266101998651843509
+    second: torren_84
+  - first:
+      213: 4982509651730926666
+    second: torren_85
+  - first:
+      213: -5490113577805864537
+    second: torren_86
+  - first:
+      213: -7514810412062719485
+    second: torren_87
+  - first:
+      213: -5623316069937054212
+    second: torren_88
+  - first:
+      213: -6970998697026600764
+    second: torren_89
+  - first:
+      213: -8783984938557600581
+    second: torren_90
+  - first:
+      213: 5271188919255872948
+    second: torren_91
+  - first:
+      213: -4154167542954814492
+    second: torren_92
+  - first:
+      213: -5857551892708371278
+    second: torren_93
+  - first:
+      213: 5711752083844834338
+    second: torren_94
+  - first:
+      213: -7688593920770210722
+    second: torren_95
+  - first:
+      213: 142820722623357929
+    second: torren_96
+  - first:
+      213: -9017989816526301299
+    second: torren_97
+  - first:
+      213: -8808301248118795439
+    second: torren_98
+  - first:
+      213: -890167471139874516
+    second: torren_99
+  - first:
+      213: -8578149802178800363
+    second: torren_100
+  - first:
+      213: -685184151836703968
+    second: torren_101
+  - first:
+      213: 7640079547833235313
+    second: torren_102
+  - first:
+      213: 5721493873669990741
+    second: torren_103
+  - first:
+      213: 1317677325366267637
+    second: torren_104
+  - first:
+      213: 6954759130455498165
+    second: torren_105
+  - first:
+      213: -898282484439990916
+    second: torren_106
+  - first:
+      213: -1544888340668292425
+    second: torren_107
+  - first:
+      213: 5869516977962082251
+    second: torren_108
+  - first:
+      213: -723099016415223419
+    second: torren_109
+  - first:
+      213: -8559182925338017420
+    second: torren_110
+  - first:
+      213: -5701646429029235889
+    second: torren_111
+  - first:
+      213: 6121381143654385679
+    second: torren_112
+  - first:
+      213: 7309058186895565481
+    second: torren_113
+  - first:
+      213: -3045757979648418789
+    second: torren_114
+  - first:
+      213: -1859324418563777219
+    second: torren_115
+  - first:
+      213: -4223294270248569852
+    second: torren_116
+  - first:
+      213: -2587336127263216600
+    second: torren_117
+  - first:
+      213: -2006157785133248206
+    second: torren_118
+  - first:
+      213: -2500485233827810929
+    second: torren_119
+  - first:
+      213: -6366171167147581577
+    second: torren_120
+  - first:
+      213: 7427226468171921576
+    second: torren_121
+  - first:
+      213: 265494431068985937
+    second: torren_122
+  - first:
+      213: 3488522012265111582
+    second: torren_123
+  - first:
+      213: 9057207140058109005
+    second: torren_124
+  - first:
+      213: -7737108690367958871
+    second: torren_125
+  - first:
+      213: 6487720577530455924
+    second: torren_126
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Idle
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 739
+        width: 146
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc882d4279a4fa54c92de474391604ba
+      internalID: -890419679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blink
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 739
+        width: 145
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8443db628f11ecb42af3146a1c61f181
+      internalID: -1422245941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Talk
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 739
+        width: 197
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc258c23bd59047489f8c79b6a910baf
+      internalID: -848908095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: React
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 739
+        width: 166
+        height: 336
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fba0f764e07c5641bb10082a8324c63
+      internalID: 1556859822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk0
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 381
+        width: 195
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6dbd207d8840544388af7b914b08279
+      internalID: 1008032359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk1
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 380
+        width: 136
+        height: 333
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c6f576bbcf3bd43b39afd365782154
+      internalID: -1864810706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk2
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 381
+        width: 209
+        height: 332
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 607199100a3915b4c93983dcc07eb307
+      internalID: -676581874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk3
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 379
+        width: 140
+        height: 334
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a6438c9104d664ba81b7ccbdd2d0c6
+      internalID: -1567976960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portrait
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 24
+        width: 252
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cef0c40f0fc536d43a2d6b971d698216
+      internalID: -317711518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Speaking
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 24
+        width: 260
+        height: 325
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe3da00a34676f3479dce2bd16888766
+      internalID: 1861095018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Concerned
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 24
+        width: 287
+        height: 326
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7da2462a7157f8b419d8f445881ee027
+      internalID: 99223601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Happy
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 24
+        width: 267
+        height: 328
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97586b466bc21f040bec40c6cb9c0ff8
+      internalID: 954036775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b008b201d90dde54a8d8ce9441401751
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blink: -1422245941
+      Concerned: 99223601
+      Happy: 954036775
+      Idle: -890419679
+      Portrait: -317711518
+      React: 1556859822
+      Speaking: 1861095018
+      Talk: -848908095
+      Walk0: 1008032359
+      Walk1: -1864810706
+      Walk2: -676581874
+      Walk3: -1567976960
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

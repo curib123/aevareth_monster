@@ -1,0 +1,210 @@
+fileFormatVersion: 2
+guid: 2d4395b139a355b43a890e55e04af046
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3588654130826275847
+    second: emberfall-peaks_0
+  - first:
+      213: -6678939880807941143
+    second: emberfall-peaks_1
+  - first:
+      213: 6907123221777704047
+    second: emberfall-peaks_2
+  - first:
+      213: 6946460072165316366
+    second: emberfall-peaks_3
+  - first:
+      213: -643878664640811708
+    second: emberfall-peaks_4
+  - first:
+      213: -5985791339857245546
+    second: emberfall-peaks_5
+  - first:
+      213: 4584574374194197044
+    second: emberfall-peaks_6
+  - first:
+      213: 6109795052958314363
+    second: emberfall-peaks_7
+  - first:
+      213: -2891450460751076757
+    second: emberfall-peaks_8
+  - first:
+      213: 5127748598517965092
+    second: emberfall-peaks_9
+  - first:
+      213: 1319610910741255549
+    second: emberfall-peaks_10
+  - first:
+      213: 724555442950869177
+    second: emberfall-peaks_11
+  - first:
+      213: -6956949811312130630
+    second: emberfall-peaks_12
+  - first:
+      213: 7270435994608487195
+    second: emberfall-peaks_13
+  - first:
+      213: -3931001318856418054
+    second: emberfall-peaks_14
+  - first:
+      213: -4318110152939947396
+    second: emberfall-peaks_15
+  - first:
+      213: 3859600866996910879
+    second: emberfall-peaks_16
+  - first:
+      213: -9156976523823345821
+    second: emberfall-peaks_17
+  - first:
+      213: -4810491337068891665
+    second: emberfall-peaks_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Discovery
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 149
+        width: 1247
+        height: 788
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5eedb11498a0494c9c8daff2dc585bb
+      internalID: -1786360596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6ed56914cff8c424ca194e7f533c83b0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Discovery: -1786360596
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
