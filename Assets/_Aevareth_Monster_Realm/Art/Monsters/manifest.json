@@ -19635,16 +19635,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.620594,
+              "transparentFraction": 0.732059,
               "visibleBounds": [
-                87,
-                219,
-                700,
-                820
+                88,
+                242,
+                692,
+                818
               ],
-              "sha256": "bbd795ebde789c62a9804da1337d45c5f5a02f9f888f83e4c790899120b0e966",
+              "sha256": "65a3cec90ae6c3e9a6f256485b847be52a1e7d692fba3263e4c622976ed649d2",
               "spriteName": "Oakwarden_Stage05"
             },
             "back": {
@@ -19654,16 +19654,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.620594,
+              "transparentFraction": 0.732059,
               "visibleBounds": [
-                87,
-                219,
-                700,
-                820
+                88,
+                242,
+                692,
+                818
               ],
-              "sha256": "bbd795ebde789c62a9804da1337d45c5f5a02f9f888f83e4c790899120b0e966",
+              "sha256": "65a3cec90ae6c3e9a6f256485b847be52a1e7d692fba3263e4c622976ed649d2",
               "spriteName": "Oakwarden_Stage05"
             },
             "canonical": {
@@ -19673,16 +19673,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.620594,
+              "transparentFraction": 0.732059,
               "visibleBounds": [
-                87,
-                219,
-                700,
-                820
+                88,
+                242,
+                692,
+                818
               ],
-              "sha256": "bbd795ebde789c62a9804da1337d45c5f5a02f9f888f83e4c790899120b0e966",
+              "sha256": "65a3cec90ae6c3e9a6f256485b847be52a1e7d692fba3263e4c622976ed649d2",
               "spriteName": "Oakwarden_Stage05"
             }
           }
@@ -20748,16 +20748,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.596555,
+              "transparentFraction": 0.746525,
               "visibleBounds": [
-                80,
+                98,
                 169,
-                728,
-                834
+                711,
+                833
               ],
-              "sha256": "4204e9fc03b2e7a9f28025a36b29da66afaad3e12a49cb9bf19e01e4a2b1d8e9",
+              "sha256": "a6e1ab2649f07e933d69440d1b43d31b68ab632343fe8e0fdf3e3e5f187a1370",
               "spriteName": "Abysswarden_Stage05"
             },
             "back": {
@@ -20767,16 +20767,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.596555,
+              "transparentFraction": 0.746525,
               "visibleBounds": [
-                80,
+                98,
                 169,
-                728,
-                834
+                711,
+                833
               ],
-              "sha256": "4204e9fc03b2e7a9f28025a36b29da66afaad3e12a49cb9bf19e01e4a2b1d8e9",
+              "sha256": "a6e1ab2649f07e933d69440d1b43d31b68ab632343fe8e0fdf3e3e5f187a1370",
               "spriteName": "Abysswarden_Stage05"
             },
             "canonical": {
@@ -20786,16 +20786,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.596555,
+              "transparentFraction": 0.746525,
               "visibleBounds": [
-                80,
+                98,
                 169,
-                728,
-                834
+                711,
+                833
               ],
-              "sha256": "4204e9fc03b2e7a9f28025a36b29da66afaad3e12a49cb9bf19e01e4a2b1d8e9",
+              "sha256": "a6e1ab2649f07e933d69440d1b43d31b68ab632343fe8e0fdf3e3e5f187a1370",
               "spriteName": "Abysswarden_Stage05"
             }
           }
@@ -21861,16 +21861,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.612141,
+              "transparentFraction": 0.695683,
               "visibleBounds": [
-                51,
-                151,
-                717,
+                122,
+                152,
+                645,
                 873
               ],
-              "sha256": "c824f2fa46813fb38f931b98b04b106691e66d8ce34457fabbea4e27cbd17efb",
+              "sha256": "d18e31eb321ab3d3f4e4763a1effa265a3b2a29fe66b92741b21dddd84ff023d",
               "spriteName": "Emberwarden_Stage05"
             },
             "back": {
@@ -21880,16 +21880,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.612141,
+              "transparentFraction": 0.695683,
               "visibleBounds": [
-                51,
-                151,
-                717,
+                122,
+                152,
+                645,
                 873
               ],
-              "sha256": "c824f2fa46813fb38f931b98b04b106691e66d8ce34457fabbea4e27cbd17efb",
+              "sha256": "d18e31eb321ab3d3f4e4763a1effa265a3b2a29fe66b92741b21dddd84ff023d",
               "spriteName": "Emberwarden_Stage05"
             },
             "canonical": {
@@ -21899,16 +21899,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.612141,
+              "transparentFraction": 0.695683,
               "visibleBounds": [
-                51,
-                151,
-                717,
+                122,
+                152,
+                645,
                 873
               ],
-              "sha256": "c824f2fa46813fb38f931b98b04b106691e66d8ce34457fabbea4e27cbd17efb",
+              "sha256": "d18e31eb321ab3d3f4e4763a1effa265a3b2a29fe66b92741b21dddd84ff023d",
               "spriteName": "Emberwarden_Stage05"
             }
           }
@@ -22974,16 +22974,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.848569,
+              "transparentFraction": 0.880829,
               "visibleBounds": [
                 152,
-                332,
-                570,
+                326,
+                571,
                 729
               ],
-              "sha256": "7e6cb647207282315a318686243f741c94c86c25355166ecfede2a2f35069d12",
+              "sha256": "fdbeea42d2a45135773a6c106c72a7ea4154f05dfe5491228c1e0f3dfb0470da",
               "spriteName": "Galewarden_Stage05"
             },
             "back": {
@@ -22993,16 +22993,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.848569,
+              "transparentFraction": 0.880829,
               "visibleBounds": [
                 152,
-                332,
-                570,
+                326,
+                571,
                 729
               ],
-              "sha256": "7e6cb647207282315a318686243f741c94c86c25355166ecfede2a2f35069d12",
+              "sha256": "fdbeea42d2a45135773a6c106c72a7ea4154f05dfe5491228c1e0f3dfb0470da",
               "spriteName": "Galewarden_Stage05"
             },
             "canonical": {
@@ -23012,16 +23012,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.848569,
+              "transparentFraction": 0.880829,
               "visibleBounds": [
                 152,
-                332,
-                570,
+                326,
+                571,
                 729
               ],
-              "sha256": "7e6cb647207282315a318686243f741c94c86c25355166ecfede2a2f35069d12",
+              "sha256": "fdbeea42d2a45135773a6c106c72a7ea4154f05dfe5491228c1e0f3dfb0470da",
               "spriteName": "Galewarden_Stage05"
             }
           }
@@ -24087,16 +24087,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.636744,
+              "transparentFraction": 0.731098,
               "visibleBounds": [
-                66,
-                169,
-                700,
-                853
+                42,
+                350,
+                725,
+                854
               ],
-              "sha256": "9d674c512a9c7853a2425b27aefcd6af6a726c44c4d3a1ce57164461e7a9f429",
+              "sha256": "d5651170b72f3769b484f628e9eb25e0caaca63ed96cd400b4fb8a8893726375",
               "spriteName": "Stormwarden_Stage05"
             },
             "back": {
@@ -24106,16 +24106,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.636744,
+              "transparentFraction": 0.731098,
               "visibleBounds": [
-                66,
-                169,
-                700,
-                853
+                42,
+                350,
+                725,
+                854
               ],
-              "sha256": "9d674c512a9c7853a2425b27aefcd6af6a726c44c4d3a1ce57164461e7a9f429",
+              "sha256": "d5651170b72f3769b484f628e9eb25e0caaca63ed96cd400b4fb8a8893726375",
               "spriteName": "Stormwarden_Stage05"
             },
             "canonical": {
@@ -24125,16 +24125,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.636744,
+              "transparentFraction": 0.731098,
               "visibleBounds": [
-                66,
-                169,
-                700,
-                853
+                42,
+                350,
+                725,
+                854
               ],
-              "sha256": "9d674c512a9c7853a2425b27aefcd6af6a726c44c4d3a1ce57164461e7a9f429",
+              "sha256": "d5651170b72f3769b484f628e9eb25e0caaca63ed96cd400b4fb8a8893726375",
               "spriteName": "Stormwarden_Stage05"
             }
           }
@@ -25200,16 +25200,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.605923,
+              "transparentFraction": 0.688941,
               "visibleBounds": [
-                42,
-                195,
-                700,
+                40,
+                317,
+                702,
                 857
               ],
-              "sha256": "3750f58c66518f3ffdb1f504755ee3efc13a5703239924d8aea071ebb4bd6fa5",
+              "sha256": "d1a0ce5fe88adc82e8ee6a6d5d5d521d20eae39479cf249d6d33bce617bc1925",
               "spriteName": "Glacierwarden_Stage05"
             },
             "back": {
@@ -25219,16 +25219,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.605923,
+              "transparentFraction": 0.688941,
               "visibleBounds": [
-                42,
-                195,
-                700,
+                40,
+                317,
+                702,
                 857
               ],
-              "sha256": "3750f58c66518f3ffdb1f504755ee3efc13a5703239924d8aea071ebb4bd6fa5",
+              "sha256": "d1a0ce5fe88adc82e8ee6a6d5d5d521d20eae39479cf249d6d33bce617bc1925",
               "spriteName": "Glacierwarden_Stage05"
             },
             "canonical": {
@@ -25238,16 +25238,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.605923,
+              "transparentFraction": 0.688941,
               "visibleBounds": [
-                42,
-                195,
-                700,
+                40,
+                317,
+                702,
                 857
               ],
-              "sha256": "3750f58c66518f3ffdb1f504755ee3efc13a5703239924d8aea071ebb4bd6fa5",
+              "sha256": "d1a0ce5fe88adc82e8ee6a6d5d5d521d20eae39479cf249d6d33bce617bc1925",
               "spriteName": "Glacierwarden_Stage05"
             }
           }
@@ -26313,16 +26313,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.667974,
+              "transparentFraction": 0.723974,
               "visibleBounds": [
-                61,
-                181,
-                720,
+                69,
+                175,
+                712,
                 834
               ],
-              "sha256": "d0b59c268926825863c5c897a75300fe4d22172a90fd8359a0e82103f857bf25",
+              "sha256": "01e4e359780e23eb8b7ab5c2bb590b8ea62b4f84f49f0fb0d7d2a67d6308d7b3",
               "spriteName": "Dawnwarden_Stage05"
             },
             "back": {
@@ -26332,16 +26332,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.667974,
+              "transparentFraction": 0.723974,
               "visibleBounds": [
-                61,
-                181,
-                720,
+                69,
+                175,
+                712,
                 834
               ],
-              "sha256": "d0b59c268926825863c5c897a75300fe4d22172a90fd8359a0e82103f857bf25",
+              "sha256": "01e4e359780e23eb8b7ab5c2bb590b8ea62b4f84f49f0fb0d7d2a67d6308d7b3",
               "spriteName": "Dawnwarden_Stage05"
             },
             "canonical": {
@@ -26351,16 +26351,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.667974,
+              "transparentFraction": 0.723974,
               "visibleBounds": [
-                61,
-                181,
-                720,
+                69,
+                175,
+                712,
                 834
               ],
-              "sha256": "d0b59c268926825863c5c897a75300fe4d22172a90fd8359a0e82103f857bf25",
+              "sha256": "01e4e359780e23eb8b7ab5c2bb590b8ea62b4f84f49f0fb0d7d2a67d6308d7b3",
               "spriteName": "Dawnwarden_Stage05"
             }
           }
@@ -27426,16 +27426,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.607689,
+              "transparentFraction": 0.799033,
               "visibleBounds": [
-                56,
-                184,
+                57,
+                295,
                 712,
                 839
               ],
-              "sha256": "53e2c9dc4d428d77731e29a1d6d913e2aff0bd8a975a5b9a30e487d0478d0ba1",
+              "sha256": "97cc3870a18758a42235dd059c13f000dc960f1cd99269969314ee6c8a9b4f72",
               "spriteName": "Duskwarden_Stage05"
             },
             "back": {
@@ -27445,16 +27445,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.607689,
+              "transparentFraction": 0.799033,
               "visibleBounds": [
-                56,
-                184,
+                57,
+                295,
                 712,
                 839
               ],
-              "sha256": "53e2c9dc4d428d77731e29a1d6d913e2aff0bd8a975a5b9a30e487d0478d0ba1",
+              "sha256": "97cc3870a18758a42235dd059c13f000dc960f1cd99269969314ee6c8a9b4f72",
               "spriteName": "Duskwarden_Stage05"
             },
             "canonical": {
@@ -27464,16 +27464,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.607689,
+              "transparentFraction": 0.799033,
               "visibleBounds": [
-                56,
-                184,
+                57,
+                295,
                 712,
                 839
               ],
-              "sha256": "53e2c9dc4d428d77731e29a1d6d913e2aff0bd8a975a5b9a30e487d0478d0ba1",
+              "sha256": "97cc3870a18758a42235dd059c13f000dc960f1cd99269969314ee6c8a9b4f72",
               "spriteName": "Duskwarden_Stage05"
             }
           }
@@ -28539,16 +28539,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67237,
+              "transparentFraction": 0.740171,
               "visibleBounds": [
-                92,
-                173,
-                706,
-                828
+                73,
+                245,
+                726,
+                827
               ],
-              "sha256": "a74202b29df0c4594bf187ae76c947ed8c0db33af2328cbdbe96e180adccf71d",
+              "sha256": "be673ef3d55e1aae38663e4bfdff4a7f9263a981f2334c72a14e6c3b9baf3a77",
               "spriteName": "Thornwarden_Stage05"
             },
             "back": {
@@ -28558,16 +28558,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67237,
+              "transparentFraction": 0.740171,
               "visibleBounds": [
-                92,
-                173,
-                706,
-                828
+                73,
+                245,
+                726,
+                827
               ],
-              "sha256": "a74202b29df0c4594bf187ae76c947ed8c0db33af2328cbdbe96e180adccf71d",
+              "sha256": "be673ef3d55e1aae38663e4bfdff4a7f9263a981f2334c72a14e6c3b9baf3a77",
               "spriteName": "Thornwarden_Stage05"
             },
             "canonical": {
@@ -28577,16 +28577,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67237,
+              "transparentFraction": 0.740171,
               "visibleBounds": [
-                92,
-                173,
-                706,
-                828
+                73,
+                245,
+                726,
+                827
               ],
-              "sha256": "a74202b29df0c4594bf187ae76c947ed8c0db33af2328cbdbe96e180adccf71d",
+              "sha256": "be673ef3d55e1aae38663e4bfdff4a7f9263a981f2334c72a14e6c3b9baf3a77",
               "spriteName": "Thornwarden_Stage05"
             }
           }
@@ -29652,16 +29652,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.639587,
+              "transparentFraction": 0.653431,
               "visibleBounds": [
-                66,
+                54,
                 168,
-                702,
-                856
+                713,
+                855
               ],
-              "sha256": "a5779f66dabc16dc2d27e68a03287dd0b26276a522df99b2a5b94c813688274a",
+              "sha256": "2f2b2ac01b83294f7a8985a3ba4b9c89e99884994c2d93fe1bf1cc655bba8213",
               "spriteName": "Mindwarden_Stage05"
             },
             "back": {
@@ -29671,16 +29671,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.639587,
+              "transparentFraction": 0.653431,
               "visibleBounds": [
-                66,
+                54,
                 168,
-                702,
-                856
+                713,
+                855
               ],
-              "sha256": "a5779f66dabc16dc2d27e68a03287dd0b26276a522df99b2a5b94c813688274a",
+              "sha256": "2f2b2ac01b83294f7a8985a3ba4b9c89e99884994c2d93fe1bf1cc655bba8213",
               "spriteName": "Mindwarden_Stage05"
             },
             "canonical": {
@@ -29690,16 +29690,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.639587,
+              "transparentFraction": 0.653431,
               "visibleBounds": [
-                66,
+                54,
                 168,
-                702,
-                856
+                713,
+                855
               ],
-              "sha256": "a5779f66dabc16dc2d27e68a03287dd0b26276a522df99b2a5b94c813688274a",
+              "sha256": "2f2b2ac01b83294f7a8985a3ba4b9c89e99884994c2d93fe1bf1cc655bba8213",
               "spriteName": "Mindwarden_Stage05"
             }
           }
