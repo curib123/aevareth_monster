@@ -50,7 +50,18 @@ namespace Aevareth.Tests.EditMode
                 foreach (bool tactical in new[] { false, true })
                 {
                     var outcomes = new List<Outcome>();
-                    for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(map, node, opponents, players, count, seed, tactical, choose));
+                    var landed = new List<int>();
+                    for (int seed = 1; seed <= SeedCount; seed++)
+                        outcomes.Add(Simulate(map, node, opponents, players, count, seed, tactical, choose, opponentHits: landed));
+                    landed.Sort();
+                    if (landed.Count > 0)
+                    {
+                        int median = landed[landed.Count / 2];
+                        TestContext.WriteLine($"{example.Id} party={count} tactical={tactical}: " +
+                            $"median {median} landed actions per defeated opponent ({landed.Count} samples)");
+                        if (example.Id == "sparring") Assert.That(median, Is.InRange(3, 5), "First trainer");
+                        if (example.Id == "root-warden") Assert.That(median, Is.InRange(4, 6), "Optional elite");
+                    }
                     var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
                     int stalls = outcomes.Count(outcome => outcome.Stalled);
                     double mean = wins.Length == 0 ? 0 : wins.Average(outcome => outcome.Turns);
@@ -193,7 +204,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
-            int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null)
+            int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null)
         {
             var party = new List<BattlePartyMember>();
             for (int i = 0; i < count; i++)
@@ -225,6 +236,7 @@ namespace Aevareth.Tests.EditMode
                     skillSeed, node.Strategy, battle.DifficultyTier));
             }
             battle.ConfigureTrainerTeam(enemies);
+            int landed = 0;
             while (!battle.IsOver && battle.TurnNumber < TurnLimit)
             {
                 if (battle.NeedsPlayerReplacement)
@@ -237,10 +249,15 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(battle.TurnNumber, Is.EqualTo(before), "A forced replacement costs no extra turn.");
                     continue;
                 }
-                int prior = battle.TurnNumber;
+                int prior = battle.TurnNumber, target = battle.ActiveEnemyIndex;
                 int choice = tactical ? (int)choose.Invoke(null, new object[] { battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive }) : -1;
                 if (choice < 0) battle.Attack(false);
                 else Assert.That(battle.TryUseSkill(choice), Is.True, "The existing tactical policy must choose a legal skill.");
+                if (opponentHits != null)
+                {
+                    if (battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed > 0) landed++;
+                    if (battle.ActiveEnemyIndex != target || battle.Victory) { opponentHits.Add(landed); landed = 0; }
+                }
                 if (moves != null && battle.LastEnemySkill != null)
                     moves.Add(battle.LastEnemySkill.Id + " (" + battle.LastEnemySkill.Kind + ")");
                 Assert.That(battle.TurnNumber, Is.EqualTo(prior + 1), "Each combat decision must advance exactly one turn.");

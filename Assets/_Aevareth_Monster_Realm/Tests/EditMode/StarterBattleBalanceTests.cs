@@ -48,12 +48,13 @@ namespace Aevareth.Tests.EditMode
                 string checkpoint = File.ReadAllText(path);
                 map.CommonWildBaseHpCap = 13;
                 map.CommonWildOffencePercent = 55;
-                map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = "meadow", HpPercent = 40, OffencePercent = 72 } };
+                map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = "meadow", HpPercent = 40, OffencePercent = 72, DefencePercent = 25 } };
                 var reopened = new WorldSession(path);
                 Assert.That(reopened.TryResumeItemBattle(new[] { map }, catalog, player.Id), Is.True, reopened.LastError);
                 var resumed = reopened.CreateBattle(player.Id, catalog, 7);
                 Assert.That(resumed.EnemyMaxHp, Is.EqualTo(accepted.EnemyMaxHp));
                 Assert.That(resumed.EnemyAttack, Is.EqualTo(accepted.EnemyAttack));
+                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
                 Assert.That(resumed.EnemySkillSeed, Is.EqualTo(accepted.EnemySkillSeed));
                 Assert.That(resumed.EnemySkills.Select(skill => skill.Id), Is.EqualTo(accepted.EnemySkills.Select(skill => skill.Id)));
                 Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
@@ -62,6 +63,7 @@ namespace Aevareth.Tests.EditMode
                 var fresh = reopened.CreateBattle(player.Id, catalog, 7);
                 Assert.That(fresh.EnemyMaxHp, Is.LessThan(accepted.EnemyMaxHp));
                 Assert.That(fresh.EnemyAttack, Is.LessThan(accepted.EnemyAttack));
+                if (trainer) Assert.That(fresh.EnemyDefence, Is.LessThan(accepted.EnemyDefence));
             }
             finally
             {

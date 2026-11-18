@@ -52,13 +52,15 @@ namespace Aevareth.Editor
             var milestones = world.Beats.Where(beat => beat.Number == 1 || beat.Number == 2 || beat.Number == 4 || beat.Number == 5)
                 .Select(beat => (activity: story.Activities.Single(a => a.Id == beat.Id), experience: beat.Experience)).ToArray();
             var challenges = (map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>()).ToList();
-            bool SetChallenge(string nodeId, int hp, int offence)
+            bool SetChallenge(string nodeId, int hp, int offence, int defence = 100)
             {
                 var budget = challenges.SingleOrDefault(b => b != null && b.NodeId == nodeId);
-                if (budget != null && budget.HpPercent == hp && budget.OffencePercent == offence) return false;
+                if (budget != null && budget.HpPercent == hp && budget.OffencePercent == offence &&
+                    (budget.DefencePercent > 0 ? budget.DefencePercent : 100) == defence) return false;
                 if (budget == null) { budget = new EncounterStatBudget { NodeId = nodeId }; challenges.Add(budget); }
                 budget.HpPercent = hp;
                 budget.OffencePercent = offence;
+                budget.DefencePercent = defence;
                 return true;
             }
             int depth = world.Index;
@@ -67,9 +69,9 @@ namespace Aevareth.Editor
             {
                 foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Trainer && n.DifficultyTier == 1 &&
                     n.Level <= GameBalance.Current.CampaignMaximum(0)))
-                    challengeChanged |= SetChallenge(node.Id, node.Level <= 5 ? 40 : 48, node.Level <= 5 ? 72 : 78);
-                challengeChanged |= SetChallenge("root-warden", 55, 82);
-                challengeChanged |= SetChallenge("guardian", 50, 40);
+                    challengeChanged |= SetChallenge(node.Id, node.Id == "sparring" ? 28 : node.Level <= 5 ? 40 : 48, node.Level <= 5 ? 72 : 78);
+                challengeChanged |= SetChallenge("root-warden", 75, 82);
+                challengeChanged |= SetChallenge("guardian", 59, 40, 10);
             }
             if (world.Id == "umbral-hollow")
                 challengeChanged |= SetChallenge("guardian", 85, 74);

@@ -64,6 +64,36 @@ namespace Aevareth.Tests.EditMode
             Assert.That(resisted.All(hits => hits <= 4), Is.True);
         }
 
+        [TestCase("dawnspire-sanctuary"), TestCase("venomfen-marsh"), TestCase("astral-reverie")]
+        public void ReturningCompanionsHaveAnElementalAdvantageAtUnresolvedVerdantHabitats(string origin)
+        {
+            var homeland = AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/" + origin + ".asset");
+            var native = homeland.Nodes.Single(n => n.Id == "roaming-wild-1");
+            var companion = native.WildPool.Single();
+            int level = companion.ResolveEncounterLevel(native.Level);
+            var counts = new List<int>();
+            var map = Verdant;
+            var meadow = map.Nodes.Single(n => n.Id == "wild-meadow");
+            foreach (var target in meadow.WildPool)
+            for (int seed = 1; seed <= 16; seed++)
+            {
+                var battle = Battle(map, meadow, companion, target, level, seed);
+                int move = Enumerable.Range(0, battle.Skills.Count).First(i => battle.Skills[i].DealsDamage &&
+                    Elements.EffectivenessPercent(battle.Skills[i].Element, target.Element) > 100);
+                int landed = 0;
+                while (!battle.IsOver && battle.TurnNumber < 12)
+                {
+                    if (battle.CanUseSkill(move)) Assert.That(battle.TryUseSkill(move), Is.True);
+                    else battle.Attack(false);
+                    if (battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed > 0) landed++;
+                }
+                Assert.That(battle.Victory, Is.True, companion.Id + "/" + target.Id);
+                counts.Add(landed);
+            }
+            TestContext.WriteLine(companion.Id + " at native catch level " + level + ", advantaged Verdant revisit: " + Distribution(counts));
+            Assert.That(counts.Max(), Is.AtMost(2));
+        }
+
         [TestCase("leafkit", false)] [TestCase("aquafin", false)] [TestCase("flampio", false)]
         [TestCase("leafkit", true)] [TestCase("aquafin", true)] [TestCase("flampio", true)]
         public void MandatoryStepsPrepareASoloStarterForOakwarden(string id, bool spendPoints)
@@ -110,6 +140,8 @@ namespace Aevareth.Tests.EditMode
             }
             TestContext.WriteLine(id + " trained=" + spendPoints + " solo guardian wins " + wins.Count + "/" + Seeds + ", turns " + Distribution(wins));
             Assert.That(wins.Count, Is.GreaterThanOrEqualTo(Seeds * .75), "No repeat fights, optional quests, items, or purchases.");
+            wins.Sort();
+            Assert.That(wins[wins.Count / 2], Is.InRange(spendPoints ? 5 : 6, 9), "The first Guardian needs time to show its threat and should reward offensive training.");
         }
 
         [Test]
@@ -155,7 +187,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static string Distribution(IEnumerable<int> values) =>
-            string.Join(", ", values.GroupBy(n => n).OrderBy(group => group.Key).Select(g => g.Key + " turns × " + g.Count()));
+            string.Join(", ", values.GroupBy(n => n).OrderBy(group => group.Key).Select(g => g.Key + " turns Ã— " + g.Count()));
 
     }
 }

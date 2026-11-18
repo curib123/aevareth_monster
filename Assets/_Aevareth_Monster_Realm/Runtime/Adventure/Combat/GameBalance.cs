@@ -130,7 +130,8 @@ namespace Aevareth.Adventure
                 foreach (var budget in map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>())
                     if (budget != null && budget.NodeId == node.Id)
                         return new MonsterStats(ScalePercent(stats.MaxHp, budget.HpPercent), ScalePercent(stats.Offence, budget.OffencePercent),
-                            stats.Defence, stats.CriticalChance);
+                            budget.DefencePercent <= 0 ? stats.Defence : ScalePercent(stats.Defence, budget.DefencePercent),
+                            stats.CriticalChance);
             }
             if (node.Trigger != NodeTrigger.Wild || node.Legendary || node.Strategy != EnemyStrategy.Balanced ||
                 node.DifficultyTier != 0 || monster.Type != MonsterType.Common || map.CommonWildBaseHpCap <= 0)

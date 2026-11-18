@@ -30,38 +30,49 @@ MonoBehaviour:
   CommonWildOffencePercent: 55
   ChallengeBudgets:
   - NodeId: sparring
-    HpPercent: 40
+    HpPercent: 28
     OffencePercent: 72
+    DefencePercent: 100
   - NodeId: root-warden
-    HpPercent: 55
+    HpPercent: 75
     OffencePercent: 82
+    DefencePercent: 100
   - NodeId: guardian
-    HpPercent: 50
+    HpPercent: 59
     OffencePercent: 40
+    DefencePercent: 10
   - NodeId: sentinel
     HpPercent: 48
     OffencePercent: 78
+    DefencePercent: 100
   - NodeId: rival
     HpPercent: 48
     OffencePercent: 78
+    DefencePercent: 100
   - NodeId: adv-verdant-reach-act-ranger-network-trial-a
     HpPercent: 40
     OffencePercent: 72
+    DefencePercent: 100
   - NodeId: adv-verdant-reach-act-ranger-network-trial-b
     HpPercent: 40
     OffencePercent: 72
+    DefencePercent: 100
   - NodeId: adv-verdant-reach-act-willow-refuge-trial-a
     HpPercent: 40
     OffencePercent: 72
+    DefencePercent: 100
   - NodeId: adv-verdant-reach-act-willow-refuge-trial-b
     HpPercent: 40
     OffencePercent: 72
+    DefencePercent: 100
   - NodeId: adv-verdant-reach-act-hollow-witness-trial-a
     HpPercent: 48
     OffencePercent: 78
+    DefencePercent: 100
   - NodeId: adv-verdant-reach-act-hollow-witness-trial-b
     HpPercent: 48
     OffencePercent: 78
+    DefencePercent: 100
   EncounterPool:
   - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
   - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}

@@ -41,6 +41,8 @@ namespace Aevareth.Adventure
         public string NodeId;
         [Range(1, 100)] public int HpPercent = 100;
         [Range(1, 100)] public int OffencePercent = 100;
+        [Tooltip("Fixed defence for this encounter. Older budgets retain full species defence.")]
+        [Range(1, 100)] public int DefencePercent = 100;
     }
 
     [Serializable]

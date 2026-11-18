@@ -25,9 +25,19 @@ The keeper, spring, Neri and fragment grant **80, 100, 400 and 560 applied XP** 
 
 In seeded EditMode battles across ordinary Verdant habitats, Leafkit finished **880 of 896** neutral encounters in two actions. Aquafin and Flampio each finished **434 of 448** in two neutral Basic Strikes. The resisted openers took two actions for Aquafin and two to three for Flampio. The test covers the saved species pools and levels, critical hits, enemy turns, status and recovery.
 
-Across 32 seeds per starter, each starter with a balanced point allocation defeated Oakwarden **32/32** times on the main route. Median Guardian turns were seven for Leafkit, nine for Aquafin and six for Flampio. The simulation carries HP from the meadow and skips optional activities, repeat battles and item use. With all earned stat points left unspent, wins were **32/32, 28/32 and 31/32** respectively. These are domain simulations using the game's tactical move policy.
+On 18 November 2026 the seeded first-clear simulation tested all three starters over 32 seeds with and without stat training. It carries HP forward from the meadow, uses the existing tactical move policy and declines purchases, items, repeat battles and optional quests. All **192 first-clear attempts** defeated the level-12 Oakwarden.
 
-The earlier balance work below describes the retired pre-Falling-Star route and earlier loadouts.
+| Starter | Median turns with unspent points | Median turns with balanced training |
+| --- | ---: | ---: |
+| Leafkit | 9 | 7 |
+| Aquafin | 9 | 7 |
+| Flampio | 8 | 5 |
+
+Oakwarden retains 59% of its normal encounter HP, 40% of its offence and 10% of its defence. Its Root Aegis shield and ranged attack still appear. Trained Flampio usually finishes one turn ahead of the six-to-nine-turn novice target. An accepted battle keeps its saved opponent stats after a tuning update.
+
+The first sparring trainer takes a median of three landed Basic Strikes or five landed actions using the tactical policy. The optional four-opponent Root Warden takes five or four per opponent respectively. Both figures held over 24 seeds with a solo starter and with a four-companion party. Returning Light, Poison and Psychic companions at native catch levels 62, 82 and 92 each finished an unresolved Verdant meadow encounter in one advantaged action across 32 samples.
+
+The earlier Falling Star calibration at revision `f4b12018` on 18 November 2026 produced trained Oakwarden medians of seven, nine and six turns. Untrained win counts were 32, 28 and 31 per 32 attempts for Leafkit, Aquafin and Flampio. The following historical sections record the retired route and its earlier move sets from 9 November 2026.
 
 ## Earlier opening moves
 
