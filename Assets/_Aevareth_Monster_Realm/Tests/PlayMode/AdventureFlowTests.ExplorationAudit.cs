@@ -133,9 +133,13 @@ namespace Aevareth.Tests.PlayMode
             // The dark vines block the road; a player found beyond them (an earlier save) is let back and the vines close behind them.
             var barrier = course.transform.Find("Falling Star Story/Dark Vines Barrier/Barrier Collider").GetComponent<BoxCollider2D>();
             Assert.That(barrier.enabled, Is.True, "Before step two the vines really block the road.");
-            yield return Teleport(body, 77.9f);
+            var vineBounds = barrier.bounds;
+            // Probe the barrier's horizontal return rule above nearby habitat triggers.
+            body.position = new Vector2(body.position.x, vineBounds.max.y + 2f);
+            body.transform.position = body.position;
+            yield return Teleport(body, vineBounds.max.x + 2f);
             Assert.That(barrier.enabled, Is.False, "A player beyond the vines is let through, not trapped.");
-            yield return Teleport(body, 71f);
+            yield return Teleport(body, vineBounds.min.x - 3f);
             Assert.That(barrier.enabled, Is.True, "Clear on the near side, the vines block the road again.");
             Assert.That(world.Progress.GetCurrentNodeId(map.Id), Is.Not.EqualTo("keeper"), "Walking around changes no story state.");
             Assert.That(world.IsAdventureComplete(VerdantStep1), Is.False);
@@ -159,6 +163,53 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => !barrier.enabled && !screen.IsModalOpen, "The vines are gone and no longer block the road.", 20f);
             yield return WaitFor(() => guide.MarkedLocationId == "wild-meadow", "The question mark moves to the restless creature.");
             Assert.That(world.IsAdventureComplete(VerdantStep3), Is.False);
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator VerdantBoardwalkOfferMovesTheMarkerAndRestoresTheCrossingOnRevisit()
+        {
+            ValidationSession.RequireSafeStorage();
+            SeedModernVerdant();
+            yield return OpenMap();
+            var map = CurrentMapScreen().CurrentMap;
+            FinishStepAsFixture(map, 1);
+            yield return ReloadExploration();
+            var world = AppRoot.Instance.World;
+            var course = ActiveCampaignCourse();
+            var guide = course.GetComponentInChildren<PlatformerQuestGuide>();
+            var prop = course.GetComponentsInChildren<PlatformerStoryProp>(true).Single(p => p.name == "boardwalk");
+            var job = RealmAdventureCatalog.Load().FindQuest("verdant-reach-local-boardwalk");
+            var task = LocalAdventure.Jobs(0).Single();
+            Assert.That(prop.ShownStage, Is.EqualTo(0));
+            Assert.That(world.TryTrackLocalJob(job.Id, true), Is.True, world.LastError);
+            yield return WaitFor(() => guide.MarkedLocationId == task.GiverNode, "The available groundskeeper carries the mark.");
+
+            yield return ReachCourseLocation(map.Nodes.Single(n => n.Id == task.GiverNode));
+            var dialogue = SceneComponent<StoryDialogueView>();
+            yield return WaitFor(() => dialogue.HasSkipAction, "The saved dialogue exposes its acceptance button.");
+            var accept = (UnityEngine.UI.Button)typeof(StoryDialogueView).GetField("_skipButton", NonPublicInstance).GetValue(dialogue);
+            Assert.That(accept.GetComponentInChildren<UnityEngine.UI.Text>().text, Is.EqualTo("Accept job"));
+            accept.onClick.Invoke();
+            yield return WaitFor(() => world.IsLocalJobActive(job), "The button accepts only the local job.");
+            yield return FinishStorySection();
+            yield return WaitFor(() => guide.MarkedLocationId == task.SiteNode && prop.ShownStage == 1,
+                "The worker moves to the damaged crossing, which now carries the mark.");
+            Assert.That(prop.transform.Find("Working resident").gameObject.activeInHierarchy, Is.True);
+            Assert.That(prop.transform.Find("Damaged").gameObject.activeInHierarchy, Is.True);
+            Assert.That(ActorAt(course, task.GiverNode).Visual.activeInHierarchy, Is.False);
+
+            yield return ReachCourseLocation(map.Nodes.Single(n => n.Id == task.SiteNode));
+            yield return FinishStorySection();
+            yield return FinishStorySection();
+            yield return WaitFor(() => world.IsLocalJobFinished(job) && prop.ShownStage == 2, "The repaired boardwalk appears.");
+            yield return WaitFor(() => guide.MarkedLocationId == "trail-keeper-path-brook-2", "The arrow and mark return to the spring.");
+            yield return ReloadExploration();
+            prop = ActiveCampaignCourse().GetComponentsInChildren<PlatformerStoryProp>(true).Single(p => p.name == "boardwalk");
+            Assert.That(prop.ShownStage, Is.EqualTo(2));
+            Assert.That(prop.transform.Find("Restored/Crossing").GetComponent<BoxCollider2D>().isActiveAndEnabled, Is.True);
+            Assert.That(prop.transform.Find("Working resident").gameObject.activeInHierarchy, Is.False);
+            Assert.That(ActorAt(ActiveCampaignCourse(), task.GiverNode).Visual.activeInHierarchy, Is.True);
+            Assert.That(prop.IsTransitioning, Is.False, "Revisiting a restored crossing does not replay its reward or animation.");
         }
 
         [UnityTest, Timeout(600000)]
@@ -257,9 +308,13 @@ namespace Aevareth.Tests.PlayMode
             float cacheX = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(map.Id, cache.Id)).transform.position.x;
 
             int Drawn() => course.GetComponentsInChildren<SpriteRenderer>(false)
-                .Count(r => r.sprite != null && r.sprite.name.StartsWith("Chest") && Mathf.Abs(r.transform.position.x - cacheX) < 3f);
+                .Count(r => r.enabled && r.sprite != null && Mathf.Abs(r.transform.position.x - cacheX) < 3f &&
+                    (r.sprite.name.StartsWith("Chest", StringComparison.Ordinal) ||
+                     r.sprite.name == "Closed" || r.sprite.name == "Opening" || r.sprite.name == "Open"));
             Assert.That(Drawn(), Is.EqualTo(1), "One chest is drawn at the Foxfire cache, not two side by side.");
-            var animator = ActorAt(course, cache.Id).Visual.GetComponentInChildren<Animator>();
+            Animator DrawnChest() => ActorAt(course, cache.Id).Visual.GetComponentsInChildren<Animator>()
+                .Single(a => a.isActiveAndEnabled);
+            var animator = DrawnChest();
             Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), Is.True, "The chest starts closed.");
 
             yield return ReachCourseLocation(cache);
@@ -283,7 +338,7 @@ namespace Aevareth.Tests.PlayMode
             // A new run over the same save: the chest is still open, and still single.
             yield return ReloadExploration();
             course = ActiveCampaignCourse();
-            animator = ActorAt(course, cache.Id).Visual.GetComponentInChildren<Animator>();
+            animator = DrawnChest();
             yield return WaitFor(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Opened"), "The saved chest appears open after a reload.");
             Assert.That(AppRoot.Instance.World.Progress.Coins, Is.EqualTo(coins));
             Assert.That(Drawn(), Is.EqualTo(1));
