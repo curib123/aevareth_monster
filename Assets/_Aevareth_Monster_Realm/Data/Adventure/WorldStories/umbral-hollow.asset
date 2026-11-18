@@ -24,6 +24,7 @@ MonoBehaviour:
     - umbral-hollow-star-2
     - umbral-hollow-star-3
     - umbral-hollow-star-4
+    - umbral-hollow-inquiry-safe-lights
     - umbral-hollow-star-5
     - umbral-hollow-star-6
     - umbral-hollow-star-7
@@ -3211,7 +3212,7 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-1-continue
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 400
+    RewardExperience: 29528
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3237,7 +3238,7 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-2-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 440
+    RewardExperience: 39862
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3287,7 +3288,7 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-4-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 420
+    RewardExperience: 33957
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -3305,7 +3306,7 @@ MonoBehaviour:
     Objective: Find the fragment in the old crypt
     Kind: 0
     RequiredFlags:
-    - adventure-complete-umbral-hollow-star-4
+    - adventure-complete-umbral-hollow-inquiry-safe-lights
     Choices:
     - Id: continue
       Caption: Continue
@@ -3315,7 +3316,7 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-5-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 460
+    RewardExperience: 44291
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3349,8 +3350,8 @@ MonoBehaviour:
     Title: Nyra's Bright Thanks
     Speaker: Nyra, Vigil Keeper
     Prompt: Look at the Hollow! Every lantern is lit! Everything feels warm and safe!
-      The paths are bright again. Thank you, {player}! Tavi in Venomfen Marsh says
-      a spring turned dirty. Please help them!
+      The paths are bright again. Thank you, {player}! A traveler came through our
+      lit gate. She brings word from Tavi in Venomfen Marsh of a poisoned spring.
     QuestId: umbral-hollow-star
     Objective: Return to Nyra by the lanterns
     Kind: 5
@@ -3374,6 +3375,171 @@ MonoBehaviour:
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: umbral-hollow-local-watch-lamp-offer
+    MapId: umbral-hollow
+    NodeId: adv-watchkeepers-name-evidence
+    Title: Mend the watch lantern
+    Speaker: Doorstep Watcher
+    Prompt: Someone keeps a light in every doorway here. Will you fit a wick in our
+      last dark lamp?
+    QuestId: umbral-hollow-local-watch-lamp
+    Objective: Speak to Doorstep Watcher
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Mend the watch lantern.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-local-watch-lamp
+    MapId: umbral-hollow
+    NodeId: adv-watchkeepers-name-mechanism
+    Title: Mend the watch lantern
+    Speaker: Doorstep Watcher
+    Prompt: Mend the watch lantern?
+    QuestId: umbral-hollow-local-watch-lamp
+    Objective: Mend the watch lantern
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-umbral-hollow-local-watch-lamp
+    Choices:
+    - Id: restore
+      Caption: Mend the watch lantern
+      Response: The doorstep glows. Our neighbors can find their way home.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 46
+    RewardExperience: 205
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-local-choir-bell-offer
+    MapId: umbral-hollow
+    NodeId: adv-lost-choir-evidence
+    Title: Rehang the little choir bell
+    Speaker: Choir Listener
+    Prompt: The choir sings without a starting note. Could you hang its bell on the
+      hook?
+    QuestId: umbral-hollow-local-choir-bell
+    Objective: Speak to Choir Listener
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Rehang the little choir bell.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-local-choir-bell
+    MapId: umbral-hollow
+    NodeId: adv-lost-choir-mechanism
+    Title: Rehang the little choir bell
+    Speaker: Choir Listener
+    Prompt: Rehang the little choir bell?
+    QuestId: umbral-hollow-local-choir-bell
+    Objective: Rehang the little choir bell
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-umbral-hollow-local-choir-bell
+    Choices:
+    - Id: restore
+      Caption: Rehang the little choir bell
+      Response: One clear note! The listeners are gathering by the steps.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 46
+    RewardExperience: 205
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-local-refuge-door-offer
+    MapId: umbral-hollow
+    NodeId: adv-buried-refuge-evidence
+    Title: Release the refuge door
+    Speaker: Refuge Caretaker
+    Prompt: Roots pushed the latch sideways. Can you lift it free without breaking
+      the door?
+    QuestId: umbral-hollow-local-refuge-door
+    Objective: Speak to Refuge Caretaker
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Release the refuge door.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-local-refuge-door
+    MapId: umbral-hollow
+    NodeId: adv-buried-refuge-mechanism
+    Title: Release the refuge door
+    Speaker: Refuge Caretaker
+    Prompt: Release the refuge door?
+    QuestId: umbral-hollow-local-refuge-door
+    Objective: Release the refuge door
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-umbral-hollow-local-refuge-door
+    Choices:
+    - Id: restore
+      Caption: Release the refuge door
+      Response: The hinges turn. Come inside, there's a dry place for travelers again.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 69
+    RewardExperience: 205
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: umbral-hollow-inquiry-safe-lights
+    MapId: umbral-hollow
+    NodeId: adv-watchkeepers-name-resolution
+    Title: Carry light between the safe pools
+    Speaker: Lumi, Vigil Neighbor
+    Prompt: Carry my flame to the lamp across the path. Does its light reach the
+      next one?
+    QuestId: umbral-hollow-inquiry-safe-lights
+    Objective: Carry light between the safe pools
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-umbral-hollow-star-4
+    Choices:
+    - Id: restore
+      Caption: Carry light between the safe pools
+      Response: They burn side by side, but one shadow stretches into the crypt.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: umbral-hollow-promise
@@ -3433,6 +3599,8 @@ MonoBehaviour:
     - umbral-hollow-main-4
     - umbral-hollow-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-watchkeepers-name
     MapId: umbral-hollow
@@ -3444,6 +3612,8 @@ MonoBehaviour:
     - umbral-hollow-watchkeepers-name-mechanism
     - umbral-hollow-watchkeepers-name-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-village-fear
     MapId: umbral-hollow
@@ -3455,6 +3625,8 @@ MonoBehaviour:
     - umbral-hollow-village-fear-mechanism
     - umbral-hollow-village-fear-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-lost-choir
     MapId: umbral-hollow
@@ -3466,6 +3638,8 @@ MonoBehaviour:
     - umbral-hollow-lost-choir-mechanism
     - umbral-hollow-lost-choir-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-buried-refuge
     MapId: umbral-hollow
@@ -3477,6 +3651,8 @@ MonoBehaviour:
     - umbral-hollow-buried-refuge-mechanism
     - umbral-hollow-buried-refuge-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-patient-relic
     MapId: umbral-hollow
@@ -3488,6 +3664,8 @@ MonoBehaviour:
     - umbral-hollow-patient-relic-mechanism
     - umbral-hollow-patient-relic-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-false-register
     MapId: umbral-hollow
@@ -3499,6 +3677,8 @@ MonoBehaviour:
     - umbral-hollow-false-register-mechanism
     - umbral-hollow-false-register-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-legendary-investigation
     MapId: umbral-hollow
@@ -3510,6 +3690,8 @@ MonoBehaviour:
     - umbral-hollow-legendary-invitation
     - umbral-hollow-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: umbral-hollow-act-civilian-names
     MapId: umbral-hollow
@@ -3536,6 +3718,8 @@ MonoBehaviour:
     - umbral-hollow-act-civilian-names-extension-7
     - umbral-hollow-act-civilian-names-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-act-answering-choir
     MapId: umbral-hollow
@@ -3562,6 +3746,8 @@ MonoBehaviour:
     - umbral-hollow-act-answering-choir-extension-7
     - umbral-hollow-act-answering-choir-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-act-refuge-exit
     MapId: umbral-hollow
@@ -3588,6 +3774,8 @@ MonoBehaviour:
     - umbral-hollow-act-refuge-exit-extension-7
     - umbral-hollow-act-refuge-exit-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: umbral-hollow-star
     MapId: umbral-hollow
@@ -3603,6 +3791,52 @@ MonoBehaviour:
     - umbral-hollow-star-6
     - umbral-hollow-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: umbral-hollow-local-watch-lamp
+    MapId: umbral-hollow
+    Title: Mend the watch lantern
+    Summary: Someone keeps a light in every doorway here. Will you fit a wick in
+      our last dark lamp?
+    ActivityIds:
+    - umbral-hollow-local-watch-lamp
+    Optional: 1
+    OfferActivityId: umbral-hollow-local-watch-lamp-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: umbral-hollow-local-choir-bell
+    MapId: umbral-hollow
+    Title: Rehang the little choir bell
+    Summary: The choir sings without a starting note. Could you hang its bell on
+      the hook?
+    ActivityIds:
+    - umbral-hollow-local-choir-bell
+    Optional: 1
+    OfferActivityId: umbral-hollow-local-choir-bell-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: umbral-hollow-local-refuge-door
+    MapId: umbral-hollow
+    Title: Release the refuge door
+    Summary: Roots pushed the latch sideways. Can you lift it free without breaking
+      the door?
+    ActivityIds:
+    - umbral-hollow-local-refuge-door
+    Optional: 1
+    OfferActivityId: umbral-hollow-local-refuge-door-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: umbral-hollow-inquiry-safe-lights
+    MapId: umbral-hollow
+    Title: Carry light between the safe pools
+    Summary: Carry my flame to the lamp across the path. Does its light reach the
+      next one?
+    ActivityIds:
+    - umbral-hollow-inquiry-safe-lights
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: umbral-hollow-champion
