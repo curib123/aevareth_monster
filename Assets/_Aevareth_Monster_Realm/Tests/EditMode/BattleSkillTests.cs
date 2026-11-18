@@ -210,7 +210,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PlayerHp, Is.EqualTo(1000));
             Assert.That(battle.LastEnemyActed, Is.False);
             Assert.That(battle.Victory, Is.True);
-            Assert.That(battle.LastMessage, Does.Contain("Leaf Dart"));
+            Assert.That(battle.LastMessage, Does.Contain(battle.Skills[0].DisplayName));
             AssertFinishedBattleRejectsActions(battle);
         }
 

@@ -1687,9 +1687,17 @@ namespace Aevareth.Tests.PlayMode
                 int choice = HighestDamageSampleSkill(state);
                 int beforeTurn = state.TurnNumber;
                 int beforeUses = state.GetSkillUses(choice);
-                Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
-                yield return Click(FindButton("BattleMoveButton" + choice));
-                yield return WaitForBattleAction();
+                var panel = SceneComponent<BattleSkillPanel>();
+                var card = panel.MoveButton(choice);
+                yield return WaitFor(() => panel.IsOpen && card != null && card.isActiveAndEnabled && card.IsInteractable(),
+                    "The equipped move must become selectable after the battle entrance and turn presentation.");
+                yield return Click(card);
+                yield return WaitFor(() => state.TurnNumber > beforeTurn,
+                    "A click on " + state.Skills[choice].DisplayName + " must spend the turn.", 45f);
+                yield return WaitFor(() => state.IsOver
+                        ? CurrentBattleScreen().ResultPanelVisible || CurrentBattleScreen().ProgressionPlaying
+                        : CurrentBattleScreen().AwaitingPlayerChoice,
+                    "Combat presentation must reach the next choice or victory sequence.", 45f);
                 Assert.That(state.TurnNumber, Is.EqualTo(beforeTurn + 1), "One native skill click must commit exactly one turn.");
                 Assert.That(state.GetSkillUses(choice), Is.EqualTo(beforeUses - 1), "One accepted native cast must spend exactly one move use.");
             }
