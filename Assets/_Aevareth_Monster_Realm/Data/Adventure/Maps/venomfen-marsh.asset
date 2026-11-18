@@ -26,6 +26,9 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: 5d8d6f8118f1f2d47b59c51a743a42d7, type: 3}
   MapSize: {x: 3200, y: 5685.866}
   FieldSize: {x: 3200, y: 5685.866}
+  CommonWildBaseHpCap: 61
+  CommonWildOffencePercent: 95
+  ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
   - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
@@ -48,6 +51,7 @@ MonoBehaviour:
     - exploration-cache-4
     - roaming-wild-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -85,6 +89,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - return-passage
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -124,6 +129,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     - adv-apothecary-case-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -163,7 +169,8 @@ MonoBehaviour:
     - adv-apothecary-case-resolution
     - adv-medicine-caravan-evidence
     - roaming-wild-2
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -202,6 +209,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -240,7 +248,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - adv-medicine-caravan-resolution
     - adv-fungal-partners-evidence
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -284,6 +293,7 @@ MonoBehaviour:
     - adv-research-station-evidence
     - adv-legendary-invitation
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -331,7 +341,8 @@ MonoBehaviour:
     - roaming-wild-10
     - roaming-wild-11
     - roaming-wild-12
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -372,6 +383,7 @@ MonoBehaviour:
     - adv-research-station-resolution
     - adv-apex-evidence-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -410,6 +422,7 @@ MonoBehaviour:
     - adv-apex-evidence-resolution
     - adv-reed-village-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -456,6 +469,7 @@ MonoBehaviour:
     - trail-shrine-guardian-1
     - adv-reed-village-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -501,6 +515,7 @@ MonoBehaviour:
     - adv-concord-tower-09-camp
     - adv-concord-tower-19-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -539,6 +554,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-venomfen-marsh-act-clinic-samples-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -579,6 +595,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-conclusion
     - adv-venomfen-marsh-act-research-drain-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -615,6 +632,7 @@ MonoBehaviour:
     - path-brook
     - wild-meadow
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -653,6 +671,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-conclusion
     - adv-venomfen-marsh-act-spore-foundation-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -689,6 +708,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -725,6 +745,7 @@ MonoBehaviour:
     - path-bridge
     - wild-canopy
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -762,6 +783,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - adv-venomfen-marsh-act-spore-foundation-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -798,6 +820,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -834,6 +857,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -870,6 +894,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -906,6 +931,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -942,6 +968,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -978,6 +1005,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1014,6 +1042,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1050,6 +1079,7 @@ MonoBehaviour:
     - wild-ruins
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1086,6 +1116,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-1
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1122,6 +1153,7 @@ MonoBehaviour:
     - path-rise
     - sentinel
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1158,6 +1190,7 @@ MonoBehaviour:
     - sentinel
     - trail-sentinel-shrine-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1194,6 +1227,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1230,6 +1264,7 @@ MonoBehaviour:
     - shrine
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1266,6 +1301,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1303,6 +1339,7 @@ MonoBehaviour:
     - wild-meadow
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1339,6 +1376,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1375,6 +1413,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1411,6 +1450,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     - traveler
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1447,6 +1487,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1483,6 +1524,7 @@ MonoBehaviour:
     - wild-canopy
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1519,6 +1561,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1555,6 +1598,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1591,6 +1635,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     - treasure-cache
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1628,6 +1673,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - adv-camp-sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1672,6 +1718,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1708,6 +1755,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-1
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1744,6 +1792,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1780,6 +1829,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     - sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1816,6 +1866,7 @@ MonoBehaviour:
     - traveler
     - trail-traveler-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1852,6 +1903,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     - trail-traveler-path-brook-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1888,6 +1940,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     - trail-traveler-path-brook-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1924,6 +1977,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     - path-brook
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1960,6 +2014,7 @@ MonoBehaviour:
     - sparring
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1996,6 +2051,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2032,6 +2088,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2068,6 +2125,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2103,6 +2161,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2138,6 +2197,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2175,6 +2235,7 @@ MonoBehaviour:
     - lorekeeper
     - sparring
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2210,6 +2271,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2246,6 +2308,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2283,6 +2346,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - adv-venomfen-marsh-act-clinic-samples-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2320,6 +2384,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-witness
     - adv-venomfen-marsh-act-clinic-samples-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2357,6 +2422,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-record
     - adv-venomfen-marsh-act-clinic-samples-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2395,6 +2461,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-dispute
     - adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2433,6 +2500,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-action
     - adv-venomfen-marsh-act-clinic-samples-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2471,6 +2539,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-dispute
     - adv-venomfen-marsh-act-clinic-samples-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2509,6 +2578,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-1
     - adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2547,6 +2617,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-2
     - adv-venomfen-marsh-act-clinic-samples-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2585,6 +2656,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-1
     - adv-venomfen-marsh-act-clinic-samples-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2622,6 +2694,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-2
     - adv-venomfen-marsh-act-clinic-samples-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2659,6 +2732,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-3
     - adv-venomfen-marsh-act-clinic-samples-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2696,6 +2770,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-4
     - adv-venomfen-marsh-act-clinic-samples-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2733,6 +2808,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-5
     - adv-venomfen-marsh-act-clinic-samples-extension-7
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2770,6 +2846,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-6
     - adv-venomfen-marsh-act-clinic-samples-extension-8
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2807,6 +2884,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-7
     - adv-venomfen-marsh-act-clinic-samples-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2844,6 +2922,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-8
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2881,6 +2960,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-mechanism
     - adv-venomfen-marsh-act-clinic-samples-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2918,6 +2998,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-trial-a-camp
     - adv-venomfen-marsh-act-clinic-samples-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 117
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2963,6 +3044,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-balance
     - adv-venomfen-marsh-act-clinic-samples-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3000,6 +3082,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     - adv-venomfen-marsh-act-clinic-samples-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 117
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3045,6 +3128,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-venomfen-marsh-act-research-drain-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3082,6 +3166,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-witness
     - adv-venomfen-marsh-act-research-drain-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3119,6 +3204,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-record
     - adv-venomfen-marsh-act-research-drain-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3157,6 +3243,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-dispute
     - adv-venomfen-marsh-act-research-drain-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3195,6 +3282,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-action
     - adv-venomfen-marsh-act-research-drain-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3233,6 +3321,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-dispute
     - adv-venomfen-marsh-act-research-drain-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3271,6 +3360,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-1
     - adv-venomfen-marsh-act-research-drain-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3309,6 +3399,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-2
     - adv-venomfen-marsh-act-research-drain-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3347,6 +3438,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-1
     - adv-venomfen-marsh-act-research-drain-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3384,6 +3476,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-2
     - adv-venomfen-marsh-act-research-drain-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3421,6 +3514,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-3
     - adv-venomfen-marsh-act-research-drain-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3458,6 +3552,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-4
     - adv-venomfen-marsh-act-research-drain-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3495,6 +3590,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-5
     - adv-venomfen-marsh-act-research-drain-extension-7
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3532,6 +3628,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-6
     - adv-venomfen-marsh-act-research-drain-extension-8
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3569,6 +3666,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-7
     - adv-venomfen-marsh-act-research-drain-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3606,6 +3704,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-extension-8
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3643,6 +3742,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-mechanism
     - adv-venomfen-marsh-act-research-drain-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3680,6 +3780,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-trial-a-camp
     - adv-venomfen-marsh-act-research-drain-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 127
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3725,6 +3826,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-balance
     - adv-venomfen-marsh-act-research-drain-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3762,6 +3864,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-trial-b-camp
     - adv-venomfen-marsh-act-research-drain-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 127
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3807,6 +3910,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - adv-venomfen-marsh-act-spore-foundation-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3844,6 +3948,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-witness
     - adv-venomfen-marsh-act-spore-foundation-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3881,6 +3986,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-record
     - adv-venomfen-marsh-act-spore-foundation-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3919,6 +4025,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-dispute
     - adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3957,6 +4064,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-action
     - adv-venomfen-marsh-act-spore-foundation-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3995,6 +4103,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-dispute
     - adv-venomfen-marsh-act-spore-foundation-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4015,7 +4124,7 @@ MonoBehaviour:
     Level: 1
     AdventureId: venomfen-marsh-star-5
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-4
+    - adventure-complete-venomfen-marsh-inquiry-two-outflows
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4033,6 +4142,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-1
     - adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4071,6 +4181,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-2
     - adv-venomfen-marsh-act-spore-foundation-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4109,6 +4220,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-1
     - adv-venomfen-marsh-act-spore-foundation-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4146,6 +4258,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-2
     - adv-venomfen-marsh-act-spore-foundation-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4183,6 +4296,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-3
     - adv-venomfen-marsh-act-spore-foundation-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4220,6 +4334,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-4
     - adv-venomfen-marsh-act-spore-foundation-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4257,6 +4372,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-5
     - adv-venomfen-marsh-act-spore-foundation-extension-7
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4294,6 +4410,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-6
     - adv-venomfen-marsh-act-spore-foundation-extension-8
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4331,6 +4448,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-7
     - adv-venomfen-marsh-act-spore-foundation-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4368,6 +4486,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-extension-8
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4405,6 +4524,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-mechanism
     - adv-venomfen-marsh-act-spore-foundation-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4442,6 +4562,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-trial-a-camp
     - adv-venomfen-marsh-act-spore-foundation-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 137
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4487,6 +4608,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-balance
     - adv-venomfen-marsh-act-spore-foundation-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4524,6 +4646,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-spore-foundation-trial-b-camp
     - adv-venomfen-marsh-act-spore-foundation-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 137
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4558,7 +4681,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-apothecary-case-evidence
-    Title: 'The Accused Apothecary: Evidence'
+    Title: Restore the clinic tap
     Position: {x: 0.47585538, y: 0.15641765}
     FieldPosition: {x: 0.47585538, y: 0.15641765}
     Trigger: 0
@@ -4569,6 +4692,7 @@ MonoBehaviour:
     - path-brook
     - adv-apothecary-case-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4580,21 +4704,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Fern, Clinic Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-apothecary-case-evidence
-    AdventureRequiredFlags: []
+    AdventureId: venomfen-marsh-local-clinic-tap-offer
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-apothecary-case-mechanism
-    Title: 'The Accused Apothecary: Test the Evidence'
+    Title: Restore the clinic tap
     Position: {x: 0.5635494, y: 0.40652153}
     FieldPosition: {x: 0.5635494, y: 0.40652153}
     Trigger: 0
@@ -4605,6 +4730,7 @@ MonoBehaviour:
     - adv-apothecary-case-evidence
     - adv-apothecary-case-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4616,32 +4742,33 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Fern, Clinic Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-apothecary-case-mechanism
+    AdventureId: venomfen-marsh-local-clinic-tap
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-apothecary-case-evidence
+    - local-job-active-venomfen-marsh-local-clinic-tap
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-apothecary-case-resolution
-    Title: 'The Accused Apothecary: Your Resolution'
+    Title: Trace the plume past the reeds
     Position: {x: 0.57926315, y: 0.44083753}
     FieldPosition: {x: 0.57926315, y: 0.44083753}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-apothecary-case-mechanism
     - wild-meadow
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4653,22 +4780,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Vela, Mire Tracker
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-apothecary-case-resolution
+    AdventureId: venomfen-marsh-inquiry-water-trail
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-apothecary-case-mechanism
+    - adventure-complete-venomfen-marsh-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-medicine-caravan-evidence
-    Title: 'The Caravan''s Bitter Cargo: Evidence'
+    Title: Clear the medicine landing
     Position: {x: 0.68281746, y: 0.4592074}
     FieldPosition: {x: 0.68281746, y: 0.4592074}
     Trigger: 0
@@ -4678,7 +4805,10 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-meadow
     - adv-medicine-caravan-mechanism
+    - local-medicine-landing-wild-1
+    - local-medicine-landing-wild-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4690,21 +4820,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Reed Ferrier
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-medicine-caravan-evidence
-    AdventureRequiredFlags: []
+    AdventureId: venomfen-marsh-local-medicine-landing-offer
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-medicine-caravan-mechanism
-    Title: 'The Caravan''s Bitter Cargo: Test the Evidence'
+    Title: Clear the medicine landing
     Position: {x: 0.5655931, y: 0.4381448}
     FieldPosition: {x: 0.5655931, y: 0.4381448}
     Trigger: 0
@@ -4715,6 +4846,7 @@ MonoBehaviour:
     - adv-medicine-caravan-evidence
     - adv-medicine-caravan-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4726,16 +4858,18 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Reed Ferrier
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-medicine-caravan-mechanism
+    AdventureId: venomfen-marsh-local-medicine-landing
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-medicine-caravan-evidence
+    - local-job-active-venomfen-marsh-local-medicine-landing
+    - local-medicine-landing-wild-1-cleared
+    - local-medicine-landing-wild-2-cleared
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4752,6 +4886,7 @@ MonoBehaviour:
     - adv-medicine-caravan-mechanism
     - wild-canopy
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4778,7 +4913,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-fungal-partners-evidence
-    Title: 'The Root and the Glowcap: Evidence'
+    Title: Replant the reed nesting mat
     Position: {x: 0.59860504, y: 0.5309768}
     FieldPosition: {x: 0.59860504, y: 0.5309768}
     Trigger: 0
@@ -4789,6 +4924,7 @@ MonoBehaviour:
     - wild-canopy
     - adv-fungal-partners-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4800,21 +4936,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Reed Weaver
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-fungal-partners-evidence
-    AdventureRequiredFlags: []
+    AdventureId: venomfen-marsh-local-nesting-mat-offer
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-fungal-partners-mechanism
-    Title: 'The Root and the Glowcap: Test the Evidence'
+    Title: Replant the reed nesting mat
     Position: {x: 0.65540063, y: 0.4539471}
     FieldPosition: {x: 0.65540063, y: 0.4539471}
     Trigger: 0
@@ -4825,6 +4962,7 @@ MonoBehaviour:
     - adv-fungal-partners-evidence
     - adv-fungal-partners-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4836,16 +4974,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Reed Weaver
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-fungal-partners-mechanism
+    AdventureId: venomfen-marsh-local-nesting-mat
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-fungal-partners-evidence
+    - local-job-active-venomfen-marsh-local-nesting-mat
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4862,6 +5000,7 @@ MonoBehaviour:
     - adv-fungal-partners-mechanism
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4899,6 +5038,7 @@ MonoBehaviour:
     - lorekeeper
     - adv-research-station-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4935,6 +5075,7 @@ MonoBehaviour:
     - adv-research-station-evidence
     - adv-research-station-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4961,17 +5102,18 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-research-station-resolution
-    Title: 'The Closed Research Ledger: Your Resolution'
+    Title: Compare the two clinic outflows
     Position: {x: 0.7245953, y: 0.48088515}
     FieldPosition: {x: 0.7245953, y: 0.48088515}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-research-station-mechanism
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4983,16 +5125,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Fern, Clinic Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-research-station-resolution
+    AdventureId: venomfen-marsh-inquiry-two-outflows
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-research-station-mechanism
+    - adventure-complete-venomfen-marsh-inquiry-water-trail
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5009,6 +5151,7 @@ MonoBehaviour:
     - path-rise
     - adv-apex-evidence-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5045,6 +5188,7 @@ MonoBehaviour:
     - adv-apex-evidence-evidence
     - adv-apex-evidence-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5082,6 +5226,7 @@ MonoBehaviour:
     - adv-apex-evidence-mechanism
     - sentinel
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5119,6 +5264,7 @@ MonoBehaviour:
     - sentinel
     - adv-reed-village-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5155,6 +5301,7 @@ MonoBehaviour:
     - adv-reed-village-evidence
     - adv-reed-village-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5192,6 +5339,7 @@ MonoBehaviour:
     - adv-reed-village-mechanism
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5228,6 +5376,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5264,6 +5413,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5301,6 +5451,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5339,6 +5490,7 @@ MonoBehaviour:
     - guardian
     - adv-champion
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5375,6 +5527,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-champion-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5423,6 +5576,7 @@ MonoBehaviour:
     - guardian
     - adv-elite
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5459,6 +5613,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-elite-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5508,6 +5663,7 @@ MonoBehaviour:
     - guardian
     - adv-legendary
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5544,6 +5700,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-legendary-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5587,6 +5744,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-09
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5623,6 +5781,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-09-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 180
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5672,6 +5831,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-19
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5708,6 +5868,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-19-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 280
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5756,6 +5917,7 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds: []
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5793,6 +5955,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5829,6 +5992,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5865,6 +6029,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5900,7 +6065,8 @@ MonoBehaviour:
     - arrival
     NeighborNodeIds:
     - arrival
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5919,7 +6085,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
-    Level: 26
+    Level: 82
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -5937,7 +6103,8 @@ MonoBehaviour:
     - wild-meadow
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5974,7 +6141,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6011,7 +6179,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6048,7 +6217,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6085,7 +6255,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6122,7 +6293,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6160,6 +6332,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 1
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6196,7 +6369,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6233,7 +6407,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6270,7 +6445,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6307,7 +6483,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 36
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6327,6 +6504,80 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     Level: 89
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: local-medicine-landing-wild-1
+    Title: Reed-bank visitor
+    Position: {x: 0.68281746, y: 0.4592074}
+    FieldPosition: {x: 0.68281746, y: 0.4592074}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-medicine-caravan-evidence
+    AllowReplay: 0
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: local-job-active-venomfen-marsh-local-medicine-landing
+    GrantedStoryFlag: local-medicine-landing-wild-1-cleared
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
+    Level: 83
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: local-medicine-landing-wild-2
+    Title: Landing visitor
+    Position: {x: 0.68281746, y: 0.4592074}
+    FieldPosition: {x: 0.68281746, y: 0.4592074}
+    Trigger: 3
+    IsStory: 0
+    HideUntilUnlocked: 1
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - adv-medicine-caravan-evidence
+    AllowReplay: 0
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: local-job-active-venomfen-marsh-local-medicine-landing
+    GrantedStoryFlag: local-medicine-landing-wild-2-cleared
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool:
+    - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
+    Level: 83
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
