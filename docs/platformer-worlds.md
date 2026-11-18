@@ -25,22 +25,25 @@ The campaign has 1,476 saved location IDs. A district is a named stretch of
 an existing continuous course. The common default camera width in Unity units is
 `360 + 132*i - 4*i*i`, where `i` runs from 0 to 9 in campaign order. The route
 budget is `180 + 20i`. Authors can tune either value on the saved
-`PlatformerAdventureView`. Optional branches use the remaining space. First-clear travel sums the horizontal distance between
-required checkpoints, including the shrine and passage. It excludes combat and
-conversation time.
+`PlatformerAdventureView`. Optional branches use the remaining space.
+Checkpoint travel sums the horizontal distance between required checkpoints,
+including the shrine and passage. Motor travel measures the two-dimensional
+path a player body followed to those same interactions with normal collision.
+The motor can interact inside a trigger before reaching its center. Both
+columns exclude optional excursions, combat time and conversation time.
 
-| World | Locations | Width | First-clear travel | Districts | Local jobs | Extra story investigations |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Verdant Reach | 114 | 360 | 161 | 3 | 1 | 0 |
-| Tideglass Coast | 118 | 488 | 183.3 | 3 | 1 | 0 |
-| Emberfall Peaks | 137 | 608 | 196.8 | 3 | 1 | 0 |
-| Zephyr Heights | 143 | 720 | 214.7 | 4 | 2 | 0 |
-| Stormforge Reach | 147 | 824 | 232.6 | 4 | 2 | 1 |
-| Frostveil Expanse | 153 | 920 | 254.1 | 4 | 2 | 1 |
-| Dawnspire Sanctuary | 157 | 1008 | 273.2 | 5 | 3 | 1 |
-| Umbral Hollow | 163 | 1088 | 286.2 | 5 | 3 | 1 |
-| Venomfen Marsh | 169 | 1160 | 309.5 | 5 | 3 | 2 |
-| Astral Reverie | 175 | 1224 | 322 | 6 | 4 | 2 |
+| World | Locations | Width | Checkpoint travel | Motor travel | Districts | Local jobs | Extra story investigations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Verdant Reach | 114 | 360 | 161 | 159.3 | 3 | 1 | 0 |
+| Tideglass Coast | 118 | 488 | 183.3 | 195.1 | 3 | 1 | 0 |
+| Emberfall Peaks | 137 | 608 | 196.8 | 207.1 | 3 | 1 | 0 |
+| Zephyr Heights | 143 | 720 | 214.7 | 222.2 | 4 | 2 | 0 |
+| Stormforge Reach | 147 | 824 | 232.6 | 244.8 | 4 | 2 | 1 |
+| Frostveil Expanse | 153 | 920 | 254.1 | 268.3 | 4 | 2 | 1 |
+| Dawnspire Sanctuary | 157 | 1008 | 273.2 | 284.8 | 5 | 3 | 1 |
+| Umbral Hollow | 163 | 1088 | 286.2 | 298.2 | 5 | 3 | 1 |
+| Venomfen Marsh | 169 | 1160 | 309.5 | 327.2 | 5 | 3 | 2 |
+| Astral Reverie | 175 | 1224 | 322 | 339.2 | 6 | 4 | 2 |
 
 Each successor has a hidden Legendary refuge. Optional residents, trainers and
 treasure also occupy raised alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
@@ -368,7 +371,7 @@ A passage stays drawn after it is used, a fought creature never stays standing, 
 quietly (no notice dialogue), a Guardian speaks its authored words before the battle prompt, and a solid story barrier lets a player
 on its far side walk back through. See [exploration-audit.md](exploration-audit.md).
 
-## November 18 campaign verification
+## Initial November 18 campaign verification
 
 Unity 6000.5.6f1 ran the campaign checks in closed batch Editor sessions with
 isolated journey files and preference keys. Across the initial and focused
@@ -406,3 +409,34 @@ with a minimum of API 26. Its receipt is
 `ad561aed`. Android's signing tool verified the package. ADB reported no attached
 device, so on-device frame timings, memory, thermal behavior and touch feel
 remain unmeasured.
+
+## Regional exploration update
+
+Verdant's direct story road offers three finite wild encounters. Each successor
+adds one, reaching twelve in Astral. One-time activity coins come from a
+single reward owner. The celebration's regional Prism supply grows with the
+number of districts. Finishing Astral's celebration brings a mandatory-only
+solo companion to the level cap after the Guardian battle.
+
+Early relief and Guardian restoration have separate saved stages. The shelter
+can vent smoke while Emberfall's distant kilns are still dark. The wind organ,
+restored clinic intake and completed Orrery each use their own artwork and
+motion. Optional workers and repaired structures also read the saved local
+job. The regional questions, characters and jobs are listed in the
+[Falling Star chapter guide](falling-star-story.md).
+
+The regular adventure playtest uses the separate Android package
+`com.aevareth.monster.adventure.test`. The device guide covers the two-phone
+comparison and the first-time Verdant playthrough. [Android device verification](adventure-android-performance.md)
+
+Unity PlayMode checks exercised the ten Guardians, revisited the 22 local
+jobs after reloading, and followed the same saved journey through all nine
+Atlas handoffs. Four portrait aspect ratios and eight motion poses per
+region produced 320 comparisons against diagnostic camera backgrounds.
+The route planner reused its search memory across 12,288 searches on the
+desktop host. The measured allocation fell from 3,342,336 bytes to zero.
+The allocation probe measures the planner alone.
+
+The local verification report in `Logs/AdventureCompletion/verification-report.html`
+lists each requirement, world and test receipt. It distinguishes authored
+content and Unity checks from human pacing and physical Android measurements.
