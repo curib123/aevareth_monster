@@ -185,7 +185,10 @@ namespace Aevareth.Tests.EditMode
                     Vector3 cameraStart = camera.transform.position;
                     var positions = scenery.ToDictionary(tile => tile, tile => tile.transform.position);
                     var flips = scenery.ToDictionary(tile => tile, tile => tile.flipX);
-                    foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(660, 880) })
+                    var sample = layers.GetArrayElementAtIndex(0);
+                    var sampleTile = (Transform)sample.FindPropertyRelative("Transform").objectReferenceValue;
+                    float verticalResponse = sample.FindPropertyRelative("Factor").vector2Value.y;
+                    foreach (var dimensions in new[] { new Vector2(540, 960), new Vector2(540, 1200), new Vector2(540, 1440), new Vector2(660, 880) })
                     {
                         foreach (var tile in scenery) { tile.transform.position = positions[tile]; tile.flipX = flips[tile]; }
                         player.position = start; player.transform.position = new Vector3(start.x, start.y, player.transform.position.z);
@@ -196,9 +199,12 @@ namespace Aevareth.Tests.EditMode
                         float startX = camera.transform.position.x;
                         foreach (var point in new[] { east, west, high }.Distinct())
                         {
+                            float cameraY = camera.transform.position.y, tileY = sampleTile.position.y;
                             Assert.That(point.RestoreCheckpoint(), Is.True, worldId);
                             typeof(PlatformerAdventureView).GetMethod("RestoreBattlePosition", flags).Invoke(course, new object[] { player.position });
                             typeof(PlatformerParallax).GetMethod("LateUpdate", flags).Invoke(parallax, null);
+                            Assert.That(sampleTile.position.y - tileY, Is.EqualTo((camera.transform.position.y - cameraY) * verticalResponse).Within(.002f),
+                                worldId + " must retain its vertical parallax phase after a battle return");
                             if (point == east) Assert.That(camera.transform.position.x - startX, Is.GreaterThan(50f), worldId + " must exercise a distant saved checkpoint.");
                             AssertFarCoverage(camera, scenery, worldId + " at " + dimensions + "/" + point.name);
                         }

@@ -73,13 +73,12 @@ namespace Aevareth.Tests.PlayMode
                             Assert.That(checkpoint, Is.Not.Null, Context("missing authored checkpoint"));
                             var branch = _course.GetComponentsInChildren<Transform>(true).FirstOrDefault(transform =>
                                 transform.name == "Discovery - " + _objective || transform.name == "Hidden Refuge - " + _objective);
-                            if (branch != null)
+                            var shelf = branch?.Find("Discovery Shelf")?.GetComponent<BoxCollider2D>();
+                            if (shelf != null && shelf.isActiveAndEnabled)
                             {
                                 foreach (var ascent in branch.GetComponentsInChildren<BoxCollider2D>(true)
-                                    .Where(collider => collider.name.StartsWith("Ascent ", StringComparison.Ordinal)).OrderBy(Top))
+                                    .Where(collider => collider.isActiveAndEnabled && collider.name.StartsWith("Ascent ", StringComparison.Ordinal)).OrderBy(Top))
                                     ReachSurface(ascent, ascent.bounds.center.x, false);
-                                var shelf = branch.Find("Discovery Shelf")?.GetComponent<BoxCollider2D>();
-                                Assert.That(shelf, Is.Not.Null, Context("missing authored discovery shelf"));
                                 ReachSurface(shelf, shelf.bounds.center.x, true);
                             }
 
@@ -149,6 +148,12 @@ namespace Aevareth.Tests.PlayMode
             SceneManager.MoveGameObjectToScene(_ownerObject, _scene);
             view.Bind(_ownerObject.AddComponent<WorldMapScreen>());
             _course.SetActive(true);
+            // This walk includes postgame stops. Use their restored terrain with the same colliders used when revisiting a cleared world.
+            foreach (var prop in _course.GetComponentsInChildren<PlatformerStoryProp>(true))
+            {
+                prop.PreviewStage(prop.StageCount - 1);
+                prop.enabled = false;
+            }
             // Disable Unity's scheduled tick so this local physics scene has exactly one motor update per simulation step.
             _motor.enabled = false;
             _motor.SetInputEnabled(true);

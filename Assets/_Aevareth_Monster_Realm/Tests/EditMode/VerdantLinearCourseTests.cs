@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>Verdant Reach is one linear horizontal road; raised platforms are scenery and nothing is placed on them.</summary>
+    /// <summary>The beginner story and its rewards stay on the road. Four optional wildlife overlooks have walkable approaches.</summary>
     public sealed class VerdantLinearCourseTests
     {
         private const string World = "verdant-reach";
@@ -33,18 +33,21 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryStoryTriggerCheckpointAndRewardSitsOnTheGroundRoad()
+        public void EveryStoryCheckpointAndRewardIsOnTheRoadAndFourOptionalHabitatShelvesAreReachable()
         {
             var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Additive);
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                string[] habitats = { "roaming-wild-5", "roaming-wild-6", "roaming-wild-7", "roaming-wild-8" };
                 foreach (string name in VerdantLinearCourseAuthoring.SceneScenery)
-                    AssertInert(view.transform.Find(name));
+                    foreach (Transform branch in view.transform.Find(name))
+                        if (!habitats.Any(id => branch.name == "Discovery - " + id)) AssertInert(branch);
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                 Assert.That(points.Length, Is.GreaterThanOrEqualTo(62), "Story, capture and guardian bindings are preserved.");
                 foreach (var point in points)
                 {
+                    if (habitats.Any(id => point.Matches(World, id))) continue;
                     Assert.That(point.transform.position.y, Is.LessThanOrEqualTo(VerdantLinearCourseAuthoring.GroundStoryY + .05f), point.name + " must not be raised.");
                     var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
                     if (checkpoint != null)
@@ -52,6 +55,29 @@ namespace Aevareth.Tests.EditMode
                 }
                 foreach (string location in new[] { "exploration-cache-3", "exploration-cache-4", "roaming-wild-2", "roaming-wild-3", "roaming-wild-4", "secret-kodorei-canopy" })
                     Assert.That(points.Count(p => p.Matches(World, location)), Is.EqualTo(1), location);
+                foreach (string id in habitats)
+                {
+                    var branch = view.transform.Find("Exploration Adventure/Discovery - " + id);
+                    var approaches = branch.GetComponentsInChildren<BoxCollider2D>(true)
+                        .Where(c => c.name.StartsWith("Ascent ")).OrderBy(c => c.transform.position.y).ToList();
+                    Assert.That(approaches, Is.Not.Empty, id);
+                    approaches.Add(branch.Find("Discovery Shelf").GetComponent<BoxCollider2D>());
+                    var point = points.Single(p => p.Matches(World, id));
+                    var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                    float previousTop = VerdantLinearCourseAuthoring.GroundCheckpointY - .03f;
+                    float left = float.NegativeInfinity, right = float.PositiveInfinity;
+                    foreach (var box in approaches)
+                    {
+                        Assert.That(box.enabled && !box.isTrigger && box.usedByEffector, Is.True, id + "/" + box.name);
+                        var lower = box.transform.TransformPoint(box.offset - box.size * .5f);
+                        var upper = box.transform.TransformPoint(box.offset + box.size * .5f);
+                        Assert.That(upper.y - previousTop, Is.InRange(-.01f, .61f), id + " ascent rise");
+                        Assert.That(Mathf.Max(lower.x - right, left - upper.x), Is.LessThanOrEqualTo(PlatformerRoutePlanner.Reach.Default.Gap), id + " jump gap");
+                        previousTop = upper.y; left = lower.x; right = upper.x;
+                    }
+                    Assert.That(checkpoint.position.x, Is.InRange(left, right), id);
+                    Assert.That(checkpoint.position.y, Is.EqualTo(previousTop + .03f).Within(.02f), id);
+                }
             }
             finally { EditorSceneManager.CloseScene(scene, true); }
         }

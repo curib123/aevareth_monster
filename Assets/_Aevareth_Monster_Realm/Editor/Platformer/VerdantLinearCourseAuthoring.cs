@@ -39,6 +39,14 @@ namespace Aevareth.Editor
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            using (var course = ExplorationWorldAudit.OpenCourse.Open("verdant-reach"))
+            {
+                if (course.Root.GetComponent<PlatformerAdventureView>().CourseWidth > 0)
+                {
+                    Debug.Log("Verdant already has its compact authored road. Tune its current course layout in the Inspector.");
+                    return;
+                }
+            }
             AuthorPrefab();
             AuthorScene();
             Debug.Log("Verdant Reach is one linear horizontal course; raised platforms are scenery only.");
