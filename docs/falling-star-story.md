@@ -66,6 +66,11 @@ pays one and a half times its world's base, rounded up. Calming the two medicine
 Each optional completion also awards 100 experience in Verdant, increasing by 15 per world. Linked investigations carry the
 story forward and pay no additional coins or experience.
 
+At the eight linked investigation sites, the player's choice must fit the clue. Fern's two water samples, for
+example, identify the old drain as the source of the black grit. Choosing the clean intake explains the risk and
+keeps the investigation open. The correct intervention advances the Journal and survives a reload. Each paid
+main objective has one first-clear coin award, including Emerald Falls and the regional Guardians.
+
 | World | Local jobs | Linked main investigations |
 | --- | --- | --- |
 | Verdant | Resolve the washed-out boardwalk | — |
