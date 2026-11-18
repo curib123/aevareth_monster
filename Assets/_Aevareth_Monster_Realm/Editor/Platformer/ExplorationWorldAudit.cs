@@ -100,7 +100,6 @@ namespace Aevareth.Editor
             void Add(string category, string message) => findings.Add(new Finding { World = worldId, Category = category, Message = message });
             var map = LoadMap(worldId);
             var catalog = RealmAdventureCatalog.Load();
-            var story = FallingStarStory.Find(worldId);
             var sb = new StringBuilder();
             sb.Append("{\"world\":").Append(Str(worldId));
             if (map == null) { Add("data", "map asset missing"); return sb.Append("}").ToString(); }
@@ -361,7 +360,12 @@ namespace Aevareth.Editor
                 if (prop.WorldId != worldId) Add("prop", prop.name + " belongs to '" + prop.WorldId + "'");
                 if (stages.arraySize != steps.arraySize + 1) Add("prop", prop.name + " needs steps+1 stages but has " + steps.arraySize + " steps and " + stages.arraySize + " stages");
                 for (int i = 0; i < steps.arraySize; i++)
-                    if (story != null && !story.Beats.Any(b => b.Id == steps.GetArrayElementAtIndex(i).stringValue)) Add("prop", prop.name + " step '" + steps.GetArrayElementAtIndex(i).stringValue + "' is not a step of this world's story");
+                {
+                    string step=steps.GetArrayElementAtIndex(i).stringValue;
+                    var activity=catalog?.FindActivity(step);
+                    if (activity==null || activity.MapId!=worldId || catalog.IsRetired(activity))
+                        Add("prop",prop.name+" references an unavailable story step '"+step+"'");
+                }
                 for (int s = 0; s < stages.arraySize; s++)
                 {
                     var show = stages.GetArrayElementAtIndex(s).FindPropertyRelative("Show");
