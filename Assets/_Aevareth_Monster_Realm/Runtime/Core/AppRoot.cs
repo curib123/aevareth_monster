@@ -49,6 +49,9 @@ namespace Aevareth.Core
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+#if AEVARETH_ADVENTURE_PROFILE
+            AdventurePlaytestProfile.Start();
+#endif
             _profileStore = new JourneyProfileStore(JourneySavePaths.ProfilePath);
             // A previous import/new-game that stopped part-way is rolled back before anything is read.
             if (PortableJourneySaves.RecoverInterruptedTransaction(SaveLocation.Default))
@@ -107,14 +110,23 @@ namespace Aevareth.Core
         {
             if(!string.IsNullOrEmpty(ProfileLoadError))return false;
             if(ReferenceEquals(profile,_savedProfile))return true;
+#if AEVARETH_ADVENTURE_PROFILE
+            double writeStarted = AdventurePlaytestProfile.Now;
+#endif
             try
             {
                 _profileStore.Save(profile);
                 _profile = _savedProfile = profile;
+#if AEVARETH_ADVENTURE_PROFILE
+                AdventurePlaytestProfile.Record("profile-save", "", writeStarted);
+#endif
                 return true;
             }
             catch (Exception exception)
             {
+#if AEVARETH_ADVENTURE_PROFILE
+                AdventurePlaytestProfile.Record("profile-save-error", "", writeStarted);
+#endif
                 Debug.LogError($"The journey profile could not be saved: {exception.Message}", this);
                 return false;
             }
@@ -133,14 +145,29 @@ namespace Aevareth.Core
 
         private void Update()
         {
+#if AEVARETH_ADVENTURE_PROFILE
+            AdventurePlaytestProfile.FrameTick();
+#endif
             if (Time.unscaledTime < _nextRecoveryTick) return;
             _nextRecoveryTick = Time.unscaledTime + 1f;
             _world?.TryUpdateRecovery();
         }
 
-        private void OnApplicationPause(bool paused) => _world?.TryUpdateRecovery();
+        private void OnApplicationPause(bool paused)
+        {
+            _world?.TryUpdateRecovery();
+#if AEVARETH_ADVENTURE_PROFILE
+            if (paused) AdventurePlaytestProfile.Finish();
+#endif
+        }
         private void OnApplicationFocus(bool focused) => _world?.TryUpdateRecovery();
-        private void OnApplicationQuit() => _world?.TryUpdateRecovery();
+        private void OnApplicationQuit()
+        {
+            _world?.TryUpdateRecovery();
+#if AEVARETH_ADVENTURE_PROFILE
+            AdventurePlaytestProfile.Finish();
+#endif
+        }
 
         private void OnDestroy()
         {

@@ -1054,6 +1054,9 @@ namespace Aevareth.Adventure
             }
 
             string temporaryPath = _savePath + ".tmp-" + Guid.NewGuid().ToString("N");
+#if AEVARETH_ADVENTURE_PROFILE
+            double writeStarted = Core.AdventurePlaytestProfile.Now;
+#endif
             try
             {
                 string directory = Path.GetDirectoryName(_savePath);
@@ -1130,6 +1133,10 @@ namespace Aevareth.Adventure
                 }
                 catch (IOException) { }
                 catch (UnauthorizedAccessException) { }
+#if AEVARETH_ADVENTURE_PROFILE
+                Core.AdventurePlaytestProfile.Record(string.IsNullOrEmpty(LastError) ? "world-save" : "world-save-error",
+                    progress.GetCurrentNodeId(progress.CurrentMapId), writeStarted, progress);
+#endif
             }
         }
 

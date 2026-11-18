@@ -254,6 +254,9 @@ namespace Aevareth.Adventure
             updated.RecordCommerceReceipt(transactionId,operation);
             if(!CommitCommerce(updated))return AdventureFail(activityId,LastError);
             if(activity.Kind!=AdventureKind.Camp)_pendingStoryChanges.Add(activity.Id);
+#if AEVARETH_ADVENTURE_PROFILE
+            Core.AdventurePlaytestProfile.Record("activity", activity.Id, 0, updated);
+#endif
             _adventureResponse=choice.Response;RecoveryRevision++;return true;
         }
         public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&MainStoryComplete&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;

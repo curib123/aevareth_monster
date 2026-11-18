@@ -561,6 +561,9 @@ namespace Aevareth.UI
                             break;
                         }
                         RefreshPresentation();
+#if AEVARETH_ADVENTURE_PROFILE
+                        Core.AdventurePlaytestProfile.Record("passage", node.Id, 0, _session.Progress);
+#endif
                         ShowFeedback("Open the World Map to choose your next destination.");
                         break;
                 }

@@ -107,10 +107,16 @@ namespace Aevareth.UI
             if (!scene.IsValid() || !scene.isLoaded)
             {
                 AsyncOperation operation = null;
+#if AEVARETH_ADVENTURE_PROFILE
+                double loadStarted = Core.AdventurePlaytestProfile.Now;
+#endif
                 try { operation = SceneManager.LoadSceneAsync(entry.ScenePath, LoadSceneMode.Additive); }
                 catch (Exception exception) { Debug.LogWarning("Could not load the platformer course: " + exception.Message); }
                 if (operation == null) yield break;
                 yield return operation;
+#if AEVARETH_ADVENTURE_PROFILE
+                Core.AdventurePlaytestProfile.Record("course-load", entry.ScenePath, loadStarted);
+#endif
                 scene = SceneManager.GetSceneByPath(entry.ScenePath);
             }
             if (!scene.IsValid() || !scene.isLoaded) yield break;
@@ -167,6 +173,11 @@ namespace Aevareth.UI
             ActivatePlatformerCourse(canvas, camera);
             if (_activeCourse.TryRestoreSavedLocation())
             {
+#if AEVARETH_ADVENTURE_PROFILE
+                var progress = _session.Progress;
+                Core.AdventurePlaytestProfile.Record(progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-1")) ? "course" : "course-before-lira",
+                    progress.GetCurrentNodeId(_currentMap.Id), 0, progress);
+#endif
                 if (returningFromBattle && TryGetPlatformerLocation(out string worldId, out string locationId) &&
                     _session.TryConsumeBattleReturnPosition(worldId, locationId, out Vector2 position))
                     _activeCourse.RestoreBattlePosition(position);
