@@ -26,6 +26,9 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: 8474099d0b620d743be3ada000b21aa7, type: 3}
   MapSize: {x: 3200, y: 5685.866}
   FieldSize: {x: 3200, y: 5685.866}
+  CommonWildBaseHpCap: 43
+  CommonWildOffencePercent: 80
+  ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
   - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
@@ -48,6 +51,7 @@ MonoBehaviour:
     - exploration-cache-4
     - roaming-wild-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -85,6 +89,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - return-passage
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -124,6 +129,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     - adv-lost-expedition-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -163,7 +169,8 @@ MonoBehaviour:
     - adv-lost-expedition-resolution
     - adv-food-route-evidence
     - roaming-wild-2
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -202,6 +209,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -240,7 +248,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - adv-food-route-resolution
     - adv-aurora-cipher-evidence
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -282,6 +291,7 @@ MonoBehaviour:
     - adv-camp-sparring
     - adv-legendary-invitation
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -329,7 +339,8 @@ MonoBehaviour:
     - roaming-wild-8
     - roaming-wild-9
     - roaming-wild-10
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -368,6 +379,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -406,6 +418,7 @@ MonoBehaviour:
     - adv-migration-refuge-resolution
     - adv-frozen-song-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -453,6 +466,7 @@ MonoBehaviour:
     - trail-shrine-guardian-1
     - adv-frozen-song-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -498,6 +512,7 @@ MonoBehaviour:
     - adv-concord-tower-06-camp
     - adv-concord-tower-16-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -536,6 +551,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-frostveil-expanse-act-shelter-line-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -576,6 +592,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-conclusion
     - adv-frostveil-expanse-act-fjord-crossing-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -612,6 +629,7 @@ MonoBehaviour:
     - path-brook
     - wild-meadow
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -650,6 +668,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-conclusion
     - adv-frostveil-expanse-act-glacier-exit-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -686,6 +705,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -722,6 +742,7 @@ MonoBehaviour:
     - path-bridge
     - wild-canopy
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -759,6 +780,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - adv-frostveil-expanse-act-glacier-exit-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -795,6 +817,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -831,6 +854,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -867,6 +891,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -903,6 +928,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -939,6 +965,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -975,6 +1002,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1011,6 +1039,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1047,6 +1076,7 @@ MonoBehaviour:
     - wild-ruins
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1083,6 +1113,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-1
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1119,6 +1150,7 @@ MonoBehaviour:
     - path-rise
     - sentinel
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1155,6 +1187,7 @@ MonoBehaviour:
     - sentinel
     - trail-sentinel-shrine-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1191,6 +1224,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1227,6 +1261,7 @@ MonoBehaviour:
     - shrine
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1263,6 +1298,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1300,6 +1336,7 @@ MonoBehaviour:
     - wild-meadow
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1336,6 +1373,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1372,6 +1410,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1408,6 +1447,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     - traveler
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1444,6 +1484,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1480,6 +1521,7 @@ MonoBehaviour:
     - wild-canopy
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1516,6 +1558,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1552,6 +1595,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1588,6 +1632,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     - treasure-cache
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1625,6 +1670,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - adv-camp-sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1667,6 +1713,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1703,6 +1750,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-1
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1739,6 +1787,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1775,6 +1824,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     - sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1811,6 +1861,7 @@ MonoBehaviour:
     - traveler
     - trail-traveler-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1847,6 +1898,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     - trail-traveler-path-brook-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1883,6 +1935,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     - trail-traveler-path-brook-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1919,6 +1972,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     - path-brook
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1955,6 +2009,7 @@ MonoBehaviour:
     - sparring
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1991,6 +2046,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2027,6 +2083,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2063,6 +2120,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2098,6 +2156,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2133,6 +2192,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2170,6 +2230,7 @@ MonoBehaviour:
     - lorekeeper
     - sparring
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2205,6 +2266,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2241,6 +2303,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2278,6 +2341,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - adv-frostveil-expanse-act-shelter-line-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2315,6 +2379,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-witness
     - adv-frostveil-expanse-act-shelter-line-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2352,6 +2417,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-record
     - adv-frostveil-expanse-act-shelter-line-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2390,6 +2456,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-dispute
     - adv-frostveil-expanse-act-shelter-line-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2428,6 +2495,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-action
     - adv-frostveil-expanse-act-shelter-line-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2466,6 +2534,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-dispute
     - adv-frostveil-expanse-act-shelter-line-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2504,6 +2573,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-1
     - adv-frostveil-expanse-act-shelter-line-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2542,6 +2612,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-2
     - adv-frostveil-expanse-act-shelter-line-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2580,6 +2651,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-1
     - adv-frostveil-expanse-act-shelter-line-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2617,6 +2689,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-2
     - adv-frostveil-expanse-act-shelter-line-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2654,6 +2727,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-3
     - adv-frostveil-expanse-act-shelter-line-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2691,6 +2765,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-4
     - adv-frostveil-expanse-act-shelter-line-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2728,6 +2803,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-extension-5
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2765,6 +2841,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-mechanism
     - adv-frostveil-expanse-act-shelter-line-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2802,6 +2879,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-a-camp
     - adv-frostveil-expanse-act-shelter-line-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 90
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2845,6 +2923,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-balance
     - adv-frostveil-expanse-act-shelter-line-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2882,6 +2961,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-shelter-line-trial-b-camp
     - adv-frostveil-expanse-act-shelter-line-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 90
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2925,6 +3005,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-frostveil-expanse-act-fjord-crossing-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2962,6 +3043,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-witness
     - adv-frostveil-expanse-act-fjord-crossing-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2999,6 +3081,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-record
     - adv-frostveil-expanse-act-fjord-crossing-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3037,6 +3120,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-dispute
     - adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3075,6 +3159,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-action
     - adv-frostveil-expanse-act-fjord-crossing-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3113,6 +3198,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-dispute
     - adv-frostveil-expanse-act-fjord-crossing-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3151,6 +3237,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-1
     - adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3189,6 +3276,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-2
     - adv-frostveil-expanse-act-fjord-crossing-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3227,6 +3315,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-1
     - adv-frostveil-expanse-act-fjord-crossing-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3264,6 +3353,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-2
     - adv-frostveil-expanse-act-fjord-crossing-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3301,6 +3391,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-3
     - adv-frostveil-expanse-act-fjord-crossing-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3338,6 +3429,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-4
     - adv-frostveil-expanse-act-fjord-crossing-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3375,6 +3467,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-extension-5
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3412,6 +3505,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-mechanism
     - adv-frostveil-expanse-act-fjord-crossing-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3449,6 +3543,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-a-camp
     - adv-frostveil-expanse-act-fjord-crossing-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3492,6 +3587,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-balance
     - adv-frostveil-expanse-act-fjord-crossing-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3529,6 +3625,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-fjord-crossing-trial-b-camp
     - adv-frostveil-expanse-act-fjord-crossing-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 100
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3572,6 +3669,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - adv-frostveil-expanse-act-glacier-exit-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3609,6 +3707,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-witness
     - adv-frostveil-expanse-act-glacier-exit-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3646,6 +3745,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-record
     - adv-frostveil-expanse-act-glacier-exit-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3684,6 +3784,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-dispute
     - adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3722,6 +3823,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-action
     - adv-frostveil-expanse-act-glacier-exit-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3760,6 +3862,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-dispute
     - adv-frostveil-expanse-act-glacier-exit-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3780,7 +3883,7 @@ MonoBehaviour:
     Level: 1
     AdventureId: frostveil-expanse-star-5
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-4
+    - adventure-complete-frostveil-expanse-inquiry-rescue-line
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3798,6 +3901,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-1
     - adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3836,6 +3940,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-2
     - adv-frostveil-expanse-act-glacier-exit-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3874,6 +3979,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-1
     - adv-frostveil-expanse-act-glacier-exit-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3911,6 +4017,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-2
     - adv-frostveil-expanse-act-glacier-exit-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3948,6 +4055,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-3
     - adv-frostveil-expanse-act-glacier-exit-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3985,6 +4093,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-4
     - adv-frostveil-expanse-act-glacier-exit-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4022,6 +4131,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-extension-5
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4059,6 +4169,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-mechanism
     - adv-frostveil-expanse-act-glacier-exit-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4096,6 +4207,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-a-camp
     - adv-frostveil-expanse-act-glacier-exit-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 110
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4139,6 +4251,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-balance
     - adv-frostveil-expanse-act-glacier-exit-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4176,6 +4289,7 @@ MonoBehaviour:
     - adv-frostveil-expanse-act-glacier-exit-trial-b-camp
     - adv-frostveil-expanse-act-glacier-exit-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 110
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4221,6 +4335,7 @@ MonoBehaviour:
     - path-brook
     - adv-lost-expedition-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4257,6 +4372,7 @@ MonoBehaviour:
     - adv-lost-expedition-evidence
     - adv-lost-expedition-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4294,6 +4410,7 @@ MonoBehaviour:
     - adv-lost-expedition-mechanism
     - wild-meadow
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4320,7 +4437,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-food-route-evidence
-    Title: 'The Shared Winter Table: Evidence'
+    Title: Recover the supply sled
     Position: {x: 0.6590394, y: 0.40993428}
     FieldPosition: {x: 0.6590394, y: 0.40993428}
     Trigger: 0
@@ -4331,6 +4448,7 @@ MonoBehaviour:
     - wild-meadow
     - adv-food-route-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4342,21 +4460,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Shelter Cook
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-food-route-evidence
-    AdventureRequiredFlags: []
+    AdventureId: frostveil-expanse-local-supply-sled-offer
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-food-route-mechanism
-    Title: 'The Shared Winter Table: Test the Evidence'
+    Title: Recover the supply sled
     Position: {x: 0.7189085, y: 0.39133295}
     FieldPosition: {x: 0.7189085, y: 0.39133295}
     Trigger: 0
@@ -4367,6 +4486,7 @@ MonoBehaviour:
     - adv-food-route-evidence
     - adv-food-route-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4378,32 +4498,33 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Shelter Cook
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-food-route-mechanism
+    AdventureId: frostveil-expanse-local-supply-sled
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-food-route-evidence
+    - local-job-active-frostveil-expanse-local-supply-sled
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-food-route-resolution
-    Title: 'The Shared Winter Table: Your Resolution'
+    Title: Set the glacier rescue line
     Position: {x: 0.77787936, y: 0.36006644}
     FieldPosition: {x: 0.77787936, y: 0.36006644}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-food-route-mechanism
     - wild-canopy
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4415,16 +4536,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Nessa, Fjord Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-food-route-resolution
+    AdventureId: frostveil-expanse-inquiry-rescue-line
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-food-route-mechanism
+    - adventure-complete-frostveil-expanse-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4441,6 +4562,7 @@ MonoBehaviour:
     - wild-canopy
     - adv-aurora-cipher-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4477,6 +4599,7 @@ MonoBehaviour:
     - adv-aurora-cipher-evidence
     - adv-aurora-cipher-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4514,6 +4637,7 @@ MonoBehaviour:
     - adv-aurora-cipher-mechanism
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4540,7 +4664,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-migration-refuge-evidence
-    Title: 'Tracks Across Thin Ice: Evidence'
+    Title: Raise the fallen windbreak
     Position: {x: 0.7455986, y: 0.66566634}
     FieldPosition: {x: 0.7455986, y: 0.66566634}
     Trigger: 0
@@ -4551,6 +4675,7 @@ MonoBehaviour:
     - wild-ruins
     - adv-migration-refuge-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4562,21 +4687,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Snow Scout
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-migration-refuge-evidence
-    AdventureRequiredFlags: []
+    AdventureId: frostveil-expanse-local-windbreak-offer
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-migration-refuge-mechanism
-    Title: 'Tracks Across Thin Ice: Test the Evidence'
+    Title: Raise the fallen windbreak
     Position: {x: 0.76515776, y: 0.5968806}
     FieldPosition: {x: 0.76515776, y: 0.5968806}
     Trigger: 0
@@ -4587,6 +4713,7 @@ MonoBehaviour:
     - adv-migration-refuge-evidence
     - adv-migration-refuge-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4598,16 +4725,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Snow Scout
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-migration-refuge-mechanism
+    AdventureId: frostveil-expanse-local-windbreak
     AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-migration-refuge-evidence
+    - local-job-active-frostveil-expanse-local-windbreak
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4624,6 +4751,7 @@ MonoBehaviour:
     - adv-migration-refuge-mechanism
     - sentinel
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4661,6 +4789,7 @@ MonoBehaviour:
     - sentinel
     - adv-frozen-song-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4697,6 +4826,7 @@ MonoBehaviour:
     - adv-frozen-song-evidence
     - adv-frozen-song-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4734,6 +4864,7 @@ MonoBehaviour:
     - adv-frozen-song-mechanism
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4770,6 +4901,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4806,6 +4938,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4843,6 +4976,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4881,6 +5015,7 @@ MonoBehaviour:
     - guardian
     - adv-champion
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4917,6 +5052,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-champion-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4964,6 +5100,7 @@ MonoBehaviour:
     - guardian
     - adv-elite
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5000,6 +5137,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-elite-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5049,6 +5187,7 @@ MonoBehaviour:
     - guardian
     - adv-legendary
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5085,6 +5224,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-legendary-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5128,6 +5268,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-06
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5164,6 +5305,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-06-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 150
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5212,6 +5354,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-16
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5248,6 +5391,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-16-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5295,6 +5439,7 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds: []
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5332,6 +5477,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5368,6 +5514,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5404,6 +5551,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5439,7 +5587,8 @@ MonoBehaviour:
     - arrival
     NeighborNodeIds:
     - arrival
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5458,7 +5607,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
-    Level: 17
+    Level: 52
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -5476,7 +5625,8 @@ MonoBehaviour:
     - wild-meadow
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5513,7 +5663,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5550,7 +5701,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5587,7 +5739,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5624,7 +5777,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5661,7 +5815,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5699,6 +5854,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 1
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5735,7 +5891,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5772,7 +5929,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 27
     UseCustomTreasureRewards: 0
     TreasureRewards: []
