@@ -26,8 +26,9 @@ namespace Aevareth.Tests.EditMode
             finally { if (File.Exists(path)) File.Delete(path); }
         }
 
-        [Test]
-        public void AcceptedWildBattleRetainsItsStatsWhenTheCourseIsRetuned()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AcceptedBattleRetainsItsStatsWhenTheCourseIsRetuned(bool trainer)
         {
             const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
             var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + "leafkit.asset");
@@ -38,7 +39,8 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 map.Id = "wild-balance-test";
-                map.Nodes = new[] { new MapNodeDefinition { Id = "meadow", Trigger = NodeTrigger.Wild, WildPool = new[] { enemy } } };
+                map.Nodes = new[] { new MapNodeDefinition { Id = "meadow", Trigger = trainer ? NodeTrigger.Trainer : NodeTrigger.Wild,
+                    TrainerMonster = trainer ? enemy : null, WildPool = new[] { enemy } } };
                 var session = new WorldSession(path);
                 session.SelectMap(map);
                 Assert.That(session.VisitNode(map, "meadow", 1), Is.EqualTo(NodeVisitResult.Battle));
@@ -46,6 +48,7 @@ namespace Aevareth.Tests.EditMode
                 string checkpoint = File.ReadAllText(path);
                 map.CommonWildBaseHpCap = 13;
                 map.CommonWildOffencePercent = 55;
+                map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = "meadow", HpPercent = 40, OffencePercent = 72 } };
                 var reopened = new WorldSession(path);
                 Assert.That(reopened.TryResumeItemBattle(new[] { map }, catalog, player.Id), Is.True, reopened.LastError);
                 var resumed = reopened.CreateBattle(player.Id, catalog, 7);

@@ -32,6 +32,70 @@ namespace Aevareth.Tests.EditMode
         private BattleState Battle(WorldSession world,int seed=1){world.SelectMap(_map);Assert.That(world.VisitNode(_map,"wild",1),Is.EqualTo(NodeVisitResult.Battle));return world.CreateBattle("hero",Monsters,seed);}
         [Test] public void DefaultBattleExperienceScalePreservesThresholdsAndHalfPeerReward()
         {Assert.That(MonsterGrowth.ExperienceForLevel(40),Is.EqualTo(16380));Assert.That(MonsterGrowth.RewardExperience(40,false,false,40),Is.EqualTo(410));Assert.That(MonsterGrowth.RewardExperience(40,true,false,40),Is.EqualTo(615));Assert.That(MonsterGrowth.RewardExperience(40,true,true,40),Is.EqualTo(1025));}
+
+        [Test]
+        public void SuccessorOrdinaryHabitatsStayWithinFiveTypicalStrikes()
+        {
+            foreach (var world in FallingStarStory.Worlds.Skip(1))
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + world.Id + ".asset");
+                var node = map.Nodes.Single(n => n.Id == "roaming-wild-2");
+                var player = map.EncounterPool.First(m => m.Type == MonsterType.Common);
+                var enemy = node.WildPool[0];
+                int level = node.Level, points = MonsterGrowth.PointBudget(level);
+                int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
+                var stats = MonsterStats.For(player, level, new StatAllocation { Offence = offence, Defence = defence,
+                    Critical = critical, Hp = points - offence - defence - critical });
+                var turns = new System.Collections.Generic.List<int>();
+                for (int seed = 1; seed <= 16; seed++)
+                {
+                    var fight = new BattleState(player, enemy, false, seed, level, level, stats.MaxHp, stats,
+                        enemyStats: GameBalance.Current.EnemyStats(map, node, enemy, level));
+                    while (!fight.IsOver && fight.TurnNumber < 16) fight.Attack(false);
+                    if (fight.Victory) turns.Add(fight.TurnNumber);
+                }
+                Assert.That(turns.Count, Is.GreaterThanOrEqualTo(8), world.Id + " even basic attacks should have a level-appropriate chance.");
+                turns.Sort();
+                int median = turns[turns.Count / 2];
+                TestContext.WriteLine(world.Id + " level " + level + ", neutral basic wins " + turns.Count + "/16, median " + median);
+                Assert.That(median, Is.InRange(world.Index >= 5 ? 3 : 2, 5), world.Id);
+            }
+        }
+
+        [Test]
+        public void TenWorldsFundTheMainRouteAndScaleOrdinaryHabitats()
+        {
+            const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+            int xp = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
+            foreach (var world in FallingStarStory.Worlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(data + "Maps/" + world.Id + ".asset");
+                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(data + "WorldStories/" + world.Id + ".asset");
+                var arrival = map.Nodes.Single(node => node.Id == "roaming-wild-1");
+                Assert.That(arrival.Level, Is.EqualTo(Math.Max(2, GameBalance.Current.CampaignMinimum(world.Index))), world.Id);
+                Assert.That(map.CommonWildBaseHpCap, Is.EqualTo(13 + 6 * world.Index));
+                Assert.That(map.CommonWildOffencePercent, Is.EqualTo(55 + 5 * world.Index));
+                foreach (string id in story.Chapters.Single(c => c.MapId == world.Id).MainActivityIds)
+                {
+                    var step = story.Activities.Single(a => a.Id == id);
+                    if (step.Kind != AdventureKind.Challenge)
+                    {
+                        xp += MonsterGrowth.RewardQuestExperience(step.RewardExperience);
+                        continue;
+                    }
+                    var node = map.Nodes.Single(n => n.Id == step.NodeId);
+                    int level = MonsterGrowth.LevelFromExperience(xp);
+                    bool guardian = node.Trigger == NodeTrigger.Boss;
+                    if (guardian)
+                    {
+                        int target = GameBalance.Current.GuardianReadyLevel(world.Index);
+                        Assert.That(level, Is.InRange(target - 1, target + 1), world.Id + " without optional fights or camp catch-up");
+                    }
+                    else Assert.That(level, Is.InRange(node.Level - 3, node.Level + 2), world.Id + " at the first required fight");
+                    xp += MonsterGrowth.RewardExperience(node.Level, guardian || node.Trigger == NodeTrigger.Trainer, guardian, level);
+                }
+            }
+        }
         [Test] public void DefaultQuestRewardIsScaledOnceAndZeroRewardStaysZero()
         {
             var m=typeof(MonsterGrowth).GetMethod("RewardQuestExperience",BindingFlags.Public|BindingFlags.Static);Assert.That(m,Is.Not.Null);
@@ -41,7 +105,8 @@ namespace Aevareth.Tests.EditMode
         {
             var world=Load(",\"capturedMonsterIds\":[\"reserve\"],\"completedNodes\":[\"tideglass-coast/guardian\"],\"monsterExperience\":[{\"monsterId\":\"hero\",\"experience\":4180}],\"statAllocations\":[{\"monsterId\":\"hero\",\"offence\":10}],\"monsterSkillSeeds\":[{\"monsterId\":\"reserve\",\"seed\":123}]");
             Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(1));Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True,world.LastError);
-            Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(24));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(24));Assert.That(world.Progress.GetAllocation("hero").Offence,Is.EqualTo(10));Assert.That(world.Progress.CapturedMonsterIds.Count,Is.EqualTo(1));
+            int floor = GameBalance.Current.CatchUpLevel(2);
+            Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(floor));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(floor));Assert.That(world.Progress.GetAllocation("hero").Offence,Is.EqualTo(10));Assert.That(world.Progress.CapturedMonsterIds.Count,Is.EqualTo(1));
             Assert.That(File.ReadAllText(_path),Does.Contain("\"seed\": 123"));Assert.That(world.Progress.GetMonsterHp(_hero),Is.EqualTo(world.Progress.GetMonsterStats(_hero).MaxHp));
             int exp=world.Progress.GetMonsterExperience("hero");Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True);Assert.That(world.Progress.GetMonsterExperience("hero"),Is.EqualTo(exp));
         }
@@ -49,7 +114,7 @@ namespace Aevareth.Tests.EditMode
         {
             var world=Load(",\"capturedMonsterIds\":[\"reserve\"],\"completedNodes\":[\"tideglass-coast/guardian\"],\"monsterExperience\":[{\"monsterId\":\"hero\",\"experience\":64780}]");
             File.Delete(_path);Directory.CreateDirectory(_path);Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.False);Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(1));Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(80));
-            Directory.Delete(_path);Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True);Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(80));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(24));
+            Directory.Delete(_path);Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True);Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(80));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(GameBalance.Current.CatchUpLevel(2)));
         }
         [TestCase(1)] [TestCase(12)] public void RenewalCannotHealMoreThanThirtyPercentOfActualDamage(int offence)
         {
