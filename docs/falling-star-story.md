@@ -6,18 +6,19 @@ Nothing was deleted: every earlier id, flag, reward and saved choice stays valid
 
 ## What the player does
 
-Each world is seven short steps, each at a real place in the walking course. The player is told what to do by one short
-objective, an arrow that points the way, and a small question mark floating over the character or object that is needed next.
+Each world has seven Falling Star milestones at real places in its walking course. Stormforge through Umbral add one
+investigation between the neighbor's clue and the dark fragment. Venomfen and Astral add two. The Journal and course
+guide follow these stops in order. The floating question mark follows the next actionable character or prop.
 
 | # | Step | Where | What happens |
 | --- | --- | --- | --- |
 | 1 | Meet the keeper | the world's first stop | the keeper explains the problem |
 | 2 | The first problem | a few stops on | a blocked path or a dark landmark is fixed in front of the player |
-| 3 | A friendly duel | further on | the keeper's friend, dazed by the dark light, is calmed in a real battle |
-| 4 | Help the neighbor | back **left** | a neighbor is rescued; the dark fragment appears far ahead |
-| 5 | The dark fragment | far **right** | the fragment (the star core in the last world) is found |
+| 3 | Calm a creature or duelist | the encounter site | In Verdant, defeat or capture the restless wild at Emerald Falls. Later worlds feature a friendly duel. |
+| 4 | Help the neighbor | the local settlement | A neighbor points out a clue. Later keepers ask the player to investigate where the fragment's effect travels. |
+| 5 | The dark fragment | the source district | Discover the fragment or, in the final world, the star core. |
 | 6 | The Guardian | the world's Guardian | a real Guardian battle; the fragment turns calm and the whole world recovers |
-| 7 | The thank-you | back **left** | the keeper celebrates; the next world opens |
+| 7 | The thank-you | near the shrine and passage | The keeper celebrates the restored world and sends a clue to the next keeper. |
 
 | World (play order) | Story | Keeper |
 | --- | --- | --- |
@@ -39,8 +40,8 @@ unlock chain later needs only data edits: the "next keeper / next world" lines a
 
 ## One authority, free exploration
 
-* The story lives in `FallingStarStory` (content) and the existing adventure catalog. A step is an `AdventureActivity`
-  `<world>-star-<n>`; the world's chapter lists the seven in order and the quest `<world>-star` is its only mandatory quest.
+* The existing adventure catalog serves the world-story assets. Each chapter includes seven `<world>-star-<n>` activities.
+  The additional `<world>-inquiry-<name>` quests have their own physical locations and Journal entries.
 * Each step requires the flag of the step before it. `WorldSession.MainActivityOrderReason` and the node's own
   `AdventureRequiredFlags` keep a later step closed. Closed places are **inert and silent**: nothing opens, nothing is said, the
   player is never moved. Walking left and right stays free.
@@ -52,6 +53,40 @@ unlock chain later needs only data edits: the "next keeper / next world" lines a
 * Visible changes are `PlatformerStoryProp`s: authored stages (shown art, solid colliders, tints) keyed to saved steps. A step
   finished in this session plays its change once, after dialogue closes; after a restart or load the course appears in its saved
   state. Props read state; they never grant, save or decide.
+
+## Jobs and returning characters
+
+After a keeper's first meeting, residents can offer short, optional jobs. Tap **Accept job** in the conversation to take one.
+The Journal's **Side quests** tab can point to an available giver, track an accepted job, return guidance to the main story,
+or abandon unfinished work. Closing the offer leaves it available. The committed job controls its damaged, working and
+restored artwork. Reaccepting an abandoned job keeps any individual creatures already calmed. Finishing a job pays once.
+
+Verdant's standard job pays 25 coins. Each subsequent world adds three coins to that base. A longer delivery or crossing
+pays one and a half times its world's base, rounded up. Calming the two medicine-landing creatures pays twice the base.
+Each optional completion also awards 100 experience in Verdant, increasing by 15 per world. Linked investigations carry the
+story forward and pay no additional coins or experience.
+
+| World | Local jobs | Linked main investigations |
+| --- | --- | --- |
+| Verdant | Resolve the washed-out boardwalk | — |
+| Tideglass | Recover the diver's bell | — |
+| Emberfall | Clear the shelter chimney | — |
+| Zephyr | Restore the courier windsock and garden span | — |
+| Stormforge | Repair the station lamp and loading arm | Follow the tram's current to the dynamo |
+| Frostveil | Recover the supply sled and raise the windbreak | Set the glacier rescue line |
+| Dawnspire | Open the rill, mend the gate and polish the sundial | Align the second reflector |
+| Umbral | Repair the watch lamp, choir bell and refuge door | Carry a light between safe pools |
+| Venomfen | Fix the clinic tap, clear the medicine landing and plant the nesting mat | Trace the plume and compare two outflows |
+| Astral | Restore the quiet lamp, star dial, walkway and memory seat | Set the first bearing and test both at the Orrery |
+
+Rowan can recognize the player's Verdant meeting at the Tideglass pier. Sora's repaired windsock changes what Nessa
+says at the glacier rescue line. At the Orrery, Lira and Mira remember the boardwalk and the diver's landing when the
+player helped with them. Earlier choices control these lines on a revisit or after a restart.
+
+WorldSession owns acceptance, tracking, abandonment, completion and rewards. The marker and arrow share its legal target,
+including the shrine before a Guardian and either unfinished marsh creature during the medicine landing job. During free
+exploration a nearby eligible giver can carry the mark. A resolved job, an inactive copy of a character or an ordinary
+conversation leaves no question mark.
 
 ## Roads, gates and the Home epilogue
 
@@ -69,7 +104,7 @@ unlock chain later needs only data edits: the "next keeper / next world" lines a
 * The earlier realm builder (`RealmContentBuilder.Configure`) refuses to run: it would rebind the retired acts and the Lantern
   gates. Change the story through `FallingStarAuthoring` instead.
 
-## Balance (reported, not changed)
+## Initial Falling Star balance projection
 
 The earlier main story made the player win about 17 mandatory fights per world (51 original fights, 60 act trials) and that is
 where most of the experience for each Guardian came from. The Falling Star has two mandatory fights per world (a friendly duel and
@@ -90,10 +125,9 @@ before each Guardian from the mandatory steps alone, for one companion and witho
 | Venomfen Marsh | 92 | 49 |
 | Astral Reverie | 99 | 55 |
 
-So a player who only follows the arrow arrives under-levelled and is expected to level through the optional wild battles, roaming
-wild monsters and trainers that every course still has. This needs a design decision, not a silent rule change. Options: raise the
-experience of the story steps, add a story catch-up floor like the camp's earned catch-up, or put one more required duel into each
-world. Nothing here has been playtested by a person.
+The original projection identified a shortfall on the guided route. The present campaign addresses it through the keeper,
+restoration, neighbor and fragment rewards. Finding a fragment also earns training at a free rest while its Guardian still needs
+help. The current targets and historical data are recorded in [the balance audit](../BALANCE.md).
 
 ## Saves and migration
 
@@ -101,6 +135,10 @@ Earlier saves keep every flag. On the first Home start after the update, `Fallin
 Guardian was already beaten as finished (flags only, no coins, items or experience) and grants `falling-star-restored` when all ten
 Guardians are beaten. Worlds not yet beaten start the new story fresh. The earlier Emberfall gate (Lanterns thread) is gone. The
 Home epilogue and the postgame unlock on the new milestone; their ids and rewards are unchanged.
+
+A save that has already found a world's fragment receives completion credit for its new preceding investigations.
+That conversion grants no currency, items or experience. Optional local jobs use new scoped IDs. Archived activities,
+their rewards and choices, both kinds of Legendary discovery and the original Home epilogue retain their saved identities.
 
 ## Editing
 
@@ -111,8 +149,23 @@ Home epilogue and the postgame unlock on the new milestone; their ids and reward
   idempotent; select one world with `AEVARETH_AUTHOR_WORLD`.
 * Art: `tools/artwork/falling_star_art.py` prepares the generated PNGs (raw files and prompts are kept under
   `tools/artwork/falling-star/`).
+* `LocalAdventure` seeds the selected local jobs and investigations. Apply one world using
+  `Aevareth.Editor.LocalAdventureAuthoring.Apply` in a clean closed batch Editor with `AEVARETH_TEST_SESSION` and
+  `AEVARETH_AUTHOR_WORLD`. Run it after placing the course sockets. Inspect the staged sprite, actor, dialogue and
+  checkpoint bindings in the saved world. The two painted landmark sheets under `Art/Worlds/Platformer/Adventure`
+  each contain the same 25 named region IDs for a damaged or restored prop.
 
-## Verification (2026-11-13)
+## Adventure expansion verification (2026-11-18)
+
+The campaign EditMode run passed all 22 cases in `LocalAdventureTests`, `FallingStarStoryTests` and
+`SideQuestRetirementTests`. They checked the saved bindings and rewards in all ten maps, the Verdant
+accept/abandon/reaccept loop, both Venomfen creature outcomes across a reload, older saves, and the guided
+journey through the restored final world. These session tests supply battle outcomes directly.
+
+The Verdant boardwalk PlayMode check used the authored course and dialogue button. The mark went from the giver to
+the worksite, the worker appeared alongside the damaged bridge, and the new crossing remained solid on re-entry.
+
+## Original Falling Star verification (2026-11-13)
 
 Run in closed batch Editors with explicit `AEVARETH_TEST_SESSION` tokens, one Editor at a time.
 
