@@ -56,6 +56,33 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ReplanningReusesItsWorkspaceAcrossReversalsAndUnreachableTargets()
+        {
+            var graph = new Graph(new[] { new Surface(0, 2, 0), new Surface(3, 5, 0), new Surface(6, 8, 0), new Surface(20, 22, 0) }, null, Reach.Default);
+            var left = new Vector2(1, 0);
+            var right = new Vector2(7, 0);
+            var island = new Vector2(21, 0);
+            bool Run()
+            {
+                bool forward = graph.TryNext(left, right, out var east, out var eastHops) && east.x > left.x && eastHops == 2;
+                bool unreachable = !graph.TryNext(left, island, out var fallback, out var noHops) && fallback == island && noHops == 0;
+                bool backward = graph.TryNext(right, left, out var west, out var westHops) && west.x < right.x && westHops == 2;
+                return forward && unreachable && backward;
+            }
+            Assert.That(Run(), Is.True);
+            long calibration = System.GC.GetAllocatedBytesForCurrentThread();
+            System.GC.KeepAlive(new byte[1024]);
+            bool sensitive = System.GC.GetAllocatedBytesForCurrentThread() > calibration;
+            long before = System.GC.GetAllocatedBytesForCurrentThread();
+            bool allMatched = true;
+            for (int i = 0; i < 256; i++) allMatched &= Run();
+            long bytes = System.GC.GetAllocatedBytesForCurrentThread() - before;
+            TestContext.WriteLine($"COURSE_REPLAN searches=768 byteCounterSensitive={sensitive} bytes={bytes}");
+            Assert.That(allMatched, Is.True);
+            if (sensitive) Assert.That(bytes, Is.Zero);
+        }
+
+        [Test]
         public void ARaisedLedgeIsReachedThroughItsStairsAndTheArrowPointsUpAtTheJump()
         {
             var graph = new Graph(new[]
