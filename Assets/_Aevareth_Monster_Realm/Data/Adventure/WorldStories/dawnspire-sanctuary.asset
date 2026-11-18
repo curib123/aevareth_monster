@@ -1807,14 +1807,14 @@ MonoBehaviour:
   - Id: dawnspire-sanctuary-act-founders-gate-trial-a-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
-    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Title: Sun Terrace Rest
     Speaker: A Lantern Road Tender
-    Prompt: A cozy camp. Rest here and your team will be fully healed.
+    Prompt: The canopy casts a cool shadow. Rest your team before you climb to the
+      mirror terraces.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection

@@ -2673,14 +2673,13 @@ MonoBehaviour:
   - Id: venomfen-marsh-act-research-drain-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
-    Title: 'Act II: The Research Channel''s Return: Trial Shelter'
+    Title: Warden Spring Shelter
     Speaker: A Lantern Road Tender
-    Prompt: A cozy camp. Rest here and your team will be fully healed.
+    Prompt: Warm stones ring the spring. Rest your team before the Warden's walk.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
@@ -3313,14 +3312,14 @@ MonoBehaviour:
   - Id: venomfen-marsh-act-spore-foundation-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
-    Title: 'Act III: The Village That Bends: Trial Shelter'
+    Title: Reedbed Field Station
     Speaker: A Lantern Road Tender
-    Prompt: A cozy camp. Rest here and your team will be fully healed.
+    Prompt: A clean water barrel stands above the reeds. Rest your team here before
+      entering the clinic channel.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection

@@ -243,10 +243,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.Activities.Where(a=>a.Kind==AdventureKind.Camp).All(a=>a.RewardCoins==0&&a.RewardExperience==0&&a.Rewards.Length==0),Is.True);
         }
 
-        [Test, Timeout(180000)]
-        public void MedicineLandingLetsAnInjuredCompanionRestAndReturnBeforeAcceptingTheJob()
+        [TestCase("dawnspire-sanctuary", LocalAdventure.SunTerraceCamp, 89.32f)]
+        [TestCase("venomfen-marsh", LocalAdventure.ReedbedCamp, 73.90f)]
+        [TestCase("venomfen-marsh", LocalAdventure.MarshLandingCamp, 122.50f)]
+        [TestCase("venomfen-marsh", LocalAdventure.SpringCamp, 233.20f)]
+        [Timeout(180000)]
+        public void RoadsideRestHealsAnInjuredCompanionAndReturnsBeforeTakingAnyJob(string region, string campId, float x)
         {
-            const string region = "venomfen-marsh";
             var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
@@ -256,16 +259,23 @@ namespace Aevareth.Tests.EditMode
             {
                 if (rested || map.Id != region || phase != "start") return;
                 var origin = session.GetCurrentNode(map);
-                var camp = map.Nodes.Single(n => n.Id == LocalAdventure.MarshLandingCamp);
+                var camp = map.Nodes.Single(n => n.Id == campId);
                 using var course = ExplorationWorldAudit.OpenCourse.Open(region);
                 var points = course.Root.GetComponentsInChildren<Aevareth.UI.PlatformerStoryPoint>(true);
                 var socket = points.Single(p => p.Matches(region, camp.Id));
-                foreach (string id in LocalAdventure.MarshEncounters)
+                // The Spring's desired center overlaps a neighbor's spacing. The saved supported berth is 1.25 units west.
+                float landing = campId == LocalAdventure.SpringCamp ? 231.95f : x;
+                Assert.That(socket.GuidePosition.x, Is.EqualTo(landing).Within(.02f), campId);
+                Assert.That(Mathf.Abs(socket.GuidePosition.x - x), Is.LessThanOrEqualTo(1.26f), campId);
+                if (campId == LocalAdventure.MarshLandingCamp)
                 {
-                    Assert.That(camp.NeighborNodeIds, Does.Contain(id));
-                    var slot = points.Single(p => p.Matches(region, id));
-                    Assert.That(Vector2.Distance(slot.GuidePosition, socket.GuidePosition), Is.LessThan(22f), id);
-                    Assert.That(slot.GuidePosition.y, Is.EqualTo(socket.GuidePosition.y).Within(.15f));
+                    foreach (string id in LocalAdventure.MarshEncounters)
+                    {
+                        Assert.That(camp.NeighborNodeIds, Does.Contain(id));
+                        var slot = points.Single(p => p.Matches(region, id));
+                        Assert.That(Vector2.Distance(slot.GuidePosition, socket.GuidePosition), Is.LessThan(22f), id);
+                        Assert.That(slot.GuidePosition.y, Is.EqualTo(socket.GuidePosition.y).Within(.15f));
+                    }
                 }
                 // Create a wounded party member in this isolated test journey. Travel and healing use the normal session.
                 typeof(WorldProgress).GetMethod("SetMonsterHp", System.Reflection.BindingFlags.Instance |
@@ -289,6 +299,39 @@ namespace Aevareth.Tests.EditMode
                 rested = true;
             });
             Assert.That(rested, Is.True);
+        }
+
+        [TestCase("umbral-hollow", "adv-umbral-hollow-act-civilian-names-trial-a", "Corvin's Vigil Match", 74)]
+        [TestCase("venomfen-marsh", "adv-venomfen-marsh-act-clinic-samples-trial-a", "Vela's Clinic Field Drill", 84)]
+        public void RoadDuelOpensAfterTheClueAndStartsTheAuthoredOpponent(string region, string id, string title, int level)
+        {
+            bool opened = false, locked = false;
+            GuidedCampaignWalk.Play("route-a", null, (session, map, _, phase) =>
+            {
+                if (opened || map.Id != region || session.Progress.CurrentMapId != region) return;
+                var node = map.Nodes.Single(n => n.Id == id);
+                if (!session.IsAdventureComplete(FallingStarStory.BeatId(region, 5)))
+                {
+                    Assert.That(session.IsUnlocked(map, node), Is.False);
+                    locked = true;
+                    return;
+                }
+                Assert.That(locked, Is.True);
+                var origin = session.GetCurrentNode(map);
+                Assert.That(session.TryBeginPlatformerTravel(map, id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                Assert.That(session.VisitNode(map, id, 17), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(node.Title, Is.EqualTo(title));
+                Assert.That(session.Encounter.IsTrainer, Is.True);
+                Assert.That(session.Encounter.Enemy, Is.EqualTo(node.TrainerMonster));
+                Assert.That(session.Encounter.Level, Is.EqualTo(level));
+                Assert.That(node.TrainerTeam, Has.Length.EqualTo(4));
+                session.CancelEncounter();
+                Assert.That(session.TryBeginPlatformerTravel(map, origin.Id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                opened = true;
+            });
+            Assert.That(opened, Is.True);
         }
 
         [Test] public void EveryWorldHasARealBattleBeforeItsGuardianAndTheGuardianKeepsItsOriginalGates()

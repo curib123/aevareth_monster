@@ -97,6 +97,26 @@ namespace Aevareth.Adventure
         public static Task[] Jobs(int index) => JobsByWorld[index];
         public static Task[] Investigations(int index) => Links[index];
         public const string MarshLandingCamp = "adv-venomfen-marsh-act-clinic-samples-trial-b-camp";
+        public const string SunTerraceCamp = "adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp";
+        public const string ReedbedCamp = "adv-venomfen-marsh-act-spore-foundation-trial-b-camp";
+        public const string SpringCamp = "adv-venomfen-marsh-act-research-drain-trial-b-camp";
+        public static bool ConfigureDistrictRest(AdventureActivity camp)
+        {
+            if (camp.Kind != AdventureKind.Camp) return false;
+            (string title, string prompt) rest = camp.NodeId switch
+            {
+                SunTerraceCamp => ("Sun Terrace Rest", "The canopy casts a cool shadow. Rest your team before you climb to the mirror terraces."),
+                ReedbedCamp => ("Reedbed Field Station", "A clean water barrel stands above the reeds. Rest your team here before entering the clinic channel."),
+                SpringCamp => ("Warden Spring Shelter", "Warm stones ring the spring. Rest your team before the Warden's walk."),
+                _ => default
+            };
+            if (rest.title == null || camp.Title == rest.title && camp.Prompt == rest.prompt && camp.RequiredFlags.Length == 0)
+                return false;
+            camp.Title = rest.title;
+            camp.Prompt = rest.prompt;
+            camp.RequiredFlags = Array.Empty<string>();
+            return true;
+        }
         public static readonly string[] MarshEncounters = { "local-medicine-landing-wild-1", "local-medicine-landing-wild-2" };
 
         public static string[] ChapterOrder(StoryWorld world)
@@ -107,6 +127,7 @@ namespace Aevareth.Adventure
 
         public static void ApplyWorld(StoryWorld world, List<AdventureActivity> activities, List<RealmQuest> quests)
         {
+            foreach (var activity in activities.Where(a => a.MapId == world.Id)) ConfigureDistrictRest(activity);
             if (world.Id == "venomfen-marsh")
             {
                 var camp = activities.Find(a => a.MapId == world.Id && a.NodeId == MarshLandingCamp);

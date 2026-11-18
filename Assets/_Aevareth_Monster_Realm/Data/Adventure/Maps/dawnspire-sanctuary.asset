@@ -2869,7 +2869,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
-    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Title: Sun Terrace Rest
     Position: {x: 0.35918123, y: 0.27975637}
     FieldPosition: {x: 0.35918123, y: 0.27975637}
     Trigger: 0
@@ -2900,8 +2900,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: dawnspire-sanctuary-act-founders-gate-trial-a-camp
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

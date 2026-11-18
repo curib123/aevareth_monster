@@ -71,6 +71,12 @@ namespace Aevareth.Editor
                 changed |= Assign(ref node.AdventureRequiredFlags, number <= 2 ? Array.Empty<string>() :
                     new[] { AdventureFlags.Done(world.Beats[number <= 5 ? 0 : 1].Id) });
             }
+            if (node.Id == "adv-umbral-hollow-act-civilian-names-trial-a" || node.Id == "adv-venomfen-marsh-act-clinic-samples-trial-a")
+            {
+                changed |= Assign(ref node.AdventureRequiredFlags, new[] { AdventureFlags.Done(world.Beats[4].Id) });
+                string title = world.Id == "umbral-hollow" ? "Corvin's Vigil Match" : "Vela's Clinic Field Drill";
+                if (node.Title != title) { node.Title = title; changed = true; }
+            }
             if (world.Index >= 6 && node.Id == "sentinel")
                 changed |= Assign(ref node.AdventureRequiredFlags, new[] { AdventureFlags.Done(world.Beats[2].Id) });
             if (world.Id == "astral-reverie" && node.Id == "adv-astral-reverie-act-vow-provenance-trial-a")
@@ -188,6 +194,53 @@ namespace Aevareth.Editor
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
+        }
+
+        [MenuItem("Tools/Aevareth/Platformer/Open Late District Road Stops")]
+        public static void OpenLateDistrictStops()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use an isolated batch Editor.");
+            var rests = new[]
+            {
+                (world: "dawnspire-sanctuary", camp: LocalAdventure.SunTerraceCamp, archive: "adv-dawnspire-sanctuary-act-founders-gate-action", x: 89.32f, oldX: -267.08f),
+                (world: "venomfen-marsh", camp: LocalAdventure.ReedbedCamp, archive: "adv-venomfen-marsh-act-clinic-samples-dispute", x: 73.90f, oldX: -339.20f),
+                (world: "venomfen-marsh", camp: LocalAdventure.SpringCamp, archive: "adv-venomfen-marsh-act-research-drain-balance", x: 233.20f, oldX: -323.00f)
+            };
+            foreach (var group in rests.GroupBy(r => r.world))
+            {
+                var world = FallingStarStory.Find(group.Key);
+                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + world.Id + ".asset");
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world.Id + ".asset");
+                string path = Root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[world.Index];
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var view = root.GetComponent<PlatformerAdventureView>();
+                    bool moved = false;
+                    foreach (var r in group)
+                    {
+                        moved |= PlaceHabitat(view, world, r.camp, r.x, r.archive);
+                        moved |= PlaceHabitat(view, world, r.archive, r.oldX);
+                        var camp = story.Activities.Single(a => a.NodeId == r.camp && a.Kind == AdventureKind.Camp);
+                        if (LocalAdventure.ConfigureDistrictRest(camp)) EditorUtility.SetDirty(story);
+                        var node = map.Nodes.Single(n => n.Id == r.camp);
+                        if (node.Title != camp.Title || node.AdventureRequiredFlags.Length > 0)
+                        {
+                            node.Title = camp.Title;
+                            node.AdventureRequiredFlags = Array.Empty<string>();
+                            EditorUtility.SetDirty(map);
+                        }
+                    }
+                    if (moved && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                        throw new InvalidOperationException("Could not save rest sites in " + world.Name);
+                    AssetDatabase.SaveAssetIfDirty(story);
+                    AssetDatabase.SaveAssetIfDirty(map);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            AuthorFirstClearEncounters();
         }
 
         private static bool PlaceHabitat(PlatformerAdventureView view, StoryWorld world, string id, float fromArrival, string exchangedNode = null)

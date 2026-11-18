@@ -32,6 +32,7 @@ MonoBehaviour:
   - NodeId: guardian
     HpPercent: 85
     OffencePercent: 74
+    DefencePercent: 100
   EncounterPool:
   - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
   - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
@@ -2951,7 +2952,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-umbral-hollow-act-civilian-names-trial-a
-    Title: 'Act I: The Civilian Register: The Mechanism Keeper''s Trial'
+    Title: Corvin's Vigil Match
     Position: {x: 0.31077352, y: 0.122091874}
     FieldPosition: {x: 0.31077352, y: 0.122091874}
     Trigger: 2
@@ -2991,7 +2992,7 @@ MonoBehaviour:
     Level: 74
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-act-civilian-names-mechanism
+    - adventure-complete-umbral-hollow-star-5
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1

@@ -2987,7 +2987,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-clinic-samples-trial-a
-    Title: 'Act I: The Clinic''s Broken Chain: The Mechanism Keeper''s Trial'
+    Title: Vela's Clinic Field Drill
     Position: {x: 0.44428262, y: 0.27753472}
     FieldPosition: {x: 0.44428262, y: 0.27753472}
     Trigger: 2
@@ -3027,7 +3027,7 @@ MonoBehaviour:
     Level: 84
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-clinic-samples-mechanism
+    - adventure-complete-venomfen-marsh-star-5
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3816,7 +3816,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-research-drain-trial-b-camp
-    Title: 'Act II: The Research Channel''s Return: Trial Shelter'
+    Title: Warden Spring Shelter
     Position: {x: 0.70327026, y: 0.37589246}
     FieldPosition: {x: 0.70327026, y: 0.37589246}
     Trigger: 0
@@ -3847,8 +3847,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-act-research-drain-trial-b-camp
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4598,7 +4597,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
-    Title: 'Act III: The Village That Bends: Trial Shelter'
+    Title: Reedbed Field Station
     Position: {x: 0.48374656, y: 0.15943764}
     FieldPosition: {x: 0.48374656, y: 0.15943764}
     Trigger: 0
@@ -4629,8 +4628,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-act-spore-foundation-trial-b-camp
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
