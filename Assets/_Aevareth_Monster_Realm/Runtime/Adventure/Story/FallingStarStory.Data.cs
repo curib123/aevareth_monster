@@ -125,7 +125,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Tidekeeper's Crown", "Calm the Crown Guardian of the coast",
                 T("G> The sea has gone quiet... I am so tired. Help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Mira's Bright Thanks", "Return to Mira and see the beacon",
-                T("K> You did it, {player}! Listen. The sea is singing again!", "Y> The lighthouse is shining!", "K> Ships can find their way home. Thank you!", "K> {nextKeeper} in {nextWorld} says a great flame is going out. Please help!"),
+                T("K> You did it, {player}! Listen. The sea is singing again!", "Y> The lighthouse is shining!", "K> See that sail come through the fog? Our boats have found us!", "K> Our pearl burned cold. Tell {nextKeeper} in {nextWorld} before the same thing takes the hearth."),
                 T("K> Take this note to {nextKeeper}. Sail safe, friend!"))
             .Done("The Silent Coast", "The coast's lighthouse went dark and its beacon pearl is gone. A dark fragment is the cause.");
 
@@ -147,7 +147,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Caldera Crown Guardian", "Calm the Caldera Crown Guardian",
                 T("G> The cold light burns me... Help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Kael's Warm Thanks", "Return to Kael by the hearth",
-                T("K> {player}! The flame is roaring again!", "Y> It's so warm and bright!", "K> The whole mountain is cheering. Hear that crackle?", "K> {nextKeeper} in {nextWorld} says the wind has stopped. Please help them next!"),
+                T("K> {player}! The flame is roaring again!", "Y> It's so warm and bright!", "K> The whole mountain is cheering. Hear that crackle?", "K> Our chimney works, but look at the still smoke above {nextWorld}. Ask {nextKeeper} where the wind went."),
                 T("K> Take this letter to {nextKeeper}. Stay warm, friend!"))
             .Done("The Fading Flame", "The mountain's great flame is almost out. A dark fragment is eating its fire.");
 
@@ -169,7 +169,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Cloudcrown Guardian", "Calm the Cloudcrown Guardian",
                 T("G> The wind is gone... I am lost! Help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Sora's Windy Thanks", "Return to Sora and hear the bells",
-                T("K> The wind is back! Hear all the bells?", "Y> They sound beautiful!", "K> Travelers can fly safely again. Thank you, {player}!", "K> {nextKeeper} in {nextWorld} has lost all their light. Please hurry!"),
+                T("K> The wind is back! Hear all the bells?", "Y> They sound beautiful!", "K> Travelers can fly safely again. Thank you, {player}!", "K> Those seedwings are riding east. Follow them to {nextKeeper} in {nextWorld}, where every lamp has gone dark."),
                 T("K> Take this note to {nextKeeper}. Catch a good wind, friend!"))
             .Done("The Missing Wind", "The wind has stopped and travelers are stranded. A dark fragment scatters the breeze.");
 
@@ -191,7 +191,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Stormspire Guardian", "Calm the Stormspire Guardian",
                 T("G> My sparks have all gone dark. Help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Iona's Bright Thanks", "Return to Iona at the relay",
-                T("K> Look at Coppergate! Every light is on!", "Y> The trams are running again!", "K> It's the brightest night ever. Thank you, {player}!", "K> {nextKeeper} in {nextWorld} says a traveler is stuck in the ice. Hurry!"),
+                T("K> Look at Coppergate! Every light is on!", "Y> The trams are running again!", "K> It's the brightest night ever. Thank you, {player}!", "K> That blinking light is a call from {nextKeeper} in {nextWorld}. Someone is trapped in the ice!"),
                 T("K> Take this note to {nextKeeper}. Stay charged, friend!"))
             .Done("The Dark Station", "Every light and machine at the station has stopped. A dark fragment is stealing the lightning.");
 
@@ -213,7 +213,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Glaciercrown Guardian", "Calm the Glaciercrown Guardian",
                 T("G> So cold... I can't feel the aurora. Help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Eira's Warm Thanks", "Return to Eira under the aurora",
-                T("K> The ice is melting and the aurora is back!", "Y> Everyone looks so happy.", "K> Nessa is warm and safe. Thank you, {player}!", "K> {nextKeeper} in {nextWorld} says a big sanctuary is fading. Please hurry!"),
+                T("K> The ice is melting and the aurora is back!", "Y> Everyone looks so happy.", "K> Nessa is warm and safe. Thank you, {player}!", "K> Through the clear ice I can see a tower going dim. Take word to {nextKeeper} in {nextWorld}."),
                 T("K> Take this note to {nextKeeper}. Stay cozy, friend!"))
             .Done("The Lost Traveler", "A traveler is trapped in spreading ice. A dark crystal is the cause.");
 
@@ -235,7 +235,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Dawnspire Guardian", "Calm the Dawnspire Guardian",
                 T("G> The light is fading... Please help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Avel's Golden Thanks", "Return to Avel in the garden",
-                T("K> The sanctuary shines again!", "Y> The sun tower is golden!", "K> Travelers can walk safely again. Thank you, {player}!", "K> {nextKeeper} in {nextWorld} says the lights are lost! Please help!"),
+                T("K> The sanctuary shines again!", "Y> The sun tower is golden!", "K> Travelers can walk safely again. Thank you, {player}!", "K> Take one of our lamps to {nextKeeper} in {nextWorld}. The paths there have lost their light."),
                 T("K> Take this note to {nextKeeper}. Walk in the light, friend!"))
             .Done("The Broken Sanctuary", "The sanctuary's great light tower is fading and part of the garden is dark. A dark fragment steals its sunshine.");
 
@@ -257,7 +257,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Hollowcrown Guardian", "Calm the Hollowcrown Guardian",
                 T("G> The dark is so heavy... Please help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Nyra's Bright Thanks", "Return to Nyra by the lanterns",
-                T("K> Look at the Hollow! Every lantern is lit!", "Y> Everything feels warm and safe!", "K> The paths are bright again. Thank you, {player}!", "K> {nextKeeper} in {nextWorld} says a spring turned dirty. Please help them!"),
+                T("K> Look at the Hollow! Every lantern is lit!", "Y> Everything feels warm and safe!", "K> The paths are bright again. Thank you, {player}!", "K> A traveler came through our lit gate. She brings word from {nextKeeper} in {nextWorld} of a poisoned spring."),
                 T("K> Take this note to {nextKeeper}. Keep your lantern lit, friend!"))
             .Done("The Lost Lights", "The hollow's lanterns have vanished and the paths are dark. A dark fragment swallowed their light.");
 
@@ -279,7 +279,7 @@ namespace Aevareth.Adventure
             .Beat(6, "guardian", StoryBeatKind.Battle, "G", "Sporecrown Guardian", "Calm the Sporecrown Guardian",
                 T("G> The dirty water is in my roots... Help me!"))
             .Beat(7, "lorekeeper", StoryBeatKind.Celebrate, "K", "Tavi's Clear Thanks", "Return to Tavi at the spring",
-                T("K> The whole fen is clean again!", "Y> The water is shining!", "K> Everyone can drink safely. Thank you, {player}!", "K> {nextKeeper} in {nextWorld} is waiting. The last star piece is there."),
+                T("K> The whole fen is clean again!", "Y> The water is shining!", "K> Everyone can drink safely. Thank you, {player}!", "K> The grit from the drain shines like a star. Take that clue to {nextKeeper} in {nextWorld}."),
                 T("K> Take this note to {nextKeeper}. Drink plenty of water, friend!"))
             .Done("The Dirty Spring", "The fen's spring is polluted. A dark fragment in the old drain is the source.");
 

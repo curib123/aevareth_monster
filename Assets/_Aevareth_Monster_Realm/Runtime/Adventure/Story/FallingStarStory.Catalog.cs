@@ -73,7 +73,8 @@ namespace Aevareth.Adventure
             });
             var chapter = chapters.Single(c => c.MapId == world.Id);
             chapter.Title = world.Title;
-            chapter.MainActivityIds = added.Select(a => a.Id).ToArray();
+            LocalAdventure.ApplyWorld(world, activities, quests);
+            chapter.MainActivityIds = LocalAdventure.ChapterOrder(world);
         }
 
         /// <summary>The words of a conversation without speaker names, as one text. This is the saved activity text the dialogue lines must equal.</summary>

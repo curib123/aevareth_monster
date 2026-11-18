@@ -36,6 +36,9 @@ namespace Aevareth.Adventure
         public string Id, MapId, Title, Summary;
         public string[] ActivityIds = Array.Empty<string>();
         public bool Optional;
+        public string OfferActivityId;
+        public string[] EncounterNodeIds = Array.Empty<string>();
+        public bool IsLocalJob => !string.IsNullOrEmpty(OfferActivityId);
         /// <summary>Taken out of play. Ids, flags and saved progress stay valid; the quest never opens, is never guided to and is not listed.</summary>
         public bool Retired;
     }

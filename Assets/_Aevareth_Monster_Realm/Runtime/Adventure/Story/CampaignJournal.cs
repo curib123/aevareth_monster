@@ -14,7 +14,15 @@ namespace Aevareth.Adventure
         {
             foreach (var candidate in FallingStarStory.Worlds)
                 foreach (var beat in candidate.Beats)
-                    if (p == null || !p.HasStoryFlag(AdventureFlags.Done(beat.Id))) { world = candidate; return beat; }
+                    if (p == null || !p.HasStoryFlag(AdventureFlags.Done(beat.Id)))
+                    {
+                        world = candidate;
+                        if (beat.Number == 5)
+                            foreach (var link in LocalAdventure.Investigations(candidate.Index))
+                                if (!p.HasStoryFlag(AdventureFlags.Done(link.Id(candidate.Id))))
+                                    return new StoryBeat { WorldId=candidate.Id, NodeId=link.SiteNode, Objective=link.Title };
+                        return beat;
+                    }
             world = null;
             return null;
         }

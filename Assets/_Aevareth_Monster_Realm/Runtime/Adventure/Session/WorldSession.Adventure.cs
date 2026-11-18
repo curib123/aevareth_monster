@@ -124,7 +124,8 @@ namespace Aevareth.Adventure
             var active=GetActiveMonster(starterId,monsters);if(active==null)return CommerceFail("Your saved first bond needs its original monster definition.");
             if(!TryInitializePrisms(commerce,active.Element))return false;
             const string marker="adventure-system-initialized";
-            if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag))return true;
+            const string investigations = "local-investigations-introduced";
+            if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag)&&Progress.HasStoryFlag(investigations))return true;
             var updated=Progress.Copy();
             if(!updated.HasStoryFlag(marker))
             {
@@ -133,6 +134,8 @@ namespace Aevareth.Adventure
             }
             // One-time, flags only: a world the player already beat counts as finished in the new story. No reward is granted again.
             FallingStarStory.Migrate(updated);
+            LocalAdventure.CreditEarlierInvestigations(updated);
+            updated.GrantStoryFlag(investigations);
             return CommitCommerce(updated);
         }
         public AdventureActivity GetAdventureActivity(MapDefinition map,MapNodeDefinition node)
@@ -145,6 +148,7 @@ namespace Aevareth.Adventure
         public string AdventureActivityError(AdventureActivity activity)
         {
             if(activity==null)return "This discovery is unavailable.";
+            if(!IsLocalJobActionAvailable(activity))return "This job is not ready here.";
             if(HasPendingBattle||Encounter!=null||IsTravelling)return "Finish your current journey action first.";
             // A battle step is finished by winning its battle, never by choosing a dialogue response.
             if(activity.Kind==AdventureKind.Challenge)return "Win the battle to finish this step.";
@@ -170,6 +174,20 @@ namespace Aevareth.Adventure
             string operation="adventure:"+activityId+":"+choiceId;
             if(!CheckCommerceReceipt(transactionId,operation,out bool done))return AdventureFail(activityId,LastError);
             if(done){_adventureResponse="Your choice is already saved.";return true;}
+            var job = JobFor(activity);
+            if (job != null && activityId == job.OfferActivityId)
+            {
+                string reason = AdventureActivityError(activity);
+                if (choiceId != "accept" || reason.Length > 0) return AdventureFail(activityId, reason.Length > 0 ? reason : "Choose whether to take the job.");
+                var accepted = Progress.Copy();
+                accepted.GrantStoryFlag(LocalJobActiveFlag(job.Id));
+                SelectJob(accepted, job);
+                accepted.RecordCommerceReceipt(transactionId, operation);
+                if (!CommitCommerce(accepted)) return AdventureFail(activityId, LastError);
+                _adventureResponse = activity.Choices[0].Response;
+                RecoveryRevision++;
+                return true;
+            }
             if(IsAdventureComplete(activityId)&&activity.Kind!=AdventureKind.Camp)
             {
                 if(!Progress.HasStoryFlag(AdventureFlags.Choice(activityId,choiceId)))return AdventureFail(activityId,"Your earlier choice is permanently saved.");
@@ -208,6 +226,11 @@ namespace Aevareth.Adventure
             if(_adventureMaps.TryGetValue(activity.MapId??string.Empty,out var sourceMap))
             {var node=AdventureNode(sourceMap,activity.NodeId);if(node!=null)updated.Complete(sourceMap,node);}
             updated.GrantStoryFlag(AdventureFlags.Done(activityId));updated.GrantStoryFlag(AdventureFlags.Choice(activityId,choiceId));
+            if (job != null && activityId == job.ActivityIds[job.ActivityIds.Length - 1])
+            {
+                updated.RemoveStoryFlag(LocalJobActiveFlag(job.Id));
+                updated.RemoveStoryFlag(TrackedFlag(job.Id));
+            }
             if(activity.Kind==AdventureKind.Epilogue)updated.GrantStoryFlag(AdventureFlags.EpilogueDone);
             // A final story step can be what finishes a world whose Guardian is already beaten.
             if(activity.Kind!=AdventureKind.Camp&&_adventureMaps.TryGetValue(activity.MapId??string.Empty,out var claimMap))ClaimWorldCompletion(updated,claimMap);
@@ -271,6 +294,8 @@ namespace Aevareth.Adventure
                 AdventureCatalog != null && !AdventureCatalog.IsWorldStoryValid(map.Id))
                 return "This realm's story is unavailable. Your progress is preserved.";
             if(IsRetiredAdventureNode(map,node))return string.Empty;
+            var local = !string.IsNullOrEmpty(node.AdventureId) ? AdventureCatalog?.FindActivity(node.AdventureId) : null;
+            if (!IsLocalJobActionAvailable(local)) return "This local job is not ready here.";
             // A save from before the expansion was never required to finish the story, so its road stays open.
             if(node.AdventureRequiredFlags!=null&&node.AdventureRequiredFlags.Length>0&&!PostgameRules.IsLegacy(Progress))
                 if(!PostgameRules.HasFlags(Progress,node.AdventureRequiredFlags))return "Follow this realm's journal clues and complete the required investigations first.";
@@ -307,6 +332,14 @@ namespace Aevareth.Adventure
         private string AdventureObjective()
         {
             var catalog=AdventureCatalog;
+            var tracked = TrackedLocalJob(Progress.CurrentMapId);
+            if (tracked != null)
+            {
+                if (!IsLocalJobActive(tracked)) return "Speak to " + catalog.FindActivity(tracked.OfferActivityId).Speaker + " about " + tracked.Title + ".";
+                string next = NextLocalJobNode(tracked);
+                if (Array.IndexOf(tracked.EncounterNodeIds, next) >= 0) return "Calm or befriend the creatures at the medicine landing.";
+                return tracked.Title + ".";
+            }
             if(PostgameUnlocked)
             {
                 if(catalog?.Challenges!=null)foreach(var c in catalog.Challenges)if(c!=null&&c.TowerFloor>0&&!IsAdventureComplete(c.Id))return "The Concord endures · "+c.Title+" awaits in the Battle Tower. Champion and legendary investigations are available in your Journal.";
