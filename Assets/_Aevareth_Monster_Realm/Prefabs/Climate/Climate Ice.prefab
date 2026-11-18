@@ -19493,16 +19493,19 @@ MonoBehaviour:
   _variants:
   - Name: Snowfall
     Weight: 5
+    Pulses: 0
     Systems:
     - {fileID: 309056488408897306}
     - {fileID: 2398644839263683066}
   - Name: Frost Crystals
     Weight: 2.5
+    Pulses: 1
     Systems:
     - {fileID: 3132054722660564137}
     - {fileID: 1915587078326925253}
   - Name: Light Flurries
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 8290910225043393728}
     - {fileID: 3668251661484036458}

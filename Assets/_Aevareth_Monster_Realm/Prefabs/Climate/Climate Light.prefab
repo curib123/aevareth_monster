@@ -50,16 +50,19 @@ MonoBehaviour:
   _variants:
   - Name: Golden Motes
     Weight: 5
+    Pulses: 0
     Systems:
     - {fileID: 464123159847665030}
     - {fileID: 756193378476822984}
   - Name: Soft Rays
     Weight: 2
+    Pulses: 0
     Systems:
     - {fileID: 6795955889470624790}
     - {fileID: 2693923819004745992}
   - Name: Shimmer
     Weight: 3
+    Pulses: 1
     Systems:
     - {fileID: 3879927677892947538}
     - {fileID: 642824685727997068}

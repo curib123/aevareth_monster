@@ -4919,16 +4919,19 @@ MonoBehaviour:
   _variants:
   - Name: Drifting Clouds
     Weight: 5
+    Pulses: 0
     Systems:
     - {fileID: 238423165950790326}
     - {fileID: 6336875491411111305}
   - Name: Wind Streaks
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 5650410755999854648}
     - {fileID: 1182313036370445078}
   - Name: Feathers
     Weight: 2
+    Pulses: 0
     Systems:
     - {fileID: 3595859785905968342}
     - {fileID: 907491898967450265}

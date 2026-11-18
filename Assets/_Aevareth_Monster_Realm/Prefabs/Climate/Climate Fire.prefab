@@ -19460,16 +19460,19 @@ MonoBehaviour:
   _variants:
   - Name: Embers
     Weight: 5
+    Pulses: 0
     Systems:
     - {fileID: 6524624350028330264}
     - {fileID: 4696672289221117005}
   - Name: Ash
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 2456738166048264632}
     - {fileID: 212829447357190120}
   - Name: Warm Cinders
     Weight: 2
+    Pulses: 0
     Systems:
     - {fileID: 4756550600711449390}
     - {fileID: 4316697266138744894}

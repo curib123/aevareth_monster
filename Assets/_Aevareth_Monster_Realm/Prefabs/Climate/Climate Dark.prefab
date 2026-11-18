@@ -19493,16 +19493,19 @@ MonoBehaviour:
   _variants:
   - Name: Shadow Wisps
     Weight: 4
+    Pulses: 0
     Systems:
     - {fileID: 2616622974819835384}
     - {fileID: 5336970007047264545}
   - Name: Dark Motes
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 887799100276201603}
     - {fileID: 2657113183800777594}
   - Name: Thin Fog
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 4762571261461913280}
     - {fileID: 5135352707271188411}

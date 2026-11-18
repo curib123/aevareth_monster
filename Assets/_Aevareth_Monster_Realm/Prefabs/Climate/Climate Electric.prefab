@@ -29165,16 +29165,19 @@ MonoBehaviour:
   _variants:
   - Name: Charged Motes
     Weight: 5
+    Pulses: 0
     Systems:
     - {fileID: 1578606853858794547}
     - {fileID: 2300691955149620031}
   - Name: Tiny Sparks
     Weight: 3
+    Pulses: 1
     Systems:
     - {fileID: 6801563822447459928}
     - {fileID: 3492827473663269041}
   - Name: Distant Flashes
     Weight: 1.2
+    Pulses: 1
     Systems:
     - {fileID: 4838429624862171503}
     - {fileID: 5143575044470370087}
