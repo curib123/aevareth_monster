@@ -2506,7 +2506,7 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-1-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 240
+    RewardExperience: 13575
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2532,7 +2532,7 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-2-continue
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 280
+    RewardExperience: 18326
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2582,7 +2582,7 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-4-continue
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 260
+    RewardExperience: 15611
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -2610,7 +2610,7 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-5-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 300
+    RewardExperience: 20363
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2644,8 +2644,8 @@ MonoBehaviour:
     Title: Sora's Windy Thanks
     Speaker: Sora, Bell Keeper
     Prompt: The wind is back! Hear all the bells? They sound beautiful! Travelers
-      can fly safely again. Thank you, {player}! Iona in Stormforge Reach has lost
-      all their light. Please hurry!
+      can fly safely again. Thank you, {player}! Those seedwings are riding east.
+      Follow them to Iona in Stormforge Reach, where every lamp has gone dark.
     QuestId: zephyr-heights-star
     Objective: Return to Sora and hear the bells
     Kind: 5
@@ -2669,6 +2669,99 @@ MonoBehaviour:
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: zephyr-heights-local-windsock-offer
+    MapId: zephyr-heights
+    NodeId: adv-courier-testimony-evidence
+    Title: Retie the courier windsock
+    Speaker: Sky Courier
+    Prompt: Our post lost its windsock. Can you fasten the red ribbon before we send
+      another letter?
+    QuestId: zephyr-heights-local-windsock
+    Objective: Speak to Sky Courier
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Retie the courier windsock.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-local-windsock
+    MapId: zephyr-heights
+    NodeId: adv-courier-testimony-mechanism
+    Title: Retie the courier windsock
+    Speaker: Sky Courier
+    Prompt: Retie the courier windsock?
+    QuestId: zephyr-heights-local-windsock
+    Objective: Retie the courier windsock
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-zephyr-heights-local-windsock
+    Choices:
+    - Id: restore
+      Caption: Retie the courier windsock
+      Response: The ribbon lifts. I'll send this rescue knot on to Eira in Frostveil.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 34
+    RewardExperience: 145
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-local-garden-span-offer
+    MapId: zephyr-heights
+    NodeId: adv-lower-gardens-evidence
+    Title: Secure the garden span
+    Speaker: Pella, Sky Gardener
+    Prompt: My cart fits the span if someone wedges the loose plank. Could you try?
+    QuestId: zephyr-heights-local-garden-span
+    Objective: Speak to Pella
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-zephyr-heights-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Secure the garden span.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: zephyr-heights-local-garden-span
+    MapId: zephyr-heights
+    NodeId: adv-lower-gardens-mechanism
+    Title: Secure the garden span
+    Speaker: Pella, Sky Gardener
+    Prompt: Secure the garden span?
+    QuestId: zephyr-heights-local-garden-span
+    Objective: Secure the garden span
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-zephyr-heights-local-garden-span
+    Choices:
+    - Id: restore
+      Caption: Secure the garden span
+      Response: No more rocking! The first load of seedlings is going across.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 51
+    RewardExperience: 145
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: zephyr-heights-promise
@@ -2716,6 +2809,8 @@ MonoBehaviour:
     - zephyr-heights-main-4
     - zephyr-heights-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-courier-testimony
     MapId: zephyr-heights
@@ -2727,6 +2822,8 @@ MonoBehaviour:
     - zephyr-heights-courier-testimony-mechanism
     - zephyr-heights-courier-testimony-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-bell-history
     MapId: zephyr-heights
@@ -2738,6 +2835,8 @@ MonoBehaviour:
     - zephyr-heights-bell-history-mechanism
     - zephyr-heights-bell-history-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-lower-gardens
     MapId: zephyr-heights
@@ -2749,6 +2848,8 @@ MonoBehaviour:
     - zephyr-heights-lower-gardens-mechanism
     - zephyr-heights-lower-gardens-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-wind-sails
     MapId: zephyr-heights
@@ -2760,6 +2861,8 @@ MonoBehaviour:
     - zephyr-heights-wind-sails-mechanism
     - zephyr-heights-wind-sails-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-legendary-investigation
     MapId: zephyr-heights
@@ -2771,6 +2874,8 @@ MonoBehaviour:
     - zephyr-heights-legendary-invitation
     - zephyr-heights-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: zephyr-heights-act-anchor-rights
     MapId: zephyr-heights
@@ -2793,6 +2898,8 @@ MonoBehaviour:
     - zephyr-heights-act-anchor-rights-extension-3
     - zephyr-heights-act-anchor-rights-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-act-weather-record
     MapId: zephyr-heights
@@ -2816,6 +2923,8 @@ MonoBehaviour:
     - zephyr-heights-act-weather-record-extension-3
     - zephyr-heights-act-weather-record-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-act-garden-access
     MapId: zephyr-heights
@@ -2839,6 +2948,8 @@ MonoBehaviour:
     - zephyr-heights-act-garden-access-extension-3
     - zephyr-heights-act-garden-access-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: zephyr-heights-star
     MapId: zephyr-heights
@@ -2854,6 +2965,29 @@ MonoBehaviour:
     - zephyr-heights-star-6
     - zephyr-heights-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: zephyr-heights-local-windsock
+    MapId: zephyr-heights
+    Title: Retie the courier windsock
+    Summary: Our post lost its windsock. Can you fasten the red ribbon before we
+      send another letter?
+    ActivityIds:
+    - zephyr-heights-local-windsock
+    Optional: 1
+    OfferActivityId: zephyr-heights-local-windsock-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: zephyr-heights-local-garden-span
+    MapId: zephyr-heights
+    Title: Secure the garden span
+    Summary: My cart fits the span if someone wedges the loose plank. Could you try?
+    ActivityIds:
+    - zephyr-heights-local-garden-span
+    Optional: 1
+    OfferActivityId: zephyr-heights-local-garden-span-offer
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: zephyr-heights-champion
