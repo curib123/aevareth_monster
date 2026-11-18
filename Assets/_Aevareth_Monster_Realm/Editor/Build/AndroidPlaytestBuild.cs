@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -7,6 +8,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace Aevareth.Editor
 {
@@ -17,7 +19,11 @@ namespace Aevareth.Editor
         private const string MonsterRoot = "Assets/_Aevareth_Monster_Realm/Art/Monsters/";
         private const string MonsterAtlasRoot = "Assets/_Aevareth_Monster_Realm/Art/Atlases/Monsters/";
 
-        public static void Build()
+        internal const string AdventurePackage = "com.aevareth.monster.adventure.test";
+
+        public static void Build() => BuildIsolated(AdventurePackage, "Aevareth Adventure Playtest");
+
+        internal static void BuildIsolated(string identifier, string productName)
         {
             RequireBatchTestSession();
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
@@ -25,12 +31,11 @@ namespace Aevareth.Editor
 
             string output = NewPath("AEVARETH_PLAYTEST_APK", ".apk");
             string receiptPath = NewPath("AEVARETH_PLAYTEST_RECEIPT", ".json");
-            string identifier = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
             bool cheatBuild = string.Equals(Environment.GetEnvironmentVariable("AEVARETH_ANDROID_CHEAT_BUILD"), "1", StringComparison.Ordinal);
+            bool adventureProfile = identifier == AdventurePackage && !cheatBuild &&
+                Environment.GetEnvironmentVariable("AEVARETH_ADVENTURE_PROFILE") == "1";
             if (cheatBuild && !identifier.EndsWith(".test", StringComparison.Ordinal))
                 throw new InvalidOperationException("An Android cheat APK requires a separate .test application ID.");
-            if (string.IsNullOrWhiteSpace(identifier))
-                throw new InvalidOperationException("The current Android application identifier is not configured.");
 
             string[] scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
             string[] established = { "Bootstrap/Bootstrap", "Onboarding/Onboarding", "Character Creation/Character Creation",
@@ -54,6 +59,7 @@ namespace Aevareth.Editor
             bool development = EditorUserBuildSettings.development;
             bool debugging = EditorUserBuildSettings.allowDebugging;
             bool profiler = EditorUserBuildSettings.connectProfiler;
+            bool frameTimings = PlayerSettings.enableFrameTimingStats;
             try
             {
                 PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
@@ -70,20 +76,25 @@ namespace Aevareth.Editor
                 EditorUserBuildSettings.development = cheatBuild;
                 EditorUserBuildSettings.allowDebugging = cheatBuild;
                 EditorUserBuildSettings.connectProfiler = false;
+                if (adventureProfile) PlayerSettings.enableFrameTimingStats = true;
                 Directory.CreateDirectory(Path.GetDirectoryName(output));
                 Directory.CreateDirectory(Path.GetDirectoryName(receiptPath));
-                BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                WithPlaytestIdentity(identifier, productName, () =>
                 {
-                    scenes = scenes,
-                    locationPathName = output,
-                    target = BuildTarget.Android,
-                    // Android ZIP reduces download size without changing asset fidelity.
-                    options = BuildOptions.DetailedBuildReport | (cheatBuild ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None),
-                    extraScriptingDefines = cheatBuild ? new[] { "AEVARETH_ANDROID_CHEAT_TEST" } : Array.Empty<string>()
+                    BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                    {
+                        scenes = scenes, locationPathName = output, target = BuildTarget.Android,
+                        options = BuildOptions.DetailedBuildReport | (cheatBuild ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None),
+                        extraScriptingDefines = cheatBuild ? new[] { "AEVARETH_ANDROID_CHEAT_TEST" } :
+                            adventureProfile ? new[] { "AEVARETH_ADVENTURE_PROFILE" } : Array.Empty<string>()
+                    });
+                    var receipt = CreateReceipt(report, output, scenes, false);
+                    File.WriteAllText(receiptPath, JsonUtility.ToJson(receipt, true));
+                    if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
+                        throw new InvalidOperationException("Playtest APK build failed; inspect its receipt and Editor log.");
+                    if (receipt.applicationId != identifier)
+                        throw new InvalidOperationException("The built APK did not use the selected playtest package.");
                 });
-                File.WriteAllText(receiptPath, JsonUtility.ToJson(CreateReceipt(report, output, scenes, false), true));
-                if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
-                    throw new InvalidOperationException("Playtest APK build failed; inspect its receipt and Editor log.");
                 Debug.Log("AEVARETH_PLAYTEST_BUILD_SUCCEEDED " + output + " applicationId=" + identifier);
             }
             finally
@@ -102,6 +113,39 @@ namespace Aevareth.Editor
                 EditorUserBuildSettings.development = development;
                 EditorUserBuildSettings.allowDebugging = debugging;
                 EditorUserBuildSettings.connectProfiler = profiler;
+                PlayerSettings.enableFrameTimingStats = frameTimings;
+            }
+        }
+
+        private static void WithPlaytestIdentity(string identifier, string label, Action build)
+        {
+            if (PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android) == identifier)
+                throw new InvalidOperationException("The playtest package must differ from the project's Android identity.");
+            string originalProduct = PlayerSettings.productName;
+            // A project can inherit its Android ID without a serialized Android entry. Preserve that distinction.
+            var settings = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset").OfType<PlayerSettings>().Single();
+            using var before = new SerializedObject(settings);
+            var ids = before.FindProperty("applicationIdentifier");
+            var overrides = before.FindProperty("overrideDefaultApplicationIdentifier");
+            if (ids == null || overrides == null) throw new InvalidOperationException("Missing Android identity settings.");
+            try
+            {
+                using var current = new SerializedObject(settings);
+                current.FindProperty("overrideDefaultApplicationIdentifier").boolValue = true;
+                current.ApplyModifiedPropertiesWithoutUndo();
+                PlayerSettings.productName = label;
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, identifier);
+                if (PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android) != identifier)
+                    throw new InvalidOperationException("Unity could not activate the isolated playtest package.");
+                build();
+            }
+            finally
+            {
+                PlayerSettings.productName = originalProduct;
+                using var restore = new SerializedObject(settings);
+                restore.CopyFromSerializedProperty(ids);
+                restore.CopyFromSerializedProperty(overrides);
+                restore.ApplyModifiedPropertiesWithoutUndo();
             }
         }
 
@@ -118,7 +162,8 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("The retained report must be a successful Android build of AEVARETH_PLAYTEST_APK.");
             if (report.packedAssets == null || report.packedAssets.Length == 0)
                 throw new InvalidOperationException("The retained build report has no detailed packed assets.");
-            string[] scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
+            string[] scenes = report.scenesUsingAssets.SelectMany(group => group.list)
+                .SelectMany(asset => asset.scenePaths).Distinct().OrderBy(path => path, StringComparer.Ordinal).ToArray();
             Directory.CreateDirectory(Path.GetDirectoryName(receiptPath));
             File.WriteAllText(receiptPath, JsonUtility.ToJson(CreateReceipt(report, output, scenes, true), true));
             Debug.Log("AEVARETH_PLAYTEST_RECEIPT_CAPTURED " + receiptPath + " apk=" + output);
@@ -153,7 +198,7 @@ namespace Aevareth.Editor
                 completedUtc = report.summary.buildEndedAt.ToUniversalTime().ToString("o"), unity = Application.unityVersion,
                 result = report.summary.result.ToString(), apk = output,
                 applicationId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),
-                company = PlayerSettings.companyName, product = PlayerSettings.productName,
+                company = retainedReport ? null : PlayerSettings.companyName, product = PlayerSettings.productName,
                 version = PlayerSettings.bundleVersion, versionCode = PlayerSettings.Android.bundleVersionCode,
                 capturedFromLastBuild = retainedReport,
                 scenes = scenes, bytes = report.summary.totalSize,
@@ -177,7 +222,36 @@ namespace Aevareth.Editor
             receipt.packedMonsterBytes = receipt.packedMonsterAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
             receipt.generatedMonsterTextureBytes = receipt.generatedMonsterTextureAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
             receipt.unclassifiedTexture2DBytes = receipt.unclassifiedTexture2DAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
+            if (report.summary.result == BuildResult.Succeeded) ReadApkIdentity(output, receipt);
             return receipt;
+        }
+
+        private static void ReadApkIdentity(string apk, Receipt receipt)
+        {
+            string sdk = Path.Combine(BuildPipeline.GetPlaybackEngineDirectory(BuildTarget.Android, BuildOptions.None), "SDK");
+#if UNITY_ANDROID
+            if (!string.IsNullOrEmpty(UnityEditor.Android.AndroidExternalToolsSettings.sdkRootPath))
+                sdk = UnityEditor.Android.AndroidExternalToolsSettings.sdkRootPath;
+#endif
+            string executable = Application.platform == RuntimePlatform.WindowsEditor ? "aapt.exe" : "aapt";
+            var aapt = Directory.EnumerateDirectories(Path.Combine(sdk, "build-tools"))
+                .Select(dir => new { path = Path.Combine(dir, executable), version = Version.TryParse(Path.GetFileName(dir), out var v) ? v : new Version() })
+                .Where(tool => File.Exists(tool.path)).OrderByDescending(tool => tool.version).First();
+            using var process = Process.Start(new ProcessStartInfo(aapt.path, "dump badging \"" + apk.Replace("\"", "\\\"") + "\"")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
+            });
+            var error = process.StandardError.ReadToEndAsync();
+            string badging = process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            if (process.ExitCode != 0) throw new InvalidOperationException("Could not inspect built APK: " + error.GetAwaiter().GetResult());
+            var package = Regex.Match(badging, @"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", RegexOptions.Multiline);
+            var label = Regex.Match(badging, @"^application-label:'(.*)'\r?$", RegexOptions.Multiline);
+            if (!package.Success || !label.Success) throw new InvalidOperationException("Missing package identity or application label in the APK.");
+            receipt.applicationId = package.Groups[1].Value;
+            receipt.versionCode = int.Parse(package.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture);
+            receipt.version = package.Groups[3].Value;
+            receipt.product = label.Groups[1].Value;
         }
 
         private static PackedPath ClassifyPackedPath(string path, bool texture2D, string[] atlasPaths)

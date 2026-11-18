@@ -13,6 +13,29 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class AndroidReleaseBuildTests
     {
+        [TestCase("com.aevareth.monster.adventure.test", false)]
+        [TestCase("com.aevareth.monster.skilltest", false)]
+        [TestCase("com.aevareth.monster.fullcheat.test", true)]
+        public void PlaytestBuildUsesItsOwnPackageAndRestoresTheProject(string packageId, bool interrupt)
+        {
+            ValidationSession.RequireSafeStorage();
+            string productionId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
+            string product = PlayerSettings.productName;
+            var scope = typeof(AndroidPlaytestBuild).GetMethod("WithPlaytestIdentity", BindingFlags.NonPublic | BindingFlags.Static);
+            Action check = () =>
+            {
+                Assert.That(PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), Is.EqualTo(packageId));
+                Assert.That(PlayerSettings.productName, Is.EqualTo("Isolated playtest"));
+                if (interrupt) throw new OperationCanceledException();
+            };
+            object[] args = { packageId, "Isolated playtest", check };
+            if (interrupt)
+                Assert.That(Assert.Throws<TargetInvocationException>(() => scope.Invoke(null, args)).InnerException, Is.TypeOf<OperationCanceledException>());
+            else scope.Invoke(null, args);
+            Assert.That(PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), Is.EqualTo(productionId));
+            Assert.That(PlayerSettings.productName, Is.EqualTo(product));
+        }
+
         private const string MonsterArt = "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png";
         private const string MonsterAtlas = "Assets/_Aevareth_Monster_Realm/Art/Atlases/Monsters/batch-001.spriteatlas";
         private const string GeneratedAtlasPage = "Built-in Texture2D: sactx-6-4096x4096-ASTC 4x4-batch-001-29fc5202";
