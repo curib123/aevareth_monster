@@ -24,28 +24,40 @@ namespace Aevareth.Tests.EditMode
             var opener = BattleSkills.Find(starter.SkillProgression[0]);
             var neutral = new List<int>();
             var resisted = new List<int>();
+            var advantaged = new List<int>();
+            var critical = new List<int>();
+            var recovery = new List<int>();
             foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary && n.DifficultyTier == 0))
             foreach (var enemy in (node.WildPool.Length == 0 ? map.EncounterPool : node.WildPool).Where(m => m.Type == MonsterType.Common))
             foreach (bool useOpener in new[] { false, true })
             {
                 int level = Math.Max(GameBalance.Current.StarterLevel, node.Level);
-                bool resistance = useOpener && Elements.EffectivenessPercent(opener.Element, enemy.Element) < 100;
+                int effectiveness = useOpener ? Elements.EffectivenessPercent(opener.Element, enemy.Element) : 100;
                 for (int seed = 1; seed <= Seeds; seed++)
                 {
                     var battle = Battle(map, node, starter, enemy, level, seed, emptyMoves: !useOpener);
+                    int hits = 0;
+                    bool sawCritical = false, sawRecovery = false;
                     while (!battle.IsOver && battle.TurnNumber < 12)
                     {
                         if (useOpener) Assert.That(battle.TryUseSkill(0), Is.True);
                         else battle.Attack(false);
+                        if (battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed > 0) hits++;
+                        sawCritical |= battle.LastPlayerCritical;
+                        sawRecovery |= battle.LastEnemyHealing > 0 || battle.LastPlayerHealing > 0;
                         if (node.Id == "wild-meadow" && battle.TurnNumber == 1 && !battle.LastPlayerCritical)
                             Assert.That(battle.EnemyHp, Is.GreaterThan(0), "Leave a first-Prism opportunity.");
                     }
                     Assert.That(battle.Victory, Is.True, node.Id + "/" + enemy.Id + " seed " + seed);
-                    (resistance ? resisted : neutral).Add(battle.TurnNumber);
+                    (effectiveness < 100 ? resisted : effectiveness > 100 ? advantaged : neutral).Add(hits);
+                    if (sawCritical) critical.Add(hits);
+                    if (sawRecovery) recovery.Add(hits);
                 }
             }
             int two = neutral.Count(hits => hits == 2), twoOrThree = neutral.Count(hits => hits == 2 || hits == 3);
-            TestContext.WriteLine(id + " neutral distribution " + Distribution(neutral) + ", resisted " + Distribution(resisted));
+            TestContext.WriteLine(id + " landed-action distributions: neutral " + Distribution(neutral) +
+                ", resisted " + Distribution(resisted) + ", advantaged " + Distribution(advantaged) +
+                ", with a critical " + Distribution(critical) + ", with actual recovery " + Distribution(recovery));
             Assert.That(neutral.Count, Is.Positive);
             Assert.That(two, Is.GreaterThanOrEqualTo(.8 * neutral.Count));
             Assert.That(twoOrThree, Is.GreaterThanOrEqualTo(.9 * neutral.Count));

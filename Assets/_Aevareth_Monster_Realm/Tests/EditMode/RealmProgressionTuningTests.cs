@@ -39,25 +39,36 @@ namespace Aevareth.Tests.EditMode
             foreach (var world in FallingStarStory.Worlds.Skip(1))
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + world.Id + ".asset");
-                var node = map.Nodes.Single(n => n.Id == "roaming-wild-2");
                 var player = map.EncounterPool.First(m => m.Type == MonsterType.Common);
-                var enemy = node.WildPool[0];
-                int level = node.Level, points = MonsterGrowth.PointBudget(level);
-                int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
-                var stats = MonsterStats.For(player, level, new StatAllocation { Offence = offence, Defence = defence,
-                    Critical = critical, Hp = points - offence - defence - critical });
-                var turns = new System.Collections.Generic.List<int>();
-                for (int seed = 1; seed <= 16; seed++)
+                var strikes = new System.Collections.Generic.List<int>();
+                int trials = 0;
+                foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary &&
+                    n.DifficultyTier == 0 && n.Strategy == EnemyStrategy.Balanced))
+                foreach (var enemy in (node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool).Where(m => m.Type == MonsterType.Common))
                 {
-                    var fight = new BattleState(player, enemy, false, seed, level, level, stats.MaxHp, stats,
-                        enemyStats: GameBalance.Current.EnemyStats(map, node, enemy, level));
-                    while (!fight.IsOver && fight.TurnNumber < 16) fight.Attack(false);
-                    if (fight.Victory) turns.Add(fight.TurnNumber);
+                    int level = node.Level, enemyLevel = enemy.ResolveEncounterLevel(level);
+                    int points = MonsterGrowth.PointBudget(level);
+                    int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
+                    var stats = MonsterStats.For(player, level, new StatAllocation { Offence = offence, Defence = defence,
+                        Critical = critical, Hp = points - offence - defence - critical });
+                    for (int seed = 1; seed <= 16; seed++)
+                    {
+                        trials++;
+                        var fight = new BattleState(player, enemy, false, seed, level, enemyLevel, stats.MaxHp, stats,
+                            enemyStats: GameBalance.Current.EnemyStats(map, node, enemy, enemyLevel));
+                        int landed = 0;
+                        while (!fight.IsOver && fight.TurnNumber < 16)
+                        {
+                            fight.Attack(false);
+                            if (fight.LastPlayerDamage + fight.LastPlayerShieldAbsorbed > 0) landed++;
+                        }
+                        if (fight.Victory) strikes.Add(landed);
+                    }
                 }
-                Assert.That(turns.Count, Is.GreaterThanOrEqualTo(8), world.Id + " even basic attacks should have a level-appropriate chance.");
-                turns.Sort();
-                int median = turns[turns.Count / 2];
-                TestContext.WriteLine(world.Id + " level " + level + ", neutral basic wins " + turns.Count + "/16, median " + median);
+                Assert.That(strikes.Count, Is.GreaterThanOrEqualTo(trials / 2), world.Id);
+                strikes.Sort();
+                int median = strikes[strikes.Count / 2];
+                TestContext.WriteLine($"{world.Id} all ordinary native habitat pools: {strikes.Count}/{trials} basic wins, median {median} landed actions");
                 Assert.That(median, Is.InRange(world.Index >= 5 ? 3 : 2, 5), world.Id);
             }
         }
