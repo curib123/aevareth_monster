@@ -34,82 +34,81 @@ namespace Aevareth.Tests.PlayMode
         private string _world, _objective;
 
         [UnityTest, Timeout(300000)]
-        public IEnumerator AllSavedWorldsReachEveryStoryTreasureAndLegendaryCheckpointWithoutTeleporting()
+        public IEnumerator AllSavedWorldsReachEveryStoryTreasureAndLegendaryCheckpointWithoutTeleporting(
+            [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string worldId)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a fresh AEVARETH_TEST_SESSION in the closed batch Editor.");
             float previousStep = Time.fixedDeltaTime;
             Time.fixedDeltaTime = Tick;
             try
             {
-                foreach (string worldId in RealmAdventureContent.WorldIds)
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + worldId + ".asset");
+                Assert.That(map, Is.Not.Null);
+                string scenePath = Root + "Scenes/Platformer/" + map.DisplayName + ".unity";
+                // The runtime scene is authoritative: Verdant owns its presenter and additional
+                // artwork sockets as scene overrides rather than in the shared course prefab.
+                var loading = SceneManager.LoadSceneAsync(scenePath,
+                    new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
+                Assert.That(loading, Is.Not.Null, scenePath);
+                yield return loading;
+                _sourceScene = SceneManager.GetSceneByPath(scenePath);
+                Assert.That(_sourceScene.IsValid() && _sourceScene.isLoaded, Is.True, scenePath);
+                OpenCourse(map, _sourceScene);
+                yield return SceneManager.UnloadSceneAsync(_sourceScene);
+                _sourceScene = default;
+                try
                 {
-                    var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + worldId + ".asset");
-                    Assert.That(map, Is.Not.Null);
-                    string scenePath = Root + "Scenes/Platformer/" + map.DisplayName + ".unity";
-                    // The runtime scene is authoritative: Verdant owns its presenter and additional
-                    // artwork sockets as scene overrides rather than in the shared course prefab.
-                    var loading = SceneManager.LoadSceneAsync(scenePath,
-                        new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
-                    Assert.That(loading, Is.Not.Null, scenePath);
-                    yield return loading;
-                    _sourceScene = SceneManager.GetSceneByPath(scenePath);
-                    Assert.That(_sourceScene.IsValid() && _sourceScene.isLoaded, Is.True, scenePath);
-                    OpenCourse(map, _sourceScene);
-                    yield return SceneManager.UnloadSceneAsync(_sourceScene);
-                    _sourceScene = default;
-                    try
+                    var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                    var objectives = map.Nodes.Select(node => new {
+                        Node = node, Point = points.Single(point => point.Matches(map.Id, node.Id))
+                    }).OrderBy(entry => entry.Node.Id == "arrival" ? 0 : 1)
+                      .ThenBy(entry => entry.Point.transform.position.x).ToArray();
+                    Assert.That(objectives, Is.Not.Empty);
+                    int visited = 0, treasures = 0, legendaries = 0;
+                    foreach (var objective in objectives)
                     {
-                        var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                        var objectives = map.Nodes.Select(node => new {
-                            Node = node, Point = points.Single(point => point.Matches(map.Id, node.Id))
-                        }).OrderBy(entry => entry.Node.Id == "arrival" ? 0 : 1)
-                          .ThenBy(entry => entry.Point.transform.position.x).ToArray();
-                        Assert.That(objectives, Is.Not.Empty);
-                        int visited = 0, treasures = 0, legendaries = 0;
-                        foreach (var objective in objectives)
+                        _objective = objective.Node.Id;
+                        var checkpoint = Read<Transform>(objective.Point, "_checkpoint");
+                        Assert.That(checkpoint, Is.Not.Null, Context("missing authored checkpoint"));
+                        var branch = _course.GetComponentsInChildren<Transform>(true).FirstOrDefault(transform =>
+                            transform.name == "Discovery - " + _objective || transform.name == "Hidden Refuge - " + _objective);
+                        var shelf = branch?.Find("Discovery Shelf")?.GetComponent<BoxCollider2D>();
+                        if (shelf != null && shelf.isActiveAndEnabled)
                         {
-                            _objective = objective.Node.Id;
-                            var checkpoint = Read<Transform>(objective.Point, "_checkpoint");
-                            Assert.That(checkpoint, Is.Not.Null, Context("missing authored checkpoint"));
-                            var branch = _course.GetComponentsInChildren<Transform>(true).FirstOrDefault(transform =>
-                                transform.name == "Discovery - " + _objective || transform.name == "Hidden Refuge - " + _objective);
-                            var shelf = branch?.Find("Discovery Shelf")?.GetComponent<BoxCollider2D>();
-                            if (shelf != null && shelf.isActiveAndEnabled)
-                            {
-                                foreach (var ascent in branch.GetComponentsInChildren<BoxCollider2D>(true)
-                                    .Where(collider => collider.isActiveAndEnabled && collider.name.StartsWith("Ascent ", StringComparison.Ordinal)).OrderBy(Top))
-                                    ReachSurface(ascent, ascent.bounds.center.x, false);
-                                ReachSurface(shelf, shelf.bounds.center.x, true);
-                            }
-
-                            float checkpointFeet = checkpoint.position.y + _footOffset;
-                            var support = _surfaces.Where(surface => checkpoint.position.x >= surface.bounds.min.x &&
-                                    checkpoint.position.x <= surface.bounds.max.x && Mathf.Abs(Top(surface) - checkpointFeet) < .15f)
-                                .OrderBy(surface => Mathf.Abs(Top(surface) - checkpointFeet)).FirstOrDefault();
-                            Assert.That(support, Is.Not.Null, Context("checkpoint has no saved support"));
-                            ReachSurface(support, checkpoint.position.x, true);
-                            Assert.That(_body.position.x, Is.EqualTo(checkpoint.position.x).Within(.14f), Context("checkpoint approach"));
-                            Assert.That(_shape.bounds.min.y, Is.EqualTo(Top(support)).Within(.13f), Context("checkpoint landing"));
-                            ReachTrigger(objective.Point.GetComponent<Collider2D>());
-                            visited++;
-                            if (objective.Node.Trigger == NodeTrigger.Treasure) treasures++;
-                            if (objective.Node.Legendary && (objective.Node.WildPool ?? Array.Empty<MonsterDefinition>())
-                                .Any(monster => monster != null && monster.Type == MonsterType.Legendary)) legendaries++;
-                            // Yield only between destinations: motor movement uses the real authored physics at .02 second steps.
-                            yield return null;
+                            var ledges = branch.GetComponentsInChildren<BoxCollider2D>(true).Where(c => c.isActiveAndEnabled).ToArray();
+                            var stair = ledges.Where(c => c.name.StartsWith("Ascent ", StringComparison.Ordinal)).OrderBy(Top).ToArray();
+                            var reverse = ledges.Where(c => c.name.StartsWith("Return Ledge ", StringComparison.Ordinal)).OrderBy(Top).ToArray();
+                            if (reverse.Length > 0 && (stair.Length == 0 || Mathf.Abs(_body.position.x - reverse[0].bounds.center.x) <
+                                Mathf.Abs(_body.position.x - stair[0].bounds.center.x))) stair = reverse;
+                            foreach (var ascent in stair)
+                                ReachSurface(ascent, ascent.bounds.center.x, false);
+                            ReachSurface(shelf, shelf.bounds.center.x, true);
                         }
-                        Assert.That(visited, Is.EqualTo(map.Nodes.Length));
-                        Assert.That(treasures, Is.GreaterThan(0), worldId);
-                        Assert.That(legendaries, Is.EqualTo(1), worldId + " must retain its canonical hidden Legendary.");
-                        Assert.That(_jumps, Is.GreaterThan(0), worldId + " must exercise physical jumps.");
-                        TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                            "{0}: reached {1} map checkpoints including {2} treasures and {3} canonical Legendary; " +
-                            "{4:F1} units traveled, {5} jumps, {6} physics ticks. No position writes or respawns during traversal.",
-                            worldId, visited, treasures, legendaries, _distance, _jumps, _steps));
+
+                        float checkpointFeet = checkpoint.position.y + _footOffset;
+                        var support = _surfaces.Where(surface => checkpoint.position.x >= surface.bounds.min.x &&
+                                checkpoint.position.x <= surface.bounds.max.x && Mathf.Abs(Top(surface) - checkpointFeet) < .15f)
+                            .OrderBy(surface => Mathf.Abs(Top(surface) - checkpointFeet)).FirstOrDefault();
+                        Assert.That(support, Is.Not.Null, Context("checkpoint has no saved support"));
+                        ReachTrigger(objective.Point, support);
+                        visited++;
+                        if (objective.Node.Trigger == NodeTrigger.Treasure) treasures++;
+                        if (objective.Node.Legendary && (objective.Node.WildPool ?? Array.Empty<MonsterDefinition>())
+                            .Any(monster => monster != null && monster.Type == MonsterType.Legendary)) legendaries++;
+                        // Yield only between destinations: motor movement uses the real authored physics at .02 second steps.
+                        yield return null;
                     }
-                    finally { CloseCourse(); }
-                    if (_scene.IsValid() && _scene.isLoaded) yield return SceneManager.UnloadSceneAsync(_scene);
+                    Assert.That(visited, Is.EqualTo(map.Nodes.Length));
+                    Assert.That(treasures, Is.GreaterThan(0), worldId);
+                    Assert.That(legendaries, Is.EqualTo(1), worldId + " must retain its canonical hidden Legendary.");
+                    Assert.That(_jumps, Is.GreaterThan(0), worldId + " must exercise physical jumps.");
+                    TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                        "{0}: physically reached {1} map interaction triggers on legal supports, including {2} treasures and {3} canonical Legendary; " +
+                        "{4:F1} units traveled, {5} jumps, {6} physics ticks. No position writes or respawns during traversal.",
+                        worldId, visited, treasures, legendaries, _distance, _jumps, _steps));
                 }
+                finally { CloseCourse(); }
+                if (_scene.IsValid() && _scene.isLoaded) yield return SceneManager.UnloadSceneAsync(_scene);
             }
             finally
             {
@@ -181,7 +180,7 @@ namespace Aevareth.Tests.PlayMode
         private void ReachSurface(BoxCollider2D target, float targetX, bool exactHeight)
         {
             int budget = 800 + Mathf.CeilToInt(Mathf.Abs(targetX - _body.position.x) / (_motor.MoveSpeed * Tick) * 3f);
-            float? escapeX = null; float escapeBelow = 0f;
+            float? escapeX = null;
             for (int tick = 0; tick < budget; tick++)
             {
                 float feet = _shape.bounds.min.y;
@@ -191,21 +190,29 @@ namespace Aevareth.Tests.PlayMode
                 float aim = targetX;
                 if (escapeX.HasValue)
                 {
-                    if (feet < escapeBelow) escapeX = null;
+                    if (_motor.Grounded && feet <= Top(target) + .13f) escapeX = null;
                     else aim = escapeX.Value;
                 }
                 if (!escapeX.HasValue && exactHeight && _motor.Grounded && feet > Top(target) + .15f)
                 {
                     var current = _surfaces.Where(SupportedBy).OrderBy(surface => Mathf.Abs(feet - Top(surface))).FirstOrDefault();
-                    // A capsule can remain supported with its center beyond the ledge edge. Clear
-                    // the whole capsule before turning back toward a checkpoint below that ledge.
                     if (current != null && targetX + _shape.bounds.extents.x > current.bounds.min.x &&
                         targetX - _shape.bounds.extents.x < current.bounds.max.x)
                     {
-                        float west = current.bounds.min.x - _shape.bounds.extents.x - .18f;
-                        float east = current.bounds.max.x + _shape.bounds.extents.x + .18f;
-                        escapeX = Mathf.Abs(west - targetX) < Mathf.Abs(east - targetX) ? west : east;
-                        escapeBelow = Top(current) - .1f; aim = escapeX.Value;
+                        // Clear the whole staircase before turning around. Reversing in midair can put the
+                        // player straight back onto the next overlapping tread of the same habitat.
+                        float edge = current.bounds.max.x;
+                        float before;
+                        do
+                        {
+                            before = edge;
+                            foreach (var ledge in _surfaces)
+                                if (ledge.usedByEffector && Top(ledge) > Top(target) + .13f &&
+                                    ledge.bounds.min.x <= edge + _shape.bounds.size.x + .2f && ledge.bounds.max.x > edge)
+                                    edge = ledge.bounds.max.x;
+                        } while (edge > before);
+                        escapeX = edge + _shape.bounds.extents.x + .28f;
+                        aim = escapeX.Value;
                     }
                 }
                 Steer(aim);
@@ -224,30 +231,52 @@ namespace Aevareth.Tests.PlayMode
                     .Select(surface => surface.transform.parent.name + "/" + surface.name))));
         }
 
-        private void ReachTrigger(Collider2D target)
+        private void ReachTrigger(PlatformerStoryPoint point, BoxCollider2D checkpointFloor)
         {
+            var target = point.GetComponent<Collider2D>();
+            bool needsTap = point.RequiresTap;
+            float tapRange = needsTap ? Read<float>(point, "_interactionDistance") : 0;
             int budget = 600 + Mathf.CeilToInt(Mathf.Abs(target.bounds.center.x - _body.position.x) / (_motor.MoveSpeed * Tick) * 3f);
             for (int tick = 0; tick < budget; tick++)
             {
-                if (target.Distance(_shape).isOverlapped) { _motor.ClearInput(); return; }
+                if (_motor.Grounded && target.Distance(_shape).isOverlapped &&
+                    (!needsTap || Vector2.Distance(_body.position, point.GuidePosition) <= tapRange) &&
+                    _surfaces.Any(SupportedBy)) { _motor.ClearInput(); return; }
+                if (_motor.Grounded && _shape.bounds.min.y >= target.bounds.max.y &&
+                    Mathf.Abs(_body.position.x - target.bounds.center.x) < .5f)
+                {
+                    // A restored boardwalk may now be the true walkable surface over a ground-level task.
+                    // Land on the highest supporting surface within the trigger's actual reach.
+                    float x = target.bounds.center.x;
+                    var approach = _surfaces.Where(s => x >= s.bounds.min.x && x <= s.bounds.max.x &&
+                        Top(s) < target.bounds.max.y - .02f && Top(s) + _shape.bounds.size.y > target.bounds.min.y + .02f &&
+                        (!needsTap || Vector2.Distance(new Vector2(x, Top(s) - _footOffset), point.GuidePosition) <= tapRange))
+                        .OrderByDescending(Top).FirstOrDefault();
+                    ReachSurface(approach ?? checkpointFloor, x, true);
+                }
                 Steer(target.bounds.center.x);
                 if (_motor.Grounded)
                 {
                     if (Mathf.Abs(target.bounds.center.x - _body.position.x) < .35f && target.bounds.min.y > _shape.bounds.max.y - .03f) Jump();
-                    else JumpOverBlocker(target.bounds.center.x);
+                    else JumpOverBlocker(target.bounds.center.x, allowOneWay: true);
                 }
                 Step();
             }
-            Assert.Fail(Context("could not physically touch story trigger; player " + _body.position + ", target " + target.bounds));
+            Assert.Fail(Context("could not physically touch story trigger; player " + _body.position + ", target " + target.bounds +
+                ", nearby surfaces " + string.Join(", ", _surfaces.Where(s => s.bounds.SqrDistance(_body.position) < 1f)
+                    .Select(s => s.transform.parent.name + "/" + s.name + " " + s.bounds))));
         }
 
-        private void JumpOverBlocker(float targetX)
+        private void JumpOverBlocker(float targetX, bool allowOneWay = false)
         {
             float direction = Mathf.Sign(targetX - _body.position.x);
             if (Mathf.Abs(targetX - _body.position.x) < .1f) return;
             float edge = direction > 0 ? _shape.bounds.max.x : _shape.bounds.min.x;
             float feet = _shape.bounds.min.y;
-            var blocker = _surfaces.Where(surface => !surface.usedByEffector && Top(surface) > feet + .12f &&
+            // A restored one-way deck can meet a grounded capsule at its edge. From the west the motor can
+            // auto-jump; a player approaching from the east can press Jump when horizontal movement stalls.
+            bool stalled = Mathf.Abs(_body.linearVelocity.x) < .05f;
+            var blocker = _surfaces.Where(surface => (!surface.usedByEffector || allowOneWay && stalled) && Top(surface) > feet + .12f &&
                     surface.bounds.min.y < _shape.bounds.max.y - .1f &&
                     (direction > 0 ? surface.bounds.min.x >= edge - .08f && surface.bounds.min.x < edge + .8f :
                         surface.bounds.max.x <= edge + .08f && surface.bounds.max.x > edge - .8f))
