@@ -119,15 +119,14 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator UnsupportedSavedSideLocationStaysOnAtlasWithoutChangingProgress()
         {
-            yield return OpenMap();
-            var map = CurrentMapScreen().CurrentMap;
-            CurrentMapScreen().OpenWorldSelection();
-            var traveler = map.Nodes.Single(node => node.Id == "traveler");
-            CompleteRequirements(map, traveler, new System.Collections.Generic.HashSet<string>());
-            MoveFixtureToNode(map, traveler);
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            const string archived = "unsupported-side-location";
+            WriteVerdantCheckpoint(archived);
+            yield return LoadScene(MapPath);
             AppRoot.Instance.World.RequestExplorationReturn();
             yield return LoadScene(MapPath);
             var screen = CurrentMapScreen();
+            var map = screen.CurrentMap;
             string saved = System.IO.File.ReadAllText(WorldPath);
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
             Assert.That(screen.IsPlatformerOpen, Is.False);
@@ -136,7 +135,7 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             Assert.That(screen.IsSelectingWorld, Is.False);
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
-            Assert.That(AppRoot.Instance.World.GetCurrentNode(map).Id, Is.EqualTo(traveler.Id));
+            Assert.That(AppRoot.Instance.World.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(archived));
             Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
         }
 
@@ -466,18 +465,13 @@ namespace Aevareth.Tests.PlayMode
             world.SelectMap(map);
             Assert.That(world.TryBeginPlatformerTravel(map, guardian.Id), Is.True, world.LastError);
             Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
-            var course = SceneComponent<PlatformerAdventureView>();
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, passage.Id));
-            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
-            var target = new Vector2(point.transform.position.x, body.position.y);
-            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
-            body.position = target;
-            Physics2D.SyncTransforms();
-            yield return WaitFor(() => course.GetComponentsInChildren<UnityEngine.UI.Text>(true)
-                .Any(text => text.text.Contains("World Map to choose")), "The passage must direct the player to choose a destination on the Atlas.");
+            yield return ReachCourseLocation(passage);
+            var notice = SceneComponent<StoryDialogueView>();
+            yield return WaitFor(() => notice.IsOpen && notice.CurrentText.Contains("World Map to choose"),
+                "The passage must direct the player to choose a destination on the Atlas.");
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
             Assert.That(screen.IsSelectingWorld, Is.False);
-            Assert.That(course.gameObject.activeInHierarchy, Is.True);
+            Assert.That(SceneComponent<PlatformerAdventureView>().gameObject.activeInHierarchy, Is.True);
         }
 
         [UnityTest]
