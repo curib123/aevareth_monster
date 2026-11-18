@@ -3033,7 +3033,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
-    Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
+    Title: Medicine Landing Camp
     Position: {x: 0.44958252, y: 0.28182247}
     FieldPosition: {x: 0.44958252, y: 0.28182247}
     Trigger: 0
@@ -3043,6 +3043,8 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-venomfen-marsh-act-clinic-samples-balance
     - adv-venomfen-marsh-act-clinic-samples-trial-b
+    - local-medicine-landing-wild-1
+    - local-medicine-landing-wild-2
     AllowReplay: 1
     PracticeReserve: 0
     RewardCoins: 0
@@ -3064,8 +3066,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-act-clinic-samples-trial-b-camp
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6518,6 +6519,7 @@ MonoBehaviour:
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-medicine-caravan-evidence
+    - adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
     RewardCoins: 0
@@ -6555,6 +6557,7 @@ MonoBehaviour:
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-medicine-caravan-evidence
+    - adv-venomfen-marsh-act-clinic-samples-trial-b-camp
     AllowReplay: 0
     PracticeReserve: 0
     RewardCoins: 0

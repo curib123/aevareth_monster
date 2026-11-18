@@ -243,6 +243,54 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.Activities.Where(a=>a.Kind==AdventureKind.Camp).All(a=>a.RewardCoins==0&&a.RewardExperience==0&&a.Rewards.Length==0),Is.True);
         }
 
+        [Test, Timeout(180000)]
+        public void MedicineLandingLetsAnInjuredCompanionRestAndReturnBeforeAcceptingTheJob()
+        {
+            const string region = "venomfen-marsh";
+            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
+                .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+            bool rested = false;
+            GuidedCampaignWalk.Play("route-a", null, (session, map, _, phase) =>
+            {
+                if (rested || map.Id != region || phase != "start") return;
+                var origin = session.GetCurrentNode(map);
+                var camp = map.Nodes.Single(n => n.Id == LocalAdventure.MarshLandingCamp);
+                using var course = ExplorationWorldAudit.OpenCourse.Open(region);
+                var points = course.Root.GetComponentsInChildren<Aevareth.UI.PlatformerStoryPoint>(true);
+                var socket = points.Single(p => p.Matches(region, camp.Id));
+                foreach (string id in LocalAdventure.MarshEncounters)
+                {
+                    Assert.That(camp.NeighborNodeIds, Does.Contain(id));
+                    var slot = points.Single(p => p.Matches(region, id));
+                    Assert.That(Vector2.Distance(slot.GuidePosition, socket.GuidePosition), Is.LessThan(22f), id);
+                    Assert.That(slot.GuidePosition.y, Is.EqualTo(socket.GuidePosition.y).Within(.15f));
+                }
+                // Create a wounded party member in this isolated test journey. Travel and healing use the normal session.
+                typeof(WorldProgress).GetMethod("SetMonsterHp", System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic).Invoke(session.Progress, new object[] { starter.Id, 1 });
+                Assert.That(session.Progress.GetMonsterHp(starter), Is.EqualTo(1));
+                void Travel(string id)
+                {
+                    Assert.That(session.TryBeginPlatformerTravel(map, id), Is.True, session.LastError);
+                    Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                }
+                Travel(camp.Id);
+                var rest = session.GetAdventureActivity(map, camp);
+                Assert.That(rest.Kind, Is.EqualTo(AdventureKind.Camp));
+                int coins = session.Progress.Coins, crystals = session.Progress.Crystals;
+                Assert.That(session.TryResolveAdventureActivity(RealmAdventureCatalog.Load(), rest.Id, "rest", starter.Id,
+                    monsters, Guid.NewGuid().ToString("N")), Is.True, session.LastError);
+                Assert.That(session.Progress.GetMonsterHp(starter), Is.EqualTo(session.Progress.GetMonsterStats(starter).MaxHp));
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins));
+                Assert.That(session.Progress.Crystals, Is.EqualTo(crystals));
+                Travel(origin.Id);
+                rested = true;
+            });
+            Assert.That(rested, Is.True);
+        }
+
         [Test] public void EveryWorldHasARealBattleBeforeItsGuardianAndTheGuardianKeepsItsOriginalGates()
         {
             var maps=Copies();

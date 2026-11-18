@@ -96,6 +96,7 @@ namespace Aevareth.Adventure
 
         public static Task[] Jobs(int index) => JobsByWorld[index];
         public static Task[] Investigations(int index) => Links[index];
+        public const string MarshLandingCamp = "adv-venomfen-marsh-act-clinic-samples-trial-b-camp";
         public static readonly string[] MarshEncounters = { "local-medicine-landing-wild-1", "local-medicine-landing-wild-2" };
 
         public static string[] ChapterOrder(StoryWorld world)
@@ -106,6 +107,11 @@ namespace Aevareth.Adventure
 
         public static void ApplyWorld(StoryWorld world, List<AdventureActivity> activities, List<RealmQuest> quests)
         {
+            if (world.Id == "venomfen-marsh")
+            {
+                var camp = activities.Find(a => a.MapId == world.Id && a.NodeId == MarshLandingCamp);
+                if (camp != null) { camp.Title = "Medicine Landing Camp"; camp.RequiredFlags = Array.Empty<string>(); }
+            }
             string previous = world.Beats[3].Id;
             foreach (var task in Jobs(world.Index).Concat(Investigations(world.Index)))
             {

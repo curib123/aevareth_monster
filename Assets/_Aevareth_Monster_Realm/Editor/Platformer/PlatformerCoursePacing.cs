@@ -104,6 +104,63 @@ namespace Aevareth.Editor
             }
         }
 
+        [MenuItem("Tools/Aevareth/Platformer/Restore Medicine Landing Camp")]
+        public static void AuthorMedicineLandingCamp()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use an isolated batch Editor.");
+            var world = FallingStarStory.Find("venomfen-marsh");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world.Id + ".asset");
+            var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + world.Id + ".asset");
+            var camp = story.Activities.Single(a => a.NodeId == LocalAdventure.MarshLandingCamp && a.Kind == AdventureKind.Camp);
+            string path = Root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[world.Index];
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view = root.GetComponent<PlatformerAdventureView>();
+                bool moved = PlaceHabitat(view, world, LocalAdventure.MarshLandingCamp, 122.5f);
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var campPosition = points.Single(p => p.Matches(world.Id, LocalAdventure.MarshLandingCamp)).GuidePosition;
+                foreach (string id in LocalAdventure.MarshEncounters)
+                {
+                    var slot = points.Single(p => p.Matches(world.Id, id)).GuidePosition;
+                    if (Mathf.Abs(slot.y - campPosition.y) > .15f || Vector2.Distance(slot, campPosition) > 22f)
+                        throw new InvalidOperationException("The Medicine Landing camp must share the road with " + id);
+                }
+                if (moved && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                    throw new InvalidOperationException("Could not save the Medicine Landing camp.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            if (camp.Title != "Medicine Landing Camp" || camp.RequiredFlags.Length > 0)
+            {
+                camp.Title = "Medicine Landing Camp";
+                camp.RequiredFlags = Array.Empty<string>();
+                EditorUtility.SetDirty(story);
+                AssetDatabase.SaveAssetIfDirty(story);
+            }
+            if (LinkMedicineCamp(map))
+            {
+                EditorUtility.SetDirty(map);
+                AssetDatabase.SaveAssetIfDirty(map);
+            }
+        }
+
+        internal static bool LinkMedicineCamp(MapDefinition map)
+        {
+            var camp = map.Nodes.Single(n => n.Id == LocalAdventure.MarshLandingCamp);
+            bool changed = camp.Title != "Medicine Landing Camp" || camp.AdventureRequiredFlags.Length > 0;
+            camp.Title = "Medicine Landing Camp";
+            camp.AdventureRequiredFlags = Array.Empty<string>();
+            foreach (string id in LocalAdventure.MarshEncounters)
+            {
+                var slot = map.Nodes.Single(n => n.Id == id);
+                if (!slot.NeighborNodeIds.Contains(camp.Id)) { slot.NeighborNodeIds = slot.NeighborNodeIds.Append(camp.Id).ToArray(); changed = true; }
+                if (!camp.NeighborNodeIds.Contains(id)) { camp.NeighborNodeIds = camp.NeighborNodeIds.Append(id).ToArray(); changed = true; }
+            }
+            return changed;
+        }
+
         private static bool PlaceHabitat(PlatformerAdventureView view, StoryWorld world, string id, float fromArrival)
         {
             var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);

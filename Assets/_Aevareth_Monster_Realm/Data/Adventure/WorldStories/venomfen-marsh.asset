@@ -2031,14 +2031,13 @@ MonoBehaviour:
   - Id: venomfen-marsh-act-clinic-samples-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
-    Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
+    Title: Medicine Landing Camp
     Speaker: A Lantern Road Tender
     Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection

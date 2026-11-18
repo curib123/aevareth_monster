@@ -105,6 +105,7 @@ namespace Aevareth.Editor
                 AppendCourseLocations(course, map, new[] { node }, x, 4f, floor);
                 changed = true;
             }
+            if (PlatformerCoursePacing.LinkMedicineCamp(map)) EditorUtility.SetDirty(map);
             if (changed) AppendActorBindings(course.GetComponent<PlatformerAdventureView>(), map);
             return changed;
         }
