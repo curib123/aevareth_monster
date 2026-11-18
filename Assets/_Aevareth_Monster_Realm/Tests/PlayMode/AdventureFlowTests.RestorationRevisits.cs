@@ -27,13 +27,13 @@ namespace Aevareth.Tests.PlayMode
             var final = course.transform.Find("Local restorations/Recovered landmark").GetComponent<PlatformerStoryProp>();
             Assert.That(local.ShownStage,Is.Zero);
             Assert.That(final.ShownStage,Is.Zero);
-            CaptureRestoration(course,local,worldId+"-local-crisis-before");
+            yield return CaptureRestoration(course,local,worldId+"-local-crisis-before");
             FinishStepAsFixture(map,2);
             yield return WaitFor(()=>local.ShownStage==1 && !local.IsTransitioning,worldId+" locally restored",15f);
             Assert.That(local.transform.Find("Local remedy").gameObject.activeInHierarchy,Is.True);
             Assert.That(local.transform.Find("Unresolved source").gameObject.activeInHierarchy,Is.True);
             Assert.That(final.ShownStage,Is.Zero);
-            CaptureRestoration(course,local,worldId+"-local-crisis-partial");
+            yield return CaptureRestoration(course,local,worldId+"-local-crisis-partial");
             if (worldId == "verdant-reach") yield return CheckSpringButterfly(course,local);
             AppRoot.Instance.ReloadJourneyFromDisk();
             yield return ReloadExploration();
@@ -117,14 +117,14 @@ namespace Aevareth.Tests.PlayMode
             }
             var finale = root.Find("Recovered landmark").GetComponent<PlatformerStoryProp>();
             Assert.That(finale.ShownStage, Is.Zero);
-            CaptureRestoration(course, finale, worldId+"-guardian-before");
+            yield return CaptureRestoration(course, finale, worldId+"-guardian-before");
             foreach (var task in LocalAdventure.Jobs(story.Index))
             {
                 var job = catalog.FindQuest(task.Id(worldId));
                 var prop = root.Find(task.Key).GetComponent<PlatformerStoryProp>();
                 Assert.That(prop.ShownStage, Is.Zero, task.Key);
                 Assert.That(prop.transform.Find("Restored").gameObject.activeInHierarchy, Is.False);
-                CaptureRestoration(course, prop, worldId+"-"+task.Key+"-before");
+                yield return CaptureRestoration(course, prop, worldId+"-"+task.Key+"-before");
                 Assert.That(world.TryTrackLocalJob(job.Id,true), Is.True,world.LastError);
                 yield return null;
                 AssertRestorationMarker(course,worldId,task.GiverNode);
@@ -133,7 +133,7 @@ namespace Aevareth.Tests.PlayMode
                 AssertRestorationMarker(course,worldId,world.NextLocalJobNode(job));
                 yield return WaitFor(() => prop.ShownStage == 1 && !prop.IsTransitioning, task.Key+" working", 15f);
                 Assert.That(prop.transform.Find("Working resident").gameObject.activeInHierarchy, Is.True);
-                CaptureRestoration(course, prop, worldId+"-"+task.Key+"-working");
+                yield return CaptureRestoration(course, prop, worldId+"-"+task.Key+"-working");
                 if (task == LocalAdventure.Jobs(story.Index)[0])
                 {
                     // The path is scoped by RequireSafeStorage. A directory occupying the document prevents commit.
@@ -173,7 +173,7 @@ namespace Aevareth.Tests.PlayMode
                 AssertRestorationMarker(course,worldId,ExplorationGuidance.Destination(world,map).Id);
                 yield return WaitFor(() => prop.ShownStage == 2 && !prop.IsTransitioning, task.Key+" finished", 15f);
                 AssertRestoredLocal(prop, task.Key);
-                CaptureRestoration(course, prop, worldId+"-"+task.Key+"-after");
+                yield return CaptureRestoration(course, prop, worldId+"-"+task.Key+"-after");
             }
             Travel("guardian");
             Assert.That(world.VisitNode(map, "guardian", 19), Is.EqualTo(NodeVisitResult.Battle),world.LastError);
@@ -181,7 +181,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => finale.ShownStage == 1 && !finale.IsTransitioning, worldId+" restored",15f);
             Assert.That(finale.transform.Find("Restored district").gameObject.activeInHierarchy,Is.True);
             Assert.That(ActorAt(course,"guardian").Visual.activeInHierarchy,Is.False);
-            CaptureRestoration(course, finale, worldId+"-guardian-after");
+            yield return CaptureRestoration(course, finale, worldId+"-guardian-after");
 
             // Drop the in-memory authority as well as the course; read the production-format test document again.
             AppRoot.Instance.ReloadJourneyFromDisk();
@@ -193,18 +193,18 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(AppRoot.Instance.World.IsLocalJobFinished(catalog.FindQuest(task.Id(worldId))), Is.True, task.Key);
                 var prop = root.Find(task.Key).GetComponent<PlatformerStoryProp>();
                 AssertRestoredLocal(prop, task.Key);
-                CaptureRestoration(course, prop, worldId+"-"+task.Key+"-revisit");
+                yield return CaptureRestoration(course, prop, worldId+"-"+task.Key+"-revisit");
             }
             finale = root.Find("Recovered landmark").GetComponent<PlatformerStoryProp>();
             Assert.That(finale.ShownStage, Is.EqualTo(1));
             Assert.That(finale.IsTransitioning, Is.False);
             AssertRestorationMarker(course,worldId,ExplorationGuidance.Destination(AppRoot.Instance.World,map).Id);
             Assert.That(ActorAt(course,"guardian").Visual.activeInHierarchy,Is.False);
-            CaptureRestoration(course, finale, worldId+"-guardian-revisit");
+            yield return CaptureRestoration(course, finale, worldId+"-guardian-revisit");
             var returnedRemedy = root.Find("Local crisis").GetComponent<PlatformerStoryProp>();
             Assert.That(returnedRemedy.ShownStage, Is.EqualTo(2));
             Assert.That(returnedRemedy.transform.Find("Unresolved source").gameObject.activeInHierarchy,Is.False);
-            CaptureRestoration(course,returnedRemedy,worldId+"-local-crisis-restored");
+            yield return CaptureRestoration(course,returnedRemedy,worldId+"-local-crisis-restored");
         }
 
         private static void WinRestorationGuardian(WorldSession world, string starter, MonsterDefinition[] monsters)
@@ -259,24 +259,62 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(deck.isActiveAndEnabled && deck.usedByEffector, Is.True, key+" restored crossing");
         }
 
-        private static void CaptureRestoration(PlatformerAdventureView course, PlatformerStoryProp prop, string name)
+        private static void AssertSingleVisibleResident(PlatformerAdventureView course,PlatformerStoryProp prop)
+        {
+            bool InView(Transform part)
+            {
+                Vector3 point = course.CourseCamera.WorldToViewportPoint(part.position);
+                return point.z > 0f && point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
+            }
+            var cast = CourseActors(course);
+            bool HasOriginal(string speaker) => cast.Any(a => a.Identity == speaker && a.Visual != null &&
+                a.Visual.activeInHierarchy && InView(a.Visual.transform) &&
+                a.Visual.GetComponentsInChildren<SpriteRenderer>().Any(body=>body.enabled && body.sprite!=null));
+            var motion = prop.GetComponent<PlatformerRestorationMotion>();
+            if (motion != null)
+            {
+                var tracks = (PlatformerRestorationMotion.Track[])typeof(PlatformerRestorationMotion)
+                    .GetField("_tracks",NonPublicInstance).GetValue(motion);
+                foreach (var track in tracks)
+                    if (!string.IsNullOrEmpty(track.Resident) && track.Artwork != null && track.Artwork.enabled &&
+                        track.Artwork.gameObject.activeInHierarchy && InView(track.Part))
+                        Assert.That(HasOriginal(track.Resident),Is.False,prop.name+" duplicates "+track.Resident);
+            }
+            var worker = prop.transform.Find("Working resident");
+            if (worker == null || !worker.gameObject.activeInHierarchy || !InView(worker)) return;
+            var activity = RealmAdventureCatalog.Load().FindActivity(prop.Steps[prop.Steps.Length-1]);
+            if (activity == null || !worker.GetComponentsInChildren<SpriteRenderer>().Any(body=>body.enabled)) return;
+            Assert.That(HasOriginal(activity.Speaker),Is.False,prop.name+" duplicates its working resident "+activity.Speaker);
+        }
+
+        private static IEnumerator CaptureRestoration(PlatformerAdventureView course, PlatformerStoryProp prop, string name)
         {
             string output = Environment.GetEnvironmentVariable("AEVARETH_RESTORATION_EVIDENCE");
-            if (string.IsNullOrWhiteSpace(output)) return;
-            string directory = Path.GetFullPath(output);
-            Assert.That(directory.StartsWith(Path.GetFullPath(Application.dataPath), StringComparison.OrdinalIgnoreCase), Is.False);
-            Directory.CreateDirectory(directory);
+            bool record = !string.IsNullOrWhiteSpace(output);
+            string directory = record ? Path.GetFullPath(output) : null;
+            if (record)
+            {
+                Assert.That(directory.StartsWith(Path.GetFullPath(Application.dataPath),StringComparison.OrdinalIgnoreCase),Is.False);
+                Directory.CreateDirectory(directory);
+            }
             var camera = course.CourseCamera;
             var position = camera.transform.position;
             var target = camera.targetTexture;
             var active = RenderTexture.active;
-            var image = new Texture2D(540, 960, TextureFormat.RGB24, false);
-            var frame = RenderTexture.GetTemporary(540, 960, 24);
+            var follow = camera.GetComponent<PlatformerCamera>();
+            bool wasFollowing = follow.enabled;
+            var image = record ? new Texture2D(540,960,TextureFormat.RGB24,false) : null;
+            var frame = record ? RenderTexture.GetTemporary(540,960,24) : null;
             var courseLayers = course.GetComponentsInChildren<PlatformerParallax>(true);
             var sync = typeof(PlatformerParallax).GetMethod("ApplyCameraMotion", NonPublicInstance);
             try
             {
+                follow.enabled = false;
                 camera.transform.position = new Vector3(prop.transform.position.x, prop.transform.position.y+1.55f, position.z);
+                // Allow the visible residents and their restored-site substitutes to see the actual camera.
+                yield return null;
+                AssertSingleVisibleResident(course,prop);
+                if (!record) yield break;
                 camera.targetTexture = frame;
                 foreach (var layer in courseLayers) sync.Invoke(layer,null);
                 camera.Render();
@@ -287,12 +325,13 @@ namespace Aevareth.Tests.PlayMode
             }
             finally
             {
+                follow.enabled = wasFollowing;
                 camera.transform.position = position;
                 camera.targetTexture = target;
                 RenderTexture.active = active;
                 foreach (var layer in courseLayers) sync.Invoke(layer,null);
-                RenderTexture.ReleaseTemporary(frame);
-                UnityEngine.Object.Destroy(image);
+                if (frame != null) RenderTexture.ReleaseTemporary(frame);
+                if (image != null) UnityEngine.Object.Destroy(image);
             }
         }
     }
