@@ -271,12 +271,11 @@ namespace Aevareth.UI
             return true;
         }
 
-        internal string NearbyLocalOffer(PlatformerStoryPoint[] points, Vector2 player)
+        internal void CollectLocalOffers(PlatformerStoryPoint[] points,
+            List<(PlatformerStoryPoint Point, string Location)> offers)
         {
             var catalog = _session?.AdventureCatalog;
-            if (catalog == null || _currentMap == null) return null;
-            float nearest = 5f * 5f;
-            string location = null;
+            if (catalog == null || _currentMap == null) return;
             foreach (var quest in catalog.Quests)
             {
                 if (!_session.CanOfferLocalJob(quest)) continue;
@@ -284,12 +283,10 @@ namespace Aevareth.UI
                 foreach (var point in points)
                 {
                     if (point == null || !point.Matches(_currentMap.Id, nodeId)) continue;
-                    float distance = (player - point.GuidePosition).sqrMagnitude;
-                    if (distance < nearest) { nearest = distance; location = nodeId; }
+                    offers.Add((point, nodeId));
                     break;
                 }
             }
-            return location;
         }
 
         /// <summary>Whether a main-story step finished in this session still has its visible change to show.</summary>

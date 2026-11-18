@@ -8,6 +8,7 @@ namespace Aevareth.UI
     /// same objective that aims the arrow, and calls <see cref="Present"/> every frame. This component only places, floats and fades it;
     /// it holds no story state, never moves the player and never saves.
     /// </summary>
+    [DefaultExecutionOrder(110)]
     public sealed class PlatformerQuestMarker : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer _icon;
@@ -52,9 +53,15 @@ namespace Aevareth.UI
             _want = show && _icon != null;
             if (!_want) { ClearTarget(); return; }
             Vector2 anchor = new Vector2(target.center.x, target.max.y);
-            // A new target elsewhere appears there at once and fades in; it never slides across the course.
-            if (!_hasAnchor || (anchor - _anchor).sqrMagnitude > 1.5f * 1.5f) { _alpha = 0f; _anchor = anchor; }
-            else _anchor = Vector2.Lerp(_anchor, anchor, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
+            // Set the new location in the presenting frame, regardless of LateUpdate order.
+            if (!_hasAnchor || (anchor - _anchor).sqrMagnitude > 1.5f * 1.5f)
+            {
+                _anchor = anchor;
+                _alpha = 1f;
+                PlaceIcon();
+                ApplyAlpha(_alpha);
+            }
+            else _anchor = anchor;
             _hasAnchor = true;
         }
 
@@ -81,11 +88,16 @@ namespace Aevareth.UI
             if (_alpha <= 0f && !_want) _hasAnchor = false;
             if (_icon.enabled != (_alpha > 0f)) _icon.enabled = _alpha > 0f;
             if (_alpha <= 0f) return;
-            float t = Time.unscaledTime;
+            PlaceIcon();
+            ApplyAlpha(_alpha);
+        }
+
+        private void PlaceIcon()
+        {
+            float t = AevarethUiPreferences.ReducedMotion ? 0f : Time.unscaledTime;
             float halfHeight = _icon.sprite != null ? _icon.sprite.bounds.extents.y * _baseScale.y : 0f;
             _icon.transform.position = new Vector3(_anchor.x, _anchor.y + _gap + halfHeight + Mathf.Sin(t * _bobSpeed) * _bob, _icon.transform.position.z);
             _icon.transform.localScale = _baseScale * (1f + Mathf.Sin(t * _bobSpeed * .5f) * _pulse);
-            ApplyAlpha(_alpha);
         }
 
         private void ApplyAlpha(float alpha)

@@ -52,9 +52,10 @@ namespace Aevareth.UI
         private int _shown = -1;
         private int _from, _to;
         private float _time = -1f;
-        private Color[][] _fromTints;
+        private Color[] _fromTints = Array.Empty<Color>();
         private bool _bound;
         private PlatformerStoryPresentation _presentation;
+        private Camera _workerCamera;
         private readonly HashSet<Collider2D> _passed = new HashSet<Collider2D>();
         private readonly Dictionary<GameObject, SpriteRenderer[]> _renderers = new Dictionary<GameObject, SpriteRenderer[]>();
         private WorldProgress _lastProgress;
@@ -67,6 +68,9 @@ namespace Aevareth.UI
         public int StageCount => _stages != null ? _stages.Length : 0;
         public int ShownStage => _shown;
         public bool IsTransitioning => _time >= 0f;
+        public bool IsPresentationPaused => _owner == null || _owner.IsModalOpen;
+        public float RestorationProgress => IsTransitioning && _to == StageCount - 1
+            ? Mathf.Clamp01(_time / _transitionSeconds) : _shown == StageCount - 1 ? 1f : 0f;
         public string[] Steps => _steps;
 
         public void BindOwner(WorldMapScreen owner)
@@ -76,6 +80,7 @@ namespace Aevareth.UI
             if (!string.IsNullOrEmpty(_localJob) && _stages.Length > 1)
             {
                 _presentation = GetComponentInParent<PlatformerStoryPresentation>();
+                _workerCamera = GetComponentInParent<PlatformerAdventureView>()?.CourseCamera;
                 _workerIdentity = RealmAdventureCatalog.Load()?.FindActivity(_localJob)?.Speaker;
                 // The working stage adds the resident to the same damaged landmark shown before acceptance.
                 foreach (var obj in _stages[1].Show)
@@ -127,13 +132,15 @@ namespace Aevareth.UI
             if (_workerArtwork.Length > 0 && _workerArtwork[0].gameObject.activeInHierarchy && _presentation != null)
             {
                 // A resident with an active story role elsewhere still has only one body in this world.
-                bool show = !_presentation.IsResidentVisible(_workerIdentity);
+                bool show = !_presentation.IsResidentOnScreen(_workerIdentity, _workerCamera);
                 foreach (var part in _workerArtwork)
                     if (part.enabled != show) part.enabled = show;
             }
             if (_time >= 0f)
             {
-                _time += Time.unscaledDeltaTime;
+                if (AevarethUiPreferences.ReducedMotion) { FinishTransition(); UpdateGates(); return; }
+                if (_owner.IsModalOpen) return;
+                _time += Time.deltaTime;
                 float t = Mathf.Clamp01(_time / _transitionSeconds);
                 ApplyTransition(Mathf.SmoothStep(0f, 1f, t));
                 if (t >= 1f) FinishTransition();
@@ -192,6 +199,12 @@ namespace Aevareth.UI
             if (!ChangePending(next)) { Snap(saved); return; }
             // Wait for dialogue and menus to close so the change is actually seen.
             if (_owner.IsModalOpen) return;
+            if (AevarethUiPreferences.ReducedMotion)
+            {
+                Snap(saved);
+                if (!string.IsNullOrEmpty(_cue)) AevarethUiRuntime.PlayCue(_cue);
+                return;
+            }
             Begin(next);
         }
 
@@ -213,6 +226,9 @@ namespace Aevareth.UI
 
         private void Begin(int stage)
         {
+#if AEVARETH_ADVENTURE_PROFILE
+            _profileTransitionStart = Core.AdventurePlaytestProfile.Now;
+#endif
             _passed.Clear();
             _from = _shown;
             _to = stage;
@@ -223,10 +239,10 @@ namespace Aevareth.UI
             foreach (var go in to.Show) if (go != null && !Contains(from.Show, go)) { go.SetActive(true); SetAlpha(go, 0f); }
             // The new stage's solid colliders switch on at once; the old stage's stay solid until the change is over.
             foreach (var c in to.Solid) if (c != null) c.enabled = true;
-            _fromTints = new Color[to.Tints.Length][];
+            if (_fromTints.Length < to.Tints.Length) Array.Resize(ref _fromTints, to.Tints.Length);
             for (int i = 0; i < to.Tints.Length; i++)
-                _fromTints[i] = new[] { to.Tints[i].Renderer != null ? to.Tints[i].Renderer.color : Color.white };
-            if (_burst != null) _burst.Play();
+                _fromTints[i] = to.Tints[i].Renderer != null ? to.Tints[i].Renderer.color : Color.white;
+            if (_burst != null && !AevarethUiPreferences.ReducedFlash) _burst.Play();
             if (!string.IsNullOrEmpty(_cue)) AevarethUiRuntime.PlayCue(_cue);
         }
 
@@ -238,15 +254,23 @@ namespace Aevareth.UI
             foreach (var go in from.Show) if (go != null && !Contains(to.Show, go)) SetAlpha(go, 1f - t);
             foreach (var go in to.Show) if (go != null && !Contains(from.Show, go)) SetAlpha(go, t);
             for (int i = 0; i < to.Tints.Length; i++)
-                if (to.Tints[i].Renderer != null) to.Tints[i].Renderer.color = Color.Lerp(_fromTints[i][0], to.Tints[i].Color, t);
+                if (to.Tints[i].Renderer != null) to.Tints[i].Renderer.color = Color.Lerp(_fromTints[i], to.Tints[i].Color, t);
         }
 
         private void FinishTransition()
         {
+#if AEVARETH_ADVENTURE_PROFILE
+            if (_profileTransitionStart > 0 && _to > 0 && _to <= _steps.Length)
+                Core.AdventurePlaytestProfile.Record("restoration", _steps[_to - 1], _profileTransitionStart);
+#endif
             _shown = _to;
             _time = -1f;
             Snap(_to);
         }
+
+#if AEVARETH_ADVENTURE_PROFILE
+        private double _profileTransitionStart;
+#endif
 
         private static bool Contains(GameObject[] list, GameObject item)
         {
