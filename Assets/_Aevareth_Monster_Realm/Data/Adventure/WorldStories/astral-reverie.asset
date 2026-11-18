@@ -24,6 +24,8 @@ MonoBehaviour:
     - astral-reverie-star-2
     - astral-reverie-star-3
     - astral-reverie-star-4
+    - astral-reverie-inquiry-first-bearing
+    - astral-reverie-inquiry-second-bearing
     - astral-reverie-star-5
     - astral-reverie-star-6
     - astral-reverie-star-7
@@ -3604,7 +3606,7 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-1-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 480
+    RewardExperience: 22848
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3630,7 +3632,7 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-2-continue
       Correct: 1
     RewardCoins: 140
-    RewardExperience: 520
+    RewardExperience: 30844
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3680,7 +3682,7 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-4-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 500
+    RewardExperience: 26275
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -3698,7 +3700,7 @@ MonoBehaviour:
     Objective: Find the star core on the bridge
     Kind: 0
     RequiredFlags:
-    - adventure-complete-astral-reverie-star-4
+    - adventure-complete-astral-reverie-inquiry-second-bearing
     Choices:
     - Id: continue
       Caption: Continue
@@ -3708,7 +3710,7 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-5-continue
       Correct: 1
     RewardCoins: 150
-    RewardExperience: 540
+    RewardExperience: 34271
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3768,6 +3770,240 @@ MonoBehaviour:
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: astral-reverie-local-quiet-lamp-offer
+    MapId: astral-reverie
+    NodeId: adv-companion-memory-evidence
+    Title: Relight the quiet-room lantern
+    Speaker: Memory Keeper
+    Prompt: The quiet room has one dark lantern. Will you return its missing light?
+    QuestId: astral-reverie-local-quiet-lamp
+    Objective: Speak to Memory Keeper
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Relight the quiet-room lantern.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-quiet-lamp
+    MapId: astral-reverie
+    NodeId: adv-companion-memory-mechanism
+    Title: Relight the quiet-room lantern
+    Speaker: Memory Keeper
+    Prompt: Relight the quiet-room lantern?
+    QuestId: astral-reverie-local-quiet-lamp
+    Objective: Relight the quiet-room lantern
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-astral-reverie-local-quiet-lamp
+    Choices:
+    - Id: restore
+      Caption: Relight the quiet-room lantern
+      Response: A soft glow settles over the cushions. This room feels safe again.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 52
+    RewardExperience: 235
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-star-dial-offer
+    MapId: astral-reverie
+    NodeId: adv-star-cartographer-evidence
+    Title: Restart the moving star dial
+    Speaker: Star Cartographer
+    Prompt: My dial stopped between two stars. Could you seat its silver pointer?
+    QuestId: astral-reverie-local-star-dial
+    Objective: Speak to Star Cartographer
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Restart the moving star dial.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-star-dial
+    MapId: astral-reverie
+    NodeId: adv-star-cartographer-mechanism
+    Title: Restart the moving star dial
+    Speaker: Star Cartographer
+    Prompt: Restart the moving star dial?
+    QuestId: astral-reverie-local-star-dial
+    Objective: Restart the moving star dial
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-astral-reverie-local-star-dial
+    Choices:
+    - Id: restore
+      Caption: Restart the moving star dial
+      Response: It follows the stars again. Now the young readers can practice here.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 52
+    RewardExperience: 235
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-sky-walk-offer
+    MapId: astral-reverie
+    NodeId: adv-dream-sequence-evidence
+    Title: Repair the observatory walkway
+    Speaker: Observatory Mason
+    Prompt: Two steps broke off the sky walk. Can you fit these spare stones into
+      the gap?
+    QuestId: astral-reverie-local-sky-walk
+    Objective: Speak to Observatory Mason
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Repair the observatory walkway.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-sky-walk
+    MapId: astral-reverie
+    NodeId: adv-dream-sequence-mechanism
+    Title: Repair the observatory walkway
+    Speaker: Observatory Mason
+    Prompt: Repair the observatory walkway?
+    QuestId: astral-reverie-local-sky-walk
+    Objective: Repair the observatory walkway
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-astral-reverie-local-sky-walk
+    Choices:
+    - Id: restore
+      Caption: Repair the observatory walkway
+      Response: The stones hold! Walk across and see the whole sky from here.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 78
+    RewardExperience: 235
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-memory-alcove-offer
+    MapId: astral-reverie
+    NodeId: adv-assembly-seat-evidence
+    Title: Restore the missing memory seat
+    Speaker: Aster, Memory Witness
+    Prompt: An empty alcove holds a witness's name. Will you turn its seat toward
+      the star bridge?
+    QuestId: astral-reverie-local-memory-alcove
+    Objective: Speak to Aster
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Restore the missing memory seat.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-local-memory-alcove
+    MapId: astral-reverie
+    NodeId: adv-assembly-seat-mechanism
+    Title: Restore the missing memory seat
+    Speaker: Aster, Memory Witness
+    Prompt: Restore the missing memory seat?
+    QuestId: astral-reverie-local-memory-alcove
+    Objective: Restore the missing memory seat
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-astral-reverie-local-memory-alcove
+    Choices:
+    - Id: restore
+      Caption: Restore the missing memory seat
+      Response: The witness has come home. Every voice belongs in this hall.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 52
+    RewardExperience: 235
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-inquiry-first-bearing
+    MapId: astral-reverie
+    NodeId: adv-star-cartographer-resolution
+    Title: Set the first missing star bearing
+    Speaker: Lira, Grove Keeper
+    Prompt: Our forest spark cast a shadow toward this star. Set the first bearing
+      where the roots pointed.
+    QuestId: astral-reverie-inquiry-first-bearing
+    Objective: Set the first missing star bearing
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-star-4
+    Choices:
+    - Id: restore
+      Caption: Set the first missing star bearing
+      Response: The green needle holds. Mira saw a second bearing at sea.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: astral-reverie-inquiry-second-bearing
+    MapId: astral-reverie
+    NodeId: adv-keepers-history-resolution
+    Title: Test both bearings at the Orrery
+    Speaker: Mira, Tide Keeper
+    Prompt: Turn the pearl lens until the two needles meet. The core must lie on
+      their crossing.
+    QuestId: astral-reverie-inquiry-second-bearing
+    Objective: Test both bearings at the Orrery
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-astral-reverie-inquiry-first-bearing
+    Choices:
+    - Id: restore
+      Caption: Test both bearings at the Orrery
+      Response: There! Both needles point beyond the Orrery to the star bridge.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: astral-reverie-promise
@@ -3833,6 +4069,8 @@ MonoBehaviour:
     - astral-reverie-main-4
     - astral-reverie-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-keepers-history
     MapId: astral-reverie
@@ -3844,6 +4082,8 @@ MonoBehaviour:
     - astral-reverie-keepers-history-mechanism
     - astral-reverie-keepers-history-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-companion-memory
     MapId: astral-reverie
@@ -3855,6 +4095,8 @@ MonoBehaviour:
     - astral-reverie-companion-memory-mechanism
     - astral-reverie-companion-memory-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-contradictory-archive
     MapId: astral-reverie
@@ -3867,6 +4109,8 @@ MonoBehaviour:
     - astral-reverie-contradictory-archive-mechanism
     - astral-reverie-contradictory-archive-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-dream-sequence
     MapId: astral-reverie
@@ -3879,6 +4123,8 @@ MonoBehaviour:
     - astral-reverie-dream-sequence-mechanism
     - astral-reverie-dream-sequence-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-unwritten-letter
     MapId: astral-reverie
@@ -3890,6 +4136,8 @@ MonoBehaviour:
     - astral-reverie-unwritten-letter-mechanism
     - astral-reverie-unwritten-letter-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-star-cartographer
     MapId: astral-reverie
@@ -3901,6 +4149,8 @@ MonoBehaviour:
     - astral-reverie-star-cartographer-mechanism
     - astral-reverie-star-cartographer-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-assembly-seat
     MapId: astral-reverie
@@ -3913,6 +4163,8 @@ MonoBehaviour:
     - astral-reverie-assembly-seat-mechanism
     - astral-reverie-assembly-seat-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-legendary-investigation
     MapId: astral-reverie
@@ -3924,6 +4176,8 @@ MonoBehaviour:
     - astral-reverie-legendary-invitation
     - astral-reverie-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: astral-reverie-act-vow-provenance
     MapId: astral-reverie
@@ -3953,6 +4207,8 @@ MonoBehaviour:
     - astral-reverie-act-vow-provenance-extension-9
     - astral-reverie-act-vow-provenance-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-act-memory-refuge
     MapId: astral-reverie
@@ -3982,6 +4238,8 @@ MonoBehaviour:
     - astral-reverie-act-memory-refuge-extension-9
     - astral-reverie-act-memory-refuge-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-act-assembly-neighbor
     MapId: astral-reverie
@@ -4011,6 +4269,8 @@ MonoBehaviour:
     - astral-reverie-act-assembly-neighbor-extension-9
     - astral-reverie-act-assembly-neighbor-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: astral-reverie-star
     MapId: astral-reverie
@@ -4026,6 +4286,72 @@ MonoBehaviour:
     - astral-reverie-star-6
     - astral-reverie-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: astral-reverie-local-quiet-lamp
+    MapId: astral-reverie
+    Title: Relight the quiet-room lantern
+    Summary: The quiet room has one dark lantern. Will you return its missing light?
+    ActivityIds:
+    - astral-reverie-local-quiet-lamp
+    Optional: 1
+    OfferActivityId: astral-reverie-local-quiet-lamp-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: astral-reverie-local-star-dial
+    MapId: astral-reverie
+    Title: Restart the moving star dial
+    Summary: My dial stopped between two stars. Could you seat its silver pointer?
+    ActivityIds:
+    - astral-reverie-local-star-dial
+    Optional: 1
+    OfferActivityId: astral-reverie-local-star-dial-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: astral-reverie-local-sky-walk
+    MapId: astral-reverie
+    Title: Repair the observatory walkway
+    Summary: Two steps broke off the sky walk. Can you fit these spare stones into
+      the gap?
+    ActivityIds:
+    - astral-reverie-local-sky-walk
+    Optional: 1
+    OfferActivityId: astral-reverie-local-sky-walk-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: astral-reverie-local-memory-alcove
+    MapId: astral-reverie
+    Title: Restore the missing memory seat
+    Summary: An empty alcove holds a witness's name. Will you turn its seat toward
+      the star bridge?
+    ActivityIds:
+    - astral-reverie-local-memory-alcove
+    Optional: 1
+    OfferActivityId: astral-reverie-local-memory-alcove-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: astral-reverie-inquiry-first-bearing
+    MapId: astral-reverie
+    Title: Set the first missing star bearing
+    Summary: Our forest spark cast a shadow toward this star. Set the first bearing
+      where the roots pointed.
+    ActivityIds:
+    - astral-reverie-inquiry-first-bearing
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: astral-reverie-inquiry-second-bearing
+    MapId: astral-reverie
+    Title: Test both bearings at the Orrery
+    Summary: Turn the pearl lens until the two needles meet. The core must lie on
+      their crossing.
+    ActivityIds:
+    - astral-reverie-inquiry-second-bearing
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: astral-reverie-champion
