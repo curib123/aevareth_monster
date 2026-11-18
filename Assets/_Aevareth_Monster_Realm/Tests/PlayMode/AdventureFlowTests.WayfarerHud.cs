@@ -58,7 +58,7 @@ namespace Aevareth.Tests.PlayMode
             finally { Time.timeScale = initialScale; }
         }
 
-        private static Button CoursePauseButton(string name) => SceneComponent<PlatformerAdventureView>()
+        private static Button CoursePauseButton(string name) => ActiveCampaignCourse()
             .GetComponentsInChildren<Button>(true).Single(button => button.name == name);
 
         private static IEnumerator WaitForRaycastDepth(Button button)

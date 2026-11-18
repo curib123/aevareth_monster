@@ -63,9 +63,7 @@ namespace Aevareth.Tests.PlayMode
             " dialogueOpen=" + SceneComponent<StoryDialogueView>().IsOpen + " dialogueText='" + SceneComponent<StoryDialogueView>().CurrentText + "'" +
             " host=" + screen.GetComponent<RealmAdventureHost>()?.CoversInput;
 
-        // Plays steps 1 to throughStep through the real session as a fixture (a Challenge step is won as its battle is committed), then the
-        // quiet shrine that opens the Guardian.
-        private static void AdvanceStoryAsFixture(MapDefinition map, int throughStep)
+        private static void AdvanceStoryThroughShrineAsFixture(MapDefinition map)
         {
             var world = AppRoot.Instance.World;
             var catalog = RealmAdventureCatalog.Load();
@@ -77,9 +75,11 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(world.TryBeginPlatformerTravel(map, node.Id), Is.True, node.Id + ": " + world.LastError);
                 Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
             }
-            for (int number = 1; number <= throughStep; number++)
+            var story = FallingStarStory.Find(map.Id);
+            string guardian = FallingStarStory.BeatId(map.Id, 6);
+            foreach (string id in LocalAdventure.ChapterOrder(story).TakeWhile(id => id != guardian))
             {
-                var activity = catalog.FindActivity(FallingStarStory.BeatId(map.Id, number));
+                var activity = catalog.FindActivity(id);
                 var node = map.Nodes.Single(candidate => candidate.Id == activity.NodeId);
                 MoveTo(node);
                 if (activity.Kind == AdventureKind.Challenge)
@@ -88,13 +88,52 @@ namespace Aevareth.Tests.PlayMode
                     Assert.That(world.TryBindEncounterCompanion(starter, starter, monsters), Is.True, world.LastError);
                     Assert.That(world.ResolveEncounter(true, false), Is.True, world.LastError);
                 }
-                else Assert.That(world.TryResolveAdventureActivity(catalog, activity.Id, activity.Choices.Single().Id, starter, monsters, Guid.NewGuid().ToString("N")),
+                else Assert.That(world.TryResolveAdventureActivity(catalog, activity.Id, activity.Choices.Single(c => c.Correct).Id, starter, monsters, Guid.NewGuid().ToString("N")),
                     Is.True, world.LastError);
             }
             var shrine = map.Nodes.Single(candidate => candidate.Id == "shrine");
             MoveTo(shrine);
             world.VisitNode(map, shrine.Id, 19);
             Assert.That(world.Progress.HasCompleted(map.Id, shrine.Id), Is.True, "The quiet shrine opens the Guardian: " + world.LastError);
+        }
+
+        [UnityTest, Timeout(1500000)]
+        public IEnumerator OneJourneyOpensEachAuthoredCourseInStoryOrder()
+        {
+            ValidationSession.RequireSafeStorage();
+            SeedModernVerdant(100);
+            yield return OpenMap();
+            var maps = WorldMaps();
+            var world = AppRoot.Instance.World;
+            string starter = AppRoot.Instance.Profile.StarterId;
+            foreach (var chapter in FallingStarStory.Worlds)
+            {
+                var screen = CurrentMapScreen();
+                var map = screen.CurrentMap;
+                Assert.That(map.Id, Is.EqualTo(chapter.Id));
+                Assert.That(ActiveCampaignCourse().SupportsLocation(map.Id, "guardian"), Is.True);
+                var successor = FallingStarStory.Worlds.Skip(chapter.Index + 1).FirstOrDefault();
+                var next = successor == null ? null : maps.Single(m => m.Id == successor.Id);
+                if (next != null) Assert.That(world.IsWorldUnlocked(next), Is.False, next.Id);
+                AdvanceStoryThroughShrineAsFixture(map);
+                if (next != null) Assert.That(world.IsWorldUnlocked(next), Is.False, next.Id);
+                Assert.That(world.TryBeginPlatformerTravel(map, "guardian") && world.ArriveAtNode(), Is.True, world.LastError);
+                Assert.That(world.VisitNode(map, "guardian", 19), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
+                WinRestorationGuardian(world, starter, Resources.FindObjectsOfTypeAll<MonsterDefinition>());
+                FinishStepAsFixture(map, 7);
+                Assert.That(world.IsWorldCompleted(map), Is.True, map.Id);
+                Assert.That(new WorldSession(WorldPath).IsAdventureComplete(FallingStarStory.BeatId(map.Id,7)), Is.True, map.Id);
+                if (next == null) break;
+                Assert.That(world.IsWorldUnlocked(next), Is.True, next.Id);
+                screen.RefreshAdventurePresentation();
+                yield return WaitFor(() => screen.IsWorldUnlockOpen, next.Id + " reveal");
+                yield return Click(FindButton("WorldUnlockSkipButton"));
+                yield return WaitFor(() => !screen.IsModalOpen, next.Id + " reveal dismissal");
+                yield return OpenJourneyWorldSelection();
+                yield return EnterWorld(next.Id);
+                Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(next.Id));
+            }
+            Assert.That(PostgameRules.MainAdventureComplete(world.Progress), Is.True);
         }
 
         private static IEnumerator Teleport(Rigidbody2D body, float x)
@@ -263,7 +302,7 @@ namespace Aevareth.Tests.PlayMode
             SeedModernVerdant();
             yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;
-            AdvanceStoryAsFixture(map, 5);
+            AdvanceStoryThroughShrineAsFixture(map);
             yield return ReloadExploration();
             map = CurrentMapScreen().CurrentMap;
             var guardian = map.Nodes.Single(node => node.Id == "guardian");
