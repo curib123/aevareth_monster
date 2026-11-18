@@ -28,94 +28,59 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Initialized), Is.True);
             Assert.That(world.IsWorldUnlocked(tideglass), Is.False);
 
-            yield return VisitVerdantStop("keeper", false);
             foreach (string id in chapter.MainActivityIds)
             {
-                if (id == "verdant-reach-main-3")
-                {
-                    yield return VisitVerdantStop("path-brook", false);
-                    yield return VisitVerdantStop("trail-wild-meadow-path-brook-1", false);
-                    yield return VisitVerdantStop("wild-meadow", true);
-                }
-                if (id == "verdant-reach-main-4")
-                {
-                    yield return VisitVerdantStop("path-bridge", false);
-                    yield return VisitVerdantStop("trail-path-bridge-wild-canopy-1", false);
-                    yield return VisitVerdantStop("wild-canopy", true);
-                }
-                if (id == "verdant-reach-main-5")
-                {
-                    yield return VisitVerdantStop("lorekeeper", false);
-                    yield return VisitVerdantStop("trail-wild-ruins-lorekeeper-1", false);
-                    yield return VisitVerdantStop("wild-ruins", true);
-                }
-                var activity = catalog.FindActivity(id);
-                yield return VisitVerdantStop(activity.NodeId, false);
-                Assert.That(world.IsAdventureComplete(id), Is.True, id);
                 Assert.That(world.IsWorldUnlocked(tideglass), Is.False, id);
-                if (id == "verdant-reach-main-2")
+                var activity = catalog.FindActivity(id);
+                var visited = new System.Collections.Generic.HashSet<string>();
+                MapNodeDefinition destination;
+                do
                 {
-                    string choice = world.Progress.HasStoryFlag("adventure-choice-verdant-reach-main-2-route-a") ? "route-a" : "route-b";
-                    yield return VisitVerdantStop("adv-" + choice, false);
-                }
-                string trial = id.EndsWith("-mechanism") ? "a" : id.EndsWith("-balance") ? "b" : null;
-                if (trial != null)
-                {
-                    string section = id.Contains("-ranger-network-") ? "ranger-network" : id.Contains("-willow-refuge-") ? "willow-refuge" : "hollow-witness";
-                    string trialId = "adv-verdant-reach-act-" + section + "-trial-" + trial;
-                    yield return VisitVerdantStop(trialId + "-camp", false);
-                    yield return VisitVerdantStop(trialId, true);
-                }
+                    destination = ExplorationGuidance.Destination(world, CurrentMapScreen().CurrentMap);
+                    Assert.That(destination, Is.Not.Null, "Missing course objective for " + id);
+                    Assert.That(visited.Add(destination.Id), Is.True, "The course guide repeated " + destination.Id + " before " + id);
+                    yield return VisitGuidedVerdantStop(destination);
+                } while (destination.Id != activity.NodeId);
+                Assert.That(world.IsAdventureComplete(id), Is.True, id);
             }
-            yield return VisitVerdantStop("path-rise", false);
-            yield return VisitVerdantStop("trail-sentinel-path-rise-1", false);
-            yield return VisitVerdantStop("sentinel", true);
-            yield return VisitVerdantStop("shrine", false);
-            yield return VisitVerdantStop("trail-shrine-guardian-1", false);
-            yield return VisitVerdantStop("guardian", true);
+            Assert.That(world.Progress.HasCompleted(chapter.MapId, "guardian"), Is.True);
+            yield return WaitFor(() => CurrentMapScreen().IsWorldUnlockOpen, "The final handoff must reveal Tideglass.");
+            yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The reveal must return to Verdant.");
             Assert.That(world.IsWorldUnlocked(tideglass), Is.True);
             Assert.That(new WorldSession(WorldPath).IsWorldUnlocked(tideglass), Is.True);
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo("verdant-reach"));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()), Is.Null,
                 "The acknowledged reveal must not replay after reloading.");
-            CurrentMapScreen().ShowWorldMap();
+            yield return OpenJourneyWorldSelection();
             yield return EnterWorld(tideglass.Id);
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(tideglass.Id));
             Assert.That(world.IsWorldCompleted(tideglass), Is.False);
             Assert.That(world.IsWorldUnlocked(WorldMaps().Single(m => m.Id == "emberfall-peaks")), Is.False);
         }
 
-        private IEnumerator VisitVerdantStop(string id, bool battle)
+        private IEnumerator VisitGuidedVerdantStop(MapNodeDefinition node)
         {
-            var map = CurrentMapScreen().CurrentMap;
-            var node = map.Nodes.Single(n => n.Id == id);
             yield return ReachCourseLocation(node);
-            if (battle)
+            if (AppRoot.Instance.World.Encounter != null)
             {
-                if (node.Trigger != NodeTrigger.Wild)
-                {
-                    yield return FinishTrainerIntroductionIfPresent();
-                    yield return FinishStorySection();
-                }
-                else yield return FinishStorySection();
+                yield return FinishTrainerIntroductionIfPresent();
+                yield return FinishStorySection();
                 yield return WaitForScene(BattlePath);
+                yield return WaitForBattleAction();
                 yield return WinCurrentBattle();
                 yield return FinishResultProgression();
                 yield return Click(FindButton("BattleReturnButton"));
                 yield return WaitForScene(MapPath);
-                yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen || CurrentMapScreen().IsWorldUnlockOpen,
-                    "The course must reopen after " + id, 30);
-                if (CurrentMapScreen().IsWorldUnlockOpen)
-                {
-                    yield return Click(FindButton("WorldUnlockSkipButton"));
-                    yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The reveal must return to Verdant.");
-                }
+                yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must reopen after " + node.Id);
             }
             else
             {
-                for (int section = 0; section < 20 && CurrentMapScreen().IsModalOpen; section++)
+                var dialogue = SceneComponent<StoryDialogueView>();
+                for (int section = 0; section < 20 && dialogue.IsOpen; section++)
                     yield return FinishStorySection();
-                yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The interaction must close at " + id);
+                yield return WaitFor(() => !CurrentMapScreen().IsModalOpen || CurrentMapScreen().IsWorldUnlockOpen,
+                    "The interaction must close at " + node.Id);
             }
             yield return null;
         }
@@ -280,6 +245,7 @@ namespace Aevareth.Tests.PlayMode
             var enemyElement=AppRoot.Instance.World.Encounter.Enemy.Element;
             yield return FinishStorySection();
             yield return WaitForScene(BattlePath);
+            yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             yield return Click(FindButton("BattleReturnButton"));

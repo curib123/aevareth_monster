@@ -141,7 +141,13 @@ namespace Aevareth.UI
         private void Changed(){_home?.RefreshParty();_worldMap?.RefreshAdventurePresentation();}
         private void LateUpdate()
         {
-            if(_restoreFrame>=0&&Time.frameCount>=_restoreFrame){_restoreFrame=-1;_home?.RefreshPresentationModalState();}
+            if (_restoreFrame >= 0 && Time.frameCount >= _restoreFrame)
+            {
+                _restoreFrame = -1;
+                _home?.RefreshPresentationModalState();
+                // The final conversation can earn an Atlas reveal while the dialogue still owns input.
+                _worldMap?.RefreshAdventurePresentation();
+            }
             bool allowed=CanOpen;
             foreach(var b in _journalButtons)if(b!=null)b.interactable=allowed;
             if(_home==null)foreach(var b in _restButtons)if(b!=null)b.interactable=allowed;
