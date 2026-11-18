@@ -276,9 +276,25 @@ namespace Aevareth.Tests.PlayMode
                 var tracks = (PlatformerRestorationMotion.Track[])typeof(PlatformerRestorationMotion)
                     .GetField("_tracks",NonPublicInstance).GetValue(motion);
                 foreach (var track in tracks)
+                {
+                    if (string.IsNullOrEmpty(track.Resident) || track.Artwork == null || !track.Part.gameObject.activeInHierarchy ||
+                        !InView(track.Part)) continue;
+                    var world = FallingStarStory.Find(prop.WorldId);
+                    if (prop.ShownStage == 2 && !world.Beats.Any(beat => beat.Speaker == track.Resident))
+                    {
+                        Assert.That(track.Artwork.enabled,Is.True,prop.name+" must show "+track.Resident+" at the repaired worksite");
+                        var job = LocalAdventure.Jobs(world.Index).FirstOrDefault(task=>task.Key == prop.name);
+                        if (job != null)
+                        {
+                            var oldGiver = ActorAt(course,job.GiverNode);
+                            Assert.That(oldGiver.Visual.activeInHierarchy || oldGiver.Trigger.enabled,Is.False,
+                                prop.name+" no longer has a resident or an offer trigger at the former giver's spot");
+                        }
+                    }
                     if (!string.IsNullOrEmpty(track.Resident) && track.Artwork != null && track.Artwork.enabled &&
                         track.Artwork.gameObject.activeInHierarchy && InView(track.Part))
                         Assert.That(HasOriginal(track.Resident),Is.False,prop.name+" duplicates "+track.Resident);
+                }
             }
             var worker = prop.transform.Find("Working resident");
             if (worker == null || !worker.gameObject.activeInHierarchy || !InView(worker)) return;

@@ -13439,7 +13439,7 @@ MonoBehaviour:
     LocationId: adv-shared-furnace-evidence
     AlternativeLocationId: 
     Identity: Shelter Cook
-    StaysAfterStepId: emberfall-peaks-local-shelter-flue
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 8925389196719552840}
     Trigger: {fileID: 9154981130814495175}
@@ -66099,6 +66099,7 @@ MonoBehaviour:
     Degrees: 5
     Period: 4.2
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2291098265925930354
 GameObject:
   m_ObjectHideFlags: 0
@@ -85859,6 +85860,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &3048122782795055178
 GameObject:
   m_ObjectHideFlags: 0
@@ -145527,6 +145529,7 @@ MonoBehaviour:
     Degrees: 4
     Period: 4.4
     Phase: 0
+  _wingFrames: []
 --- !u!1 &4830649423452229619
 GameObject:
   m_ObjectHideFlags: 0

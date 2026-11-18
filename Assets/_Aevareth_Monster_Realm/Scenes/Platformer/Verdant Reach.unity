@@ -79139,7 +79139,7 @@ MonoBehaviour:
     LocationId: adv-lost-cartographer-evidence
     AlternativeLocationId: 
     Identity: Grove Groundskeeper
-    StaysAfterStepId: verdant-reach-local-boardwalk
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 788459222}
     Trigger: {fileID: 1149733094}

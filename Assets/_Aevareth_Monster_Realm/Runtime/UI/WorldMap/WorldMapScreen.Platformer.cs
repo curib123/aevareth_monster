@@ -327,6 +327,12 @@ namespace Aevareth.UI
                 : unfinished));
             triggerNeeded = node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.Legendary :
                 camp || passage || !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
+            // Offers can be accepted again after abandonment. A hidden giver never intercepts travel to a different job.
+            if (activity != null && !string.IsNullOrEmpty(activity.QuestId))
+            {
+                var job = _session.AdventureCatalog.FindQuest(activity.QuestId);
+                if (job != null && job.OfferActivityId == activity.Id) triggerNeeded = visible;
+            }
             return true;
         }
 

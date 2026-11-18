@@ -7741,7 +7741,7 @@ MonoBehaviour:
     LocationId: adv-travelers-petition-evidence
     AlternativeLocationId: 
     Identity: Gate Tender
-    StaysAfterStepId: dawnspire-sanctuary-local-gate-latch
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 8471968431795292061}
     Trigger: {fileID: 5641497020713612732}
@@ -7813,7 +7813,7 @@ MonoBehaviour:
     LocationId: adv-shadow-archive-evidence
     AlternativeLocationId: 
     Identity: Sun Reader
-    StaysAfterStepId: dawnspire-sanctuary-local-sundial
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 1843350059664983225}
     Trigger: {fileID: 1274346230240557536}
@@ -40582,7 +40582,7 @@ Transform:
   m_GameObject: {fileID: 1202686571321874359}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.62, y: 0.38, z: 0}
+  m_LocalPosition: {x: -0.62, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -44216,6 +44216,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &1334087908296109757
 GameObject:
   m_ObjectHideFlags: 0
@@ -63908,6 +63909,7 @@ MonoBehaviour:
     Degrees: 2
     Period: 5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2079054086278926836
 GameObject:
   m_ObjectHideFlags: 0
@@ -88222,6 +88224,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 11
     Phase: 0
+  _wingFrames: []
 --- !u!1 &3026639959317661131
 GameObject:
   m_ObjectHideFlags: 0
@@ -135251,6 +135254,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &4268088129581997462
 GameObject:
   m_ObjectHideFlags: 0
@@ -166375,7 +166379,7 @@ Transform:
   m_GameObject: {fileID: 4958042611554081336}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.03, y: 0.38, z: 0}
+  m_LocalPosition: {x: 1.03, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -191471,7 +191475,7 @@ Transform:
   m_GameObject: {fileID: 5489909971648676823}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.36, z: 0}
+  m_LocalPosition: {x: 0, y: -0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -207454,6 +207458,7 @@ MonoBehaviour:
     Degrees: 2
     Period: 7
     Phase: 0
+  _wingFrames: []
 --- !u!1 &6071344472329218140
 GameObject:
   m_ObjectHideFlags: 0
@@ -300406,7 +300411,7 @@ Transform:
   m_GameObject: {fileID: 8305233797154465678}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.65, y: 0.36, z: 0}
+  m_LocalPosition: {x: 1.65, y: -0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

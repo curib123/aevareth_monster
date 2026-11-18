@@ -3817,6 +3817,7 @@ MonoBehaviour:
     Degrees: 2
     Period: 4.6
     Phase: 0
+  _wingFrames: []
 --- !u!1 &131950590923849441
 GameObject:
   m_ObjectHideFlags: 0
@@ -33797,6 +33798,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &1105066372606827954
 GameObject:
   m_ObjectHideFlags: 0
@@ -60094,6 +60096,7 @@ MonoBehaviour:
     Degrees: 3
     Period: 5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &1727707897552823301
 GameObject:
   m_ObjectHideFlags: 0
@@ -188488,6 +188491,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 4
     Phase: 0
+  _wingFrames: []
 --- !u!1 &5532973228461247528
 GameObject:
   m_ObjectHideFlags: 0
@@ -226380,7 +226384,7 @@ MonoBehaviour:
     LocationId: adv-apothecary-case-evidence
     AlternativeLocationId: 
     Identity: Fern, Clinic Neighbor
-    StaysAfterStepId: venomfen-marsh-local-clinic-tap
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 120505373063727610}
     Trigger: {fileID: 5340138112398462527}
@@ -226404,7 +226408,7 @@ MonoBehaviour:
     LocationId: adv-medicine-caravan-evidence
     AlternativeLocationId: 
     Identity: Reed Ferrier
-    StaysAfterStepId: venomfen-marsh-local-medicine-landing
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 2033569949706025368}
     Trigger: {fileID: 1462148098272474846}
@@ -282808,6 +282812,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &7849031608454850595
 GameObject:
   m_ObjectHideFlags: 0

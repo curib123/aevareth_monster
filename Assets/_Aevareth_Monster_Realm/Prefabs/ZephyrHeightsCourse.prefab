@@ -15356,6 +15356,7 @@ MonoBehaviour:
     Degrees: 5
     Period: 4.8
     Phase: 0
+  _wingFrames: []
 --- !u!1 &693763869375828062
 GameObject:
   m_ObjectHideFlags: 0
@@ -18880,7 +18881,7 @@ MonoBehaviour:
     LocationId: adv-courier-testimony-evidence
     AlternativeLocationId: 
     Identity: Sky Courier
-    StaysAfterStepId: zephyr-heights-local-windsock
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 9041576780053266841}
     Trigger: {fileID: 5378094076510589677}
@@ -83675,6 +83676,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2762151420762909373
 GameObject:
   m_ObjectHideFlags: 0
@@ -167980,6 +167982,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &5348127124735125243
 GameObject:
   m_ObjectHideFlags: 0
@@ -227294,6 +227297,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 10
     Phase: 0
+  _wingFrames: []
 --- !u!1 &7010147364501698949
 GameObject:
   m_ObjectHideFlags: 0

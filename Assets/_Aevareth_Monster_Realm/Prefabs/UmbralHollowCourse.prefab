@@ -38091,6 +38091,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &776296092721234457
 GameObject:
   m_ObjectHideFlags: 0
@@ -45294,6 +45295,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &1088783647013399967
 GameObject:
   m_ObjectHideFlags: 0
@@ -90001,6 +90003,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 9
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2070158638235847852
 GameObject:
   m_ObjectHideFlags: 0
@@ -90028,7 +90031,7 @@ Transform:
   m_GameObject: {fileID: 2070158638235847852}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.36, z: 0}
+  m_LocalPosition: {x: 0, y: -0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -146592,7 +146595,7 @@ Transform:
   m_GameObject: {fileID: 3556347280925718050}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.62, y: 0.38, z: 0}
+  m_LocalPosition: {x: -0.62, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -185072,7 +185075,7 @@ MonoBehaviour:
     LocationId: adv-watchkeepers-name-evidence
     AlternativeLocationId: 
     Identity: Doorstep Watcher
-    StaysAfterStepId: umbral-hollow-local-watch-lamp
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 4958829786001944276}
     Trigger: {fileID: 3913037379281809081}
@@ -185120,7 +185123,7 @@ MonoBehaviour:
     LocationId: adv-lost-choir-evidence
     AlternativeLocationId: 
     Identity: Choir Listener
-    StaysAfterStepId: umbral-hollow-local-choir-bell
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 6167670480459881084}
     Trigger: {fileID: 1206750423119269069}
@@ -185144,7 +185147,7 @@ MonoBehaviour:
     LocationId: adv-buried-refuge-evidence
     AlternativeLocationId: 
     Identity: Refuge Caretaker
-    StaysAfterStepId: umbral-hollow-local-refuge-door
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 9137525479032269200}
     Trigger: {fileID: 107877656152468898}
@@ -211630,6 +211633,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &6035391356947675133
 GameObject:
   m_ObjectHideFlags: 0
@@ -260603,6 +260607,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 11
     Phase: 0
+  _wingFrames: []
 --- !u!1 &7351379899288607338
 GameObject:
   m_ObjectHideFlags: 0

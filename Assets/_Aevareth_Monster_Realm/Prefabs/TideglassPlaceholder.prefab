@@ -49994,6 +49994,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2076753593651768976
 GameObject:
   m_ObjectHideFlags: 0
@@ -70481,7 +70482,7 @@ MonoBehaviour:
     LocationId: adv-diver-salvage-evidence
     AlternativeLocationId: 
     Identity: Harbor Diver
-    StaysAfterStepId: tideglass-coast-local-dive-bell
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 7333100293552836566}
     Trigger: {fileID: 2100479496359763766}
@@ -93315,6 +93316,7 @@ MonoBehaviour:
     Degrees: 14
     Period: 6.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &3611433797407703879
 GameObject:
   m_ObjectHideFlags: 0
@@ -247857,6 +247859,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &9033398230152068394
 GameObject:
   m_ObjectHideFlags: 0

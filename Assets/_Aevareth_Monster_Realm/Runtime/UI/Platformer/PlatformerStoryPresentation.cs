@@ -44,8 +44,16 @@ namespace Aevareth.UI
         internal bool IsResidentOnScreen(string identity, Camera camera)
         {
             if (!IsResidentVisible(identity) || camera == null) return false;
-            var point = camera.WorldToViewportPoint(_actors[_nearest[identity]].Visual.transform.position);
-            return point.z > 0f && point.x > -.15f && point.x < 1.15f && point.y > -.15f && point.y < 1.15f;
+            var parts = Artwork(_actors[_nearest[identity]].Visual);
+            foreach (var body in parts.Sprites)
+            {
+                if (!body.enabled || !body.gameObject.activeInHierarchy || body.sprite == null || body.color.a <= .01f) continue;
+                Bounds bounds = body.bounds;
+                var lower = camera.WorldToViewportPoint(bounds.min);
+                var upper = camera.WorldToViewportPoint(bounds.max);
+                if (upper.z > 0f && lower.x < 1f && upper.x > 0f && lower.y < 1f && upper.y > 0f) return true;
+            }
+            return false;
         }
 
         public void BindOwner(WorldMapScreen owner)
@@ -70,13 +78,7 @@ namespace Aevareth.UI
                     string.Equals(actor.AlternativeLocationId, locationId, StringComparison.Ordinal);
                 if (!match) continue;
                 bool any = false;
-                if (!_renderers.TryGetValue(actor.Visual, out var parts))
-                {
-                    parts = (actor.Visual.GetComponentsInChildren<SpriteRenderer>(true),
-                        Array.FindAll(actor.Visual.GetComponentsInChildren<Renderer>(true),
-                            r => !(r is SpriteRenderer) && r.name.StartsWith("Location Label", StringComparison.Ordinal)));
-                    _renderers.Add(actor.Visual, parts);
-                }
+                var parts = Artwork(actor.Visual);
                 foreach (var renderer in parts.Sprites)
                 {
                     if (renderer.sprite == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
@@ -93,6 +95,16 @@ namespace Aevareth.UI
                 return true;
             }
             return false;
+        }
+
+        private (SpriteRenderer[] Sprites, Renderer[] Labels) Artwork(GameObject visual)
+        {
+            if (_renderers.TryGetValue(visual,out var parts)) return parts;
+            parts = (visual.GetComponentsInChildren<SpriteRenderer>(true),
+                Array.FindAll(visual.GetComponentsInChildren<Renderer>(true),
+                    r => !(r is SpriteRenderer) && r.name.StartsWith("Location Label",StringComparison.Ordinal)));
+            _renderers.Add(visual,parts);
+            return parts;
         }
 
         private void OnEnable()

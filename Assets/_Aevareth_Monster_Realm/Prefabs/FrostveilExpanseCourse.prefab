@@ -20833,6 +20833,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 11
     Phase: 0
+  _wingFrames: []
 --- !u!1 &828313701715083649
 GameObject:
   m_ObjectHideFlags: 0
@@ -76136,6 +76137,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 7
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2259164533126203392
 GameObject:
   m_ObjectHideFlags: 0
@@ -242837,7 +242839,7 @@ MonoBehaviour:
     LocationId: adv-food-route-evidence
     AlternativeLocationId: 
     Identity: Shelter Cook
-    StaysAfterStepId: frostveil-expanse-local-supply-sled
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 8882610870714272761}
     Trigger: {fileID: 7352770960242798625}
@@ -268196,6 +268198,7 @@ MonoBehaviour:
     Degrees: 3
     Period: 4.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &8066958526034097826
 GameObject:
   m_ObjectHideFlags: 0
@@ -305787,6 +305790,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &8882203106285936591
 GameObject:
   m_ObjectHideFlags: 0

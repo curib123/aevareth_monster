@@ -78846,7 +78846,7 @@ MonoBehaviour:
     LocationId: adv-power-theft-evidence
     AlternativeLocationId: 
     Identity: Station Attendant
-    StaysAfterStepId: stormforge-reach-local-station-lamp
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 1425899190868720452}
     Trigger: {fileID: 5863397464612329997}
@@ -171475,6 +171475,7 @@ MonoBehaviour:
     Degrees: 1.8
     Period: 6
     Phase: 0
+  _wingFrames: []
 --- !u!1 &5576697601270330770
 GameObject:
   m_ObjectHideFlags: 0
@@ -193119,6 +193120,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &6259073451699587585
 GameObject:
   m_ObjectHideFlags: 0
@@ -196832,6 +196834,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 2.9
     Phase: 0
+  _wingFrames: []
 --- !u!1 &6373423405593284298
 GameObject:
   m_ObjectHideFlags: 0
@@ -278873,6 +278876,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 3
     Phase: 0.58000004
+  _wingFrames: []
 --- !u!1 &8323446070027616055
 GameObject:
   m_ObjectHideFlags: 0

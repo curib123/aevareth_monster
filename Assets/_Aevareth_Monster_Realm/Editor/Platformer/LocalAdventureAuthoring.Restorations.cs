@@ -42,6 +42,70 @@ namespace Aevareth.Editor
             Debug.Log("LOCAL_CRISIS_STAGES_AUTHORED 10 worlds");
         }
 
+        [MenuItem("Tools/Aevareth/Story/Relocate Residents At Repaired Worksites")]
+        public static void RelocateRestoredResidents()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Run this explicit tool in an isolated batch Editor.");
+            foreach (var world in FallingStarStory.Worlds)
+                ApplyCourse(world,null,null,(course,chapter,damaged,restored) => ReleaseRelocatedGivers(course,chapter));
+            Debug.Log("RESTORED_RESIDENTS_RELOCATED 10 courses");
+        }
+
+        private static void ReleaseRelocatedGivers(PlatformerAdventureView course, StoryWorld world)
+        {
+            var presentation = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>());
+            var actors = presentation.FindProperty("_actors");
+            var root = course.transform.Find("Local restorations");
+            foreach (var job in LocalAdventure.Jobs(world.Index))
+            {
+                var motion = new SerializedObject(root.Find(job.Key).GetComponent<Motion>());
+                var tracks = motion.FindProperty("_tracks");
+                for (int i=0; i<tracks.arraySize; i++)
+                {
+                    if (tracks.GetArrayElementAtIndex(i).FindPropertyRelative("Resident").stringValue != job.Speaker) continue;
+                    // The same resident now works at the repaired site. Other speaking roles keep their own conditions.
+                    Actor(actors,job.GiverNode).FindPropertyRelative("StaysAfterStepId").stringValue = string.Empty;
+                    break;
+                }
+            }
+            presentation.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        [MenuItem("Tools/Aevareth/Story/Align Reopened Doorsteps")]
+        public static void AlignReopenedDoorsteps()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Run this explicit tool in an isolated batch Editor.");
+            foreach (var world in FallingStarStory.Worlds.Where(w => w.Index == 6 || w.Index == 7))
+                ApplyCourse(world,null,null,(course,chapter,damaged,restored) =>
+                {
+                    foreach (var job in LocalAdventure.Jobs(chapter.Index))
+                    {
+                        var repaired = course.transform.Find("Local restorations/"+job.Key+"/Restored");
+                        if (repaired.Find("Opened landing") != null) AlignDoorstep(repaired,job.Key);
+                    }
+                });
+            Debug.Log("REOPENED_DOORSTEPS_ALIGNED three landings");
+        }
+
+        private static void AlignDoorstep(Transform repaired,string job)
+        {
+            var landing = repaired.Find("Opened landing");
+            var slab = landing.GetComponent<BoxCollider2D>();
+            var at = landing.localPosition;
+            // The gate sits on an existing supported discovery or road. Its doorstep extends that same floor.
+            at.y = -slab.offset.y - slab.size.y * .5f;
+            landing.localPosition = at;
+            var visitor = repaired.Find(job == "sundial" ? "Reader visiting the alcove" :
+                job == "gate-latch" ? "Visitor through the open gate" : "Refuge caretaker");
+            var feet = visitor.localPosition;
+            feet.y = 0f;
+            visitor.localPosition = feet;
+        }
+
         [MenuItem("Tools/Aevareth/Story/Apply Verdant Spring Butterfly")]
         public static void ApplyVerdantSpringButterfly()
         {
@@ -170,6 +234,7 @@ namespace Aevareth.Editor
                 }
                 BindTracks(group, course, tracks);
             }
+            ReleaseRelocatedGivers(course,world);
             DressFinale(course, world, root, cast, art, restored);
             DressLocalCrisis(course,world,damaged,restored);
         }
@@ -223,6 +288,7 @@ namespace Aevareth.Editor
                     var kit = Root+"Art/Worlds/Platformer/"+world.Name+"/"+world.Id+"-kit.png";
                     var ledge = Draw(landing,"Doorstep",SpriteAt(kit,"Platform"),1.58f,null);
                     // Flatten this authored doorstep under the open doorway. Its painted top meets the one-way lip.
+                    AlignDoorstep(site.Find("Restored"),task.Key);
                     var paint = ledge.Find("Artwork").GetComponent<SpriteRenderer>();
                     var scale = paint.transform.localScale;
                     scale.y = .3f/paint.sprite.bounds.size.y;

@@ -244,6 +244,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 15
     Phase: 0
+  _wingFrames: []
 --- !u!1 &7307773638251603
 GameObject:
   m_ObjectHideFlags: 0
@@ -97375,6 +97376,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &2921141017041207577
 GameObject:
   m_ObjectHideFlags: 0
@@ -102388,6 +102390,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &3149110491472639700
 GameObject:
   m_ObjectHideFlags: 0
@@ -178807,6 +178810,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 5.6
     Phase: 0
+  _wingFrames: []
 --- !u!1 &4857027927476604203
 GameObject:
   m_ObjectHideFlags: 0
@@ -207204,6 +207208,7 @@ MonoBehaviour:
   _stage: {fileID: 271196042439248281}
   _course: {fileID: 2645441280629900366}
   _tracks: []
+  _wingFrames: []
 --- !u!1 &5389583523272347939
 GameObject:
   m_ObjectHideFlags: 0
@@ -292026,6 +292031,7 @@ MonoBehaviour:
     Degrees: 0
     Period: 8.5
     Phase: 0
+  _wingFrames: []
 --- !u!1 &7250202889412822705
 GameObject:
   m_ObjectHideFlags: 0
@@ -350462,7 +350468,7 @@ MonoBehaviour:
     LocationId: adv-companion-memory-evidence
     AlternativeLocationId: 
     Identity: Memory Keeper
-    StaysAfterStepId: astral-reverie-local-quiet-lamp
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 3178444032809049141}
     Trigger: {fileID: 4221841103097867888}
@@ -350510,7 +350516,7 @@ MonoBehaviour:
     LocationId: adv-dream-sequence-evidence
     AlternativeLocationId: 
     Identity: Observatory Mason
-    StaysAfterStepId: astral-reverie-local-sky-walk
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 106205060563970676}
     Trigger: {fileID: 3181722264556182356}
@@ -350582,7 +350588,7 @@ MonoBehaviour:
     LocationId: adv-assembly-seat-evidence
     AlternativeLocationId: 
     Identity: Aster, Memory Witness
-    StaysAfterStepId: astral-reverie-local-memory-alcove
+    StaysAfterStepId: 
     PracticeSign: {fileID: 0}
   - Visual: {fileID: 8317991057067722354}
     Trigger: {fileID: 631526791184988467}
