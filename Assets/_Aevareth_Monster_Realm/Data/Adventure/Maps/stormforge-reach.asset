@@ -5348,8 +5348,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -5386,8 +5385,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -5424,8 +5422,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5450,7 +5447,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5462,8 +5460,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5488,7 +5485,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5500,8 +5498,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5526,7 +5523,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5538,8 +5536,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5564,7 +5561,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5576,8 +5574,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5602,7 +5599,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5652,8 +5650,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5678,7 +5675,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5690,8 +5688,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5716,7 +5713,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

@@ -5004,8 +5004,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -5042,8 +5041,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -5080,8 +5078,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5106,7 +5103,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5118,8 +5116,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5144,7 +5141,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5156,8 +5154,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5182,7 +5179,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5194,8 +5192,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5220,7 +5217,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5232,8 +5230,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5258,7 +5255,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5308,8 +5306,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5334,7 +5331,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

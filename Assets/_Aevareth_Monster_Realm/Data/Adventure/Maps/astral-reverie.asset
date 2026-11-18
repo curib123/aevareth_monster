@@ -454,7 +454,7 @@ MonoBehaviour:
     Level: 98
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-5
+    - adventure-complete-astral-reverie-star-3
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3070,7 +3070,7 @@ MonoBehaviour:
     Level: 93
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-act-vow-provenance-mechanism
+    - adventure-complete-astral-reverie-star-5
     Strategy: 4
     DifficultyTier: 3
     CaptureResistance: 1
@@ -6397,8 +6397,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -6435,8 +6434,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -6473,8 +6471,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6499,7 +6496,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6511,8 +6509,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6537,7 +6534,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6549,8 +6547,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6575,7 +6572,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6587,8 +6585,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6613,7 +6610,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6625,8 +6623,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6651,7 +6648,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6701,8 +6699,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6727,7 +6724,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6739,8 +6737,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6765,7 +6762,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6777,8 +6775,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6803,7 +6800,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6815,8 +6813,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6841,7 +6838,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-astral-reverie-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

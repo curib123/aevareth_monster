@@ -448,7 +448,7 @@ MonoBehaviour:
     Level: 71
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-5
+    - adventure-complete-dawnspire-sanctuary-star-3
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -5709,8 +5709,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -5747,8 +5746,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -5785,8 +5783,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5811,7 +5808,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5823,8 +5821,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5849,7 +5846,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5861,8 +5859,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5887,7 +5884,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5899,8 +5897,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5925,7 +5922,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5937,8 +5935,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5963,7 +5960,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6013,8 +6011,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6039,7 +6036,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6051,8 +6049,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6077,7 +6074,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6089,8 +6087,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6115,7 +6112,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

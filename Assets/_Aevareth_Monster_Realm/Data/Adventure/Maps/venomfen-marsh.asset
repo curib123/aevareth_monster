@@ -451,7 +451,7 @@ MonoBehaviour:
     Level: 91
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-5
+    - adventure-complete-venomfen-marsh-star-3
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -6061,8 +6061,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -6099,8 +6098,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -6137,8 +6135,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6163,7 +6160,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6175,8 +6173,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6201,7 +6198,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6213,8 +6211,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6239,7 +6236,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6251,8 +6249,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6277,7 +6274,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6289,8 +6287,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6315,7 +6312,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6365,8 +6363,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6391,7 +6388,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6403,8 +6401,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6429,7 +6426,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6441,8 +6439,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6467,7 +6464,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6479,8 +6477,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6505,7 +6502,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-venomfen-marsh-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

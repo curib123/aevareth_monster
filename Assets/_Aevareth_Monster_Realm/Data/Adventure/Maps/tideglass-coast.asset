@@ -4342,8 +4342,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -4380,8 +4379,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -4418,8 +4416,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4444,7 +4441,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4456,8 +4454,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4482,7 +4479,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4494,8 +4492,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4520,7 +4517,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4532,8 +4530,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4558,7 +4555,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4570,8 +4568,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4596,7 +4593,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-tideglass-coast-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

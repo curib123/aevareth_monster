@@ -5583,8 +5583,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -5621,8 +5620,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -5659,8 +5657,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5685,7 +5682,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5697,8 +5695,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5723,7 +5720,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5735,8 +5733,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5761,7 +5758,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5773,8 +5771,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5799,7 +5796,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5811,8 +5809,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5837,7 +5834,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5887,8 +5885,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5913,7 +5910,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5925,8 +5923,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5951,7 +5948,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-frostveil-expanse-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

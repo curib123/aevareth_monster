@@ -450,7 +450,7 @@ MonoBehaviour:
     Level: 81
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-5
+    - adventure-complete-umbral-hollow-star-3
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -5941,8 +5941,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -5979,8 +5978,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -6017,8 +6015,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6043,7 +6040,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6055,8 +6053,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6081,7 +6078,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6093,8 +6091,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6119,7 +6116,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6131,8 +6129,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6157,7 +6154,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6169,8 +6167,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6195,7 +6192,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6245,8 +6243,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6271,7 +6268,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6283,8 +6281,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6309,7 +6306,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6321,8 +6319,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -6347,7 +6344,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

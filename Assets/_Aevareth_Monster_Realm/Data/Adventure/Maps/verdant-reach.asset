@@ -4212,8 +4212,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -4250,8 +4249,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -4288,8 +4286,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4314,7 +4311,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4326,8 +4324,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4352,7 +4349,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4364,8 +4362,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4390,7 +4387,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4402,8 +4400,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4428,7 +4425,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4440,8 +4438,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -4466,7 +4463,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-verdant-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

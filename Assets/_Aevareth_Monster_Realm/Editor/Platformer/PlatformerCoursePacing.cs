@@ -32,6 +32,105 @@ namespace Aevareth.Editor
         public static float DefaultWidth(int world) => 360f + 132f * world - 4f * world * world;
         public static float DefaultWalk(int world) => 180f + 20f * world;
 
+        [MenuItem("Tools/Aevareth/Platformer/Author First Clear Encounter Gates")]
+        public static void AuthorFirstClearEncounters()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with an isolated test session.");
+            foreach (var world in FallingStarStory.Worlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world.Id + ".asset");
+                foreach (var node in map.Nodes) SetFirstClearGate(world, node);
+                EditorUtility.SetDirty(map);
+                AssetDatabase.SaveAssetIfDirty(map);
+            }
+        }
+
+        internal static void SetFirstClearGate(StoryWorld world, MapNodeDefinition node)
+        {
+            const string prefix = "roaming-wild-";
+            if (node.Trigger == NodeTrigger.Wild && node.Id.StartsWith(prefix, StringComparison.Ordinal) &&
+                int.TryParse(node.Id.Substring(prefix.Length), out int number) && number != 8)
+            {
+                // Finite roadside wildlife should open as the chapter unfolds, even if a player leaves
+                // the unrelated optional ruins individual alone. The reserve and secret keep their own gates.
+                node.PrerequisiteNodeIds = Array.Empty<string>();
+                node.AdventureRequiredFlags = number <= 2 ? Array.Empty<string>() :
+                    new[] { AdventureFlags.Done(world.Beats[number <= 5 ? 0 : 1].Id) };
+            }
+            if (world.Index >= 6 && node.Id == "sentinel")
+                node.AdventureRequiredFlags = new[] { AdventureFlags.Done(world.Beats[2].Id) };
+            if (world.Id == "astral-reverie" && node.Id == "adv-astral-reverie-act-vow-provenance-trial-a")
+                node.AdventureRequiredFlags = new[] { AdventureFlags.Done(world.Beats[4].Id) };
+        }
+
+        [MenuItem("Tools/Aevareth/Platformer/Place First Clear Road Habitats")]
+        public static void AuthorRoadHabitats()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with an isolated test session.");
+            foreach (var world in FallingStarStory.Worlds.Where(w => w.Index >= 5))
+            {
+                string path = Root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[world.Index];
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var view = root.GetComponent<PlatformerAdventureView>();
+                    bool moved = PlaceHabitat(view, world, "wild-meadow", 16f * view.StoryWalkBudget / 180f);
+                    if (world.Id == "astral-reverie")
+                    {
+                        moved |= PlaceHabitat(view, world, "wild-canopy", 102.5f * view.StoryWalkBudget / 180f);
+                        moved |= PlaceHabitat(view, world, "wild-ruins", 72.5f * view.StoryWalkBudget / 180f);
+                    }
+                    if (moved && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                        throw new InvalidOperationException("Could not save roadside habitat in " + world.Name);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+        }
+
+        private static bool PlaceHabitat(PlatformerAdventureView view, StoryWorld world, string id, float fromArrival)
+        {
+            var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+            var point = points.Single(p => p.Matches(world.Id, id));
+            var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+            float preferred = points.Single(p => p.Matches(world.Id, "arrival")).GuidePosition.x + fromArrival;
+            var surfaces = view.GetComponentsInChildren<BoxCollider2D>(true).Where(c => c.enabled && !c.isTrigger &&
+                !c.usedByEffector && c.GetComponentInParent<PlatformerMotor>() == null).Select(c => (
+                    left: c.transform.TransformPoint(c.offset - Vector2.right * c.size.x * .5f).x,
+                    right: c.transform.TransformPoint(c.offset + Vector2.right * c.size.x * .5f).x,
+                    top: c.transform.TransformPoint(c.offset + Vector2.up * c.size.y * .5f).y))
+                .Where(floor => Mathf.Abs(floor.top - checkpoint.position.y) < .12f).ToArray();
+            float offset = checkpoint.position.x - point.GuidePosition.x;
+            var candidates = Enumerable.Range(-64, 129).Select(n => preferred + n * .125f)
+                .Where(x => points.All(other => other == point || Mathf.Abs(other.GuidePosition.x - x) >= Spacing - .025f) &&
+                    surfaces.Any(floor => Mathf.Min(floor.left, floor.right) + .6f < x + offset &&
+                        Mathf.Max(floor.left, floor.right) - .6f > x + offset))
+                .OrderBy(x => Mathf.Abs(x - preferred)).ToArray();
+            if (candidates.Length == 0) throw new InvalidOperationException("No clear ground for " + world.Id + "/" + id + " near " + preferred);
+            float shift = candidates[0] - point.GuidePosition.x;
+            if (Mathf.Abs(shift) < .01f) return false;
+            var transforms = new HashSet<Transform> { point.transform, checkpoint };
+            var actors = new SerializedObject(view.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+            var actor = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
+                .Single(entry => entry.FindPropertyRelative("LocationId").stringValue == id);
+            transforms.Add(((GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue).transform);
+            transforms.Add(((Collider2D)actor.FindPropertyRelative("Trigger").objectReferenceValue).transform);
+            foreach (var art in view.GetComponentsInChildren<Transform>(true))
+                if (art.name == "Terrain Detail - " + id || art.name == "Landmark - " + id || art.name == "Blight At Landmark - " + id)
+                    transforms.Add(art);
+            foreach (var item in transforms)
+            {
+                if (transforms.Any(parent => item != parent && item.IsChildOf(parent))) continue;
+                item.position += Vector3.right * shift;
+                Record(item);
+            }
+            Debug.Log($"FIRST_CLEAR_HABITAT {world.Id}/{id} at x={point.GuidePosition.x:F2}");
+            return true;
+        }
+
         [MenuItem("Tools/Aevareth/Platformer/Register Verdant Scene Checkpoints")]
         public static void AuthorVerdantCheckpointRegistry()
         {
@@ -196,11 +295,20 @@ namespace Aevareth.Editor
                 Near(stops[jobs[i].GiverNode], x);
                 Near(stops[jobs[i].SiteNode], i == 0 ? Offset(27) : x + 8f);
             }
-            var habitats = map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary && !stops[n.Id].Placed)
+            var habitats = map.Nodes.Where(n => n.IsFiniteWild && string.IsNullOrEmpty(n.RequiredStoryFlag) && !stops[n.Id].Placed)
                 .OrderBy(n => n.Id == "roaming-wild-1" ? 0 : n.Id.StartsWith("roaming-wild-", StringComparison.Ordinal) ? 1 : 2)
                 .Take(3 + world.Index).ToArray();
             for (int i = 0; i < habitats.Length; i++) Near(stops[habitats[i].Id], Offset(Mathf.Lerp(19, 123, (i + .5f) / habitats.Length)));
-            var trainers = map.Nodes.Where(n => n.Trigger == NodeTrigger.Trainer && !stops[n.Id].Placed)
+            var chapterFlags = new HashSet<string>(world.Beats.Select(b => AdventureFlags.Done(b.Id)));
+            var catalog = RealmAdventureCatalog.Load();
+            bool IsActiveTrainer(MapNodeDefinition node)
+            {
+                var activity = !string.IsNullOrWhiteSpace(node.AdventureId)
+                    ? catalog.FindActivity(node.AdventureId) : catalog.FindAt(world.Id, node.Id);
+                return activity == null || !catalog.IsRetired(activity) && activity.Kind == AdventureKind.Challenge;
+            }
+            var trainers = map.Nodes.Where(n => n.Trigger == NodeTrigger.Trainer && !stops[n.Id].Placed &&
+                    n.AdventureRequiredFlags.All(chapterFlags.Contains) && IsActiveTrainer(n))
                 .OrderBy(n => n.Id == "sparring" ? 0 : 1).Take(1 + world.Index / 3).ToArray();
             for (int i = 0; i < trainers.Length; i++) Near(stops[trainers[i].Id], Offset(78 + 15 * i));
             foreach (var s in unique.OrderByDescending(s => s.Raised))

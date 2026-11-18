@@ -248,6 +248,7 @@ namespace Aevareth.Editor
                     node.PrerequisiteNodeIds = Array.Empty<string>();
                 }
                 OpenEarlierStoryGates(node, done(FallingStarStory.BeatsPerWorld));
+                PlatformerCoursePacing.SetFirstClearGate(world, node);
             }
         }
 

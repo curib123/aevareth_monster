@@ -5235,8 +5235,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
@@ -5273,8 +5272,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
     AllowReplay: 0
@@ -5311,8 +5309,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5337,7 +5334,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5349,8 +5347,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5375,7 +5372,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5387,8 +5385,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5413,7 +5410,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5425,8 +5423,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5451,7 +5448,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5463,8 +5461,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5489,7 +5486,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5539,8 +5537,7 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
@@ -5565,7 +5562,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-zephyr-heights-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
