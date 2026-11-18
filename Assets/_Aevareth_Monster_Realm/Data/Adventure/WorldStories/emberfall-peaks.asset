@@ -2287,7 +2287,7 @@ MonoBehaviour:
       - adventure-choice-emberfall-peaks-star-1-continue
       Correct: 1
     RewardCoins: 50
-    RewardExperience: 200
+    RewardExperience: 9593
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2313,7 +2313,7 @@ MonoBehaviour:
       - adventure-choice-emberfall-peaks-star-2-continue
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 240
+    RewardExperience: 12950
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2363,7 +2363,7 @@ MonoBehaviour:
       - adventure-choice-emberfall-peaks-star-4-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 220
+    RewardExperience: 11031
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -2391,7 +2391,7 @@ MonoBehaviour:
       - adventure-choice-emberfall-peaks-star-5-continue
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 260
+    RewardExperience: 14389
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2425,8 +2425,8 @@ MonoBehaviour:
     Title: Kael's Warm Thanks
     Speaker: Kael, Hearth Keeper
     Prompt: '{player}! The flame is roaring again! It''s so warm and bright! The
-      whole mountain is cheering. Hear that crackle? Sora in Zephyr Heights says
-      the wind has stopped. Please help them next!'
+      whole mountain is cheering. Hear that crackle? Our chimney works, but look
+      at the still smoke above Zephyr Heights. Ask Sora where the wind went.'
     QuestId: emberfall-peaks-star
     Objective: Return to Kael by the hearth
     Kind: 5
@@ -2450,6 +2450,54 @@ MonoBehaviour:
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: emberfall-peaks-local-shelter-flue-offer
+    MapId: emberfall-peaks
+    NodeId: adv-shared-furnace-evidence
+    Title: Clear the shelter flue
+    Speaker: Shelter Cook
+    Prompt: Smoke keeps rolling into my kitchen. Will you clear the ash from the
+      roof vent?
+    QuestId: emberfall-peaks-local-shelter-flue
+    Objective: Speak to Shelter Cook
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-emberfall-peaks-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Clear the shelter flue.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: emberfall-peaks-local-shelter-flue
+    MapId: emberfall-peaks
+    NodeId: adv-shared-furnace-mechanism
+    Title: Clear the shelter flue
+    Speaker: Shelter Cook
+    Prompt: Clear the shelter flue?
+    QuestId: emberfall-peaks-local-shelter-flue
+    Objective: Clear the shelter flue
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-emberfall-peaks-local-shelter-flue
+    Choices:
+    - Id: restore
+      Caption: Clear the shelter flue
+      Response: There goes the smoke, straight up the chimney. Soup can go back on
+        the stove!
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 28
+    RewardExperience: 130
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: emberfall-peaks-promise
@@ -2494,6 +2542,8 @@ MonoBehaviour:
     - emberfall-peaks-main-4
     - emberfall-peaks-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-kiln-crew
     MapId: emberfall-peaks
@@ -2505,6 +2555,8 @@ MonoBehaviour:
     - emberfall-peaks-kiln-crew-mechanism
     - emberfall-peaks-kiln-crew-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-shared-furnace
     MapId: emberfall-peaks
@@ -2516,6 +2568,8 @@ MonoBehaviour:
     - emberfall-peaks-shared-furnace-mechanism
     - emberfall-peaks-shared-furnace-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-ash-relic
     MapId: emberfall-peaks
@@ -2527,6 +2581,8 @@ MonoBehaviour:
     - emberfall-peaks-ash-relic-mechanism
     - emberfall-peaks-ash-relic-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-legendary-investigation
     MapId: emberfall-peaks
@@ -2538,6 +2594,8 @@ MonoBehaviour:
     - emberfall-peaks-legendary-invitation
     - emberfall-peaks-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: emberfall-peaks-act-mine-breath
     MapId: emberfall-peaks
@@ -2560,6 +2618,8 @@ MonoBehaviour:
     - emberfall-peaks-act-mine-breath-extension-2
     - emberfall-peaks-act-mine-breath-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-act-nursery-cradle
     MapId: emberfall-peaks
@@ -2581,6 +2641,8 @@ MonoBehaviour:
     - emberfall-peaks-act-nursery-cradle-extension-2
     - emberfall-peaks-act-nursery-cradle-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-act-public-flue
     MapId: emberfall-peaks
@@ -2602,6 +2664,8 @@ MonoBehaviour:
     - emberfall-peaks-act-public-flue-extension-2
     - emberfall-peaks-act-public-flue-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: emberfall-peaks-star
     MapId: emberfall-peaks
@@ -2617,6 +2681,19 @@ MonoBehaviour:
     - emberfall-peaks-star-6
     - emberfall-peaks-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: emberfall-peaks-local-shelter-flue
+    MapId: emberfall-peaks
+    Title: Clear the shelter flue
+    Summary: Smoke keeps rolling into my kitchen. Will you clear the ash from the
+      roof vent?
+    ActivityIds:
+    - emberfall-peaks-local-shelter-flue
+    Optional: 1
+    OfferActivityId: emberfall-peaks-local-shelter-flue-offer
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: emberfall-peaks-champion

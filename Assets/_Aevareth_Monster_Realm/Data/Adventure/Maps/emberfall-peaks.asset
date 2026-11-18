@@ -26,6 +26,9 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: adf9936dac48c1748a7222a249c4a999, type: 3}
   MapSize: {x: 3733.3333, y: 5600}
   FieldSize: {x: 3733.3333, y: 5600}
+  CommonWildBaseHpCap: 25
+  CommonWildOffencePercent: 65
+  ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
   - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
@@ -48,6 +51,7 @@ MonoBehaviour:
     - exploration-cache-4
     - roaming-wild-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -85,6 +89,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - return-passage
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -124,6 +129,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     - adv-kiln-crew-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -161,7 +167,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - trail-wild-meadow-traveler-1
     - roaming-wild-2
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -200,6 +207,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -238,7 +246,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - adv-kiln-crew-resolution
     - adv-shared-furnace-evidence
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -280,6 +289,7 @@ MonoBehaviour:
     - adv-camp-sparring
     - adv-legendary-invitation
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -324,7 +334,8 @@ MonoBehaviour:
     - roaming-wild-7
     - roaming-wild-8
     - roaming-wild-9
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -365,6 +376,7 @@ MonoBehaviour:
     - adv-shared-furnace-resolution
     - adv-ash-relic-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -401,6 +413,7 @@ MonoBehaviour:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -446,6 +459,7 @@ MonoBehaviour:
     - trail-shrine-guardian-1
     - adv-ash-relic-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -491,6 +505,7 @@ MonoBehaviour:
     - adv-concord-tower-03-camp
     - adv-concord-tower-13-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -529,6 +544,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-emberfall-peaks-act-mine-breath-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -569,6 +585,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-conclusion
     - adv-emberfall-peaks-act-nursery-cradle-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -605,6 +622,7 @@ MonoBehaviour:
     - path-brook
     - wild-meadow
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -643,6 +661,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-conclusion
     - adv-emberfall-peaks-act-public-flue-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -679,6 +698,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -715,6 +735,7 @@ MonoBehaviour:
     - path-bridge
     - wild-canopy
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -752,6 +773,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -788,6 +810,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -824,6 +847,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -860,6 +884,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -896,6 +921,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -932,6 +958,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -968,6 +995,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1004,6 +1032,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1040,6 +1069,7 @@ MonoBehaviour:
     - wild-ruins
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1076,6 +1106,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-1
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1112,6 +1143,7 @@ MonoBehaviour:
     - path-rise
     - sentinel
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1148,6 +1180,7 @@ MonoBehaviour:
     - sentinel
     - trail-sentinel-shrine-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1184,6 +1217,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1220,6 +1254,7 @@ MonoBehaviour:
     - shrine
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1256,6 +1291,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1293,6 +1329,7 @@ MonoBehaviour:
     - wild-meadow
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1329,6 +1366,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1365,6 +1403,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1401,6 +1440,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     - traveler
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1437,6 +1477,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1473,6 +1514,7 @@ MonoBehaviour:
     - wild-canopy
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1509,6 +1551,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1545,6 +1588,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1581,6 +1625,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     - treasure-cache
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1618,6 +1663,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - adv-camp-sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1660,6 +1706,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1696,6 +1743,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-1
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1732,6 +1780,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1768,6 +1817,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     - sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1804,6 +1854,7 @@ MonoBehaviour:
     - traveler
     - trail-traveler-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1840,6 +1891,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     - trail-traveler-path-brook-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1876,6 +1928,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     - trail-traveler-path-brook-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1912,6 +1965,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     - path-brook
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1948,6 +2002,7 @@ MonoBehaviour:
     - sparring
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1984,6 +2039,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2020,6 +2076,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2056,6 +2113,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2091,6 +2149,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2126,6 +2185,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2163,6 +2223,7 @@ MonoBehaviour:
     - lorekeeper
     - sparring
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2198,6 +2259,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2234,6 +2296,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2271,6 +2334,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - adv-emberfall-peaks-act-mine-breath-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2308,6 +2372,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-witness
     - adv-emberfall-peaks-act-mine-breath-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2345,6 +2410,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-record
     - adv-emberfall-peaks-act-mine-breath-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2383,6 +2449,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-dispute
     - adv-emberfall-peaks-act-mine-breath-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2421,6 +2488,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-action
     - adv-emberfall-peaks-act-mine-breath-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2459,6 +2527,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-dispute
     - adv-emberfall-peaks-act-mine-breath-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2497,6 +2566,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-1
     - adv-emberfall-peaks-act-mine-breath-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2535,6 +2605,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-2
     - adv-emberfall-peaks-act-mine-breath-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2573,6 +2644,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-1
     - adv-emberfall-peaks-act-mine-breath-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2610,6 +2682,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-2
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2647,6 +2720,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-mechanism
     - adv-emberfall-peaks-act-mine-breath-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2684,6 +2758,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-a-camp
     - adv-emberfall-peaks-act-mine-breath-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 63
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2725,6 +2800,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-balance
     - adv-emberfall-peaks-act-mine-breath-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2762,6 +2838,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-trial-b-camp
     - adv-emberfall-peaks-act-mine-breath-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 63
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2805,6 +2882,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-emberfall-peaks-act-nursery-cradle-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2842,6 +2920,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-witness
     - adv-emberfall-peaks-act-nursery-cradle-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2879,6 +2958,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-record
     - adv-emberfall-peaks-act-nursery-cradle-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2917,6 +2997,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-dispute
     - adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2955,6 +3036,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-action
     - adv-emberfall-peaks-act-nursery-cradle-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2993,6 +3075,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-dispute
     - adv-emberfall-peaks-act-nursery-cradle-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3031,6 +3114,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-extension-1
     - adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3069,6 +3153,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-extension-2
     - adv-emberfall-peaks-act-nursery-cradle-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3107,6 +3192,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-extension-1
     - adv-emberfall-peaks-act-nursery-cradle-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3144,6 +3230,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-extension-2
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3181,6 +3268,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-mechanism
     - adv-emberfall-peaks-act-nursery-cradle-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3218,6 +3306,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-a-camp
     - adv-emberfall-peaks-act-nursery-cradle-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 73
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3261,6 +3350,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-balance
     - adv-emberfall-peaks-act-nursery-cradle-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3298,6 +3388,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-trial-b-camp
     - adv-emberfall-peaks-act-nursery-cradle-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 73
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3341,6 +3432,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - adv-emberfall-peaks-act-public-flue-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3378,6 +3470,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-witness
     - adv-emberfall-peaks-act-public-flue-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3415,6 +3508,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-record
     - adv-emberfall-peaks-act-public-flue-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3453,6 +3547,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-dispute
     - adv-emberfall-peaks-act-public-flue-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3491,6 +3586,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-action
     - adv-emberfall-peaks-act-public-flue-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3529,6 +3625,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-dispute
     - adv-emberfall-peaks-act-public-flue-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3567,6 +3664,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-extension-1
     - adv-emberfall-peaks-act-public-flue-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3605,6 +3703,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-extension-2
     - adv-emberfall-peaks-act-public-flue-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3642,6 +3741,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-extension-1
     - adv-emberfall-peaks-act-public-flue-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3679,6 +3779,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-extension-2
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3716,6 +3817,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-mechanism
     - adv-emberfall-peaks-act-public-flue-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3753,6 +3855,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-a-camp
     - adv-emberfall-peaks-act-public-flue-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 83
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3796,6 +3899,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-balance
     - adv-emberfall-peaks-act-public-flue-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3833,6 +3937,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-public-flue-trial-b-camp
     - adv-emberfall-peaks-act-public-flue-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 83
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3876,6 +3981,7 @@ MonoBehaviour:
     - path-brook
     - adv-kiln-crew-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3912,6 +4018,7 @@ MonoBehaviour:
     - adv-kiln-crew-evidence
     - adv-kiln-crew-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3949,6 +4056,7 @@ MonoBehaviour:
     - adv-kiln-crew-mechanism
     - wild-canopy
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3975,7 +4083,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-shared-furnace-evidence
-    Title: 'The Furnace with Two Doors: Evidence'
+    Title: Clear the shelter flue
     Position: {x: 0.2569583, y: 0.5767032}
     FieldPosition: {x: 0.2569583, y: 0.5767032}
     Trigger: 0
@@ -3986,6 +4094,7 @@ MonoBehaviour:
     - wild-canopy
     - adv-shared-furnace-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3997,21 +4106,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Shelter Cook
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-shared-furnace-evidence
-    AdventureRequiredFlags: []
+    AdventureId: emberfall-peaks-local-shelter-flue-offer
+    AdventureRequiredFlags:
+    - adventure-complete-emberfall-peaks-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-shared-furnace-mechanism
-    Title: 'The Furnace with Two Doors: Test the Evidence'
+    Title: Clear the shelter flue
     Position: {x: 0.31835404, y: 0.61414266}
     FieldPosition: {x: 0.31835404, y: 0.61414266}
     Trigger: 0
@@ -4022,6 +4132,7 @@ MonoBehaviour:
     - adv-shared-furnace-evidence
     - adv-shared-furnace-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4033,16 +4144,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Shelter Cook
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-shared-furnace-mechanism
+    AdventureId: emberfall-peaks-local-shelter-flue
     AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-shared-furnace-evidence
+    - local-job-active-emberfall-peaks-local-shelter-flue
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4059,6 +4170,7 @@ MonoBehaviour:
     - adv-shared-furnace-mechanism
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4096,6 +4208,7 @@ MonoBehaviour:
     - path-rise
     - adv-ash-relic-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4132,6 +4245,7 @@ MonoBehaviour:
     - adv-ash-relic-evidence
     - adv-ash-relic-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4169,6 +4283,7 @@ MonoBehaviour:
     - adv-ash-relic-mechanism
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4205,6 +4320,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4241,6 +4357,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4278,6 +4395,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4316,6 +4434,7 @@ MonoBehaviour:
     - guardian
     - adv-champion
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4352,6 +4471,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-champion-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4399,6 +4519,7 @@ MonoBehaviour:
     - guardian
     - adv-elite
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4435,6 +4556,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-elite-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4484,6 +4606,7 @@ MonoBehaviour:
     - guardian
     - adv-legendary
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4520,6 +4643,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-legendary-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4563,6 +4687,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-03
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4599,6 +4724,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-03-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4648,6 +4774,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-13
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4684,6 +4811,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-13-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4732,6 +4860,7 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds: []
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4769,6 +4898,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4805,6 +4935,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4841,6 +4972,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -4876,7 +5008,8 @@ MonoBehaviour:
     - arrival
     NeighborNodeIds:
     - arrival
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4895,7 +5028,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
-    Level: 8
+    Level: 22
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -4913,7 +5046,8 @@ MonoBehaviour:
     - wild-meadow
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4950,7 +5084,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4987,7 +5122,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5024,7 +5160,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5061,7 +5198,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5098,7 +5236,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5136,6 +5275,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 1
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5172,7 +5312,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 18
     UseCustomTreasureRewards: 0
     TreasureRewards: []
