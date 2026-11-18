@@ -1,0 +1,901 @@
+fileFormatVersion: 2
+guid: 854fccaf619b1c54a9cbb373576ca882
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3348193226502573704
+    second: wildlife-flight_0
+  - first:
+      213: -3922127771034747784
+    second: wildlife-flight_1
+  - first:
+      213: -7627851559686266635
+    second: wildlife-flight_2
+  - first:
+      213: -5414702012303618025
+    second: wildlife-flight_3
+  - first:
+      213: 5946514103094962573
+    second: wildlife-flight_4
+  - first:
+      213: -6779874368456184171
+    second: wildlife-flight_5
+  - first:
+      213: 5585744618712661060
+    second: wildlife-flight_6
+  - first:
+      213: -677265480732482491
+    second: wildlife-flight_7
+  - first:
+      213: 5644463450630415233
+    second: wildlife-flight_8
+  - first:
+      213: -496077095206312916
+    second: wildlife-flight_9
+  - first:
+      213: 2594856496123574968
+    second: wildlife-flight_10
+  - first:
+      213: 1840150241343701565
+    second: wildlife-flight_11
+  - first:
+      213: -760036393719301378
+    second: wildlife-flight_12
+  - first:
+      213: -5200798782664837324
+    second: wildlife-flight_13
+  - first:
+      213: 3740683491930364646
+    second: wildlife-flight_14
+  - first:
+      213: -8922525840264845970
+    second: wildlife-flight_15
+  - first:
+      213: 1025014748215818367
+    second: wildlife-flight_16
+  - first:
+      213: 5696647940901253409
+    second: wildlife-flight_17
+  - first:
+      213: -115625158209079466
+    second: wildlife-flight_18
+  - first:
+      213: -599319407672925189
+    second: wildlife-flight_19
+  - first:
+      213: 8565656754228059150
+    second: wildlife-flight_20
+  - first:
+      213: 5858866809135774876
+    second: wildlife-flight_21
+  - first:
+      213: 9145050932786722423
+    second: wildlife-flight_22
+  - first:
+      213: -8854666291211642896
+    second: wildlife-flight_23
+  - first:
+      213: -5594090353334897684
+    second: wildlife-flight_24
+  - first:
+      213: -5496908207194353441
+    second: wildlife-flight_25
+  - first:
+      213: -2835794931262932571
+    second: wildlife-flight_26
+  - first:
+      213: -4061250872287586199
+    second: wildlife-flight_27
+  - first:
+      213: 6792957575801880579
+    second: wildlife-flight_28
+  - first:
+      213: -8100651569078677191
+    second: wildlife-flight_29
+  - first:
+      213: 2656230573863312885
+    second: wildlife-flight_30
+  - first:
+      213: 202421600290044171
+    second: wildlife-flight_31
+  - first:
+      213: 3720610467918429434
+    second: wildlife-flight_32
+  - first:
+      213: -3360845559765555414
+    second: wildlife-flight_33
+  - first:
+      213: -3562554707232256169
+    second: wildlife-flight_34
+  - first:
+      213: 5365671551714706209
+    second: wildlife-flight_35
+  - first:
+      213: -7588175470847453967
+    second: wildlife-flight_36
+  - first:
+      213: -3123800131732107302
+    second: wildlife-flight_37
+  - first:
+      213: 513554469160264049
+    second: wildlife-flight_38
+  - first:
+      213: 4439461845416927919
+    second: wildlife-flight_39
+  - first:
+      213: 2668230683504505816
+    second: wildlife-flight_40
+  - first:
+      213: -8898769826515537463
+    second: wildlife-flight_41
+  - first:
+      213: 2803792264111765411
+    second: wildlife-flight_42
+  - first:
+      213: 2286262759093448690
+    second: wildlife-flight_43
+  - first:
+      213: 8700514691798202694
+    second: wildlife-flight_44
+  - first:
+      213: -4174280391820681837
+    second: wildlife-flight_45
+  - first:
+      213: 5649942160919830955
+    second: wildlife-flight_46
+  - first:
+      213: 5290173782347314353
+    second: wildlife-flight_47
+  - first:
+      213: -4453228243150670497
+    second: wildlife-flight_48
+  - first:
+      213: 1806353371663355466
+    second: wildlife-flight_49
+  - first:
+      213: 1668933939948580840
+    second: wildlife-flight_50
+  - first:
+      213: -6761100983606866202
+    second: wildlife-flight_51
+  - first:
+      213: 7688494405594629760
+    second: wildlife-flight_52
+  - first:
+      213: -80073243209682625
+    second: wildlife-flight_53
+  - first:
+      213: -5556209010355818227
+    second: wildlife-flight_54
+  - first:
+      213: -7900719686123714987
+    second: wildlife-flight_55
+  - first:
+      213: 47792908074575911
+    second: wildlife-flight_56
+  - first:
+      213: -992382786081416936
+    second: wildlife-flight_57
+  - first:
+      213: 1483428492708271114
+    second: wildlife-flight_58
+  - first:
+      213: 212422861995671567
+    second: wildlife-flight_59
+  - first:
+      213: -8588623888573067482
+    second: wildlife-flight_60
+  - first:
+      213: 5728157761350580329
+    second: wildlife-flight_61
+  - first:
+      213: -5814749752854612642
+    second: wildlife-flight_62
+  - first:
+      213: -2621776051575802760
+    second: wildlife-flight_63
+  - first:
+      213: -5390334418017771354
+    second: wildlife-flight_64
+  - first:
+      213: 3305960344785467515
+    second: wildlife-flight_65
+  - first:
+      213: -633738958363244561
+    second: wildlife-flight_66
+  - first:
+      213: -4429573352990585440
+    second: wildlife-flight_67
+  - first:
+      213: 3677129618064809508
+    second: wildlife-flight_68
+  - first:
+      213: 7611475391168301813
+    second: wildlife-flight_69
+  - first:
+      213: -7640929666587133785
+    second: wildlife-flight_70
+  - first:
+      213: 4118881737199643323
+    second: wildlife-flight_71
+  - first:
+      213: -7885228372980105715
+    second: wildlife-flight_72
+  - first:
+      213: -8129131641094142518
+    second: wildlife-flight_73
+  - first:
+      213: -216962262467166452
+    second: wildlife-flight_74
+  - first:
+      213: 6071896852390078883
+    second: wildlife-flight_75
+  - first:
+      213: -7052758697997723722
+    second: wildlife-flight_76
+  - first:
+      213: -1692491435008069093
+    second: wildlife-flight_77
+  - first:
+      213: -345471301310569328
+    second: wildlife-flight_78
+  - first:
+      213: 979362727627373394
+    second: wildlife-flight_79
+  - first:
+      213: 856603930008195461
+    second: wildlife-flight_80
+  - first:
+      213: -8007383184316394320
+    second: wildlife-flight_81
+  - first:
+      213: 7380883613358384202
+    second: wildlife-flight_82
+  - first:
+      213: -2313119685522889973
+    second: wildlife-flight_83
+  - first:
+      213: 4009251239423782108
+    second: wildlife-flight_84
+  - first:
+      213: -8150499569241001641
+    second: wildlife-flight_85
+  - first:
+      213: -2290813447021264189
+    second: wildlife-flight_86
+  - first:
+      213: 4970147364613769223
+    second: wildlife-flight_87
+  - first:
+      213: 7198385596402399977
+    second: wildlife-flight_88
+  - first:
+      213: -5675258176150211213
+    second: wildlife-flight_89
+  - first:
+      213: 2223706772561988980
+    second: wildlife-flight_90
+  - first:
+      213: -2790028670472227176
+    second: wildlife-flight_91
+  - first:
+      213: -2613381791337708324
+    second: wildlife-flight_92
+  - first:
+      213: 2985649599198786099
+    second: wildlife-flight_93
+  - first:
+      213: -7808483895279697804
+    second: wildlife-flight_94
+  - first:
+      213: -4652344206777461638
+    second: wildlife-flight_95
+  - first:
+      213: -8968710547552249850
+    second: wildlife-flight_96
+  - first:
+      213: 2918151972708985657
+    second: wildlife-flight_97
+  - first:
+      213: -5576878351910442109
+    second: wildlife-flight_98
+  - first:
+      213: 7350672662542248233
+    second: wildlife-flight_99
+  - first:
+      213: 6636071484746319317
+    second: wildlife-flight_100
+  - first:
+      213: -5799984479090005600
+    second: wildlife-flight_101
+  - first:
+      213: 2603221840886837174
+    second: wildlife-flight_102
+  - first:
+      213: -4383188021813733082
+    second: wildlife-flight_103
+  - first:
+      213: 3616753996067286582
+    second: wildlife-flight_104
+  - first:
+      213: -8607521097100599887
+    second: wildlife-flight_105
+  - first:
+      213: 2416373980500422140
+    second: wildlife-flight_106
+  - first:
+      213: 2971928763685051063
+    second: wildlife-flight_107
+  - first:
+      213: -4396210720315084202
+    second: wildlife-flight_108
+  - first:
+      213: 4421047525677331109
+    second: wildlife-flight_109
+  - first:
+      213: 2271971409087213972
+    second: wildlife-flight_110
+  - first:
+      213: 126009925544189908
+    second: wildlife-flight_111
+  - first:
+      213: -7293256606747062189
+    second: wildlife-flight_112
+  - first:
+      213: 4265308770525414916
+    second: wildlife-flight_113
+  - first:
+      213: -7336809726210872587
+    second: wildlife-flight_114
+  - first:
+      213: -4530458677863266815
+    second: wildlife-flight_115
+  - first:
+      213: -7555857536260027986
+    second: wildlife-flight_116
+  - first:
+      213: 5787588863892338106
+    second: wildlife-flight_117
+  - first:
+      213: 2720102107023281674
+    second: wildlife-flight_118
+  - first:
+      213: 4190023615116483360
+    second: wildlife-flight_119
+  - first:
+      213: -6451967034269248110
+    second: wildlife-flight_120
+  - first:
+      213: -2784394527294812083
+    second: wildlife-flight_121
+  - first:
+      213: 949964532951355947
+    second: wildlife-flight_122
+  - first:
+      213: -5027165389028159995
+    second: wildlife-flight_123
+  - first:
+      213: -6226149202288640204
+    second: wildlife-flight_124
+  - first:
+      213: -707774411909974888
+    second: wildlife-flight_125
+  - first:
+      213: 4803239389673364044
+    second: wildlife-flight_126
+  - first:
+      213: 3190832540538249206
+    second: wildlife-flight_127
+  - first:
+      213: 3055341459257592943
+    second: wildlife-flight_128
+  - first:
+      213: 8167895739936066503
+    second: wildlife-flight_129
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Swallow0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 940
+        width: 313
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25f24b5d2c2c76d41bfb6b28baf2c04a
+      internalID: -1320371186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swallow1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 940
+        width: 314
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ee86a7bd6ce93f46b9f924aafbe88fd
+      internalID: -150578024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swallow2
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 940
+        width: 313
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66df8e63f58abf7479587ac83f7cfbea
+      internalID: -1839618735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swallow3
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 940
+        width: 314
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aac1fa490046cd4a8521056ec6f712a
+      internalID: -1198095651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Butterfly0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 627
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6371df0fbd3e9bb41960bd3aa559ad4f
+      internalID: 294638634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Butterfly1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 627
+        width: 314
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c187e9c3a380d44adf8b0f9d5aea88
+      internalID: 2033645422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Butterfly2
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 627
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c99f720cf6668b7489333e313c559a81
+      internalID: -1360362000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Butterfly3
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 627
+        width: 314
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2530d3fe3c21e946a5686c353e68b46
+      internalID: -1704795098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gull0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 313
+        width: 313
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 720e0a9e82245ab47931b8e9b521444c
+      internalID: 295670011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gull1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 313
+        width: 314
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3027b47c88b1d804ebdc05f345e9e829
+      internalID: 2037926509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gull2
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 313
+        width: 313
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc879ac7ad5a0ac4ba83e7b1ce522cf9
+      internalID: 1560559290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gull3
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 313
+        width: 314
+        height: 314
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f71352d6a52d09c469d2453b4424427b
+      internalID: -324560541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragonfly0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac6a7360913a0d847ae22e8f5ca0d8a3
+      internalID: -1520317795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragonfly1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 0
+        width: 314
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4596c52c909840f42adb33a187518668
+      internalID: 216870839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragonfly2
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 0
+        width: 313
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe094328790871343ba0d2dfbf7e1e49
+      internalID: 524919888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dragonfly3
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 314
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a97f9bcb4951b147a6a152b739b1f11
+      internalID: -1264014090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9094753a195e2194bb11d98a16246595
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Butterfly0: 294638634
+      Butterfly1: 2033645422
+      Butterfly2: -1360362000
+      Butterfly3: -1704795098
+      Dragonfly0: -1520317795
+      Dragonfly1: 216870839
+      Dragonfly2: 524919888
+      Dragonfly3: -1264014090
+      Gull0: 295670011
+      Gull1: 2037926509
+      Gull2: 1560559290
+      Gull3: -324560541
+      Swallow0: -1320371186
+      Swallow1: -150578024
+      Swallow2: -1839618735
+      Swallow3: -1198095651
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
