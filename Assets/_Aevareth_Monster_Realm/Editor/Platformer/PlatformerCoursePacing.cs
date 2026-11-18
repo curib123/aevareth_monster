@@ -161,7 +161,36 @@ namespace Aevareth.Editor
             return changed;
         }
 
-        private static bool PlaceHabitat(PlatformerAdventureView view, StoryWorld world, string id, float fromArrival)
+        [MenuItem("Tools/Aevareth/Platformer/Place First Clear Roadside Crossings")]
+        public static void AuthorRoadsideCrossings()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use an isolated batch Editor.");
+            // Trade two already supported ground positions. The archived puzzle keeps its original checkpoint and artwork.
+            var crossings = new[]
+            {
+                (worldId: "tideglass-coast", archive: "adv-tideglass-coast-act-harbor-ledger-balance", wildlifeX: 49.42f, archiveX: 33.22f),
+                (worldId: "emberfall-peaks", archive: "adv-emberfall-peaks-act-mine-breath-dispute", wildlifeX: 77.32f, archiveX: 36.82f)
+            };
+            foreach (var crossing in crossings)
+            {
+                var world = FallingStarStory.Find(crossing.worldId);
+                string path = Root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[world.Index];
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var view = root.GetComponent<PlatformerAdventureView>();
+                    bool moved = PlaceHabitat(view, world, "roaming-wild-1", crossing.wildlifeX, crossing.archive);
+                    moved |= PlaceHabitat(view, world, crossing.archive, crossing.archiveX);
+                    if (moved && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                        throw new InvalidOperationException("Could not save the roadside crossing in " + world.Name);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+        }
+
+        private static bool PlaceHabitat(PlatformerAdventureView view, StoryWorld world, string id, float fromArrival, string exchangedNode = null)
         {
             var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
             var point = points.Single(p => p.Matches(world.Id, id));
@@ -175,7 +204,7 @@ namespace Aevareth.Editor
                 .Where(floor => Mathf.Abs(floor.top - checkpoint.position.y) < .12f).ToArray();
             float offset = checkpoint.position.x - point.GuidePosition.x;
             var candidates = Enumerable.Range(-64, 129).Select(n => preferred + n * .125f)
-                .Where(x => points.All(other => other == point || Mathf.Abs(other.GuidePosition.x - x) >= Spacing - .025f) &&
+                .Where(x => points.All(other => other == point || (exchangedNode != null && other.Matches(world.Id, exchangedNode)) || Mathf.Abs(other.GuidePosition.x - x) >= Spacing - .025f) &&
                     surfaces.Any(floor => Mathf.Min(floor.left, floor.right) + .6f < x + offset &&
                         Mathf.Max(floor.left, floor.right) - .6f > x + offset))
                 .OrderBy(x => Mathf.Abs(x - preferred)).ToArray();
