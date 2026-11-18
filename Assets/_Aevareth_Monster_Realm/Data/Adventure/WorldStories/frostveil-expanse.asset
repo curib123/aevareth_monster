@@ -3014,7 +3014,7 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards:
     - ItemId: prism-ice
-      Count: 2
+      Count: 3
     - ItemId: empower-elixir
       Count: 1
     - ItemId: weakening-flask

@@ -46,7 +46,7 @@ namespace Aevareth.Adventure
                 }).ToArray();
                 int coins = number switch { 1 => 30, 2 => 50, 3 => 50, 4 => 40, 5 => 60, 6 => 0, _ => 80 };
                 int experience = number switch { 1 => 120, 2 => 160, 4 => 140, 5 => 180, 7 => 260, _ => 0 };
-                // The four pre-Guardian discoveries fund levels 3–10, reaching 11 with the meadow's solo battle reward.
+                // The four pre-Guardian discoveries fund levels 3â€“10, reaching 11 with the meadow's solo battle reward.
                 experience = CampaignExperience(_index, number, experience > 0 ? experience + _index * 40 : 0);
                 var beat = new StoryBeat
                 {
@@ -56,7 +56,7 @@ namespace Aevareth.Adventure
                     Experience = experience,
                 };
                 if (number == 4) beat.Rewards = new[] { Item(ItemIds.VitalDraught, 1) };
-                if (number == BeatsPerWorld) beat.Rewards = new[] { Item("prism-" + Prisms[_index], 2), Item(ItemIds.EmpowerElixir, 1), Item(ItemIds.WeakeningFlask, 1) };
+                if (number == BeatsPerWorld) beat.Rewards = new[] { Item("prism-" + Prisms[_index], 2 + _index / 3), Item(ItemIds.EmpowerElixir, 1), Item(ItemIds.WeakeningFlask, 1) };
                 _beats.Add(beat);
                 return this;
             }

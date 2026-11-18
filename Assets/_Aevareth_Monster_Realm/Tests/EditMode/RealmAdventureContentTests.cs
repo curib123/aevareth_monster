@@ -132,7 +132,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var finale=_catalog.FindActivity(FallingStarStory.BeatId(map,FallingStarStory.BeatsPerWorld));
                 foreach(string id in new[]{ItemIds.EmpowerElixir,ItemIds.WeakeningFlask})Assert.That(finale.Rewards.Count(grant=>grant.ItemId==id&&grant.Count==1),Is.EqualTo(1),map);
-                Assert.That(finale.Rewards.Count(grant=>grant.ItemId.StartsWith("prism-",StringComparison.Ordinal)&&grant.Count==2),Is.EqualTo(1),map);
+                Assert.That(finale.Rewards.Count(grant=>grant.ItemId.StartsWith("prism-",StringComparison.Ordinal)&&grant.Count==2+FallingStarStory.Find(map).Index/3),Is.EqualTo(1),map);
             }
         }
 

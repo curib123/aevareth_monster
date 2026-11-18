@@ -71,12 +71,18 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(offer, Is.Not.Null, world.Id + " item " + item.Key);
                     if (offer.PriceCurrency == Currency.Coins) retailCoins += item.Value * offer.Price;
                 }
+                var regionalPrism = commerce.PrismFor(journey.Maps.Single(map => map.Id == world.Id).Element);
+                int regionalSupply = 3 + world.Index / 3;
+                Assert.That(supplies[regionalPrism.Id], Is.EqualTo(regionalSupply), world.Id + " native capture supply");
+                int expectedValue = regionalSupply * regionalPrism.Price + commerce.FindItem(ItemIds.VitalDraught).Price +
+                    commerce.FindItem(ItemIds.EmpowerElixir).Price + commerce.FindItem(ItemIds.WeakeningFlask).Price;
+                Assert.That(retailCoins, Is.EqualTo(expectedValue), world.Id + " full supply basket");
                 int remaining = Math.Max(0, MonsterGrowth.ExperienceToNextLevel(endXp) - MonsterGrowth.ExperienceIntoLevel(endXp));
                 int events = journey.Stops.Count(s => s.Map == world.Id && s.Event);
                 TestContext.WriteLine($"{world.Id} first-clear events {events}, coins {coins}, crystals {after.Crystals - before.Crystals}, " +
                     $"XP {gained} ({startXp} to {endXp}, levels {before.GetMonsterLevel(lead)} to {after.GetMonsterLevel(lead)}), " +
                     $"XP still needed for the next level {remaining}, supplies {string.Join(", ", supplies.Select(kv => kv.Key + " x" + kv.Value))}, " +
-                    $"coin-priced supply replacement cost {retailCoins}");
+                    $"coin-priced supply replacement cost {retailCoins}, wallet buys {coins / regionalPrism.Price} additional native prisms");
                 Assert.That(coins, Is.GreaterThan(lastCoins), world.Id + " first-clear wallet");
                 Assert.That(gained, Is.GreaterThan(lastExperience), world.Id + " first-clear solo XP");
                 Assert.That(supplies.Count, Is.Positive, world.Id + " supplies");

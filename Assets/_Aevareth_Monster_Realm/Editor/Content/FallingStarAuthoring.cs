@@ -88,9 +88,14 @@ namespace Aevareth.Editor
                 EditorUtility.SetDirty(map);
                 AssetDatabase.SaveAssetIfDirty(map);
             }
-            if (milestones.Any(m => m.activity.RewardExperience != m.experience))
+            string prismId = ItemIds.Prism(map.Element);
+            var celebration = story.Activities.Single(a => a.Id == world.Last.Id);
+            var savedPrisms = celebration.Rewards.Single(item => item.ItemId == prismId);
+            int supply = world.Last.Rewards.Single(item => item.ItemId == prismId).Count;
+            if (milestones.Any(m => m.activity.RewardExperience != m.experience) || savedPrisms.Count != supply)
             {
                 foreach (var milestone in milestones) milestone.activity.RewardExperience = milestone.experience;
+                savedPrisms.Count = supply;
                 EditorUtility.SetDirty(story);
                 AssetDatabase.SaveAssetIfDirty(story);
             }

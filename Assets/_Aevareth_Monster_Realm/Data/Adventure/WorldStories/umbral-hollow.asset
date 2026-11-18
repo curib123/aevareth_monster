@@ -3370,7 +3370,7 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards:
     - ItemId: prism-dark
-      Count: 2
+      Count: 4
     - ItemId: empower-elixir
       Count: 1
     - ItemId: weakening-flask
