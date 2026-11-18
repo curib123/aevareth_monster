@@ -14,7 +14,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.GetMethod("TryPurchaseMonster",new[]{typeof(CommerceCatalog),typeof(MonsterDefinition),typeof(string),typeof(MapDefinition[]),typeof(string),typeof(MonsterDefinition[])}),Is.Not.Null);
             Assert.That(session.GetMethod("TryUseInventoryItem",new[]{typeof(CommerceCatalog),typeof(string),typeof(string),typeof(string),typeof(MonsterDefinition[]),typeof(string)}),Is.Not.Null);
             Assert.That(session.GetMethod("TryUseBattleItem",new[]{typeof(BattleState),typeof(ItemDefinition),typeof(string)}),Is.Not.Null);
-            Assert.That(session.GetMethod("TryUseBattleItem",new[]{typeof(BattleState),typeof(ItemDefinition),typeof(int),typeof(string),typeof(int)}),Is.Not.Null);
+            var targetedUse = session.GetMethod("TryUseBattleItem",new[]{typeof(BattleState),typeof(ItemDefinition),typeof(int),typeof(string),typeof(int),typeof(bool)});
+            Assert.That(targetedUse,Is.Not.Null);
+            Assert.That(targetedUse.GetParameters()[5].DefaultValue,Is.EqualTo(false));
             Assert.That(session.GetMethod("TryResumeItemBattle",new[]{typeof(MapDefinition[]),typeof(MonsterDefinition[]),typeof(string)}),Is.Not.Null);
         }
         [Test] public void AuthoredAndDefaultItemDescriptionsExplainTheirActualEffects()

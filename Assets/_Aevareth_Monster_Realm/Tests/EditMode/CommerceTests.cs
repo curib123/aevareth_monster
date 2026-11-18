@@ -113,7 +113,13 @@ namespace Aevareth.Tests.EditMode
             string before=File.ReadAllText(_path);Assert.That(_session.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
         [Test] public void UnsupportedFutureSaveCannotBeOverwritten()
-        {Load(version:15);string before=File.ReadAllText(_path);Assert.That(_session.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(before));}
+        {
+            Load(version: int.MaxValue);
+            string before = File.ReadAllText(_path);
+            Assert.That(_session.Save(), Is.False);
+            Assert.That(_session.TryPurchaseItem(_catalog, ItemIds.VitalDraught, 1, "future-save"), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+        }
         [Test] public void PurchaseSaveFailureDoesNotDeductOrGrant()
         {
             File.Delete(_path);Directory.CreateDirectory(_path);
