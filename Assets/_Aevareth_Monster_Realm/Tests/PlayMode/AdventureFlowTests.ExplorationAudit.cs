@@ -342,7 +342,6 @@ namespace Aevareth.Tests.PlayMode
             var world = AppRoot.Instance.World;
             var map = screen.CurrentMap;
             var course = ActiveCampaignCourse();
-            var body = course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>();
             var cache = map.Nodes.Single(node => node.Id == "treasure-hollow");
             float cacheX = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(map.Id, cache.Id)).transform.position.x;
 
@@ -368,7 +367,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(Drawn(), Is.EqualTo(1));
 
             // Walking away and back pays nothing more and opens no second receipt.
-            yield return Teleport(body, 70f);
+            var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>().Single(p => p.Matches(map.Id, "arrival"));
+            Assert.That(arrival.RestoreCheckpoint(), Is.True);
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            yield return null;
             yield return ReachCourseLocation(cache);
             yield return new WaitForSecondsRealtime(.5f);
             Assert.That(world.Progress.Coins, Is.EqualTo(coins), "A second visit pays nothing.");

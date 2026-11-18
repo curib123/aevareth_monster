@@ -1805,7 +1805,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator ReachCourseLocation(MapNodeDefinition node)
         {
             var screen = CurrentMapScreen();
-            var course = SceneComponent<PlatformerAdventureView>();
+            var course = ActiveCampaignCourse();
             Assert.That(screen.IsPlatformerOpen, Is.True);
             Assert.That(course.SupportsLocation(screen.CurrentMap.Id, node.Id), Is.True,
                 "A live fixture needs an authored checkpoint: " + node.Id);
@@ -1815,14 +1815,21 @@ namespace Aevareth.Tests.PlayMode
             Vector2 offset = (Vector2)player.bounds.center - body.position;
             Vector2 target = (Vector2)point.GetComponent<Collider2D>().bounds.center - offset;
             body.linearVelocity = Vector2.zero;
-            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
-            body.position = target;
+            if (point.RequiresTap)
+                Assert.That(point.RestoreCheckpoint(), Is.True, "Missing saved landing for " + node.Id);
+            else
+            {
+                body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
+                body.position = target;
+            }
             Physics2D.SyncTransforms();
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
             if (point.RequiresTap)
             {
-                Assert.That(point.TryTap(), Is.True, "A discovery fixture must explicitly tap its authored interaction target.");
+                yield return WaitFor(() => screen.CanProcessPlatformerStory, "Discovery input must be available at " + node.Id);
+                Assert.That(point.TryTap(), Is.True, node.Id + " must accept a deliberate tap from its saved landing. Player=" +
+                    body.position + " target=" + point.GuidePosition + " reason=" + AppRoot.Instance.World.LastError);
                 yield return WaitFor(() => !screen.IsPlatformerDiscoveryPlaying,
                     "The authored discovery reaction must finish before its conversation is acknowledged.");
             }
