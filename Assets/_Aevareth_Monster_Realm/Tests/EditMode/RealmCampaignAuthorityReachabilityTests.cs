@@ -38,6 +38,18 @@ namespace Aevareth.Tests.EditMode
         public void TheJourneyVisitsEveryStepOfEveryWorldOnceAndInOrder()
         {
             var journey = GuidedCampaignWalk.Play("route-a", null);
+            foreach (var chapter in journey.Catalog.Chapters)
+                foreach (string id in chapter.MainActivityIds)
+                {
+                    var activity = journey.Catalog.FindActivity(id);
+                    var map = journey.Maps.Single(m => m.Id == chapter.MapId);
+                    var node = map.Nodes.Single(n => n.Id == activity.NodeId);
+                    if (activity.RewardCoins > 0)
+                        Assert.That(node.RewardCoins, Is.Zero, id + " already pays coins through its activity.");
+                    int expectedCoins = activity.RewardCoins > 0 ? activity.RewardCoins : node.RewardCoins;
+                    var stop = journey.Stops.Single(s => s.Event && s.Activity == id);
+                    Assert.That(stop.CoinsEarned, Is.EqualTo(expectedCoins), id + " first-clear wallet delta");
+                }
             var events = journey.Stops.Where(s => s.Event && s.Activity != null && s.Activity.Contains("-star-")).ToList();
             var expected = FallingStarStory.Worlds.SelectMany(world => world.Beats.Select(beat => beat.Id)).ToList();
             Assert.That(events.Select(s => s.Activity), Is.EqualTo(expected),

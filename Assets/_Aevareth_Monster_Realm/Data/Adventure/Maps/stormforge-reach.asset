@@ -292,7 +292,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2919,7 +2919,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 81
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3463,7 +3463,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 91
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

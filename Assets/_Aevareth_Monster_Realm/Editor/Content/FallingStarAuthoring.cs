@@ -168,6 +168,8 @@ namespace Aevareth.Editor
                 if (!nodes.TryGetValue(beat.NodeId, out var node)) throw new InvalidOperationException(world.Id + ": no node " + beat.NodeId);
                 node.AdventureId = beat.Id;
                 node.Title = beat.Title;
+                // A paid story beat owns its first-clear coins; the Guardian keeps its separate node reward.
+                if (beat.Coins > 0) node.RewardCoins = 0;
                 if (node.Id == "guardian")
                 {
                     // The Guardian keeps its original gates (the completed shrine and the shrine flag); the story's own gate sits beside them.

@@ -294,7 +294,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3126,7 +3126,7 @@ MonoBehaviour:
     - adv-astral-reverie-act-vow-provenance-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 126
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3862,7 +3862,7 @@ MonoBehaviour:
     - adv-astral-reverie-act-memory-refuge-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 136
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

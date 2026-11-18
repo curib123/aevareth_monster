@@ -547,7 +547,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2335,7 +2335,7 @@ MonoBehaviour:
     - adv-tideglass-coast-act-harbor-ledger-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 54
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2763,7 +2763,7 @@ MonoBehaviour:
     - adv-tideglass-coast-act-reef-air-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 64
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

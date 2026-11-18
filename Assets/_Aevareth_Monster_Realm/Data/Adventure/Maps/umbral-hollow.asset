@@ -294,7 +294,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3044,7 +3044,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 108
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3704,7 +3704,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 118
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

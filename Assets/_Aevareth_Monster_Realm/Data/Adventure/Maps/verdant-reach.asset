@@ -123,7 +123,7 @@ MonoBehaviour:
     - adv-concord-epilogue
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -163,7 +163,7 @@ MonoBehaviour:
     - roaming-wild-2
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 40
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -577,7 +577,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2333,7 +2333,7 @@ MonoBehaviour:
     - adv-verdant-reach-act-ranger-network-conclusion
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 45
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

@@ -292,7 +292,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3003,7 +3003,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 99
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3625,7 +3625,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 109
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

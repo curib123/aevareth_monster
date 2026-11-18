@@ -294,7 +294,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3083,7 +3083,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-clinic-samples-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 117
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3781,7 +3781,7 @@ MonoBehaviour:
     - adv-venomfen-marsh-act-research-drain-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 127
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

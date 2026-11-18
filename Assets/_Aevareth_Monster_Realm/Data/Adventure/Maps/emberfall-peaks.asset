@@ -290,7 +290,7 @@ MonoBehaviour:
     - adv-legendary-invitation
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 20
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2839,7 +2839,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-mine-breath-extension-1
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 63
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3307,7 +3307,7 @@ MonoBehaviour:
     - adv-emberfall-peaks-act-nursery-cradle-dispute
     AllowReplay: 0
     PracticeReserve: 0
-    RewardCoins: 73
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}

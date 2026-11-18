@@ -19,6 +19,7 @@ namespace Aevareth.Editor
         {
             public string Map, From, Node, Title, Trigger, Activity, Kind, Speaker, Objective, NodeSpeaker;
             public int Index;
+            public int CoinsEarned;
             public bool Event;
         }
 
@@ -115,6 +116,7 @@ namespace Aevareth.Editor
                     if (!world.ArriveAtNode()) throw new InvalidOperationException(map.Id + "/" + next.Id + ": " + world.LastError);
                 }
                 int before = world.Progress.StoryFlags.Count + world.Progress.CompletedNodes.Count;
+                int coinsBefore = world.Progress.Coins;
                 if (next.Trigger == NodeTrigger.Portal)
                 {
                     var target = maps.Single(m => m.Id == next.TargetWorldId);
@@ -122,6 +124,7 @@ namespace Aevareth.Editor
                 }
                 else Dispatch(world, catalog, monsters, map, next, preferredRoute);
                 stops[stops.Count - 1].Event = world.Progress.StoryFlags.Count + world.Progress.CompletedNodes.Count > before;
+                stops[stops.Count - 1].CoinsEarned = world.Progress.Coins - coinsBefore;
                 if (checkpointPath != null) world = Reload(world, checkpointPath, catalog, commerce, monsters, maps, journey);
                 if (observe != null && stops[stops.Count - 1].Event) observe(world, map, next, "after");
             }
