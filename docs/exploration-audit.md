@@ -1,5 +1,8 @@
 # Exploration world audit
 
+This report records the November 13 build. The current widths, local jobs and
+wildlife lifecycle are documented in [Platformer worlds](platformer-worlds.md).
+
 An audit of all ten platformer courses (2026-11-13), made after the Falling Star landed. It read every saved course against its map,
 adventure catalog and dialogue; replayed the whole guided story against the real saved courses; walked the scenery across each course;
 and played the first world through the real app. Every defect it found is fixed or reported below, each with the check that proves it.
