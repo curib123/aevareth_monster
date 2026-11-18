@@ -14,15 +14,18 @@ UI = ROOT / "Assets/_Aevareth_Monster_Realm/Art/UI"
 
 # Folder, expected PNG count, Android max size, Unity ASTC importer format.
 GROUPS = (
-    ("Generated/Icons/Skills", 8, 256, 50),       # ASTC 6x6
     ("Generated/Icons/Navigation", 20, 256, 49),    # ASTC 5x5
     ("Generated/Icons/States", 13, 128, 50),
     ("Generated/Icons/Stats", 5, 256, 50),
-    ("Generated/Icons/Items", 4, 256, 49),
+    ("Generated/Icons/Items", 5, 256, 49),
     ("Generated/Icons/MonsterTypes", 4, 256, 49),
-    ("Commerce/Items", 16, 256, 49),
+    ("Commerce/Items", 24, 256, 49),
     ("Generated/Elements", 10, 256, 49),
 )
+SINGLE_RUNES = {
+    "rune_electric-lightning-dash", "rune_grass-leaf-dart", "rune_grass-root-aegis",
+    "rune_grass-seed-lance", "rune_grass-thornbind", "rune_water-pressure-needle",
+}
 BATTLE = (
     ("battle_action_retreat_icon.png", 256, 49),
     ("battle_action_switch_icon.png", 256, 49),
@@ -42,7 +45,7 @@ def field(section: str, key: str, expected: int, path: Path) -> None:
     expect(actual == [str(expected)], f"{path}: expected Android {key}={expected}, got {actual}")
 
 
-def verify(path: Path, max_size: int, texture_format: int, guids: set[str]) -> None:
+def verify(path: Path, max_size: int, texture_format: int, guids: set[str], quality: int = 70) -> None:
     expect(path.is_file(), f"Missing icon PNG: {path}")
     meta = Path(str(path) + ".meta")
     text = meta.read_text(encoding="utf-8")
@@ -64,7 +67,7 @@ def verify(path: Path, max_size: int, texture_format: int, guids: set[str]) -> N
         ("maxTextureSize", max_size),
         ("textureFormat", texture_format),
         ("textureCompression", 1),
-        ("compressionQuality", 70),
+        ("compressionQuality", quality),
         ("crunchedCompression", 0),
         ("overridden", 1),
     ):
@@ -73,7 +76,21 @@ def verify(path: Path, max_size: int, texture_format: int, guids: set[str]) -> N
 
 def main() -> None:
     guids: set[str] = set()
-    total = 0
+    skills = UI / "Generated/Icons/Skills"
+    runes = {path.stem for path in skills.glob("*.png")}
+    expect(SINGLE_RUNES <= runes, f"Missing core rune art: {sorted(SINGLE_RUNES - runes)}")
+    for name in sorted(runes):
+        if name in SINGLE_RUNES:
+            verify(skills / (name + ".png"), 256, 50, guids)
+        else:
+            small = name.endswith("-small")
+            partner = name[:-6] if small else name + "-small"
+            expect(partner in runes, f"Missing full/small partner for {name}")
+            verify(skills / (name + ".png"), 256 if small else 512, 50, guids, quality=65)
+    # Aliases can share an icon. Every rune referenced by the shipping theme must still resolve.
+    theme = (UI.parents[1] / "Resources/Aevareth/UI/AevarethUiTheme.asset").read_text(encoding="utf-8")
+    rune_refs = set(re.findall(r"(?m)^  - Id: rune_[^\n]+\n    Sprite: \{fileID: \d+, guid: ([0-9a-f]{32}),", theme))
+    expect(bool(rune_refs) and rune_refs <= guids, f"Unresolved theme rune GUIDs: {sorted(rune_refs - guids)}")
     for directory, expected_count, max_size, texture_format in GROUPS:
         folder = UI / directory
         files = sorted(folder.glob("*.png"))
@@ -81,12 +98,9 @@ def main() -> None:
                f"{folder}: expected {expected_count} icons, found {len(files)}")
         for path in files:
             verify(path, max_size, texture_format, guids)
-            total += 1
     for name, max_size, texture_format in BATTLE:
         verify(UI / "Battle" / name, max_size, texture_format, guids)
-        total += 1
-    expect(total == 85, f"Unexpected UI icon count: {total}")
-    print(f"PASS: {total} existing UI sprite GUIDs and Android import overrides; no Unity run.")
+    print(f"PASS: {len(guids)} UI sprites, including {len(runes)} skill runes, with valid Android import overrides.")
 
 
 if __name__ == "__main__":
