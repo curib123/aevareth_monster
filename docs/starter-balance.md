@@ -29,11 +29,13 @@ On 18 November 2026 the seeded first-clear simulation tested all three starters 
 
 | Starter | Median turns with unspent points | Median turns with balanced training |
 | --- | ---: | ---: |
-| Leafkit | 9 | 7 |
+| Leafkit | 8 | 6 |
 | Aquafin | 9 | 7 |
-| Flampio | 8 | 5 |
+| Flampio | 8 | 6 |
 
-Oakwarden retains 59% of its normal encounter HP, 40% of its offence and 10% of its defence. Its Root Aegis shield and ranged attack still appear. Trained Flampio usually finishes one turn ahead of the six-to-nine-turn novice target. An accepted battle keeps its saved opponent stats after a tuning update.
+Oakwarden uses the existing Adaptive strategy at tier 1, with 59% HP, 40% offence and 60% defence. All six median fights lasted six to nine player turns. A telegraphed attack landed in all 192 fights, and Oakwarden cast its announced Root Aegis shield in 182. Against regional three-companion parties it used Chainspark Lash and Root Aegis. A battle accepted under its older Guardian strategy resumes with the original opponent, moves, stats and turn intent.
+
+The preceding 18 November calibration at `efc81eb1` used the Guardian strategy and 10% defence. Its six medians were 9/7, 9/7 and 8/5 turns for Leafkit, Aquafin and Flampio respectively.
 
 The first sparring trainer takes a median of three landed Basic Strikes or five landed actions using the tactical policy. The optional four-opponent Root Warden takes five or four per opponent respectively. Both figures held over 24 seeds with a solo starter and with a four-companion party. Returning Light, Poison and Psychic companions at native catch levels 62, 82 and 92 each finished an unresolved Verdant meadow encounter in one advantaged action across 32 samples.
 

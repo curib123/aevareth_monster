@@ -104,6 +104,7 @@ namespace Aevareth.Tests.EditMode
             var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
                 .GetMethod("ChooseMove", BindingFlags.NonPublic | BindingFlags.Static);
             var wins = new List<int>();
+            int shieldedSeeds = 0, attackingSeeds = 0;
             for (int seed = 1; seed <= Seeds; seed++)
             {
                 int xp = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
@@ -122,15 +123,24 @@ namespace Aevareth.Tests.EditMode
                     var enemy = guardian ? node.TrainerMonster : node.WildPool[seed % node.WildPool.Length];
                     if (guardian) Assert.That(level, Is.InRange(9, 11), "Mandatory rewards at the shrine.");
                     var battle = Battle(map, node, starter, enemy, level, seed, spendPoints, remainingHp);
+                    bool shielded = false, attacked = false;
                     while (!battle.IsOver && battle.TurnNumber < 60)
                     {
+                        var announced = battle.EnemyIntentSkill;
                         int choice = (int)choose.Invoke(null, new object[] { battle, starter.Passive, enemy.Passive });
                         if (choice < 0) battle.Attack(false);
                         else Assert.That(battle.TryUseSkill(choice), Is.True);
+                        if (battle.LastEnemySkill != null && battle.LastEnemySkill == announced)
+                        {
+                            shielded |= announced.Id == "grass-root-aegis" && battle.EnemyShield > 0;
+                            attacked |= announced.DealsDamage && battle.LastEnemyDamage + battle.LastEnemyShieldAbsorbed > 0;
+                        }
                     }
                     if (guardian)
                     {
                         if (battle.Victory) wins.Add(battle.TurnNumber);
+                        if (shielded) shieldedSeeds++;
+                        if (attacked) attackingSeeds++;
                         break;
                     }
                     Assert.That(battle.Victory, Is.True, "The starter can pass Emerald Falls.");
@@ -138,10 +148,13 @@ namespace Aevareth.Tests.EditMode
                     xp += MonsterGrowth.RewardExperience(node.Level, false, false, level);
                 }
             }
-            TestContext.WriteLine(id + " trained=" + spendPoints + " solo guardian wins " + wins.Count + "/" + Seeds + ", turns " + Distribution(wins));
-            Assert.That(wins.Count, Is.GreaterThanOrEqualTo(Seeds * .75), "No repeat fights, optional quests, items, or purchases.");
+            TestContext.WriteLine(id + " trained=" + spendPoints + " solo guardian wins " + wins.Count + "/" + Seeds + ", turns " + Distribution(wins) +
+                ", telegraphed Root Aegis casts in " + shieldedSeeds + " seeds, landed announced attacks in " + attackingSeeds + " seeds");
+            Assert.That(wins.Count, Is.EqualTo(Seeds), "No repeat fights, optional quests, items, or purchases.");
+            Assert.That(shieldedSeeds, Is.Positive, "The Guardian must show its protective response.");
+            Assert.That(attackingSeeds, Is.Positive, "The announced threat must land in actual combat.");
             wins.Sort();
-            Assert.That(wins[wins.Count / 2], Is.InRange(spendPoints ? 5 : 6, 9), "The first Guardian needs time to show its threat and should reward offensive training.");
+            Assert.That(wins[wins.Count / 2], Is.InRange(6, 9), "The first Guardian needs time to show its threat and should reward offensive training.");
         }
 
         [Test]

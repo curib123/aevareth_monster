@@ -40,7 +40,7 @@ MonoBehaviour:
   - NodeId: guardian
     HpPercent: 59
     OffencePercent: 40
-    DefencePercent: 10
+    DefencePercent: 60
   - NodeId: sentinel
     HpPercent: 48
     OffencePercent: 78
@@ -451,7 +451,7 @@ MonoBehaviour:
     AdventureId: verdant-reach-star-6
     AdventureRequiredFlags:
     - adventure-complete-verdant-reach-star-5
-    Strategy: 2
+    Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
     Legendary: 0

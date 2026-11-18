@@ -176,13 +176,18 @@ namespace Aevareth.Adventure
             // RestorePartySnapshot retains that accepted roster; later encounters use the authored team.
             bool expandedSingle = node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
             if(saved.Length!=team.Length&&!expandedSingle)return false;
+            // Verdant's single Guardian used the Guardian strategy before its opening encounter was retuned.
+            // This also preserves the older Tuskroot encounter identified above. The accepted species, tier and seed still have to match.
+            bool retainedVerdantStrategy = map.Id == "verdant-reach" && node.Id == "guardian" && node.Trigger == NodeTrigger.Boss &&
+                node.TrainerMonster?.Id == "oakwarden" && node.Strategy == EnemyStrategy.Adaptive && saved.Length == 1 && team.Length == 1 &&
+                (checkpoint.enemyId == "oakwarden" || checkpoint.enemyId == "tuskroot") && saved[0]?.strategy == (int)EnemyStrategy.Guardian;
             int difficulty=Math.Max(0,Math.Min(5,node.DifficultyTier));
             for(int i=0;i<saved.Length;i++)
             {
                 var member=saved[i];
                 int seed=i==0?SkillLearning.Seed(checkpoint.state.seed,team[i].Monster.Id):TrainerMemberSeed(checkpoint.state.seed,team[i].Monster.Id,i);
                 if(member==null||member.monsterId!=team[i].Monster.Id||member.level!=team[i].Level||
-                    member.strategy!=(int)node.Strategy||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
+                    (member.strategy!=(int)node.Strategy&&!retainedVerdantStrategy)||member.difficultyTier!=difficulty||member.skillSeed!=seed)return false;
             }
             return true;
         }

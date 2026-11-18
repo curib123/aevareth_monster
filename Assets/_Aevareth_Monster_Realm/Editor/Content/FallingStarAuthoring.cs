@@ -72,7 +72,13 @@ namespace Aevareth.Editor
                     n.Level <= GameBalance.Current.CampaignMaximum(0)))
                     challengeChanged |= SetChallenge(node.Id, node.Id == "sparring" ? 28 : node.Level <= 5 ? 40 : 48, node.Level <= 5 ? 72 : 78);
                 challengeChanged |= SetChallenge("root-warden", 75, 82);
-                challengeChanged |= SetChallenge("guardian", 59, 40, 10);
+                challengeChanged |= SetChallenge("guardian", 59, 40, 60);
+                var guardian = map.Nodes.Single(n => n.Id == "guardian");
+                if (guardian.Strategy != EnemyStrategy.Adaptive)
+                {
+                    guardian.Strategy = EnemyStrategy.Adaptive;
+                    challengeChanged = true;
+                }
             }
             if (world.Id == "umbral-hollow")
                 challengeChanged |= SetChallenge("guardian", 85, 74);
