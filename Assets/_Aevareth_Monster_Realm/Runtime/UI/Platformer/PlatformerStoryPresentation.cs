@@ -41,6 +41,13 @@ namespace Aevareth.UI
             !string.IsNullOrEmpty(identity) && _nearest.TryGetValue(identity, out int index) &&
             _actors[index].Visual != null && _actors[index].Visual.activeInHierarchy;
 
+        internal bool IsResidentOnScreen(string identity, Camera camera)
+        {
+            if (!IsResidentVisible(identity) || camera == null) return false;
+            var point = camera.WorldToViewportPoint(_actors[_nearest[identity]].Visual.transform.position);
+            return point.z > 0f && point.x > -.15f && point.x < 1.15f && point.y > -.15f && point.y < 1.15f;
+        }
+
         public void BindOwner(WorldMapScreen owner)
         {
             _owner = owner;

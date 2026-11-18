@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Aevareth.Editor
 {
-    public static class LocalAdventureAuthoring
+    public static partial class LocalAdventureAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Art = Root + "Art/Worlds/Platformer/Adventure/local-landmarks-";
@@ -83,13 +83,15 @@ namespace Aevareth.Editor
             map.Nodes.Single(n => n.Id == source.NodeId).AdventureRequiredFlags = activities.Single(a => a.Id == source.Id).RequiredFlags;
         }
 
-        private static void ApplyCourse(StoryWorld world, Dictionary<string, Sprite> damaged, Dictionary<string, Sprite> restored)
+        private static void ApplyCourse(StoryWorld world, Dictionary<string, Sprite> damaged, Dictionary<string, Sprite> restored,
+            Action<PlatformerAdventureView, StoryWorld, Dictionary<string, Sprite>, Dictionary<string, Sprite>> dress = null)
         {
+            dress ??= Dress;
             if (world.Index == 0)
             {
                 var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Single);
                 var view = scene.GetRootGameObjects().SelectMany(x => x.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                Dress(view, world, damaged, restored);
+                dress(view, world, damaged, restored);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + scene.path);
             }
@@ -99,7 +101,7 @@ namespace Aevareth.Editor
                 var root = PrefabUtility.LoadPrefabContents(path);
                 try
                 {
-                    Dress(root.GetComponent<PlatformerAdventureView>(), world, damaged, restored);
+                    dress(root.GetComponent<PlatformerAdventureView>(), world, damaged, restored);
                     if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new InvalidOperationException("Could not save " + path);
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root);
@@ -170,23 +172,25 @@ namespace Aevareth.Editor
                 {
                     var giver = Actor(actors, task.GiverNode);
                     var visual = BindActor(giver, task.Speaker, task.Speaker);
-                    resident = Resident(world, task);
+                    resident = Resident(world, task, actors);
                     AssignSprite(visual, resident);
                     giver.FindPropertyRelative("StaysAfterStepId").stringValue = task.Id(world.Id);
                 }
                 var site = Actor(actors, task.SiteNode);
                 var siteObject = BindActor(site, task.Title, task.Required ? task.Speaker : string.Empty);
-                if (task.Required) AssignSprite(siteObject, Resident(world, task));
+                if (task.Required) AssignSprite(siteObject, Resident(world, task, actors));
                 var siteArt = siteObject.transform.Find("Artwork");
                 if (siteArt != null && !task.Required) siteArt.gameObject.SetActive(false);
                 SpriteRenderer layer = siteObject.GetComponentInChildren<SpriteRenderer>(true);
                 var point = points.Single(p => p.Matches(world.Id, task.SiteNode));
                 var group = Child(container, task.Key);
                 group.position = (Vector3)(point.GuidePosition + new Vector2(task.Required ? 1.05f : 0, -.03f));
-                float width = picture == "boardwalk" || picture == "sky-walk" ? 2.65f : 1.65f;
+                bool crossing = picture == "boardwalk" || picture == "sky-walk" || picture == "garden-span";
+                float width = crossing ? 2.65f : 1.65f;
+                if (picture == "garden-span") picture = "boardwalk";
                 var before = Draw(group, "Damaged", damaged[picture], width, layer);
                 var after = Draw(group, "Restored", restored[picture], width, layer);
-                if (picture == "boardwalk" || picture == "sky-walk" || picture == "garden-span")
+                if (crossing)
                 {
                     var deck = Child(after, "Crossing");
                     deck.localPosition = new Vector3(0, .22f, 0);
@@ -212,7 +216,7 @@ namespace Aevareth.Editor
                 SetStage(stages, 0, before.gameObject);
                 if (!task.Required)
                 {
-                    var helper = Draw(group, "Working resident", resident ?? restored[picture], .7f, layer);
+                    var helper = Draw(group, "Working resident", resident, BodyWidth(resident), layer);
                     helper.localPosition = new Vector3(-.95f, 0, 0);
                     SetStage(stages, 1, before.gameObject, helper.gameObject);
                     helper.gameObject.SetActive(false);
@@ -252,12 +256,23 @@ namespace Aevareth.Editor
                 after.gameObject.SetActive(false);
             }
             fields.ApplyModifiedPropertiesWithoutUndo();
+            DressRegionalDetails(view, world, damaged, restored);
         }
 
         private static Sprite SpriteAt(string path, string name) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Single(s => s.name == name);
 
-        private static Sprite Resident(StoryWorld world, LocalAdventure.Task task)
+        private static float BodyWidth(Sprite sprite) => 1.26f * sprite.bounds.size.x / sprite.bounds.size.y;
+
+        private static Sprite Resident(StoryWorld world, LocalAdventure.Task task, SerializedProperty actors)
         {
+            // The established main-story actor is the authority for this speaker's body across roles.
+            var beat = world.Beats.FirstOrDefault(b => b.Speaker == task.Speaker);
+            if (beat != null)
+            {
+                var visual = (GameObject)Actor(actors, beat.NodeId).FindPropertyRelative("Visual").objectReferenceValue;
+                var body = visual.GetComponentInChildren<SpriteRenderer>(true);
+                if (body != null && body.sprite != null) return body.sprite;
+            }
             if (task.Speaker == "Lira, Grove Keeper") return AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Adventure/V2/lira-platformer.png");
             if (task.Speaker == "Mira, Tide Keeper") return SpriteAt(Root + "Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-kit.png", "NpcChibi");
             if (world.Index == 0) return SpriteAt(Root + "Art/UI/Adventure/V2/verdant-platformer-npcs.png", "NeighborWitness");
