@@ -7,6 +7,7 @@ using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -34,6 +35,20 @@ namespace Aevareth.Tests.EditMode
             else scope.Invoke(null, args);
             Assert.That(PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), Is.EqualTo(productionId));
             Assert.That(PlayerSettings.productName, Is.EqualTo(product));
+        }
+
+        [Test]
+        public void ReceiptPreservesUnityUtcTicksWhenTheBuildCrossesMidnight()
+        {
+            object value = default(BuildSummary);
+            var fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            var start = new DateTime(2026, 11, 18, 23, 59, 59, DateTimeKind.Utc);
+            typeof(BuildSummary).GetField("buildStartTimeTicks", fields).SetValue(value, start.Ticks);
+            typeof(BuildSummary).GetField("totalTimeTicks", fields).SetValue(value, (ulong)TimeSpan.FromSeconds(2).Ticks);
+            var summary = (BuildSummary)value;
+            Assert.That(summary.buildEndedAt.Kind, Is.EqualTo(DateTimeKind.Unspecified));
+            var stamp = typeof(AndroidPlaytestBuild).GetMethod("CompletionUtc", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.That(stamp.Invoke(null, new object[] { summary }), Is.EqualTo("2026-11-19T00:00:01.0000000Z"));
         }
 
         private const string MonsterArt = "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png";

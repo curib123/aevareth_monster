@@ -195,7 +195,7 @@ namespace Aevareth.Editor
             })).ToArray();
             var receipt = new Receipt
             {
-                completedUtc = report.summary.buildEndedAt.ToUniversalTime().ToString("o"), unity = Application.unityVersion,
+                completedUtc = CompletionUtc(report.summary), unity = Application.unityVersion,
                 result = report.summary.result.ToString(), apk = output,
                 applicationId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android),
                 company = retainedReport ? null : PlayerSettings.companyName, product = PlayerSettings.productName,
@@ -224,6 +224,12 @@ namespace Aevareth.Editor
             receipt.unclassifiedTexture2DBytes = receipt.unclassifiedTexture2DAssets.Aggregate(0UL, (total, asset) => total + asset.bytes);
             if (report.summary.result == BuildResult.Succeeded) ReadApkIdentity(output, receipt);
             return receipt;
+        }
+
+        private static string CompletionUtc(BuildSummary summary)
+        {
+            // Unity stores UTC ticks but constructs buildEndedAt with DateTimeKind.Unspecified.
+            return DateTime.SpecifyKind(summary.buildEndedAt, DateTimeKind.Utc).ToString("o");
         }
 
         private static void ReadApkIdentity(string apk, Receipt receipt)
