@@ -56,8 +56,7 @@ namespace Aevareth.UI
             float x = _visualStart.x + next;
             Bounds ground = _support.bounds;
             Vector2 ahead = new Vector2(x, ground.max.y + .32f);
-            bool safe = x > ground.min.x + .3f && x < ground.max.x - .3f &&
-                _physics.Linecast(ahead, ahead + Vector2.right * (.32f * _direction), _solids, _hits) == 0;
+            bool safe = x > ground.min.x + .3f && x < ground.max.x - .3f && !BlockedAhead(ahead);
             if (safe)
             {
                 _offset = next;
@@ -70,6 +69,32 @@ namespace Aevareth.UI
                 _direction = -_direction;
                 _wait = _pause * (_restored ? 1f : 1.8f);
             }
+        }
+
+        private bool BlockedAhead(Vector2 start)
+        {
+            Vector2 direction = Vector2.right * _direction;
+            int count = _physics.Linecast(start,start + direction * .32f,_solids,_hits);
+            // With an exhausted buffer an unseen wall may remain behind the first set of hits.
+            if (count == _hits.Length) return true;
+            for (int i=0; i<count; i++)
+                if (BlocksTravel(_hits[i].collider,direction,_player.gameObject.layer)) return true;
+            return false;
+        }
+
+        private static bool BlocksTravel(Collider2D obstacle,Vector2 direction,int playerLayer)
+        {
+            if (!obstacle.usedByEffector) return true;
+            if (!obstacle.TryGetComponent(out PlatformEffector2D platform) &&
+                (obstacle.attachedRigidbody == null || !obstacle.attachedRigidbody.TryGetComponent(out platform))) return true;
+            if (!platform.isActiveAndEnabled || !platform.useOneWay ||
+                platform.useColliderMask && (platform.colliderMask & (1 << playerLayer)) == 0) return true;
+
+            // One-way shelves support feet above their surface and permit a horizontal pass below it.
+            // A rotated one-way wall still blocks approach against its solid face.
+            var face = (Vector2)(platform.transform.rotation *
+                Quaternion.AngleAxis(platform.rotationalOffset,Vector3.forward) * Vector3.up);
+            return Vector2.Dot(face,-direction) > Mathf.Cos(platform.surfaceArc * .5f * Mathf.Deg2Rad) + .0001f;
         }
     }
 }

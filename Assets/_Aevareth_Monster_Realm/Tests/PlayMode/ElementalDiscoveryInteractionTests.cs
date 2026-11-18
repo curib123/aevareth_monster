@@ -427,6 +427,68 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(flight.Body.enabled, Is.False, "A distant landmark must not draw its inhabitants over the camera.");
         }
 
+        [UnityTest, Timeout(120000)]
+        public IEnumerator EveryResidentPatrolStaysOnItsPlatformAndPausesForThePlayer(
+            [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string world)
+        {
+            _folder = Path.Combine(JourneySavePaths.DirectoryPath, "ElementalDiscoveries", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_folder);
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
+            string path = Root + "Scenes/Platformer/" + map.DisplayName + ".unity";
+            yield return SceneManager.LoadSceneAsync(path, new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
+            _scene = SceneManager.GetSceneByPath(path);
+            OpenWorld(map, restoredBeat: FallingStarStory.Find(world).Beats[5].Id);
+            yield return null;
+            var patrols = _view.GetComponentsInChildren<PlatformerResidentPatrol>(true);
+            Assert.That(patrols, Is.Not.Empty, world);
+            var update = typeof(PlatformerResidentPatrol).GetMethod("Update", Private);
+            int samples = Mathf.Clamp(Mathf.CeilToInt(12f / Mathf.Max(.0001f, Time.deltaTime)), 128, 120000);
+            foreach (var patrol in patrols)
+            {
+                var resident = Read<Transform>(patrol, "_visual");
+                var point = Read<PlatformerStoryPoint>(patrol, "_point");
+                var support = Read<BoxCollider2D>(patrol, "_support");
+                for (var parent = resident; parent != _view.transform; parent = parent.parent) parent.gameObject.SetActive(true);
+                Set(patrol, "_wait", 0f);
+                Vector3 start = resident.position, offset = point.transform.position - start;
+                _body.position = (Vector2)start + Vector2.right * 5f;
+                _body.transform.position = _body.position;
+                Physics2D.SyncTransforms();
+                var tick = (Action)Delegate.CreateDelegate(typeof(Action), patrol, update);
+                float min = start.x, max = start.x;
+                bool stayedSupported = true, keptSensor = true;
+                for (int i = 0; i < samples; i++)
+                {
+                    tick();
+                    var position = resident.position;
+                    min = Mathf.Min(min, position.x);
+                    max = Mathf.Max(max, position.x);
+                    stayedSupported &= position.x > support.bounds.min.x + .29f && position.x < support.bounds.max.x - .29f &&
+                        Mathf.Abs(position.y - start.y) < .002f;
+                    keptSensor &= (point.transform.position - position - offset).sqrMagnitude < .0001f;
+                }
+                Assert.That(stayedSupported && keptSensor, Is.True, world + "/" + point.name);
+                if (max - min <= .025f)
+                {
+                    var hits = Read<RaycastHit2D[]>(patrol, "_hits");
+                    Assert.Fail(world + "/" + point.name + " never walked. Active=" + resident.gameObject.activeInHierarchy +
+                        " initial=" + Read<Vector3>(patrol, "_visualStart") + " current=" + start + " player=" + _body.position +
+                        " support=" + support.name + "/" + support.enabled + " at " + support.bounds +
+                        " detected=" + string.Join(", ", hits.Where(hit => hit.collider).Select(hit => hit.collider.name)) +
+                        " modal=" + _owner.IsModalOpen + " quiet=" + AevarethUiPreferences.ReducedMotion);
+                }
+                Assert.That(resident.GetComponentsInChildren<Collider2D>(true).All(c => c.isTrigger), Is.True,
+                    point.name + " must allow the player to pass");
+                _body.position = resident.position;
+                _body.transform.position = _body.position;
+                var waiting = resident.position;
+                Set(patrol, "_wait", 0f);
+                for (int i = 0; i < 8; i++) tick();
+                Assert.That(resident.position, Is.EqualTo(waiting), point.name + " must hold still during approach");
+            }
+            Debug.Log(world + " checked " + patrols.Length + " resident patrols, " + samples + " movement samples each");
+        }
+
         private void OpenWorld(MapDefinition source, bool includeReserve = false, string restoredBeat = null)
         {
             _map = Object.Instantiate(source);
