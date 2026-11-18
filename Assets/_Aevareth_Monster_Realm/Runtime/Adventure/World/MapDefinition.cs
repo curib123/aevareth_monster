@@ -21,12 +21,26 @@ namespace Aevareth.Adventure
         public Vector2 MapSize = Vector2.zero;
         [Tooltip("Authored exploration canvas size. Zero preserves the field artwork's native ratio.")]
         public Vector2 FieldSize = Vector2.zero;
+        [Tooltip("Base HP cap for ordinary Common wild battles on this course. Zero uses the species' full battle stats.")]
+        [Min(0)] public int CommonWildBaseHpCap;
+        [Tooltip("Offence for ordinary Common wilds, as a percentage of their trained encounter offence.")]
+        [Range(1, 100)] public int CommonWildOffencePercent = 100;
+        [Tooltip("Encounter-only stat adjustments for named challenges. Owned companions keep their species stats.")]
+        public EncounterStatBudget[] ChallengeBudgets = Array.Empty<EncounterStatBudget>();
         public MonsterDefinition[] EncounterPool = Array.Empty<MonsterDefinition>();
         public MapNodeDefinition[] Nodes = Array.Empty<MapNodeDefinition>();
         public MapRouteDefinition[] Routes = Array.Empty<MapRouteDefinition>();
         public MapRouteDefinition[] FieldRoutes = Array.Empty<MapRouteDefinition>();
         public string AdventureChapter;
         public float EstimatedMinHours, EstimatedMaxHours;
+    }
+
+    [Serializable]
+    public sealed class EncounterStatBudget
+    {
+        public string NodeId;
+        [Range(1, 100)] public int HpPercent = 100;
+        [Range(1, 100)] public int OffencePercent = 100;
     }
 
     [Serializable]

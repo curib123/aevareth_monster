@@ -74,6 +74,8 @@ namespace Aevareth.Tests.EditMode
         [Test] public void AnOwedLessonGuaranteesOneLegalWildCaptureAndSavesItsClaimWithTheCapture()
         {
             BuyPrisms(1);
+            _map.CommonWildBaseHpCap = 13;
+            _map.CommonWildOffencePercent = 55;
             _session.TutorialCaptureOffered = true;
             var battle = Battle("start", 0);
             double chance = battle.PrismChance(MapElement.Grass);
@@ -89,6 +91,8 @@ namespace Aevareth.Tests.EditMode
             var reloaded = new WorldSession(_path);
             Assert.That(reloaded.HasUsedTutorialCapture, Is.True, "The claim is saved in the same document as the capture.");
             Assert.That(reloaded.Progress.CapturedMonsterIds, Does.Contain("enemy"));
+            Assert.That(reloaded.Progress.GetMonsterStats(_enemy).MaxHp, Is.EqualTo(MonsterStats.For(_enemy, battle.EnemyLevel).MaxHp));
+            Assert.That(reloaded.Progress.GetMonsterHp(_enemy), Is.GreaterThan(battle.EnemyMaxHp));
             Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.False, "A finished encounter accepts no further capture.");
             Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.Zero, "A repeated command never spends a second Prism.");
             Assert.That(_session.Progress.CapturedMonsterIds.Count(id => id == "enemy"), Is.EqualTo(1), "The capture is recorded once.");

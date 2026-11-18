@@ -41,7 +41,8 @@ namespace Aevareth.Adventure
             var pending=new BattleState(monster, Encounter.Enemy, Encounter.IsTrainer, seed,
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
-                GameBalance.Current.EnemyStats(Encounter.Enemy,Encounter.Level,Encounter.Node.Strategy,Encounter.Node.DifficultyTier),Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true);
+                GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, Encounter.Enemy, Encounter.Level),
+                Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true);
             var party = new List<BattlePartyMember>();
             AddBattlePartyMember(party, monster, assigned);
             foreach (var member in ready) if (member.Id != monster.Id) AddBattlePartyMember(party, member, assigned);
@@ -57,7 +58,7 @@ namespace Aevareth.Adventure
                     var member = trainerTeam[i];
                     int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                        GameBalance.Current.EnemyStats(member.Monster, member.Level, Encounter.Node.Strategy, Encounter.Node.DifficultyTier),
+                        GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, member.Monster, member.Level),
                         skillSeed, Encounter.Node.Strategy, pending.DifficultyTier));
                 }
                 pending.ConfigureTrainerTeam(enemies);
