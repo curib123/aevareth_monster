@@ -228742,6 +228742,9 @@ MonoBehaviour:
     Interval: 6
     WingBeat: 5
     BeginsAfterStep: frostveil-expanse-star-6
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
   - Body: {fileID: 4297651970037979614}
     Frames:
     - {fileID: 295670011, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
@@ -228754,6 +228757,9 @@ MonoBehaviour:
     Interval: 8.2
     WingBeat: 5
     BeginsAfterStep: 
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
 --- !u!1 &7095458138003032312
 GameObject:
   m_ObjectHideFlags: 0
