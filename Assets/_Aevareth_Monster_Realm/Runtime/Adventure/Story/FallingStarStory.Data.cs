@@ -74,7 +74,18 @@ namespace Aevareth.Adventure
                 return step switch { 1 => 1000, 2 => 1250, 4 => 5000, 5 => 7000, _ => original };
             int percent = step switch { 1 => 20, 2 => 27, 4 => 23, 5 => 30, _ => 0 };
             var rules = GameBalance.Current;
-            if (percent == 0 || rules.QuestExperienceScale <= 0) return original;
+            if (rules.QuestExperienceScale <= 0) return original;
+            if (world == RealmAdventureContent.WorldIds.Length - 1 && step == BeatsPerWorld)
+            {
+                // The last level band is shorter. Put the remaining solo progression after the final
+                // Guardian, so the fight retains its authored difficulty and the celebration funds postgame.
+                int ready = rules.GuardianReadyLevel(world);
+                int afterGuardian = MonsterGrowth.ExperienceForLevel(ready) +
+                    MonsterGrowth.RewardExperience(rules.CampaignMaximum(world), true, true, ready);
+                int remaining = Math.Max(0, MonsterGrowth.MaxExperience - afterGuardian);
+                return Math.Max(original, (int)Math.Min(int.MaxValue, Math.Ceiling(remaining / (double)rules.QuestExperienceScale)));
+            }
+            if (percent == 0) return original;
             int lastGuardian = rules.CampaignMaximum(world - 1), guardian = rules.CampaignMaximum(world);
             int previousTarget = rules.GuardianReadyLevel(world - 1);
             int duel = Math.Max(1, Math.Min(rules.CampaignMinimum(world) + 4, guardian - 4));

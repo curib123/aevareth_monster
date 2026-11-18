@@ -49,7 +49,8 @@ namespace Aevareth.Editor
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapFolder + world.Id + ".asset");
             var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(StoryFolder + world.Id + ".asset");
             if (map == null || story == null) throw new InvalidOperationException("Missing map or story for " + world.Id);
-            var milestones = world.Beats.Where(beat => beat.Number == 1 || beat.Number == 2 || beat.Number == 4 || beat.Number == 5)
+            var milestones = world.Beats.Where(beat => beat.Number == 1 || beat.Number == 2 || beat.Number == 4 || beat.Number == 5 ||
+                    world.Index == RealmAdventureContent.WorldIds.Length - 1 && beat.Number == FallingStarStory.BeatsPerWorld)
                 .Select(beat => (activity: story.Activities.Single(a => a.Id == beat.Id), experience: beat.Experience)).ToArray();
             var challenges = (map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>()).ToList();
             bool SetChallenge(string nodeId, int hp, int offence, int defence = 100)

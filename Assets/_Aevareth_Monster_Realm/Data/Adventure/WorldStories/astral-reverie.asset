@@ -3761,7 +3761,7 @@ MonoBehaviour:
       - falling-star-restored
       Correct: 1
     RewardCoins: 170
-    RewardExperience: 620
+    RewardExperience: 66363
     RewardCrystals: 0
     Rewards:
     - ItemId: prism-psychic
