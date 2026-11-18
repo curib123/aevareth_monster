@@ -127,7 +127,7 @@ namespace Aevareth.Editor
                     var node = new MapNodeDefinition { Id = "roaming-wild-" + (n + 1), Title = commons[n % commons.Length].DisplayName + " Habitat",
                         Trigger = NodeTrigger.Wild, AllowReplay = true, PrerequisiteNodeIds = new[] { milestone },
                         NeighborNodeIds = new[] { milestone }, WildPool = new[] { commons[n % commons.Length] },
-                        Level = n == 0 ? Mathf.Clamp(index * 3 + 2, 2, 32) : gate.Level,
+                        Level = n == 0 ? Math.Max(2, GameBalance.Current.CampaignMinimum(index)) : gate.Level,
                         RewardCoins = 12 + index * 3, CaptureResistance = 1f };
                     AddExplorationNode(map, node);
                     float preferred = n < ExistingOptionalWildlifeCount ?

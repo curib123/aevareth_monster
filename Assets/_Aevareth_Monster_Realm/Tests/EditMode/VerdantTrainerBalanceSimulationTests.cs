@@ -49,7 +49,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (bool tactical in new[] { false, true })
                 {
                     var outcomes = new List<Outcome>();
-                    for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(node, opponents, players, count, seed, tactical, choose));
+                    for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(map, node, opponents, players, count, seed, tactical, choose));
                     var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
                     int stalls = outcomes.Count(outcome => outcome.Stalled);
                     double mean = wins.Length == 0 ? 0 : wins.Average(outcome => outcome.Turns);
@@ -94,7 +94,7 @@ namespace Aevareth.Tests.EditMode
                     foreach (int count in new[] { 1, 4 })
                     {
                         var outcomes = new List<Outcome>();
-                        for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(node, candidate, players, count, seed, true, choose));
+                        for (int seed = 1; seed <= SeedCount; seed++) outcomes.Add(Simulate(map, node, candidate, players, count, seed, true, choose));
                         var wins = outcomes.Where(outcome => outcome.Victory).ToArray();
                         int stalls = outcomes.Count(outcome => outcome.Stalled);
                         TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
@@ -141,7 +141,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
                         for (int seed = 1; seed <= seeds; seed++)
                         {
-                            var outcome = Simulate(node, opponents, players, count, seed, true, choose);
+                            var outcome = Simulate(map, node, opponents, players, count, seed, true, choose);
                             Assert.That(outcome.Stalled, Is.False, worldId + "/" + node.Id + ", party " + count + ", seed " + seed);
                             outcomes.Add(outcome);
                         }
@@ -158,7 +158,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(encounters, Is.EqualTo(124));
         }
 
-        private static Outcome Simulate(MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
+        private static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
             int count, int seed, bool tactical, MethodInfo choose)
         {
             var party = new List<BattlePartyMember>();
@@ -175,7 +175,7 @@ namespace Aevareth.Tests.EditMode
                 party.Add(new BattlePartyMember(monster, level, stats.MaxHp, stats, skills));
             }
             var lead = party[0]; var first = opponents[0];
-            var enemyStats = GameBalance.Current.EnemyStats(first.Monster, first.Level, node.Strategy, node.DifficultyTier);
+            var enemyStats = GameBalance.Current.EnemyStats(map, node, first.Monster, first.Level);
             var battle = new BattleState(lead.Definition, first.Monster, true, seed, lead.Level, first.Level,
                 lead.CurrentHp, lead.Stats, lead.Skills, null, SkillLearning.Seed(seed, first.Monster.Id), enemyStats,
                 node.Strategy, node.DifficultyTier, node.CaptureResistance, node.Legendary);
@@ -186,7 +186,7 @@ namespace Aevareth.Tests.EditMode
                 var member = opponents[i];
                 int skillSeed = i == 0 ? battle.EnemySkillSeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + i);
                 enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                    GameBalance.Current.EnemyStats(member.Monster, member.Level, node.Strategy, node.DifficultyTier),
+                    GameBalance.Current.EnemyStats(map, node, member.Monster, member.Level),
                     skillSeed, node.Strategy, battle.DifficultyTier));
             }
             battle.ConfigureTrainerTeam(enemies);

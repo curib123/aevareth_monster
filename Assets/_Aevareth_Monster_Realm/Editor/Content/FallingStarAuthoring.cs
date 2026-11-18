@@ -22,6 +22,75 @@ namespace Aevareth.Editor
         private const string MapFolder = Root + "Data/Adventure/Maps/";
         private const string CatalogPath = Root + "Resources/Aevareth/UI/StoryDialogueCatalog.asset";
 
+        [MenuItem("Tools/Aevareth/Story/Balance Verdant Opening")]
+        public static void BalanceVerdantOpening() => BalanceCourses(FallingStarStory.Worlds.Take(1));
+
+        [MenuItem("Tools/Aevareth/Story/Balance Successor Courses")]
+        public static void BalanceSuccessorCourses() => BalanceCourses(FallingStarStory.Worlds.Skip(1));
+
+        public static void BalanceSelectedCourse()
+        {
+            string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
+            var world = FallingStarStory.Find(id);
+            if (world == null) throw new ArgumentException("AEVARETH_AUTHOR_WORLD must name one canonical world.");
+            BalanceCourses(new[] { world });
+        }
+
+        private static void BalanceCourses(IEnumerable<StoryWorld> worlds)
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
+            foreach (var world in worlds) BalanceCourse(world);
+        }
+
+        private static void BalanceCourse(StoryWorld world)
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapFolder + world.Id + ".asset");
+            var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(StoryFolder + world.Id + ".asset");
+            if (map == null || story == null) throw new InvalidOperationException("Missing map or story for " + world.Id);
+            var milestones = world.Beats.Where(beat => beat.Number == 1 || beat.Number == 2 || beat.Number == 4 || beat.Number == 5)
+                .Select(beat => (activity: story.Activities.Single(a => a.Id == beat.Id), experience: beat.Experience)).ToArray();
+            var challenges = (map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>()).ToList();
+            bool SetChallenge(string nodeId, int hp, int offence)
+            {
+                var budget = challenges.SingleOrDefault(b => b != null && b.NodeId == nodeId);
+                if (budget != null && budget.HpPercent == hp && budget.OffencePercent == offence) return false;
+                if (budget == null) { budget = new EncounterStatBudget { NodeId = nodeId }; challenges.Add(budget); }
+                budget.HpPercent = hp;
+                budget.OffencePercent = offence;
+                return true;
+            }
+            int depth = world.Index;
+            bool challengeChanged = false;
+            if (depth == 0)
+            {
+                foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Trainer && n.DifficultyTier == 1 &&
+                    n.Level <= GameBalance.Current.CampaignMaximum(0)))
+                    challengeChanged |= SetChallenge(node.Id, node.Level <= 5 ? 40 : 48, node.Level <= 5 ? 72 : 78);
+                challengeChanged |= SetChallenge("root-warden", 55, 82);
+                challengeChanged |= SetChallenge("guardian", 50, 40);
+            }
+            var arrivalWild = map.Nodes.Single(n => n.Id == "roaming-wild-1" && n.Trigger == NodeTrigger.Wild);
+            int arrivalLevel = Math.Max(2, GameBalance.Current.CampaignMinimum(depth));
+            int hpCap = 13 + 6 * depth, offence = 55 + 5 * depth;
+            if (map.CommonWildBaseHpCap != hpCap || map.CommonWildOffencePercent != offence || arrivalWild.Level != arrivalLevel || challengeChanged)
+            {
+                map.CommonWildBaseHpCap = hpCap;
+                map.CommonWildOffencePercent = offence;
+                arrivalWild.Level = arrivalLevel;
+                map.ChallengeBudgets = challenges.ToArray();
+                EditorUtility.SetDirty(map);
+                AssetDatabase.SaveAssetIfDirty(map);
+            }
+            if (milestones.Any(m => m.activity.RewardExperience != m.experience))
+            {
+                foreach (var milestone in milestones) milestone.activity.RewardExperience = milestone.experience;
+                EditorUtility.SetDirty(story);
+                AssetDatabase.SaveAssetIfDirty(story);
+            }
+        }
+
         // Classic road stops that no longer chain through each other. Each becomes an ordinary, always reachable stop.
         private static readonly string[] Unchained =
         {
@@ -50,6 +119,7 @@ namespace Aevareth.Editor
                 var before = Ids(story);
                 ApplyStory(story, world);
                 ApplyNodes(map, world, portraits);
+                LocalAdventureAuthoring.BindNodes(world,map,story.Activities.ToList(),story.Quests.ToList());
                 ApplyDialogue(world, map, conversations, characters, portraits);
                 if (world.Index == 0) ApplyEpilogue(story, conversations, characters, portraits);
                 var missing = before.Where(id => !Ids(story).Contains(id)).ToArray();

@@ -113,7 +113,8 @@ namespace Aevareth.Editor
                 int campaignLevel=campaigns[0].Worlds.Single(w=>w.World==map.Id).ActiveBeforeGuardian;
                 foreach(string build in Builds)foreach(int seed in Seeds)foreach(bool campaign in new[]{false,true})
                 {
-                    var row=Simulate(player,boss.TrainerMonster,campaign?campaignLevel:boss.Level,boss.Level,build,boss.Strategy,boss.DifficultyTier,seed,120,true);
+                    var row=SimulateCore(player,boss.TrainerMonster,campaign?campaignLevel:boss.Level,boss.Level,build,boss.Strategy,boss.DifficultyTier,seed,120,true,null,
+                        GameBalance.Current.EnemyStats(map, boss, boss.TrainerMonster, boss.Level));
                     row.Scenario=(campaign?"starter-at-campaign-level:":"starter-at-boss-level:")+map.Id;trials.Add(row);
                 }
             }
@@ -147,13 +148,13 @@ namespace Aevareth.Editor
             =>SimulateCore(player,enemy,playerLevel,enemyLevel,build,strategy,tier,seed,maximumRounds,boss,null);
         public static Trial SimulateWithEquipment(MonsterDefinition player,MonsterDefinition enemy,int playerLevel,int enemyLevel,string build,EnemyStrategy strategy,int tier,int seed,int maximumRounds,bool boss,IReadOnlyList<BattleSkill> equipment)
             =>SimulateCore(player,enemy,playerLevel,enemyLevel,build,strategy,tier,seed,maximumRounds,boss,equipment);
-        private static Trial SimulateCore(MonsterDefinition player,MonsterDefinition enemy,int playerLevel,int enemyLevel,string build,EnemyStrategy strategy,int tier,int seed,int maximumRounds,bool boss,IReadOnlyList<BattleSkill> equipmentOverride)
+        private static Trial SimulateCore(MonsterDefinition player,MonsterDefinition enemy,int playerLevel,int enemyLevel,string build,EnemyStrategy strategy,int tier,int seed,int maximumRounds,bool boss,IReadOnlyList<BattleSkill> equipmentOverride,MonsterStats? encounterStats=null)
         {
             if(player==null||enemy==null||maximumRounds<1||maximumRounds>120)throw new ArgumentException("Simulation requires valid monsters and a cap of1–120 rounds.");
             playerLevel=MonsterGrowth.ClampLevel(playerLevel);enemyLevel=MonsterGrowth.ClampLevel(enemyLevel);
             MonsterStats stats=MonsterStats.For(player,playerLevel,Allocation(player,playerLevel,build));
             var skills=equipmentOverride??Equipment(player,playerLevel,stats,SkillLearning.Seed(seed,player.Id));
-            var battle=new BattleState(player,enemy,boss,seed,playerLevel,enemyLevel,null,stats,skills,null,SkillLearning.Seed(seed,enemy.Id),GameBalance.Current.EnemyStats(enemy,enemyLevel,strategy,tier),strategy,tier);
+            var battle=new BattleState(player,enemy,boss,seed,playerLevel,enemyLevel,null,stats,skills,null,SkillLearning.Seed(seed,enemy.Id),encounterStats??GameBalance.Current.EnemyStats(enemy,enemyLevel,strategy,tier),strategy,tier);
             var row=new Trial{Player=player.Id,Enemy=enemy.Id,Build=build,Strategy=strategy.ToString(),Seed=seed,PlayerLevel=playerLevel,EnemyLevel=enemyLevel,
                 PlayerMaxHp=battle.PlayerMaxHp,EnemyMaxHp=battle.EnemyMaxHp,PlayerOffence=stats.Offence,PlayerDefence=stats.Defence,EnemyOffence=battle.EnemyAttack,EnemyDefence=battle.EnemyDefence};
             int initial=0;for(int i=0;i<skills.Count;i++)initial+=battle.GetSkillUses(i);
@@ -327,6 +328,7 @@ namespace Aevareth.Editor
         {
             if(catalog==null||maps==null||maps.Length!=10||partySize<1||partySize>3)throw new ArgumentException("Canonical campaign audit requires ten maps and one to three active recipients.");
             var sim=new CampaignSimulator{Catalog=catalog,Maps=maps,Xp=new int[partySize],Expanded=expanded,CatchUp=catchUp,Result=new Campaign{Policy=policy}};var worlds=new List<CampaignWorld>();
+            sim.Xp[0] = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
             for(int world=0;world<maps.Length;world++)
             {
                 var map=maps[world];sim.World=new CampaignWorld{World=map.Id,GuardianLevel=map.Nodes.Single(n=>n.Id=="guardian").Level};
