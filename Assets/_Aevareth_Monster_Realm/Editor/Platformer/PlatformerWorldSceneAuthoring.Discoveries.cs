@@ -257,6 +257,8 @@ namespace Aevareth.Editor
                 }
                 changed = true;
             }
+            foreach (var reserve in map.Nodes.Where(n => n.PracticeReserve))
+                targets.Add(course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(map.Id, reserve.Id)));
             foreach (var controls in course.GetComponentsInChildren<PlatformerTouchControls>(true))
             {
                 var fields = new SerializedObject(controls); var taps = fields.FindProperty("_tapTargets");
@@ -472,7 +474,7 @@ namespace Aevareth.Editor
         private static Sprite[] ImportDiscoveryChest(string id) => ImportDiscoverySprites(DiscoveryArtFolder + "/" + id + "-chest.png", 3, 1,
             new[] { "Closed", "Opening", "Open" }, true);
 
-        private static Sprite[] ImportDiscoverySprites(string path, int columns, int rows, string[] names, bool chest)
+        private static Sprite[] ImportDiscoverySprites(string path, int columns, int rows, string[] names, bool chest, bool fixedFrames = false)
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null) throw new InvalidOperationException("The finished transparent discovery artwork is missing: " + path);
@@ -519,6 +521,12 @@ namespace Aevareth.Editor
                         float bottom = soft.Min(value => value.yMin), top = soft.Max(value => value.yMax);
                         rect = new Rect(cellX + left, bottom, right - left, top - bottom);
                         pivot = new Vector2(((tight[0].xMin + tight[0].xMax) * .5f - left) / rect.width, (tight[0].yMin - bottom) / rect.height);
+                    }
+                    if (fixedFrames)
+                    {
+                        var cell = cells[i];
+                        rect = new Rect(cell.x, cell.y, cell.width, cell.height);
+                        pivot = new Vector2(.5f, .5f);
                     }
                     rects.Add(new SpriteRect { name = names[i], rect = rect, pivot = pivot, alignment = SpriteAlignment.Custom,
                         spriteID = existing.TryGetValue(names[i], out var retained) ? retained.spriteID : GUID.Generate() });

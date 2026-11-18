@@ -259,7 +259,7 @@ namespace Aevareth.Editor
         private static void ValidateAdditionalWildlifeNode(MapNodeDefinition node, MapDefinition map, int index, MonsterDefinition native)
         {
             var gate = map.Nodes.Single(item => item.Id == "wild-ruins");
-            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.Legendary || !node.AllowReplay ||
+            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.Legendary ||
                 node.WildPool == null || node.WildPool.Length != 1 || node.WildPool[0] != native || node.Level != gate.Level ||
                 node.PrerequisiteNodeIds == null || !node.PrerequisiteNodeIds.SequenceEqual(new[] { gate.Id }) ||
                 node.NeighborNodeIds == null || !node.NeighborNodeIds.SequenceEqual(new[] { gate.Id }) ||

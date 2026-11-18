@@ -315,6 +315,8 @@ namespace Aevareth.Editor
                 actor.FindPropertyRelative("Visual").objectReferenceValue = visual;
                 actor.FindPropertyRelative("Trigger").objectReferenceValue = point.GetComponent<Collider2D>();
                 actor.FindPropertyRelative("WorldId").stringValue = map.Id;actor.FindPropertyRelative("LocationId").stringValue = location;
+                actor.FindPropertyRelative("PracticeSign").objectReferenceValue = null;
+                actor.FindPropertyRelative("StaysAfterStepId").stringValue = string.Empty;
                 actor.FindPropertyRelative("AlternativeLocationId").stringValue = pointFields.FindProperty("_alternativeLocationId").stringValue;
                 actor.FindPropertyRelative("Identity").stringValue = node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? string.Empty : CampaignActorIdentity(speaker);
             }
