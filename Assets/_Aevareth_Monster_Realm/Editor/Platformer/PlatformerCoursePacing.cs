@@ -41,28 +41,41 @@ namespace Aevareth.Editor
             foreach (var world in FallingStarStory.Worlds)
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world.Id + ".asset");
-                foreach (var node in map.Nodes) SetFirstClearGate(world, node);
+                bool changed = false;
+                foreach (var node in map.Nodes) changed |= SetFirstClearGate(world, node);
+                if (!changed) continue;
+                Debug.Log("FIRST_CLEAR_GATES " + world.Id);
                 EditorUtility.SetDirty(map);
                 AssetDatabase.SaveAssetIfDirty(map);
             }
         }
 
-        internal static void SetFirstClearGate(StoryWorld world, MapNodeDefinition node)
+        internal static bool SetFirstClearGate(StoryWorld world, MapNodeDefinition node)
         {
+            bool changed = false;
+            bool Assign(ref string[] current, string[] required)
+            {
+                if ((current ?? Array.Empty<string>()).SequenceEqual(required)) return false;
+                current = required;
+                return true;
+            }
             const string prefix = "roaming-wild-";
             if (node.Trigger == NodeTrigger.Wild && node.Id.StartsWith(prefix, StringComparison.Ordinal) &&
                 int.TryParse(node.Id.Substring(prefix.Length), out int number) && number != 8)
             {
                 // Finite roadside wildlife should open as the chapter unfolds, even if a player leaves
-                // the unrelated optional ruins individual alone. The reserve and secret keep their own gates.
-                node.PrerequisiteNodeIds = Array.Empty<string>();
-                node.AdventureRequiredFlags = number <= 2 ? Array.Empty<string>() :
-                    new[] { AdventureFlags.Done(world.Beats[number <= 5 ? 0 : 1].Id) };
+                // the optional ruins individual alone. Extra off-route families still reward a ruins expedition.
+                bool ruinsDiscovery = world.Index == 0 && (number == 3 || number == 4 || number == 7) ||
+                    (world.Index == 1 || world.Index == 2) && number == 7 || world.Index == 4 && number == 9;
+                changed |= Assign(ref node.PrerequisiteNodeIds, ruinsDiscovery ? new[] { "wild-ruins" } : Array.Empty<string>());
+                changed |= Assign(ref node.AdventureRequiredFlags, number <= 2 ? Array.Empty<string>() :
+                    new[] { AdventureFlags.Done(world.Beats[number <= 5 ? 0 : 1].Id) });
             }
             if (world.Index >= 6 && node.Id == "sentinel")
-                node.AdventureRequiredFlags = new[] { AdventureFlags.Done(world.Beats[2].Id) };
+                changed |= Assign(ref node.AdventureRequiredFlags, new[] { AdventureFlags.Done(world.Beats[2].Id) });
             if (world.Id == "astral-reverie" && node.Id == "adv-astral-reverie-act-vow-provenance-trial-a")
-                node.AdventureRequiredFlags = new[] { AdventureFlags.Done(world.Beats[4].Id) };
+                changed |= Assign(ref node.AdventureRequiredFlags, new[] { AdventureFlags.Done(world.Beats[4].Id) });
+            return changed;
         }
 
         [MenuItem("Tools/Aevareth/Platformer/Place First Clear Road Habitats")]

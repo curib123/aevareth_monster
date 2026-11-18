@@ -96,7 +96,7 @@ namespace Aevareth.Tests.EditMode
                     string.Join(", ", wildPools[id].Select(slot => slot.Key + "=" + slot.Value)) +
                     "; available combat profiles: " + string.Join(", ", profiles[id]));
                 if (longest[id] > 30 - world.Index + .05f || trainers[id].Count < 1 + world.Index / 3 ||
-                    habitats[id].Count < 3 + world.Index || families[id].Count < (world.Index >= 4 ? 5 : 2) ||
+                    habitats[id].Count != 3 + world.Index || families[id].Count < (world.Index >= 4 ? 5 : 2) ||
                     speakers[id].Count < 3 + (world.Index + 1) / 2) shortfalls.Add(evidence);
             }
             Assert.That(shortfalls, Is.Empty, string.Join("\n", shortfalls));

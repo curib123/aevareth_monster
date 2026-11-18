@@ -4568,7 +4568,8 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds: []
+    PrerequisiteNodeIds:
+    - wild-ruins
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 0
