@@ -32,6 +32,42 @@ namespace Aevareth.Editor
         public static float DefaultWidth(int world) => 360f + 132f * world - 4f * world * world;
         public static float DefaultWalk(int world) => 180f + 20f * world;
 
+        [MenuItem("Tools/Aevareth/Platformer/Register Verdant Scene Checkpoints")]
+        public static void AuthorVerdantCheckpointRegistry()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with an isolated AEVARETH_TEST_SESSION.");
+            var atlas = EditorSceneManager.OpenScene(Root + "Scenes/World Map/World Map.unity", OpenSceneMode.Single);
+            var owner = atlas.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+            var fields = new SerializedObject(owner);
+            var entries = fields.FindProperty("_courseScenes");
+            var entry = Enumerable.Range(0, entries.arraySize).Select(i => entries.GetArrayElementAtIndex(i))
+                .Single(e => ((MapDefinition)e.FindPropertyRelative("Map").objectReferenceValue)?.Id == "verdant-reach");
+            var map = (MapDefinition)entry.FindPropertyRelative("Map").objectReferenceValue;
+            var template = (PlatformerAdventureView)entry.FindPropertyRelative("Template").objectReferenceValue;
+            var scene = EditorSceneManager.OpenPreviewScene(entry.FindPropertyRelative("ScenePath").stringValue);
+            string[] supplemental;
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                if (map.Nodes.Any(n => !course.SupportsLocation(map.Id, n.Id)))
+                    throw new InvalidOperationException("A saved Verdant checkpoint is unbound.");
+                supplemental = map.Nodes.Where(n => !template.SupportsLocation(map.Id, n.Id)).Select(n => n.Id).ToArray();
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+            var registered = entry.FindPropertyRelative("SceneOnlyLocations");
+            if (!supplemental.SequenceEqual(Enumerable.Range(0, registered.arraySize).Select(i => registered.GetArrayElementAtIndex(i).stringValue)))
+            {
+                registered.arraySize = supplemental.Length;
+                for (int i = 0; i < supplemental.Length; i++) registered.GetArrayElementAtIndex(i).stringValue = supplemental[i];
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(atlas);
+                if (!EditorSceneManager.SaveScene(atlas)) throw new InvalidOperationException("Could not save " + atlas.path);
+            }
+            Debug.Log("COURSE_SCENE_CHECKPOINTS " + map.Id + " " + string.Join(", ", supplemental));
+        }
+
         [MenuItem("Tools/Aevareth/Platformer/Apply Selected World Pacing")]
         public static void Apply()
         {
@@ -201,9 +237,13 @@ namespace Aevareth.Editor
             float low = bounds.yMin + half, high = bounds.yMax - half;
             if (high < low) high = low = bounds.center.y;
             var reference = far.First().renderer.bounds;
-            float start = camera.transform.position.y, response = far.Key.factor.y;
-            float bottom = low - half - (low - start) * response;
-            float top = high + half - (high - start) * response;
+            // The parallax owner can enable after the camera has snapped to a saved position at any supported aspect.
+            float baseHalf = camera.orthographicSize;
+            float startLow = Mathf.Min(camera.transform.position.y, Mathf.Min(bounds.center.y, bounds.yMin + baseHalf));
+            float startHigh = Mathf.Max(camera.transform.position.y, Mathf.Max(bounds.center.y, bounds.yMax - baseHalf));
+            float response = far.Key.factor.y;
+            float bottom = low - half + Mathf.Min((startLow - low) * response, (startHigh - low) * response);
+            float top = high + half + Mathf.Max((startLow - high) * response, (startHigh - high) * response);
             if (reference.min.y <= bottom && reference.max.y >= top) return false;
             float zoom = Mathf.Max(1f, (top - bottom + .12f) / reference.size.y);
             float middle = (top + bottom) * .5f;

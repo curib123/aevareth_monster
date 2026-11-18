@@ -25,6 +25,8 @@ namespace Aevareth.Tests.EditMode
                 var entry = CourseEntry(owner, worldId);
                 var map = (MapDefinition)entry.FindPropertyRelative("Map").objectReferenceValue;
                 var template = (PlatformerAdventureView)entry.FindPropertyRelative("Template").objectReferenceValue;
+                var overrides = entry.FindPropertyRelative("SceneOnlyLocations");
+                var sceneOnly = Enumerable.Range(0, overrides.arraySize).Select(i => overrides.GetArrayElementAtIndex(i).stringValue).ToArray();
                 string path = entry.FindPropertyRelative("ScenePath").stringValue;
                 Assert.That(template, Is.Not.Null, worldId);
                 Assert.That(EditorUtility.IsPersistent(template), Is.True, worldId + " needs a saved template asset.");
@@ -42,6 +44,8 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(view.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null, path);
                     var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                     Assert.That(points, Is.Not.Empty, path + " must contain its own story triggers.");
+                    Assert.That(sceneOnly, Is.EquivalentTo(map.Nodes.Where(n => !template.SupportsLocation(worldId, n.Id)).Select(n => n.Id)),
+                        worldId + " cold entry must register exactly the scene-owned overrides.");
                     foreach (var node in map.Nodes)
                     {
                         string context = worldId + "/" + node.Id;
