@@ -36627,7 +36627,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_AnchoredPosition: {x: 92.035286, y: 13.80529}
   m_SizeDelta: {x: 170.7201, y: 227.62679}
   m_Pivot: {x: 0.50651044, y: 0.24609375}
 --- !u!114 &165110876
@@ -148934,7 +148934,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_AnchoredPosition: {x: 92.035286, y: 13.80529}
   m_SizeDelta: {x: 202.17862, y: 269.5715}
   m_Pivot: {x: 0.52408856, y: 0.2763672}
 --- !u!114 &662363124
@@ -173389,7 +173389,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_AnchoredPosition: {x: 92.035286, y: 13.80529}
   m_SizeDelta: {x: 151.9755, y: 202.63399}
   m_Pivot: {x: 0.5, y: 0.21484375}
 --- !u!114 &794642243
@@ -209699,33 +209699,53 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: 2e4be58827207d14c869e82e99593f9c, type: 2}
     Template: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity
+    SceneOnlyLocations:
+    - exploration-cache-3
+    - exploration-cache-4
+    - roaming-wild-1
+    - roaming-wild-2
+    - roaming-wild-3
+    - roaming-wild-4
+    - roaming-wild-5
+    - roaming-wild-6
+    - roaming-wild-7
+    - roaming-wild-8
   - Map: {fileID: 11400000, guid: eb8504cc185cfd447abb4587342d589e, type: 2}
     Template: {fileID: 5571109002682810660, guid: 620be9ee46893634498fc61046be2b7b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: ffef030fe3106c443a8c3a77e1f92b8d, type: 2}
     Template: {fileID: 2889719112990100240, guid: 4c6a573a78e9de14ca2d61baf1db7913, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfall Peaks.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: 4ad7aee3142f3a44988f1c7cd9910e51, type: 2}
     Template: {fileID: 8066372028383164280, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Zephyr Heights.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: 5357262367a868947a6055226c24c2e4, type: 2}
     Template: {fileID: 6121209597900976743, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Stormforge Reach.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: f9abf48974880754193b8cea6f561022, type: 2}
     Template: {fileID: 3929727232943265689, guid: 3267dff69cdd7b644845f1fd6d3009c2, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Frostveil Expanse.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: 7c39661b5afc55245a885f1768ab5a4f, type: 2}
     Template: {fileID: 1854812055298007370, guid: c675fb2cd7072524c8f49334a493b99f, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Dawnspire Sanctuary.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: 62875032f6f1cd64bac8aca55a097441, type: 2}
     Template: {fileID: 7887962851490356745, guid: b621db8a29f6c294d92a4a38ed78918b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Umbral Hollow.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: a8a3941d69007bb44a3832d4a4bbc207, type: 2}
     Template: {fileID: 1841713865321879013, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Venomfen Marsh.unity
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: 245835c4d913b6f48bba72b49bc66de0, type: 2}
     Template: {fileID: 2645441280629900366, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Astral Reverie.unity
+    SceneOnlyLocations: []
   _verdantCourse: {fileID: 0}
   _platformerCanvasSortingOrder: 100
   _worldUnlock: {fileID: 1574618802}
@@ -306442,7 +306462,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_AnchoredPosition: {x: 92.035286, y: 13.80529}
   m_SizeDelta: {x: 204.01244, y: 272.0166}
   m_Pivot: {x: 0.52408856, y: 0.30371094}
 --- !u!114 &1439554920
@@ -409261,7 +409281,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 92.035286, y: 13.805293}
+  m_AnchoredPosition: {x: 92.035286, y: 13.80529}
   m_SizeDelta: {x: 232.69678, y: 310.2624}
   m_Pivot: {x: 0.49414062, y: 0.29882812}
 --- !u!114 &1852023475

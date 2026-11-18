@@ -310,14 +310,74 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
-        private void OpenWorld(MapDefinition source)
+        [UnityTest, Timeout(45000)]
+        public IEnumerator VerdantResidentsAndInsectsMoveAndThePracticeSignRequiresAnInRangeTap()
+        {
+            _folder = Path.Combine(JourneySavePaths.DirectoryPath, "ElementalDiscoveries", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_folder);
+            var source = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
+            string scenePath = Root + "Scenes/Platformer/Verdant Reach.unity";
+            yield return SceneManager.LoadSceneAsync(scenePath, new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
+            _scene = SceneManager.GetSceneByPath(scenePath);
+            OpenWorld(source, true);
+
+            var patrol = _view.GetComponentInChildren<PlatformerResidentPatrol>(true);
+            var resident = Read<Transform>(patrol, "_visual");
+            var sensor = Read<PlatformerStoryPoint>(patrol, "_point").transform;
+            resident.gameObject.SetActive(true);
+            _body.position = (Vector2)resident.position + Vector2.right * 4f;
+            _body.transform.position = _body.position;
+            Vector3 residentStart = resident.position, sensorStart = sensor.position;
+            var fleet = _view.GetComponentInChildren<PlatformerAmbientFlights>(true);
+            var openFlight = Read<PlatformerAmbientFlights.Flight[]>(fleet, "_flights").Single(f => string.IsNullOrEmpty(f.BeginsAfterStep));
+            float timeout = Time.realtimeSinceStartup + 14f;
+            Sprite firstFrame = null;
+            bool animated = false;
+            float displacement = 0f;
+            while (Time.realtimeSinceStartup < timeout && (!animated || displacement < .05f))
+            {
+                yield return null;
+                displacement = Mathf.Max(displacement, Mathf.Abs(resident.position.x - residentStart.x));
+                Assert.That((resident.position - residentStart - (sensor.position - sensorStart)).sqrMagnitude, Is.LessThan(.001f));
+                if (!openFlight.Body.enabled) continue;
+                if (firstFrame == null) firstFrame = openFlight.Body.sprite;
+                else animated |= openFlight.Body.sprite != firstFrame;
+            }
+            Assert.That(displacement, Is.GreaterThanOrEqualTo(.05f), "The resident walks with its interaction target.");
+            Assert.That(animated, Is.True, "The first wildlife pass uses different authored wing frames.");
+            AevarethUiPreferences.ReducedMotion = true;
+            yield return null;
+            yield return null;
+            Assert.That(openFlight.Body.enabled, Is.False);
+
+            var reserve = _map.Nodes.Single(n => n.PracticeReserve);
+            Assert.That(_session.TryBeginPlatformerTravel(_map, reserve.Id) && _session.ArriveAtNode(), Is.True, _session.LastError);
+            Assert.That(_session.VisitNode(_map, reserve.Id, 4), Is.EqualTo(NodeVisitResult.Battle));
+            Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
+            ReloadOwner();
+            var presentation = _view.GetComponent<PlatformerStoryPresentation>();
+            presentation.enabled = true;
+            var point = _view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(_map.Id, reserve.Id));
+            point.enabled = true;
+            yield return null;
+            Assert.That(point.RequiresTap, Is.True);
+            Assert.That(_owner.TryEnterPlatformerLocation(reserve.Id), Is.True);
+            Assert.That(_session.Encounter, Is.Null, "Standing on the completed reserve leaves walking uninterrupted.");
+            _body.position = point.GuidePosition + Vector2.right * 10f;
+            Assert.That(point.TryTap(), Is.False);
+            Assert.That(point.RestoreCheckpoint() && point.TryTap(), Is.True);
+            Assert.That(_session.Encounter?.Node, Is.SameAs(reserve));
+        }
+
+        private void OpenWorld(MapDefinition source, bool includeReserve = false)
         {
             _map = Object.Instantiate(source);
             _map.RequiredWorldId = _map.RequiredWorldNodeId = null;
             // The authored course and canonical reward/monster definitions are real. This fixture
             // isolates their discovery interactions from the separately tested campaign story gates.
             _map.Nodes = new[] { new MapNodeDefinition { Id = "arrival", Trigger = NodeTrigger.None } }
-                .Concat(_map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(node) != null)).ToArray();
+                .Concat(_map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(node) != null ||
+                    includeReserve && node.PracticeReserve)).ToArray();
             foreach (var node in _map.Nodes)
             {
                 node.PrerequisiteNodeIds = Array.Empty<string>();

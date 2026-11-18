@@ -16,6 +16,7 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerTreasureChest _chest;
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
         [SerializeField] private SpriteRenderer _tapArtwork;
+        [SerializeField] private GameObject _practiceSign;
         [SerializeField, Min(.1f)] private float _interactionDistance = 2.4f;
         [SerializeField] private bool _onlyWhenAvailable;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
@@ -24,7 +25,8 @@ namespace Aevareth.UI
         private float _retryAt;
         private bool _inDiscovery;
 
-        public bool RequiresTap => _chest != null || _legendaryReveal != null;
+        private bool PracticeSignShown => _practiceSign != null && _practiceSign.activeInHierarchy;
+        public bool RequiresTap => _chest != null || _legendaryReveal != null || PracticeSignShown;
 
         internal bool ContainsTap(Camera camera, Vector2 screenPosition)
         {
@@ -120,6 +122,7 @@ namespace Aevareth.UI
                 !string.Equals(_owner.CurrentMap.Id, _worldId, System.StringComparison.Ordinal) ||
                 _player == null || string.IsNullOrWhiteSpace(_locationId)) return false;
             if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return false;
+            if (tapped && PracticeSignShown) return _owner.TryPracticePlatformerReserve(_locationId);
             if (tapped && _legendaryReveal != null)
             {
                 if (!_owner.TryCommitPlatformerLegendaryEncounter(_worldId, _locationId)) return false;
