@@ -45,6 +45,30 @@ namespace Aevareth.Editor
                 scenes.Any(scene => !scene.StartsWith(SceneRoot, StringComparison.Ordinal) || !File.Exists(scene)))
                 throw new InvalidOperationException("The enabled game scenes must exist, with Bootstrap first and Verdant Reach included.");
 
+            Directory.CreateDirectory(Path.GetDirectoryName(output));
+            Directory.CreateDirectory(Path.GetDirectoryName(receiptPath));
+            WithPlaytestSettings(identifier, productName, cheatBuild, adventureProfile, () =>
+            {
+                BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes, locationPathName = output, target = BuildTarget.Android,
+                    options = BuildOptions.DetailedBuildReport | (cheatBuild ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None),
+                    extraScriptingDefines = cheatBuild ? new[] { "AEVARETH_ANDROID_CHEAT_TEST" } :
+                        adventureProfile ? new[] { "AEVARETH_ADVENTURE_PROFILE" } : Array.Empty<string>()
+                });
+                var receipt = CreateReceipt(report, output, scenes, false);
+                File.WriteAllText(receiptPath, JsonUtility.ToJson(receipt, true));
+                if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
+                    throw new InvalidOperationException("Playtest APK build failed; inspect its receipt and Editor log.");
+                if (receipt.applicationId != identifier)
+                    throw new InvalidOperationException("The built APK did not use the selected playtest package.");
+            });
+            Debug.Log("AEVARETH_PLAYTEST_BUILD_SUCCEEDED " + output + " applicationId=" + identifier);
+        }
+
+        private static void WithPlaytestSettings(string identifier, string productName, bool cheatBuild, bool adventureProfile, Action build)
+        {
+            using var files = new PlaytestBuildFiles();
             var backend = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android);
             var architectures = PlayerSettings.Android.targetArchitectures;
             var orientation = PlayerSettings.defaultInterfaceOrientation;
@@ -77,25 +101,7 @@ namespace Aevareth.Editor
                 EditorUserBuildSettings.allowDebugging = cheatBuild;
                 EditorUserBuildSettings.connectProfiler = false;
                 if (adventureProfile) PlayerSettings.enableFrameTimingStats = true;
-                Directory.CreateDirectory(Path.GetDirectoryName(output));
-                Directory.CreateDirectory(Path.GetDirectoryName(receiptPath));
-                WithPlaytestIdentity(identifier, productName, () =>
-                {
-                    BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
-                    {
-                        scenes = scenes, locationPathName = output, target = BuildTarget.Android,
-                        options = BuildOptions.DetailedBuildReport | (cheatBuild ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None),
-                        extraScriptingDefines = cheatBuild ? new[] { "AEVARETH_ANDROID_CHEAT_TEST" } :
-                            adventureProfile ? new[] { "AEVARETH_ADVENTURE_PROFILE" } : Array.Empty<string>()
-                    });
-                    var receipt = CreateReceipt(report, output, scenes, false);
-                    File.WriteAllText(receiptPath, JsonUtility.ToJson(receipt, true));
-                    if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
-                        throw new InvalidOperationException("Playtest APK build failed; inspect its receipt and Editor log.");
-                    if (receipt.applicationId != identifier)
-                        throw new InvalidOperationException("The built APK did not use the selected playtest package.");
-                });
-                Debug.Log("AEVARETH_PLAYTEST_BUILD_SUCCEEDED " + output + " applicationId=" + identifier);
+                WithPlaytestIdentity(identifier, productName, build);
             }
             finally
             {
@@ -114,6 +120,75 @@ namespace Aevareth.Editor
                 EditorUserBuildSettings.allowDebugging = debugging;
                 EditorUserBuildSettings.connectProfiler = profiler;
                 PlayerSettings.enableFrameTimingStats = frameTimings;
+            }
+        }
+
+        private sealed class PlaytestBuildFiles : IDisposable
+        {
+            private const string ResourcesFolder = "Assets/Resources";
+            private static readonly string[] Files =
+            {
+                "ProjectSettings/ProjectSettings.asset",
+                ResourcesFolder + "/PerformanceTestRunInfo.json",
+                ResourcesFolder + "/PerformanceTestRunInfo.json.meta",
+                ResourcesFolder + "/PerformanceTestRunSettings.json",
+                ResourcesFolder + "/PerformanceTestRunSettings.json.meta",
+                ResourcesFolder + ".meta"
+            };
+
+            private readonly bool _hadFolder = Directory.Exists(ResourcesFolder);
+            private readonly string _backup = Path.Combine("Temp", "AndroidPlaytestRestore-" + Guid.NewGuid().ToString("N"));
+            private readonly byte[][] _originals = Files.Select(path => File.Exists(path) ? File.ReadAllBytes(path) : null).ToArray();
+
+            public PlaytestBuildFiles()
+            {
+                // Reserve the original bytes on the project volume before the build can exhaust its staging space.
+                Directory.CreateDirectory(_backup);
+                try
+                {
+                    for (int i = 0; i < Files.Length; i++)
+                        if (_originals[i] != null) File.WriteAllBytes(Backup(i), _originals[i]);
+                }
+                catch { RemoveBackup(); throw; }
+            }
+
+            public void Dispose()
+            {
+                // A failed build can serialize temporary PlayerSettings and skip the performance package's post-build cleanup.
+                // Move the reserved original back atomically and retain any untouched user files and original GUIDs.
+                if (_hadFolder) Directory.CreateDirectory(ResourcesFolder);
+                for (int i = 0; i < Files.Length; i++)
+                {
+                    string path = Files[i];
+                    byte[] original = _originals[i];
+                    if (original == null)
+                    {
+                        if (path == ResourcesFolder + ".meta" && Directory.Exists(ResourcesFolder) &&
+                            Directory.EnumerateFileSystemEntries(ResourcesFolder).Any()) continue;
+                        if (File.Exists(path)) File.Delete(path);
+                    }
+                    else if (File.Exists(path))
+                    {
+                        if (!File.ReadAllBytes(path).SequenceEqual(original)) File.Replace(Backup(i), path, null);
+                    }
+                    else
+                    {
+                        Directory.CreateDirectory(Path.GetDirectoryName(path));
+                        File.Move(Backup(i), path);
+                    }
+                }
+                if (!_hadFolder && Directory.Exists(ResourcesFolder) && !Directory.EnumerateFileSystemEntries(ResourcesFolder).Any())
+                    Directory.Delete(ResourcesFolder);
+                RemoveBackup();
+            }
+
+            private string Backup(int index) => Path.Combine(_backup, index.ToString());
+
+            private void RemoveBackup()
+            {
+                for (int i = 0; i < Files.Length; i++)
+                    if (File.Exists(Backup(i))) File.Delete(Backup(i));
+                Directory.Delete(_backup);
             }
         }
 

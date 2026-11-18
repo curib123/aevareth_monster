@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Text;
 using System.Reflection;
 using Aevareth.Core;
 using Aevareth.Editor;
@@ -35,6 +37,79 @@ namespace Aevareth.Tests.EditMode
             else scope.Invoke(null, args);
             Assert.That(PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), Is.EqualTo(productionId));
             Assert.That(PlayerSettings.productName, Is.EqualTo(product));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FailedPlaytestRestoresDiskSettingsAndPerformanceResources(bool existingResources)
+        {
+            ValidationSession.RequireSafeStorage();
+            const string projectSettings = "ProjectSettings/ProjectSettings.asset";
+            const string folder = "Assets/Resources";
+            string[] paths = { folder + "/PerformanceTestRunInfo.json", folder + "/PerformanceTestRunInfo.json.meta",
+                folder + "/PerformanceTestRunSettings.json", folder + "/PerformanceTestRunSettings.json.meta" };
+            byte[] ReadFile(string path) => File.Exists(path) ? File.ReadAllBytes(path) : null;
+            byte[][] originals = paths.Select(ReadFile).ToArray();
+            byte[] originalSettings = File.ReadAllBytes(projectSettings);
+            byte[] folderMeta = ReadFile(folder + ".meta");
+            bool hadFolder = Directory.Exists(folder), frameTimings = PlayerSettings.enableFrameTimingStats;
+            var settingsBefore = new SettingsSnapshot();
+            try
+            {
+                Directory.CreateDirectory(folder);
+                if (existingResources)
+                {
+                    for (int i = 0; i < paths.Length; i++)
+                        if (originals[i] == null)
+                            File.WriteAllText(paths[i], paths[i].EndsWith(".meta", StringComparison.Ordinal) ?
+                                "fileFormatVersion: 2\nguid: " + Guid.NewGuid().ToString("N") + "\nTextScriptImporter:\n  externalObjects: {}\n" :
+                                "{\"preserve\":true}\n");
+                }
+                byte[][] expected = paths.Select(ReadFile).ToArray();
+                var scope = typeof(AndroidPlaytestBuild).GetMethod("WithPlaytestSettings", BindingFlags.Static | BindingFlags.NonPublic);
+                bool activeTimings = false, activeLabel = false, temporaryIdentityOnDisk = false;
+                Action fail = () =>
+                {
+                    activeTimings = PlayerSettings.enableFrameTimingStats;
+                    activeLabel = PlayerSettings.productName == "Rollback probe";
+                    // The native pipeline persisted the temporary identity before returning its failed report.
+                    var live = AssetDatabase.LoadAllAssetsAtPath(projectSettings).OfType<PlayerSettings>().Single();
+                    EditorUtility.SetDirty(live);
+                    AssetDatabase.SaveAssets();
+                    temporaryIdentityOnDisk = File.ReadAllText(projectSettings).Contains("Rollback probe");
+                    TestContext.WriteLine($"Applied timing={activeTimings}, label={activeLabel}, disk label={temporaryIdentityOnDisk}.");
+                    foreach (string path in paths)
+                    {
+                        if (existingResources) File.Delete(path);
+                        else File.WriteAllBytes(path, Encoding.UTF8.GetBytes("{}"));
+                    }
+                    throw new BuildFailedException("Injected failure after the actual settings and resource writes.");
+                };
+                var error = Assert.Throws<TargetInvocationException>(() => scope.Invoke(null,
+                    new object[] { "com.aevareth.monster.adventure.test", "Rollback probe", false, true, fail }));
+                Assert.That(error.InnerException, Is.TypeOf<BuildFailedException>());
+                Assert.That(activeTimings && activeLabel, Is.True, "The build activated both its profile and identity.");
+                Assert.That(temporaryIdentityOnDisk, Is.True, "The test must persist the temporary product before failing the build.");
+                Assert.That(File.ReadAllBytes(projectSettings), Is.EqualTo(originalSettings));
+                Assert.That(PlayerSettings.enableFrameTimingStats, Is.EqualTo(frameTimings));
+                settingsBefore.AssertUnchanged();
+                for (int i = 0; i < paths.Length; i++)
+                    Assert.That(ReadFile(paths[i]), Is.EqualTo(expected[i]), paths[i]);
+            }
+            finally
+            {
+                for (int i = 0; i < paths.Length; i++)
+                {
+                    if (originals[i] != null) File.WriteAllBytes(paths[i], originals[i]);
+                    else if (File.Exists(paths[i])) File.Delete(paths[i]);
+                }
+                if (!hadFolder && Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any())
+                    Directory.Delete(folder);
+                if (folderMeta != null) File.WriteAllBytes(folder + ".meta", folderMeta);
+                else if (!Directory.Exists(folder) && File.Exists(folder + ".meta")) File.Delete(folder + ".meta");
+                if (!File.ReadAllBytes(projectSettings).SequenceEqual(originalSettings))
+                    File.WriteAllBytes(projectSettings, originalSettings);
+            }
         }
 
         [Test]
