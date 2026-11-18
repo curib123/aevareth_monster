@@ -71,6 +71,8 @@ namespace Aevareth.Editor
                 challengeChanged |= SetChallenge("root-warden", 55, 82);
                 challengeChanged |= SetChallenge("guardian", 50, 40);
             }
+            if (world.Id == "umbral-hollow")
+                challengeChanged |= SetChallenge("guardian", 85, 74);
             var arrivalWild = map.Nodes.Single(n => n.Id == "roaming-wild-1" && n.Trigger == NodeTrigger.Wild);
             int arrivalLevel = Math.Max(2, GameBalance.Current.CampaignMinimum(depth));
             int hpCap = 13 + 6 * depth, offence = 55 + 5 * depth;

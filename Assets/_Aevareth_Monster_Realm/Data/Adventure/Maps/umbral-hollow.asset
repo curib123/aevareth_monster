@@ -28,7 +28,10 @@ MonoBehaviour:
   FieldSize: {x: 3200, y: 5685.866}
   CommonWildBaseHpCap: 55
   CommonWildOffencePercent: 90
-  ChallengeBudgets: []
+  ChallengeBudgets:
+  - NodeId: guardian
+    HpPercent: 85
+    OffencePercent: 74
   EncounterPool:
   - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
   - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
