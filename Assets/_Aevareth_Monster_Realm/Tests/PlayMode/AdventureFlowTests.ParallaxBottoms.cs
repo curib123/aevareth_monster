@@ -13,6 +13,105 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest, Timeout(300000)]
+        public IEnumerator CourseCameraKeepsPaintedSceneryThroughPortraitMotion(
+            [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string worldId)
+        {
+            ValidationSession.RequireSafeStorage();
+            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"" + worldId +
+                "\",\"currentNodes\":[{\"mapId\":\"" + worldId + "\",\"nodeId\":\"arrival\"}]}");
+            yield return OpenMap();
+            var course = ActiveCampaignCourse();
+            Assert.That(CurrentMapScreen().CurrentMap.Id, Is.EqualTo(worldId));
+            var camera = course.CourseCamera;
+            var follow = camera.GetComponent<PlatformerCamera>();
+            var bounds = (Rect)typeof(PlatformerCamera).GetField("_bounds", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(follow);
+            var parallax = course.GetComponentsInChildren<PlatformerParallax>(true);
+            var initial = camera.transform.position;
+            var originalTarget = camera.targetTexture;
+            var originalAspect = camera.aspect;
+            var originalClear = camera.clearFlags;
+            var originalColor = camera.backgroundColor;
+            var prior = RenderTexture.active;
+            string output = System.Environment.GetEnvironmentVariable("AEVARETH_CAMERA_EVIDENCE");
+            if (!string.IsNullOrEmpty(output))
+            {
+                Assert.That(Path.GetFullPath(output).StartsWith(Path.GetFullPath(Application.dataPath), System.StringComparison.OrdinalIgnoreCase), Is.False);
+                Directory.CreateDirectory(output);
+            }
+            try
+            {
+                foreach (int height in new[] { 192, 240, 270, 288 })
+                {
+                    // 9:16, 9:20, 9:22.5, 9:24. The landmarks stay in their real saved world positions.
+                    const int width = 108, poses = 8;
+                    var target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
+                    var frame = new Texture2D(width, height, TextureFormat.RGB24, false);
+                    var strip = new Texture2D(width * poses, height, TextureFormat.RGB24, false);
+                    try
+                    {
+                        camera.targetTexture = target;
+                        camera.aspect = (float)width / height;
+                        follow.enabled = true;
+                        follow.SnapToTarget();
+                        follow.enabled = false;
+                        camera.clearFlags = CameraClearFlags.SolidColor;
+                        float halfY = camera.orthographicSize, halfX = halfY * camera.aspect;
+                        float low = Mathf.Min(bounds.yMin + halfY, bounds.center.y);
+                        float high = Mathf.Max(bounds.yMax - halfY, bounds.center.y);
+                        var xs = new[] { 0f, .015f, .025f, .035f, .025f, .5f, 1f, 0f };
+                        var ys = new[] { 0f, .35f, 1f, .35f, 0f, .5f, 1f, 0f };
+                        for (int i = 0; i < poses; i++)
+                        {
+                            camera.transform.position = new Vector3(Mathf.Lerp(bounds.xMin + halfX, bounds.xMax - halfX, xs[i]),
+                                Mathf.Lerp(low, high, ys[i]), initial.z);
+                            foreach (var layer in parallax) layer.SendMessage("LateUpdate");
+                            // Rendering twice with opposite clears distinguishes an exposed background from legitimate pink or green paint.
+                            camera.backgroundColor = Color.magenta;
+                            camera.Render();
+                            RenderTexture.active = target;
+                            frame.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                            var before = frame.GetPixels32();
+                            camera.backgroundColor = Color.green;
+                            camera.Render();
+                            RenderTexture.active = target;
+                            frame.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                            var after = frame.GetPixels32();
+                            int exposed = 0;
+                            for (int pix = 0; pix < before.Length; pix++)
+                                if (before[pix].r - after[pix].r > 90 && after[pix].g - before[pix].g > 90) exposed++;
+                            if (exposed > 0 && !string.IsNullOrEmpty(output))
+                                File.WriteAllBytes(Path.Combine(output, worldId + "-exposed-" + height + "-" + i + ".png"), frame.EncodeToPNG());
+                            Assert.That(exposed, Is.Zero, worldId + " height=" + height + " pose=" + i + " clear-color pixels");
+                            strip.SetPixels32(i * width, 0, width, height, after);
+                        }
+                        if (!string.IsNullOrEmpty(output))
+                        {
+                            strip.Apply(false);
+                            File.WriteAllBytes(Path.Combine(output, worldId + "-108x" + height + ".png"), strip.EncodeToPNG());
+                        }
+                    }
+                    finally
+                    {
+                        camera.targetTexture = originalTarget;
+                        RenderTexture.active = prior;
+                        RenderTexture.ReleaseTemporary(target);
+                        Object.Destroy(frame);
+                        Object.Destroy(strip);
+                    }
+                }
+            }
+            finally
+            {
+                camera.aspect = originalAspect;
+                camera.clearFlags = originalClear;
+                camera.backgroundColor = originalColor;
+                camera.transform.position = initial;
+                follow.enabled = true;
+                follow.SnapToTarget();
+            }
+        }
+
         /// <summary>
         /// Tall Android phones and a lowered camera show more of the scenery below its authored art. In every world after Verdant Reach
         /// the Middle layer, with its bottom blend, must still reach the bottom of the view, so no hard edge shows above empty space.
