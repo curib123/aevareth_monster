@@ -74,9 +74,15 @@ namespace Aevareth.Tests.EditMode
             var fields = new SerializedObject(reveal);
             Assert.That(fields.FindProperty("_artwork").objectReferenceValue, Is.Not.Null);
             Assert.That(fields.FindProperty("_particles").objectReferenceValue, Is.Not.Null);
-            var audio = (AudioSource)fields.FindProperty("_audio").objectReferenceValue;
-            Assert.That(audio.clip, Is.Not.Null); Assert.That(audio.playOnAwake, Is.False);
-            Assert.That(audio.clip.length, Is.InRange(.8f, 1.2f));
+            var motion = fields.FindProperty("_motion").objectReferenceValue as PlatformerDiscoveryMotion;
+            Assert.That(motion, Is.Not.Null);
+            var motionFields = new SerializedObject(motion);
+            var audio = (AudioSource)motionFields.FindProperty("_audio").objectReferenceValue;
+            var clip = (AudioClip)motionFields.FindProperty("_revealSound").objectReferenceValue;
+            Assert.That(audio.playOnAwake, Is.False);
+            Assert.That(clip, Is.Not.Null);
+            Assert.That(AssetDatabase.GetAssetPath(clip), Is.EqualTo(Root + "Art/Audio/ElementalDiscoveries/" + id + "-reveal.wav"));
+            Assert.That(clip.length, Is.EqualTo(.48f).Within(.02f), "The cue accompanies the elemental reveal beat.");
             var root = course.transform.Find("Exploration Adventure");
             Assert.That(root, Is.Not.Null);
             Assert.That(root.GetComponentsInChildren<TextMesh>(true).Any(text => text.name == "Refuge Clue"), Is.True);

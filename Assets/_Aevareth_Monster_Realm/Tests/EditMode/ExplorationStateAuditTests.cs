@@ -18,12 +18,12 @@ namespace Aevareth.Tests.EditMode
         public void EveryCourseBehavesAtEveryStoryStateAndEveryOptionalPlaceWorksOnce()
         {
             var result = ExplorationStateAudit.Audit();
+            Assert.That(result.Findings, Is.Empty, string.Join("\n", result.Findings.Select(finding => finding.ToString())));
             Assert.That(result.Counts["states"], Is.GreaterThanOrEqualTo(90), "The campaign replay must reach every world.");
             Assert.That(result.Counts["reloads"], Is.GreaterThanOrEqualTo(80), "Every committed step is reloaded from disk and compared.");
             foreach (string sweep in new[] { "sweep-chest", "sweep-wild", "sweep-trainer", "sweep-npc" })
                 Assert.That(result.Counts.TryGetValue(sweep, out int count) ? count : 0, Is.GreaterThan(20), sweep + " must really run.");
             Assert.That(result.Counts.TryGetValue("migrated", out int migrated) ? migrated : 0, Is.EqualTo(4), "Saves from before the story change are replayed too.");
-            Assert.That(result.Findings, Is.Empty, string.Join("\n", result.Findings.Select(finding => finding.ToString())));
         }
     }
 }
