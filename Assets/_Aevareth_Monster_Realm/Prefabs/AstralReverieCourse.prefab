@@ -155932,7 +155932,7 @@ GameObject:
   - component: {fileID: 4826851825049221091}
   - component: {fileID: 3482055650708157344}
   m_Layer: 0
-  m_Name: Butterfly 1
+  m_Name: Crystal Mote 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -155948,7 +155948,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.14634146, y: 0.14634146, z: 0.14634146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7380240348497062597}
@@ -156002,8 +156002,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-  m_Color: {r: 0.77, g: 0.82, b: 1, a: 1}
+  m_Sprite: {fileID: 830336190, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -182512,7 +182512,7 @@ GameObject:
   - component: {fileID: 6242857659017259121}
   - component: {fileID: 1330766791180910383}
   m_Layer: 0
-  m_Name: Butterfly 2
+  m_Name: Crystal Mote 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -182528,7 +182528,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.14634146, y: 0.14634146, z: 0.14634146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7380240348497062597}
@@ -182582,8 +182582,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-  m_Color: {r: 0.77, g: 0.82, b: 1, a: 1}
+  m_Sprite: {fileID: 830336190, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -357251,28 +357251,34 @@ MonoBehaviour:
   _flights:
   - Body: {fileID: 3482055650708157344}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: 830336190, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1249126513, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1008067089, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1253127462, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
     Height: 0.58
     Depth: 0.75
     Seconds: 6.08
     Interval: 6
     WingBeat: 10
     BeginsAfterStep: astral-reverie-star-6
+    Motion: 1
+    Anchor: {fileID: 6923731282865697987}
+    Radius: {x: 1.35, y: 0.7}
   - Body: {fileID: 1330766791180910383}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: 830336190, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1249126513, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1008067089, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1253127462, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
     Height: -0.12
     Depth: 0.38
     Seconds: 7.68
     Interval: 8.2
     WingBeat: 10
     BeginsAfterStep: 
+    Motion: 1
+    Anchor: {fileID: 6584390000371368483}
+    Radius: {x: 1.35, y: 0.7}
 --- !u!1 &8984286777965521549
 GameObject:
   m_ObjectHideFlags: 0

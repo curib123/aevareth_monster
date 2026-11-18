@@ -7,6 +7,8 @@ namespace Aevareth.UI
     /// <summary>Flies a bounded set of authored sprite strips across the visible course.</summary>
     public sealed class PlatformerAmbientFlights : MonoBehaviour
     {
+        public enum Path { Crossing, Orbit, Land }
+
         [Serializable]
         public sealed class Flight
         {
@@ -14,9 +16,11 @@ namespace Aevareth.UI
             public Sprite[] Frames;
             public float Height = .65f, Depth = .55f, Seconds = 6f, Interval = 12f, WingBeat = 7f;
             public string BeginsAfterStep;
-            [NonSerialized] internal float Time, OriginX, OriginY;
-            [NonSerialized] internal int Pass;
-            [NonSerialized] internal bool Available;
+            public Path Motion;
+            public Transform Anchor;
+            public Vector2 Radius = new Vector2(1.1f, .45f);
+            [NonSerialized] internal float Time, OriginX, OriginY, Duration, Phase;
+            [NonSerialized] internal bool Available, Left;
         }
 
         [SerializeField] private Camera _camera;
@@ -24,18 +28,29 @@ namespace Aevareth.UI
         [SerializeField] private Flight[] _flights = Array.Empty<Flight>();
         private WorldMapScreen _owner;
         private WorldProgress _progress;
+        private System.Random _random;
 
         public void Bind(WorldMapScreen owner) { _owner = owner; _progress = null; }
 
         private void OnEnable()
         {
+            _random = new System.Random(Guid.NewGuid().GetHashCode());
             for (int i = 0; i < _flights.Length; i++)
             {
                 var flight = _flights[i];
-                flight.Time = -1f - i * 2.1f;
-                flight.Pass = i;
+                Schedule(flight, (.35f + .7f * i) * Range(.7f, 1.4f));
                 if (flight.Body != null) flight.Body.enabled = false;
             }
+        }
+
+        private float Range(float min, float max) => Mathf.Lerp(min, max, (float)_random.NextDouble());
+
+        private void Schedule(Flight flight, float delay)
+        {
+            flight.Time = -delay;
+            flight.Duration = Mathf.Max(.2f, flight.Seconds * Range(.85f, 1.15f));
+            flight.Phase = Range(0f, 2f * Mathf.PI);
+            flight.Left = _random.Next(2) == 0;
         }
 
         private void LateUpdate()
@@ -56,7 +71,10 @@ namespace Aevareth.UI
             foreach (var f in _flights)
             {
                 if (f.Body == null || f.Frames == null || f.Frames.Length == 0) continue;
-                if (quiet || !f.Available)
+                bool anchored = f.Motion != Path.Crossing;
+                if (quiet || !f.Available || anchored && (f.Anchor == null ||
+                    Mathf.Abs(f.Anchor.position.x - cameraPosition.x) > halfWidth + f.Radius.x ||
+                    Mathf.Abs(f.Anchor.position.y - cameraPosition.y) > halfHeight + f.Radius.y + 2f))
                 {
                     f.Body.enabled = false;
                     continue;
@@ -65,22 +83,40 @@ namespace Aevareth.UI
                 f.Time += Time.deltaTime;
                 if (f.Time < 0f) continue;
                 if (previous < 0f) { f.OriginX = cameraPosition.x; f.OriginY = cameraPosition.y; }
-                float t = f.Time / Mathf.Max(.2f, f.Seconds);
+                float t = f.Time / f.Duration;
                 if (t >= 1f)
                 {
                     f.Body.enabled = false;
-                    f.Pass++;
-                    f.Time = -f.Interval * (1f + .23f * Mathf.Sin(f.Pass * 2.4f));
+                    Schedule(f, Mathf.Max(.3f, f.Interval * Range(.7f, 1.3f)));
                     continue;
                 }
-                bool left = (f.Pass & 1) == 1;
-                float travel = Mathf.Lerp(-halfWidth, halfWidth, left ? 1f - t : t);
-                float x = Mathf.LerpUnclamped(f.OriginX, cameraPosition.x, f.Depth) + travel;
-                float y = Mathf.LerpUnclamped(f.OriginY, cameraPosition.y, f.Depth) + halfHeight * f.Height
-                    + .18f * Mathf.Sin(t * 9f + f.Pass) + .09f * Mathf.Sin(t * 17f);
+                float x, y;
+                bool resting = false;
+                if (f.Motion == Path.Orbit)
+                {
+                    float angle = f.Phase + (f.Left ? -1f : 1f) * t * Mathf.PI * 2f;
+                    x = f.Anchor.position.x + f.Radius.x * Mathf.Cos(angle);
+                    y = f.Anchor.position.y + f.Radius.y * Mathf.Sin(angle);
+                }
+                else if (f.Motion == Path.Land)
+                {
+                    // Approach, rest on the intake, then leave in the direction of flight.
+                    float approach = 1f - Mathf.SmoothStep(0f, 1f, t / .36f);
+                    float departure = Mathf.SmoothStep(0f, 1f, (t - .65f) / .35f);
+                    x = f.Anchor.position.x + (departure - approach) * (f.Left ? -1f : 1f) * f.Radius.x;
+                    y = f.Anchor.position.y + (approach + departure) * f.Radius.y;
+                    resting = t >= .36f && t <= .65f;
+                }
+                else
+                {
+                    float travel = Mathf.Lerp(-halfWidth, halfWidth, f.Left ? 1f - t : t);
+                    x = Mathf.LerpUnclamped(f.OriginX, cameraPosition.x, f.Depth) + travel;
+                    y = Mathf.LerpUnclamped(f.OriginY, cameraPosition.y, f.Depth) + halfHeight * f.Height
+                        + .18f * Mathf.Sin(t * 9f + f.Phase) + .09f * Mathf.Sin(t * 17f);
+                }
                 f.Body.transform.position = new Vector3(x, y, f.Body.transform.position.z);
-                f.Body.flipX = left;
-                f.Body.sprite = f.Frames[(int)(f.Time * Mathf.Max(1f, f.WingBeat)) % f.Frames.Length];
+                f.Body.flipX = f.Left;
+                f.Body.sprite = f.Frames[resting ? 0 : (int)(f.Time * Mathf.Max(1f, f.WingBeat)) % f.Frames.Length];
                 f.Body.enabled = true;
             }
         }

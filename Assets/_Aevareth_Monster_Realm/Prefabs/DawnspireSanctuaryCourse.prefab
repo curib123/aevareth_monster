@@ -164965,16 +164965,19 @@ MonoBehaviour:
   _flights:
   - Body: {fileID: 2361246713982561446}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: -1320371186, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: -150578024, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: -1839618735, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: -1198095651, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
     Height: 0.58
     Depth: 0.75
     Seconds: 5.72
     Interval: 6
     WingBeat: 10
     BeginsAfterStep: dawnspire-sanctuary-star-6
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
   - Body: {fileID: 2120817032465220212}
     Frames:
     - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
@@ -164987,6 +164990,9 @@ MonoBehaviour:
     Interval: 8.2
     WingBeat: 10
     BeginsAfterStep: 
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
 --- !u!1 &4960424647468569970
 GameObject:
   m_ObjectHideFlags: 0
@@ -232292,7 +232298,7 @@ GameObject:
   - component: {fileID: 622500925114353479}
   - component: {fileID: 2361246713982561446}
   m_Layer: 0
-  m_Name: Butterfly 1
+  m_Name: Swallow 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -232308,7 +232314,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.30351436, y: 0.30351436, z: 0.30351436}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8805022944214334939}
@@ -232362,7 +232368,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+  m_Sprite: {fileID: -1320371186, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
   m_Color: {r: 1, g: 0.92, b: 0.67, a: 1}
   m_FlipX: 0
   m_FlipY: 0

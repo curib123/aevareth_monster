@@ -14326,28 +14326,34 @@ MonoBehaviour:
   _flights:
   - Body: {fileID: 1648844544006970273}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: 338526682, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -928078463, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1271628253, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1686396081, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
     Height: 0.58
     Depth: 0.75
     Seconds: 5.84
     Interval: 6
     WingBeat: 10
     BeginsAfterStep: umbral-hollow-star-6
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
   - Body: {fileID: 5388148070775049564}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: 338526682, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -928078463, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1271628253, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1686396081, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
     Height: -0.12
     Depth: 0.38
     Seconds: 7.44
     Interval: 8.2
     WingBeat: 10
     BeginsAfterStep: 
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
 --- !u!1 &309392362213382573
 GameObject:
   m_ObjectHideFlags: 0
@@ -181825,7 +181831,7 @@ GameObject:
   - component: {fileID: 2347467385187212824}
   - component: {fileID: 1648844544006970273}
   m_Layer: 0
-  m_Name: Butterfly 1
+  m_Name: Lantern Moth 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -181841,7 +181847,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.14634146, y: 0.14634146, z: 0.14634146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4439289311829811523}
@@ -181895,8 +181901,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-  m_Color: {r: 0.77, g: 0.7, b: 1, a: 1}
+  m_Sprite: {fileID: 338526682, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -188963,7 +188969,7 @@ GameObject:
   - component: {fileID: 6871950012924225337}
   - component: {fileID: 5388148070775049564}
   m_Layer: 0
-  m_Name: Butterfly 2
+  m_Name: Lantern Moth 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -188979,7 +188985,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.14634146, y: 0.14634146, z: 0.14634146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4439289311829811523}
@@ -189033,8 +189039,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-  m_Color: {r: 0.77, g: 0.7, b: 1, a: 1}
+  m_Sprite: {fileID: 338526682, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

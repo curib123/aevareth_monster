@@ -369,7 +369,65 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(_session.Encounter?.Node, Is.SameAs(reserve));
         }
 
-        private void OpenWorld(MapDefinition source, bool includeReserve = false)
+        [UnityTest, Timeout(60000)]
+        public IEnumerator RegionalFlightPathsUseTheirSavedLandmarks(
+            [Values("stormforge-reach", "venomfen-marsh", "astral-reverie")] string world)
+        {
+            _folder = Path.Combine(JourneySavePaths.DirectoryPath, "ElementalDiscoveries", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_folder);
+            var source = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
+            string path = Root + "Scenes/Platformer/" + source.DisplayName + ".unity";
+            yield return SceneManager.LoadSceneAsync(path, new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
+            _scene = SceneManager.GetSceneByPath(path);
+            OpenWorld(source, restoredBeat: FallingStarStory.Find(world).Beats[5].Id);
+            var fleet = _view.GetComponentInChildren<PlatformerAmbientFlights>(true);
+            var flight = Read<PlatformerAmbientFlights.Flight[]>(fleet, "_flights")[0];
+            if (world == "stormforge-reach")
+            {
+                Assert.That(flight.Frames.All(frame => frame.name.StartsWith("Spark Moth")), Is.True);
+                // Re-enabling a scene gives its independent appearance schedule a fresh bounded phase.
+                var phases = new System.Collections.Generic.HashSet<float>();
+                for (int i = 0; i < 6; i++)
+                {
+                    fleet.enabled = false;
+                    fleet.enabled = true;
+                    phases.Add(Read<float>(flight, "Phase"));
+                    Assert.That(Read<float>(flight, "Duration"), Is.InRange(.85f * flight.Seconds, 1.15f * flight.Seconds));
+                }
+                Assert.That(phases.Count, Is.GreaterThan(1));
+                yield break;
+            }
+
+            Assert.That(flight.Anchor, Is.Not.Null);
+            var camera = _view.CourseCamera;
+            camera.GetComponent<PlatformerCamera>().enabled = false;
+            camera.transform.position = new Vector3(flight.Anchor.position.x, flight.Anchor.position.y, camera.transform.position.z);
+            fleet.Bind(_owner);
+            float duration = Read<float>(flight, "Duration");
+            Set(flight, "Time", duration * .45f);
+            fleet.SendMessage("LateUpdate");
+            Assert.That(flight.Body.enabled, Is.True);
+            Vector2 start = flight.Body.transform.position;
+            Set(flight, "Time", duration * .57f);
+            fleet.SendMessage("LateUpdate");
+            if (world == "venomfen-marsh")
+            {
+                Assert.That(flight.Motion, Is.EqualTo(PlatformerAmbientFlights.Path.Land));
+                Assert.That(Vector2.Distance(start, flight.Anchor.position), Is.LessThan(.001f));
+                Assert.That((Vector2)flight.Body.transform.position, Is.EqualTo(start));
+            }
+            else
+            {
+                Assert.That(flight.Motion, Is.EqualTo(PlatformerAmbientFlights.Path.Orbit));
+                Assert.That(flight.Frames.All(frame => frame.name.StartsWith("Crystal Mote")), Is.True);
+                Assert.That(Vector2.Distance(start, flight.Body.transform.position), Is.GreaterThan(.15f));
+            }
+            camera.transform.position += Vector3.right * 50f;
+            fleet.SendMessage("LateUpdate");
+            Assert.That(flight.Body.enabled, Is.False, "A distant landmark must not draw its inhabitants over the camera.");
+        }
+
+        private void OpenWorld(MapDefinition source, bool includeReserve = false, string restoredBeat = null)
         {
             _map = Object.Instantiate(source);
             _map.RequiredWorldId = _map.RequiredWorldNodeId = null;
@@ -391,7 +449,8 @@ namespace Aevareth.Tests.PlayMode
             _legendary.MaxHp = 1; _legendary.Defence = 0; _legendary.Attack = 1;
             secret.WildPool = new[] { _legendary };
             _path = Path.Combine(_folder, source.Id + ".json");
-            File.WriteAllText(_path, "{\"version\":13,\"activeMonsterId\":\"leafkit\",\"skillSeed\":7}");
+            string flags = restoredBeat == null ? "" : ",\"storyFlags\":[\"" + AdventureFlags.Done(restoredBeat) + "\"]";
+            File.WriteAllText(_path, "{\"version\":13,\"activeMonsterId\":\"leafkit\",\"skillSeed\":7" + flags + "}");
             _session = new WorldSession(_path); _session.SelectMap(_map);
             Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
             _ownerObject = new GameObject("Inactive discovery authority - " + source.Id); _ownerObject.SetActive(false);

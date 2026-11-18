@@ -40083,7 +40083,7 @@ GameObject:
   - component: {fileID: 4379775819511953507}
   - component: {fileID: 1449946595699233125}
   m_Layer: 0
-  m_Name: Butterfly 1
+  m_Name: Seedwing 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40099,7 +40099,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.14634146, y: 0.14634146, z: 0.14634146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6582130466771896595}
@@ -40153,8 +40153,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-  m_Color: {r: 0.76, g: 1, b: 0.84, a: 1}
+  m_Sprite: {fileID: 1543186239, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -65768,28 +65768,34 @@ MonoBehaviour:
   _flights:
   - Body: {fileID: 1449946595699233125}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: 1543186239, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1599533987, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1600707777, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1726120327, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
     Height: 0.58
     Depth: 0.75
     Seconds: 5.36
     Interval: 6
     WingBeat: 10
     BeginsAfterStep: zephyr-heights-star-6
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
   - Body: {fileID: 2193076903570479103}
     Frames:
-    - {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: 2033645422, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1360362000, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-    - {fileID: -1704795098, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
+    - {fileID: 1543186239, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1599533987, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: -1600707777, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+    - {fileID: 1726120327, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
     Height: -0.12
     Depth: 0.38
     Seconds: 6.96
     Interval: 8.2
     WingBeat: 10
     BeginsAfterStep: 
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
 --- !u!1 &2380137980820683388
 GameObject:
   m_ObjectHideFlags: 0
@@ -223734,7 +223740,7 @@ GameObject:
   - component: {fileID: 8693926892983276986}
   - component: {fileID: 2193076903570479103}
   m_Layer: 0
-  m_Name: Butterfly 2
+  m_Name: Seedwing 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -223750,7 +223756,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.14634146, y: 0.14634146, z: 0.14634146}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6582130466771896595}
@@ -223804,8 +223810,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 294638634, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
-  m_Color: {r: 0.76, g: 1, b: 0.84, a: 1}
+  m_Sprite: {fileID: 1543186239, guid: 87273fb6bb2068f4e970b249e693e0f2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

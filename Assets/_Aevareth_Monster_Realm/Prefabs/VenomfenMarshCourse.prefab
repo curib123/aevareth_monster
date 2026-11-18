@@ -146981,6 +146981,9 @@ MonoBehaviour:
     Interval: 6
     WingBeat: 10
     BeginsAfterStep: venomfen-marsh-star-6
+    Motion: 2
+    Anchor: {fileID: 4478622735684632859}
+    Radius: {x: 2.1, y: 0.95}
   - Body: {fileID: 2491285071045125356}
     Frames:
     - {fileID: -1520317795, guid: 854fccaf619b1c54a9cbb373576ca882, type: 3}
@@ -146993,6 +146996,9 @@ MonoBehaviour:
     Interval: 8.2
     WingBeat: 10
     BeginsAfterStep: 
+    Motion: 0
+    Anchor: {fileID: 0}
+    Radius: {x: 1.1, y: 0.45}
 --- !u!1 &4570579671096109107
 GameObject:
   m_ObjectHideFlags: 0

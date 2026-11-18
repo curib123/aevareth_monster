@@ -14,11 +14,18 @@ namespace Aevareth.Editor
     public static partial class PlatformerWorldSceneAuthoring
     {
         private const string WildlifeSheet = CampaignRoot + "Art/Worlds/Platformer/Adventure/wildlife-flight.png";
-        private static readonly string[] FlightSpecies = { "Swallow", "Butterfly", "Gull", "Dragonfly" };
-        private static readonly int[] RegionalFlight = { 0, 2, 0, 1, 3, 2, 1, 1, 3, 1 };
+        private const string ElementalFlightSheet = CampaignRoot + "Art/Worlds/Platformer/Adventure/elemental-flight.png";
+        private static readonly string[] FlightSpecies = { "Swallow", "Butterfly", "Gull", "Dragonfly",
+            "Spark Moth", "Seedwing", "Lantern Moth", "Crystal Mote" };
+        private static readonly int[] RegionalFlight = { 0, 2, 0, 5, 4, 2, 0, 6, 3, 7 };
 
         [MenuItem("Tools/Aevareth/Platformer/Apply Wildlife And Residents")]
-        public static void AuthorWildlifeAndResidents()
+        public static void AuthorWildlifeAndResidents() => AuthorWildlife(false);
+
+        [MenuItem("Tools/Aevareth/Platformer/Update Regional Flight Paths")]
+        public static void AuthorRegionalFlights() => AuthorWildlife(true);
+
+        private static void AuthorWildlife(bool flightsOnly)
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
@@ -27,7 +34,8 @@ namespace Aevareth.Editor
             var worlds = FallingStarStory.Worlds.Where(w => selected == "all" || w.Id == selected).ToArray();
             if (worlds.Length == 0) throw new InvalidOperationException("Select a world or all using AEVARETH_AUTHOR_WORLD.");
             string[] frames = FlightSpecies.SelectMany(kind => Enumerable.Range(0, 4).Select(i => kind + i)).ToArray();
-            var wildlife = ImportDiscoverySprites(WildlifeSheet, 4, 4, frames, false, true);
+            var wildlife = ImportDiscoverySprites(WildlifeSheet, 4, 4, frames.Take(16).ToArray(), false, true)
+                .Concat(ImportDiscoverySprites(ElementalFlightSheet, 4, 4, frames.Skip(16).ToArray(), false, true)).ToArray();
             foreach (var world in worlds)
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + world.Id + ".asset");
@@ -44,6 +52,11 @@ namespace Aevareth.Editor
                     }
                     else course = PrefabUtility.LoadPrefabContents(path);
                     bool changed = false;
+                    if (flightsOnly)
+                    {
+                        if (AddRegionalFlights(course, world, wildlife)) SaveExplorationCourse(course, path, scene, world.Index);
+                        continue;
+                    }
                     var reserve = map.Nodes.Single(n => n.Id == "roaming-wild-8");
                     foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary))
                     {
@@ -145,26 +158,58 @@ namespace Aevareth.Editor
 
         private static bool AddRegionalFlights(GameObject course, StoryWorld world, Sprite[] sprites)
         {
-            if (course.GetComponentInChildren<PlatformerAmbientFlights>(true) != null) return false;
-            var group = new GameObject("Ambient Wildlife Flights"); group.transform.SetParent(course.transform, false);
-            var flights = group.AddComponent<PlatformerAmbientFlights>();
+            var flights = course.GetComponentInChildren<PlatformerAmbientFlights>(true);
+            bool created = flights == null;
+            if (created)
+            {
+                var group = new GameObject("Ambient Wildlife Flights");
+                group.transform.SetParent(course.transform, false);
+                flights = group.AddComponent<PlatformerAmbientFlights>();
+            }
             var view = course.GetComponent<PlatformerAdventureView>();
             var fields = new SerializedObject(flights); fields.FindProperty("_camera").objectReferenceValue = view.CourseCamera;
             fields.FindProperty("_course").objectReferenceValue = view;
             var regions = LoadElementalFlightColors(world.Index);
             var slots = fields.FindProperty("_flights"); slots.arraySize = world.Index == 0 ? 3 : 2;
+            bool changed = created;
             for (int i = 0; i < slots.arraySize; i++)
             {
                 int species = world.Index == 0 ? new[] { 0, 1, 3 }[i] : RegionalFlight[world.Index];
-                string name = FlightSpecies[species];
-                var renderer = new GameObject(name + " " + (i + 1), typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
-                renderer.transform.SetParent(group.transform, false); renderer.sprite = sprites[species * 4];
-                renderer.sortingOrder = i == 0 ? -8 : 2; renderer.color = regions;
-                renderer.transform.localScale = Vector3.one * ((species == 0 || species == 2 ? .95f : .42f) / sprites[species * 4].bounds.size.x);
-                renderer.enabled = false;
-                var slot = slots.GetArrayElementAtIndex(i); slot.FindPropertyRelative("Body").objectReferenceValue = renderer;
+                if (world.Index == 6 && i == 1) species = 1;
+                var slot = slots.GetArrayElementAtIndex(i);
+                var socket = slot.FindPropertyRelative("Body");
+                var renderer = socket.objectReferenceValue as SpriteRenderer;
+                bool newSocket = renderer == null;
+                if (newSocket)
+                {
+                    renderer = new GameObject(FlightSpecies[species], typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+                    renderer.transform.SetParent(flights.transform, false);
+                    socket.objectReferenceValue = renderer;
+                    renderer.sortingOrder = i == 0 ? -8 : 2;
+                    renderer.color = regions;
+                    renderer.enabled = false;
+                }
+                if (newSocket || renderer.sprite != sprites[species * 4])
+                {
+                    renderer.gameObject.name = FlightSpecies[species] + " " + (i + 1);
+                    renderer.sprite = sprites[species * 4];
+                    renderer.color = species >= 4 ? Color.white : regions;
+                    renderer.transform.localScale = Vector3.one * ((species == 0 || species == 2 ? .95f : .48f) / renderer.sprite.bounds.size.x);
+                    changed = true;
+                }
                 var frames = slot.FindPropertyRelative("Frames"); frames.arraySize = 4;
                 for (int j = 0; j < 4; j++) frames.GetArrayElementAtIndex(j).objectReferenceValue = sprites[species * 4 + j];
+                if (world.Index == 9 || world.Index == 8 && i == 0)
+                {
+                    string node = world.Index == 9 ? (i == 0 ? world.Beats[5].NodeId : LocalAdventure.Investigations(9)[1].SiteNode)
+                        : LocalAdventure.Jobs(8).Single(job => job.Key == "clinic-tap").SiteNode;
+                    var anchor = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(world.Id, node));
+                    slot.FindPropertyRelative("Anchor").objectReferenceValue = anchor.transform;
+                    slot.FindPropertyRelative("Motion").enumValueIndex = (int)(world.Index == 9 ?
+                        PlatformerAmbientFlights.Path.Orbit : PlatformerAmbientFlights.Path.Land);
+                    slot.FindPropertyRelative("Radius").vector2Value = world.Index == 9 ? new Vector2(1.35f, .7f) : new Vector2(2.1f, .95f);
+                }
+                if (!newSocket) continue;
                 slot.FindPropertyRelative("Height").floatValue = i == 0 ? .58f : i == 1 ? -.12f : -.36f;
                 slot.FindPropertyRelative("Depth").floatValue = i == 0 ? .75f : .38f;
                 slot.FindPropertyRelative("Seconds").floatValue = 5f + i * 1.6f + world.Index * .12f;
@@ -173,8 +218,7 @@ namespace Aevareth.Editor
                 slot.FindPropertyRelative("BeginsAfterStep").stringValue = i == 0 ? world.Beats[5].Id :
                     world.Index == 0 && i == 1 ? world.Beats[1].Id : "";
             }
-            fields.ApplyModifiedPropertiesWithoutUndo();
-            return true;
+            return fields.ApplyModifiedPropertiesWithoutUndo() || changed;
         }
 
         private static Color LoadElementalFlightColors(int index)
