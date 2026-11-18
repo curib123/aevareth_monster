@@ -157,9 +157,10 @@ their rewards and choices, both kinds of Legendary discovery and the original Ho
 
 ## Adventure expansion verification (2026-11-18)
 
-The campaign EditMode run passed all 22 cases in `LocalAdventureTests`, `FallingStarStoryTests` and
+The campaign EditMode runs passed all 23 cases in `LocalAdventureTests`, `FallingStarStoryTests` and
 `SideQuestRetirementTests`. They checked the saved bindings and rewards in all ten maps, the Verdant
-accept/abandon/reaccept loop, both Venomfen creature outcomes across a reload, older saves, and the guided
+accept/abandon/reaccept loop, both Venomfen creature outcomes across a reload, returning residents' remembered
+encounters and repairs, older saves, and the guided
 journey through the restored final world. These session tests supply battle outcomes directly.
 
 The Verdant boardwalk PlayMode check used the authored course and dialogue button. The mark went from the giver to

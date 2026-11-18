@@ -167,6 +167,34 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void ReturningResidentsRecallOnlyCompletedMeetingsAndRepairs()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var rowan = catalog.FindActivity("tideglass-coast-rowan-at-the-pier");
+            var nessa = catalog.FindActivity("frostveil-expanse-inquiry-rescue-line");
+            var lira = catalog.FindActivity("astral-reverie-inquiry-first-bearing");
+            var mira = catalog.FindActivity("astral-reverie-inquiry-second-bearing");
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-cast-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                var fresh = new WorldSession(path).Progress;
+                foreach (var character in new[] { rowan, nessa, lira, mira })
+                    Assert.That(LocalAdventure.ReturningGreeting(character, fresh), Is.Null);
+                File.WriteAllText(path, "{\"version\":13,\"completedNodes\":[\"verdant-reach/traveler\"],\"storyFlags\":[" +
+                    "\"adventure-complete-zephyr-heights-local-windsock\",\"adventure-complete-verdant-reach-local-boardwalk\"," +
+                    "\"local-job-active-tideglass-coast-local-dive-bell\"]}");
+                var restored = new WorldSession(path).Progress;
+                Assert.That(LocalAdventure.ReturningGreeting(rowan, restored), Does.Contain("Emerald Falls"));
+                Assert.That(LocalAdventure.ReturningGreeting(nessa, restored), Does.Contain("Sora"));
+                Assert.That(LocalAdventure.ReturningGreeting(lira, restored), Does.Contain("boardwalk"));
+                Assert.That(LocalAdventure.ReturningGreeting(mira, restored), Is.Null, "Accepting the coastal job leaves its outcome open.");
+                File.WriteAllText(path, File.ReadAllText(path).Replace("local-job-active-tideglass", "adventure-complete-tideglass"));
+                Assert.That(LocalAdventure.ReturningGreeting(mira, new WorldSession(path).Progress), Does.Contain("diver"));
+            }
+            finally { if (File.Exists(path)) File.Delete(path); }
+        }
+
+        [Test]
         public void EarlierFragmentCreditsItsInquiriesWithoutRewardsOrLocalRepairs()
         {
             var directory = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "aevareth-inquiry-" + Guid.NewGuid().ToString("N")));
