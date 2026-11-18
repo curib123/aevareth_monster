@@ -2238,7 +2238,7 @@ MonoBehaviour:
       RequiredFlags: []
       GrantedFlags: []
       Correct: 1
-    RewardCoins: 20
+    RewardCoins: 25
     RewardExperience: 100
     RewardCrystals: 0
     Rewards: []

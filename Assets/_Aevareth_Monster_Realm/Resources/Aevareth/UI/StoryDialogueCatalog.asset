@@ -1837,6 +1837,32 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: All rested! Ready to go, {player}?
+  - Key: activity/astral-reverie-inquiry-first-bearing/prompt
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Our forest spark cast a shadow toward this star. Set the first bearing
+        where the roots pointed.
+  - Key: activity/astral-reverie-inquiry-first-bearing/response/restore
+    Lines:
+    - Speaker: Lira, Grove Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The green needle holds. Mira saw a second bearing at sea.
+  - Key: activity/astral-reverie-inquiry-second-bearing/prompt
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Turn the pearl lens until the two needles meet. The core must lie on
+        their crossing.
+  - Key: activity/astral-reverie-inquiry-second-bearing/response/restore
+    Lines:
+    - Speaker: Mira, Tide Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: There! Both needles point beyond the Orrery to the star bridge.
   - Key: activity/astral-reverie-keepers-history-evidence/prompt
     Lines:
     - Speaker: Selene, Dream Keeper
@@ -2021,6 +2047,104 @@ MonoBehaviour:
       Text: The memory library preserves the names of creatures sheltered by those
         promises. Their testimony will let the assembly judge what the concord actually
         changed. The hidden guardian recognizes the care recorded on that road.
+  - Key: activity/astral-reverie-local-memory-alcove-offer/prompt
+    Lines:
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: An empty alcove holds a witness's name. Will you turn its seat toward
+        the star bridge?
+  - Key: activity/astral-reverie-local-memory-alcove-offer/response/accept
+    Lines:
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Restore the missing memory seat.
+  - Key: activity/astral-reverie-local-memory-alcove/prompt
+    Lines:
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Restore the missing memory seat?
+  - Key: activity/astral-reverie-local-memory-alcove/response/restore
+    Lines:
+    - Speaker: Aster, Memory Witness
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The witness has come home. Every voice belongs in this hall.
+  - Key: activity/astral-reverie-local-quiet-lamp-offer/prompt
+    Lines:
+    - Speaker: Memory Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The quiet room has one dark lantern. Will you return its missing light?
+  - Key: activity/astral-reverie-local-quiet-lamp-offer/response/accept
+    Lines:
+    - Speaker: Memory Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Relight the quiet-room lantern.
+  - Key: activity/astral-reverie-local-quiet-lamp/prompt
+    Lines:
+    - Speaker: Memory Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Relight the quiet-room lantern?
+  - Key: activity/astral-reverie-local-quiet-lamp/response/restore
+    Lines:
+    - Speaker: Memory Keeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: A soft glow settles over the cushions. This room feels safe again.
+  - Key: activity/astral-reverie-local-sky-walk-offer/prompt
+    Lines:
+    - Speaker: Observatory Mason
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Two steps broke off the sky walk. Can you fit these spare stones into
+        the gap?
+  - Key: activity/astral-reverie-local-sky-walk-offer/response/accept
+    Lines:
+    - Speaker: Observatory Mason
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Repair the observatory walkway.
+  - Key: activity/astral-reverie-local-sky-walk/prompt
+    Lines:
+    - Speaker: Observatory Mason
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Repair the observatory walkway?
+  - Key: activity/astral-reverie-local-sky-walk/response/restore
+    Lines:
+    - Speaker: Observatory Mason
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The stones hold! Walk across and see the whole sky from here.
+  - Key: activity/astral-reverie-local-star-dial-offer/prompt
+    Lines:
+    - Speaker: Star Cartographer
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: My dial stopped between two stars. Could you seat its silver pointer?
+  - Key: activity/astral-reverie-local-star-dial-offer/response/accept
+    Lines:
+    - Speaker: Star Cartographer
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Restart the moving star dial.
+  - Key: activity/astral-reverie-local-star-dial/prompt
+    Lines:
+    - Speaker: Star Cartographer
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Restart the moving star dial?
+  - Key: activity/astral-reverie-local-star-dial/response/restore
+    Lines:
+    - Speaker: Star Cartographer
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: It follows the stars again. Now the young readers can practice here.
   - Key: activity/astral-reverie-main-1/prompt
     Lines:
     - Speaker: Selene, Dream Keeper
@@ -4184,6 +4308,20 @@ MonoBehaviour:
       Expression: 
       Text: Ask an independent garden mediator to record a new hearing beside the
         unaltered originals.
+  - Key: activity/dawnspire-sanctuary-inquiry-reflector/prompt
+    Lines:
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Turn this mirror until its beam meets the tower light. Watch where the
+        shadow points.
+  - Key: activity/dawnspire-sanctuary-inquiry-reflector/response/restore
+    Lines:
+    - Speaker: Oriel, Garden Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Both lights cross the council hall. One black crystal still leaves a
+        shadow.
   - Key: activity/dawnspire-sanctuary-legendary-camp/prompt
     Lines:
     - Speaker: A Lantern Road Tender
@@ -4288,6 +4426,80 @@ MonoBehaviour:
       Text: The orchard residents reveal an abandoned public channel. Their survey
         proves that welcoming travelers need not empty the garden's spring. The hidden
         guardian recognizes the care recorded on that road.
+  - Key: activity/dawnspire-sanctuary-local-garden-rill-offer/prompt
+    Lines:
+    - Speaker: Terrace Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Sand is choking the rill. Could you clear its little sluice?
+  - Key: activity/dawnspire-sanctuary-local-garden-rill-offer/response/accept
+    Lines:
+    - Speaker: Terrace Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Open the garden rill.
+  - Key: activity/dawnspire-sanctuary-local-garden-rill/prompt
+    Lines:
+    - Speaker: Terrace Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Open the garden rill?
+  - Key: activity/dawnspire-sanctuary-local-garden-rill/response/restore
+    Lines:
+    - Speaker: Terrace Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Water reaches the beds. Those closed leaves are already unfolding.
+  - Key: activity/dawnspire-sanctuary-local-gate-latch-offer/prompt
+    Lines:
+    - Speaker: Gate Tender
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Our welcome gate sticks halfway. Can you lift the brass latch into its
+        socket?
+  - Key: activity/dawnspire-sanctuary-local-gate-latch-offer/response/accept
+    Lines:
+    - Speaker: Gate Tender
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Repair the visitors' gate.
+  - Key: activity/dawnspire-sanctuary-local-gate-latch/prompt
+    Lines:
+    - Speaker: Gate Tender
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Repair the visitors' gate?
+  - Key: activity/dawnspire-sanctuary-local-gate-latch/response/restore
+    Lines:
+    - Speaker: Gate Tender
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: It swings freely. The waiting travelers can come inside.
+  - Key: activity/dawnspire-sanctuary-local-sundial-offer/prompt
+    Lines:
+    - Speaker: Sun Reader
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The dial casts a crooked shadow. Could you wipe the dusty rim?
+  - Key: activity/dawnspire-sanctuary-local-sundial-offer/response/accept
+    Lines:
+    - Speaker: Sun Reader
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Polish the shaded sundial.
+  - Key: activity/dawnspire-sanctuary-local-sundial/prompt
+    Lines:
+    - Speaker: Sun Reader
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Polish the shaded sundial?
+  - Key: activity/dawnspire-sanctuary-local-sundial/response/restore
+    Lines:
+    - Speaker: Sun Reader
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Look where the straight shadow falls. There's a reading alcove in the
+        wall!
   - Key: activity/dawnspire-sanctuary-main-1/prompt
     Lines:
     - Speaker: Avel, Garden Keeper
@@ -4731,7 +4943,8 @@ MonoBehaviour:
     - Speaker: Avel, Garden Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Nyra in Umbral Hollow says the lights are lost! Please help!
+      Text: Take one of our lamps to Nyra in Umbral Hollow. The paths there have
+        lost their light.
   - Key: activity/dawnspire-sanctuary-star-7/response/continue
     Lines:
     - Speaker: Avel, Garden Keeper
@@ -6016,6 +6229,32 @@ MonoBehaviour:
       Text: The nursery tenders line the cradle with ashflower clay. Its gentle heat
         can cross the basalt gate without burning the refuge bridge. The hidden guardian
         recognizes the care recorded on that road.
+  - Key: activity/emberfall-peaks-local-shelter-flue-offer/prompt
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Smoke keeps rolling into my kitchen. Will you clear the ash from the
+        roof vent?
+  - Key: activity/emberfall-peaks-local-shelter-flue-offer/response/accept
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Clear the shelter flue.
+  - Key: activity/emberfall-peaks-local-shelter-flue/prompt
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Clear the shelter flue?
+  - Key: activity/emberfall-peaks-local-shelter-flue/response/restore
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: There goes the smoke, straight up the chimney. Soup can go back on the
+        stove!
   - Key: activity/emberfall-peaks-main-1/prompt
     Lines:
     - Speaker: Kael, Hearth Keeper
@@ -6376,7 +6615,8 @@ MonoBehaviour:
     - Speaker: Kael, Hearth Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Sora in Zephyr Heights says the wind has stopped. Please help them next!
+      Text: Our chimney works, but look at the still smoke above Zephyr Heights.
+        Ask Sora where the wind went.
   - Key: activity/emberfall-peaks-star-7/response/continue
     Lines:
     - Speaker: Kael, Hearth Keeper
@@ -7784,6 +8024,19 @@ MonoBehaviour:
       Expression: 
       Text: Record the song in the shelter archive and cushion the supports to protect
         the fishers' quiet.
+  - Key: activity/frostveil-expanse-inquiry-rescue-line/prompt
+    Lines:
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Tie the line where the shelter flags meet. We need a way across the fresh
+        ice.
+  - Key: activity/frostveil-expanse-inquiry-rescue-line/response/restore
+    Lines:
+    - Speaker: Nessa, Fjord Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The knot holds. Frost is creeping past it from the glacier.
   - Key: activity/frostveil-expanse-legendary-camp/prompt
     Lines:
     - Speaker: A Lantern Road Tender
@@ -7888,6 +8141,55 @@ MonoBehaviour:
       Text: The cavern family lends an old covered lantern. Its steady glow reveals
         the glacier's memory without cracking the ice. The hidden guardian recognizes
         the care recorded on that road.
+  - Key: activity/frostveil-expanse-local-supply-sled-offer/prompt
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Our flour and blankets are on a sled behind the drift. Could you pull
+        it out?
+  - Key: activity/frostveil-expanse-local-supply-sled-offer/response/accept
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Recover the supply sled.
+  - Key: activity/frostveil-expanse-local-supply-sled/prompt
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Recover the supply sled?
+  - Key: activity/frostveil-expanse-local-supply-sled/response/restore
+    Lines:
+    - Speaker: Shelter Cook
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The shelves are full again. Stay by the stove as long as you like.
+  - Key: activity/frostveil-expanse-local-windbreak-offer/prompt
+    Lines:
+    - Speaker: Snow Scout
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The wind knocked our willow screen flat. Can you stand it up by the burrow?
+  - Key: activity/frostveil-expanse-local-windbreak-offer/response/accept
+    Lines:
+    - Speaker: Snow Scout
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Raise the fallen windbreak.
+  - Key: activity/frostveil-expanse-local-windbreak/prompt
+    Lines:
+    - Speaker: Snow Scout
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Raise the fallen windbreak?
+  - Key: activity/frostveil-expanse-local-windbreak/response/restore
+    Lines:
+    - Speaker: Snow Scout
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Listen to the quiet on this side. The snow hares are coming out.
   - Key: activity/frostveil-expanse-lost-expedition-evidence/prompt
     Lines:
     - Speaker: Eira, Aurora Keeper
@@ -8331,7 +8633,8 @@ MonoBehaviour:
     - Speaker: Eira, Aurora Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Avel in Dawnspire Sanctuary says a big sanctuary is fading. Please hurry!
+      Text: Through the clear ice I can see a tower going dim. Take word to Avel
+        in Dawnspire Sanctuary.
   - Key: activity/frostveil-expanse-star-7/response/continue
     Lines:
     - Speaker: Eira, Aurora Keeper
@@ -9526,6 +9829,19 @@ MonoBehaviour:
       Portrait: {fileID: 0}
       Expression: 
       Text: All rested! Ready to go, {player}?
+  - Key: activity/stormforge-reach-inquiry-tram-current/prompt
+    Lines:
+    - Speaker: Tessa, Tram Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Hold the rail switch while I watch the lamps. Which rail is losing its
+        spark?
+  - Key: activity/stormforge-reach-inquiry-tram-current/response/restore
+    Lines:
+    - Speaker: Tessa, Tram Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The first carriage lights up. The far rail goes dark by the dynamo.
   - Key: activity/stormforge-reach-legendary-camp/prompt
     Lines:
     - Speaker: A Lantern Road Tender
@@ -9628,6 +9944,55 @@ MonoBehaviour:
       Text: The tram crew recovers a spare return coil. It can complete the central
         relay without drawing power away from the commons. The hidden guardian recognizes
         the care recorded on that road.
+  - Key: activity/stormforge-reach-local-loading-arm-offer/prompt
+    Lines:
+    - Speaker: Rail Mechanic
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: That crate has jammed the crane's elbow. Can you release the catch?
+  - Key: activity/stormforge-reach-local-loading-arm-offer/response/accept
+    Lines:
+    - Speaker: Rail Mechanic
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Free the jammed loading arm.
+  - Key: activity/stormforge-reach-local-loading-arm/prompt
+    Lines:
+    - Speaker: Rail Mechanic
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Free the jammed loading arm?
+  - Key: activity/stormforge-reach-local-loading-arm/response/restore
+    Lines:
+    - Speaker: Rail Mechanic
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The arm lifts. There's room to walk on the loading landing again.
+  - Key: activity/stormforge-reach-local-station-lamp-offer/prompt
+    Lines:
+    - Speaker: Station Attendant
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The waiting platform stays dark even when the rails hum. Can you seat
+        its loose lamp?
+  - Key: activity/stormforge-reach-local-station-lamp-offer/response/accept
+    Lines:
+    - Speaker: Station Attendant
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Mend the platform lamp.
+  - Key: activity/stormforge-reach-local-station-lamp/prompt
+    Lines:
+    - Speaker: Station Attendant
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Mend the platform lamp?
+  - Key: activity/stormforge-reach-local-station-lamp/response/restore
+    Lines:
+    - Speaker: Station Attendant
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: People can see the platform edge. Here come the first passengers.
   - Key: activity/stormforge-reach-main-1/prompt
     Lines:
     - Speaker: Iona, Circuit Keeper
@@ -9990,7 +10355,8 @@ MonoBehaviour:
     - Speaker: Iona, Circuit Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Eira in Frostveil Expanse says a traveler is stuck in the ice. Hurry!
+      Text: That blinking light is a call from Eira in Frostveil Expanse. Someone
+        is trapped in the ice!
   - Key: activity/stormforge-reach-star-7/response/continue
     Lines:
     - Speaker: Iona, Circuit Keeper
@@ -11351,6 +11717,31 @@ MonoBehaviour:
       Expression: 
       Text: Refit the new lens to the recorded alignment; the old lens is preserved
         in the harbor archive.
+  - Key: activity/tideglass-coast-local-dive-bell-offer/prompt
+    Lines:
+    - Speaker: Harbor Diver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Without my bell the boat can't hear me surface. Can you lift it from
+        the landing?
+  - Key: activity/tideglass-coast-local-dive-bell-offer/response/accept
+    Lines:
+    - Speaker: Harbor Diver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Recover the diver's bell.
+  - Key: activity/tideglass-coast-local-dive-bell/prompt
+    Lines:
+    - Speaker: Harbor Diver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Recover the diver's bell?
+  - Key: activity/tideglass-coast-local-dive-bell/response/restore
+    Lines:
+    - Speaker: Harbor Diver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Hear that ring? The boat is back on watch. We can dive together again.
   - Key: activity/tideglass-coast-main-1/prompt
     Lines:
     - Speaker: Mira, Tide Keeper
@@ -11518,6 +11909,19 @@ MonoBehaviour:
       Portrait: {fileID: -214459215, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
       Expression: 
       Text: The shortcut drained the pearl chamber without a splash.
+  - Key: activity/tideglass-coast-rowan-at-the-pier/prompt
+    Lines:
+    - Speaker: Rowan, Traveling Scholar
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: I follow the old footpaths between worlds. Have you noticed how the lighthouse
+        looks down on the wreck?
+  - Key: activity/tideglass-coast-rowan-at-the-pier/response/talk
+    Lines:
+    - Speaker: Rowan, Traveling Scholar
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Safe travels. I'll keep the harbor path marked.
   - Key: activity/tideglass-coast-star-1/prompt
     Lines:
     - Speaker: Mira, Tide Keeper
@@ -11625,11 +12029,12 @@ MonoBehaviour:
     - Speaker: Mira, Tide Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: 'Ships can find their way home. Thank you! '
+      Text: 'See that sail come through the fog? Our boats have found us! '
     - Speaker: Mira, Tide Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Kael in Emberfall Peaks says a great flame is going out. Please help!
+      Text: Our pearl burned cold. Tell Kael in Emberfall Peaks before the same thing
+        takes the hearth.
   - Key: activity/tideglass-coast-star-7/response/continue
     Lines:
     - Speaker: Mira, Tide Keeper
@@ -13130,6 +13535,19 @@ MonoBehaviour:
       Expression: 
       Text: Place both copies in a public hearing and let descendants record the
         names in a new shared register.
+  - Key: activity/umbral-hollow-inquiry-safe-lights/prompt
+    Lines:
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Carry my flame to the lamp across the path. Does its light reach the
+        next one?
+  - Key: activity/umbral-hollow-inquiry-safe-lights/response/restore
+    Lines:
+    - Speaker: Lumi, Vigil Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: They burn side by side, but one shadow stretches into the crypt.
   - Key: activity/umbral-hollow-legendary-camp/prompt
     Lines:
     - Speaker: A Lantern Road Tender
@@ -13233,6 +13651,81 @@ MonoBehaviour:
       Text: The watch quarters hold a civilian name-roll behind the rank ledger.
         It can restore names that the official register hid. The hidden guardian
         recognizes the care recorded on that road.
+  - Key: activity/umbral-hollow-local-choir-bell-offer/prompt
+    Lines:
+    - Speaker: Choir Listener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The choir sings without a starting note. Could you hang its bell on the
+        hook?
+  - Key: activity/umbral-hollow-local-choir-bell-offer/response/accept
+    Lines:
+    - Speaker: Choir Listener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Rehang the little choir bell.
+  - Key: activity/umbral-hollow-local-choir-bell/prompt
+    Lines:
+    - Speaker: Choir Listener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Rehang the little choir bell?
+  - Key: activity/umbral-hollow-local-choir-bell/response/restore
+    Lines:
+    - Speaker: Choir Listener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: One clear note! The listeners are gathering by the steps.
+  - Key: activity/umbral-hollow-local-refuge-door-offer/prompt
+    Lines:
+    - Speaker: Refuge Caretaker
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Roots pushed the latch sideways. Can you lift it free without breaking
+        the door?
+  - Key: activity/umbral-hollow-local-refuge-door-offer/response/accept
+    Lines:
+    - Speaker: Refuge Caretaker
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Release the refuge door.
+  - Key: activity/umbral-hollow-local-refuge-door/prompt
+    Lines:
+    - Speaker: Refuge Caretaker
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Release the refuge door?
+  - Key: activity/umbral-hollow-local-refuge-door/response/restore
+    Lines:
+    - Speaker: Refuge Caretaker
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The hinges turn. Come inside, there's a dry place for travelers again.
+  - Key: activity/umbral-hollow-local-watch-lamp-offer/prompt
+    Lines:
+    - Speaker: Doorstep Watcher
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Someone keeps a light in every doorway here. Will you fit a wick in our
+        last dark lamp?
+  - Key: activity/umbral-hollow-local-watch-lamp-offer/response/accept
+    Lines:
+    - Speaker: Doorstep Watcher
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Mend the watch lantern.
+  - Key: activity/umbral-hollow-local-watch-lamp/prompt
+    Lines:
+    - Speaker: Doorstep Watcher
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Mend the watch lantern?
+  - Key: activity/umbral-hollow-local-watch-lamp/response/restore
+    Lines:
+    - Speaker: Doorstep Watcher
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The doorstep glows. Our neighbors can find their way home.
   - Key: activity/umbral-hollow-lost-choir-evidence/prompt
     Lines:
     - Speaker: Nyra, Vigil Keeper
@@ -13673,7 +14166,8 @@ MonoBehaviour:
     - Speaker: Nyra, Vigil Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Tavi in Venomfen Marsh says a spring turned dirty. Please help them!
+      Text: A traveler came through our lit gate. She brings word from Tavi in Venomfen
+        Marsh of a poisoned spring.
   - Key: activity/umbral-hollow-star-7/response/continue
     Lines:
     - Speaker: Nyra, Vigil Keeper
@@ -15516,6 +16010,31 @@ MonoBehaviour:
       Expression: 
       Text: Help farmers transplant a small paired nursery while the original pocket
         recovers.
+  - Key: activity/venomfen-marsh-inquiry-two-outflows/prompt
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: One cup from each outflow. Hold them up to the light.
+  - Key: activity/venomfen-marsh-inquiry-two-outflows/response/restore
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Only the old drain's sample carries black grit. That's our source.
+  - Key: activity/venomfen-marsh-inquiry-water-trail/prompt
+    Lines:
+    - Speaker: Vela, Mire Tracker
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: See the clean stripe where two currents meet? Follow the dark one to
+        the next marker.
+  - Key: activity/venomfen-marsh-inquiry-water-trail/response/restore
+    Lines:
+    - Speaker: Vela, Mire Tracker
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The plume comes from upstream. Fern can compare it with the clinic water.
   - Key: activity/venomfen-marsh-legendary-camp/prompt
     Lines:
     - Speaker: A Lantern Road Tender
@@ -15619,6 +16138,81 @@ MonoBehaviour:
       Text: The channel survey exposes a blocked research drain. Its clean upstream
         sample proves that the farms are part of the remedy, not the source of blame.
         The hidden guardian recognizes the care recorded on that road.
+  - Key: activity/venomfen-marsh-local-clinic-tap-offer/prompt
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Clean water reaches the clinic but none comes from our tap. Can you turn
+        the stiff wheel?
+  - Key: activity/venomfen-marsh-local-clinic-tap-offer/response/accept
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Restore the clinic tap.
+  - Key: activity/venomfen-marsh-local-clinic-tap/prompt
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Restore the clinic tap?
+  - Key: activity/venomfen-marsh-local-clinic-tap/response/restore
+    Lines:
+    - Speaker: Fern, Clinic Neighbor
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: A clear stream! We can fill the clean bottles again.
+  - Key: activity/venomfen-marsh-local-medicine-landing-offer/prompt
+    Lines:
+    - Speaker: Reed Ferrier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Two frightened marsh creatures guard our dock. Calm or befriend both,
+        then raise the landing signal.
+  - Key: activity/venomfen-marsh-local-medicine-landing-offer/response/accept
+    Lines:
+    - Speaker: Reed Ferrier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Clear the medicine landing.
+  - Key: activity/venomfen-marsh-local-medicine-landing/prompt
+    Lines:
+    - Speaker: Reed Ferrier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Clear the medicine landing?
+  - Key: activity/venomfen-marsh-local-medicine-landing/response/restore
+    Lines:
+    - Speaker: Reed Ferrier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The signal is up. Our medicine boat has a safe place to land.
+  - Key: activity/venomfen-marsh-local-nesting-mat-offer/prompt
+    Lines:
+    - Speaker: Reed Weaver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The bank lost its floating reeds. Can you anchor this woven mat in the
+        shallows?
+  - Key: activity/venomfen-marsh-local-nesting-mat-offer/response/accept
+    Lines:
+    - Speaker: Reed Weaver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Replant the reed nesting mat.
+  - Key: activity/venomfen-marsh-local-nesting-mat/prompt
+    Lines:
+    - Speaker: Reed Weaver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Replant the reed nesting mat?
+  - Key: activity/venomfen-marsh-local-nesting-mat/response/restore
+    Lines:
+    - Speaker: Reed Weaver
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The mat floats level. Little frogs are climbing aboard already.
   - Key: activity/venomfen-marsh-main-1/prompt
     Lines:
     - Speaker: Tavi, Fen Apothecary
@@ -16145,7 +16739,8 @@ MonoBehaviour:
     - Speaker: Tavi, Fen Apothecary
       Portrait: {fileID: 0}
       Expression: 
-      Text: Selene in Astral Reverie is waiting. The last star piece is there.
+      Text: The grit from the drain shines like a star. Take that clue to Selene
+        in Astral Reverie.
   - Key: activity/venomfen-marsh-star-7/response/continue
     Lines:
     - Speaker: Tavi, Fen Apothecary
@@ -17139,6 +17734,30 @@ MonoBehaviour:
       Text: The bridge families anchor a safe crossing. Their recovered ranger winch
         can lift the final sluice without cutting a root. The hidden guardian recognizes
         the care recorded on that road.
+  - Key: activity/verdant-reach-local-boardwalk-offer/prompt
+    Lines:
+    - Speaker: Grove Groundskeeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The spring took three boards. Will you lay the spares across the gap?
+  - Key: activity/verdant-reach-local-boardwalk-offer/response/accept
+    Lines:
+    - Speaker: Grove Groundskeeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Mend the washed-out boardwalk.
+  - Key: activity/verdant-reach-local-boardwalk/prompt
+    Lines:
+    - Speaker: Grove Groundskeeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Mend the washed-out boardwalk?
+  - Key: activity/verdant-reach-local-boardwalk/response/restore
+    Lines:
+    - Speaker: Grove Groundskeeper
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The planks hold. I can carry seedlings across the boardwalk again!
   - Key: activity/verdant-reach-lost-cartographer-evidence/prompt
     Lines:
     - Speaker: Lira
@@ -18784,6 +19403,55 @@ MonoBehaviour:
       Text: The bellwrights lend a resonant brace. It holds the organ's last pipe
         steady while the neighboring terrace crosses. The hidden guardian recognizes
         the care recorded on that road.
+  - Key: activity/zephyr-heights-local-garden-span-offer/prompt
+    Lines:
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: My cart fits the span if someone wedges the loose plank. Could you try?
+  - Key: activity/zephyr-heights-local-garden-span-offer/response/accept
+    Lines:
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Secure the garden span.
+  - Key: activity/zephyr-heights-local-garden-span/prompt
+    Lines:
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Secure the garden span?
+  - Key: activity/zephyr-heights-local-garden-span/response/restore
+    Lines:
+    - Speaker: Pella, Sky Gardener
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: No more rocking! The first load of seedlings is going across.
+  - Key: activity/zephyr-heights-local-windsock-offer/prompt
+    Lines:
+    - Speaker: Sky Courier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Our post lost its windsock. Can you fasten the red ribbon before we send
+        another letter?
+  - Key: activity/zephyr-heights-local-windsock-offer/response/accept
+    Lines:
+    - Speaker: Sky Courier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Thank you! Retie the courier windsock.
+  - Key: activity/zephyr-heights-local-windsock/prompt
+    Lines:
+    - Speaker: Sky Courier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: Retie the courier windsock?
+  - Key: activity/zephyr-heights-local-windsock/response/restore
+    Lines:
+    - Speaker: Sky Courier
+      Portrait: {fileID: 0}
+      Expression: 
+      Text: The ribbon lifts. I'll send this rescue knot on to Eira in Frostveil.
   - Key: activity/zephyr-heights-lower-gardens-evidence/prompt
     Lines:
     - Speaker: Sora, Bell Keeper
@@ -19145,7 +19813,8 @@ MonoBehaviour:
     - Speaker: Sora, Bell Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Iona in Stormforge Reach has lost all their light. Please hurry!
+      Text: Those seedwings are riding east. Follow them to Iona in Stormforge Reach,
+        where every lamp has gone dark.
   - Key: activity/zephyr-heights-star-7/response/continue
     Lines:
     - Speaker: Sora, Bell Keeper
@@ -20808,6 +21477,9 @@ MonoBehaviour:
   - Name: Captain Neris
     Portrait: {fileID: -1450482597, guid: 6af06f3373a818448b53cc1078b0705f, type: 3}
     Expressions: []
+  - Name: Choir Listener
+    Portrait: {fileID: 319521659, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
+    Expressions: []
   - Name: Ciela, Dawn Duelist
     Portrait: {fileID: -585261105, guid: f11d141c7d183d145aae67898b789f96, type: 3}
     Expressions: []
@@ -20819,6 +21491,9 @@ MonoBehaviour:
     Expressions: []
   - Name: Dawnspire Guardian
     Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Doorstep Watcher
+    Portrait: {fileID: 569864331, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
     Expressions: []
   - Name: Doran, Caldera Surveyor
     Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
@@ -20847,8 +21522,17 @@ MonoBehaviour:
   - Name: Flameward Sentinel
     Portrait: {fileID: 0}
     Expressions: []
+  - Name: Gate Tender
+    Portrait: {fileID: -2078121421, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
+    Expressions: []
   - Name: Glaciercrown Guardian
     Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Grove Groundskeeper
+    Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Harbor Diver
+    Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
     Expressions: []
   - Name: Hollowcrown Guardian
     Portrait: {fileID: 0}
@@ -20901,6 +21585,9 @@ MonoBehaviour:
   - Name: Lyren, Star Duelist
     Portrait: {fileID: 1034210789, guid: 87319337f01095446aec59e106f66125, type: 3}
     Expressions: []
+  - Name: Memory Keeper
+    Portrait: {fileID: -923414837, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Expressions: []
   - Name: Mira
     Portrait: {fileID: 0}
     Expressions: []
@@ -20934,6 +21621,9 @@ MonoBehaviour:
   - Name: Nyra, Vigil Keeper
     Portrait: {fileID: 1967822895, guid: 6e5f5a49a29c3db45a97c1d6e303a299, type: 3}
     Expressions: []
+  - Name: Observatory Mason
+    Portrait: {fileID: -1926712675, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Expressions: []
   - Name: Oren, Tide Archivist
     Portrait: {fileID: -1359025118, guid: 82b4485630fd12b4b8e4411eb50784ce, type: 3}
     Expressions: []
@@ -20949,8 +21639,20 @@ MonoBehaviour:
   - Name: Petra, Relay Historian
     Portrait: {fileID: 1021794376, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Expressions: []
+  - Name: Rail Mechanic
+    Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Expressions: []
+  - Name: Reed Ferrier
+    Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
+  - Name: Reed Weaver
+    Portrait: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
   - Name: Reed, Spore Trainer
     Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Expressions: []
+  - Name: Refuge Caretaker
+    Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
     Expressions: []
   - Name: Reveriecrown Guardian
     Portrait: {fileID: 0}
@@ -20982,6 +21684,15 @@ MonoBehaviour:
   - Name: Shade, Nightgate Sentinel
     Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
     Expressions: []
+  - Name: Shelter Cook
+    Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Expressions: []
+  - Name: Sky Courier
+    Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Expressions: []
+  - Name: Snow Scout
+    Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+    Expressions: []
   - Name: Sol, Ivorygate Sentinel
     Portrait: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
     Expressions: []
@@ -20994,14 +21705,23 @@ MonoBehaviour:
   - Name: Sporecrown Guardian
     Portrait: {fileID: 0}
     Expressions: []
+  - Name: Star Cartographer
+    Portrait: {fileID: 2123799916, guid: 83320d14a36f0da40bd9602a2b833a69, type: 3}
+    Expressions: []
   - Name: Starward Sentinel
     Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Station Attendant
+    Portrait: {fileID: 1021794376, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Expressions: []
   - Name: Stormgate Sentinel
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Stormspire Guardian
     Portrait: {fileID: 0}
+    Expressions: []
+  - Name: Sun Reader
+    Portrait: {fileID: -915388506, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
     Expressions: []
   - Name: Taren, Sky Racer
     Portrait: {fileID: -1192923878, guid: 71f1df47aed907e4292e49ce5671fd64, type: 3}
@@ -21011,6 +21731,9 @@ MonoBehaviour:
     Expressions: []
   - Name: Tavi, Fen Apothecary
     Portrait: {fileID: 1045937535, guid: 86c3b0f62fbfb8a4fb628a10aaef7326, type: 3}
+    Expressions: []
+  - Name: Terrace Gardener
+    Portrait: {fileID: 1760350458, guid: b79d9f97ba47a6e4ba1a6d94c7c88c02, type: 3}
     Expressions: []
   - Name: Tessa, Tram Neighbor
     Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
