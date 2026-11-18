@@ -178,6 +178,12 @@ namespace Aevareth.UI
                     if(quest==null||quest.Retired||!string.IsNullOrEmpty(quest.MapId)&&quest.MapId!=worldId||quest.Optional!=_sideQuests)continue;
                     int completed=0;
                     foreach(var id in quest.ActivityIds)if(_session.IsAdventureComplete(id))completed++;
+                    if (quest.IsLocalJob && !_atHome && _map != null && completed == 0 &&
+                        (_session.CanOfferLocalJob(quest) || _session.IsLocalJobActive(quest)))
+                    {
+                        BuildJob(quest, ref index);
+                        continue;
+                    }
                     if(completed==0)continue;   // nothing done yet, nothing to tell
                     if(!tales&&!_sideQuests)
                     {
@@ -198,6 +204,7 @@ namespace Aevareth.UI
                         bool habitat=node.Trigger==NodeTrigger.Wild&&node.AllowReplay;
                         if(node.IsStory&&!habitat||!_session.IsNodeVisible(_map,node)||!_session.IsUnlocked(_map,node)||!habitat&&!_session.HasNodeEvent(_map,node))continue;
                         var activity=_session.GetAdventureActivity(_map,node);
+                        if (_catalog.FindQuest(activity?.QuestId)?.IsLocalJob == true) continue;
                         if(node.Trigger==NodeTrigger.None&&activity==null||node.Trigger==NodeTrigger.Portal)continue;
                         bool canon=false;foreach(var chapter in _catalog.Chapters)if(chapter!=null&&chapter.MapId==_map.Id&&chapter.MainActivityIds!=null&&Array.IndexOf(chapter.MainActivityIds,activity?.Id)>=0){canon=true;break;}
                         if(canon)continue;
@@ -215,6 +222,25 @@ namespace Aevareth.UI
             _list.sizeDelta=new Vector2(0,Mathf.Max(1,_rowTop));_panel.Ready();
             Canvas.ForceUpdateCanvases();_entries.StopMovement();_entries.verticalNormalizedPosition=_tabScroll[TabIndex];
             _building=false;_settlePasses=2;ReflowRows(true);
+        }
+        private void BuildJob(RealmQuest job, ref int index)
+        {
+            var row=Row("JournalJob_"+job.Id,index++,1);float top=18;
+            bool active=_session.IsLocalJobActive(job), tracked=_session.IsTrackingLocalJob(job);
+            RowText("Job Title",row,job.Title,ref top,42,true);
+            RowText("Job Detail",row,job.Summary,ref top,38);
+            void ActionButton(string caption,Func<bool> change)
+            {
+                var button=CloneButton(caption,row,caption,_theme,0,0,1,1,()=>
+                {
+                    if (!change()) { SetStatus(_session.LastError); return; }
+                    Show(false); _changed?.Invoke();
+                },false,38);
+                PlaceRow((RectTransform)button.transform,top,144);top+=162;
+            }
+            ActionButton(tracked?"Follow the main story":active?"Track job":"Find the giver",()=>_session.TryTrackLocalJob(job.Id,!tracked));
+            if(active)ActionButton("Abandon job",()=>_session.TryAbandonLocalJob(job.Id));
+            FinishRow(row,top+18);
         }
         private void RowText(string name,RectTransform parent,string value,ref float top,int size,bool heading=false)
         {
@@ -296,12 +322,12 @@ namespace Aevareth.UI
             {
                 var face=Row("Postgame Earned Gate",index++,1);float top=18;
                 RowText("Postgame Requirement",face,"Concord awaits",ref top,42,true);
-                RowText("Postgame Gate Detail",face,"Complete all ten guardians, restore the Lanterns, return through Astral Reverie, then finish the Home epilogue to unlock champion rematches, legendary investigations and the Battle Tower.",ref top,38);
+                RowText("Postgame Gate Detail",face,"Calm the Guardians, restore the Falling Star in Astral Reverie and celebrate at Home to open champion rematches, legendary investigations and the Battle Tower.",ref top,38);
                 FinishRow(face,top+18);
                 if(_session.CanBeginEpilogue(_catalog))
                 {
                     var epilogue=Row("Home Epilogue",index++,1);top=18;
-                    RowText("Epilogue Invitation",epilogue,"The Lanterns are restored. Your companions have a final story to share at Home.",ref top,40,true);
+                    RowText("Epilogue Invitation",epilogue,"The star is restored. Your companions have a final story to share at Home.",ref top,40,true);
                     var action=CloneButton("Complete Home Epilogue",epilogue,"Gather at Home",_theme,0,0,1,1,CompleteEpilogue,true,42);
                     PlaceRow((RectTransform)action.transform,top,144);FinishRow(epilogue,top+162);
                 }

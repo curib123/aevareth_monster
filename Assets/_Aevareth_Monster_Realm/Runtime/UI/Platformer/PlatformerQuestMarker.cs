@@ -35,7 +35,9 @@ namespace Aevareth.UI
             ApplyAlpha(0f);
         }
 
-        private void OnDisable()
+        private void OnDisable() => ClearTarget();
+
+        public void ClearTarget()
         {
             _want = false;
             _alpha = 0f;
@@ -48,7 +50,7 @@ namespace Aevareth.UI
         {
             _lastPresentFrame = Time.frameCount;
             _want = show && _icon != null;
-            if (!_want) return;
+            if (!_want) { ClearTarget(); return; }
             Vector2 anchor = new Vector2(target.center.x, target.max.y);
             // A new target elsewhere appears there at once and fades in; it never slides across the course.
             if (!_hasAnchor || (anchor - _anchor).sqrMagnitude > 1.5f * 1.5f) { _alpha = 0f; _anchor = anchor; }

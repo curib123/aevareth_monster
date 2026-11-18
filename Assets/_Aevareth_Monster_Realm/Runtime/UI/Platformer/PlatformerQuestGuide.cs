@@ -55,12 +55,16 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerQuestMarker _marker;
 
         private WorldMapScreen _owner;
+        private Aevareth.Adventure.WorldProgress _guidedProgress;
+        private bool _lookingForOffer;
         private PlatformerAdventureView _course;
         private PlatformerStoryPresentation _presentation;
         private PlatformerStoryProp[] _props = Array.Empty<PlatformerStoryProp>();
         private PlatformerStoryPoint[] _points = Array.Empty<PlatformerStoryPoint>();
         private PlatformerStoryPoint _target;
         private PlatformerRoutePlanner.Graph _graph;
+        private Vector2 _plannedFrom, _plannedGoal, _plannedStop;
+        private float _nextPlanAt;
         private float _nextRefreshAt;
         private string _worldId;
         private string _locationId;
@@ -101,19 +105,27 @@ namespace Aevareth.UI
 
         public void RefreshTarget()
         {
+            _guidedProgress = _owner?.PlatformerProgress;
             _nextRefreshAt = Time.unscaledTime + _refreshSeconds;
             PlatformerStoryPoint candidate = null;
             string world = null, location = null;
-            if (_owner != null && _owner.CurrentMap != null && _course != null &&
-                _owner.TryGetPlatformerGuideLocation(out world, out location))
+            _lookingForOffer=false;
+            if (_owner != null && _owner.CurrentMap != null && _course != null)
             {
+                if (!_owner.TryGetPlatformerGuideLocation(out world, out location) && _player != null)
+                {
+                    _lookingForOffer=true;
+                    location=_owner.NearbyLocalOffer(_points,_player.position);
+                }
                 foreach (var point in _points)
-                    if (point != null && point.Matches(world, location))
+                    if (!string.IsNullOrEmpty(location) && point != null && point.Matches(world, location))
                     { candidate = point; break; }
             }
 
             if (candidate != _target || !string.Equals(location, _locationId, StringComparison.Ordinal))
             {
+                _marker?.ClearTarget();
+                _nextPlanAt = 0f;
                 _activeWaypoints = Array.Empty<Transform>();
                 _lastReachedWaypoint = -1;
                 foreach (var route in _routes ?? Array.Empty<AuthoredRoute>())
@@ -182,8 +194,14 @@ namespace Aevareth.UI
             // No authored route: follow the course's real platforms. Falling, respawning or a new
             // objective simply plans again from wherever the avatar now stands.
             Vector2 goal = _target.GuidePosition;
-            if (_graph != null && _graph.TryNext(player, goal, out Vector2 stop, out _)) return stop;
-            return goal;
+            if (_graph == null) return goal;
+            if (_nextPlanAt <= 0f || Time.unscaledTime >= _nextPlanAt &&
+                ((player - _plannedFrom).sqrMagnitude > .09f || (goal - _plannedGoal).sqrMagnitude > .04f))
+            {
+                _plannedStop = _graph.TryNext(player, goal, out Vector2 stop, out _) ? stop : goal;
+                _plannedFrom = player; _plannedGoal = goal; _nextPlanAt = Time.unscaledTime + .1f;
+            }
+            return _plannedStop;
         }
 
         private void OnEnable()
@@ -214,7 +232,8 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
-            if (Time.unscaledTime >= _nextRefreshAt) RefreshTarget();
+            if (!ReferenceEquals(_guidedProgress, _owner?.PlatformerProgress) ||
+                (_lookingForOffer || _target == null) && Time.unscaledTime >= _nextRefreshAt) RefreshTarget();
             bool onCourse = _target != null && _owner != null &&
                 _course != null && !_course.IsPauseOpen && !_owner.IsModalOpen &&
                 !_owner.IsLoading && !_owner.IsTravelling &&

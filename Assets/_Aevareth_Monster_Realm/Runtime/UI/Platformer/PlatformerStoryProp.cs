@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aevareth.Adventure;
 using UnityEngine;
 
 namespace Aevareth.UI
@@ -33,6 +34,9 @@ namespace Aevareth.UI
         }
 
         [SerializeField] private string _worldId;
+        [SerializeField] private string _localJob;
+        [SerializeField] private Transform _arrivingObject;
+        [SerializeField] private Vector2 _arrivalOffset;
         [Tooltip("Main-story step ids, in story order. Stage N is shown when exactly the first N of them are finished.")]
         [SerializeField] private string[] _steps = Array.Empty<string>();
         [SerializeField] private Stage[] _stages = Array.Empty<Stage>();
@@ -52,6 +56,11 @@ namespace Aevareth.UI
         private bool _bound;
         private PlatformerStoryPresentation _presentation;
         private readonly HashSet<Collider2D> _passed = new HashSet<Collider2D>();
+        private readonly Dictionary<GameObject, SpriteRenderer[]> _renderers = new Dictionary<GameObject, SpriteRenderer[]>();
+        private WorldProgress _lastProgress;
+        private int _savedStage;
+        private string _workerIdentity;
+        private SpriteRenderer[] _workerArtwork = Array.Empty<SpriteRenderer>();
 
         public string WorldId => _worldId;
         public string MarkerLocationId => _markerLocationId;
@@ -63,6 +72,15 @@ namespace Aevareth.UI
         public void BindOwner(WorldMapScreen owner)
         {
             _owner = owner;
+            _lastProgress = null;
+            if (!string.IsNullOrEmpty(_localJob) && _stages.Length > 1)
+            {
+                _presentation = GetComponentInParent<PlatformerStoryPresentation>();
+                _workerIdentity = RealmAdventureCatalog.Load()?.FindActivity(_localJob)?.Speaker;
+                // The working stage adds the resident to the same damaged landmark shown before acceptance.
+                foreach (var obj in _stages[1].Show)
+                    if (obj != null && !Contains(_stages[0].Show, obj)) _workerArtwork = Renderers(obj);
+            }
             _shown = -1;
             _time = -1f;
             _bound = true;
@@ -79,14 +97,24 @@ namespace Aevareth.UI
         /// <summary>How many of this prop's steps are finished in the saved story, counted in order.</summary>
         public int SavedStage()
         {
-            if (_owner == null || _steps == null) return 0;
+            var progress = _owner != null ? _owner.PlatformerProgress : null;
+            if (progress == null || _steps == null) return 0;
+            if (ReferenceEquals(_lastProgress, progress)) return _savedStage;
+            _lastProgress = progress;
+            if (!string.IsNullOrEmpty(_localJob))
+            {
+                _savedStage = _owner.IsStoryStepComplete(_localJob) ? 2 :
+                    progress.HasStoryFlag(WorldSession.LocalJobActiveFlag(_localJob)) ? 1 : 0;
+                return _savedStage;
+            }
             int stage = 0;
             for (int i = 0; i < _steps.Length; i++)
             {
                 if (!_owner.IsStoryStepComplete(_steps[i])) break;
                 stage = i + 1;
             }
-            return Mathf.Min(stage, Mathf.Max(0, StageCount - 1));
+            _savedStage = Mathf.Min(stage, Mathf.Max(0, StageCount - 1));
+            return _savedStage;
         }
 
         /// <summary>True when the stage change should still be shown as an animation: its step finished in this session.</summary>
@@ -96,6 +124,13 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!_bound || _owner == null || StageCount == 0) return;
+            if (_workerArtwork.Length > 0 && _workerArtwork[0].gameObject.activeInHierarchy && _presentation != null)
+            {
+                // A resident with an active story role elsewhere still has only one body in this world.
+                bool show = !_presentation.IsResidentVisible(_workerIdentity);
+                foreach (var part in _workerArtwork)
+                    if (part.enabled != show) part.enabled = show;
+            }
             if (_time >= 0f)
             {
                 _time += Time.unscaledDeltaTime;
@@ -169,10 +204,11 @@ namespace Aevareth.UI
             {
                 bool on = i == stage;
                 var s = _stages[i];
-                foreach (var go in s.Show) if (go != null) { go.SetActive(on); SetAlpha(go, 1f); }
+                foreach (var go in s.Show) if (go != null) { go.SetActive(Contains(_stages[stage].Show, go)); SetAlpha(go, 1f); }
                 foreach (var c in s.Solid) if (c != null) c.enabled = on;
             }
             foreach (var tint in _stages[stage].Tints) if (tint.Renderer != null) tint.Renderer.color = tint.Color;
+            if (_arrivingObject != null) _arrivingObject.localPosition = Vector3.zero;
         }
 
         private void Begin(int stage)
@@ -183,6 +219,7 @@ namespace Aevareth.UI
             _time = 0f;
             var from = _stages[_from];
             var to = _stages[_to];
+            if (_arrivingObject != null) _arrivingObject.localPosition = _arrivalOffset;
             foreach (var go in to.Show) if (go != null && !Contains(from.Show, go)) { go.SetActive(true); SetAlpha(go, 0f); }
             // The new stage's solid colliders switch on at once; the old stage's stay solid until the change is over.
             foreach (var c in to.Solid) if (c != null) c.enabled = true;
@@ -197,6 +234,7 @@ namespace Aevareth.UI
         {
             var from = _stages[_from];
             var to = _stages[_to];
+            if (_arrivingObject != null) _arrivingObject.localPosition = _arrivalOffset * (1f - t);
             foreach (var go in from.Show) if (go != null && !Contains(to.Show, go)) SetAlpha(go, 1f - t);
             foreach (var go in to.Show) if (go != null && !Contains(from.Show, go)) SetAlpha(go, t);
             for (int i = 0; i < to.Tints.Length; i++)
@@ -217,9 +255,19 @@ namespace Aevareth.UI
             return false;
         }
 
-        private static void SetAlpha(GameObject go, float alpha)
+        private SpriteRenderer[] Renderers(GameObject root)
         {
-            foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>(true))
+            if (!_renderers.TryGetValue(root, out var sprites))
+            {
+                sprites = root.GetComponentsInChildren<SpriteRenderer>(true);
+                _renderers.Add(root, sprites);
+            }
+            return sprites;
+        }
+
+        private void SetAlpha(GameObject go, float alpha)
+        {
+            foreach (var renderer in Renderers(go))
             {
                 var c = renderer.color;
                 c.a = alpha;
@@ -243,9 +291,9 @@ namespace Aevareth.UI
             foreach (var go in _stages[_shown].Show)
             {
                 if (go == null || !go.activeInHierarchy) continue;
-                foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>())
+                foreach (var renderer in Renderers(go))
                 {
-                    if (renderer.sprite == null || !renderer.enabled) continue;
+                    if (renderer.sprite == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
                     if (!any) { bounds = renderer.bounds; any = true; } else bounds.Encapsulate(renderer.bounds);
                 }
             }
@@ -254,6 +302,7 @@ namespace Aevareth.UI
 
         private void OnValidate()
         {
+            _lastProgress = null;
             if (_stages != null && _steps != null && _stages.Length != _steps.Length + 1 && _stages.Length != 0)
                 Debug.LogWarning("PlatformerStoryProp needs one more stage than steps.", this);
         }
