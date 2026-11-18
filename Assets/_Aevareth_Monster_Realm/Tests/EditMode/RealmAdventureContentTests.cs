@@ -269,6 +269,19 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(Mathf.Abs(socket.GuidePosition.x - x), Is.LessThanOrEqualTo(1.26f), campId);
                 if (campId == LocalAdventure.MarshLandingCamp)
                 {
+                    var crossing = course.Root.GetComponentsInChildren<BoxCollider2D>(true).Single(c => c.name == "Crossing 3");
+                    Assert.That(crossing.enabled && !crossing.isTrigger, Is.True);
+                    Assert.That(crossing.transform.position.x, Is.EqualTo(127.75f).Within(.02f));
+                    var checkpoint = (Transform)new SerializedObject(socket).FindProperty("_checkpoint").objectReferenceValue;
+                    var motor = course.Root.GetComponentInChildren<Aevareth.UI.PlatformerMotor>(true);
+                    var bodyCollider = motor.GetComponent<Collider2D>();
+                    var bodySize = new SerializedObject(bodyCollider).FindProperty("m_Size").vector2Value;
+                    float playerHalfWidth = Mathf.Abs(bodyCollider.transform.lossyScale.x) * bodySize.x * .5f;
+                    Assert.That(playerHalfWidth, Is.GreaterThan(0f));
+                    var campArt = course.Root.GetComponentsInChildren<Transform>(true).Single(tr => tr.name == "Course Visual - " + campId);
+                    float beamLeft = crossing.transform.TransformPoint(crossing.offset - Vector2.right * crossing.size.x * .5f).x;
+                    foreach (float xPosition in new[] { socket.GuidePosition.x, checkpoint.position.x, campArt.position.x })
+                        Assert.That(xPosition + playerHalfWidth + .15f, Is.LessThan(beamLeft), "The standing player and ground artwork clear the raised crossing.");
                     foreach (string id in LocalAdventure.MarshEncounters)
                     {
                         Assert.That(camp.NeighborNodeIds, Does.Contain(id));

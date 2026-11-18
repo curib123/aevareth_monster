@@ -134,6 +134,24 @@ namespace Aevareth.Editor
                     if (Mathf.Abs(slot.y - campPosition.y) > .15f || Vector2.Distance(slot, campPosition) > 22f)
                         throw new InvalidOperationException("The Medicine Landing camp must share the road with " + id);
                 }
+                // Keep the raised crossing as a jump between activities. A camp interaction must have a clear approach on the same floor as its art.
+                var crossing = view.transform.Find("Exploration Adventure/Raised Route Crossings/Crossing 3");
+                if (!crossing || !crossing.TryGetComponent<BoxCollider2D>(out var beam) || beam.isTrigger)
+                    throw new InvalidOperationException("Missing Medicine Landing raised crossing.");
+                float crossingX = points.Single(p => p.Matches(world.Id, "arrival")).GuidePosition.x + 127.75f;
+                foreach (var point in points)
+                {
+                    var foot = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                    if (foot == null || Mathf.Abs(foot.position.y - campPosition.y) > .15f) continue;
+                    if (Mathf.Min(Mathf.Abs(point.GuidePosition.x - crossingX), Mathf.Abs(foot.position.x - crossingX)) < 1.35f)
+                        throw new InvalidOperationException("Medicine Landing crossing would obstruct " + point.name);
+                }
+                if (Mathf.Abs(crossing.position.x - crossingX) > .01f)
+                {
+                    crossing.position += Vector3.right * (crossingX - crossing.position.x);
+                    Record(crossing);
+                    moved = true;
+                }
                 if (moved && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
                     throw new InvalidOperationException("Could not save the Medicine Landing camp.");
             }
