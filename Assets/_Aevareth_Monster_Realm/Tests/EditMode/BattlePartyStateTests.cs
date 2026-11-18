@@ -169,8 +169,14 @@ namespace Aevareth.Tests.EditMode
             var catalog = CommerceCatalog.CreateDefaults();
             try
             {
-                var battle = Party();
-                Assert.That(battle.TryUseSkill(3), Is.True);
+                var shield = BattleSkills.Find("grass-root-aegis");
+                var enemyAttack = BattleSkills.Find("grass-leaf-dart");
+                _lead.SkillProgression = new[] { shield.Id };
+                _enemy.SkillProgression = new[] { enemyAttack.Id };
+                var battle = new BattleState(_lead, _enemy, false, 72, 15, 1,
+                    playerStats: new MonsterStats(300, 8, 50, 0), equippedSkills: new[] { shield },
+                    enemyStats: new MonsterStats(500, 1, 1, 0), enemyEquipment: new[] { enemyAttack });
+                Assert.That(battle.TryUseSkill(0), Is.True);
                 Assert.That(battle.PlayerShield, Is.GreaterThan(0));
                 var item = catalog.FindItem(ItemIds.EmpowerTonic);
                 Assert.That(battle.ItemUseError(item, 0), Is.Empty);
