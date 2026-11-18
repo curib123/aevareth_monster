@@ -444,7 +444,8 @@ namespace Aevareth.Adventure
         {
             ValidateNode(map, node);
             if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
-            if (node.IsFiniteWild && !string.IsNullOrEmpty(node.RequiredStoryFlag) && !Progress.HasStoryFlag(node.RequiredStoryFlag)) return false;
+            if (node.IsFiniteWild && (Progress.HasCompleted(map.Id, node.Id) ||
+                !string.IsNullOrEmpty(node.RequiredStoryFlag) && !Progress.HasStoryFlag(node.RequiredStoryFlag))) return false;
             // A retired side quest leaves its stretch of road in place, with nothing to do on it.
             if (IsRetiredAdventureNode(map, node)) return false;
             // A previously completed guardian can be challenged once for its newly authored reward.
@@ -452,11 +453,7 @@ namespace Aevareth.Adventure
             // An expansion investigation can reuse a landing credited by an older save.
             var activity = GetAdventureActivity(map, node);
             if (activity != null)
-            {
-                if (!node.IsFiniteWild) return true;
-                if (Progress.HasCompleted(map.Id, node.Id) && FirstUnfinishedMainActivity(map.Id)?.Id != activity.Id) return false;
-                return IsUnlocked(map, node);
-            }
+                return !node.IsFiniteWild || IsUnlocked(map, node);
             // Repair only this already-earned treasure's own missing milestone.
             // Complete applies its flag outside the first-reward block.
             if (node.Trigger == NodeTrigger.Treasure && !node.AllowReplay &&
@@ -824,8 +821,8 @@ namespace Aevareth.Adventure
             bool previouslyResolvedLegendary = hiddenLegendary != null && !IsHiddenLegendaryAvailable(Encounter.Map, Encounter.Node);
             if (previouslyResolvedLegendary) { victory = false; captured = false; }
             // An older replay checkpoint can outlive the conversion of this individual to a finite encounter.
-            if (Encounter.Node.IsFiniteWild && Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id) &&
-                !HasNodeEvent(Encounter.Map, Encounter.Node)) { victory = false; captured = false; }
+            if (Encounter.Node.IsFiniteWild && Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id))
+            { victory = false; captured = false; }
             if (captured)
             {
                 string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);

@@ -125,7 +125,8 @@ namespace Aevareth.Adventure
             if(!TryInitializePrisms(commerce,active.Element))return false;
             const string marker="adventure-system-initialized";
             const string investigations = "local-investigations-introduced";
-            if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag)&&Progress.HasStoryFlag(investigations))return true;
+            if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag)&&Progress.HasStoryFlag(investigations)
+                && !NeedsResolvedMeadowCredit(Progress))return true;
             var updated=Progress.Copy();
             if(!updated.HasStoryFlag(marker))
             {
@@ -135,8 +136,23 @@ namespace Aevareth.Adventure
             // One-time, flags only: a world the player already beat counts as finished in the new story. No reward is granted again.
             FallingStarStory.Migrate(updated);
             LocalAdventure.CreditEarlierInvestigations(updated);
+            CreditResolvedMeadow(updated);
             updated.GrantStoryFlag(investigations);
             return CommitCommerce(updated);
+        }
+
+        // Earlier saves may have resolved this finite individual before its new chapter existed.
+        // Wait for the spring so the Journal shows the chapter in order. Its earlier payout stands.
+        private static bool NeedsResolvedMeadowCredit(WorldProgress progress) =>
+            progress.HasCompleted("verdant-reach", "wild-meadow") &&
+            progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-2")) &&
+            !progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-3"));
+
+        private static void CreditResolvedMeadow(WorldProgress progress)
+        {
+            if (!NeedsResolvedMeadowCredit(progress)) return;
+            progress.GrantStoryFlag(AdventureFlags.Done("verdant-reach-star-3"));
+            progress.GrantStoryFlag(AdventureFlags.Choice("verdant-reach-star-3", FallingStarStory.VictoryChoice));
         }
         public AdventureActivity GetAdventureActivity(MapDefinition map,MapNodeDefinition node)
         {
@@ -226,6 +242,7 @@ namespace Aevareth.Adventure
             if(_adventureMaps.TryGetValue(activity.MapId??string.Empty,out var sourceMap))
             {var node=AdventureNode(sourceMap,activity.NodeId);if(node!=null)updated.Complete(sourceMap,node);}
             updated.GrantStoryFlag(AdventureFlags.Done(activityId));updated.GrantStoryFlag(AdventureFlags.Choice(activityId,choiceId));
+            if (activityId == "verdant-reach-star-2") CreditResolvedMeadow(updated);
             if (job != null && activityId == job.ActivityIds[job.ActivityIds.Length - 1])
             {
                 updated.RemoveStoryFlag(LocalJobActiveFlag(job.Id));

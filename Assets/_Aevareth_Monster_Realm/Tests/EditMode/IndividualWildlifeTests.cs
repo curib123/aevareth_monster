@@ -62,6 +62,65 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCase(WildOutcome.PreviouslyResolved, true)]
+        [TestCase(WildOutcome.Defeated, true)]
+        [TestCase(WildOutcome.Captured, true)]
+        [TestCase(WildOutcome.PreviouslyResolved, false)]
+        public void ResolvedMeadowCreditsTheStoryInOrderWithoutAnotherEncounterOrReward(WildOutcome outcome, bool springDone)
+        {
+            const string region = "verdant-reach";
+            const string root = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Maps/" + region + ".asset");
+            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Monsters/leafkit.asset");
+            var catalog = RealmAdventureCatalog.Load();
+            var commerce = CommerceCatalog.Load();
+            var team = new[] { starter };
+            var meadow = map.Nodes.Single(n => n.Id == "wild-meadow");
+            var spring = catalog.FindActivity(FallingStarStory.BeatId(region, 2));
+            var directory = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "aevareth-meadow-" + Guid.NewGuid().ToString("N")));
+            try
+            {
+                string path = Path.Combine(directory.FullName, "world.json");
+                var flags = new System.Collections.Generic.List<string>
+                {
+                    "adventure-system-initialized", FallingStarStory.MigratedFlag, "local-investigations-introduced",
+                    AdventureFlags.Done(FallingStarStory.BeatId(region, 1))
+                };
+                if (springDone) flags.Add(AdventureFlags.Done(spring.Id));
+                if (outcome == WildOutcome.Captured) flags.Add("wild-captured/verdant-reach/wild-meadow");
+                if (outcome == WildOutcome.Defeated) flags.Add("wild-defeated/verdant-reach/wild-meadow");
+                File.WriteAllText(path, "{\"version\":12,\"coins\":123,\"currentMapId\":\"verdant-reach\"," +
+                    "\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"" + (springDone ? meadow.Id : spring.NodeId) + "\"}]," +
+                    "\"completedNodes\":[\"verdant-reach/wild-meadow\"],\"storyFlags\":[\"" + string.Join("\",\"", flags) + "\"]}");
+                WorldSession Load()
+                {
+                    var loaded = new WorldSession(path);
+                    Assert.That(loaded.TryInitializeAdventure(catalog, commerce, starter.Id, team), Is.True, loaded.LastError);
+                    return loaded;
+                }
+                var world = Load();
+                Assert.That(world.IsAdventureComplete(meadow.AdventureId), Is.EqualTo(springDone));
+                Assert.That(world.HasNodeEvent(map, meadow), Is.False);
+                Assert.That(world.GetWildPreview(map, meadow, 10), Is.Null);
+                if (!springDone)
+                {
+                    world.GetAdventureActivity(map, map.Nodes.Single(n => n.Id == spring.NodeId));
+                    Assert.That(world.TryResolveAdventureActivity(catalog, spring.Id, FallingStarStory.ContinueChoice,
+                        starter.Id, team, "restore-spring"), Is.True, world.LastError);
+                }
+                else Assert.That(world.VisitNode(map, meadow.Id, 10), Is.EqualTo(NodeVisitResult.Empty));
+
+                world = Load();
+                Assert.That(world.IsAdventureComplete(meadow.AdventureId), Is.True);
+                Assert.That(world.Progress.HasStoryFlag(AdventureFlags.Choice(meadow.AdventureId, FallingStarStory.VictoryChoice)), Is.True);
+                Assert.That(world.Progress.GetIndividualOutcome(region, meadow.Id), Is.EqualTo(outcome));
+                Assert.That(world.Progress.CapturedMonsterIds, Is.Empty, "A previously released individual stays released.");
+                Assert.That(world.Progress.Coins, Is.EqualTo(123 + (springDone ? 0 : spring.RewardCoins)));
+                Assert.That(ExplorationGuidance.Destination(world, map)?.AdventureId, Is.EqualTo(FallingStarStory.BeatId(region, 4)));
+            }
+            finally { directory.Delete(true); }
+        }
+
         [TestCaseSource(nameof(Worlds))]
         public void CourseBindsFiniteWildlifeReservePatrolAndRegionalFlight(string id)
         {
