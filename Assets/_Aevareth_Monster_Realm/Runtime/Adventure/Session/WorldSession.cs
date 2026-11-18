@@ -321,7 +321,7 @@ namespace Aevareth.Adventure
 
         public void SelectMap(MapDefinition map) => SelectMapCore(map, false);
 
-        /// <summary>Starts a fresh world visit and atomically refreshes its depleted wild habitats.</summary>
+        /// <summary>Starts a world visit and refreshes the temporary depletion of replayable habitats.</summary>
         public bool TryEnterWorld(MapDefinition map) => SelectMapCore(map, true);
 
         private bool SelectMapCore(MapDefinition map, bool freshVisit)
@@ -444,18 +444,26 @@ namespace Aevareth.Adventure
         {
             ValidateNode(map, node);
             if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
+            if (node.IsFiniteWild && !string.IsNullOrEmpty(node.RequiredStoryFlag) && !Progress.HasStoryFlag(node.RequiredStoryFlag)) return false;
             // A retired side quest leaves its stretch of road in place, with nothing to do on it.
             if (IsRetiredAdventureNode(map, node)) return false;
             // A previously completed guardian can be challenged once for its newly authored reward.
             if (HasUnclaimedGuardianReward(node)) return true;
             // An expansion investigation can reuse a landing credited by an older save.
-            if (GetAdventureActivity(map, node) != null) return true;
+            var activity = GetAdventureActivity(map, node);
+            if (activity != null)
+            {
+                if (!node.IsFiniteWild) return true;
+                if (Progress.HasCompleted(map.Id, node.Id) && FirstUnfinishedMainActivity(map.Id)?.Id != activity.Id) return false;
+                return IsUnlocked(map, node);
+            }
             // Repair only this already-earned treasure's own missing milestone.
             // Complete applies its flag outside the first-reward block.
             if (node.Trigger == NodeTrigger.Treasure && !node.AllowReplay &&
                 Progress.HasCompleted(map.Id, node.Id) &&
                 !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) &&
                 !Progress.HasStoryFlag(node.GrantedStoryFlag)) return true;
+            if (node.PracticeReserve && node.Trigger == NodeTrigger.Wild && node.AllowReplay) return true;
             if (node.Trigger == NodeTrigger.Wild) return !Progress.IsWildDepleted(map.Id, node.Id) &&
                 (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay);
             if (node.StoryPhases != null && node.StoryPhases.Length > 0) return GetActiveStoryPhase(map, node) != null;
@@ -474,6 +482,9 @@ namespace Aevareth.Adventure
             ValidateNode(map, node);
             if (node.Trigger != NodeTrigger.Wild || !HasNodeEvent(map, node)) return null;
             MonsterDefinition[] pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
+            if (node.PracticeReserve && Progress.HasCompleted(map.Id, node.Id)) pool = map.EncounterPool;
+            if (node.IsFiniteWild || node.PracticeReserve && !Progress.HasCompleted(map.Id, node.Id))
+                seed = SkillLearning.Seed(Progress.SkillSeed, WorldProgress.NodeKey(map.Id, node.Id));
             if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
             foreach (MonsterDefinition monster in pool)
                 if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
@@ -812,6 +823,9 @@ namespace Aevareth.Adventure
             var hiddenLegendary = HiddenLegendary(Encounter.Node);
             bool previouslyResolvedLegendary = hiddenLegendary != null && !IsHiddenLegendaryAvailable(Encounter.Map, Encounter.Node);
             if (previouslyResolvedLegendary) { victory = false; captured = false; }
+            // An older replay checkpoint can outlive the conversion of this individual to a finite encounter.
+            if (Encounter.Node.IsFiniteWild && Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id) &&
+                !HasNodeEvent(Encounter.Map, Encounter.Node)) { victory = false; captured = false; }
             if (captured)
             {
                 string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);
@@ -833,7 +847,9 @@ namespace Aevareth.Adventure
             {
                 if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
                 bool firstVictory=!Progress.HasCompleted(Encounter.Map.Id,Encounter.Node.Id);
-                if(!firstVictory)updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer,Encounter.Node.Trigger==NodeTrigger.Boss));
+                if (firstVictory && (Encounter.Node.IsFiniteWild || Encounter.Node.PracticeReserve))
+                    updated.RecordWildOutcome(Encounter.Map.Id, Encounter.Node.Id, captured);
+                if(!firstVictory && !Encounter.Node.IsFiniteWild)updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer,Encounter.Node.Trigger==NodeTrigger.Boss));
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
                 updated.Complete(Encounter.Map, Encounter.Node);
                 // A battle step of the main story finishes with this same save, before the world is judged complete.

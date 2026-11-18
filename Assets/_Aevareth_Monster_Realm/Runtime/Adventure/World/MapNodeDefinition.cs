@@ -36,6 +36,9 @@ namespace Aevareth.Adventure
         public string[] PrerequisiteNodeIds = Array.Empty<string>();
         public string[] NeighborNodeIds = Array.Empty<string>();
         public bool AllowReplay = true;
+        [Tooltip("After the first individual is resolved, tap the reserve sign to seek another native creature.")]
+        public bool PracticeReserve;
+        public bool IsFiniteWild => Trigger == NodeTrigger.Wild && !AllowReplay && !Legendary;
         public int RewardCoins;
         [Tooltip("Override the default chest items. The reward panel supports up to two distinct inventory items.")]
         public bool UseCustomTreasureRewards;
