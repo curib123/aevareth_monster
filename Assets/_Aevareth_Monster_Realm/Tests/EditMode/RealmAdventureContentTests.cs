@@ -20,14 +20,18 @@ namespace Aevareth.Tests.EditMode
         [Test] public void TenChaptersHaveIncreasingAuthoredBranchesAndExplicitUnmeasuredBudgets()
         {
             Assert.That(_catalog.Chapters.Select(c=>c.MapId),Is.EqualTo(RealmAdventureContent.WorldIds));
+            // These serialized estimates belong to the historical whole-realm expansion. They are not timing samples.
             Assert.That(_catalog.Chapters.First().MinHours,Is.EqualTo(4));Assert.That(_catalog.Chapters.Last().MaxHours,Is.EqualTo(12));
             int previous=0;
             foreach(RealmChapter chapter in _catalog.Chapters)
             {
                 // The retired main acts have many more steps; the side branches and hidden trails have three each.
-                var branches=_catalog.Quests.Where(q=>q.MapId==chapter.MapId&&q.Optional&&q.ActivityIds.Length<=3&&!q.Id.EndsWith("-legendary-investigation",StringComparison.Ordinal)).ToArray();
+                var branches=_catalog.Quests.Where(q=>q.MapId==chapter.MapId&&q.Optional&&!q.IsLocalJob&&q.ActivityIds.Length<=3&&!q.Id.EndsWith("-legendary-investigation",StringComparison.Ordinal)).ToArray();
                 Assert.That(branches.Length,Is.GreaterThanOrEqualTo(previous));previous=branches.Length;
-                Assert.That(chapter.MainActivityIds,Has.Length.EqualTo(FallingStarStory.BeatsPerWorld),"The Falling Star is each world's one main story: seven short steps.");
+                var world = FallingStarStory.Find(chapter.MapId);
+                Assert.That(chapter.MainActivityIds, Is.EqualTo(LocalAdventure.ChapterOrder(world)));
+                Assert.That(chapter.MainActivityIds.Length, Is.EqualTo(FallingStarStory.BeatsPerWorld + world.Index / 4));
+                Assert.That(_catalog.Quests.Count(q => q.MapId == world.Id && q.IsLocalJob && !q.Retired), Is.EqualTo(1 + world.Index / 3));
                 Assert.That(chapter.MainActivityIds.Select(id=>_catalog.FindActivity(id).Prompt).Distinct().Count(),Is.EqualTo(chapter.MainActivityIds.Length));
                 Assert.That(branches.All(q=>q.ActivityIds.Length==3),Is.True);
             }
@@ -60,8 +64,12 @@ namespace Aevareth.Tests.EditMode
                 }
             }
             Assert.That(catalog.Chapters.Length, Is.EqualTo(10));
-            Assert.That(catalog.Activities.Length, Is.EqualTo(785 + 70), "Every earlier activity is kept, plus seven Falling Star steps in each of ten worlds.");
-            Assert.That(catalog.Quests.Length, Is.EqualTo(95 + 10), "Every earlier quest is kept, plus one Falling Star quest per world.");
+            int jobs = FallingStarStory.Worlds.Sum(w => LocalAdventure.Jobs(w.Index).Length);
+            int inquiries = FallingStarStory.Worlds.Sum(w => LocalAdventure.Investigations(w.Index).Length);
+            Assert.That(catalog.Activities.Length, Is.EqualTo(785 + 70 + jobs * 2 + inquiries + 1), "Archive, story, job offers and tasks, investigations, Rowan.");
+            Assert.That(catalog.Quests.Length, Is.EqualTo(95 + 10 + jobs + inquiries));
+            Assert.That(catalog.Activities.Select(a => a.Id), Is.EquivalentTo(_catalog.Activities.Select(a => a.Id)));
+            Assert.That(catalog.Quests.Select(q => q.Id), Is.EquivalentTo(_catalog.Quests.Select(q => q.Id)));
             Assert.That(catalog.Challenges.Length, Is.EqualTo(51));
         }
 
@@ -115,12 +123,18 @@ namespace Aevareth.Tests.EditMode
         {
             var puzzles=_catalog.Activities.Where(a=>a.Kind==AdventureKind.Puzzle).ToArray();
             Assert.That(puzzles.Length,Is.GreaterThanOrEqualTo(200));
+            var field = FallingStarStory.Worlds.SelectMany(w => LocalAdventure.Investigations(w.Index).Select(t => t.Id(w.Id))).ToHashSet();
             foreach(var puzzle in puzzles)
             {
-                Assert.That(puzzle.Choices,Has.Length.EqualTo(4),puzzle.Id);
+                Assert.That(puzzle.Choices,Has.Length.EqualTo(field.Contains(puzzle.Id) ? 2 : 4),puzzle.Id);
                 Assert.That(puzzle.Choices.Count(c=>c.Correct),Is.EqualTo(1),puzzle.Id);
                 Assert.That(puzzle.Choices.Where(c=>!c.Correct).All(c=>!string.IsNullOrWhiteSpace(c.Response)&&c.GrantedFlags.Length==0),Is.True,puzzle.Id);
-                Assert.That(puzzle.Choices.Single(c=>c.Id=="hint").Correct,Is.False,puzzle.Id);
+                if (field.Contains(puzzle.Id))
+                {
+                    Assert.That(puzzle.Choices.Single(c => c.Correct).Id, Is.EqualTo("restore"), puzzle.Id);
+                    Assert.That(puzzle.Choices.Select(c => c.Caption), Is.Unique, puzzle.Id);
+                }
+                else Assert.That(puzzle.Choices.Single(c=>c.Id=="hint").Correct,Is.False,puzzle.Id);
             }
             Assert.That(puzzles.Select(p=>p.Prompt).Distinct().Count(),Is.GreaterThanOrEqualTo(180));
             Assert.That(puzzles.Select(p=>Array.FindIndex(p.Choices,c=>c.Correct)).Distinct().Count(),Is.GreaterThan(1),"Solutions must not always occupy the first UI button.");
