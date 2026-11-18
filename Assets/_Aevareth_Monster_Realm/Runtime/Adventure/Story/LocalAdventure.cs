@@ -11,6 +11,15 @@ namespace Aevareth.Adventure
         {
             public string Key, Socket, Title, Speaker, Request, Result;
             public bool Required;
+            public string CorrectAction, WrongAction, Hint;
+            public bool CorrectOnRight;
+            public AdventureChoice[] Actions()
+            {
+                var correct = new AdventureChoice { Id = "restore", Caption = Required ? CorrectAction : Title, Response = Result };
+                if (!Required) return new[] { correct };
+                var wrong = new AdventureChoice { Id = "inspect", Caption = WrongAction, Correct = false, Response = Hint };
+                return CorrectOnRight ? new[] { wrong, correct } : new[] { correct, wrong };
+            }
             public string GiverNode => Required ? null : "adv-" + Socket + "-evidence";
             public string SiteNode => "adv-" + Socket + (Required ? "-resolution" : "-mechanism");
             public string Id(string world) => world + (Required ? "-inquiry-" : "-local-") + Key;
@@ -34,10 +43,15 @@ namespace Aevareth.Adventure
 
         private static Task Job(string key, string socket, string title, string speaker, string request, string result) =>
             new Task { Key = key, Socket = socket, Title = title, Speaker = speaker, Request = request, Result = result };
-        private static Task Inquiry(string key, string socket, string title, string speaker, string request, string result)
+        private static Task Inquiry(string key, string socket, string title, string speaker, string request, string result,
+            string correctAction, string wrongAction, string hint, bool correctOnRight)
         {
             var task = Job(key, socket, title, speaker, request, result);
             task.Required = true;
+            task.CorrectAction = correctAction;
+            task.WrongAction = wrongAction;
+            task.Hint = hint;
+            task.CorrectOnRight = correctOnRight;
             return task;
         }
 
@@ -70,14 +84,14 @@ namespace Aevareth.Adventure
         private static readonly Task[][] Links =
         {
             Array.Empty<Task>(), Array.Empty<Task>(), Array.Empty<Task>(), Array.Empty<Task>(),
-            new[] { Inquiry("tram-current","power-theft","Route current to the tram","Tessa, Tram Neighbor","Hold the rail switch while I watch the lamps. Which rail is losing its spark?","The first carriage lights up. The far rail goes dark by the dynamo.") },
-            new[] { Inquiry("rescue-line","food-route","Set the glacier rescue line","Nessa, Fjord Neighbor","Tie the line where the shelter flags meet. We need a way across the fresh ice.","The knot holds. Frost is creeping past it from the glacier.") },
-            new[] { Inquiry("reflector","aqueduct-garden","Turn the second garden reflector","Oriel, Garden Neighbor","Turn this mirror until its beam meets the tower light. Watch where the shadow points.","Both lights cross the council hall. One black crystal still leaves a shadow.") },
-            new[] { Inquiry("safe-lights","watchkeepers-name","Carry light between the safe pools","Lumi, Vigil Neighbor","Carry my flame to the lamp across the path. Does its light reach the next one?","They burn side by side, but one shadow stretches into the crypt.") },
-            new[] { Inquiry("water-trail","apothecary-case","Trace the plume past the reeds","Vela, Mire Tracker","See the clean stripe where two currents meet? Follow the dark one to the next marker.","The plume comes from upstream. Fern can compare it with the clinic water."),
-                Inquiry("two-outflows","research-station","Compare the two clinic outflows","Fern, Clinic Neighbor","One cup from each outflow. Hold them up to the light.","Only the old drain's sample carries black grit. That's our source.") },
-            new[] { Inquiry("first-bearing","star-cartographer","Set the first missing star bearing","Lira, Grove Keeper","Our forest spark cast a shadow toward this star. Set the first bearing where the roots pointed.","The green needle holds. Mira saw a second bearing at sea."),
-                Inquiry("second-bearing","keepers-history","Test both bearings at the Orrery","Mira, Tide Keeper","Turn the pearl lens until the two needles meet. The core must lie on their crossing.","There! Both needles point beyond the Orrery to the star bridge.") }
+            new[] { Inquiry("tram-current", "power-theft", "Route current to the tram", "Tessa, Tram Neighbor", "The yard rail hums. The tram rail is dark. Where should I send the relay current?", "The first carriage lights up. The far rail goes dark by the dynamo.", "Power the tram rail", "Power the yard rail", "The yard is already lit. Watch the dark carriage.", true) },
+            new[] { Inquiry("rescue-line", "food-route", "Set the glacier rescue line", "Nessa, Fjord Neighbor", "The shelter post stands on rock. The flag beside me leans on cracking ice. Where can our rope hold?", "The knot holds. Frost is creeping past it from the glacier.", "Anchor to the rock post", "Anchor to the ice flag", "That flag shifts with the ice. Find an anchor on rock.", false) },
+            new[] { Inquiry("reflector", "aqueduct-garden", "Turn the second garden reflector", "Oriel, Garden Neighbor", "The tower beam crosses the east mirror. A shadow cuts through it toward the council hall. Where should the return beam go?", "Both lights cross the council hall. One black crystal still leaves a shadow.", "Aim at the council hall", "Aim back at the tower", "The tower already supplies the light. Follow the shadow.", true) },
+            new[] { Inquiry("safe-lights", "watchkeepers-name", "Carry light between the safe pools", "Lumi, Vigil Neighbor", "The first lamp burns blue. The next has a wet wick. A dry lantern stands between them. How can we carry a flame across?", "They burn side by side, but one shadow stretches into the crypt.", "Light the dry lantern", "Light the wet wick", "The wet wick hisses. The dry lantern can carry a flame.", false) },
+            new[] { Inquiry("water-trail", "apothecary-case", "Trace the plume past the reeds", "Vela, Mire Tracker", "The east channel runs clear. Dark grit collects along the upstream reed roots. Which trail should we follow?", "The plume comes from upstream. Fern can compare it with the clinic water.", "Follow the reed roots", "Follow the clear channel", "That water runs clear. Look for grit at the roots.", true),
+                Inquiry("two-outflows", "research-station", "Compare the two clinic outflows", "Fern, Clinic Neighbor", "The clinic cup is clear. The cup from the old drain leaves black grit on the cloth. Which outlet needs sealing?", "Only the old drain's sample carries black grit. That's our source.", "Seal the old drain", "Seal the clinic intake", "Closing the clean intake would cut off our drinking water.", false) },
+            new[] { Inquiry("first-bearing", "star-cartographer", "Set the first missing star bearing", "Lira, Grove Keeper", "From the grove the star rose just east of the root arch. The green needle is still pointing west. Which bearing matches my sighting?", "The green needle holds. Mira saw a second bearing at sea.", "Set the eastern bearing", "Set the western bearing", "That points behind the arch. The star rose in the east.", true),
+                Inquiry("second-bearing", "keepers-history", "Test both bearings at the Orrery", "Mira, Tide Keeper", "The pearl lens places the star above the bridge. Lira's green line crosses mine there. Where do we set the Orrery?", "There! Both needles point beyond the Orrery to the star bridge.", "Align above the bridge", "Align above the harbor", "Only one line crosses the harbor. Find where both meet.", false) }
         };
 
         public static Task[] Jobs(int index) => JobsByWorld[index];
@@ -139,10 +153,10 @@ namespace Aevareth.Adventure
                     Prompt = task.Required ? task.Request : task.Title + "?",
                     Objective = task.Title,
                     RequiredFlags = flags,
-                    Kind = AdventureKind.Quest,
+                    Kind = task.Required ? AdventureKind.Puzzle : AdventureKind.Quest,
                     RewardCoins = task.CoinBudget(world.Index),
                     RewardExperience = task.Required ? 0 : 100 + 15 * world.Index,
-                    Choices = new[] { new AdventureChoice { Id = "restore", Caption = task.Title, Response = task.Result } }
+                    Choices = task.Actions()
                 });
                 if (task.Required) previous = id;
             }

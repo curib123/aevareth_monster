@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.UI;
 using TMPro;
 using UnityEditor;
@@ -21,6 +22,79 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string Ui = Root + "Resources/Aevareth/UI/";
         private const string PrefabPath = Ui + "StoryDialogue.prefab";
+
+        [MenuItem("Tools/Aevareth/Story/Author Regional Investigation Actions")]
+        public static void AuthorRegionalInvestigations()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with an isolated test session.");
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = root.GetComponent<StoryDialogueView>();
+                var fields = new SerializedObject(view);
+                if (fields.FindProperty("_investigationActions").arraySize == 0)
+                {
+                    var panel = (RectTransform)fields.FindProperty("_panel").objectReferenceValue;
+                    AuthorInvestigationButtons(view, panel);
+                    if (!PrefabUtility.SaveAsPrefabAsset(root, PrefabPath))
+                        throw new InvalidOperationException("Unable to save investigation actions.");
+                }
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+
+            var dialogue = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(Ui + "StoryDialogueCatalog.asset");
+            foreach (var world in FallingStarStory.Worlds)
+            {
+                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + world.Id + ".asset");
+                foreach (var task in LocalAdventure.Investigations(world.Index))
+                {
+                    string id = task.Id(world.Id);
+                    var activity = story.Activities.Single(a => a.Id == id);
+                    activity.Kind = AdventureKind.Puzzle;
+                    activity.Prompt = task.Request;
+                    activity.Choices = task.Actions();
+                    story.Quests.Single(q => q.Id == id).Summary = task.Request;
+                    var turn = dialogue.Conversations.Single(c => c.Key == "activity/" + id + "/prompt").Lines.Single();
+                    turn.Text = task.Request;
+                    EditorUtility.SetDirty(story);
+                    EditorUtility.SetDirty(dialogue);
+                }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void AuthorInvestigationButtons(StoryDialogueView view, RectTransform panel)
+        {
+            var fields = new SerializedObject(view);
+            var buttons = fields.FindProperty("_investigationActions");
+            var labels = fields.FindProperty("_investigationLabels");
+            buttons.arraySize = labels.arraySize = 2;
+            var actions = new Button[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var face = GildedArtBuilder.Surface("Investigation Action " + (i + 1), panel, primary: true);
+                Region(face.rectTransform, i == 0 ? .01f : .51f, 1.02f, i == 0 ? .49f : .99f, 1.28f);
+                face.raycastTarget = true;
+                actions[i] = face.gameObject.AddComponent<Button>();
+                actions[i].targetGraphic = face;
+                var label = Text("Action", face.transform, "", 30, true);
+                Region(label.rectTransform, .05f, .10f, .95f, .90f);
+                label.color = Color.white;
+                label.alignment = TextAnchor.MiddleCenter;
+                label.resizeTextForBestFit = true;
+                label.resizeTextMinSize = 12;
+                label.resizeTextMaxSize = 30;
+                label.raycastTarget = false;
+                buttons.GetArrayElementAtIndex(i).objectReferenceValue = actions[i];
+                labels.GetArrayElementAtIndex(i).objectReferenceValue = label;
+                face.gameObject.SetActive(false);
+            }
+            actions[0].navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = actions[1] };
+            actions[1].navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = actions[0] };
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         [MenuItem("Tools/Aevareth/Story/Author Tap Dialogue (Validation Only)")]
         public static void Build()
@@ -240,6 +314,7 @@ namespace Aevareth.Editor
             foreach (var label in new[] { speaker, error, indicator }) label.raycastTarget = false;
             Set(view, "_catalog", catalog); Set(view, "_canvas", canvas); Set(view, "_safeArea", safe); Set(view, "_panel", panel.rectTransform);
             Set(view, "_fade", fade); Set(view, "_portrait", portrait); Set(view, "_speaker", speaker); Set(view, "_body", body); Set(view, "_indicator", indicator); Set(view, "_error", error);
+            AuthorInvestigationButtons(view, panel.rectTransform);
             view.ApplyLayout(); root.SetActive(false); root.transform.localScale = Vector3.one;
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath); Object.DestroyImmediate(authoringCanvas);
         }

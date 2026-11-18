@@ -3668,16 +3668,22 @@ MonoBehaviour:
     NodeId: adv-apothecary-case-resolution
     Title: Trace the plume past the reeds
     Speaker: Vela, Mire Tracker
-    Prompt: See the clean stripe where two currents meet? Follow the dark one to
-      the next marker.
+    Prompt: The east channel runs clear. Dark grit collects along the upstream reed
+      roots. Which trail should we follow?
     QuestId: venomfen-marsh-inquiry-water-trail
     Objective: Trace the plume past the reeds
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-star-4
     Choices:
+    - Id: inspect
+      Caption: Follow the clear channel
+      Response: That water runs clear. Look for grit at the roots.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     - Id: restore
-      Caption: Trace the plume past the reeds
+      Caption: Follow the reed roots
       Response: The plume comes from upstream. Fern can compare it with the clinic
         water.
       RequiredFlags: []
@@ -3693,19 +3699,26 @@ MonoBehaviour:
     NodeId: adv-research-station-resolution
     Title: Compare the two clinic outflows
     Speaker: Fern, Clinic Neighbor
-    Prompt: One cup from each outflow. Hold them up to the light.
+    Prompt: The clinic cup is clear. The cup from the old drain leaves black grit
+      on the cloth. Which outlet needs sealing?
     QuestId: venomfen-marsh-inquiry-two-outflows
     Objective: Compare the two clinic outflows
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-venomfen-marsh-inquiry-water-trail
     Choices:
     - Id: restore
-      Caption: Compare the two clinic outflows
+      Caption: Seal the old drain
       Response: Only the old drain's sample carries black grit. That's our source.
       RequiredFlags: []
       GrantedFlags: []
       Correct: 1
+    - Id: inspect
+      Caption: Seal the clinic intake
+      Response: Closing the clean intake would cut off our drinking water.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     RewardCoins: 0
     RewardExperience: 0
     RewardCrystals: 0
@@ -4012,8 +4025,8 @@ MonoBehaviour:
   - Id: venomfen-marsh-inquiry-water-trail
     MapId: venomfen-marsh
     Title: Trace the plume past the reeds
-    Summary: See the clean stripe where two currents meet? Follow the dark one to
-      the next marker.
+    Summary: The east channel runs clear. Dark grit collects along the upstream reed
+      roots. Which trail should we follow?
     ActivityIds:
     - venomfen-marsh-inquiry-water-trail
     Optional: 0
@@ -4023,7 +4036,8 @@ MonoBehaviour:
   - Id: venomfen-marsh-inquiry-two-outflows
     MapId: venomfen-marsh
     Title: Compare the two clinic outflows
-    Summary: One cup from each outflow. Hold them up to the light.
+    Summary: The clinic cup is clear. The cup from the old drain leaves black grit
+      on the cloth. Which outlet needs sealing?
     ActivityIds:
     - venomfen-marsh-inquiry-two-outflows
     Optional: 0

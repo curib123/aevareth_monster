@@ -3118,20 +3118,26 @@ MonoBehaviour:
     NodeId: adv-food-route-resolution
     Title: Set the glacier rescue line
     Speaker: Nessa, Fjord Neighbor
-    Prompt: Tie the line where the shelter flags meet. We need a way across the fresh
-      ice.
+    Prompt: The shelter post stands on rock. The flag beside me leans on cracking
+      ice. Where can our rope hold?
     QuestId: frostveil-expanse-inquiry-rescue-line
     Objective: Set the glacier rescue line
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-frostveil-expanse-star-4
     Choices:
     - Id: restore
-      Caption: Set the glacier rescue line
+      Caption: Anchor to the rock post
       Response: The knot holds. Frost is creeping past it from the glacier.
       RequiredFlags: []
       GrantedFlags: []
       Correct: 1
+    - Id: inspect
+      Caption: Anchor to the ice flag
+      Response: That flag shifts with the ice. Find an anchor on rock.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     RewardCoins: 0
     RewardExperience: 0
     RewardCrystals: 0
@@ -3392,8 +3398,8 @@ MonoBehaviour:
   - Id: frostveil-expanse-inquiry-rescue-line
     MapId: frostveil-expanse
     Title: Set the glacier rescue line
-    Summary: Tie the line where the shelter flags meet. We need a way across the
-      fresh ice.
+    Summary: The shelter post stands on rock. The flag beside me leans on cracking
+      ice. Where can our rope hold?
     ActivityIds:
     - frostveil-expanse-inquiry-rescue-line
     Optional: 0

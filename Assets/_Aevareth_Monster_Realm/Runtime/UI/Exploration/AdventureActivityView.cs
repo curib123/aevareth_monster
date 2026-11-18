@@ -45,6 +45,11 @@ namespace Aevareth.UI
             if (_activity.Kind != AdventureKind.Camp && _session.IsAdventureComplete(_activity.Id)) { Close(); return true; }
             string reason = _session.AdventureActivityError(_activity);
             if (!string.IsNullOrEmpty(reason)) { Present(null, reason, () => { Close(); return true; }); return true; }
+            if (_activity.Kind == AdventureKind.Puzzle && _activity.Id.StartsWith(_activity.MapId + "-inquiry-", StringComparison.Ordinal))
+            {
+                _dialogue.ShowInvestigationActions(_activity.Choices[0].Caption, _activity.Choices[1].Caption, Choose);
+                return false;
+            }
             for (int i = 0; i < (_activity.Choices?.Length ?? 0); i++)
             {
                 var choice = _activity.Choices[i];

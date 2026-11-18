@@ -3522,20 +3522,26 @@ MonoBehaviour:
     NodeId: adv-watchkeepers-name-resolution
     Title: Carry light between the safe pools
     Speaker: Lumi, Vigil Neighbor
-    Prompt: Carry my flame to the lamp across the path. Does its light reach the
-      next one?
+    Prompt: The first lamp burns blue. The next has a wet wick. A dry lantern stands
+      between them. How can we carry a flame across?
     QuestId: umbral-hollow-inquiry-safe-lights
     Objective: Carry light between the safe pools
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-umbral-hollow-star-4
     Choices:
     - Id: restore
-      Caption: Carry light between the safe pools
+      Caption: Light the dry lantern
       Response: They burn side by side, but one shadow stretches into the crypt.
       RequiredFlags: []
       GrantedFlags: []
       Correct: 1
+    - Id: inspect
+      Caption: Light the wet wick
+      Response: The wet wick hisses. The dry lantern can carry a flame.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     RewardCoins: 0
     RewardExperience: 0
     RewardCrystals: 0
@@ -3830,8 +3836,8 @@ MonoBehaviour:
   - Id: umbral-hollow-inquiry-safe-lights
     MapId: umbral-hollow
     Title: Carry light between the safe pools
-    Summary: Carry my flame to the lamp across the path. Does its light reach the
-      next one?
+    Summary: The first lamp burns blue. The next has a wet wick. A dry lantern stands
+      between them. How can we carry a flame across?
     ActivityIds:
     - umbral-hollow-inquiry-safe-lights
     Optional: 0

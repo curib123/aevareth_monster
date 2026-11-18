@@ -3311,16 +3311,22 @@ MonoBehaviour:
     NodeId: adv-aqueduct-garden-resolution
     Title: Turn the second garden reflector
     Speaker: Oriel, Garden Neighbor
-    Prompt: Turn this mirror until its beam meets the tower light. Watch where the
-      shadow points.
+    Prompt: The tower beam crosses the east mirror. A shadow cuts through it toward
+      the council hall. Where should the return beam go?
     QuestId: dawnspire-sanctuary-inquiry-reflector
     Objective: Turn the second garden reflector
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-dawnspire-sanctuary-star-4
     Choices:
+    - Id: inspect
+      Caption: Aim back at the tower
+      Response: The tower already supplies the light. Follow the shadow.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     - Id: restore
-      Caption: Turn the second garden reflector
+      Caption: Aim at the council hall
       Response: Both lights cross the council hall. One black crystal still leaves
         a shadow.
       RequiredFlags: []
@@ -3602,8 +3608,8 @@ MonoBehaviour:
   - Id: dawnspire-sanctuary-inquiry-reflector
     MapId: dawnspire-sanctuary
     Title: Turn the second garden reflector
-    Summary: Turn this mirror until its beam meets the tower light. Watch where the
-      shadow points.
+    Summary: The tower beam crosses the east mirror. A shadow cuts through it toward
+      the council hall. Where should the return beam go?
     ActivityIds:
     - dawnspire-sanctuary-inquiry-reflector
     Optional: 0

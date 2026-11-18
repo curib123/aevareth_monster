@@ -2906,16 +2906,22 @@ MonoBehaviour:
     NodeId: adv-power-theft-resolution
     Title: Route current to the tram
     Speaker: Tessa, Tram Neighbor
-    Prompt: Hold the rail switch while I watch the lamps. Which rail is losing its
-      spark?
+    Prompt: The yard rail hums. The tram rail is dark. Where should I send the relay
+      current?
     QuestId: stormforge-reach-inquiry-tram-current
     Objective: Route current to the tram
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-stormforge-reach-star-4
     Choices:
+    - Id: inspect
+      Caption: Power the yard rail
+      Response: The yard is already lit. Watch the dark carriage.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     - Id: restore
-      Caption: Route current to the tram
+      Caption: Power the tram rail
       Response: The first carriage lights up. The far rail goes dark by the dynamo.
       RequiredFlags: []
       GrantedFlags: []
@@ -3162,8 +3168,8 @@ MonoBehaviour:
   - Id: stormforge-reach-inquiry-tram-current
     MapId: stormforge-reach
     Title: Route current to the tram
-    Summary: Hold the rail switch while I watch the lamps. Which rail is losing its
-      spark?
+    Summary: The yard rail hums. The tram rail is dark. Where should I send the relay
+      current?
     ActivityIds:
     - stormforge-reach-inquiry-tram-current
     Optional: 0

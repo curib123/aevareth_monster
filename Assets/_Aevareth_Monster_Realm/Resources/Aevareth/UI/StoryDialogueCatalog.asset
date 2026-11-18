@@ -1842,8 +1842,8 @@ MonoBehaviour:
     - Speaker: Lira, Grove Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Our forest spark cast a shadow toward this star. Set the first bearing
-        where the roots pointed.
+      Text: From the grove the star rose just east of the root arch. The green needle
+        is still pointing west. Which bearing matches my sighting?
   - Key: activity/astral-reverie-inquiry-first-bearing/response/restore
     Lines:
     - Speaker: Lira, Grove Keeper
@@ -1855,8 +1855,8 @@ MonoBehaviour:
     - Speaker: Mira, Tide Keeper
       Portrait: {fileID: 0}
       Expression: 
-      Text: Turn the pearl lens until the two needles meet. The core must lie on
-        their crossing.
+      Text: The pearl lens places the star above the bridge. Lira's green line crosses
+        mine there. Where do we set the Orrery?
   - Key: activity/astral-reverie-inquiry-second-bearing/response/restore
     Lines:
     - Speaker: Mira, Tide Keeper
@@ -4313,8 +4313,8 @@ MonoBehaviour:
     - Speaker: Oriel, Garden Neighbor
       Portrait: {fileID: 0}
       Expression: 
-      Text: Turn this mirror until its beam meets the tower light. Watch where the
-        shadow points.
+      Text: The tower beam crosses the east mirror. A shadow cuts through it toward
+        the council hall. Where should the return beam go?
   - Key: activity/dawnspire-sanctuary-inquiry-reflector/response/restore
     Lines:
     - Speaker: Oriel, Garden Neighbor
@@ -8029,8 +8029,8 @@ MonoBehaviour:
     - Speaker: Nessa, Fjord Neighbor
       Portrait: {fileID: 0}
       Expression: 
-      Text: Tie the line where the shelter flags meet. We need a way across the fresh
-        ice.
+      Text: The shelter post stands on rock. The flag beside me leans on cracking
+        ice. Where can our rope hold?
   - Key: activity/frostveil-expanse-inquiry-rescue-line/response/restore
     Lines:
     - Speaker: Nessa, Fjord Neighbor
@@ -9834,8 +9834,8 @@ MonoBehaviour:
     - Speaker: Tessa, Tram Neighbor
       Portrait: {fileID: 0}
       Expression: 
-      Text: Hold the rail switch while I watch the lamps. Which rail is losing its
-        spark?
+      Text: The yard rail hums. The tram rail is dark. Where should I send the relay
+        current?
   - Key: activity/stormforge-reach-inquiry-tram-current/response/restore
     Lines:
     - Speaker: Tessa, Tram Neighbor
@@ -13540,8 +13540,8 @@ MonoBehaviour:
     - Speaker: Lumi, Vigil Neighbor
       Portrait: {fileID: 0}
       Expression: 
-      Text: Carry my flame to the lamp across the path. Does its light reach the
-        next one?
+      Text: The first lamp burns blue. The next has a wet wick. A dry lantern stands
+        between them. How can we carry a flame across?
   - Key: activity/umbral-hollow-inquiry-safe-lights/response/restore
     Lines:
     - Speaker: Lumi, Vigil Neighbor
@@ -16015,7 +16015,8 @@ MonoBehaviour:
     - Speaker: Fern, Clinic Neighbor
       Portrait: {fileID: 0}
       Expression: 
-      Text: One cup from each outflow. Hold them up to the light.
+      Text: The clinic cup is clear. The cup from the old drain leaves black grit
+        on the cloth. Which outlet needs sealing?
   - Key: activity/venomfen-marsh-inquiry-two-outflows/response/restore
     Lines:
     - Speaker: Fern, Clinic Neighbor
@@ -16027,8 +16028,8 @@ MonoBehaviour:
     - Speaker: Vela, Mire Tracker
       Portrait: {fileID: 0}
       Expression: 
-      Text: See the clean stripe where two currents meet? Follow the dark one to
-        the next marker.
+      Text: The east channel runs clear. Dark grit collects along the upstream reed
+        roots. Which trail should we follow?
   - Key: activity/venomfen-marsh-inquiry-water-trail/response/restore
     Lines:
     - Speaker: Vela, Mire Tracker

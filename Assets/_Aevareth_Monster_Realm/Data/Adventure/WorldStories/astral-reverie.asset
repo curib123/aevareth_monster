@@ -3962,16 +3962,22 @@ MonoBehaviour:
     NodeId: adv-star-cartographer-resolution
     Title: Set the first missing star bearing
     Speaker: Lira, Grove Keeper
-    Prompt: Our forest spark cast a shadow toward this star. Set the first bearing
-      where the roots pointed.
+    Prompt: From the grove the star rose just east of the root arch. The green needle
+      is still pointing west. Which bearing matches my sighting?
     QuestId: astral-reverie-inquiry-first-bearing
     Objective: Set the first missing star bearing
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-star-4
     Choices:
+    - Id: inspect
+      Caption: Set the western bearing
+      Response: That points behind the arch. The star rose in the east.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     - Id: restore
-      Caption: Set the first missing star bearing
+      Caption: Set the eastern bearing
       Response: The green needle holds. Mira saw a second bearing at sea.
       RequiredFlags: []
       GrantedFlags: []
@@ -3986,20 +3992,26 @@ MonoBehaviour:
     NodeId: adv-keepers-history-resolution
     Title: Test both bearings at the Orrery
     Speaker: Mira, Tide Keeper
-    Prompt: Turn the pearl lens until the two needles meet. The core must lie on
-      their crossing.
+    Prompt: The pearl lens places the star above the bridge. Lira's green line crosses
+      mine there. Where do we set the Orrery?
     QuestId: astral-reverie-inquiry-second-bearing
     Objective: Test both bearings at the Orrery
-    Kind: 5
+    Kind: 1
     RequiredFlags:
     - adventure-complete-astral-reverie-inquiry-first-bearing
     Choices:
     - Id: restore
-      Caption: Test both bearings at the Orrery
+      Caption: Align above the bridge
       Response: There! Both needles point beyond the Orrery to the star bridge.
       RequiredFlags: []
       GrantedFlags: []
       Correct: 1
+    - Id: inspect
+      Caption: Align above the harbor
+      Response: Only one line crosses the harbor. Find where both meet.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
     RewardCoins: 0
     RewardExperience: 0
     RewardCrystals: 0
@@ -4334,8 +4346,8 @@ MonoBehaviour:
   - Id: astral-reverie-inquiry-first-bearing
     MapId: astral-reverie
     Title: Set the first missing star bearing
-    Summary: Our forest spark cast a shadow toward this star. Set the first bearing
-      where the roots pointed.
+    Summary: From the grove the star rose just east of the root arch. The green needle
+      is still pointing west. Which bearing matches my sighting?
     ActivityIds:
     - astral-reverie-inquiry-first-bearing
     Optional: 0
@@ -4345,8 +4357,8 @@ MonoBehaviour:
   - Id: astral-reverie-inquiry-second-bearing
     MapId: astral-reverie
     Title: Test both bearings at the Orrery
-    Summary: Turn the pearl lens until the two needles meet. The core must lie on
-      their crossing.
+    Summary: The pearl lens places the star above the bridge. Lira's green line crosses
+      mine there. Where do we set the Orrery?
     ActivityIds:
     - astral-reverie-inquiry-second-bearing
     Optional: 0
