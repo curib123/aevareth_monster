@@ -106,6 +106,59 @@ namespace Aevareth.Editor
             visitor.localPosition = feet;
         }
 
+        [MenuItem("Tools/Aevareth/Story/Bind Worksite Trades")]
+        public static void BindWorksiteTrades()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Run this explicit tool in an isolated batch Editor.");
+            var catalog = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(Root+"Resources/Aevareth/UI/StoryDialogueCatalog.asset");
+            foreach (var world in FallingStarStory.Worlds.Where(w=>w.Index == 2 || w.Index == 3 || w.Index == 5))
+            {
+                BindTradePortraits(catalog,world);
+                if (world.Index == 5) continue; // The fjord's own cook keeps the existing arctic body.
+                ApplyCourse(world,null,null,(course,chapter,damaged,restored) =>
+                {
+                    var job = LocalAdventure.Jobs(chapter.Index).Single(j=>j.Key == "shelter-flue" || j.Key == "windsock");
+                    var cast = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+                    var body = Resident(chapter,job,cast);
+                    var giver = (GameObject)Actor(cast,job.GiverNode).FindPropertyRelative("Visual").objectReferenceValue;
+                    var site = course.transform.Find("Local restorations/"+job.Key);
+                    string title = job.Key == "shelter-flue" ? "Cook by the stove" : "Courier at the reopened post";
+                    AssignSprite(giver,body);
+                    AssignSprite(site.Find("Working resident").gameObject,body);
+                    AssignSprite(site.Find("Restored/"+title).gameObject,body);
+                });
+            }
+            EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssets();
+            Debug.Log("WORKSITE_TRADES_BOUND two region-specific bodies and three portrait sets");
+        }
+
+        private static int SupportVariant(StoryWorld world,LocalAdventure.Task task) => task.Key switch
+        {
+            "shelter-flue" => 2, // The regional baker carries loaves.
+            "windsock" => 4,     // The courier's winged jacket differs from the nearby surveyor's scroll.
+            _ => Array.IndexOf(LocalAdventure.Jobs(world.Index),task) % 4 + 1
+        };
+
+        private static void BindTradePortraits(StoryDialogueCatalog catalog,StoryWorld world)
+        {
+            foreach (var job in LocalAdventure.Jobs(world.Index))
+            {
+                if (job.Key != "shelter-flue" && job.Key != "windsock" && job.Key != "supply-sled") continue;
+                string id = "activity/"+job.Id(world.Id);
+                var face = SpriteAt(Root+"Art/Worlds/Platformer/"+world.Name+"/"+world.Id+"-cast.png",
+                    "SupportPortrait"+SupportVariant(world,job));
+                if (job.Key != "supply-sled") catalog.Characters.Single(c=>c.Name == job.Speaker).Portrait = face;
+                foreach (var conversation in catalog.Conversations)
+                    if (conversation.Key.StartsWith(id+"/",StringComparison.Ordinal) ||
+                        conversation.Key.StartsWith(id+"-offer/",StringComparison.Ordinal))
+                        foreach (var line in conversation.Lines)
+                            if (line.Speaker == job.Speaker) line.Portrait = face;
+            }
+        }
+
         [MenuItem("Tools/Aevareth/Story/Apply Verdant Spring Butterfly")]
         public static void ApplyVerdantSpringButterfly()
         {

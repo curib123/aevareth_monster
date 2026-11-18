@@ -36866,7 +36866,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.63, z: 0}
-  m_LocalScale: {x: 0.26638478, y: 0.26638478, z: 0.26638478}
+  m_LocalScale: {x: 0.2658228, y: 0.2658228, z: 0.2658228}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6934954270188708168}
@@ -36920,7 +36920,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1158212670, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+  m_Sprite: {fileID: -1905362072, guid: ea51af5762fe141429da99c075e75fca, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -73224,7 +73224,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.63, z: 0}
-  m_LocalScale: {x: 0.26638478, y: 0.26638478, z: 0.26638478}
+  m_LocalScale: {x: 0.2658228, y: 0.2658228, z: 0.2658228}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5707126284432418420}
@@ -73278,7 +73278,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1158212670, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+  m_Sprite: {fileID: -1905362072, guid: ea51af5762fe141429da99c075e75fca, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -207109,7 +207109,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0232558, y: 1.0232558, z: 1.0232558}
+  m_LocalScale: {x: 1.0210971, y: 1.0210971, z: 1.0210971}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 882731248980837897}
@@ -207163,7 +207163,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1158212670, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+  m_Sprite: {fileID: -1905362072, guid: ea51af5762fe141429da99c075e75fca, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -134,7 +134,7 @@ namespace Aevareth.Editor
             foreach (var task in LocalAdventure.Jobs(world.Index))
                 if (world.Index > 0 && !cast.ContainsKey(task.Speaker))
                 {
-                    int variant = Array.IndexOf(LocalAdventure.Jobs(world.Index), task) % 4 + 1;
+                    int variant = SupportVariant(world,task);
                     portraits[task.Speaker] = SpriteAt(Root + "Art/Worlds/Platformer/" + world.Name + "/" + world.Id + "-cast.png", "SupportPortrait" + variant);
                 }
             foreach (var entry in activities.Where(a => a.Id.StartsWith(world.Id + "-local-", StringComparison.Ordinal) ||
@@ -147,6 +147,7 @@ namespace Aevareth.Editor
             }
             catalogue.Conversations = lines.Values.OrderBy(c => c.Key, StringComparer.Ordinal).ToArray();
             catalogue.Characters = cast.Values.OrderBy(c => c.Name, StringComparer.Ordinal).ToArray();
+            BindTradePortraits(catalogue,world);
             EditorUtility.SetDirty(catalogue);
         }
 
@@ -276,7 +277,7 @@ namespace Aevareth.Editor
             if (task.Speaker == "Lira, Grove Keeper") return AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/UI/Adventure/V2/lira-platformer.png");
             if (task.Speaker == "Mira, Tide Keeper") return SpriteAt(Root + "Art/Worlds/Platformer/Tideglass Coast/tideglass-coast-kit.png", "NpcChibi");
             if (world.Index == 0) return SpriteAt(Root + "Art/UI/Adventure/V2/verdant-platformer-npcs.png", "NeighborWitness");
-            int variant = task.Required ? 2 : Array.IndexOf(LocalAdventure.Jobs(world.Index), task) % 4 + 1;
+            int variant = task.Required ? 2 : SupportVariant(world,task);
             return SpriteAt(Root + "Art/Worlds/Platformer/" + world.Name + "/" + world.Id + "-cast.png", "SupportChibi" + variant);
         }
 

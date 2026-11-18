@@ -283,6 +283,7 @@ namespace Aevareth.Tests.PlayMode
                     if (prop.ShownStage == 2 && !world.Beats.Any(beat => beat.Speaker == track.Resident))
                     {
                         Assert.That(track.Artwork.enabled,Is.True,prop.name+" must show "+track.Resident+" at the repaired worksite");
+                        AssertTradeArtwork(course,prop,track);
                         var job = LocalAdventure.Jobs(world.Index).FirstOrDefault(task=>task.Key == prop.name);
                         if (job != null)
                         {
@@ -301,6 +302,44 @@ namespace Aevareth.Tests.PlayMode
             var activity = RealmAdventureCatalog.Load().FindActivity(prop.Steps[prop.Steps.Length-1]);
             if (activity == null || !worker.GetComponentsInChildren<SpriteRenderer>().Any(body=>body.enabled)) return;
             Assert.That(HasOriginal(activity.Speaker),Is.False,prop.name+" duplicates its working resident "+activity.Speaker);
+        }
+
+        private static void AssertTradeArtwork(PlatformerAdventureView course,PlatformerStoryProp site,
+            PlatformerRestorationMotion.Track resident)
+        {
+            int variant = site.name == "shelter-flue" ? 2 : site.name == "windsock" ? 4 : site.name == "supply-sled" ? 1 : 0;
+            if (variant == 0 || resident.Movement != PlatformerRestorationMotion.Action.Walk) return;
+            var chapter = FallingStarStory.Find(site.WorldId);
+            var job = LocalAdventure.Jobs(chapter.Index).Single(j=>j.Key == site.name);
+            var body = resident.Artwork.sprite;
+            Assert.That(body.name,Is.EqualTo("SupportChibi"+variant),site.name+" regional body");
+            var giver = ActorAt(course,job.GiverNode);
+            Assert.That(giver.Visual.GetComponentsInChildren<SpriteRenderer>(true).Any(s=>s.sprite==body),Is.True);
+            Assert.That(site.transform.Find("Working resident").GetComponentInChildren<SpriteRenderer>(true).sprite,Is.EqualTo(body));
+            if (site.name != "supply-sled")
+            {
+                foreach (var actor in CourseActors(course))
+                {
+                    if (actor.Visual == null || !actor.Visual.activeInHierarchy) continue;
+                    foreach (var other in actor.Visual.GetComponentsInChildren<SpriteRenderer>())
+                    {
+                        if (!other.enabled || other.sprite != body) continue;
+                        var screen = course.CourseCamera.WorldToViewportPoint(other.bounds.center);
+                        Assert.That(screen.z > 0f && screen.x >= 0f && screen.x <= 1f && screen.y >= 0f && screen.y <= 1f,
+                            Is.False,site.name+" shares its local worker artwork with nearby "+actor.LocationId);
+                    }
+                }
+            }
+            var dialogue = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
+            string id = "activity/"+job.Id(chapter.Id);
+            foreach (string key in new[] {id+"-offer/prompt",id+"/response/restore"})
+            {
+                var line = dialogue.Resolve(key,null,null,null).Single();
+                Assert.That(line.Speaker,Is.EqualTo(job.Speaker));
+                var face = dialogue.PortraitFor(line);
+                Assert.That(face.name,Is.EqualTo("SupportPortrait"+variant));
+                Assert.That(face.texture,Is.SameAs(body.texture),"Body and portrait must be the same local cast.");
+            }
         }
 
         private static IEnumerator CaptureRestoration(PlatformerAdventureView course, PlatformerStoryProp prop, string name)

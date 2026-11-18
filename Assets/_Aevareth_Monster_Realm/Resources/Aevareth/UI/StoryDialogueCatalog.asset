@@ -6232,26 +6232,26 @@ MonoBehaviour:
   - Key: activity/emberfall-peaks-local-shelter-flue-offer/prompt
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Smoke keeps rolling into my kitchen. Will you clear the ash from the
         roof vent?
   - Key: activity/emberfall-peaks-local-shelter-flue-offer/response/accept
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Thank you! Clear the shelter flue.
   - Key: activity/emberfall-peaks-local-shelter-flue/prompt
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: Clear the shelter flue?
   - Key: activity/emberfall-peaks-local-shelter-flue/response/restore
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
       Expression: 
       Text: There goes the smoke, straight up the chimney. Soup can go back on the
         stove!
@@ -8144,26 +8144,26 @@ MonoBehaviour:
   - Key: activity/frostveil-expanse-local-supply-sled-offer/prompt
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Our flour and blankets are on a sled behind the drift. Could you pull
         it out?
   - Key: activity/frostveil-expanse-local-supply-sled-offer/response/accept
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Thank you! Recover the supply sled.
   - Key: activity/frostveil-expanse-local-supply-sled/prompt
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Recover the supply sled?
   - Key: activity/frostveil-expanse-local-supply-sled/response/restore
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: The shelves are full again. Stay by the stove as long as you like.
   - Key: activity/frostveil-expanse-local-windbreak-offer/prompt
@@ -19431,26 +19431,26 @@ MonoBehaviour:
   - Key: activity/zephyr-heights-local-windsock-offer/prompt
     Lines:
     - Speaker: Sky Courier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Our post lost its windsock. Can you fasten the red ribbon before we send
         another letter?
   - Key: activity/zephyr-heights-local-windsock-offer/response/accept
     Lines:
     - Speaker: Sky Courier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Thank you! Retie the courier windsock.
   - Key: activity/zephyr-heights-local-windsock/prompt
     Lines:
     - Speaker: Sky Courier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: Retie the courier windsock?
   - Key: activity/zephyr-heights-local-windsock/response/restore
     Lines:
     - Speaker: Sky Courier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
       Expression: 
       Text: The ribbon lifts. I'll send this rescue knot on to Eira in Frostveil.
   - Key: activity/zephyr-heights-lower-gardens-evidence/prompt
@@ -21686,10 +21686,10 @@ MonoBehaviour:
     Portrait: {fileID: -389133114, guid: 248d16a9d3ec9584b979688492e03c79, type: 3}
     Expressions: []
   - Name: Shelter Cook
-    Portrait: {fileID: 1327125140, guid: ea51af5762fe141429da99c075e75fca, type: 3}
+    Portrait: {fileID: 888945870, guid: ea51af5762fe141429da99c075e75fca, type: 3}
     Expressions: []
   - Name: Sky Courier
-    Portrait: {fileID: 2011745479, guid: a340681b68703a142b0905801e83a7fe, type: 3}
+    Portrait: {fileID: -2144269885, guid: a340681b68703a142b0905801e83a7fe, type: 3}
     Expressions: []
   - Name: Snow Scout
     Portrait: {fileID: -941293014, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
