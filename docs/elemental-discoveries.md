@@ -1,9 +1,9 @@
 # Elemental discoveries and treasure
 
 The ten canonical Legendary refuges and forty existing treasure locations use
-deliberate nearby taps. Their existing world/location/monster IDs, prerequisites,
-reward tables, capture rules and saved completion flags remain authoritative.
-This work does not change terrain, platform routes, checkpoints or progression.
+deliberate nearby taps. Their world, location, monster and quest IDs still
+identify the authored refuges, and reward tables and saved completion flags
+remain authoritative.
 
 | World | Hidden Legendary object | Treasure identity |
 | --- | --- | --- |
@@ -40,12 +40,25 @@ stop effects and release that latch. Reduced motion, reduced flash, mute and
 world-SFX volume use the existing preference system.
 
 Legendary discovery uses the existing WorldSession transaction, then defers
-encounter presentation until reveal completes. Cancellation closes only that
-pending encounter; an eligible refuge can be retried. Existing victory, capture
-and acquisition guards continue to prevent duplicate Legendary rewards.
+encounter presentation until reveal completes. Cancellation closes the pending
+encounter and leaves an eligible refuge open for another attempt.
 Chest rewards use the existing atomic transaction before the animation. A save
 failure stays closed; interruption after a successful save restores the opened
 appearance. Rebinding a saved course cannot award the reward again.
+
+## Legendary capture and retries
+
+Use the matching elemental Prism on a living Legendary at or below
+`max(1, ceil(maximum HP / 100))` HP. The battle header displays the exact
+threshold and changes when the opponent is in range. The item bag lists the
+required Prism, shows the odds and current HP, and explains blocked attempts.
+
+Defeat closes the refuge for the rest of the current visit. Walking away,
+returning from Battle, or reloading in the same course preserves that cooldown.
+Leaving through the Atlas, Home, or travel to another world ends the visit.
+Discovery stays recorded, earlier defeats can be retried, and the
+first-victory rewards can be earned only once. A successful capture claims the
+refuge permanently, including after releasing the companion.
 
 ## Assets and explicit tools
 
@@ -132,3 +145,29 @@ not tested. The Android texture imports and particle limits are configured, but
 they are not device-performance measurements. These runs disabled Burst JIT
 compilation because Windows Application Control blocked generated JIT DLLs
 (error 4551); production project settings were not changed.
+
+### Capture and revisit verification, 2026-11-19
+
+The capture and retry update was tested in Unity 6000.5.6f1 on Windows using
+closed batch Editors and fresh `AEVARETH_TEST_SESSION` tokens. The latest
+results passed for all 241 distinct EditMode and 35 distinct PlayMode cases.
+
+| Check | Observed result |
+| --- | --- |
+| First discovery in each world | Ten fresh routes earned earlier world access through regular combat and portal commands. On each target course, the native motor walked from the authored arrival to the required story stops and local ruins, followed by a real ruins battle, entry to the refuge, and its authored tap and reveal. Verdant's route was walkable, and the other nine used 24–57 jumps. The measured courses used no teleports, checkpoint moves, or granted quest flags. |
+| Live refuge presentation | All ten courses passed native pointer input, concealment, glowing eyes, shaking, elemental reveal, encounter dialogue, Battle entry, retreat, and return to the battle-entry position. The scene-transition fixture used legacy saved progress to isolate this presentation. The interaction fixture also checked all 40 treasure rewards. |
+| Defeat and re-entry | All ten encounters closed for the current visit, including after reload. The next visit allowed a second reveal, with no duplicate coins or companion XP. A separate live Battle and Atlas test verified the victory-card retry notice, return to the same course, and re-entry through the Atlas. |
+| Prism capture | Live Battle controls rejected above-limit HP and the wrong Prism without spending stock or turns. The Legendary broke out of a matching Prism at 3/201 HP in one controlled fight and was captured at 2/201 HP in another. The capture claim survived reload. All ten current Legendary stat definitions have maximum HP below 100, so their authored fights display a 1 HP target. |
+| Portrait captures | The tests wrote 60 live discovery/treasure PNGs and four 540×960 Battle UI previews covering above-range HP, wrong Prism feedback, the defeat hint, and a successful capture. |
+
+The scoped receipts and PNGs are in `Logs/LegendaryEncounters-20261119-212229/`.
+`editmode.xml` has 196 passes and one inconclusive test that needed a camera.
+The graphics-enabled `editmode-final.xml` passed all 126 cases, including that
+camera check and the saved discovery bindings.
+
+`playmode.xml` contains the initial 32/35 results. The three failures were a
+victory notice cleared by the result panel, a drawer test that attempted to
+reopen through its disabled launcher, and an assertion requiring a jump on
+Verdant's walkable route. `playmode-recheck.xml` contains the 13/13 rerun
+covering those cases, all ten physically measured routes, and the native
+successful capture. These are Windows Editor results.

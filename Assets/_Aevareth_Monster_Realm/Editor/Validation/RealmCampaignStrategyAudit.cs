@@ -64,7 +64,22 @@ namespace Aevareth.Editor
             Debug.Log($"Campaign strategy audit completed {reports.Count(report => report.Completed)}/{reports.Count} journeys.");
         }
 
-        public static Report Simulate(Strategy policy, string starter, int seed)
+        public static Report Simulate(Strategy policy, string starter, int seed) =>
+            WithJourney(policy, starter, seed, journey => journey.Play());
+
+        // The physical PlayMode fixture supplies an approach for every stop in its loaded course.
+        public static void ReachHiddenRefuge(string worldId,
+            Action<WorldSession, MapDefinition, MapNodeDefinition> approach)
+        {
+            WithJourney(Strategy.MainStory, "leafkit", 7, journey =>
+            {
+                var report = journey.Play(worldId, approach);
+                journey.ReachHiddenRefuge(worldId, report.Blocker);
+                return report;
+            });
+        }
+
+        private static T WithJourney<T>(Strategy policy, string starter, int seed, Func<Journey, T> play)
         {
             if (!JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a batch Editor with AEVARETH_TEST_SESSION.");
@@ -74,7 +89,7 @@ namespace Aevareth.Editor
             string path = Path.Combine(directory, "campaign-strategy-" + Guid.NewGuid().ToString("N") + ".json");
             try
             {
-                return new Journey(path, policy, starter, seed).Play();
+                return play(new Journey(path, policy, starter, seed));
             }
             finally { File.Delete(path); }
         }
@@ -96,6 +111,7 @@ namespace Aevareth.Editor
             private readonly List<BattleResult> _battles = new List<BattleResult>();
             private MapDefinition _map;
             private WorldResult _result;
+            private Action<WorldSession, MapDefinition, MapNodeDefinition> _approach;
             private int _coinsAtEntry, _crystalsAtEntry;
 
             public Journey(string path, Strategy policy, string starter, int seed)
@@ -114,7 +130,7 @@ namespace Aevareth.Editor
                 _session = new WorldSession(path, () => TrialTime);
             }
 
-            public Report Play()
+            public Report Play(string refugeWorldId = null, Action<WorldSession, MapDefinition, MapNodeDefinition> approach = null)
             {
                 Require(_session.TryInitializeAdventure(_catalog, _commerce, _starter, _monsters));
                 Require(_session.EnsureStarterLevel(_starter, _monsters));
@@ -128,12 +144,14 @@ namespace Aevareth.Editor
                 {
                     var map = _maps.Single(candidate => candidate.Id == _session.Progress.CurrentMapId);
                     if (_map != map) BeginWorld(map);
+                    _approach = map.Id == refugeWorldId ? approach : null;
                     var next = ExplorationGuidance.Destination(_session, map) ?? ExplorationGuidance.NextStep(_session, map);
                     if (next == null)
                     {
                         report.Blocker = map.Id + ": " + _session.GetQuestObjective();
                         break;
                     }
+                    if (_approach != null && next.Trigger == NodeTrigger.Boss) return report;
                     var stop = ChooseOptional(next) ?? next;
                     if (stop.Trigger == NodeTrigger.Portal)
                     {
@@ -165,6 +183,26 @@ namespace Aevareth.Editor
                 if (!report.Completed && report.Blocker == null) report.Blocker = "The journey exceeded its decision limit.";
                 report.Worlds = _worlds.ToArray();
                 return report;
+            }
+
+            public void ReachHiddenRefuge(string worldId, string blocker)
+            {
+                if (_map?.Id != worldId || _approach == null || blocker != null)
+                    throw new InvalidOperationException("Could not reach " + worldId + ": " + blocker);
+                var refuge = _map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
+                var gate = _map.Nodes.Single(node => node.Id == "wild-ruins");
+                for (int attempt = 0; attempt < 3 && !_session.Progress.HasCompleted(_map.Id, gate.Id); attempt++)
+                {
+                    RestBefore(gate);
+                    PrepareParty(gate);
+                    Reach(gate);
+                    Visit(gate, _session.GetAdventureActivity(_map, gate), false);
+                }
+                if (!_session.Progress.HasCompleted(_map.Id, gate.Id))
+                    throw new InvalidOperationException(worldId + "/" + gate.Id + " must be won to open the hidden refuge.");
+                if (!_session.IsNodeVisible(_map, refuge) || !_session.CanReachPlatformerLocation(_map, refuge, out _))
+                    throw new InvalidOperationException(worldId + "/" + refuge.Id + " did not open after the ruins battle.");
+                _approach(_session, _map, refuge);
             }
 
             private void BeginWorld(MapDefinition map)
@@ -336,6 +374,7 @@ namespace Aevareth.Editor
 
             private void Reach(MapNodeDefinition node)
             {
+                _approach?.Invoke(_session, _map, node);
                 if (_session.GetCurrentNode(_map) == node) return;
                 Require(_session.TryBeginPlatformerTravel(_map, node.Id));
                 Require(_session.ArriveAtNode());

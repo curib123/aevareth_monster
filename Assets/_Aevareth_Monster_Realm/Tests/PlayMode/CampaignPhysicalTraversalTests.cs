@@ -51,6 +51,13 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(300000)]
+        public IEnumerator FirstVisitWinsTheRuinsBattleAndWalksToTheHiddenLegendary(
+            [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string worldId)
+        {
+            yield return RunSavedCourse(worldId, false, discoverLegendary: true);
+        }
+
+        [UnityTest, Timeout(300000)]
         public IEnumerator FirstClearFollowsLegalTerrainAndOptionalRoutesReturnToTheRoad(
             [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string worldId)
         {
@@ -60,7 +67,7 @@ namespace Aevareth.Tests.PlayMode
             yield return RunSavedCourse(worldId, true);
         }
 
-        private IEnumerator RunSavedCourse(string worldId, bool firstClear, bool direct = false)
+        private IEnumerator RunSavedCourse(string worldId, bool firstClear, bool direct = false, bool discoverLegendary = false)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a fresh AEVARETH_TEST_SESSION in the closed batch Editor.");
             float previousStep = Time.fixedDeltaTime;
@@ -78,13 +85,14 @@ namespace Aevareth.Tests.PlayMode
                 yield return loading;
                 _sourceScene = SceneManager.GetSceneByPath(scenePath);
                 Assert.That(_sourceScene.IsValid() && _sourceScene.isLoaded, Is.True, scenePath);
-                OpenCourse(map, _sourceScene);
+                OpenCourse(map, _sourceScene, restored: !discoverLegendary);
                 yield return SceneManager.UnloadSceneAsync(_sourceScene);
                 _sourceScene = default;
                 try
                 {
                     var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                    if (firstClear) MeasureFirstClear(map, points, direct);
+                    if (discoverLegendary) yield return DiscoverHiddenRefuge(map, points);
+                    else if (firstClear) MeasureFirstClear(map, points, direct);
                     else
                     {
                         string evidence = GroundingEvidenceDirectory();
@@ -226,6 +234,71 @@ namespace Aevareth.Tests.PlayMode
                 .OrderBy(surface => Mathf.Abs(TopAt(surface, checkpoint.position.x) - checkpointFeet)).FirstOrDefault();
             Assert.That(support, Is.Not.Null, Context("checkpoint has no saved support"));
             ReachTrigger(point, support);
+        }
+
+        private IEnumerator DiscoverHiddenRefuge(MapDefinition map, PlatformerStoryPoint[] points)
+        {
+            var refuge = map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
+            var legendary = WorldSession.HiddenLegendary(refuge);
+            var owner = _ownerObject.GetComponent<WorldMapScreen>();
+            const BindingFlags fields = BindingFlags.NonPublic | BindingFlags.Instance;
+            var sessionField = typeof(WorldMapScreen).GetField("_session", fields);
+            var commandFrame = typeof(WorldMapScreen).GetField("_lastNodeCommandFrame", fields);
+            typeof(WorldMapScreen).GetField("_currentMap", fields).SetValue(owner, map);
+            var cast = _course.GetComponent<PlatformerStoryPresentation>();
+            _refreshActors = (Action)Delegate.CreateDelegate(typeof(Action), cast,
+                typeof(PlatformerStoryPresentation).GetMethod("LateUpdate", fields));
+            var props = _course.GetComponentsInChildren<PlatformerStoryProp>(true);
+            var colliders = _course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => !collider.isTrigger).ToArray();
+            var visited = new List<string>();
+            float startDistance = _distance;
+
+            void Approach(WorldSession session, MapDefinition actual, MapNodeDefinition node)
+            {
+                Assert.That(actual, Is.SameAs(map));
+                sessionField.SetValue(owner, session);
+                // Let the battle policy resolve reached story or camp stops, while keeping real eligibility and terrain.
+                commandFrame.SetValue(owner, Time.frameCount);
+                _refreshActors();
+                foreach (var prop in props) prop.PreviewStage(prop.SavedStage());
+                Physics2D.SyncTransforms();
+                _surfaces = colliders.Where(collider => collider.isActiveAndEnabled).ToArray();
+                if (visited.Count == 0)
+                {
+                    Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo("arrival"), map.Id);
+                    Assert.That(session.IsNodeVisible(map, refuge), Is.False, map.Id + " the refuge is hidden before the ruins battle.");
+                }
+                _objective = node.Id;
+                var point = points.Single(candidate => candidate.Matches(map.Id, node.Id));
+                WalkTo(point);
+                visited.Add(node.Id);
+                if (node != refuge) return;
+
+                Assert.That(session.Progress.HasCompleted(map.Id, "wild-ruins"), Is.True, map.Id);
+                Assert.That(session.Encounter, Is.Null, map.Id + " approaching the refuge leaves it undisturbed.");
+                commandFrame.SetValue(owner, -1);
+                Assert.That(point.TryTap(), Is.True, Context("physically reached hiding object must respond to a tap"));
+                Assert.That(owner.IsPlatformerDiscoveryPlaying, Is.True, map.Id);
+                Assert.That(session.Encounter?.Enemy, Is.SameAs(legendary), map.Id);
+                Assert.That(session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(legendary.Id)), Is.True, map.Id);
+            }
+
+            var audit = Type.GetType("Aevareth.Editor.RealmCampaignStrategyAudit, Aevareth.Editor", true);
+            var reach = audit.GetMethod("ReachHiddenRefuge");
+            Action<WorldSession, MapDefinition, MapNodeDefinition> approach = Approach;
+            try { reach.Invoke(null, new object[] { map.Id, approach }); }
+            catch (TargetInvocationException exception) when (exception.InnerException != null)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exception.InnerException).Throw();
+            }
+            float deadline = Time.realtimeSinceStartup + 4f;
+            while (owner.IsPlatformerDiscoveryPlaying && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(owner.IsPlatformerDiscoveryPlaying, Is.False, map.Id + " the reveal should release its interaction lock.");
+            Assert.That(visited, Does.Contain("wild-ruins"), map.Id);
+            Assert.That(visited.Last(), Is.EqualTo(refuge.Id), map.Id);
+            Assert.That(_distance - startDistance, Is.GreaterThan(1f), map.Id + " the player must move from arrival to the refuge.");
+            TestContext.WriteLine(FormattableString.Invariant(
+                $"HIDDEN_REFUGE_MOTOR {map.Id}/{refuge.Id} distance={_distance:F2} jumps={_jumps} stops={string.Join(",", visited)}"));
         }
 
         private void MeasureFirstClear(MapDefinition map, PlatformerStoryPoint[] points, bool direct)
@@ -403,7 +476,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(longest, Is.LessThanOrEqualTo(gapBudget + .05f), widest);
         }
 
-        private void OpenCourse(MapDefinition map, Scene sourceScene)
+        private void OpenCourse(MapDefinition map, Scene sourceScene, bool restored)
         {
             _world = map.Id; _objective = "authored spawn"; _distance = 0f; _steps = _jumps = 0;
             var roots = sourceScene.GetRootGameObjects();
@@ -431,10 +504,9 @@ namespace Aevareth.Tests.PlayMode
             SceneManager.MoveGameObjectToScene(_ownerObject, _scene);
             view.Bind(_ownerObject.AddComponent<WorldMapScreen>());
             _course.SetActive(true);
-            // This walk includes postgame stops. Use their restored terrain with the same colliders used when revisiting a cleared world.
             foreach (var prop in _course.GetComponentsInChildren<PlatformerStoryProp>(true))
             {
-                prop.PreviewStage(prop.StageCount - 1);
+                prop.PreviewStage(restored ? prop.StageCount - 1 : 0);
                 prop.enabled = false;
             }
             // Disable Unity's scheduled tick so this local physics scene has exactly one motor update per simulation step.
