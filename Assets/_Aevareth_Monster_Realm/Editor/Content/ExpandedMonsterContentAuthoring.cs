@@ -472,11 +472,11 @@ namespace Aevareth.Editor
             return type != TextureImporterType.Sprite || mode != SpriteImportMode.Single;
         }
 
-        private static void ValidateImportDependencies(string[] changingTypes)
+        private static void ValidateImportDependencies(string[] changingTypes, string[] candidateAssets = null)
         {
             if (changingTypes.Length == 0) return;
             var changing = new HashSet<string>(changingTypes, StringComparer.Ordinal);
-            foreach (string asset in AssetDatabase.GetAllAssetPaths())
+            foreach (string asset in candidateAssets ?? AssetDatabase.GetAllAssetPaths())
             {
                 if ((!asset.StartsWith("Assets/", StringComparison.Ordinal) && !asset.StartsWith("Packages/", StringComparison.Ordinal)) ||
                     AssetDatabase.IsValidFolder(asset)) continue;

@@ -355,7 +355,7 @@ namespace Aevareth.Tests.EditMode
                 var texture=new Texture2D(2,2);
                 AssetDatabase.CreateAsset(texture,texturePath);
                 AssetDatabase.SaveAssets();
-                Assert.DoesNotThrow(()=>method.Invoke(null,new object[]{new[]{texturePath}}));
+                Assert.DoesNotThrow(() => method.Invoke(null, new object[] { new[] { texturePath }, new[] { texturePath } }));
 
                 var shader=Shader.Find("Sprites/Default");
                 Assert.That(shader,Is.Not.Null);
@@ -363,7 +363,8 @@ namespace Aevareth.Tests.EditMode
                 string materialPath=folder+"/consumer.mat";
                 AssetDatabase.CreateAsset(material,materialPath);
                 AssetDatabase.SaveAssets();
-                var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>method.Invoke(null,new object[]{new[]{texturePath}}));
+                var error = Assert.Throws<System.Reflection.TargetInvocationException>(() =>
+                    method.Invoke(null, new object[] { new[] { texturePath }, new[] { texturePath, materialPath } }));
                 Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
                 Assert.That(error.InnerException.Message,Does.Contain(texturePath).And.Contain(materialPath));
                 Assert.That(AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath),Is.Not.Null);
