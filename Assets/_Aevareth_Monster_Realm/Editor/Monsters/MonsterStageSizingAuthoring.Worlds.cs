@@ -198,8 +198,14 @@ namespace Aevareth.Editor
             foreach (var renderer in course.GetComponentsInChildren<SpriteRenderer>(true))
                 if (FitWorld(renderer, policy)) changes++;
 
+            return changes + EnsureWorldLabelClearance(course, policy);
+        }
+
+        internal static int EnsureWorldLabelClearance(GameObject course, MonsterStageSizing policy)
+        {
             var presenter = course.GetComponent<PlatformerStoryPresentation>();
-            if (presenter == null) return changes; // Verdant's original template owns no story presenter.
+            if (presenter == null) return 0; // Verdant's original template owns no story presenter.
+            int changes = 0;
             var actors = new SerializedObject(presenter).FindProperty("_actors");
             for (int i = 0; i < actors.arraySize; i++)
             {
