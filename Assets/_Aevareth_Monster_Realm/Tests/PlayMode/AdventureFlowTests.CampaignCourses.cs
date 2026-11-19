@@ -18,6 +18,134 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ColdVerdantAtlasRestoresSceneOnlyHabitat() =>
+            CheckColdVerdantCheckpoint("roaming-wild-8", false);
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ColdVerdantHomeRestoresSceneOnlyTreasure() =>
+            CheckColdVerdantCheckpoint("exploration-cache-3", true);
+
+        private IEnumerator CheckColdVerdantCheckpoint(string node, bool fromHome)
+        {
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            const string world = "verdant-reach";
+            WriteVerdantCheckpoint(node);
+            if (fromHome)
+            {
+                yield return LoadScene(HomePath);
+                yield return Click(FindButton("ExploreButton"));
+                yield return WaitForScene(MapPath);
+            }
+            else
+            {
+                yield return LoadScene(MapPath);
+                yield return EnterWorld(world);
+            }
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "Cold continuation must load the saved scene checkpoint.", 30);
+            var course = ActiveCampaignCourse();
+            var motor = course.GetComponentInChildren<PlatformerMotor>();
+            yield return WaitFor(() => motor.Grounded, "The restored checkpoint must support the player.");
+            Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, CampaignCheckpoint(course, world, node)), Is.LessThan(.2f));
+            var persisted = new WorldSession(WorldPath).Progress;
+            Assert.That(persisted.CurrentMapId, Is.EqualTo(world));
+            Assert.That(persisted.GetCurrentNodeId(world), Is.EqualTo(node));
+        }
+
+        [UnityTest]
+        public IEnumerator ColdVerdantAtlasPreservesUnknownCheckpoint()
+        {
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            const string world = "verdant-reach", future = "future-unauthored-checkpoint";
+            WriteVerdantCheckpoint(future);
+            yield return LoadScene(MapPath);
+            var screen = CurrentMapScreen();
+            string saved = File.ReadAllText(WorldPath);
+            Assert.That(screen.CanEnterPlatformerWorld(screen.CurrentMap), Is.False);
+            Assert.That(screen.SelectWorld(world), Is.False);
+            yield return null;
+            Assert.That(screen.IsWorldSelectionOpen, Is.True);
+            Assert.That(screen.IsPlatformerOpen, Is.False);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            var persisted = new WorldSession(WorldPath).Progress;
+            Assert.That(persisted.CurrentMapId, Is.EqualTo(world));
+            Assert.That(persisted.GetCurrentNodeId(world), Is.EqualTo(future));
+        }
+
+        private static void WriteVerdantCheckpoint(string node)
+        {
+            // A previously visited location exercises disk restoration independently of its original unlocking quest.
+            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[" +
+                "{\"mapId\":\"verdant-reach\",\"nodeId\":\"" + node + "\",\"facing\":0}],\"completedNodes\":[" +
+                "\"verdant-reach/arrival\",\"verdant-reach/" + node + "\"]}");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator WarmedSavedCourseActorTrackingReusesBoundRendererArrays()
+        {
+            Assert.That(JourneySavePaths.IsTestSession, Is.True);
+            yield return OpenMap();
+            var course = ActiveCampaignCourse();
+            var presenter = course.GetComponent<PlatformerStoryPresentation>();
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            var actors = (PlatformerStoryPresentation.Actor[])typeof(PlatformerStoryPresentation).GetField("_actors", flags).GetValue(presenter);
+            var player = course.GetComponentInChildren<PlatformerMotor>().transform;
+            var start = player.position;
+            var update = (System.Action)typeof(PlatformerStoryPresentation).GetMethod("Refresh", flags).CreateDelegate(typeof(System.Action), presenter);
+            update();
+            var actor = actors.Single(a => a.LocationId == "keeper");
+            Assert.That(presenter.TryGetVisibleBounds(actor.WorldId, actor.LocationId, out _), Is.True);
+            var cache = (Dictionary<GameObject, (SpriteRenderer[] Sprites, Renderer[] Labels)>)
+                typeof(PlatformerStoryPresentation).GetField("_renderers", flags).GetValue(presenter);
+            var originalParts = cache[actor.Visual];
+            long calibrationStart = System.GC.GetAllocatedBytesForCurrentThread();
+            System.GC.KeepAlive(new byte[1024]);
+            bool byteCounterWorks = System.GC.GetAllocatedBytesForCurrentThread() > calibrationStart;
+            const int samples = 128;
+            bool alwaysVisible = true;
+            int controlRenderers = 0;
+            var arrays = new HashSet<Renderer[]>();
+            long Sample(bool walking, bool uncached)
+            {
+                long before = System.GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < samples; i++)
+                {
+                    if (walking) player.position = start + Vector3.right * ((i & 1) * .3f);
+                    update();
+                    alwaysVisible &= presenter.TryGetVisibleBounds(actor.WorldId, actor.LocationId, out _);
+                    if (uncached)
+                    {
+                        var sprites = actor.Visual.GetComponentsInChildren<SpriteRenderer>();
+                        var parts = actor.Visual.GetComponentsInChildren<Renderer>();
+                        controlRenderers += sprites.Length + parts.Length;
+                        arrays.Add(sprites);
+                        arrays.Add(parts);
+                    }
+                }
+                return System.GC.GetAllocatedBytesForCurrentThread() - before;
+            }
+            try
+            {
+                Sample(true, true);
+                arrays.Clear();
+                long stationary = Sample(false, false);
+                long walking = Sample(true, false);
+                long uncached = Sample(true, true);
+                TestContext.WriteLine($"COURSE_ACTOR_ALLOCATION world={actor.WorldId} actor={actor.LocationId} actors={actors.Length} samples={samples} byteCounterSensitive={byteCounterWorks} stationaryBytes={stationary} walkingBytes={walking} repeatedRendererQueryBytes={uncached} distinctControlArrays={arrays.Count}");
+                Assert.That(alwaysVisible, Is.True);
+                Assert.That(controlRenderers, Is.GreaterThan(0));
+                Assert.That(arrays.Count, Is.EqualTo(samples * 2), "Both uncached hierarchy queries return new arrays every time.");
+                Assert.That(cache[actor.Visual].Sprites, Is.SameAs(originalParts.Sprites));
+                Assert.That(cache[actor.Visual].Labels, Is.SameAs(originalParts.Labels));
+                if (byteCounterWorks)
+                {
+                    Assert.That(stationary, Is.Zero);
+                    Assert.That(walking, Is.Zero);
+                }
+            }
+            finally { player.position = start; }
+        }
+
         [UnityTest, Timeout(1200000)]
         public IEnumerator AllTenAtlasWorldsLoadIndependentCoursesAndResumeTheirSavedCheckpoints()
         {

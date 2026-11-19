@@ -81,6 +81,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(interaction, Is.False);
                 typeof(PlatformerStoryPoint).GetMethod("TryEnter", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(point, new object[] { collider });
+                Assert.That(point.TryTap(), Is.False, "A deliberate tap still must not bypass a failed authoritative save.");
                 Assert.That(_session.Encounter, Is.Null);
                 Assert.That(_session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(_legendary.Id)), Is.False);
                 Assert.That(_owner.HasCommittedPlatformerLegendaryEncounter(_map.Id, "secret"), Is.False);
@@ -97,6 +98,46 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.VisitNode(_map, "secret", 1), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(_session.RecordEncounterSeen(), Is.True);
             Assert.That(_owner.HasCommittedPlatformerLegendaryEncounter(_map.Id, "secret"), Is.False);
+        }
+
+        [Test]
+        public void TapHitboxUsesTheAuthoredOffsetAndScaleAndRejectsTransparentSpriteAtlasSpace()
+        {
+            var pointObject = new GameObject("Authored discovery hitbox"); pointObject.SetActive(false);
+            var cameraObject = new GameObject("Discovery tap camera");
+            var texture = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+            var pixels = new Color32[64 * 64];
+            for (int y = 24; y < 40; y++)
+                for (int x = 24; x < 40; x++) pixels[y * 64 + x] = new Color32(255, 255, 255, 255);
+            texture.SetPixels32(pixels); texture.Apply();
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 64, 64), new Vector2(.5f, .5f), 8f, 0, SpriteMeshType.FullRect);
+            try
+            {
+                var point = pointObject.AddComponent<PlatformerStoryPoint>();
+                var box = point.GetComponent<BoxCollider2D>();
+                box.isTrigger = true; box.offset = new Vector2(1f, .5f); box.size = new Vector2(.5f, .5f);
+                pointObject.transform.localScale = new Vector3(2f, 1.5f, 1f);
+                var renderer = pointObject.AddComponent<SpriteRenderer>(); renderer.sprite = sprite;
+                Set(point, "_tapArtwork", renderer);
+                Set(point, "_chest", pointObject.AddComponent<PlatformerTreasureChest>());
+                var camera = cameraObject.AddComponent<Camera>(); camera.orthographic = true; camera.orthographicSize = 8f;
+                camera.transform.position = new Vector3(0f, 0f, -10f);
+                pointObject.SetActive(true);
+                var contains = typeof(PlatformerStoryPoint).GetMethod("ContainsTap", BindingFlags.Instance | BindingFlags.NonPublic);
+                bool Tap(Vector3 worldPosition) => (bool)contains.Invoke(point, new object[] { camera, (Vector2)camera.WorldToScreenPoint(worldPosition) });
+                Vector3 target = box.transform.TransformPoint(box.offset);
+                Assert.That(Tap(target), Is.True, "The real offset/scaled hitbox must receive the tap.");
+                Vector3 emptyAtlasSpace = pointObject.transform.TransformPoint(new Vector3(-1.2f, 1.5f, 0f));
+                Assert.That(renderer.bounds.Contains(emptyAtlasSpace), Is.True, "The negative sample lies within the transparent sprite canvas.");
+                Assert.That(Tap(emptyAtlasSpace), Is.False, "A large transparent animation canvas must not steal movement gestures.");
+                box.enabled = false;
+                Assert.That(Tap(target), Is.False, "A closed interaction remains inert even if its artwork is visible.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(pointObject); Object.DestroyImmediate(cameraObject);
+                Object.DestroyImmediate(sprite); Object.DestroyImmediate(texture);
+            }
         }
 
         private static void Set(object target, string field, object value) => target.GetType()

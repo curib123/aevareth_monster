@@ -55,6 +55,8 @@ namespace Aevareth.Adventure
 
             public MapNodeDefinition Destination()
             {
+                var job = _session.TrackedLocalJob(_map.Id);
+                if (job != null) return ResolveNode(Find(_session.NextLocalJobNode(job)));
                 var main = _session.FirstUnfinishedMainActivity(_map.Id);
                 if (main != null) return ResolveNode(Find(main.NodeId));
                 if (Array.IndexOf(PostgameRules.WorldIds, _map.Id) < 0) return null;

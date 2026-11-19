@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using NUnit.Framework;
@@ -7,6 +9,114 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class StarterBattleBalanceTests
     {
+        [Test]
+        public void FindingTheFragmentUnlocksCampReadinessWithoutPayingPastQuestsAgain()
+        {
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-camp-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                string save = "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"skillSeed\":7," +
+                    "\"storyFlags\":[\"adventure-complete-verdant-reach-star-5\"]}";
+                File.WriteAllText(path, save);
+                var oldJourney = new WorldSession(path);
+                Assert.That(oldJourney.EarnedCatchUpLevel, Is.EqualTo(11));
+                Assert.That(oldJourney.Progress.GetMonsterExperience("leafkit"), Is.Zero);
+                Assert.That(File.ReadAllText(path), Is.EqualTo(save), "The recovery floor is applied only when a player rests.");
+            }
+            finally { if (File.Exists(path)) File.Delete(path); }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void AcceptedBattleRetainsItsStatsWhenTheCourseIsRetuned(bool trainer)
+        {
+            const string folder = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+            var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + "leafkit.asset");
+            var enemy = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(folder + "barkskip.asset");
+            var catalog = new[] { player, enemy };
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-wild-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                map.Id = "wild-balance-test";
+                map.Nodes = new[] { new MapNodeDefinition { Id = "meadow", Trigger = trainer ? NodeTrigger.Trainer : NodeTrigger.Wild,
+                    TrainerMonster = trainer ? enemy : null, WildPool = new[] { enemy } } };
+                var session = new WorldSession(path);
+                session.SelectMap(map);
+                Assert.That(session.VisitNode(map, "meadow", 1), Is.EqualTo(NodeVisitResult.Battle));
+                var accepted = session.CreateBattle(player.Id, catalog, 7);
+                string checkpoint = File.ReadAllText(path);
+                map.CommonWildBaseHpCap = 13;
+                map.CommonWildOffencePercent = 55;
+                map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = "meadow", HpPercent = 40, OffencePercent = 72, DefencePercent = 25 } };
+                var reopened = new WorldSession(path);
+                Assert.That(reopened.TryResumeItemBattle(new[] { map }, catalog, player.Id), Is.True, reopened.LastError);
+                var resumed = reopened.CreateBattle(player.Id, catalog, 7);
+                Assert.That(resumed.EnemyMaxHp, Is.EqualTo(accepted.EnemyMaxHp));
+                Assert.That(resumed.EnemyAttack, Is.EqualTo(accepted.EnemyAttack));
+                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(resumed.EnemySkillSeed, Is.EqualTo(accepted.EnemySkillSeed));
+                Assert.That(resumed.EnemySkills.Select(skill => skill.Id), Is.EqualTo(accepted.EnemySkills.Select(skill => skill.Id)));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
+                Assert.That(reopened.TryExecuteBattleCommand(resumed, BattleCommandKind.Retreat, -1, "leave-meadow", 0), Is.True, reopened.LastError);
+                Assert.That(reopened.VisitNode(map, "meadow", 1), Is.EqualTo(NodeVisitResult.Battle));
+                var fresh = reopened.CreateBattle(player.Id, catalog, 7);
+                Assert.That(fresh.EnemyMaxHp, Is.LessThan(accepted.EnemyMaxHp));
+                Assert.That(fresh.EnemyAttack, Is.LessThan(accepted.EnemyAttack));
+                if (trainer) Assert.That(fresh.EnemyDefence, Is.LessThan(accepted.EnemyDefence));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(map);
+                if (File.Exists(path)) File.Delete(path);
+            }
+        }
+
+        [TestCase("oakwarden")]
+        [TestCase("tuskroot")]
+        public void AcceptedVerdantGuardianKeepsItsOriginalOpponentAndStrategy(string acceptedSpecies)
+        {
+            const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
+            MonsterDefinition Monster(string id) => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + id + ".asset");
+            var starter = Monster("leafkit");
+            var oak = Monster("oakwarden");
+            var original = Monster(acceptedSpecies);
+            var catalog = new[] { starter, original, oak }.Distinct().ToArray();
+            var map = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            string path = Path.Combine(Path.GetTempPath(), "aevareth-oakwarden-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                map.Id = "verdant-reach";
+                var node = new MapNodeDefinition { Id = "guardian", Level = 12, Trigger = NodeTrigger.Boss,
+                    TrainerMonster = original, Strategy = EnemyStrategy.Guardian, DifficultyTier = 1 };
+                map.Nodes = new[] { node };
+                map.ChallengeBudgets = new[] { new EncounterStatBudget { NodeId = node.Id, HpPercent = 59, OffencePercent = 40, DefencePercent = 10 } };
+                var first = new WorldSession(path);
+                first.SelectMap(map);
+                Assert.That(first.VisitNode(map, node.Id, 7), Is.EqualTo(NodeVisitResult.Battle));
+                var accepted = first.CreateBattle(starter.Id, catalog, 7);
+                string checkpoint = File.ReadAllText(path);
+
+                node.TrainerMonster = oak;
+                node.Strategy = EnemyStrategy.Adaptive;
+                map.ChallengeBudgets[0].DefencePercent = 60;
+                var loaded = new WorldSession(path);
+                Assert.That(loaded.TryResumeItemBattle(new[] { map }, catalog, starter.Id), Is.True, loaded.LastError);
+                var resumed = loaded.CreateBattle(starter.Id, catalog, 7);
+                Assert.That(resumed.Strategy, Is.EqualTo(EnemyStrategy.Guardian));
+                Assert.That(resumed.EnemySkills.Select(s => s.Id), Is.EqualTo(accepted.EnemySkills.Select(s => s.Id)));
+                Assert.That(resumed.EnemyDefence, Is.EqualTo(accepted.EnemyDefence));
+                Assert.That(resumed.EnemyIntent, Is.EqualTo(accepted.EnemyIntent));
+                Assert.That(loaded.Encounter.Enemy.Id, Is.EqualTo(acceptedSpecies));
+                Assert.That(File.ReadAllText(path), Is.EqualTo(checkpoint));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(map);
+                if (File.Exists(path)) File.Delete(path);
+            }
+        }
+
         [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
         public void EachStarterCanUseItsOnlyOpeningSkill(string id)
         {

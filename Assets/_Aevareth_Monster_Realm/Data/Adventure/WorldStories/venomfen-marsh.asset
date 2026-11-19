@@ -24,6 +24,8 @@ MonoBehaviour:
     - venomfen-marsh-star-2
     - venomfen-marsh-star-3
     - venomfen-marsh-star-4
+    - venomfen-marsh-inquiry-water-trail
+    - venomfen-marsh-inquiry-two-outflows
     - venomfen-marsh-star-5
     - venomfen-marsh-star-6
     - venomfen-marsh-star-7
@@ -2029,14 +2031,13 @@ MonoBehaviour:
   - Id: venomfen-marsh-act-clinic-samples-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-clinic-samples-trial-b-camp
-    Title: 'Act I: The Clinic''s Broken Chain: Trial Shelter'
+    Title: Medicine Landing Camp
     Speaker: A Lantern Road Tender
     Prompt: A cozy camp. Rest here and your team will be fully healed.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-venomfen-marsh-act-clinic-samples-balance
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
@@ -2672,14 +2673,13 @@ MonoBehaviour:
   - Id: venomfen-marsh-act-research-drain-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-research-drain-trial-b-camp
-    Title: 'Act II: The Research Channel''s Return: Trial Shelter'
+    Title: Warden Spring Shelter
     Speaker: A Lantern Road Tender
-    Prompt: A cozy camp. Rest here and your team will be fully healed.
+    Prompt: Warm stones ring the spring. Rest your team before the Warden's walk.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-venomfen-marsh-act-research-drain-balance
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
@@ -3312,14 +3312,14 @@ MonoBehaviour:
   - Id: venomfen-marsh-act-spore-foundation-trial-b-camp
     MapId: venomfen-marsh
     NodeId: adv-venomfen-marsh-act-spore-foundation-trial-b-camp
-    Title: 'Act III: The Village That Bends: Trial Shelter'
+    Title: Reedbed Field Station
     Speaker: A Lantern Road Tender
-    Prompt: A cozy camp. Rest here and your team will be fully healed.
+    Prompt: A clean water barrel stands above the reeds. Rest your team here before
+      entering the clinic channel.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-venomfen-marsh-act-spore-foundation-balance
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
@@ -3354,7 +3354,7 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-1-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 440
+    RewardExperience: 33518
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3380,7 +3380,7 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-2-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 480
+    RewardExperience: 45249
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3430,7 +3430,7 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-4-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 460
+    RewardExperience: 38545
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -3448,7 +3448,7 @@ MonoBehaviour:
     Objective: Find the black crystal in the old drain
     Kind: 0
     RequiredFlags:
-    - adventure-complete-venomfen-marsh-star-4
+    - adventure-complete-venomfen-marsh-inquiry-two-outflows
     Choices:
     - Id: continue
       Caption: Continue
@@ -3458,7 +3458,7 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-5-continue
       Correct: 1
     RewardCoins: 140
-    RewardExperience: 500
+    RewardExperience: 50276
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3492,8 +3492,8 @@ MonoBehaviour:
     Title: Tavi's Clear Thanks
     Speaker: Tavi, Fen Apothecary
     Prompt: The whole fen is clean again! The water is shining! Everyone can drink
-      safely. Thank you, {player}! Selene in Astral Reverie is waiting. The last
-      star piece is there.
+      safely. Thank you, {player}! The grit from the drain shines like a star. Take
+      that clue to Selene in Astral Reverie.
     QuestId: venomfen-marsh-star
     Objective: Return to Tavi at the spring
     Kind: 5
@@ -3512,11 +3512,215 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards:
     - ItemId: prism-poison
-      Count: 2
+      Count: 4
     - ItemId: empower-elixir
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: venomfen-marsh-local-clinic-tap-offer
+    MapId: venomfen-marsh
+    NodeId: adv-apothecary-case-evidence
+    Title: Restore the clinic tap
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Clean water reaches the clinic but none comes from our tap. Can you turn
+      the stiff wheel?
+    QuestId: venomfen-marsh-local-clinic-tap
+    Objective: Speak to Fern
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Restore the clinic tap.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-local-clinic-tap
+    MapId: venomfen-marsh
+    NodeId: adv-apothecary-case-mechanism
+    Title: Restore the clinic tap
+    Speaker: Fern, Clinic Neighbor
+    Prompt: Restore the clinic tap?
+    QuestId: venomfen-marsh-local-clinic-tap
+    Objective: Restore the clinic tap
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-venomfen-marsh-local-clinic-tap
+    Choices:
+    - Id: restore
+      Caption: Restore the clinic tap
+      Response: A clear stream! We can fill the clean bottles again.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 49
+    RewardExperience: 220
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-local-medicine-landing-offer
+    MapId: venomfen-marsh
+    NodeId: adv-medicine-caravan-evidence
+    Title: Clear the medicine landing
+    Speaker: Reed Ferrier
+    Prompt: Two frightened marsh creatures guard our dock. Calm or befriend both,
+      then raise the landing signal.
+    QuestId: venomfen-marsh-local-medicine-landing
+    Objective: Speak to Reed Ferrier
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Clear the medicine landing.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-local-medicine-landing
+    MapId: venomfen-marsh
+    NodeId: adv-medicine-caravan-mechanism
+    Title: Clear the medicine landing
+    Speaker: Reed Ferrier
+    Prompt: Clear the medicine landing?
+    QuestId: venomfen-marsh-local-medicine-landing
+    Objective: Clear the medicine landing
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-venomfen-marsh-local-medicine-landing
+    - local-medicine-landing-wild-1-cleared
+    - local-medicine-landing-wild-2-cleared
+    Choices:
+    - Id: restore
+      Caption: Clear the medicine landing
+      Response: The signal is up. Our medicine boat has a safe place to land.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 98
+    RewardExperience: 220
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-local-nesting-mat-offer
+    MapId: venomfen-marsh
+    NodeId: adv-fungal-partners-evidence
+    Title: Replant the reed nesting mat
+    Speaker: Reed Weaver
+    Prompt: The bank lost its floating reeds. Can you anchor this woven mat in the
+      shallows?
+    QuestId: venomfen-marsh-local-nesting-mat
+    Objective: Speak to Reed Weaver
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Replant the reed nesting mat.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-local-nesting-mat
+    MapId: venomfen-marsh
+    NodeId: adv-fungal-partners-mechanism
+    Title: Replant the reed nesting mat
+    Speaker: Reed Weaver
+    Prompt: Replant the reed nesting mat?
+    QuestId: venomfen-marsh-local-nesting-mat
+    Objective: Replant the reed nesting mat
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-venomfen-marsh-local-nesting-mat
+    Choices:
+    - Id: restore
+      Caption: Replant the reed nesting mat
+      Response: The mat floats level. Little frogs are climbing aboard already.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 49
+    RewardExperience: 220
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-inquiry-water-trail
+    MapId: venomfen-marsh
+    NodeId: adv-apothecary-case-resolution
+    Title: Trace the plume past the reeds
+    Speaker: Vela, Mire Tracker
+    Prompt: The east channel runs clear. Dark grit collects along the upstream reed
+      roots. Which trail should we follow?
+    QuestId: venomfen-marsh-inquiry-water-trail
+    Objective: Trace the plume past the reeds
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-star-4
+    Choices:
+    - Id: inspect
+      Caption: Follow the clear channel
+      Response: That water runs clear. Look for grit at the roots.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: restore
+      Caption: Follow the reed roots
+      Response: The plume comes from upstream. Fern can compare it with the clinic
+        water.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: venomfen-marsh-inquiry-two-outflows
+    MapId: venomfen-marsh
+    NodeId: adv-research-station-resolution
+    Title: Compare the two clinic outflows
+    Speaker: Fern, Clinic Neighbor
+    Prompt: The clinic cup is clear. The cup from the old drain leaves black grit
+      on the cloth. Which outlet needs sealing?
+    QuestId: venomfen-marsh-inquiry-two-outflows
+    Objective: Compare the two clinic outflows
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-venomfen-marsh-inquiry-water-trail
+    Choices:
+    - Id: restore
+      Caption: Seal the old drain
+      Response: Only the old drain's sample carries black grit. That's our source.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    - Id: inspect
+      Caption: Seal the clinic intake
+      Response: Closing the clean intake would cut off our drinking water.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: venomfen-marsh-promise
@@ -3579,6 +3783,8 @@ MonoBehaviour:
     - venomfen-marsh-main-4
     - venomfen-marsh-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-apothecary-case
     MapId: venomfen-marsh
@@ -3590,6 +3796,8 @@ MonoBehaviour:
     - venomfen-marsh-apothecary-case-mechanism
     - venomfen-marsh-apothecary-case-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-medicine-caravan
     MapId: venomfen-marsh
@@ -3601,6 +3809,8 @@ MonoBehaviour:
     - venomfen-marsh-medicine-caravan-mechanism
     - venomfen-marsh-medicine-caravan-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-fungal-partners
     MapId: venomfen-marsh
@@ -3612,6 +3822,8 @@ MonoBehaviour:
     - venomfen-marsh-fungal-partners-mechanism
     - venomfen-marsh-fungal-partners-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-research-station
     MapId: venomfen-marsh
@@ -3623,6 +3835,8 @@ MonoBehaviour:
     - venomfen-marsh-research-station-mechanism
     - venomfen-marsh-research-station-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-apex-evidence
     MapId: venomfen-marsh
@@ -3634,6 +3848,8 @@ MonoBehaviour:
     - venomfen-marsh-apex-evidence-mechanism
     - venomfen-marsh-apex-evidence-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-reed-village
     MapId: venomfen-marsh
@@ -3646,6 +3862,8 @@ MonoBehaviour:
     - venomfen-marsh-reed-village-mechanism
     - venomfen-marsh-reed-village-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-legendary-investigation
     MapId: venomfen-marsh
@@ -3657,6 +3875,8 @@ MonoBehaviour:
     - venomfen-marsh-legendary-invitation
     - venomfen-marsh-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: venomfen-marsh-act-clinic-samples
     MapId: venomfen-marsh
@@ -3685,6 +3905,8 @@ MonoBehaviour:
     - venomfen-marsh-act-clinic-samples-extension-8
     - venomfen-marsh-act-clinic-samples-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-act-research-drain
     MapId: venomfen-marsh
@@ -3713,6 +3935,8 @@ MonoBehaviour:
     - venomfen-marsh-act-research-drain-extension-8
     - venomfen-marsh-act-research-drain-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-act-spore-foundation
     MapId: venomfen-marsh
@@ -3741,6 +3965,8 @@ MonoBehaviour:
     - venomfen-marsh-act-spore-foundation-extension-8
     - venomfen-marsh-act-spore-foundation-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: venomfen-marsh-star
     MapId: venomfen-marsh
@@ -3756,6 +3982,65 @@ MonoBehaviour:
     - venomfen-marsh-star-6
     - venomfen-marsh-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: venomfen-marsh-local-clinic-tap
+    MapId: venomfen-marsh
+    Title: Restore the clinic tap
+    Summary: Clean water reaches the clinic but none comes from our tap. Can you
+      turn the stiff wheel?
+    ActivityIds:
+    - venomfen-marsh-local-clinic-tap
+    Optional: 1
+    OfferActivityId: venomfen-marsh-local-clinic-tap-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: venomfen-marsh-local-medicine-landing
+    MapId: venomfen-marsh
+    Title: Clear the medicine landing
+    Summary: Two frightened marsh creatures guard our dock. Calm or befriend both,
+      then raise the landing signal.
+    ActivityIds:
+    - venomfen-marsh-local-medicine-landing
+    Optional: 1
+    OfferActivityId: venomfen-marsh-local-medicine-landing-offer
+    EncounterNodeIds:
+    - local-medicine-landing-wild-1
+    - local-medicine-landing-wild-2
+    Retired: 0
+  - Id: venomfen-marsh-local-nesting-mat
+    MapId: venomfen-marsh
+    Title: Replant the reed nesting mat
+    Summary: The bank lost its floating reeds. Can you anchor this woven mat in the
+      shallows?
+    ActivityIds:
+    - venomfen-marsh-local-nesting-mat
+    Optional: 1
+    OfferActivityId: venomfen-marsh-local-nesting-mat-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: venomfen-marsh-inquiry-water-trail
+    MapId: venomfen-marsh
+    Title: Trace the plume past the reeds
+    Summary: The east channel runs clear. Dark grit collects along the upstream reed
+      roots. Which trail should we follow?
+    ActivityIds:
+    - venomfen-marsh-inquiry-water-trail
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: venomfen-marsh-inquiry-two-outflows
+    MapId: venomfen-marsh
+    Title: Compare the two clinic outflows
+    Summary: The clinic cup is clear. The cup from the old drain leaves black grit
+      on the cloth. Which outlet needs sealing?
+    ActivityIds:
+    - venomfen-marsh-inquiry-two-outflows
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: venomfen-marsh-champion

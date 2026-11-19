@@ -15,7 +15,33 @@ only ever raises the starter's saved experience to that level's threshold:
 Existing journeys whose starter is below level 3 are raised the next time
 they reach Home or the Atlas.
 
-## Opening moves
+## Falling Star opening
+
+The three starters enter Verdant at level 3. A neutral Basic Strike gives each starter a way through Land encounters. Leafkit opens with Leaf Dart, Aquafin with Pressure Needle and Flampio with Cinder Brand. The latter two moves meet Land resistance. A weakened Common can be caught through the existing Prism lesson.
+
+The saved map's `CommonWildBaseHpCap` and `CommonWildOffencePercent` set the pace for ordinary Balanced, tier-zero Common wilds. The HP cap grows along the attack curve. An encounter snapshot freezes the opponent's actual stats when the battle starts. Captured companions use their normal species stats, and the saved map's named challenge budgets apply to the members of that particular trainer or Guardian team.
+
+The keeper, spring, Neri and fragment grant **80, 100, 400 and 560 applied XP** respectively. A solo level-3 starter on this route reaches level 5 for the meadow and level 11 at Oakwarden. The Guardian remains level 12. A companion that received only part of the earned experience can catch up at a free rest once the fragment is found. This also serves older saves whose owner already collected the earlier milestone rewards.
+
+In seeded EditMode battles across ordinary Verdant habitats, Leafkit finished **880 of 896** neutral encounters in two actions. Aquafin and Flampio each finished **434 of 448** in two neutral Basic Strikes. The resisted openers took two actions for Aquafin and two to three for Flampio. The test covers the saved species pools and levels, critical hits, enemy turns, status and recovery.
+
+On 18 November 2026 the seeded first-clear simulation tested all three starters over 32 seeds with and without stat training. It carries HP forward from the meadow, uses the existing tactical move policy and declines purchases, items, repeat battles and optional quests. All **192 first-clear attempts** defeated the level-12 Oakwarden.
+
+| Starter | Median turns with unspent points | Median turns with balanced training |
+| --- | ---: | ---: |
+| Leafkit | 8 | 6 |
+| Aquafin | 9 | 7 |
+| Flampio | 8 | 6 |
+
+Oakwarden uses the existing Adaptive strategy at tier 1, with 59% HP, 40% offence and 60% defence. All six median fights lasted six to nine player turns. A telegraphed attack landed in all 192 fights, and Oakwarden cast its announced Root Aegis shield in 182. Against regional three-companion parties it used Chainspark Lash and Root Aegis. A battle accepted under its older Guardian strategy resumes with the original opponent, moves, stats and turn intent.
+
+The preceding 18 November calibration at `efc81eb1` used the Guardian strategy and 10% defence. Its six medians were 9/7, 9/7 and 8/5 turns for Leafkit, Aquafin and Flampio respectively.
+
+The first sparring trainer takes a median of three landed Basic Strikes or five landed actions using the tactical policy. The optional four-opponent Root Warden takes five or four per opponent respectively. Both figures held over 24 seeds with a solo starter and with a four-companion party. Returning Light, Poison and Psychic companions at native catch levels 62, 82 and 92 each finished an unresolved Verdant meadow encounter in one advantaged action across 32 samples.
+
+The earlier Falling Star calibration at revision `f4b12018` on 18 November 2026 produced trained Oakwarden medians of seven, nine and six turns. Untrained win counts were 32, 28 and 31 per 32 attempts for Leafkit, Aquafin and Flampio. The following historical sections record the retired route and its earlier move sets from 9 November 2026.
+
+## Earlier opening moves
 
 Verdant Reach's natives are all Grass (Land). In the element chart, Land is
 strong against Fire and Water. Every monster knows one move until level 5.
@@ -33,7 +59,7 @@ Each starter still knows the same moves from level 5 on. Neither species
 appears in Verdant below level 5, so wild and trainer encounters are
 unaffected.
 
-## Verdant encounter levels
+## Earlier Verdant encounter levels
 
 The saved course places Act II's second trial and both Act III trials
 before most of the world's wild battles (see `VerdantCoursePrefabTests`).
@@ -52,7 +78,7 @@ Leafkit reserve.
 
 Saved battle checkpoints retain their original encounter level.
 
-## Evidence
+## Earlier route simulations
 
 `StarterOpeningCurveTests` runs each starter alone through the saved Verdant
 course order, from the configured level. The run uses balanced points, full

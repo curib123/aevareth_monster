@@ -84,7 +84,10 @@ namespace Aevareth.UI
             }
         }
 
-        private void LateUpdate()
+        private void LateUpdate() => ApplyCameraMotion();
+
+        // Battle returns snap to a real new position. Keep the same tile phase and vertical response as walking there.
+        internal void ApplyCameraMotion()
         {
             if (_camera == null) return;
             Vector3 current = _camera.position;

@@ -2032,7 +2032,7 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-1-continue
       Correct: 1
     RewardCoins: 30
-    RewardExperience: 120
+    RewardExperience: 1000
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2058,7 +2058,7 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-2-continue
       Correct: 1
     RewardCoins: 50
-    RewardExperience: 160
+    RewardExperience: 1250
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2108,7 +2108,7 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-4-continue
       Correct: 1
     RewardCoins: 40
-    RewardExperience: 140
+    RewardExperience: 5000
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -2136,7 +2136,7 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-5-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 180
+    RewardExperience: 7000
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2197,6 +2197,52 @@ MonoBehaviour:
     - ItemId: weakening-flask
       Count: 1
     Postgame: 0
+  - Id: verdant-reach-local-boardwalk-offer
+    MapId: verdant-reach
+    NodeId: adv-lost-cartographer-evidence
+    Title: Mend the washed-out boardwalk
+    Speaker: Grove Groundskeeper
+    Prompt: The spring took three boards. Will you lay the spares across the gap?
+    QuestId: verdant-reach-local-boardwalk
+    Objective: Speak to Grove Groundskeeper
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-verdant-reach-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Mend the washed-out boardwalk.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: verdant-reach-local-boardwalk
+    MapId: verdant-reach
+    NodeId: adv-lost-cartographer-mechanism
+    Title: Mend the washed-out boardwalk
+    Speaker: Grove Groundskeeper
+    Prompt: Mend the washed-out boardwalk?
+    QuestId: verdant-reach-local-boardwalk
+    Objective: Mend the washed-out boardwalk
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-verdant-reach-local-boardwalk
+    Choices:
+    - Id: restore
+      Caption: Mend the washed-out boardwalk
+      Response: The planks hold. I can carry seedlings across the boardwalk again!
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 25
+    RewardExperience: 100
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
   Quests:
   - Id: verdant-reach-promise
     MapId: verdant-reach
@@ -2234,6 +2280,8 @@ MonoBehaviour:
     - verdant-reach-main-4
     - verdant-reach-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: verdant-reach-lost-cartographer
     MapId: verdant-reach
@@ -2246,6 +2294,8 @@ MonoBehaviour:
     - verdant-reach-lost-cartographer-mechanism
     - verdant-reach-lost-cartographer-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: verdant-reach-grove-boundary
     MapId: verdant-reach
@@ -2257,6 +2307,8 @@ MonoBehaviour:
     - verdant-reach-grove-boundary-mechanism
     - verdant-reach-grove-boundary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: verdant-reach-legendary-investigation
     MapId: verdant-reach
@@ -2268,6 +2320,8 @@ MonoBehaviour:
     - verdant-reach-legendary-invitation
     - verdant-reach-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: verdant-reach-act-ranger-network
     MapId: verdant-reach
@@ -2288,6 +2342,8 @@ MonoBehaviour:
     - verdant-reach-act-ranger-network-balance
     - verdant-reach-act-ranger-network-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: verdant-reach-act-willow-refuge
     MapId: verdant-reach
@@ -2307,6 +2363,8 @@ MonoBehaviour:
     - verdant-reach-act-willow-refuge-balance
     - verdant-reach-act-willow-refuge-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: verdant-reach-act-hollow-witness
     MapId: verdant-reach
@@ -2327,6 +2385,8 @@ MonoBehaviour:
     - verdant-reach-act-hollow-witness-balance
     - verdant-reach-act-hollow-witness-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: verdant-reach-star
     MapId: verdant-reach
@@ -2342,6 +2402,18 @@ MonoBehaviour:
     - verdant-reach-star-6
     - verdant-reach-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: verdant-reach-local-boardwalk
+    MapId: verdant-reach
+    Title: Mend the washed-out boardwalk
+    Summary: The spring took three boards. Will you lay the spares across the gap?
+    ActivityIds:
+    - verdant-reach-local-boardwalk
+    Optional: 1
+    OfferActivityId: verdant-reach-local-boardwalk-offer
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: verdant-reach-champion

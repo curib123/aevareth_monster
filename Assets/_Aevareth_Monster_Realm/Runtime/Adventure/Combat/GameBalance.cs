@@ -95,6 +95,7 @@ namespace Aevareth.Adventure
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100;
         public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
         public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];
+        public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : 3));
         public int CatchUpLevel(int world)=>!EarnedCatchUpEnabled||world<=0?1:Math.Max(1,Math.Min(CampaignMaximum(world)-1,CampaignMinimum(world)+CatchUpLevelOffset));
         private bool ValidCampaignRanges()
         {
@@ -121,6 +122,27 @@ namespace Aevareth.Adventure
             return Math.Min(cap,Math.Max(1,curved));
         }
         public int RepeatCoins(bool trainer,bool boss)=>boss?RepeatBossCoins:trainer?RepeatTrainerCoins:RepeatWildCoins;
+        public MonsterStats EnemyStats(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster, int level)
+        {
+            var stats = EnemyStats(monster, level, node.Strategy, node.DifficultyTier);
+            if (node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss)
+            {
+                foreach (var budget in map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>())
+                    if (budget != null && budget.NodeId == node.Id)
+                        return new MonsterStats(ScalePercent(stats.MaxHp, budget.HpPercent), ScalePercent(stats.Offence, budget.OffencePercent),
+                            budget.DefencePercent <= 0 ? stats.Defence : ScalePercent(stats.Defence, budget.DefencePercent),
+                            stats.CriticalChance);
+            }
+            if (node.Trigger != NodeTrigger.Wild || node.Legendary || node.Strategy != EnemyStrategy.Balanced ||
+                node.DifficultyTier != 0 || monster.Type != MonsterType.Common || map.CommonWildBaseHpCap <= 0)
+                return stats;
+
+            // HP follows attack growth so an on-level ordinary encounter keeps roughly the same number of hits.
+            int hp = Math.Min(stats.MaxHp, MonsterGrowth.ScaleAttack(map.CommonWildBaseHpCap, level));
+            int offence = ScalePercent(stats.Offence, map.CommonWildOffencePercent);
+            return new MonsterStats(hp, offence, stats.Defence, stats.CriticalChance);
+        }
+        private static int ScalePercent(int value, int percent) => (int)((long)value * Math.Max(1, Math.Min(100, percent)) / 100);
         public MonsterStats EnemyStats(MonsterDefinition monster,int level,EnemyStrategy strategy,int tier)
         {
             int budget=(int)Math.Round(MonsterGrowth.PointBudget(level,Math.Max(1,monster.EvolutionFront?.Length??1))*Math.Min(1.25,EnemyTrainingFraction+Math.Max(0,Math.Min(5,tier))*.04));

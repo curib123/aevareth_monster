@@ -9,6 +9,10 @@ namespace Aevareth.UI
     /// <summary>Actual asynchronous progress with a short visual settle, shared by existing scene transitions.</summary>
     public sealed class GildedLoadingScreen : MonoBehaviour
     {
+#if AEVARETH_ADVENTURE_PROFILE
+        private double _profileStarted;
+        private string _profileScene;
+#endif
         [SerializeField] private RectTransform _accent;
         [SerializeField] private Image _progressFill;
         [SerializeField] private Text _progressLabel;
@@ -56,6 +60,9 @@ namespace Aevareth.UI
             try
             {
                 if (overlay != null) overlay.RestoreStandardPresentation();
+#if AEVARETH_ADVENTURE_PROFILE
+                if (overlay != null) { overlay._profileStarted = Core.AdventurePlaytestProfile.Now; overlay._profileScene = path; }
+#endif
                 AsyncOperation operation = SceneManager.LoadSceneAsync(path, mode);
                 if (overlay != null) overlay.BindOperation(operation);
                 return operation;
@@ -74,6 +81,10 @@ namespace Aevareth.UI
             try
             {
                 overlay.PrepareIris(element);
+#if AEVARETH_ADVENTURE_PROFILE
+                overlay._profileStarted = Core.AdventurePlaytestProfile.Now;
+                overlay._profileScene = path;
+#endif
                 AsyncOperation operation = SceneManager.LoadSceneAsync(path, mode);
                 if (operation != null) operation.allowSceneActivation = false;
                 overlay.BindOperation(operation);
@@ -216,6 +227,10 @@ namespace Aevareth.UI
         }
         private void OnDestroy()
         {
+#if AEVARETH_ADVENTURE_PROFILE
+            if (_profileStarted > 0 && _operation != null && _operation.isDone)
+                Core.AdventurePlaytestProfile.Record("scene-transition", _profileScene, _profileStarted);
+#endif
             if (_operation != null)
             {
                 _operation.completed -= Finished;

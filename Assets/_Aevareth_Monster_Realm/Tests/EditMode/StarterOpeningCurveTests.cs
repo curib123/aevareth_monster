@@ -6,191 +6,201 @@ using Aevareth.Adventure;
 using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEditor;
-using Random = System.Random;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>
-    /// Seeded domain simulation of the Verdant main route for each first bond. A solo starter replays the
-    /// latest replayable wild until each next battle is at least an even fight. Not a player or device playtest.
-    /// </summary>
     public sealed class StarterOpeningCurveTests
     {
-        private const string MapPath = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset";
-        private const string Monsters = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/";
-        private const string Act = "adv-verdant-reach-act-";
-        private const int SeedCount = 24;
-        private const int TurnLimit = 180;
-        private const int GrindLimit = 60;
-        private static readonly string[] Starters = { "leafkit", "aquafin", "flampio" };
-        // The saved Verdant course order (VerdantCoursePrefabTests): the three acts' required trials interleave with
-        // the map battles. The optional roaming wild beside arrival and sparring trainer after the meadow are included.
-        private static readonly string[] Route =
-        {
-            "roaming-wild-1", Act + "ranger-network-trial-a", Act + "ranger-network-trial-b",
-            Act + "willow-refuge-trial-a", Act + "willow-refuge-trial-b", "wild-meadow", "sparring",
-            Act + "hollow-witness-trial-a", Act + "hollow-witness-trial-b", "wild-canopy", "wild-ruins",
-            "sentinel", "rival", "guardian"
-        };
-
-        private readonly struct RouteRow
-        {
-            public readonly string Node;
-            public readonly int PlayerLevel, EnemyLevel, Wins, Grinds;
-            public readonly double AverageTurns;
-            public RouteRow(string node, int player, int enemy, int wins, int grinds, double turns)
-            { Node = node; PlayerLevel = player; EnemyLevel = enemy; Wins = wins; Grinds = grinds; AverageTurns = turns; }
-        }
+        private const string Data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+        private const int Seeds = 32;
+        private static MapDefinition Verdant => AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/verdant-reach.asset");
+        private static MonsterDefinition Monster(string id) => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Data + "Monsters/" + id + ".asset");
 
         [TestCase("leafkit")] [TestCase("aquafin")] [TestCase("flampio")]
-        public void EachStarterClearsTheVerdantRouteFromTheConfiguredLevelWithoutAGrindWall(string id)
+        public void OrdinaryWildsHaveATwoHitNeutralWindow(string id)
         {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
-            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Monsters + id + ".asset");
-            Assert.That(map, Is.Not.Null); Assert.That(starter, Is.Not.Null);
-            Assert.That(GameBalance.Current.StarterLevel, Is.EqualTo(3));
-            var rows = RunRoute(map, starter, GameBalance.Current.StarterLevel, ChooseMove()).ToArray();
-            TestContext.WriteLine("Solo " + id + " from level " + GameBalance.Current.StarterLevel + ", balanced allocation, full HP per battle, " +
-                "existing tactical policy, no items, " + SeedCount + " seeds. Grinds replay the latest replayable wild until the battle is at least 50%.");
-            TestContext.WriteLine("node,player_level,enemy_level,grinds,win_rate,avg_winning_turns");
-            foreach (var row in rows)
-                TestContext.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4:F1}%,{5:F1}",
-                    row.Node, row.PlayerLevel, row.EnemyLevel, row.Grinds, 100d * row.Wins / SeedCount, row.AverageTurns));
-            // Every first bond can win its first battle; its opener must suit the first world's Grass natives.
-            Assert.That(rows[0].Wins, Is.GreaterThanOrEqualTo(SeedCount * 9 / 10), id + " " + rows[0].Node);
-            Assert.That(rows[0].AverageTurns, Is.GreaterThanOrEqualTo(3), id + " " + rows[0].Node + " should not be a one-hit formality.");
-            foreach (var row in rows)
+            var map = Verdant;
+            var starter = Monster(id);
+            var opener = BattleSkills.Find(starter.SkillProgression[0]);
+            var neutral = new List<int>();
+            var resisted = new List<int>();
+            var advantaged = new List<int>();
+            var critical = new List<int>();
+            var recovery = new List<int>();
+            foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary && n.DifficultyTier == 0))
+            foreach (var enemy in (node.WildPool.Length == 0 ? map.EncounterPool : node.WildPool).Where(m => m.Type == MonsterType.Common))
+            foreach (bool useOpener in new[] { false, true })
             {
-                Assert.That(row.Wins * 2, Is.GreaterThanOrEqualTo(SeedCount), id + " " + row.Node + " stays an even fight or better after grinding.");
-                Assert.That(row.Grinds, Is.LessThanOrEqualTo(10), id + " " + row.Node + " must not need a long grind.");
+                int level = Math.Max(GameBalance.Current.StarterLevel, node.Level);
+                int effectiveness = useOpener ? Elements.EffectivenessPercent(opener.Element, enemy.Element) : 100;
+                for (int seed = 1; seed <= Seeds; seed++)
+                {
+                    var battle = Battle(map, node, starter, enemy, level, seed, emptyMoves: !useOpener);
+                    int hits = 0;
+                    bool sawCritical = false, sawRecovery = false;
+                    while (!battle.IsOver && battle.TurnNumber < 12)
+                    {
+                        if (useOpener) Assert.That(battle.TryUseSkill(0), Is.True);
+                        else battle.Attack(false);
+                        if (battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed > 0) hits++;
+                        sawCritical |= battle.LastPlayerCritical;
+                        sawRecovery |= battle.LastEnemyHealing > 0 || battle.LastPlayerHealing > 0;
+                        if (node.Id == "wild-meadow" && battle.TurnNumber == 1 && !battle.LastPlayerCritical)
+                            Assert.That(battle.EnemyHp, Is.GreaterThan(0), "Leave a first-Prism opportunity.");
+                    }
+                    Assert.That(battle.Victory, Is.True, node.Id + "/" + enemy.Id + " seed " + seed);
+                    (effectiveness < 100 ? resisted : effectiveness > 100 ? advantaged : neutral).Add(hits);
+                    if (sawCritical) critical.Add(hits);
+                    if (sawRecovery) recovery.Add(hits);
+                }
             }
-            Assert.That(rows.Sum(row => row.Grinds), Is.LessThanOrEqualTo(25), id + " total Verdant grinding.");
+            int two = neutral.Count(hits => hits == 2), twoOrThree = neutral.Count(hits => hits == 2 || hits == 3);
+            TestContext.WriteLine(id + " landed-action distributions: neutral " + Distribution(neutral) +
+                ", resisted " + Distribution(resisted) + ", advantaged " + Distribution(advantaged) +
+                ", with a critical " + Distribution(critical) + ", with actual recovery " + Distribution(recovery));
+            Assert.That(neutral.Count, Is.Positive);
+            Assert.That(two, Is.GreaterThanOrEqualTo(.8 * neutral.Count));
+            Assert.That(twoOrThree, Is.GreaterThanOrEqualTo(.9 * neutral.Count));
+            Assert.That(resisted.All(hits => hits <= 4), Is.True);
+        }
+
+        [TestCase("dawnspire-sanctuary"), TestCase("venomfen-marsh"), TestCase("astral-reverie")]
+        public void ReturningCompanionsHaveAnElementalAdvantageAtUnresolvedVerdantHabitats(string origin)
+        {
+            var homeland = AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/" + origin + ".asset");
+            var native = homeland.Nodes.Single(n => n.Id == "roaming-wild-1");
+            var companion = native.WildPool.Single();
+            int level = companion.ResolveEncounterLevel(native.Level);
+            var counts = new List<int>();
+            var map = Verdant;
+            var meadow = map.Nodes.Single(n => n.Id == "wild-meadow");
+            foreach (var target in meadow.WildPool)
+            for (int seed = 1; seed <= 16; seed++)
+            {
+                var battle = Battle(map, meadow, companion, target, level, seed);
+                int move = Enumerable.Range(0, battle.Skills.Count).First(i => battle.Skills[i].DealsDamage &&
+                    Elements.EffectivenessPercent(battle.Skills[i].Element, target.Element) > 100);
+                int landed = 0;
+                while (!battle.IsOver && battle.TurnNumber < 12)
+                {
+                    if (battle.CanUseSkill(move)) Assert.That(battle.TryUseSkill(move), Is.True);
+                    else battle.Attack(false);
+                    if (battle.LastPlayerDamage + battle.LastPlayerShieldAbsorbed > 0) landed++;
+                }
+                Assert.That(battle.Victory, Is.True, companion.Id + "/" + target.Id);
+                counts.Add(landed);
+            }
+            TestContext.WriteLine(companion.Id + " at native catch level " + level + ", advantaged Verdant revisit: " + Distribution(counts));
+            Assert.That(counts.Max(), Is.AtMost(2));
+        }
+
+        [TestCase("leafkit", false)] [TestCase("aquafin", false)] [TestCase("flampio", false)]
+        [TestCase("leafkit", true)] [TestCase("aquafin", true)] [TestCase("flampio", true)]
+        public void MandatoryStepsPrepareASoloStarterForOakwarden(string id, bool spendPoints)
+        {
+            var map = Verdant;
+            var starter = Monster(id);
+            var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Data + "WorldStories/verdant-reach.asset");
+            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
+                .GetMethod("ChooseMove", BindingFlags.NonPublic | BindingFlags.Static);
+            var wins = new List<int>();
+            int shieldedSeeds = 0, attackingSeeds = 0;
+            for (int seed = 1; seed <= Seeds; seed++)
+            {
+                int xp = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
+                int? remainingHp = null;
+                foreach (string beatId in story.Chapters.Single(c => c.MapId == map.Id).MainActivityIds)
+                {
+                    var activity = story.Activities.Single(a => a.Id == beatId);
+                    if (activity.Kind != AdventureKind.Challenge)
+                    {
+                        xp += MonsterGrowth.RewardQuestExperience(activity.RewardExperience);
+                        continue;
+                    }
+                    var node = map.Nodes.Single(n => n.Id == activity.NodeId);
+                    int level = MonsterGrowth.LevelFromExperience(xp);
+                    bool guardian = node.Trigger == NodeTrigger.Boss;
+                    var enemy = guardian ? node.TrainerMonster : node.WildPool[seed % node.WildPool.Length];
+                    if (guardian) Assert.That(level, Is.InRange(9, 11), "Mandatory rewards at the shrine.");
+                    var battle = Battle(map, node, starter, enemy, level, seed, spendPoints, remainingHp);
+                    bool shielded = false, attacked = false;
+                    while (!battle.IsOver && battle.TurnNumber < 60)
+                    {
+                        var announced = battle.EnemyIntentSkill;
+                        int choice = (int)choose.Invoke(null, new object[] { battle, starter.Passive, enemy.Passive });
+                        if (choice < 0) battle.Attack(false);
+                        else Assert.That(battle.TryUseSkill(choice), Is.True);
+                        if (battle.LastEnemySkill != null && battle.LastEnemySkill == announced)
+                        {
+                            shielded |= announced.Id == "grass-root-aegis" && battle.EnemyShield > 0;
+                            attacked |= announced.DealsDamage && battle.LastEnemyDamage + battle.LastEnemyShieldAbsorbed > 0;
+                        }
+                    }
+                    if (guardian)
+                    {
+                        if (battle.Victory) wins.Add(battle.TurnNumber);
+                        if (shielded) shieldedSeeds++;
+                        if (attacked) attackingSeeds++;
+                        break;
+                    }
+                    Assert.That(battle.Victory, Is.True, "The starter can pass Emerald Falls.");
+                    remainingHp = battle.PlayerHp;
+                    xp += MonsterGrowth.RewardExperience(node.Level, false, false, level);
+                }
+            }
+            TestContext.WriteLine(id + " trained=" + spendPoints + " solo guardian wins " + wins.Count + "/" + Seeds + ", turns " + Distribution(wins) +
+                ", telegraphed Root Aegis casts in " + shieldedSeeds + " seeds, landed announced attacks in " + attackingSeeds + " seeds");
+            Assert.That(wins.Count, Is.EqualTo(Seeds), "No repeat fights, optional quests, items, or purchases.");
+            Assert.That(shieldedSeeds, Is.Positive, "The Guardian must show its protective response.");
+            Assert.That(attackingSeeds, Is.Positive, "The announced threat must land in actual combat.");
+            wins.Sort();
+            Assert.That(wins[wins.Count / 2], Is.InRange(6, 9), "The first Guardian needs time to show its threat and should reward offensive training.");
         }
 
         [Test]
-        public void StarterOpenersAreNotResistedByTheFirstWorldAndAreTheOnlyMoveAtTheStartingLevel()
+        public void OrdinaryWildTuningLeavesSpecialEncountersAndOwnedSpeciesIntact()
         {
-            var verdant = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
-            Assert.That(verdant, Is.Not.Null);
-            foreach (string id in Starters)
+            var map = Verdant;
+            var common = Monster("leafkit");
+            int normalHp = MonsterStats.For(common, 5).MaxHp;
+            foreach (var node in new[] {
+                new MapNodeDefinition { Trigger = NodeTrigger.Trainer },
+                new MapNodeDefinition { Trigger = NodeTrigger.Wild, Legendary = true },
+                new MapNodeDefinition { Trigger = NodeTrigger.Wild, DifficultyTier = 1 },
+                new MapNodeDefinition { Trigger = NodeTrigger.Wild, Strategy = EnemyStrategy.Aggressive } })
             {
-                var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Monsters + id + ".asset");
-                var opener = BattleSkills.Find(starter.SkillProgression[0]);
-                Assert.That(opener, Is.Not.Null, id);
-                Assert.That(opener.DealsDamage, Is.True, id + " opens with a damaging move.");
-                foreach (var native in verdant.EncounterPool)
-                    Assert.That(Elements.EffectivenessPercent(opener.Element, native.Element), Is.GreaterThanOrEqualTo(100),
-                        id + " opener " + opener.Id + " must not be resisted by " + native.Id + ".");
-                int level = GameBalance.Current.StarterLevel;
-                Assert.That(SkillLearning.Generate(starter, level, MonsterStats.For(starter, level), 1).Select(skill => skill.Id),
-                    Is.EqualTo(new[] { opener.Id }));
+                var stats = GameBalance.Current.EnemyStats(common, 5, node.Strategy, node.DifficultyTier);
+                Assert.That(GameBalance.Current.EnemyStats(map, node, common, 5), Is.EqualTo(stats));
             }
-        }
-
-        private static IEnumerable<RouteRow> RunRoute(MapDefinition map, MonsterDefinition starter, int startLevel, MethodInfo choose)
-        {
-            int experience = MonsterGrowth.ExperienceForLevel(startLevel);
-            var cache = new Dictionary<(string, int), (int Wins, double Turns, int Enemy)>();
-            MapNodeDefinition grind = null;
-            foreach (string nodeId in Route)
+            var ordinary = new MapNodeDefinition { Trigger = NodeTrigger.Wild };
+            var unconfigured = UnityEngine.ScriptableObject.CreateInstance<MapDefinition>();
+            try
             {
-                var node = map.Nodes.Single(n => n != null && n.Id == nodeId);
-                int grinds = 0;
-                var result = Evaluate(map, node, starter, MonsterGrowth.LevelFromExperience(experience), choose, cache);
-                while (result.Wins * 2 < SeedCount && grind != null && grinds < GrindLimit)
-                {
-                    int level = MonsterGrowth.LevelFromExperience(experience);
-                    experience += Reward(grind, Evaluate(map, grind, starter, level, choose, cache).Enemy, level);
-                    grinds++;
-                    result = Evaluate(map, node, starter, MonsterGrowth.LevelFromExperience(experience), choose, cache);
-                }
-                int playerLevel = MonsterGrowth.LevelFromExperience(experience);
-                yield return new RouteRow(nodeId, playerLevel, result.Enemy, result.Wins, grinds, result.Turns);
-                experience += Reward(node, result.Enemy, playerLevel);
-                if (node.Trigger == NodeTrigger.Wild && node.AllowReplay) grind = node;
+                Assert.That(GameBalance.Current.EnemyStats(unconfigured, ordinary, common, 5),
+                    Is.EqualTo(GameBalance.Current.EnemyStats(common, 5, ordinary.Strategy, 0)));
             }
+            finally { UnityEngine.Object.DestroyImmediate(unconfigured); }
+            Assert.That(GameBalance.Current.EnemyStats(map, ordinary, common, 5).MaxHp, Is.LessThan(normalHp));
+            Assert.That(MonsterStats.For(common, 5).MaxHp, Is.EqualTo(normalHp));
         }
 
-        private static int Reward(MapNodeDefinition node, int enemyLevel, int playerLevel)
+        private static BattleState Battle(MapDefinition map, MapNodeDefinition node, MonsterDefinition player, MonsterDefinition enemy,
+            int level, int seed, bool spendPoints = true, int? remainingHp = null, bool emptyMoves = false)
         {
-            bool trainer = node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss;
-            return MonsterGrowth.RewardExperience(enemyLevel, trainer, node.Trigger == NodeTrigger.Boss, playerLevel);
-        }
-
-        private static (int Wins, double Turns, int Enemy) Evaluate(MapDefinition map, MapNodeDefinition node,
-            MonsterDefinition starter, int level, MethodInfo choose, Dictionary<(string, int), (int, double, int)> cache)
-        {
-            if (cache.TryGetValue((node.Id, level), out var known)) return known;
-            int wins = 0, enemyLevel = 0; long turns = 0;
-            for (int seed = 1; seed <= SeedCount; seed++)
-            {
-                var opponents = Opponents(map, node, seed);
-                enemyLevel = opponents[0].Level;
-                var battle = Simulate(node, opponents, starter, level, seed, choose);
-                Assert.That(battle.IsOver, Is.True, starter.Id + "/" + node.Id + " seed " + seed + " stalled.");
-                if (battle.Victory) { wins++; turns += battle.TurnNumber; }
-            }
-            var value = (wins, wins == 0 ? 0 : turns / (double)wins, enemyLevel);
-            cache[(node.Id, level)] = value;
-            return value;
-        }
-
-        private static TrainerTeamMember[] Opponents(MapDefinition map, MapNodeDefinition node, int seed)
-        {
-            if (node.Trigger == NodeTrigger.Wild)
-            {
-                // Mirrors WorldSession.GetWildPreview.
-                var pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
-                var wild = pool[new Random(seed).Next(pool.Length)];
-                return new[] { new TrainerTeamMember { Monster = wild, Level = wild.ResolveEncounterLevel(node.Level) } };
-            }
-            Assert.That(node.TryGetTrainerTeam(out var opponents, out string error), Is.True, error);
-            return opponents;
-        }
-
-        private static BattleState Simulate(MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition monster,
-            int level, int seed, MethodInfo choose)
-        {
-            int points = MonsterGrowth.PointBudget(level, Math.Max(1, monster.EvolutionFront?.Length ?? 1));
+            int points = spendPoints ? MonsterGrowth.PointBudget(level) : 0;
             int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
-            var stats = MonsterStats.For(monster, level, new StatAllocation { Offence = offence, Defence = defence,
+            var stats = MonsterStats.For(player, level, new StatAllocation { Offence = offence, Defence = defence,
                 Critical = critical, Hp = points - offence - defence - critical });
-            var skills = SkillLearning.Generate(monster, level, stats, SkillLearning.Seed(seed, monster.Id)).Take(4).ToArray();
-            var first = opponents[0];
-            bool trainer = node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss;
-            var battle = new BattleState(monster, first.Monster, trainer, seed, level, first.Level, stats.MaxHp, stats, skills,
-                null, SkillLearning.Seed(seed, first.Monster.Id),
-                GameBalance.Current.EnemyStats(first.Monster, first.Level, node.Strategy, node.DifficultyTier),
+            int enemyLevel = enemy.ResolveEncounterLevel(node.Level);
+            var learned = SkillLearning.Generate(player, level, stats, SkillLearning.Seed(seed, player.Id)).Take(4).ToArray();
+            return new BattleState(player, enemy, node.Trigger == NodeTrigger.Boss, seed, level, enemyLevel,
+                remainingHp, stats, learned, emptyMoves ? learned.ToDictionary(s => s.Id, s => 0) : null,
+                SkillLearning.Seed(seed, enemy.Id), GameBalance.Current.EnemyStats(map, node, enemy, enemyLevel),
                 node.Strategy, node.DifficultyTier, node.CaptureResistance, node.Legendary);
-            battle.ConfigurePlayerParty(new List<BattlePartyMember> { new BattlePartyMember(monster, level, stats.MaxHp, stats, skills) });
-            if (trainer)
-            {
-                var enemies = new List<BattleEnemyMember>();
-                for (int i = 0; i < opponents.Length; i++)
-                {
-                    var member = opponents[i];
-                    int skillSeed = i == 0 ? battle.EnemySkillSeed : SkillLearning.Seed(seed, member.Monster.Id + "/trainer/" + i);
-                    enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
-                        GameBalance.Current.EnemyStats(member.Monster, member.Level, node.Strategy, node.DifficultyTier),
-                        skillSeed, node.Strategy, battle.DifficultyTier));
-                }
-                battle.ConfigureTrainerTeam(enemies);
-            }
-            while (!battle.IsOver && battle.TurnNumber < TurnLimit)
-            {
-                int choice = (int)choose.Invoke(null, new object[] { battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive });
-                if (choice < 0) battle.Attack(false);
-                else Assert.That(battle.TryUseSkill(choice), Is.True, "The existing tactical policy must choose a legal skill.");
-            }
-            return battle;
         }
 
-        private static MethodInfo ChooseMove()
-        {
-            var audit = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit");
-            var choose = audit?.GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
-            Assert.That(choose, Is.Not.Null, "Use the project's existing legal tactical-move policy.");
-            return choose;
-        }
+        private static string Distribution(IEnumerable<int> values) =>
+            string.Join(", ", values.GroupBy(n => n).OrderBy(group => group.Key).Select(g => g.Key + " turns Ã— " + g.Count()));
+
     }
 }

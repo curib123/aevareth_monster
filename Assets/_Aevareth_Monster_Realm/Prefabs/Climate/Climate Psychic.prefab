@@ -29165,16 +29165,19 @@ MonoBehaviour:
   _variants:
   - Name: Violet Motes
     Weight: 4
+    Pulses: 0
     Systems:
     - {fileID: 1053002567244323754}
     - {fileID: 867940072199244943}
   - Name: Energy Ripples
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 2097317985604527235}
     - {fileID: 6454209667294351699}
   - Name: Ethereal Wisps
     Weight: 3
+    Pulses: 1
     Systems:
     - {fileID: 8473087365103474001}
     - {fileID: 6385039484479241809}

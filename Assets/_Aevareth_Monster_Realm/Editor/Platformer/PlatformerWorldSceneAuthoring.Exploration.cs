@@ -127,8 +127,9 @@ namespace Aevareth.Editor
                     var node = new MapNodeDefinition { Id = "roaming-wild-" + (n + 1), Title = commons[n % commons.Length].DisplayName + " Habitat",
                         Trigger = NodeTrigger.Wild, AllowReplay = true, PrerequisiteNodeIds = new[] { milestone },
                         NeighborNodeIds = new[] { milestone }, WildPool = new[] { commons[n % commons.Length] },
-                        Level = n == 0 ? Mathf.Clamp(index * 3 + 2, 2, 32) : gate.Level,
+                        Level = n == 0 ? Math.Max(2, GameBalance.Current.CampaignMinimum(index)) : gate.Level,
                         RewardCoins = 12 + index * 3, CaptureResistance = 1f };
+                    PlatformerCoursePacing.SetFirstClearGate(FallingStarStory.Find(map.Id), node);
                     AddExplorationNode(map, node);
                     float preferred = n < ExistingOptionalWildlifeCount ?
                         (n == 0 ? 3.5f : n == 3 ? Mathf.Lerp(west + 18f, -12f, .5f) : Mathf.Lerp(18f, east - 20f, .2f + n * .23f)) :
@@ -259,7 +260,7 @@ namespace Aevareth.Editor
         private static void ValidateAdditionalWildlifeNode(MapNodeDefinition node, MapDefinition map, int index, MonsterDefinition native)
         {
             var gate = map.Nodes.Single(item => item.Id == "wild-ruins");
-            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.Legendary || !node.AllowReplay ||
+            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.Legendary ||
                 node.WildPool == null || node.WildPool.Length != 1 || node.WildPool[0] != native || node.Level != gate.Level ||
                 node.PrerequisiteNodeIds == null || !node.PrerequisiteNodeIds.SequenceEqual(new[] { gate.Id }) ||
                 node.NeighborNodeIds == null || !node.NeighborNodeIds.SequenceEqual(new[] { gate.Id }) ||

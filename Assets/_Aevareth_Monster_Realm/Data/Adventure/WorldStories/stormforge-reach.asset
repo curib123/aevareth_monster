@@ -24,6 +24,7 @@ MonoBehaviour:
     - stormforge-reach-star-2
     - stormforge-reach-star-3
     - stormforge-reach-star-4
+    - stormforge-reach-inquiry-tram-current
     - stormforge-reach-star-5
     - stormforge-reach-star-6
     - stormforge-reach-star-7
@@ -2644,7 +2645,7 @@ MonoBehaviour:
       - adventure-choice-stormforge-reach-star-1-continue
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 280
+    RewardExperience: 17560
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2670,7 +2671,7 @@ MonoBehaviour:
       - adventure-choice-stormforge-reach-star-2-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 320
+    RewardExperience: 23706
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2719,7 +2720,7 @@ MonoBehaviour:
       - adventure-choice-stormforge-reach-star-4-continue
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 300
+    RewardExperience: 20194
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -2737,7 +2738,7 @@ MonoBehaviour:
     Objective: Find the fragment by the dynamo
     Kind: 0
     RequiredFlags:
-    - adventure-complete-stormforge-reach-star-4
+    - adventure-complete-stormforge-reach-inquiry-tram-current
     Choices:
     - Id: continue
       Caption: Continue
@@ -2747,7 +2748,7 @@ MonoBehaviour:
       - adventure-choice-stormforge-reach-star-5-continue
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 340
+    RewardExperience: 26340
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2781,8 +2782,8 @@ MonoBehaviour:
     Title: Iona's Bright Thanks
     Speaker: Iona, Circuit Keeper
     Prompt: Look at Coppergate! Every light is on! The trams are running again! It's
-      the brightest night ever. Thank you, {player}! Eira in Frostveil Expanse says
-      a traveler is stuck in the ice. Hurry!
+      the brightest night ever. Thank you, {player}! That blinking light is a call
+      from Eira in Frostveil Expanse. Someone is trapped in the ice!
     QuestId: stormforge-reach-star
     Objective: Return to Iona at the relay
     Kind: 5
@@ -2801,11 +2802,134 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards:
     - ItemId: prism-electric
-      Count: 2
+      Count: 3
     - ItemId: empower-elixir
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: stormforge-reach-local-station-lamp-offer
+    MapId: stormforge-reach
+    NodeId: adv-power-theft-evidence
+    Title: Mend the platform lamp
+    Speaker: Station Attendant
+    Prompt: The waiting platform stays dark even when the rails hum. Can you seat
+      its loose lamp?
+    QuestId: stormforge-reach-local-station-lamp
+    Objective: Speak to Station Attendant
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Mend the platform lamp.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-local-station-lamp
+    MapId: stormforge-reach
+    NodeId: adv-power-theft-mechanism
+    Title: Mend the platform lamp
+    Speaker: Station Attendant
+    Prompt: Mend the platform lamp?
+    QuestId: stormforge-reach-local-station-lamp
+    Objective: Mend the platform lamp
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-stormforge-reach-local-station-lamp
+    Choices:
+    - Id: restore
+      Caption: Mend the platform lamp
+      Response: People can see the platform edge. Here come the first passengers.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 37
+    RewardExperience: 160
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-local-loading-arm-offer
+    MapId: stormforge-reach
+    NodeId: adv-automaton-name-evidence
+    Title: Free the jammed loading arm
+    Speaker: Rail Mechanic
+    Prompt: That crate has jammed the crane's elbow. Can you release the catch?
+    QuestId: stormforge-reach-local-loading-arm
+    Objective: Speak to Rail Mechanic
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Free the jammed loading arm.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-local-loading-arm
+    MapId: stormforge-reach
+    NodeId: adv-automaton-name-mechanism
+    Title: Free the jammed loading arm
+    Speaker: Rail Mechanic
+    Prompt: Free the jammed loading arm?
+    QuestId: stormforge-reach-local-loading-arm
+    Objective: Free the jammed loading arm
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-stormforge-reach-local-loading-arm
+    Choices:
+    - Id: restore
+      Caption: Free the jammed loading arm
+      Response: The arm lifts. There's room to walk on the loading landing again.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 37
+    RewardExperience: 160
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: stormforge-reach-inquiry-tram-current
+    MapId: stormforge-reach
+    NodeId: adv-power-theft-resolution
+    Title: Route current to the tram
+    Speaker: Tessa, Tram Neighbor
+    Prompt: The yard rail hums. The tram rail is dark. Where should I send the relay
+      current?
+    QuestId: stormforge-reach-inquiry-tram-current
+    Objective: Route current to the tram
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-stormforge-reach-star-4
+    Choices:
+    - Id: inspect
+      Caption: Power the yard rail
+      Response: The yard is already lit. Watch the dark carriage.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: restore
+      Caption: Power the tram rail
+      Response: The first carriage lights up. The far rail goes dark by the dynamo.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: stormforge-reach-promise
@@ -2856,6 +2980,8 @@ MonoBehaviour:
     - stormforge-reach-main-4
     - stormforge-reach-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-power-theft
     MapId: stormforge-reach
@@ -2867,6 +2993,8 @@ MonoBehaviour:
     - stormforge-reach-power-theft-mechanism
     - stormforge-reach-power-theft-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-automaton-name
     MapId: stormforge-reach
@@ -2879,6 +3007,8 @@ MonoBehaviour:
     - stormforge-reach-automaton-name-mechanism
     - stormforge-reach-automaton-name-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-storm-observatory
     MapId: stormforge-reach
@@ -2890,6 +3020,8 @@ MonoBehaviour:
     - stormforge-reach-storm-observatory-mechanism
     - stormforge-reach-storm-observatory-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-underforge
     MapId: stormforge-reach
@@ -2901,6 +3033,8 @@ MonoBehaviour:
     - stormforge-reach-underforge-mechanism
     - stormforge-reach-underforge-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-legendary-investigation
     MapId: stormforge-reach
@@ -2912,6 +3046,8 @@ MonoBehaviour:
     - stormforge-reach-legendary-invitation
     - stormforge-reach-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: stormforge-reach-act-commons-return
     MapId: stormforge-reach
@@ -2936,6 +3072,8 @@ MonoBehaviour:
     - stormforge-reach-act-commons-return-extension-4
     - stormforge-reach-act-commons-return-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-act-tram-priority
     MapId: stormforge-reach
@@ -2960,6 +3098,8 @@ MonoBehaviour:
     - stormforge-reach-act-tram-priority-extension-4
     - stormforge-reach-act-tram-priority-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-act-machine-testimony
     MapId: stormforge-reach
@@ -2984,6 +3124,8 @@ MonoBehaviour:
     - stormforge-reach-act-machine-testimony-extension-4
     - stormforge-reach-act-machine-testimony-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: stormforge-reach-star
     MapId: stormforge-reach
@@ -2999,6 +3141,40 @@ MonoBehaviour:
     - stormforge-reach-star-6
     - stormforge-reach-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: stormforge-reach-local-station-lamp
+    MapId: stormforge-reach
+    Title: Mend the platform lamp
+    Summary: The waiting platform stays dark even when the rails hum. Can you seat
+      its loose lamp?
+    ActivityIds:
+    - stormforge-reach-local-station-lamp
+    Optional: 1
+    OfferActivityId: stormforge-reach-local-station-lamp-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: stormforge-reach-local-loading-arm
+    MapId: stormforge-reach
+    Title: Free the jammed loading arm
+    Summary: That crate has jammed the crane's elbow. Can you release the catch?
+    ActivityIds:
+    - stormforge-reach-local-loading-arm
+    Optional: 1
+    OfferActivityId: stormforge-reach-local-loading-arm-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: stormforge-reach-inquiry-tram-current
+    MapId: stormforge-reach
+    Title: Route current to the tram
+    Summary: The yard rail hums. The tram rail is dark. Where should I send the relay
+      current?
+    ActivityIds:
+    - stormforge-reach-inquiry-tram-current
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: stormforge-reach-champion

@@ -1,0 +1,312 @@
+{
+  "generator": "tools/audio/elemental-discoveries.py",
+  "provenance": "Original deterministic procedural Foley and synthesis; no recordings, third-party samples or complete skill scores reused.",
+  "format": "22050 Hz, mono, PCM signed 16-bit; Unity importer preserves gain and compresses short cues",
+  "timing": {
+    "idle": "sparse .42 s material tremble, runtime gain .3",
+    "reaction": "shake begins at tap; eye swell .38-.815 s",
+    "reveal": "separate .48 s cue starts at authored .83 s reveal beat"
+  },
+  "assets": [
+    {
+      "file": "verdant-reach-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -4.07,
+      "active_rms_dbfs": -19.0,
+      "sha256": "efc338c13ea94bdc2dd77e46c8a98820f2fdf81a5c4e8e9c2a0842482aaaed63",
+      "world": "verdant-reach",
+      "phase": "idle",
+      "source": "leaf rustle and soft wooden branch"
+    },
+    {
+      "file": "verdant-reach-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -5.9,
+      "active_rms_dbfs": -17.5,
+      "sha256": "b08522031dd30057fceea8dbc168c6231f215e4d25d6a89ba1c8ed958532d011",
+      "world": "verdant-reach",
+      "phase": "reaction",
+      "source": "leaf rustle and soft wooden branch"
+    },
+    {
+      "file": "verdant-reach-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -6.19,
+      "active_rms_dbfs": -17.5,
+      "sha256": "40c4c6e5859a5d02d441d00c0f6f630d9e0dae79ca3d9d16ff1a8a89215da9aa",
+      "world": "verdant-reach",
+      "phase": "reveal",
+      "source": "leaf rustle and soft wooden branch"
+    },
+    {
+      "file": "tideglass-coast-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -9.49,
+      "active_rms_dbfs": -19.0,
+      "sha256": "e4f14c749ffa6d5c637cdc13677545ccbe82703446b07bb4ddb134aeb23f7f7b",
+      "world": "tideglass-coast",
+      "phase": "idle",
+      "source": "shell clack, bubbles and water"
+    },
+    {
+      "file": "tideglass-coast-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -6.59,
+      "active_rms_dbfs": -17.5,
+      "sha256": "ab82a49e2e12bbbb4edec9995351f609c4f9090ba71c7ea72a13bc161fe955a7",
+      "world": "tideglass-coast",
+      "phase": "reaction",
+      "source": "shell clack, bubbles and water"
+    },
+    {
+      "file": "tideglass-coast-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -6.0,
+      "active_rms_dbfs": -17.5,
+      "sha256": "60dfcbd4da5a301622a5e1ae9765df5fb608de74bbd245d1d54b1a080217747e",
+      "world": "tideglass-coast",
+      "phase": "reveal",
+      "source": "shell clack, bubbles and water"
+    },
+    {
+      "file": "emberfall-peaks-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -4.0,
+      "active_rms_dbfs": -19.0,
+      "sha256": "c6bc6fd5cf13f0c25f873ab98184533b3c8c6f750f0698f2bb370c6e5d032439",
+      "world": "emberfall-peaks",
+      "phase": "idle",
+      "source": "volcanic rubble and soft embers"
+    },
+    {
+      "file": "emberfall-peaks-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -3.2,
+      "active_rms_dbfs": -17.87,
+      "sha256": "96e12df9a613a6294d58b5b097c845ff1e6645426a160bab4c1b74ff725b5c24",
+      "world": "emberfall-peaks",
+      "phase": "reaction",
+      "source": "volcanic rubble and soft embers"
+    },
+    {
+      "file": "emberfall-peaks-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -7.14,
+      "active_rms_dbfs": -17.5,
+      "sha256": "24680ef531ecf89656f20bd9fcbb7ffbbac02783e2494d32abadec449ab3e319",
+      "world": "emberfall-peaks",
+      "phase": "reveal",
+      "source": "volcanic rubble and soft embers"
+    },
+    {
+      "file": "zephyr-heights-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -5.84,
+      "active_rms_dbfs": -19.0,
+      "sha256": "6703f9b02d30c9bd275895aa1f45e7747095b46bc858798f2217a1b5e64449e8",
+      "world": "zephyr-heights",
+      "phase": "idle",
+      "source": "fluttering air and airy pressure"
+    },
+    {
+      "file": "zephyr-heights-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -4.7,
+      "active_rms_dbfs": -17.5,
+      "sha256": "5daa568098f95c77d6325773c4b084d5077ceec214a7e999686a0ea59af37404",
+      "world": "zephyr-heights",
+      "phase": "reaction",
+      "source": "fluttering air and airy pressure"
+    },
+    {
+      "file": "zephyr-heights-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -8.24,
+      "active_rms_dbfs": -17.5,
+      "sha256": "956e32af942856ed5e0c0272f95d9eb0625d0f7c93eaf2ad30114ab21696ccf9",
+      "world": "zephyr-heights",
+      "phase": "reveal",
+      "source": "fluttering air and airy pressure"
+    },
+    {
+      "file": "stormforge-reach-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -8.09,
+      "active_rms_dbfs": -19.0,
+      "sha256": "a64f37d6d18ba9c1ae1ec8c378fba50e2bbdadbf7adb63f43f351f7bcf807a76",
+      "world": "stormforge-reach",
+      "phase": "idle",
+      "source": "electrical crackle and crystal hum"
+    },
+    {
+      "file": "stormforge-reach-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -3.53,
+      "active_rms_dbfs": -17.5,
+      "sha256": "2ee60a8869891fc064dde43a509c096a9d9770b650af10ab6cc7ef63974f5f16",
+      "world": "stormforge-reach",
+      "phase": "reaction",
+      "source": "electrical crackle and crystal hum"
+    },
+    {
+      "file": "stormforge-reach-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -6.27,
+      "active_rms_dbfs": -17.5,
+      "sha256": "0ec42a073d3668c65dec09c6f1dbac146964754d458ec0b47efe8fc83be26401",
+      "world": "stormforge-reach",
+      "phase": "reveal",
+      "source": "electrical crackle and crystal hum"
+    },
+    {
+      "file": "frostveil-expanse-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -9.59,
+      "active_rms_dbfs": -19.0,
+      "sha256": "75715182c7ee37f58909c5323f8417f8b32a2342a197558bd9b501b5c0151476",
+      "world": "frostveil-expanse",
+      "phase": "idle",
+      "source": "frosted crystal and brittle tinkles"
+    },
+    {
+      "file": "frostveil-expanse-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -5.78,
+      "active_rms_dbfs": -17.5,
+      "sha256": "61a4a78666ea979d03227c60499811374dc26652c7c31ddf15c905483d84d01b",
+      "world": "frostveil-expanse",
+      "phase": "reaction",
+      "source": "frosted crystal and brittle tinkles"
+    },
+    {
+      "file": "frostveil-expanse-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -8.14,
+      "active_rms_dbfs": -17.5,
+      "sha256": "963e015376246d7dd737649b610d541c8675685bb2f4b1bc2493dde389b6854f",
+      "world": "frostveil-expanse",
+      "phase": "reveal",
+      "source": "frosted crystal and brittle tinkles"
+    },
+    {
+      "file": "dawnspire-sanctuary-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -9.88,
+      "active_rms_dbfs": -19.0,
+      "sha256": "d7e04ea8f9d692e5ac4cacf539b288197f13d56474ef07d01ecf3c8bffdade5b",
+      "world": "dawnspire-sanctuary",
+      "phase": "idle",
+      "source": "warm shrine chime and radiant overtones"
+    },
+    {
+      "file": "dawnspire-sanctuary-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -6.26,
+      "active_rms_dbfs": -17.5,
+      "sha256": "7dc765a14f4d1ea473d022b4c6087a01111925bae2b7cb2fc700830513aeb3e2",
+      "world": "dawnspire-sanctuary",
+      "phase": "reaction",
+      "source": "warm shrine chime and radiant overtones"
+    },
+    {
+      "file": "dawnspire-sanctuary-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -8.02,
+      "active_rms_dbfs": -17.5,
+      "sha256": "885c3cfc2fcddc501f92cbd98bce106187e15ce395652d27406842021b6f7385",
+      "world": "dawnspire-sanctuary",
+      "phase": "reveal",
+      "source": "warm shrine chime and radiant overtones"
+    },
+    {
+      "file": "umbral-hollow-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -9.96,
+      "active_rms_dbfs": -19.0,
+      "sha256": "2b164ab4037911e1b6bd448ca4a394511db251bdfe262b25f5294a4b2b538323",
+      "world": "umbral-hollow",
+      "phase": "idle",
+      "source": "breathy shadow and low resonances"
+    },
+    {
+      "file": "umbral-hollow-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -6.34,
+      "active_rms_dbfs": -17.5,
+      "sha256": "9783dc551d53ea40fec9ba0e42708d3c39ae4be5e7440ce6a99632ec3df3b525",
+      "world": "umbral-hollow",
+      "phase": "reaction",
+      "source": "breathy shadow and low resonances"
+    },
+    {
+      "file": "umbral-hollow-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -8.71,
+      "active_rms_dbfs": -17.5,
+      "sha256": "51f3574e7e8f17c8d5cf9b7179eaa44b168d9569f5c0366c32d88f404318c7ce",
+      "world": "umbral-hollow",
+      "phase": "reveal",
+      "source": "breathy shadow and low resonances"
+    },
+    {
+      "file": "venomfen-marsh-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -10.67,
+      "active_rms_dbfs": -19.0,
+      "sha256": "c980c939c6227a6ba85ae0650854aea43e9a23c3aaa63887897edf666c69566a",
+      "world": "venomfen-marsh",
+      "phase": "idle",
+      "source": "mushroom pops and soft spore fizz"
+    },
+    {
+      "file": "venomfen-marsh-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -5.14,
+      "active_rms_dbfs": -17.5,
+      "sha256": "d6bf1d8c918f17f8f749f43957fc7a173ef007d25ac820b6e9dccb00dd3190f7",
+      "world": "venomfen-marsh",
+      "phase": "reaction",
+      "source": "mushroom pops and soft spore fizz"
+    },
+    {
+      "file": "venomfen-marsh-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -8.84,
+      "active_rms_dbfs": -17.5,
+      "sha256": "432f1b0e54538dad53919a4ffd6e74b8c4e47431424995d146b8ebfc9acc0226",
+      "world": "venomfen-marsh",
+      "phase": "reveal",
+      "source": "mushroom pops and soft spore fizz"
+    },
+    {
+      "file": "astral-reverie-idle.wav",
+      "seconds": 0.42,
+      "peak_dbfs": -12.05,
+      "active_rms_dbfs": -19.0,
+      "sha256": "3237d3904b21fe71f55597948140a6134ce930640591073f5253dbac7934fba5",
+      "world": "astral-reverie",
+      "phase": "idle",
+      "source": "floating rune and harmonic resonance"
+    },
+    {
+      "file": "astral-reverie-reaction.wav",
+      "seconds": 0.82,
+      "peak_dbfs": -7.7,
+      "active_rms_dbfs": -17.5,
+      "sha256": "a99f84b275d79d94001ea4fe2f783b8b549b245bf60f56f07a639dd809edf34e",
+      "world": "astral-reverie",
+      "phase": "reaction",
+      "source": "floating rune and harmonic resonance"
+    },
+    {
+      "file": "astral-reverie-reveal.wav",
+      "seconds": 0.48,
+      "peak_dbfs": -9.55,
+      "active_rms_dbfs": -17.5,
+      "sha256": "6339083dbf510af189ebc22ddb7743b31f9c72a7cffd88f7ad97fa3f4b0d3661",
+      "world": "astral-reverie",
+      "phase": "reveal",
+      "source": "floating rune and harmonic resonance"
+    }
+  ]
+}

@@ -76,7 +76,7 @@ namespace Aevareth.Editor
             Debug.Log("ELEMENTAL_ART_REIMPORTED: nine successor worlds; Verdant preserved.");
         }
 
-        private static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0, int secondRowEnd = 0)
+        internal static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0, int secondRowEnd = 0)
         {
             if (!File.Exists(path)) throw new InvalidOperationException("Generate the selected world's original artwork first: " + path);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);

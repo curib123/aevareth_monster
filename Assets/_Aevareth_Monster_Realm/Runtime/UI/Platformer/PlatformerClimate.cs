@@ -15,6 +15,8 @@ namespace Aevareth.UI
             public string Name;
             [Min(0f), Tooltip("Relative chance of being chosen next; gentle climates carry the larger weights.")]
             public float Weight = 1f;
+            [Tooltip("This climate contains pulsing light. Suppress it when reduced flash is enabled.")]
+            public bool Pulses;
             public ParticleSystem[] Systems = Array.Empty<ParticleSystem>();
         }
 
@@ -28,6 +30,7 @@ namespace Aevareth.UI
         private float[] _weights;
         private int _current = -1, _incoming = -1;
         private float _hold, _blend, _blendLength = 1f;
+        private bool _reducedMotion, _reducedFlash;
 
         public string ActiveClimate => _current >= 0 ? _variants[_current].Name : null;
         public string IncomingClimate => _incoming >= 0 ? _variants[_incoming].Name : null;
@@ -73,16 +76,38 @@ namespace Aevareth.UI
         private void OnEnable()
         {
             if (_weights == null) Awake();
-            _current = -1;
-            Begin(Pick(_weights, -1, UnityEngine.Random.value));
+            AevarethUiPreferences.Changed += PreferencesChanged;
+            ApplyPreferences();
         }
 
         private void OnDisable()
+        {
+            AevarethUiPreferences.Changed -= PreferencesChanged;
+            ClearWeather();
+        }
+
+        private void ClearWeather()
         {
             for (int i = 0; i < _variants.Length; i++)
                 foreach (var system in _variants[i].Systems)
                     if (system != null) system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             _current = _incoming = -1;
+        }
+
+        private void PreferencesChanged()
+        {
+            if (_reducedMotion != AevarethUiPreferences.ReducedMotion || _reducedFlash != AevarethUiPreferences.ReducedFlash)
+                ApplyPreferences();
+        }
+
+        private void ApplyPreferences()
+        {
+            _reducedMotion = AevarethUiPreferences.ReducedMotion;
+            _reducedFlash = AevarethUiPreferences.ReducedFlash;
+            for (int i = 0; i < _variants.Length; i++)
+                _weights[i] = _reducedFlash && _variants[i].Pulses ? 0f : _variants[i].Weight;
+            ClearWeather();
+            if (!_reducedMotion) Begin(Pick(_weights, -1, UnityEngine.Random.value));
         }
 
         private void Update()

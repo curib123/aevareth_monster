@@ -42,12 +42,21 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Set AEVARETH_PREVIEW_OUTPUT to a folder outside Assets.");
             Directory.CreateDirectory(output);
             string only = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
+            string local = Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_LOCAL_JOB");
             var steps = (Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_STEPS") ?? "2,5,8").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
             var size = (Environment.GetEnvironmentVariable("AEVARETH_PREVIEW_SIZE") ?? "540x960").Split('x').Select(int.Parse).ToArray();
             bool warm = false;
             foreach (var world in FallingStarStory.Worlds)
             {
                 if (!string.IsNullOrEmpty(only) && world.Id != only) continue;
+                if (!string.IsNullOrEmpty(local))
+                {
+                    var job = LocalAdventure.Jobs(world.Index).SingleOrDefault(t => t.Id(world.Id) == local);
+                    if (job == null) continue;
+                    Shot(world, 2, output, size[0], size[1], job);
+                    for (int stage = 0; stage < 3; stage++) Shot(world, 2, output, size[0], size[1], job, stage);
+                    return;
+                }
                 // The first render of an Editor session draws before its textures have streamed in. Draw it once and discard it.
                 if (!warm)
                 {
@@ -56,13 +65,13 @@ namespace Aevareth.Editor
                 }
                 foreach (int step in steps) Shot(world, step, output, size[0], size[1]);
             }
+            if (!string.IsNullOrEmpty(local)) throw new InvalidOperationException("Unknown selected local job " + local);
         }
 
-        private static int BeatNumber(string stepId) => int.Parse(stepId.Substring(stepId.LastIndexOf('-') + 1));
-
-        private static void Shot(StoryWorld world, int step, string output, int width, int height)
+        private static void Shot(StoryWorld world, int step, string output, int width, int height, LocalAdventure.Task job = null, int jobStage = 0)
         {
             var beat = world.Beats[Math.Min(step, FallingStarStory.BeatsPerWorld) - 1];
+            string location = job?.SiteNode ?? beat.NodeId;
             string scenePath = Root + "Scenes/Platformer/" + world.Name + ".unity";
             var scene = EditorSceneManager.OpenPreviewScene(scenePath);
             try
@@ -84,20 +93,23 @@ namespace Aevareth.Editor
                 canvas.planeDistance = 1f;
                 var parallax = course.GetComponentsInChildren<PlatformerParallax>(true);
                 foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("OnEnable", PrivateInstance).Invoke(layer, null);
-                var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(world.Id, beat.NodeId));
+                var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches(world.Id, location));
                 if (!point.RestoreCheckpoint()) throw new InvalidOperationException("Checkpoint could not restore: " + world.Id + "/" + beat.NodeId);
 
                 // The world as it looks while this step is active.
                 int done = step - 1;
+                var completed = world.Beats.Take(done).Select(b => b.Id).ToHashSet();
+                if (done >= 4)
+                    completed.UnionWith(LocalAdventure.Investigations(world.Index).Select(t => t.Id(world.Id)));
                 foreach (var prop in course.GetComponentsInChildren<PlatformerStoryProp>(true))
                 {
                     int stage = 0;
                     for (int i = 0; i < prop.Steps.Length; i++)
                     {
-                        if (BeatNumber(prop.Steps[i]) > done) break;
+                        if (!completed.Contains(prop.Steps[i])) break;
                         stage = i + 1;
                     }
-                    prop.PreviewStage(stage);
+                    prop.PreviewStage(job != null && prop.MarkerLocationId == location ? jobStage : stage);
                 }
                 var presentation = course.GetComponent<PlatformerStoryPresentation>();
                 Bounds target = default;
@@ -109,7 +121,7 @@ namespace Aevareth.Editor
                 for (int i = 0; i < actors.arraySize; i++)
                 {
                     var actor = actors.GetArrayElementAtIndex(i);
-                    if (actor.FindPropertyRelative("LocationId").stringValue != beat.NodeId) continue;
+                    if (actor.FindPropertyRelative("LocationId").stringValue != location || job != null) continue;
                     var visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
                     if (visual == null) continue;
                     visual.SetActive(true);
@@ -121,11 +133,12 @@ namespace Aevareth.Editor
                 }
                 var marker = course.GetComponentInChildren<PlatformerQuestMarker>(true);
                 // The same bounds the live game uses, so the question mark clears the character's title label.
-                if (marker != null && step <= FallingStarStory.BeatsPerWorld && presentation.TryGetVisibleBounds(world.Id, beat.NodeId, out var liveBounds))
+                if (job == null && marker != null && step <= FallingStarStory.BeatsPerWorld && presentation.TryGetVisibleBounds(world.Id, location, out var liveBounds))
                     marker.PreviewAt(liveBounds);
                 else if (marker != null && haveTarget && step <= FallingStarStory.BeatsPerWorld) marker.PreviewAt(target);
 
-                string imagePath = Path.Combine(output, world.Id + "-step" + step + ".png");
+                string name = job == null ? world.Id + "-step" + step : job.Id(world.Id) + "-stage" + jobStage;
+                string imagePath = Path.Combine(output, name + ".png");
                 StartupSceneBuilder.RenderPreview(canvas, camera, width, height, imagePath, () =>
                 {
                     follow.SnapToTarget();

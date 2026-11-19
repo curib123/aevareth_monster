@@ -4,7 +4,6 @@ using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEditor;
-using UnityEditor.Build;
 using UnityEngine;
 
 namespace Aevareth.Editor
@@ -21,19 +20,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a scoped batch Editor for the isolated skill test APK.");
             Export();
-            string identifier = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
-            string product = PlayerSettings.productName;
-            try
-            {
-                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.aevareth.monster.skilltest");
-                PlayerSettings.productName = "Aevareth Skill Test";
-                AndroidPlaytestBuild.Build();
-            }
-            finally
-            {
-                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, identifier);
-                PlayerSettings.productName = product;
-            }
+            AndroidPlaytestBuild.BuildIsolated("com.aevareth.monster.skilltest", "Aevareth Skill Test");
         }
 
         public static void Export()

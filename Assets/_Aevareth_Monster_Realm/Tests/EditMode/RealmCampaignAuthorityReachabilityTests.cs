@@ -35,9 +35,84 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test, Timeout(180000)]
+        public void EachMandatoryChapterPaysForItsFirstClearAndTheLastCelebrationFundsPostgame()
+        {
+            const string lead = "leafkit";
+            var starter = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var commerce = CommerceCatalog.Load();
+            var entered = new System.Collections.Generic.Dictionary<string, WorldProgress>();
+            var latest = new System.Collections.Generic.Dictionary<string, WorldProgress>();
+            var journey = GuidedCampaignWalk.Play("route-a", null, (session, map, node, phase) =>
+            {
+                if (phase == "start")
+                {
+                    if (map.Id == "verdant-reach")
+                        Assert.That(session.EnsureStarterLevel(lead, new[] { starter }), Is.True, session.LastError);
+                    entered.Add(map.Id, session.Progress);
+                }
+                // WorldSession publishes a new progress object for each successful save.
+                latest[map.Id] = session.Progress;
+            });
+
+            int lastCoins = 0, lastExperience = 0;
+            foreach (var world in FallingStarStory.Worlds)
+            {
+                var before = entered[world.Id];
+                var after = latest[world.Id];
+                int startXp = before.GetMonsterExperience(lead), endXp = after.GetMonsterExperience(lead);
+                int coins = after.Coins - before.Coins, gained = endXp - startXp;
+                var supplies = after.Inventory.Where(kv => kv.Value > before.GetItemCount(kv.Key))
+                    .ToDictionary(kv => kv.Key, kv => kv.Value - before.GetItemCount(kv.Key));
+                int retailCoins = 0;
+                foreach (var item in supplies)
+                {
+                    var offer = commerce.FindItem(item.Key);
+                    Assert.That(offer, Is.Not.Null, world.Id + " item " + item.Key);
+                    if (offer.PriceCurrency == Currency.Coins) retailCoins += item.Value * offer.Price;
+                }
+                var regionalPrism = commerce.PrismFor(journey.Maps.Single(map => map.Id == world.Id).Element);
+                int regionalSupply = 3 + world.Index / 3;
+                Assert.That(supplies[regionalPrism.Id], Is.EqualTo(regionalSupply), world.Id + " native capture supply");
+                int expectedValue = regionalSupply * regionalPrism.Price + commerce.FindItem(ItemIds.VitalDraught).Price +
+                    commerce.FindItem(ItemIds.EmpowerElixir).Price + commerce.FindItem(ItemIds.WeakeningFlask).Price;
+                Assert.That(retailCoins, Is.EqualTo(expectedValue), world.Id + " full supply basket");
+                int remaining = Math.Max(0, MonsterGrowth.ExperienceToNextLevel(endXp) - MonsterGrowth.ExperienceIntoLevel(endXp));
+                int events = journey.Stops.Count(s => s.Map == world.Id && s.Event);
+                TestContext.WriteLine($"{world.Id} first-clear events {events}, coins {coins}, crystals {after.Crystals - before.Crystals}, " +
+                    $"XP {gained} ({startXp} to {endXp}, levels {before.GetMonsterLevel(lead)} to {after.GetMonsterLevel(lead)}), " +
+                    $"XP still needed for the next level {remaining}, supplies {string.Join(", ", supplies.Select(kv => kv.Key + " x" + kv.Value))}, " +
+                    $"coin-priced supply replacement cost {retailCoins}, wallet buys {coins / regionalPrism.Price} additional native prisms");
+                Assert.That(coins, Is.GreaterThan(lastCoins), world.Id + " first-clear wallet");
+                Assert.That(gained, Is.GreaterThan(lastExperience), world.Id + " first-clear solo XP");
+                Assert.That(supplies.Count, Is.Positive, world.Id + " supplies");
+                lastCoins = coins;
+                lastExperience = gained;
+            }
+            Assert.That(journey.World.Progress.GetMonsterExperience(lead), Is.EqualTo(MonsterGrowth.MaxExperience));
+            var settled = journey.World.Progress;
+            var finale = FallingStarStory.Worlds.Last().Last;
+            Assert.That(journey.World.TryResolveAdventureActivity(journey.Catalog, finale.Id, FallingStarStory.ContinueChoice,
+                lead, journey.Monsters, Guid.NewGuid().ToString("N")), Is.True, journey.World.LastError);
+            Assert.That(journey.World.Progress, Is.SameAs(settled), "Revisiting a finished celebration must not publish another reward.");
+        }
+
+        [Test, Timeout(180000)]
         public void TheJourneyVisitsEveryStepOfEveryWorldOnceAndInOrder()
         {
             var journey = GuidedCampaignWalk.Play("route-a", null);
+            foreach (var chapter in journey.Catalog.Chapters)
+                foreach (string id in chapter.MainActivityIds)
+                {
+                    var activity = journey.Catalog.FindActivity(id);
+                    var map = journey.Maps.Single(m => m.Id == chapter.MapId);
+                    var node = map.Nodes.Single(n => n.Id == activity.NodeId);
+                    if (activity.RewardCoins > 0)
+                        Assert.That(node.RewardCoins, Is.Zero, id + " already pays coins through its activity.");
+                    int expectedCoins = activity.RewardCoins > 0 ? activity.RewardCoins : node.RewardCoins;
+                    var stop = journey.Stops.Single(s => s.Event && s.Activity == id);
+                    Assert.That(stop.CoinsEarned, Is.EqualTo(expectedCoins), id + " first-clear wallet delta");
+                }
             var events = journey.Stops.Where(s => s.Event && s.Activity != null && s.Activity.Contains("-star-")).ToList();
             var expected = FallingStarStory.Worlds.SelectMany(world => world.Beats.Select(beat => beat.Id)).ToList();
             Assert.That(events.Select(s => s.Activity), Is.EqualTo(expected),

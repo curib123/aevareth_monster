@@ -24,6 +24,7 @@ MonoBehaviour:
     - dawnspire-sanctuary-star-2
     - dawnspire-sanctuary-star-3
     - dawnspire-sanctuary-star-4
+    - dawnspire-sanctuary-inquiry-reflector
     - dawnspire-sanctuary-star-5
     - dawnspire-sanctuary-star-6
     - dawnspire-sanctuary-star-7
@@ -1806,14 +1807,14 @@ MonoBehaviour:
   - Id: dawnspire-sanctuary-act-founders-gate-trial-a-camp
     MapId: dawnspire-sanctuary
     NodeId: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
-    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Title: Sun Terrace Rest
     Speaker: A Lantern Road Tender
-    Prompt: A cozy camp. Rest here and your team will be fully healed.
+    Prompt: The canopy casts a cool shadow. Rest your team before you climb to the
+      mirror terraces.
     QuestId: 
     Objective: 
     Kind: 4
-    RequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    RequiredFlags: []
     Choices:
     - Id: rest
       Caption: Rest and restore the whole collection
@@ -3001,7 +3002,7 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-1-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 360
+    RewardExperience: 25538
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3027,7 +3028,7 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-2-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 400
+    RewardExperience: 34476
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3077,7 +3078,7 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-4-continue
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 380
+    RewardExperience: 29368
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -3095,7 +3096,7 @@ MonoBehaviour:
     Objective: Find the fragment by the council hall
     Kind: 0
     RequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-4
+    - adventure-complete-dawnspire-sanctuary-inquiry-reflector
     Choices:
     - Id: continue
       Caption: Continue
@@ -3105,7 +3106,7 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-5-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 420
+    RewardExperience: 38306
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -3139,8 +3140,8 @@ MonoBehaviour:
     Title: Avel's Golden Thanks
     Speaker: Avel, Garden Keeper
     Prompt: The sanctuary shines again! The sun tower is golden! Travelers can walk
-      safely again. Thank you, {player}! Nyra in Umbral Hollow says the lights are
-      lost! Please help!
+      safely again. Thank you, {player}! Take one of our lamps to Nyra in Umbral
+      Hollow. The paths there have lost their light.
     QuestId: dawnspire-sanctuary-star
     Objective: Return to Avel in the garden
     Kind: 5
@@ -3159,11 +3160,182 @@ MonoBehaviour:
     RewardCrystals: 0
     Rewards:
     - ItemId: prism-light
-      Count: 2
+      Count: 4
     - ItemId: empower-elixir
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: dawnspire-sanctuary-local-garden-rill-offer
+    MapId: dawnspire-sanctuary
+    NodeId: adv-aqueduct-garden-evidence
+    Title: Open the garden rill
+    Speaker: Terrace Gardener
+    Prompt: Sand is choking the rill. Could you clear its little sluice?
+    QuestId: dawnspire-sanctuary-local-garden-rill
+    Objective: Speak to Terrace Gardener
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Open the garden rill.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-local-garden-rill
+    MapId: dawnspire-sanctuary
+    NodeId: adv-aqueduct-garden-mechanism
+    Title: Open the garden rill
+    Speaker: Terrace Gardener
+    Prompt: Open the garden rill?
+    QuestId: dawnspire-sanctuary-local-garden-rill
+    Objective: Open the garden rill
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-dawnspire-sanctuary-local-garden-rill
+    Choices:
+    - Id: restore
+      Caption: Open the garden rill
+      Response: Water reaches the beds. Those closed leaves are already unfolding.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 43
+    RewardExperience: 190
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-local-gate-latch-offer
+    MapId: dawnspire-sanctuary
+    NodeId: adv-travelers-petition-evidence
+    Title: Repair the visitors' gate
+    Speaker: Gate Tender
+    Prompt: Our welcome gate sticks halfway. Can you lift the brass latch into its
+      socket?
+    QuestId: dawnspire-sanctuary-local-gate-latch
+    Objective: Speak to Gate Tender
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Repair the visitors' gate.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-local-gate-latch
+    MapId: dawnspire-sanctuary
+    NodeId: adv-travelers-petition-mechanism
+    Title: Repair the visitors' gate
+    Speaker: Gate Tender
+    Prompt: Repair the visitors' gate?
+    QuestId: dawnspire-sanctuary-local-gate-latch
+    Objective: Repair the visitors' gate
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-dawnspire-sanctuary-local-gate-latch
+    Choices:
+    - Id: restore
+      Caption: Repair the visitors' gate
+      Response: It swings freely. The waiting travelers can come inside.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 43
+    RewardExperience: 190
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-local-sundial-offer
+    MapId: dawnspire-sanctuary
+    NodeId: adv-shadow-archive-evidence
+    Title: Polish the shaded sundial
+    Speaker: Sun Reader
+    Prompt: The dial casts a crooked shadow. Could you wipe the dusty rim?
+    QuestId: dawnspire-sanctuary-local-sundial
+    Objective: Speak to Sun Reader
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Polish the shaded sundial.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-local-sundial
+    MapId: dawnspire-sanctuary
+    NodeId: adv-shadow-archive-mechanism
+    Title: Polish the shaded sundial
+    Speaker: Sun Reader
+    Prompt: Polish the shaded sundial?
+    QuestId: dawnspire-sanctuary-local-sundial
+    Objective: Polish the shaded sundial
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-dawnspire-sanctuary-local-sundial
+    Choices:
+    - Id: restore
+      Caption: Polish the shaded sundial
+      Response: Look where the straight shadow falls. There's a reading alcove in
+        the wall!
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 43
+    RewardExperience: 190
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: dawnspire-sanctuary-inquiry-reflector
+    MapId: dawnspire-sanctuary
+    NodeId: adv-aqueduct-garden-resolution
+    Title: Turn the second garden reflector
+    Speaker: Oriel, Garden Neighbor
+    Prompt: The tower beam crosses the east mirror. A shadow cuts through it toward
+      the council hall. Where should the return beam go?
+    QuestId: dawnspire-sanctuary-inquiry-reflector
+    Objective: Turn the second garden reflector
+    Kind: 1
+    RequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-4
+    Choices:
+    - Id: inspect
+      Caption: Aim back at the tower
+      Response: The tower already supplies the light. Follow the shadow.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 0
+    - Id: restore
+      Caption: Aim at the council hall
+      Response: Both lights cross the council hall. One black crystal still leaves
+        a shadow.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: dawnspire-sanctuary-promise
@@ -3220,6 +3392,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-main-4
     - dawnspire-sanctuary-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-travelers-petition
     MapId: dawnspire-sanctuary
@@ -3231,6 +3405,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-travelers-petition-mechanism
     - dawnspire-sanctuary-travelers-petition-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-mural-forgery
     MapId: dawnspire-sanctuary
@@ -3242,6 +3418,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-mural-forgery-mechanism
     - dawnspire-sanctuary-mural-forgery-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-aqueduct-garden
     MapId: dawnspire-sanctuary
@@ -3253,6 +3431,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-aqueduct-garden-mechanism
     - dawnspire-sanctuary-aqueduct-garden-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-shadow-archive
     MapId: dawnspire-sanctuary
@@ -3264,6 +3444,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-shadow-archive-mechanism
     - dawnspire-sanctuary-shadow-archive-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-hearing-keeper
     MapId: dawnspire-sanctuary
@@ -3275,6 +3457,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-hearing-keeper-mechanism
     - dawnspire-sanctuary-hearing-keeper-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-legendary-investigation
     MapId: dawnspire-sanctuary
@@ -3286,6 +3470,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-legendary-invitation
     - dawnspire-sanctuary-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: dawnspire-sanctuary-act-founders-gate
     MapId: dawnspire-sanctuary
@@ -3312,6 +3498,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-founders-gate-extension-6
     - dawnspire-sanctuary-act-founders-gate-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-act-public-water
     MapId: dawnspire-sanctuary
@@ -3338,6 +3526,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-public-water-extension-6
     - dawnspire-sanctuary-act-public-water-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-act-open-council
     MapId: dawnspire-sanctuary
@@ -3364,6 +3554,8 @@ MonoBehaviour:
     - dawnspire-sanctuary-act-open-council-extension-6
     - dawnspire-sanctuary-act-open-council-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: dawnspire-sanctuary-star
     MapId: dawnspire-sanctuary
@@ -3379,6 +3571,50 @@ MonoBehaviour:
     - dawnspire-sanctuary-star-6
     - dawnspire-sanctuary-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: dawnspire-sanctuary-local-garden-rill
+    MapId: dawnspire-sanctuary
+    Title: Open the garden rill
+    Summary: Sand is choking the rill. Could you clear its little sluice?
+    ActivityIds:
+    - dawnspire-sanctuary-local-garden-rill
+    Optional: 1
+    OfferActivityId: dawnspire-sanctuary-local-garden-rill-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: dawnspire-sanctuary-local-gate-latch
+    MapId: dawnspire-sanctuary
+    Title: Repair the visitors' gate
+    Summary: Our welcome gate sticks halfway. Can you lift the brass latch into its
+      socket?
+    ActivityIds:
+    - dawnspire-sanctuary-local-gate-latch
+    Optional: 1
+    OfferActivityId: dawnspire-sanctuary-local-gate-latch-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: dawnspire-sanctuary-local-sundial
+    MapId: dawnspire-sanctuary
+    Title: Polish the shaded sundial
+    Summary: The dial casts a crooked shadow. Could you wipe the dusty rim?
+    ActivityIds:
+    - dawnspire-sanctuary-local-sundial
+    Optional: 1
+    OfferActivityId: dawnspire-sanctuary-local-sundial-offer
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: dawnspire-sanctuary-inquiry-reflector
+    MapId: dawnspire-sanctuary
+    Title: Turn the second garden reflector
+    Summary: The tower beam crosses the east mirror. A shadow cuts through it toward
+      the council hall. Where should the return beam go?
+    ActivityIds:
+    - dawnspire-sanctuary-inquiry-reflector
+    Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: dawnspire-sanctuary-champion

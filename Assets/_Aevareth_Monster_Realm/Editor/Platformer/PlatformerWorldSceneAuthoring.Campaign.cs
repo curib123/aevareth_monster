@@ -210,8 +210,7 @@ namespace Aevareth.Editor
 
         internal static PlatformerStoryPoint[] AppendCourseLocations(GameObject course, MapDefinition map, MapNodeDefinition[] nodes, float startX, float step, float ground)
         {
-            if (course == null || map == null || nodes == null || Mathf.Abs(step) < 4f)
-                throw new ArgumentException($"Course locations need a map and separated authored stops (course={course != null}, map={map != null}, nodes={nodes != null}, step={step}).");
+            if (course == null || map == null || nodes == null || Mathf.Abs(step) < 4f) throw new ArgumentException("Course locations need a map and separated authored stops.");
             var view = course.GetComponent<PlatformerAdventureView>();var body = CampaignPlayerBody(course);
             var respawn = course.GetComponent<PlatformerRespawn>();
             if (view == null || body == null || respawn == null) throw new InvalidOperationException("Preserve the existing course movement and respawn owners.");
@@ -316,6 +315,8 @@ namespace Aevareth.Editor
                 actor.FindPropertyRelative("Visual").objectReferenceValue = visual;
                 actor.FindPropertyRelative("Trigger").objectReferenceValue = point.GetComponent<Collider2D>();
                 actor.FindPropertyRelative("WorldId").stringValue = map.Id;actor.FindPropertyRelative("LocationId").stringValue = location;
+                actor.FindPropertyRelative("PracticeSign").objectReferenceValue = null;
+                actor.FindPropertyRelative("StaysAfterStepId").stringValue = string.Empty;
                 actor.FindPropertyRelative("AlternativeLocationId").stringValue = pointFields.FindProperty("_alternativeLocationId").stringValue;
                 actor.FindPropertyRelative("Identity").stringValue = node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? string.Empty : CampaignActorIdentity(speaker);
             }

@@ -4,6 +4,8 @@ using System.Collections.ObjectModel;
 
 namespace Aevareth.Adventure
 {
+    public enum WildOutcome { Available, Defeated, Captured, PreviouslyResolved }
+
     /// <summary>Persistent region progress, independent of character creation.</summary>
     public sealed partial class WorldProgress
     {
@@ -129,6 +131,18 @@ namespace Aevareth.Adventure
         public bool IsWildDepleted(string mapId, string nodeId) =>
             !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) && _depletedWildNodes.Contains(NodeKey(mapId, nodeId));
 
+        public WildOutcome GetIndividualOutcome(string mapId, string nodeId)
+        {
+            if (!HasCompleted(mapId, nodeId)) return WildOutcome.Available;
+            string key = NodeKey(mapId, nodeId);
+            if (HasStoryFlag("wild-captured/" + key)) return WildOutcome.Captured;
+            if (HasStoryFlag("wild-defeated/" + key)) return WildOutcome.Defeated;
+            return WildOutcome.PreviouslyResolved;
+        }
+
+        internal void RecordWildOutcome(string mapId, string nodeId, bool captured) =>
+            GrantStoryFlag((captured ? "wild-captured/" : "wild-defeated/") + NodeKey(mapId, nodeId));
+
         internal void SetFacing(string mapId, NodeFacing facing) => _facings[mapId] = facing;
         internal void DepleteWild(string mapId, string nodeId) => AddUnique(_depletedWildNodes, NodeKey(mapId, nodeId));
         internal void ClearWildDepletion(string mapId)
@@ -141,6 +155,7 @@ namespace Aevareth.Adventure
             GrantCommerceStoryReward(flag);
             if (!string.IsNullOrWhiteSpace(flag)) AddUnique(_storyFlags, flag);
         }
+        internal void RemoveStoryFlag(string flag) => _storyFlags.Remove(flag);
 
         public int GetMonsterLevel(string monsterId)
         {

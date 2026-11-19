@@ -39,7 +39,7 @@ namespace Aevareth.Tests.PlayMode
             public readonly string[] Ids = { World + "-star-1", World + "-star-2", World + "-star-3" };
             public readonly float[] X = { 0f, 20f, -15f };
 
-            public void Build()
+            public void Build(bool freeRoam = false)
             {
                 Folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "aevareth-fs-play-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(Folder);
@@ -65,6 +65,15 @@ namespace Aevareth.Tests.PlayMode
                     Id = b.NodeId, Title = b.Title, AdventureId = b.Id, AllowReplay = false, IsStory = true,
                     AdventureRequiredFlags = b.Number > 1 ? new[] { AdventureFlags.Done(Ids[b.Number - 2]) } : Array.Empty<string>(),
                 }).ToArray();
+                if (freeRoam)
+                {
+                    Catalog.Chapters[0].MainActivityIds = Array.Empty<string>();
+                    Catalog.Quests = new[] { new RealmQuest
+                    {
+                        Id = "bank-job", MapId = World, OfferActivityId = Ids[0], ActivityIds = new[] { Ids[0], Ids[1] }
+                    } };
+                    Catalog.Activities[0].QuestId = Catalog.Activities[1].QuestId = "bank-job";
+                }
                 Load();
             }
 
@@ -187,6 +196,27 @@ namespace Aevareth.Tests.PlayMode
             float until = Time.realtimeSinceStartup + seconds;
             while (!condition() && Time.realtimeSinceStartup < until) yield return null;
             Assert.That(condition(), Is.True, what);
+        }
+
+        [UnityTest]
+        public IEnumerator NearbyOfferClearsOnTheFrameThePlayerLeavesItsRange()
+        {
+            using (var place = new Place())
+            {
+                place.Build(freeRoam: true);
+                place.Assemble(4.9f);
+                yield return null;
+                place.Guide.SendMessage("LateUpdate");
+                Assert.That(place.Guide.MarkedLocationId, Is.EqualTo("n1"));
+                place.MovePlayer(5.1f);
+                place.Guide.SendMessage("LateUpdate");
+                Assert.That(place.Guide.MarkedLocationId, Is.Null);
+                Assert.That(place.Marker.Icon.enabled, Is.False);
+                place.MovePlayer(4.9f);
+                place.Guide.SendMessage("LateUpdate");
+                Assert.That(place.Guide.MarkedLocationId, Is.EqualTo("n1"));
+                Assert.That(place.Marker.Anchor.x, Is.EqualTo(place.X[0]).Within(.1f));
+            }
         }
 
         [UnityTest]

@@ -155,6 +155,13 @@
       "gain": 0.42
     },
     {
+      "id": "sfx_world_wind_organ",
+      "resource": "Aevareth/Audio/Sfx/sfx_world_wind_organ",
+      "ui": false,
+      "priority": 2,
+      "gain": 0.64
+    },
+    {
       "id": "sfx_world_puzzle_success",
       "resource": "Aevareth/Audio/Sfx/sfx_world_puzzle_success",
       "ui": false,

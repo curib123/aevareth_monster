@@ -1,0 +1,383 @@
+fileFormatVersion: 2
+guid: 57b663ce3a731384382514cb78a2ee0f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4919660307217202272
+    second: dawnspire-sanctuary-chest_0
+  - first:
+      213: 8663790103641346696
+    second: dawnspire-sanctuary-chest_1
+  - first:
+      213: 3312946092046733017
+    second: dawnspire-sanctuary-chest_2
+  - first:
+      213: -4590043863395173852
+    second: dawnspire-sanctuary-chest_3
+  - first:
+      213: -5926759143243374710
+    second: dawnspire-sanctuary-chest_4
+  - first:
+      213: -1147109888355479216
+    second: dawnspire-sanctuary-chest_5
+  - first:
+      213: -9160885723211853318
+    second: dawnspire-sanctuary-chest_6
+  - first:
+      213: 2570446155115660701
+    second: dawnspire-sanctuary-chest_7
+  - first:
+      213: 5899987870377652254
+    second: dawnspire-sanctuary-chest_8
+  - first:
+      213: 2438622012705678076
+    second: dawnspire-sanctuary-chest_9
+  - first:
+      213: 5157808006964253087
+    second: dawnspire-sanctuary-chest_10
+  - first:
+      213: 458696255219040620
+    second: dawnspire-sanctuary-chest_11
+  - first:
+      213: -8116997066538655201
+    second: dawnspire-sanctuary-chest_12
+  - first:
+      213: -7133226783744446477
+    second: dawnspire-sanctuary-chest_13
+  - first:
+      213: 2558388438205366539
+    second: dawnspire-sanctuary-chest_14
+  - first:
+      213: 6218550469154915387
+    second: dawnspire-sanctuary-chest_15
+  - first:
+      213: 7675737850723973422
+    second: dawnspire-sanctuary-chest_16
+  - first:
+      213: -1123752309280317360
+    second: dawnspire-sanctuary-chest_17
+  - first:
+      213: 445826845396155082
+    second: dawnspire-sanctuary-chest_18
+  - first:
+      213: 2718257814527148807
+    second: dawnspire-sanctuary-chest_19
+  - first:
+      213: 3980522660507323988
+    second: dawnspire-sanctuary-chest_20
+  - first:
+      213: -2184667791631848960
+    second: dawnspire-sanctuary-chest_21
+  - first:
+      213: 6384386929463824852
+    second: dawnspire-sanctuary-chest_22
+  - first:
+      213: -2434861106400040987
+    second: dawnspire-sanctuary-chest_23
+  - first:
+      213: 2316290923339564170
+    second: dawnspire-sanctuary-chest_24
+  - first:
+      213: 8668597396388596456
+    second: dawnspire-sanctuary-chest_25
+  - first:
+      213: 5693687560949380845
+    second: dawnspire-sanctuary-chest_26
+  - first:
+      213: -3297311607424168527
+    second: dawnspire-sanctuary-chest_27
+  - first:
+      213: 8752743288294648570
+    second: dawnspire-sanctuary-chest_28
+  - first:
+      213: -2880980430186889734
+    second: dawnspire-sanctuary-chest_29
+  - first:
+      213: -3852953736272892179
+    second: dawnspire-sanctuary-chest_30
+  - first:
+      213: -2546704676991596634
+    second: dawnspire-sanctuary-chest_31
+  - first:
+      213: 3383684954146629574
+    second: dawnspire-sanctuary-chest_32
+  - first:
+      213: 1496951842362263538
+    second: dawnspire-sanctuary-chest_33
+  - first:
+      213: 2531810685760805924
+    second: dawnspire-sanctuary-chest_34
+  - first:
+      213: -6896248306693304140
+    second: dawnspire-sanctuary-chest_35
+  - first:
+      213: -6808900072927293282
+    second: dawnspire-sanctuary-chest_36
+  - first:
+      213: -783918319509451740
+    second: dawnspire-sanctuary-chest_37
+  - first:
+      213: -7364682055995132230
+    second: dawnspire-sanctuary-chest_38
+  - first:
+      213: -4845007960771771562
+    second: dawnspire-sanctuary-chest_39
+  - first:
+      213: 1718680216077681664
+    second: dawnspire-sanctuary-chest_40
+  - first:
+      213: 4480342868665249614
+    second: dawnspire-sanctuary-chest_41
+  - first:
+      213: 5795981931637823231
+    second: dawnspire-sanctuary-chest_42
+  - first:
+      213: -7590567849586013888
+    second: dawnspire-sanctuary-chest_43
+  - first:
+      213: 1749647943689783913
+    second: dawnspire-sanctuary-chest_44
+  - first:
+      213: 8821486565397335111
+    second: dawnspire-sanctuary-chest_45
+  - first:
+      213: -2834147179428459920
+    second: dawnspire-sanctuary-chest_46
+  - first:
+      213: 9101481754494494922
+    second: dawnspire-sanctuary-chest_47
+  - first:
+      213: 6697739571222435466
+    second: dawnspire-sanctuary-chest_48
+  - first:
+      213: 3930566448680852909
+    second: dawnspire-sanctuary-chest_49
+  - first:
+      213: -4121316226061713265
+    second: dawnspire-sanctuary-chest_50
+  - first:
+      213: -8861617119013071088
+    second: dawnspire-sanctuary-chest_51
+  - first:
+      213: -5613900189899412711
+    second: dawnspire-sanctuary-chest_52
+  - first:
+      213: -326506783557813376
+    second: dawnspire-sanctuary-chest_53
+  - first:
+      213: -1202835683027960162
+    second: dawnspire-sanctuary-chest_54
+  - first:
+      213: 5990677609316147816
+    second: dawnspire-sanctuary-chest_55
+  - first:
+      213: 8674889727125282144
+    second: dawnspire-sanctuary-chest_56
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Closed
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 288
+        width: 459
+        height: 467
+      alignment: 9
+      pivot: {x: 0.5043573, y: 0.023554605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d554775bbe9ea54e80703f9c3fd3bab
+      internalID: 1045797184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Opening
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 288
+        width: 459
+        height: 467
+      alignment: 9
+      pivot: {x: 0.5043573, y: 0.023554605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 176a78cf4a07564448cd4c54e37e4e81
+      internalID: -1079530893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 288
+        width: 459
+        height: 467
+      alignment: 9
+      pivot: {x: 0.5043573, y: 0.023554605}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d25d424db4970674498e8d8a6b569b01
+      internalID: 417377280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 48191ff81ebab1c4b879152107db599e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Closed: 1045797184
+      Open: 417377280
+      Opening: -1079530893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

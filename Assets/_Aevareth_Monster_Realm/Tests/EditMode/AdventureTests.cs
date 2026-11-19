@@ -376,14 +376,17 @@ namespace Aevareth.Tests.EditMode
         public void SpecialAttackIsStrongerAndDefeatedEnemiesCannotRetaliate()
         {
             MonsterDefinition player = Monster("ally", 60, 15);
-            MonsterDefinition enemy = Monster("enemy", 25, 7);
+            MonsterDefinition enemy = Monster("enemy", 20, 7);
+            player.Element = MapElement.Electric;
+            player.SkillProgression = new[] { "grass-leaf-dart", "electric-lightning-dash" };
+            enemy.Element = MapElement.Water;
             var normal = new BattleState(player, enemy, false, 1, 5, 1, playerStats:MonsterStats.For(player,1));
             var special = new BattleState(player, enemy, false, 1, 5, 1, playerStats:MonsterStats.For(player,1));
 
             normal.Attack(false);
             special.Attack(true);
 
-            Assert.That(normal.EnemyHp, Is.InRange(1, 24));
+            Assert.That(normal.EnemyHp, Is.InRange(1, 19));
             Assert.That(normal.PlayerHp, Is.LessThan(60));
             Assert.That(special.EnemyHp, Is.Zero);
             Assert.That(special.PlayerHp, Is.EqualTo(60));

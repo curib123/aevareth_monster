@@ -5,7 +5,6 @@ using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
-using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.UI;
 using static Aevareth.Editor.CinematicAssetAuthoring;
@@ -54,8 +53,6 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException(
                     "Leftover AevarethTestData Resources folder found. Inspect and remove it before building.");
 
-            string appId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
-            string product = PlayerSettings.productName;
             string oldFlag = Environment.GetEnvironmentVariable("AEVARETH_ANDROID_CHEAT_BUILD");
             try
             {
@@ -63,17 +60,13 @@ namespace Aevareth.Editor
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 CreateTestSave();
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, PackageId);
-                PlayerSettings.productName = "Aevareth FULL CHEAT TEST";
                 Environment.SetEnvironmentVariable("AEVARETH_ANDROID_CHEAT_BUILD", "1");
-                AndroidPlaytestBuild.Build();
+                AndroidPlaytestBuild.BuildIsolated(PackageId, "Aevareth FULL CHEAT TEST");
                 Debug.Log("AEVARETH_FULL_CHEAT_TEST_APK_SUCCEEDED package=" + PackageId);
             }
             finally
             {
                 Environment.SetEnvironmentVariable("AEVARETH_ANDROID_CHEAT_BUILD", oldFlag);
-                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, appId);
-                PlayerSettings.productName = product;
                 if (AssetDatabase.IsValidFolder(ResourcesFolder))
                     AssetDatabase.DeleteAsset(ResourcesFolder);
                 else if (Directory.Exists(ResourcesFolder))

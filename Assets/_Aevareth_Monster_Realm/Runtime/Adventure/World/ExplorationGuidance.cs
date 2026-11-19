@@ -100,7 +100,7 @@ namespace Aevareth.Adventure
                 // Camps are freely repeatable; treating them as unfinished story
                 // strands the GO NEXT button at the same rest stop forever.
                 if (activity.Kind == AdventureKind.Camp) return false;
-                if (session.IsAdventureComplete(activity.Id) || activity.Postgame && !session.PostgameUnlocked ||
+                if (!session.IsLocalJobActionAvailable(activity) || session.IsAdventureComplete(activity.Id) || activity.Postgame && !session.PostgameUnlocked ||
                     !PostgameRules.HasFlags(session.Progress, activity.RequiredFlags)) return false;
                 foreach (var choice in activity.Choices ?? Array.Empty<AdventureChoice>())
                     if (choice != null && choice.Correct && PostgameRules.HasFlags(session.Progress, choice.RequiredFlags)) return true;

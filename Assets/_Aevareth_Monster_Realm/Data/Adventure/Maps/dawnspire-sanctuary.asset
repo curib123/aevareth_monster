@@ -26,6 +26,9 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: d9507bb7e869c224ba7fa70f10922414, type: 3}
   MapSize: {x: 3200, y: 5685.866}
   FieldSize: {x: 3200, y: 5685.866}
+  CommonWildBaseHpCap: 49
+  CommonWildOffencePercent: 85
+  ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
   - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
@@ -48,6 +51,7 @@ MonoBehaviour:
     - exploration-cache-4
     - roaming-wild-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -85,6 +89,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - return-passage
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -124,6 +129,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     - adv-travelers-petition-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -163,7 +169,8 @@ MonoBehaviour:
     - adv-travelers-petition-resolution
     - adv-mural-forgery-evidence
     - roaming-wild-2
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -202,6 +209,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -240,7 +248,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - adv-mural-forgery-resolution
     - adv-aqueduct-garden-evidence
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -282,7 +291,8 @@ MonoBehaviour:
     - adv-camp-sparring
     - adv-legendary-invitation
     AllowReplay: 0
-    RewardCoins: 20
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -330,7 +340,8 @@ MonoBehaviour:
     - roaming-wild-9
     - roaming-wild-10
     - roaming-wild-11
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -369,6 +380,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-2
     - trail-path-rise-sentinel-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -407,6 +419,7 @@ MonoBehaviour:
     - adv-shadow-archive-resolution
     - adv-hearing-keeper-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -435,7 +448,7 @@ MonoBehaviour:
     Level: 71
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-5
+    - adventure-complete-dawnspire-sanctuary-star-3
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -453,6 +466,7 @@ MonoBehaviour:
     - trail-shrine-guardian-1
     - adv-hearing-keeper-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -498,6 +512,7 @@ MonoBehaviour:
     - adv-concord-tower-07-camp
     - adv-concord-tower-17-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -536,6 +551,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-dawnspire-sanctuary-act-founders-gate-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -576,6 +592,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-conclusion
     - adv-dawnspire-sanctuary-act-public-water-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -612,6 +629,7 @@ MonoBehaviour:
     - path-brook
     - wild-meadow
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -650,6 +668,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-conclusion
     - adv-dawnspire-sanctuary-act-open-council-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -686,6 +705,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -722,6 +742,7 @@ MonoBehaviour:
     - path-bridge
     - wild-canopy
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -759,6 +780,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - adv-dawnspire-sanctuary-act-open-council-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -795,6 +817,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -831,6 +854,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -867,6 +891,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -903,6 +928,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -939,6 +965,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -975,6 +1002,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1011,6 +1039,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1047,6 +1076,7 @@ MonoBehaviour:
     - wild-ruins
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1083,6 +1113,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-1
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1119,6 +1150,7 @@ MonoBehaviour:
     - path-rise
     - sentinel
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1155,6 +1187,7 @@ MonoBehaviour:
     - sentinel
     - trail-sentinel-shrine-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1191,6 +1224,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1227,6 +1261,7 @@ MonoBehaviour:
     - shrine
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1263,6 +1298,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1300,6 +1336,7 @@ MonoBehaviour:
     - wild-meadow
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1336,6 +1373,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1372,6 +1410,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1408,6 +1447,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     - traveler
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1444,6 +1484,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1480,6 +1521,7 @@ MonoBehaviour:
     - wild-canopy
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1516,6 +1558,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1552,6 +1595,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1588,6 +1632,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     - treasure-cache
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1625,6 +1670,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - adv-camp-sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1669,6 +1715,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1705,6 +1752,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-1
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1741,6 +1789,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1777,6 +1826,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     - sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1813,6 +1863,7 @@ MonoBehaviour:
     - traveler
     - trail-traveler-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1849,6 +1900,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     - trail-traveler-path-brook-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1885,6 +1937,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     - trail-traveler-path-brook-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1921,6 +1974,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     - path-brook
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1957,6 +2011,7 @@ MonoBehaviour:
     - sparring
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1993,6 +2048,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2029,6 +2085,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2065,6 +2122,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2100,6 +2158,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2135,6 +2194,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2172,6 +2232,7 @@ MonoBehaviour:
     - lorekeeper
     - sparring
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2207,6 +2268,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2243,6 +2305,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2280,6 +2343,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - adv-dawnspire-sanctuary-act-founders-gate-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2317,6 +2381,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-witness
     - adv-dawnspire-sanctuary-act-founders-gate-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2354,6 +2419,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-record
     - adv-dawnspire-sanctuary-act-founders-gate-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2392,6 +2458,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-dispute
     - adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2430,6 +2497,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-action
     - adv-dawnspire-sanctuary-act-founders-gate-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2468,6 +2536,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-dispute
     - adv-dawnspire-sanctuary-act-founders-gate-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2506,6 +2575,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-1
     - adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2544,6 +2614,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-2
     - adv-dawnspire-sanctuary-act-founders-gate-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2581,6 +2652,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-1
     - adv-dawnspire-sanctuary-act-founders-gate-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2618,6 +2690,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-2
     - adv-dawnspire-sanctuary-act-founders-gate-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2655,6 +2728,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-3
     - adv-dawnspire-sanctuary-act-founders-gate-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2692,6 +2766,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-4
     - adv-dawnspire-sanctuary-act-founders-gate-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2729,6 +2804,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-5
     - adv-dawnspire-sanctuary-act-founders-gate-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2766,6 +2842,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-extension-6
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2792,7 +2869,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
-    Title: 'Act I: The Founders'' Unbarred Gate: Trial Shelter'
+    Title: Sun Terrace Rest
     Position: {x: 0.35918123, y: 0.27975637}
     FieldPosition: {x: 0.35918123, y: 0.27975637}
     Trigger: 0
@@ -2803,6 +2880,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-mechanism
     - adv-dawnspire-sanctuary-act-founders-gate-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2822,8 +2900,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: dawnspire-sanctuary-act-founders-gate-trial-a-camp
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-act-founders-gate-mechanism
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2840,6 +2917,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-trial-a-camp
     - adv-dawnspire-sanctuary-act-founders-gate-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 99
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2885,6 +2963,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-balance
     - adv-dawnspire-sanctuary-act-founders-gate-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2922,7 +3001,8 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-founders-gate-trial-b-camp
     - adv-dawnspire-sanctuary-act-founders-gate-extension-1
     AllowReplay: 0
-    RewardCoins: 99
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2967,6 +3047,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-dawnspire-sanctuary-act-public-water-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3004,6 +3085,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-witness
     - adv-dawnspire-sanctuary-act-public-water-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3041,6 +3123,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-record
     - adv-dawnspire-sanctuary-act-public-water-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3079,6 +3162,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-dispute
     - adv-dawnspire-sanctuary-act-public-water-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3117,6 +3201,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-action
     - adv-dawnspire-sanctuary-act-public-water-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3155,6 +3240,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-dispute
     - adv-dawnspire-sanctuary-act-public-water-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3193,6 +3279,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-1
     - adv-dawnspire-sanctuary-act-public-water-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3231,6 +3318,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-2
     - adv-dawnspire-sanctuary-act-public-water-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3269,6 +3357,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-1
     - adv-dawnspire-sanctuary-act-public-water-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3306,6 +3395,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-2
     - adv-dawnspire-sanctuary-act-public-water-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3343,6 +3433,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-3
     - adv-dawnspire-sanctuary-act-public-water-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3380,6 +3471,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-4
     - adv-dawnspire-sanctuary-act-public-water-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3417,6 +3509,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-5
     - adv-dawnspire-sanctuary-act-public-water-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3454,6 +3547,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-extension-6
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3491,6 +3585,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-mechanism
     - adv-dawnspire-sanctuary-act-public-water-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3528,7 +3623,8 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-trial-a-camp
     - adv-dawnspire-sanctuary-act-public-water-dispute
     AllowReplay: 0
-    RewardCoins: 109
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3573,6 +3669,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-balance
     - adv-dawnspire-sanctuary-act-public-water-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3610,6 +3707,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-public-water-trial-b-camp
     - adv-dawnspire-sanctuary-act-public-water-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 109
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3655,6 +3753,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - adv-dawnspire-sanctuary-act-open-council-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3692,6 +3791,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-witness
     - adv-dawnspire-sanctuary-act-open-council-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3729,6 +3829,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-record
     - adv-dawnspire-sanctuary-act-open-council-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3767,6 +3868,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-dispute
     - adv-dawnspire-sanctuary-act-open-council-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3805,6 +3907,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-action
     - adv-dawnspire-sanctuary-act-open-council-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3843,6 +3946,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-dispute
     - adv-dawnspire-sanctuary-act-open-council-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3881,6 +3985,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-1
     - adv-dawnspire-sanctuary-act-open-council-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3901,7 +4006,7 @@ MonoBehaviour:
     Level: 1
     AdventureId: dawnspire-sanctuary-star-5
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-4
+    - adventure-complete-dawnspire-sanctuary-inquiry-reflector
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3919,6 +4024,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-2
     - adv-dawnspire-sanctuary-act-open-council-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3957,6 +4063,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-1
     - adv-dawnspire-sanctuary-act-open-council-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3994,6 +4101,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-2
     - adv-dawnspire-sanctuary-act-open-council-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4031,6 +4139,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-3
     - adv-dawnspire-sanctuary-act-open-council-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4068,6 +4177,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-4
     - adv-dawnspire-sanctuary-act-open-council-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4105,6 +4215,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-5
     - adv-dawnspire-sanctuary-act-open-council-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4142,6 +4253,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-extension-6
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4179,6 +4291,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-mechanism
     - adv-dawnspire-sanctuary-act-open-council-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4216,6 +4329,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-trial-a-camp
     - adv-dawnspire-sanctuary-act-open-council-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 119
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4261,6 +4375,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-balance
     - adv-dawnspire-sanctuary-act-open-council-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4298,6 +4413,7 @@ MonoBehaviour:
     - adv-dawnspire-sanctuary-act-open-council-trial-b-camp
     - adv-dawnspire-sanctuary-act-open-council-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 119
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4332,7 +4448,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-travelers-petition-evidence
-    Title: 'The Petition at the Gate: Evidence'
+    Title: Repair the visitors' gate
     Position: {x: 0.5761718, y: 0.41625175}
     FieldPosition: {x: 0.5761718, y: 0.41625175}
     Trigger: 0
@@ -4343,6 +4459,7 @@ MonoBehaviour:
     - path-brook
     - adv-travelers-petition-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4354,21 +4471,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Gate Tender
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-travelers-petition-evidence
-    AdventureRequiredFlags: []
+    AdventureId: dawnspire-sanctuary-local-gate-latch-offer
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-travelers-petition-mechanism
-    Title: 'The Petition at the Gate: Test the Evidence'
+    Title: Repair the visitors' gate
     Position: {x: 0.5515064, y: 0.47382957}
     FieldPosition: {x: 0.5515064, y: 0.47382957}
     Trigger: 0
@@ -4379,6 +4497,7 @@ MonoBehaviour:
     - adv-travelers-petition-evidence
     - adv-travelers-petition-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4390,16 +4509,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Gate Tender
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-travelers-petition-mechanism
+    AdventureId: dawnspire-sanctuary-local-gate-latch
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-travelers-petition-evidence
+    - local-job-active-dawnspire-sanctuary-local-gate-latch
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4416,6 +4535,7 @@ MonoBehaviour:
     - adv-travelers-petition-mechanism
     - wild-meadow
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4453,6 +4573,7 @@ MonoBehaviour:
     - wild-meadow
     - adv-mural-forgery-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4489,6 +4610,7 @@ MonoBehaviour:
     - adv-mural-forgery-evidence
     - adv-mural-forgery-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4526,6 +4648,7 @@ MonoBehaviour:
     - adv-mural-forgery-mechanism
     - wild-canopy
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4552,7 +4675,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-aqueduct-garden-evidence
-    Title: 'Water for the Outer Beds: Evidence'
+    Title: Open the garden rill
     Position: {x: 0.6318216, y: 0.48999527}
     FieldPosition: {x: 0.6318216, y: 0.48999527}
     Trigger: 0
@@ -4563,6 +4686,7 @@ MonoBehaviour:
     - wild-canopy
     - adv-aqueduct-garden-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4574,21 +4698,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Terrace Gardener
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-aqueduct-garden-evidence
-    AdventureRequiredFlags: []
+    AdventureId: dawnspire-sanctuary-local-garden-rill-offer
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-aqueduct-garden-mechanism
-    Title: 'Water for the Outer Beds: Test the Evidence'
+    Title: Open the garden rill
     Position: {x: 0.6946673, y: 0.52254254}
     FieldPosition: {x: 0.6946673, y: 0.52254254}
     Trigger: 0
@@ -4599,6 +4724,7 @@ MonoBehaviour:
     - adv-aqueduct-garden-evidence
     - adv-aqueduct-garden-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4610,32 +4736,33 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Terrace Gardener
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-aqueduct-garden-mechanism
+    AdventureId: dawnspire-sanctuary-local-garden-rill
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-aqueduct-garden-evidence
+    - local-job-active-dawnspire-sanctuary-local-garden-rill
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-aqueduct-garden-resolution
-    Title: 'Water for the Outer Beds: Your Resolution'
+    Title: Turn the second garden reflector
     Position: {x: 0.7577761, y: 0.54846287}
     FieldPosition: {x: 0.7577761, y: 0.54846287}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-aqueduct-garden-mechanism
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4647,22 +4774,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Oriel, Garden Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-aqueduct-garden-resolution
+    AdventureId: dawnspire-sanctuary-inquiry-reflector
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-aqueduct-garden-mechanism
+    - adventure-complete-dawnspire-sanctuary-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-shadow-archive-evidence
-    Title: 'A Letter to the Hollow: Evidence'
+    Title: Polish the shaded sundial
     Position: {x: 0.6609352, y: 0.49936607}
     FieldPosition: {x: 0.6609352, y: 0.49936607}
     Trigger: 0
@@ -4673,6 +4800,7 @@ MonoBehaviour:
     - wild-ruins
     - adv-shadow-archive-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4684,21 +4812,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Sun Reader
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-shadow-archive-evidence
-    AdventureRequiredFlags: []
+    AdventureId: dawnspire-sanctuary-local-sundial-offer
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-shadow-archive-mechanism
-    Title: 'A Letter to the Hollow: Test the Evidence'
+    Title: Polish the shaded sundial
     Position: {x: 0.7847852, y: 0.5606955}
     FieldPosition: {x: 0.7847852, y: 0.5606955}
     Trigger: 0
@@ -4709,6 +4838,7 @@ MonoBehaviour:
     - adv-shadow-archive-evidence
     - adv-shadow-archive-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4720,16 +4850,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Sun Reader
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-shadow-archive-mechanism
+    AdventureId: dawnspire-sanctuary-local-sundial
     AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-shadow-archive-evidence
+    - local-job-active-dawnspire-sanctuary-local-sundial
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4746,6 +4876,7 @@ MonoBehaviour:
     - adv-shadow-archive-mechanism
     - sentinel
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4783,6 +4914,7 @@ MonoBehaviour:
     - sentinel
     - adv-hearing-keeper-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4819,6 +4951,7 @@ MonoBehaviour:
     - adv-hearing-keeper-evidence
     - adv-hearing-keeper-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4856,6 +4989,7 @@ MonoBehaviour:
     - adv-hearing-keeper-mechanism
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4892,6 +5026,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4928,6 +5063,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4965,6 +5101,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5003,6 +5140,7 @@ MonoBehaviour:
     - guardian
     - adv-champion
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5039,6 +5177,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-champion-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5086,6 +5225,7 @@ MonoBehaviour:
     - guardian
     - adv-elite
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5122,6 +5262,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-elite-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5171,6 +5312,7 @@ MonoBehaviour:
     - guardian
     - adv-legendary
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5207,6 +5349,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-legendary-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5250,6 +5393,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-07
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5286,6 +5430,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-07-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 160
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5334,6 +5479,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-17
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5370,6 +5516,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-17-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 260
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5417,6 +5564,7 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds: []
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5454,6 +5602,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5490,6 +5639,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5526,6 +5676,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5557,11 +5708,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5580,7 +5731,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
-    Level: 20
+    Level: 62
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -5594,11 +5745,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5631,11 +5782,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5656,7 +5807,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5668,11 +5820,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5693,7 +5845,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5705,11 +5858,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5730,7 +5883,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5742,11 +5896,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5767,7 +5921,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5779,11 +5934,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5804,7 +5959,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5821,6 +5977,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 1
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5853,11 +6010,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5878,7 +6035,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5890,11 +6048,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5915,7 +6073,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5927,11 +6086,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 30
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5952,7 +6111,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-dawnspire-sanctuary-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

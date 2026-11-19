@@ -1687,9 +1687,17 @@ namespace Aevareth.Tests.PlayMode
                 int choice = HighestDamageSampleSkill(state);
                 int beforeTurn = state.TurnNumber;
                 int beforeUses = state.GetSkillUses(choice);
-                Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
-                yield return Click(FindButton("BattleMoveButton" + choice));
-                yield return WaitForBattleAction();
+                var panel = SceneComponent<BattleSkillPanel>();
+                var card = panel.MoveButton(choice);
+                yield return WaitFor(() => panel.IsOpen && card != null && card.isActiveAndEnabled && card.IsInteractable(),
+                    "The equipped move must become selectable after the battle entrance and turn presentation.");
+                yield return Click(card);
+                yield return WaitFor(() => state.TurnNumber > beforeTurn,
+                    "A click on " + state.Skills[choice].DisplayName + " must spend the turn.", 45f);
+                yield return WaitFor(() => state.IsOver
+                        ? CurrentBattleScreen().ResultPanelVisible || CurrentBattleScreen().ProgressionPlaying
+                        : CurrentBattleScreen().AwaitingPlayerChoice,
+                    "Combat presentation must reach the next choice or victory sequence.", 45f);
                 Assert.That(state.TurnNumber, Is.EqualTo(beforeTurn + 1), "One native skill click must commit exactly one turn.");
                 Assert.That(state.GetSkillUses(choice), Is.EqualTo(beforeUses - 1), "One accepted native cast must spend exactly one move use.");
             }
@@ -1797,7 +1805,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator ReachCourseLocation(MapNodeDefinition node)
         {
             var screen = CurrentMapScreen();
-            var course = SceneComponent<PlatformerAdventureView>();
+            var course = ActiveCampaignCourse();
             Assert.That(screen.IsPlatformerOpen, Is.True);
             Assert.That(course.SupportsLocation(screen.CurrentMap.Id, node.Id), Is.True,
                 "A live fixture needs an authored checkpoint: " + node.Id);
@@ -1807,11 +1815,24 @@ namespace Aevareth.Tests.PlayMode
             Vector2 offset = (Vector2)player.bounds.center - body.position;
             Vector2 target = (Vector2)point.GetComponent<Collider2D>().bounds.center - offset;
             body.linearVelocity = Vector2.zero;
-            body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
-            body.position = target;
+            if (point.RequiresTap)
+                Assert.That(point.RestoreCheckpoint(), Is.True, "Missing saved landing for " + node.Id);
+            else
+            {
+                body.transform.position = new Vector3(target.x, target.y, body.transform.position.z);
+                body.position = target;
+            }
             Physics2D.SyncTransforms();
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
+            if (point.RequiresTap)
+            {
+                yield return WaitFor(() => screen.CanProcessPlatformerStory, "Discovery input must be available at " + node.Id);
+                Assert.That(point.TryTap(), Is.True, node.Id + " must accept a deliberate tap from its saved landing. Player=" +
+                    body.position + " target=" + point.GuidePosition + " reason=" + AppRoot.Instance.World.LastError);
+                yield return WaitFor(() => !screen.IsPlatformerDiscoveryPlaying,
+                    "The authored discovery reaction must finish before its conversation is acknowledged.");
+            }
             Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id, Is.EqualTo(node.Id),
                 "The authored trigger must commit the reached location. " + AppRoot.Instance.World.LastError);
         }

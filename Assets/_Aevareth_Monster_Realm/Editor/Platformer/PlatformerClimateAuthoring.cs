@@ -161,6 +161,31 @@ namespace Aevareth.Editor
             };
 
         public static string PrefabPath(string element) => PrefabFolder + "/Climate " + element + ".prefab";
+
+        public static void ApplyFlashPreferences()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !Aevareth.Core.JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed, scoped batch Editor.");
+            foreach (var profile in Profiles)
+            {
+                string path = PrefabPath(profile.Key);
+                using (var scope = new PrefabUtility.EditPrefabContentsScope(path))
+                {
+                    var component = scope.prefabContentsRoot.GetComponent<PlatformerClimate>();
+                    var settings = new SerializedObject(component);
+                    var entries = settings.FindProperty("_variants");
+                    for (int i = 0; i < entries.arraySize; i++)
+                    {
+                        var entry = entries.GetArrayElementAtIndex(i);
+                        string name = entry.FindPropertyRelative("Name").stringValue;
+                        var variant = profile.Value.Single(v => v.Name == name);
+                        entry.FindPropertyRelative("Pulses").boolValue = variant.Layers.Any(layer => layer.Pulse);
+                    }
+                    settings.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+        }
         public static string ScenePath(string scene) => Root + "Scenes/Platformer/" + scene + ".unity";
 
         [MenuItem("Tools/Aevareth/Author Platformer Climates")]
@@ -205,6 +230,7 @@ namespace Aevareth.Editor
                     var entry = saved.GetArrayElementAtIndex(v);
                     entry.FindPropertyRelative("Name").stringValue = variants[v].Name;
                     entry.FindPropertyRelative("Weight").floatValue = variants[v].Weight;
+                    entry.FindPropertyRelative("Pulses").boolValue = variants[v].Layers.Any(layer => layer.Pulse);
                     var list = entry.FindPropertyRelative("Systems");
                     list.arraySize = systems.Length;
                     for (int s = 0; s < systems.Length; s++) list.GetArrayElementAtIndex(s).objectReferenceValue = systems[s];

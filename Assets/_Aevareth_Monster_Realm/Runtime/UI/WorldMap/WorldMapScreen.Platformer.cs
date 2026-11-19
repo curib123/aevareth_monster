@@ -15,6 +15,8 @@ namespace Aevareth.UI
             public MapDefinition Map;
             public PlatformerAdventureView Template;
             public string ScenePath;
+            [Tooltip("Checkpoints authored as overrides in the saved course scene.")]
+            public string[] SceneOnlyLocations = Array.Empty<string>();
         }
         [SerializeField] private CourseScene[] _courseScenes = Array.Empty<CourseScene>();
         [SerializeField] private PlatformerAdventureView _verdantCourse;
@@ -30,6 +32,46 @@ namespace Aevareth.UI
         private bool _previousCanvasBackgroundActive;
         private bool _resumeCourse;
         private Vector3 _resumeCourseCamera;
+        private UnityEngine.Object _platformerDiscoveryOwner;
+        private bool _deferringPlatformerEncounter;
+
+        public bool IsPlatformerDiscoveryPlaying => _platformerDiscoveryOwner != null;
+
+        internal bool BeginPlatformerDiscovery(UnityEngine.Object source)
+        {
+            if (source == null || _platformerDiscoveryOwner != null) return false;
+            _platformerDiscoveryOwner = source;
+            return true;
+        }
+
+        internal void EndPlatformerDiscovery(UnityEngine.Object source)
+        {
+            if (_platformerDiscoveryOwner == source) _platformerDiscoveryOwner = null;
+        }
+
+        internal bool TryCommitPlatformerLegendaryEncounter(string worldId, string locationId)
+        {
+            if (_currentMap == null || _currentMap.Id != worldId || _session?.Encounter != null) return false;
+            _deferringPlatformerEncounter = true;
+            try
+            {
+                return TryEnterPlatformerLocation(locationId, null, out bool interaction) && interaction &&
+                    HasCommittedPlatformerLegendaryEncounter(worldId, locationId);
+            }
+            finally { _deferringPlatformerEncounter = false; }
+        }
+
+        internal void PresentPlatformerLegendaryEncounter(string worldId, string locationId)
+        {
+            if (isActiveAndEnabled && HasCommittedPlatformerLegendaryEncounter(worldId, locationId)) ShowEncounter();
+        }
+
+        internal void CancelPlatformerLegendaryReveal(string worldId, string locationId)
+        {
+            if (!HasCommittedPlatformerLegendaryEncounter(worldId, locationId)) return;
+            _session.CancelEncounter();
+            _pendingNode = null;
+        }
 
         public bool CanOfferPlatformerCourse => _activeCourse != null && _session != null && _currentMap != null &&
             _activeCourse.SupportsLocation(_currentMap.Id, PlatformerLocationId(_currentMap));
@@ -65,10 +107,16 @@ namespace Aevareth.UI
             if (!scene.IsValid() || !scene.isLoaded)
             {
                 AsyncOperation operation = null;
+#if AEVARETH_ADVENTURE_PROFILE
+                double loadStarted = Core.AdventurePlaytestProfile.Now;
+#endif
                 try { operation = SceneManager.LoadSceneAsync(entry.ScenePath, LoadSceneMode.Additive); }
                 catch (Exception exception) { Debug.LogWarning("Could not load the platformer course: " + exception.Message); }
                 if (operation == null) yield break;
                 yield return operation;
+#if AEVARETH_ADVENTURE_PROFILE
+                Core.AdventurePlaytestProfile.Record("course-load", entry.ScenePath, loadStarted);
+#endif
                 scene = SceneManager.GetSceneByPath(entry.ScenePath);
             }
             if (!scene.IsValid() || !scene.isLoaded) yield break;
@@ -104,7 +152,8 @@ namespace Aevareth.UI
                 _verdantCourse.SupportsLocation(map.Id, location)) return true;
             return entry != null && entry.Template != null && entry.Template.CourseCamera != null &&
                    !string.IsNullOrWhiteSpace(entry.ScenePath) &&
-                   entry.Template.SupportsLocation(map.Id, location);
+                   (entry.Template.SupportsLocation(map.Id, location) ||
+                    entry.SceneOnlyLocations != null && Array.IndexOf(entry.SceneOnlyLocations, location) >= 0);
         }
 
         public void OpenPlatformerCourse()
@@ -124,6 +173,11 @@ namespace Aevareth.UI
             ActivatePlatformerCourse(canvas, camera);
             if (_activeCourse.TryRestoreSavedLocation())
             {
+#if AEVARETH_ADVENTURE_PROFILE
+                var progress = _session.Progress;
+                Core.AdventurePlaytestProfile.Record(progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-1")) ? "course" : "course-before-lira",
+                    progress.GetCurrentNodeId(_currentMap.Id), 0, progress);
+#endif
                 if (returningFromBattle && TryGetPlatformerLocation(out string worldId, out string locationId) &&
                     _session.TryConsumeBattleReturnPosition(worldId, locationId, out Vector2 position))
                     _activeCourse.RestoreBattlePosition(position);
@@ -211,10 +265,28 @@ namespace Aevareth.UI
             worldId = _currentMap != null ? _currentMap.Id : null;
             locationId = null;
             if (_session == null || _currentMap == null) return false;
-            var target = ExplorationGuidance.Destination(_session, _currentMap) ?? ExplorationGuidance.NextStep(_session, _currentMap);
+            var target = ExplorationGuidance.Destination(_session, _currentMap);
             if (target == null || string.IsNullOrEmpty(target.Id)) return false;
             locationId = target.Id;
             return true;
+        }
+
+        internal void CollectLocalOffers(PlatformerStoryPoint[] points,
+            List<(PlatformerStoryPoint Point, string Location)> offers)
+        {
+            var catalog = _session?.AdventureCatalog;
+            if (catalog == null || _currentMap == null) return;
+            foreach (var quest in catalog.Quests)
+            {
+                if (!_session.CanOfferLocalJob(quest)) continue;
+                string nodeId = _session.NextLocalJobNode(quest);
+                foreach (var point in points)
+                {
+                    if (point == null || !point.Matches(_currentMap.Id, nodeId)) continue;
+                    offers.Add((point, nodeId));
+                    break;
+                }
+            }
         }
 
         /// <summary>Whether a main-story step finished in this session still has its visible change to show.</summary>
@@ -253,14 +325,19 @@ namespace Aevareth.UI
             visible = available && (treasure || camp || passage || (node.Trigger == NodeTrigger.Wild
                 ? _session.HasNodeEvent(_currentMap, node)
                 : unfinished));
-            triggerNeeded = camp || node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Portal ||
-                !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
+            triggerNeeded = node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.Legendary :
+                camp || passage || !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
+            // Offers can be accepted again after abandonment. A hidden giver never intercepts travel to a different job.
+            if (activity != null && !string.IsNullOrEmpty(activity.QuestId))
+            {
+                var job = _session.AdventureCatalog.FindQuest(activity.QuestId);
+                if (job != null && job.OfferActivityId == activity.Id) triggerNeeded = visible;
+            }
             return true;
         }
 
         /// <summary>
-        /// True when the location is a wild creature's habitat. A creature that was fought is gone until its habitat is revisited, so
-        /// the presentation never keeps one standing after a story step the way it keeps a friendly character.
+        /// Identifies creatures so a story step can retain its residents without retaining resolved wildlife.
         /// </summary>
         public bool IsPlatformerCreatureLocation(string worldId, string locationId) =>
             _currentMap != null && _currentMap.Id == worldId && FindNode(locationId)?.Trigger == NodeTrigger.Wild;
@@ -342,11 +419,24 @@ namespace Aevareth.UI
         /// <paramref name="closed"/> is set, nothing opens, nothing is said and the player is never moved. Exploring stays free.
         /// </summary>
         public bool TryEnterPlatformerLocation(string locationId, string alternativeLocationId, out bool interaction, out bool closed)
+            => EnterPlatformerLocation(locationId, alternativeLocationId, false, out interaction, out closed);
+
+        internal bool TryPracticePlatformerReserve(string locationId)
+        {
+            var node = FindNode(locationId);
+            if (node == null || !node.PracticeReserve || !CanProcessPlatformerStory || _session.Encounter != null ||
+                !_session.Progress.HasCompleted(_currentMap.Id, locationId)) return false;
+            _encounterSeeds.Remove(_currentMap.Id + "/" + locationId);
+            return EnterPlatformerLocation(locationId, null, true, out bool interaction, out _) && interaction;
+        }
+
+        private bool EnterPlatformerLocation(string locationId, string alternativeLocationId, bool practice, out bool interaction, out bool closed)
         {
             interaction = closed = false;
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
+            if (node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id)) return true;
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);

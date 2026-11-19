@@ -2171,7 +2171,7 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-1-continue
       Correct: 1
     RewardCoins: 40
-    RewardExperience: 160
+    RewardExperience: 4660
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2197,7 +2197,7 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-2-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 200
+    RewardExperience: 6291
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2248,7 +2248,7 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-4-continue
       Correct: 1
     RewardCoins: 50
-    RewardExperience: 180
+    RewardExperience: 5359
     RewardCrystals: 0
     Rewards:
     - ItemId: vital-draught
@@ -2276,7 +2276,7 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-5-continue
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 220
+    RewardExperience: 6990
     RewardCrystals: 0
     Rewards: []
     Postgame: 0
@@ -2310,8 +2310,9 @@ MonoBehaviour:
     Title: Mira's Bright Thanks
     Speaker: Mira, Tide Keeper
     Prompt: You did it, {player}! Listen. The sea is singing again! The lighthouse
-      is shining! Ships can find their way home. Thank you! Kael in Emberfall Peaks
-      says a great flame is going out. Please help!
+      is shining! See that sail come through the fog? Our boats have found us! Our
+      pearl burned cold. Tell Kael in Emberfall Peaks before the same thing takes
+      the hearth.
     QuestId: tideglass-coast-star
     Objective: Return to Mira and see the beacon
     Kind: 5
@@ -2335,6 +2336,77 @@ MonoBehaviour:
       Count: 1
     - ItemId: weakening-flask
       Count: 1
+    Postgame: 0
+  - Id: tideglass-coast-local-dive-bell-offer
+    MapId: tideglass-coast
+    NodeId: adv-diver-salvage-evidence
+    Title: Recover the diver's bell
+    Speaker: Harbor Diver
+    Prompt: Without my bell the boat can't hear me surface. Can you lift it from
+      the landing?
+    QuestId: tideglass-coast-local-dive-bell
+    Objective: Speak to Harbor Diver
+    Kind: 5
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-1
+    Choices:
+    - Id: accept
+      Caption: Take this job
+      Response: Thank you! Recover the diver's bell.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-local-dive-bell
+    MapId: tideglass-coast
+    NodeId: adv-diver-salvage-mechanism
+    Title: Recover the diver's bell
+    Speaker: Harbor Diver
+    Prompt: Recover the diver's bell?
+    QuestId: tideglass-coast-local-dive-bell
+    Objective: Recover the diver's bell
+    Kind: 5
+    RequiredFlags:
+    - local-job-active-tideglass-coast-local-dive-bell
+    Choices:
+    - Id: restore
+      Caption: Recover the diver's bell
+      Response: Hear that ring? The boat is back on watch. We can dive together again.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 42
+    RewardExperience: 115
+    RewardCrystals: 0
+    Rewards: []
+    Postgame: 0
+  - Id: tideglass-coast-rowan-at-the-pier
+    MapId: tideglass-coast
+    NodeId: adv-lens-keeper-resolution
+    Title: Rowan at the pier
+    Speaker: Rowan, Traveling Scholar
+    Prompt: I follow the old footpaths between worlds. Have you noticed how the lighthouse
+      looks down on the wreck?
+    QuestId: 
+    Objective: Meet Rowan by the pier
+    Kind: 0
+    RequiredFlags:
+    - adventure-complete-tideglass-coast-star-1
+    Choices:
+    - Id: talk
+      Caption: Talk to Rowan
+      Response: Safe travels. I'll keep the harbor path marked.
+      RequiredFlags: []
+      GrantedFlags: []
+      Correct: 1
+    RewardCoins: 0
+    RewardExperience: 0
+    RewardCrystals: 0
+    Rewards: []
     Postgame: 0
   Quests:
   - Id: tideglass-coast-promise
@@ -2376,6 +2448,8 @@ MonoBehaviour:
     - tideglass-coast-main-4
     - tideglass-coast-main-5
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-diver-salvage
     MapId: tideglass-coast
@@ -2387,6 +2461,8 @@ MonoBehaviour:
     - tideglass-coast-diver-salvage-mechanism
     - tideglass-coast-diver-salvage-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-lens-keeper
     MapId: tideglass-coast
@@ -2398,6 +2474,8 @@ MonoBehaviour:
     - tideglass-coast-lens-keeper-mechanism
     - tideglass-coast-lens-keeper-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-convoy-current
     MapId: tideglass-coast
@@ -2409,6 +2487,8 @@ MonoBehaviour:
     - tideglass-coast-convoy-current-mechanism
     - tideglass-coast-convoy-current-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-legendary-investigation
     MapId: tideglass-coast
@@ -2420,6 +2500,8 @@ MonoBehaviour:
     - tideglass-coast-legendary-invitation
     - tideglass-coast-legendary-resolution
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 0
   - Id: tideglass-coast-act-harbor-ledger
     MapId: tideglass-coast
@@ -2440,6 +2522,8 @@ MonoBehaviour:
     - tideglass-coast-act-harbor-ledger-extension-1
     - tideglass-coast-act-harbor-ledger-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-act-reef-air
     MapId: tideglass-coast
@@ -2461,6 +2545,8 @@ MonoBehaviour:
     - tideglass-coast-act-reef-air-extension-1
     - tideglass-coast-act-reef-air-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-act-wreck-voices
     MapId: tideglass-coast
@@ -2481,6 +2567,8 @@ MonoBehaviour:
     - tideglass-coast-act-wreck-voices-extension-1
     - tideglass-coast-act-wreck-voices-conclusion
     Optional: 1
+    OfferActivityId: 
+    EncounterNodeIds: []
     Retired: 1
   - Id: tideglass-coast-star
     MapId: tideglass-coast
@@ -2496,6 +2584,19 @@ MonoBehaviour:
     - tideglass-coast-star-6
     - tideglass-coast-star-7
     Optional: 0
+    OfferActivityId: 
+    EncounterNodeIds: []
+    Retired: 0
+  - Id: tideglass-coast-local-dive-bell
+    MapId: tideglass-coast
+    Title: Recover the diver's bell
+    Summary: Without my bell the boat can't hear me surface. Can you lift it from
+      the landing?
+    ActivityIds:
+    - tideglass-coast-local-dive-bell
+    Optional: 1
+    OfferActivityId: tideglass-coast-local-dive-bell-offer
+    EncounterNodeIds: []
     Retired: 0
   Challenges:
   - Id: tideglass-coast-champion

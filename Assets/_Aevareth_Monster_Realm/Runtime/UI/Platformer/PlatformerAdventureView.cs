@@ -21,6 +21,11 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _pauseRoot;
         [SerializeField] private PlatformerObjectivePanel _objectivePanel;
         [SerializeField] private PlatformerQuestGuide _questGuide;
+        [Header("Course pacing (applied by the explicit course layout tool)")]
+        [Min(0), Tooltip("Horizontal course width in world units. Zero uses the campaign curve.")]
+        public float CourseWidth;
+        [Min(0), Tooltip("Travel budget from arrival through the celebration and exit, in world units. Zero uses the campaign curve.")]
+        public float StoryWalkBudget;
         private bool _paused;
         private float _previousTimeScale;
         private PlatformerStoryProp[] _props = Array.Empty<PlatformerStoryProp>();
@@ -155,7 +160,7 @@ namespace Aevareth.UI
                 foreach (var point in _storyPoints)
                     if (point != null && point.Matches(worldId, locationId)) point.SuppressReturnUntilExit(body);
             if (_camera != null) _camera.SnapToTarget();
-            foreach (var parallax in GetComponentsInChildren<PlatformerParallax>()) parallax.RebaseCamera();
+            foreach (var parallax in GetComponentsInChildren<PlatformerParallax>()) parallax.ApplyCameraMotion();
         }
 
         public bool TryRestoreSavedLocation()

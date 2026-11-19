@@ -26,7 +26,11 @@ namespace Aevareth.UI
             if (IsOpen) return;
             _session = session; _catalog = catalog; _activity = activity; _starter = starter; _monsters = monsters;
             _changed = changed; _closed = closed; _transaction = Guid.NewGuid().ToString("N"); _lastActionFrame = -1; _open = true;
-            Present("activity/" + activity.Id + "/prompt", activity.Prompt, FinishPrompt);
+            string greeting = LocalAdventure.ReturningGreeting(activity, session.Progress);
+            Present(greeting == null ? "activity/" + activity.Id + "/prompt" : null,
+                greeting == null ? activity.Prompt : greeting + "\n" + activity.Prompt, FinishPrompt);
+            if (_catalog.FindQuest(activity.QuestId)?.OfferActivityId == activity.Id)
+                _dialogue.ShowSkipAction("Accept job", () => ResolveChoice(0));
         }
 
         private void Present(string key, string text, Func<bool> completed)
@@ -37,9 +41,15 @@ namespace Aevareth.UI
 
         private bool FinishPrompt()
         {
+            if (_catalog.FindQuest(_activity.QuestId)?.OfferActivityId == _activity.Id) { Close(); return true; }
             if (_activity.Kind != AdventureKind.Camp && _session.IsAdventureComplete(_activity.Id)) { Close(); return true; }
             string reason = _session.AdventureActivityError(_activity);
             if (!string.IsNullOrEmpty(reason)) { Present(null, reason, () => { Close(); return true; }); return true; }
+            if (_activity.Kind == AdventureKind.Puzzle && _activity.Id.StartsWith(_activity.MapId + "-inquiry-", StringComparison.Ordinal))
+            {
+                _dialogue.ShowInvestigationActions(_activity.Choices[0].Caption, _activity.Choices[1].Caption, Choose);
+                return false;
+            }
             for (int i = 0; i < (_activity.Choices?.Length ?? 0); i++)
             {
                 var choice = _activity.Choices[i];

@@ -26,6 +26,39 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator ElectricClimateClearsPulsesWhenPreferencesChange()
+        {
+            bool motion = AevarethUiPreferences.ReducedMotion;
+            bool flash = AevarethUiPreferences.ReducedFlash;
+            GameObject instance = null;
+            try
+            {
+                AevarethUiPreferences.ReducedMotion = false;
+                AevarethUiPreferences.ReducedFlash = true;
+                instance = Spawn("Electric", out var climate);
+                instance.SetActive(true);
+                var systems = instance.GetComponentsInChildren<ParticleSystem>(true);
+                for (int i = 0; i < 3; i++)
+                {
+                    yield return new WaitForSeconds(.55f);
+                    Assert.That(climate.ActiveClimate ?? climate.IncomingClimate, Is.EqualTo("Charged Motes"));
+                }
+                AevarethUiPreferences.ReducedMotion = true;
+                yield return null;
+                Assert.That(climate.IncomingClimate ?? climate.ActiveClimate, Is.Null);
+                Assert.That(systems, Has.All.Matches<ParticleSystem>(s => !s.isPlaying && s.particleCount == 0));
+                AevarethUiPreferences.ReducedMotion = false;
+                Assert.That(climate.IncomingClimate, Is.EqualTo("Charged Motes"));
+            }
+            finally
+            {
+                if (instance != null) Object.Destroy(instance);
+                AevarethUiPreferences.ReducedFlash = flash;
+                AevarethUiPreferences.ReducedMotion = motion;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator ClimatesCycleWithoutRepeatingAndEmitOnlyWhileRunning()
         {
             var instance = Spawn("Water", out var climate);

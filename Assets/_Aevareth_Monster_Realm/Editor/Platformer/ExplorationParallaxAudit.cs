@@ -19,7 +19,7 @@ namespace Aevareth.Editor
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
         /// <summary>Portrait shapes (width / height) a phone can have, from the standard one to the tallest.</summary>
-        public static readonly float[] Aspects = { 9f / 16f, 9f / 19.5f, 9f / 20f, 9f / 21f, 9f / 22.5f };
+        public static readonly float[] Aspects = { 9f / 16f, 9f / 19.5f, 9f / 20f, 9f / 21f, 9f / 22.5f, 9f / 24f };
 
         private sealed class Tile
         {

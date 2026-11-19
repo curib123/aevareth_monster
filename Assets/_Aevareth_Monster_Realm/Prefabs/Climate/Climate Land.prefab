@@ -9755,16 +9755,19 @@ MonoBehaviour:
   _variants:
   - Name: Pollen Drift
     Weight: 5
+    Pulses: 0
     Systems:
     - {fileID: 662963879248650289}
     - {fileID: 8328866652122548152}
   - Name: Falling Leaves
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 5168753459470927877}
     - {fileID: 6665297817294149467}
   - Name: Fireflies
     Weight: 2
+    Pulses: 0
     Systems:
     - {fileID: 4724229464594675004}
     - {fileID: 6657958872070468214}

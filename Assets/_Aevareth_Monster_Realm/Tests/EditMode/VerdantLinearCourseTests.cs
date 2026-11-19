@@ -1,44 +1,134 @@
 using System.Linq;
-using Aevareth.Adventure;
 using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
 {
+    /// <summary>The beginner story and its rewards stay on the road. Four optional wildlife overlooks have walkable approaches.</summary>
     public sealed class VerdantLinearCourseTests
     {
+        private const string World = "verdant-reach";
+
         [Test]
-        public void ConnectedTerracesSupportEveryRetainedCheckpointAndStoryLocation()
+        public void RaisedPlatformsVinesAndWalksAreSceneryOnly()
         {
-            using (var opened = ExplorationWorldAudit.OpenCourse.Open("verdant-reach")) Check(opened.Root, "verdant-reach");
+            var course = PrefabUtility.LoadPrefabContents(VerdantLinearCourseAuthoring.CoursePath);
+            try
+            {
+                foreach (string name in VerdantLinearCourseAuthoring.PrefabScenery)
+                {
+                    var group = course.transform.Find(name);
+                    Assert.That(group, Is.Not.Null, name + " stays in the course as design.");
+                    Assert.That(group.GetComponentsInChildren<SpriteRenderer>(true).Length, Is.GreaterThan(0), name + " keeps its artwork.");
+                    AssertInert(group);
+                }
+                Assert.That(course.transform.Find("Ground Bridges"), Is.Not.Null);
+                Assert.That(course.transform.Find("Entry Spawn").position.x, Is.EqualTo(-2.5f).Within(.01f));
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
         }
 
-        public static void Check(GameObject course, string world)
+        [Test]
+        public void EveryStoryCheckpointAndRewardIsOnTheRoadAndFourOptionalHabitatShelvesAreReachable()
         {
-            var route = course.transform.Find(PlatformerWorldSceneAuthoring.ElevationRouteName);
-            Assert.That(route, Is.Not.Null, world);
-            var tiles = route.GetComponentsInChildren<BoxCollider2D>(true).Where(b => !b.isTrigger && b.enabled).OrderBy(b => b.transform.position.x).ToArray();
-            float Top(BoxCollider2D b) => b.transform.position.y + b.size.y * .5f;
-            Assert.That(tiles.Select(Top).Distinct().Count(), Is.GreaterThan(3), world);
-            for (int i = 1; i < tiles.Length; i++)
+            var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Additive);
+            try
             {
-                Assert.That(tiles[i].transform.position.x - tiles[i].size.x * .5f,
-                    Is.LessThanOrEqualTo(tiles[i - 1].transform.position.x + tiles[i - 1].size.x * .5f + .01f), "No terrain gaps.");
-                Assert.That(Mathf.Abs(Top(tiles[i]) - Top(tiles[i - 1])), Is.LessThanOrEqualTo(.501f), "Safe bidirectional steps.");
+                var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                string[] habitats = { "roaming-wild-5", "roaming-wild-6", "roaming-wild-7", "roaming-wild-8" };
+                foreach (string name in VerdantLinearCourseAuthoring.SceneScenery)
+                    foreach (Transform branch in view.transform.Find(name))
+                        if (!habitats.Any(id => branch.name == "Discovery - " + id)) AssertInert(branch);
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                Assert.That(points.Length, Is.GreaterThanOrEqualTo(62), "Story, capture and guardian bindings are preserved.");
+                foreach (var point in points)
+                {
+                    if (habitats.Any(id => point.Matches(World, id))) continue;
+                    Assert.That(point.transform.position.y, Is.LessThanOrEqualTo(VerdantLinearCourseAuthoring.GroundStoryY + .05f), point.name + " must not be raised.");
+                    var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                    if (checkpoint != null)
+                        Assert.That(checkpoint.position.y, Is.LessThanOrEqualTo(VerdantLinearCourseAuthoring.GroundCheckpointY + .05f), point.name + " checkpoint must be on the road.");
+                }
+                foreach (string location in new[] { "exploration-cache-3", "exploration-cache-4", "roaming-wild-2", "roaming-wild-3", "roaming-wild-4", "secret-kodorei-canopy" })
+                    Assert.That(points.Count(p => p.Matches(World, location)), Is.EqualTo(1), location);
+                foreach (string id in habitats)
+                {
+                    var branch = view.transform.Find("Exploration Adventure/Discovery - " + id);
+                    var approaches = branch.GetComponentsInChildren<BoxCollider2D>(true)
+                        .Where(c => c.name.StartsWith("Ascent ")).OrderBy(c => c.transform.position.y).ToList();
+                    Assert.That(approaches, Is.Not.Empty, id);
+                    approaches.Add(branch.Find("Discovery Shelf").GetComponent<BoxCollider2D>());
+                    var point = points.Single(p => p.Matches(World, id));
+                    var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                    float previousTop = VerdantLinearCourseAuthoring.GroundCheckpointY - .03f;
+                    float left = float.NegativeInfinity, right = float.PositiveInfinity;
+                    foreach (var box in approaches)
+                    {
+                        Assert.That(box.enabled && !box.isTrigger && box.usedByEffector, Is.True, id + "/" + box.name);
+                        var lower = box.transform.TransformPoint(box.offset - box.size * .5f);
+                        var upper = box.transform.TransformPoint(box.offset + box.size * .5f);
+                        Assert.That(upper.y - previousTop, Is.InRange(-.01f, .61f), id + " ascent rise");
+                        Assert.That(Mathf.Max(lower.x - right, left - upper.x), Is.LessThanOrEqualTo(PlatformerRoutePlanner.Reach.Default.Gap), id + " jump gap");
+                        previousTop = upper.y; left = lower.x; right = upper.x;
+                    }
+                    Assert.That(checkpoint.position.x, Is.InRange(left, right), id);
+                    Assert.That(checkpoint.position.y, Is.EqualTo(previousTop + .03f).Within(.02f), id);
+                }
             }
-            foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>(true))
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [Test]
+        public void MovedRewardsAndHiddenMonsterDoNotOverlapAnotherStoryTrigger()
+        {
+            var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Additive);
+            try
             {
-                var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
-                Assert.That(checkpoint, Is.Not.Null, point.name);
-                Assert.That(tiles.Any(b => Mathf.Abs(b.transform.position.x - checkpoint.position.x) < b.size.x * .5f &&
-                    Mathf.Abs(Top(b) + .03f - checkpoint.position.y) < .02f), Is.True, point.name + " checkpoint must rest on its terrace.");
+                var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var moved = VerdantLinearCourseAuthoring.SceneSlots.Select(s => s.Location).Concat(new[] { "secret-kodorei-canopy" });
+                foreach (string location in moved)
+                {
+                    var point = points.Single(p => p.Matches(World, location));
+                    var box = point.GetComponent<BoxCollider2D>();
+                    foreach (var other in points.Where(p => p != point))
+                    {
+                        var otherBox = other.GetComponent<BoxCollider2D>();
+                        float gap = Mathf.Abs(other.transform.position.x - point.transform.position.x) - (box.size.x + otherBox.size.x) * .5f;
+                        Assert.That(gap, Is.GreaterThanOrEqualTo(-.001f), location + " overlaps " + other.name);
+                    }
+                }
+                var hidden = points.Single(p => p.Matches(World, "secret-kodorei-canopy")).GetComponent<BoxCollider2D>();
+                Assert.That(hidden.isTrigger, Is.True);
+                float bottom = hidden.transform.position.y + hidden.offset.y - hidden.size.y * .5f;
+                Assert.That(bottom, Is.LessThan(VerdantLinearCourseAuthoring.GroundCheckpointY), "Walking the road reaches the hidden monster.");
             }
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + world + ".asset");
-            foreach (var node in map.Nodes)
-                Assert.That(course.GetComponentsInChildren<PlatformerStoryPoint>(true).Any(p => p.Matches(world, node.Id)), Is.True, node.Id);
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [Test]
+        public void TheGuidePointsStraightAlongTheRoadWithoutLedgeChains()
+        {
+            var course = PrefabUtility.LoadPrefabContents(VerdantLinearCourseAuthoring.CoursePath);
+            try
+            {
+                var guide = course.GetComponentInChildren<PlatformerQuestGuide>(true);
+                Assert.That(guide, Is.Not.Null);
+                Assert.That(new SerializedObject(guide).FindProperty("_routes").arraySize, Is.Zero);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
+        private static void AssertInert(Transform group)
+        {
+            Assert.That(group, Is.Not.Null);
+            foreach (var collider in group.GetComponentsInChildren<Collider2D>(true)) Assert.That(collider.enabled, Is.False, collider.name + " must not be standable.");
+            foreach (var effector in group.GetComponentsInChildren<PlatformEffector2D>(true)) Assert.That(effector.enabled, Is.False, effector.name);
+            foreach (var ladder in group.GetComponentsInChildren<PlatformerLadder>(true)) Assert.That(ladder.enabled, Is.False, ladder.name + " must not be climbable.");
         }
     }
 }

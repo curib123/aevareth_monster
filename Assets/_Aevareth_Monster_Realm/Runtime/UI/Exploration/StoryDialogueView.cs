@@ -24,6 +24,10 @@ namespace Aevareth.UI
         [SerializeField] private Button _skipButton;
         [SerializeField] private Text _skipLabel;
         private Action _skipAction;
+        [Header("Investigation actions")]
+        [SerializeField] private Button[] _investigationActions = Array.Empty<Button>();
+        [SerializeField] private Text[] _investigationLabels = Array.Empty<Text>();
+        private Action<int> _investigate;
         [Header("Treasure rewards")]
         [SerializeField] private GameObject _rewardRoot;
         [SerializeField] private Image[] _rewardIcons = Array.Empty<Image>();
@@ -65,6 +69,7 @@ namespace Aevareth.UI
             if (lines == null || lines.Length == 0) throw new ArgumentException("A conversation requires at least one line.", nameof(lines));
             SetRewardMode(false);
             HideSkipAction();
+            HideInvestigationActions();
             if (_lines == null && EventSystem.current != null) _returnFocus = EventSystem.current.currentSelectedGameObject;
             CancelBackdropCapture();
             _version++; _closedFrame = -1; _lines = lines; _completed = completed; _cancelled = cancelled; _player = player; _starter = starter;
@@ -148,7 +153,7 @@ namespace Aevareth.UI
         /// <summary>One accepted gesture either reveals, pages, changes speaker, or commits completion.</summary>
         public void Advance()
         {
-            if (!IsOpen || _paused || !_focused || _finishing || _lastFrame == Time.frameCount ||
+            if (!IsOpen || _paused || !_focused || _finishing || _investigate != null || _lastFrame == Time.frameCount ||
                 Time.unscaledTime - _lastInput < _inputInterval) return;
             _lastFrame = Time.frameCount; _lastInput = Time.unscaledTime;
             if (IsTyping) { _body.maxVisibleCharacters = _pageEnd; _revealed = _pageEnd; return; }
@@ -188,6 +193,32 @@ namespace Aevareth.UI
 
         public bool HasSkipAction => _skipAction != null && _skipButton != null && _skipButton.gameObject.activeSelf;
 
+        public void ShowInvestigationActions(string first, string second, Action<int> choose)
+        {
+            if (_investigationActions.Length != 2 || _investigationLabels.Length != 2)
+                throw new InvalidOperationException("Bind both investigation actions on the shared dialogue prefab.");
+            _investigate = choose;
+            _investigationLabels[0].text = first;
+            _investigationLabels[1].text = second;
+            _investigationActions[0].onClick.AddListener(ChooseFirst);
+            _investigationActions[1].onClick.AddListener(ChooseSecond);
+            foreach (var button in _investigationActions) button.gameObject.SetActive(true);
+            _indicator.text = "Choose an action";
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_investigationActions[0].gameObject);
+        }
+
+        private void ChooseFirst() { if (IsOpen && !_paused && _focused) _investigate?.Invoke(0); }
+        private void ChooseSecond() { if (IsOpen && !_paused && _focused) _investigate?.Invoke(1); }
+
+        private void HideInvestigationActions()
+        {
+            if (_investigate == null) return;
+            _investigate = null;
+            _investigationActions[0].onClick.RemoveListener(ChooseFirst);
+            _investigationActions[1].onClick.RemoveListener(ChooseSecond);
+            foreach (var button in _investigationActions) button.gameObject.SetActive(false);
+        }
+
         private void InvokeSkip()
         {
             if (!IsOpen || _paused || !_focused) return;
@@ -196,7 +227,7 @@ namespace Aevareth.UI
 
         public void ShowError(string message)
         {
-            _error.text = message; _indicator.text = "Tap to retry";
+            _error.text = message; _indicator.text = _investigate == null ? "Tap to retry" : "Try another action";
         }
 
         public void Close()
@@ -204,6 +235,7 @@ namespace Aevareth.UI
             if (_lines != null) _closedFrame = Time.frameCount;
             _version++; CancelBackdropCapture(); _lines = null; _completed = null; _cancelled = null; _pointer = int.MinValue;
             HideSkipAction();
+            HideInvestigationActions();
             SetRewardMode(false); gameObject.SetActive(false);
             if (EventSystem.current != null && _returnFocus != null && _returnFocus.activeInHierarchy)
                 EventSystem.current.SetSelectedGameObject(_returnFocus);
@@ -261,8 +293,13 @@ namespace Aevareth.UI
             if (!IsOpen) return;
             PortraitResponsiveLayout.GetDisplayBounds(_canvas.rootCanvas, out var display, out var safe);
             if (((RectTransform)_canvas.transform).rect.size != _lastSize || display != _lastDisplay || safe != _lastSafe) ApplyLayout();
-            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != gameObject)
-                EventSystem.current.SetSelectedGameObject(gameObject);
+            if (EventSystem.current != null)
+            {
+                var selected = EventSystem.current.currentSelectedGameObject;
+                if (_investigate == null && selected != gameObject) EventSystem.current.SetSelectedGameObject(gameObject);
+                else if (_investigate != null && selected != _investigationActions[0].gameObject && selected != _investigationActions[1].gameObject)
+                    EventSystem.current.SetSelectedGameObject(_investigationActions[0].gameObject);
+            }
         }
 
         public void ApplyLayout()

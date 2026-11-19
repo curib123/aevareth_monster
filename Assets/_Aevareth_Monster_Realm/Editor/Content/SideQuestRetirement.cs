@@ -19,7 +19,7 @@ namespace Aevareth.Editor
 
         /// <summary>The optional quests that count as side quests: everything optional except hidden-guardian trails.</summary>
         public static bool IsSideQuest(RealmQuest quest) =>
-            quest != null && quest.Optional && !quest.Id.EndsWith(HiddenGuardianSuffix, StringComparison.Ordinal);
+            quest != null && quest.Optional && !quest.IsLocalJob && !quest.Id.EndsWith(HiddenGuardianSuffix, StringComparison.Ordinal);
 
         [MenuItem("Tools/Aevareth/Story/Retire Side Quests")]
         public static void Apply()

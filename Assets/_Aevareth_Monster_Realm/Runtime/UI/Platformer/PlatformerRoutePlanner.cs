@@ -80,12 +80,20 @@ namespace Aevareth.UI
             internal readonly Surface[] Surfaces;
             private readonly List<Edge>[] Edges;
             internal readonly Reach Reach;
+            private readonly float[] _cost;
+            private readonly int[] _previous;
+            private readonly Edge[] _via;
+            private readonly List<int> _open;
             public int SurfaceCount => Surfaces.Length;
 
             public Graph(Surface[] surfaces, Ladder[] ladders, Reach reach)
             {
                 Surfaces = MergeContiguous(surfaces);
                 Reach = reach;
+                _cost = new float[Surfaces.Length];
+                _previous = new int[Surfaces.Length];
+                _via = new Edge[Surfaces.Length];
+                _open = new List<int>(Surfaces.Length);
                 Edges = new List<Edge>[Surfaces.Length];
                 for (int i = 0; i < Edges.Length; i++) Edges[i] = new List<Edge>(4);
                 for (int i = 0; i < Surfaces.Length; i++)
@@ -195,31 +203,36 @@ namespace Aevareth.UI
                 int start = SurfaceAt(from), goal = SurfaceAt(to);
                 if (start < 0 || goal < 0) return false;
                 if (start == goal) return true;
-                var cost = new float[Surfaces.Length];
-                var previous = new int[Surfaces.Length];
-                var via = new Edge[Surfaces.Length];
-                for (int i = 0; i < cost.Length; i++) { cost[i] = float.PositiveInfinity; previous[i] = -1; }
-                var open = new List<int> { start };
-                cost[start] = 0f;
-                while (open.Count > 0)
+                lock (_open)
+                    return FindNext(start, goal, from, to, out next, out hops);
+            }
+
+            private bool FindNext(int start, int goal, Vector2 from, Vector2 to, out Vector2 next, out int hops)
+            {
+                next = to; hops = 0;
+                for (int i = 0; i < _cost.Length; i++) { _cost[i] = float.PositiveInfinity; _previous[i] = -1; }
+                _open.Clear();
+                _open.Add(start);
+                _cost[start] = 0f;
+                while (_open.Count > 0)
                 {
                     int bestIndex = 0;
-                    for (int i = 1; i < open.Count; i++) if (cost[open[i]] < cost[open[bestIndex]]) bestIndex = i;
-                    int current = open[bestIndex];
-                    open.RemoveAt(bestIndex);
+                    for (int i = 1; i < _open.Count; i++) if (_cost[_open[i]] < _cost[_open[bestIndex]]) bestIndex = i;
+                    int current = _open[bestIndex];
+                    _open.RemoveAt(bestIndex);
                     if (current == goal) break;
                     foreach (var edge in Edges[current])
                     {
-                        float candidate = cost[current] + edge.Cost;
-                        if (candidate >= cost[edge.To]) continue;
-                        if (float.IsPositiveInfinity(cost[edge.To])) open.Add(edge.To);
-                        cost[edge.To] = candidate; previous[edge.To] = current; via[edge.To] = edge;
+                        float candidate = _cost[current] + edge.Cost;
+                        if (candidate >= _cost[edge.To]) continue;
+                        if (float.IsPositiveInfinity(_cost[edge.To])) _open.Add(edge.To);
+                        _cost[edge.To] = candidate; _previous[edge.To] = current; _via[edge.To] = edge;
                     }
                 }
-                if (previous[goal] < 0) return false;
+                if (_previous[goal] < 0) return false;
                 int step = goal, count = 0;
-                while (previous[step] != start) { step = previous[step]; count++; if (count > Surfaces.Length) return false; }
-                Edge first = via[step];
+                while (_previous[step] != start) { step = _previous[step]; count++; if (count > Surfaces.Length) return false; }
+                Edge first = _via[step];
                 hops = count + 1;
                 // Walk to the take-off spot; once there, aim at the landing on the next platform.
                 next = Mathf.Abs(from.x - first.Launch.x) > Reach.Slack + .35f || Mathf.Abs(from.y - first.Launch.y) > 1.5f

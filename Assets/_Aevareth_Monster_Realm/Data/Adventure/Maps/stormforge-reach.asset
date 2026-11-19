@@ -26,6 +26,9 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: d13c07509fd6dfb4ebdc98e03db77ab2, type: 3}
   MapSize: {x: 3200, y: 5685.866}
   FieldSize: {x: 3200, y: 5685.866}
+  CommonWildBaseHpCap: 37
+  CommonWildOffencePercent: 75
+  ChallengeBudgets: []
   EncounterPool:
   - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
   - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
@@ -48,6 +51,7 @@ MonoBehaviour:
     - exploration-cache-4
     - roaming-wild-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -85,6 +89,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - return-passage
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -124,6 +129,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     - adv-power-theft-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -161,7 +167,8 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - trail-wild-meadow-traveler-1
     - roaming-wild-2
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -202,6 +209,7 @@ MonoBehaviour:
     - adv-power-theft-resolution
     - adv-automaton-name-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -238,7 +246,8 @@ MonoBehaviour:
     - trail-path-bridge-wild-canopy-1
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-treasure-cache-1
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -282,7 +291,8 @@ MonoBehaviour:
     - adv-storm-observatory-evidence
     - adv-legendary-invitation
     AllowReplay: 0
-    RewardCoins: 20
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -327,7 +337,8 @@ MonoBehaviour:
     - roaming-wild-8
     - roaming-wild-9
     - roaming-wild-10
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -368,6 +379,7 @@ MonoBehaviour:
     - adv-storm-observatory-resolution
     - adv-underforge-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -404,6 +416,7 @@ MonoBehaviour:
     - trail-path-rise-sentinel-1
     - trail-sentinel-shrine-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -448,6 +461,7 @@ MonoBehaviour:
     - trail-shrine-guardian-1
     - adv-underforge-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -493,6 +507,7 @@ MonoBehaviour:
     - adv-concord-tower-05-camp
     - adv-concord-tower-15-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -531,6 +546,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-stormforge-reach-act-commons-return-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -571,6 +587,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-conclusion
     - adv-stormforge-reach-act-tram-priority-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -607,6 +624,7 @@ MonoBehaviour:
     - path-brook
     - wild-meadow
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -645,6 +663,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-conclusion
     - adv-stormforge-reach-act-machine-testimony-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -681,6 +700,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -717,6 +737,7 @@ MonoBehaviour:
     - path-bridge
     - wild-canopy
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -754,6 +775,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - adv-stormforge-reach-act-machine-testimony-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -790,6 +812,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -826,6 +849,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -862,6 +886,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -898,6 +923,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -934,6 +960,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -970,6 +997,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1006,6 +1034,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1042,6 +1071,7 @@ MonoBehaviour:
     - wild-ruins
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1078,6 +1108,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-1
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1114,6 +1145,7 @@ MonoBehaviour:
     - path-rise
     - sentinel
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1150,6 +1182,7 @@ MonoBehaviour:
     - sentinel
     - trail-sentinel-shrine-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1186,6 +1219,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1222,6 +1256,7 @@ MonoBehaviour:
     - shrine
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1258,6 +1293,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1295,6 +1331,7 @@ MonoBehaviour:
     - wild-meadow
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1331,6 +1368,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1367,6 +1405,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1403,6 +1442,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     - traveler
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1439,6 +1479,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1475,6 +1516,7 @@ MonoBehaviour:
     - wild-canopy
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1511,6 +1553,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1547,6 +1590,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1583,6 +1627,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     - treasure-cache
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1620,6 +1665,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - adv-camp-sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1662,6 +1708,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1698,6 +1745,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-1
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1734,6 +1782,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1770,6 +1819,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     - sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1806,6 +1856,7 @@ MonoBehaviour:
     - traveler
     - trail-traveler-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1842,6 +1893,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     - trail-traveler-path-brook-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1878,6 +1930,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     - trail-traveler-path-brook-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1914,6 +1967,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     - path-brook
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1950,6 +2004,7 @@ MonoBehaviour:
     - sparring
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1986,6 +2041,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2022,6 +2078,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2058,6 +2115,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2093,6 +2151,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2128,6 +2187,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2165,6 +2225,7 @@ MonoBehaviour:
     - lorekeeper
     - sparring
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2200,6 +2261,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2236,6 +2298,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2273,6 +2336,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - adv-stormforge-reach-act-commons-return-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2310,6 +2374,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-witness
     - adv-stormforge-reach-act-commons-return-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2347,6 +2412,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-record
     - adv-stormforge-reach-act-commons-return-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2385,6 +2451,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-dispute
     - adv-stormforge-reach-act-commons-return-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2423,6 +2490,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-action
     - adv-stormforge-reach-act-commons-return-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2461,6 +2529,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-dispute
     - adv-stormforge-reach-act-commons-return-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2499,6 +2568,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-1
     - adv-stormforge-reach-act-commons-return-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2537,6 +2607,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-2
     - adv-stormforge-reach-act-commons-return-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2575,6 +2646,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-1
     - adv-stormforge-reach-act-commons-return-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2612,6 +2684,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-2
     - adv-stormforge-reach-act-commons-return-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2649,6 +2722,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-3
     - adv-stormforge-reach-act-commons-return-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2686,6 +2760,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-extension-4
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2723,6 +2798,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-mechanism
     - adv-stormforge-reach-act-commons-return-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2760,6 +2836,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-a-camp
     - adv-stormforge-reach-act-commons-return-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 81
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2803,6 +2880,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-balance
     - adv-stormforge-reach-act-commons-return-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2840,7 +2918,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-commons-return-trial-b-camp
     - adv-stormforge-reach-act-commons-return-extension-1
     AllowReplay: 0
-    RewardCoins: 81
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -2883,6 +2962,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-stormforge-reach-act-tram-priority-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2920,6 +3000,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-witness
     - adv-stormforge-reach-act-tram-priority-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2957,6 +3038,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-record
     - adv-stormforge-reach-act-tram-priority-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2995,6 +3077,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-dispute
     - adv-stormforge-reach-act-tram-priority-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3033,6 +3116,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-action
     - adv-stormforge-reach-act-tram-priority-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3071,6 +3155,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-dispute
     - adv-stormforge-reach-act-tram-priority-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3109,6 +3194,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-1
     - adv-stormforge-reach-act-tram-priority-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3147,6 +3233,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-2
     - adv-stormforge-reach-act-tram-priority-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3185,6 +3272,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-1
     - adv-stormforge-reach-act-tram-priority-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3222,6 +3310,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-2
     - adv-stormforge-reach-act-tram-priority-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3259,6 +3348,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-3
     - adv-stormforge-reach-act-tram-priority-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3296,6 +3386,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-extension-4
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3333,6 +3424,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-mechanism
     - adv-stormforge-reach-act-tram-priority-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3370,7 +3462,8 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-a-camp
     - adv-stormforge-reach-act-tram-priority-dispute
     AllowReplay: 0
-    RewardCoins: 91
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3413,6 +3506,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-balance
     - adv-stormforge-reach-act-tram-priority-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3450,6 +3544,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-tram-priority-trial-b-camp
     - adv-stormforge-reach-act-tram-priority-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 91
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3493,6 +3588,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - adv-stormforge-reach-act-machine-testimony-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3530,6 +3626,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-witness
     - adv-stormforge-reach-act-machine-testimony-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3567,6 +3664,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-record
     - adv-stormforge-reach-act-machine-testimony-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3605,6 +3703,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-dispute
     - adv-stormforge-reach-act-machine-testimony-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3643,6 +3742,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-action
     - adv-stormforge-reach-act-machine-testimony-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3663,7 +3763,7 @@ MonoBehaviour:
     Level: 1
     AdventureId: stormforge-reach-star-5
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-4
+    - adventure-complete-stormforge-reach-inquiry-tram-current
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3680,6 +3780,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-dispute
     - adv-stormforge-reach-act-machine-testimony-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3718,6 +3819,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-1
     - adv-stormforge-reach-act-machine-testimony-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3756,6 +3858,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-2
     - adv-stormforge-reach-act-machine-testimony-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3794,6 +3897,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-1
     - adv-stormforge-reach-act-machine-testimony-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3831,6 +3935,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-2
     - adv-stormforge-reach-act-machine-testimony-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3868,6 +3973,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-3
     - adv-stormforge-reach-act-machine-testimony-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3905,6 +4011,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-extension-4
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3942,6 +4049,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-mechanism
     - adv-stormforge-reach-act-machine-testimony-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3979,6 +4087,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-a-camp
     - adv-stormforge-reach-act-machine-testimony-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 101
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4022,6 +4131,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-balance
     - adv-stormforge-reach-act-machine-testimony-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4059,6 +4169,7 @@ MonoBehaviour:
     - adv-stormforge-reach-act-machine-testimony-trial-b-camp
     - adv-stormforge-reach-act-machine-testimony-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 101
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4091,7 +4202,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-power-theft-evidence
-    Title: 'The Missing Light: Evidence'
+    Title: Mend the platform lamp
     Position: {x: 0.5999377, y: 0.073926724}
     FieldPosition: {x: 0.5999377, y: 0.073926724}
     Trigger: 0
@@ -4102,6 +4213,7 @@ MonoBehaviour:
     - path-brook
     - adv-power-theft-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4113,21 +4225,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Station Attendant
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-power-theft-evidence
-    AdventureRequiredFlags: []
+    AdventureId: stormforge-reach-local-station-lamp-offer
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-power-theft-mechanism
-    Title: 'The Missing Light: Test the Evidence'
+    Title: Mend the platform lamp
     Position: {x: 0.6533822, y: 0.05885398}
     FieldPosition: {x: 0.6533822, y: 0.05885398}
     Trigger: 0
@@ -4138,6 +4251,7 @@ MonoBehaviour:
     - adv-power-theft-evidence
     - adv-power-theft-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4149,32 +4263,33 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Station Attendant
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-power-theft-mechanism
+    AdventureId: stormforge-reach-local-station-lamp
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-power-theft-evidence
+    - local-job-active-stormforge-reach-local-station-lamp
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-power-theft-resolution
-    Title: 'The Missing Light: Your Resolution'
+    Title: Route current to the tram
     Position: {x: 0.46412465, y: 0.45155302}
     FieldPosition: {x: 0.46412465, y: 0.45155302}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-power-theft-mechanism
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4186,22 +4301,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Tessa, Tram Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-power-theft-resolution
+    AdventureId: stormforge-reach-inquiry-tram-current
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-power-theft-mechanism
+    - adventure-complete-stormforge-reach-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-automaton-name-evidence
-    Title: 'A Name Beyond the Serial: Evidence'
+    Title: Free the jammed loading arm
     Position: {x: 0.54142, y: 0.4631532}
     FieldPosition: {x: 0.54142, y: 0.4631532}
     Trigger: 0
@@ -4212,6 +4327,7 @@ MonoBehaviour:
     - path-bridge
     - adv-automaton-name-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4223,21 +4339,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Rail Mechanic
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-automaton-name-evidence
-    AdventureRequiredFlags: []
+    AdventureId: stormforge-reach-local-loading-arm-offer
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-automaton-name-mechanism
-    Title: 'A Name Beyond the Serial: Test the Evidence'
+    Title: Free the jammed loading arm
     Position: {x: 0.5941103, y: 0.34376392}
     FieldPosition: {x: 0.5941103, y: 0.34376392}
     Trigger: 0
@@ -4248,6 +4365,7 @@ MonoBehaviour:
     - adv-automaton-name-evidence
     - adv-automaton-name-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4259,16 +4377,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Rail Mechanic
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-automaton-name-mechanism
+    AdventureId: stormforge-reach-local-loading-arm
     AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-automaton-name-evidence
+    - local-job-active-stormforge-reach-local-loading-arm
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4285,6 +4403,7 @@ MonoBehaviour:
     - adv-automaton-name-mechanism
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4322,6 +4441,7 @@ MonoBehaviour:
     - lorekeeper
     - adv-storm-observatory-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4358,6 +4478,7 @@ MonoBehaviour:
     - adv-storm-observatory-evidence
     - adv-storm-observatory-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4395,6 +4516,7 @@ MonoBehaviour:
     - adv-storm-observatory-mechanism
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4432,6 +4554,7 @@ MonoBehaviour:
     - path-rise
     - adv-underforge-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4468,6 +4591,7 @@ MonoBehaviour:
     - adv-underforge-evidence
     - adv-underforge-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4505,6 +4629,7 @@ MonoBehaviour:
     - adv-underforge-mechanism
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4541,6 +4666,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4577,6 +4703,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4614,6 +4741,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4652,6 +4780,7 @@ MonoBehaviour:
     - guardian
     - adv-champion
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4688,6 +4817,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-champion-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4735,6 +4865,7 @@ MonoBehaviour:
     - guardian
     - adv-elite
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4771,6 +4902,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-elite-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4820,6 +4952,7 @@ MonoBehaviour:
     - guardian
     - adv-legendary
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4856,6 +4989,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-legendary-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4899,6 +5033,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-05
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4935,6 +5070,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-05-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 140
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4983,6 +5119,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-15
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5019,6 +5156,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-15-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 240
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5066,6 +5204,7 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds: []
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5103,6 +5242,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5139,6 +5279,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5175,6 +5316,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5206,11 +5348,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5229,7 +5371,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
-    Level: 14
+    Level: 42
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -5243,11 +5385,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5280,11 +5422,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5305,7 +5447,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5317,11 +5460,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5342,7 +5485,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5354,11 +5498,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5379,7 +5523,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5391,11 +5536,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5416,7 +5561,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5428,11 +5574,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5453,7 +5599,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5470,6 +5617,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 1
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5506,7 +5654,8 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5527,7 +5676,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5539,11 +5689,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 24
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5564,7 +5714,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-stormforge-reach-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

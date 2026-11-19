@@ -26,6 +26,13 @@ MonoBehaviour:
   BattleArt: {fileID: 21300000, guid: 93c1b6c5a88f1fb4fa2824448322c4ec, type: 3}
   MapSize: {x: 3200, y: 5685.866}
   FieldSize: {x: 3200, y: 5685.866}
+  CommonWildBaseHpCap: 55
+  CommonWildOffencePercent: 90
+  ChallengeBudgets:
+  - NodeId: guardian
+    HpPercent: 85
+    OffencePercent: 74
+    DefencePercent: 100
   EncounterPool:
   - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
   - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
@@ -48,6 +55,7 @@ MonoBehaviour:
     - exploration-cache-4
     - roaming-wild-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -85,6 +93,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - return-passage
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -124,6 +133,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-4
     - adv-watchkeepers-name-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -163,7 +173,8 @@ MonoBehaviour:
     - adv-watchkeepers-name-resolution
     - adv-village-fear-evidence
     - roaming-wild-2
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -202,6 +213,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-2
     - trail-path-bridge-wild-canopy-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -240,7 +252,8 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - adv-village-fear-resolution
     - adv-lost-choir-evidence
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -284,7 +297,8 @@ MonoBehaviour:
     - adv-buried-refuge-evidence
     - adv-legendary-invitation
     AllowReplay: 0
-    RewardCoins: 20
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -330,7 +344,8 @@ MonoBehaviour:
     - roaming-wild-9
     - roaming-wild-10
     - roaming-wild-11
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 40
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -371,6 +386,7 @@ MonoBehaviour:
     - adv-buried-refuge-resolution
     - adv-patient-relic-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -409,6 +425,7 @@ MonoBehaviour:
     - adv-patient-relic-resolution
     - adv-false-register-evidence
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -437,7 +454,7 @@ MonoBehaviour:
     Level: 81
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-5
+    - adventure-complete-umbral-hollow-star-3
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -455,6 +472,7 @@ MonoBehaviour:
     - trail-shrine-guardian-1
     - adv-false-register-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -500,6 +518,7 @@ MonoBehaviour:
     - adv-concord-tower-08-camp
     - adv-concord-tower-18-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 250
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -538,6 +557,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-umbral-hollow-act-civilian-names-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -578,6 +598,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-conclusion
     - adv-umbral-hollow-act-answering-choir-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -614,6 +635,7 @@ MonoBehaviour:
     - path-brook
     - wild-meadow
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -652,6 +674,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-conclusion
     - adv-umbral-hollow-act-refuge-exit-witness
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -688,6 +711,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - path-bridge
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -724,6 +748,7 @@ MonoBehaviour:
     - path-bridge
     - wild-canopy
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -761,6 +786,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - adv-umbral-hollow-act-refuge-exit-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -797,6 +823,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-1
     - trail-wild-canopy-lorekeeper-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -833,6 +860,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-2
     - trail-wild-canopy-lorekeeper-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -869,6 +897,7 @@ MonoBehaviour:
     - trail-wild-canopy-lorekeeper-3
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -905,6 +934,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -941,6 +971,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-1
     - trail-lorekeeper-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -977,6 +1008,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-2
     - trail-lorekeeper-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1013,6 +1045,7 @@ MonoBehaviour:
     - trail-lorekeeper-wild-ruins-3
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1049,6 +1082,7 @@ MonoBehaviour:
     - wild-ruins
     - trail-wild-ruins-path-rise-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1085,6 +1119,7 @@ MonoBehaviour:
     - trail-wild-ruins-path-rise-1
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1121,6 +1156,7 @@ MonoBehaviour:
     - path-rise
     - sentinel
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1157,6 +1193,7 @@ MonoBehaviour:
     - sentinel
     - trail-sentinel-shrine-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1193,6 +1230,7 @@ MonoBehaviour:
     - trail-sentinel-shrine-1
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1229,6 +1267,7 @@ MonoBehaviour:
     - shrine
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1265,6 +1304,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-4
     - trail-traveler-path-brook-1
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 20
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1302,6 +1342,7 @@ MonoBehaviour:
     - wild-meadow
     - trail-wild-meadow-traveler-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1338,6 +1379,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-1
     - trail-wild-meadow-traveler-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1374,6 +1416,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-2
     - trail-wild-meadow-traveler-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1410,6 +1453,7 @@ MonoBehaviour:
     - trail-wild-meadow-traveler-3
     - traveler
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1446,6 +1490,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 120
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1482,6 +1527,7 @@ MonoBehaviour:
     - wild-canopy
     - trail-wild-canopy-treasure-cache-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1518,6 +1564,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-1
     - trail-wild-canopy-treasure-cache-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1554,6 +1601,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-2
     - trail-wild-canopy-treasure-cache-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1590,6 +1638,7 @@ MonoBehaviour:
     - trail-wild-canopy-treasure-cache-3
     - treasure-cache
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1627,6 +1676,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - adv-camp-sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 75
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1671,6 +1721,7 @@ MonoBehaviour:
     - lorekeeper
     - trail-lorekeeper-sparring-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1707,6 +1758,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-1
     - trail-lorekeeper-sparring-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1743,6 +1795,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-2
     - trail-lorekeeper-sparring-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1779,6 +1832,7 @@ MonoBehaviour:
     - trail-lorekeeper-sparring-3
     - sparring
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1815,6 +1869,7 @@ MonoBehaviour:
     - traveler
     - trail-traveler-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1851,6 +1906,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-1
     - trail-traveler-path-brook-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1887,6 +1943,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-2
     - trail-traveler-path-brook-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1923,6 +1980,7 @@ MonoBehaviour:
     - trail-traveler-path-brook-3
     - path-brook
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1959,6 +2017,7 @@ MonoBehaviour:
     - sparring
     - trail-sparring-wild-ruins-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -1995,6 +2054,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-1
     - trail-sparring-wild-ruins-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2031,6 +2091,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-2
     - trail-sparring-wild-ruins-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2067,6 +2128,7 @@ MonoBehaviour:
     - trail-sparring-wild-ruins-3
     - wild-ruins
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2102,6 +2164,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - keeper
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2137,6 +2200,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2174,6 +2238,7 @@ MonoBehaviour:
     - lorekeeper
     - sparring
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2209,6 +2274,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2245,6 +2311,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2282,6 +2349,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-1
     - adv-umbral-hollow-act-civilian-names-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2319,6 +2387,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-witness
     - adv-umbral-hollow-act-civilian-names-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2356,6 +2425,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-record
     - adv-umbral-hollow-act-civilian-names-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2394,6 +2464,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-dispute
     - adv-umbral-hollow-act-civilian-names-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2432,6 +2503,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-action
     - adv-umbral-hollow-act-civilian-names-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2470,6 +2542,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-dispute
     - adv-umbral-hollow-act-civilian-names-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2508,6 +2581,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-1
     - adv-umbral-hollow-act-civilian-names-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2546,6 +2620,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-2
     - adv-umbral-hollow-act-civilian-names-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2584,6 +2659,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-1
     - adv-umbral-hollow-act-civilian-names-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2621,6 +2697,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-2
     - adv-umbral-hollow-act-civilian-names-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2658,6 +2735,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-3
     - adv-umbral-hollow-act-civilian-names-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2695,6 +2773,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-4
     - adv-umbral-hollow-act-civilian-names-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2732,6 +2811,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-5
     - adv-umbral-hollow-act-civilian-names-extension-7
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2769,6 +2849,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-6
     - adv-umbral-hollow-act-civilian-names-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2806,6 +2887,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-extension-7
     - trail-keeper-path-brook-2
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2843,6 +2925,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-mechanism
     - adv-umbral-hollow-act-civilian-names-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2869,7 +2952,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-umbral-hollow-act-civilian-names-trial-a
-    Title: 'Act I: The Civilian Register: The Mechanism Keeper''s Trial'
+    Title: Corvin's Vigil Match
     Position: {x: 0.31077352, y: 0.122091874}
     FieldPosition: {x: 0.31077352, y: 0.122091874}
     Trigger: 2
@@ -2880,6 +2963,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-trial-a-camp
     - adv-umbral-hollow-act-civilian-names-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 108
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2908,7 +2992,7 @@ MonoBehaviour:
     Level: 74
     AdventureId: 
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-act-civilian-names-mechanism
+    - adventure-complete-umbral-hollow-star-5
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -2925,6 +3009,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-balance
     - adv-umbral-hollow-act-civilian-names-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -2962,7 +3047,8 @@ MonoBehaviour:
     - adv-umbral-hollow-act-civilian-names-trial-b-camp
     - adv-umbral-hollow-act-civilian-names-extension-1
     AllowReplay: 0
-    RewardCoins: 108
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3007,6 +3093,7 @@ MonoBehaviour:
     - trail-keeper-path-brook-2
     - adv-umbral-hollow-act-answering-choir-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3044,6 +3131,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-witness
     - adv-umbral-hollow-act-answering-choir-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3081,6 +3169,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-record
     - adv-umbral-hollow-act-answering-choir-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3119,6 +3208,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-dispute
     - adv-umbral-hollow-act-answering-choir-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3157,6 +3247,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-action
     - adv-umbral-hollow-act-answering-choir-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3195,6 +3286,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-dispute
     - adv-umbral-hollow-act-answering-choir-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3233,6 +3325,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-1
     - adv-umbral-hollow-act-answering-choir-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3271,6 +3364,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-2
     - adv-umbral-hollow-act-answering-choir-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3309,6 +3403,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-1
     - adv-umbral-hollow-act-answering-choir-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3346,6 +3441,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-2
     - adv-umbral-hollow-act-answering-choir-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3383,6 +3479,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-3
     - adv-umbral-hollow-act-answering-choir-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3420,6 +3517,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-4
     - adv-umbral-hollow-act-answering-choir-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3457,6 +3555,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-5
     - adv-umbral-hollow-act-answering-choir-extension-7
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3494,6 +3593,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-6
     - adv-umbral-hollow-act-answering-choir-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3531,6 +3631,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-extension-7
     - trail-wild-meadow-path-bridge-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3568,6 +3669,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-mechanism
     - adv-umbral-hollow-act-answering-choir-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3605,7 +3707,8 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-trial-a-camp
     - adv-umbral-hollow-act-answering-choir-dispute
     AllowReplay: 0
-    RewardCoins: 118
+    PracticeReserve: 0
+    RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
     RandomTreasureRewards: {fileID: 0}
@@ -3650,6 +3753,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-balance
     - adv-umbral-hollow-act-answering-choir-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3687,6 +3791,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-answering-choir-trial-b-camp
     - adv-umbral-hollow-act-answering-choir-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 118
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3732,6 +3837,7 @@ MonoBehaviour:
     - trail-wild-meadow-path-bridge-1
     - adv-umbral-hollow-act-refuge-exit-record
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3769,6 +3875,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-witness
     - adv-umbral-hollow-act-refuge-exit-approach
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3806,6 +3913,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-record
     - adv-umbral-hollow-act-refuge-exit-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3844,6 +3952,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-dispute
     - adv-umbral-hollow-act-refuge-exit-trial-a-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3882,6 +3991,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-action
     - adv-umbral-hollow-act-refuge-exit-trial-a
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3920,6 +4030,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-dispute
     - adv-umbral-hollow-act-refuge-exit-balance
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3958,6 +4069,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-1
     - adv-umbral-hollow-act-refuge-exit-trial-b-camp
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -3996,6 +4108,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-2
     - adv-umbral-hollow-act-refuge-exit-trial-b
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4034,6 +4147,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-1
     - adv-umbral-hollow-act-refuge-exit-extension-3
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4071,6 +4185,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-2
     - adv-umbral-hollow-act-refuge-exit-extension-4
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4108,6 +4223,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-3
     - adv-umbral-hollow-act-refuge-exit-extension-5
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4145,6 +4261,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-4
     - adv-umbral-hollow-act-refuge-exit-extension-6
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4182,6 +4299,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-5
     - adv-umbral-hollow-act-refuge-exit-extension-7
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4219,6 +4337,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-6
     - adv-umbral-hollow-act-refuge-exit-conclusion
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4239,7 +4358,7 @@ MonoBehaviour:
     Level: 1
     AdventureId: umbral-hollow-star-5
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-4
+    - adventure-complete-umbral-hollow-inquiry-safe-lights
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4256,6 +4375,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-extension-7
     - trail-wild-canopy-lorekeeper-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4293,6 +4413,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-mechanism
     - adv-umbral-hollow-act-refuge-exit-trial-a
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4330,6 +4451,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-trial-a-camp
     - adv-umbral-hollow-act-refuge-exit-dispute
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 128
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4375,6 +4497,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-balance
     - adv-umbral-hollow-act-refuge-exit-trial-b
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4412,6 +4535,7 @@ MonoBehaviour:
     - adv-umbral-hollow-act-refuge-exit-trial-b-camp
     - adv-umbral-hollow-act-refuge-exit-extension-1
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 128
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4446,7 +4570,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-watchkeepers-name-evidence
-    Title: 'The Watchkeeper Without a Name: Evidence'
+    Title: Mend the watch lantern
     Position: {x: 0.39921024, y: 0.08457167}
     FieldPosition: {x: 0.39921024, y: 0.08457167}
     Trigger: 0
@@ -4457,6 +4581,7 @@ MonoBehaviour:
     - path-brook
     - adv-watchkeepers-name-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4468,21 +4593,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Doorstep Watcher
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-watchkeepers-name-evidence
-    AdventureRequiredFlags: []
+    AdventureId: umbral-hollow-local-watch-lamp-offer
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-watchkeepers-name-mechanism
-    Title: 'The Watchkeeper Without a Name: Test the Evidence'
+    Title: Mend the watch lantern
     Position: {x: 0.46169677, y: 0.06300286}
     FieldPosition: {x: 0.46169677, y: 0.06300286}
     Trigger: 0
@@ -4493,6 +4619,7 @@ MonoBehaviour:
     - adv-watchkeepers-name-evidence
     - adv-watchkeepers-name-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4504,32 +4631,33 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Doorstep Watcher
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-watchkeepers-name-mechanism
+    AdventureId: umbral-hollow-local-watch-lamp
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-watchkeepers-name-evidence
+    - local-job-active-umbral-hollow-local-watch-lamp
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-watchkeepers-name-resolution
-    Title: 'The Watchkeeper Without a Name: Your Resolution'
+    Title: Carry light between the safe pools
     Position: {x: 0.5217065, y: 0.0463167}
     FieldPosition: {x: 0.5217065, y: 0.0463167}
     Trigger: 0
-    IsStory: 0
+    IsStory: 1
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
     NeighborNodeIds:
     - adv-watchkeepers-name-mechanism
     - wild-meadow
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4541,16 +4669,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Lumi, Vigil Neighbor
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-watchkeepers-name-resolution
+    AdventureId: umbral-hollow-inquiry-safe-lights
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-watchkeepers-name-mechanism
+    - adventure-complete-umbral-hollow-star-4
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4567,6 +4695,7 @@ MonoBehaviour:
     - wild-meadow
     - adv-village-fear-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4603,6 +4732,7 @@ MonoBehaviour:
     - adv-village-fear-evidence
     - adv-village-fear-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4640,6 +4770,7 @@ MonoBehaviour:
     - adv-village-fear-mechanism
     - wild-canopy
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4666,7 +4797,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-lost-choir-evidence
-    Title: 'A Rest Between the Notes: Evidence'
+    Title: Rehang the little choir bell
     Position: {x: 0.5965759, y: 0.46942222}
     FieldPosition: {x: 0.5965759, y: 0.46942222}
     Trigger: 0
@@ -4677,6 +4808,7 @@ MonoBehaviour:
     - wild-canopy
     - adv-lost-choir-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4688,21 +4820,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Choir Listener
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-lost-choir-evidence
-    AdventureRequiredFlags: []
+    AdventureId: umbral-hollow-local-choir-bell-offer
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-lost-choir-mechanism
-    Title: 'A Rest Between the Notes: Test the Evidence'
+    Title: Rehang the little choir bell
     Position: {x: 0.5537808, y: 0.4986113}
     FieldPosition: {x: 0.5537808, y: 0.4986113}
     Trigger: 0
@@ -4713,6 +4846,7 @@ MonoBehaviour:
     - adv-lost-choir-evidence
     - adv-lost-choir-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4724,16 +4858,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Choir Listener
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-lost-choir-mechanism
+    AdventureId: umbral-hollow-local-choir-bell
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-lost-choir-evidence
+    - local-job-active-umbral-hollow-local-choir-bell
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4750,6 +4884,7 @@ MonoBehaviour:
     - adv-lost-choir-mechanism
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4776,7 +4911,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-buried-refuge-evidence
-    Title: 'The Door Behind the Reliquary: Evidence'
+    Title: Release the refuge door
     Position: {x: 0.6202721, y: 0.46506742}
     FieldPosition: {x: 0.6202721, y: 0.46506742}
     Trigger: 0
@@ -4787,6 +4922,7 @@ MonoBehaviour:
     - lorekeeper
     - adv-buried-refuge-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4798,21 +4934,22 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Refuge Caretaker
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-buried-refuge-evidence
-    AdventureRequiredFlags: []
+    AdventureId: umbral-hollow-local-refuge-door-offer
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
   - Id: adv-buried-refuge-mechanism
-    Title: 'The Door Behind the Reliquary: Test the Evidence'
+    Title: Release the refuge door
     Position: {x: 0.62010825, y: 0.3973675}
     FieldPosition: {x: 0.62010825, y: 0.3973675}
     Trigger: 0
@@ -4823,6 +4960,7 @@ MonoBehaviour:
     - adv-buried-refuge-evidence
     - adv-buried-refuge-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4834,16 +4972,16 @@ MonoBehaviour:
     StoryPhases: []
     TargetWorldId: 
     TargetNodeId: 
-    Speaker: 
+    Speaker: Refuge Caretaker
     Portrait: {fileID: 0}
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-buried-refuge-mechanism
+    AdventureId: umbral-hollow-local-refuge-door
     AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-buried-refuge-evidence
+    - local-job-active-umbral-hollow-local-refuge-door
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4860,6 +4998,7 @@ MonoBehaviour:
     - adv-buried-refuge-mechanism
     - path-rise
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4897,6 +5036,7 @@ MonoBehaviour:
     - path-rise
     - adv-patient-relic-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4933,6 +5073,7 @@ MonoBehaviour:
     - adv-patient-relic-evidence
     - adv-patient-relic-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -4970,6 +5111,7 @@ MonoBehaviour:
     - adv-patient-relic-mechanism
     - sentinel
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5007,6 +5149,7 @@ MonoBehaviour:
     - sentinel
     - adv-false-register-mechanism
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5043,6 +5186,7 @@ MonoBehaviour:
     - adv-false-register-evidence
     - adv-false-register-resolution
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5080,6 +5224,7 @@ MonoBehaviour:
     - adv-false-register-mechanism
     - shrine
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5116,6 +5261,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5152,6 +5298,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - lorekeeper
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5189,6 +5336,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - guardian
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5227,6 +5375,7 @@ MonoBehaviour:
     - guardian
     - adv-champion
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5263,6 +5412,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-champion-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5311,6 +5461,7 @@ MonoBehaviour:
     - guardian
     - adv-elite
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5347,6 +5498,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-elite-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 300
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5396,6 +5548,7 @@ MonoBehaviour:
     - guardian
     - adv-legendary
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5432,6 +5585,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-legendary-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 220
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5475,6 +5629,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-08
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5511,6 +5666,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-08-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 170
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5560,6 +5716,7 @@ MonoBehaviour:
     - guardian
     - adv-concord-tower-18
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5596,6 +5753,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - adv-concord-tower-18-camp
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 270
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5643,6 +5801,7 @@ MonoBehaviour:
     - wild-ruins
     NeighborNodeIds: []
     AllowReplay: 1
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5680,6 +5839,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5716,6 +5876,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5752,6 +5913,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - arrival
     AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 0
     UseCustomTreasureRewards: 1
     TreasureRewards: []
@@ -5783,11 +5945,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - arrival
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - arrival
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5806,7 +5968,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
-    Level: 23
+    Level: 72
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
@@ -5820,11 +5982,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-meadow
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-meadow
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5857,11 +6019,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5882,7 +6044,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5894,11 +6057,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5919,7 +6082,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5931,11 +6095,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5956,7 +6120,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-1
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5968,11 +6133,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -5993,7 +6158,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6005,11 +6171,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6030,7 +6196,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6047,6 +6214,7 @@ MonoBehaviour:
     NeighborNodeIds:
     - wild-ruins
     AllowReplay: 1
+    PracticeReserve: 1
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6079,11 +6247,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6104,7 +6272,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6116,11 +6285,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6141,7 +6310,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6153,11 +6323,11 @@ MonoBehaviour:
     Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 0
-    PrerequisiteNodeIds:
-    - wild-ruins
+    PrerequisiteNodeIds: []
     NeighborNodeIds:
     - wild-ruins
-    AllowReplay: 1
+    AllowReplay: 0
+    PracticeReserve: 0
     RewardCoins: 33
     UseCustomTreasureRewards: 0
     TreasureRewards: []
@@ -6178,7 +6348,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags: []
+    AdventureRequiredFlags:
+    - adventure-complete-umbral-hollow-star-2
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

@@ -8,6 +8,7 @@ namespace Aevareth.UI
     /// Non-interactive, editor-authored waypoint medallion. The active journey objective is always read
     /// from WorldMapScreen; this component never mutates progress, moves the player or saves.
     /// </summary>
+    [DefaultExecutionOrder(100)]
     public sealed class PlatformerQuestGuide : MonoBehaviour
     {
         /// <summary>Where the small arrow points. Only the active objective decides it, never the player's heading.</summary>
@@ -55,13 +56,19 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerQuestMarker _marker;
 
         private WorldMapScreen _owner;
+        private Aevareth.Adventure.WorldProgress _guidedProgress;
+        private bool _lookingForOffer;
         private PlatformerAdventureView _course;
         private PlatformerStoryPresentation _presentation;
         private PlatformerStoryProp[] _props = Array.Empty<PlatformerStoryProp>();
         private PlatformerStoryPoint[] _points = Array.Empty<PlatformerStoryPoint>();
         private PlatformerStoryPoint _target;
         private PlatformerRoutePlanner.Graph _graph;
+        private Vector2 _plannedFrom, _plannedGoal, _plannedStop;
+        private float _nextPlanAt;
         private float _nextRefreshAt;
+        private readonly System.Collections.Generic.List<(PlatformerStoryPoint Point, string Location)> _offers =
+            new System.Collections.Generic.List<(PlatformerStoryPoint Point, string Location)>();
         private string _worldId;
         private string _locationId;
         private Transform[] _activeWaypoints = Array.Empty<Transform>();
@@ -101,19 +108,51 @@ namespace Aevareth.UI
 
         public void RefreshTarget()
         {
+            _guidedProgress = _owner?.PlatformerProgress;
             _nextRefreshAt = Time.unscaledTime + _refreshSeconds;
             PlatformerStoryPoint candidate = null;
             string world = null, location = null;
-            if (_owner != null && _owner.CurrentMap != null && _course != null &&
-                _owner.TryGetPlatformerGuideLocation(out world, out location))
+            _lookingForOffer=false;
+            _offers.Clear();
+            if (_owner != null && _owner.CurrentMap != null && _course != null)
             {
+                if (!_owner.TryGetPlatformerGuideLocation(out world, out location) && _player != null)
+                {
+                    _lookingForOffer=true;
+                    _owner.CollectLocalOffers(_points, _offers);
+                    SelectNearbyOffer(world);
+                    return;
+                }
                 foreach (var point in _points)
-                    if (point != null && point.Matches(world, location))
+                    if (!string.IsNullOrEmpty(location) && point != null && point.Matches(world, location))
                     { candidate = point; break; }
             }
 
+            SelectTarget(world, location, candidate);
+        }
+
+        private void SelectNearbyOffer(string world)
+        {
+            float nearest = 25f;
+            PlatformerStoryPoint candidate = null;
+            string location = null;
+            foreach (var offer in _offers)
+            {
+                float distance = ((Vector2)_player.position - offer.Point.GuidePosition).sqrMagnitude;
+                if (distance >= nearest) continue;
+                nearest = distance;
+                candidate = offer.Point;
+                location = offer.Location;
+            }
+            SelectTarget(world, location, candidate);
+        }
+
+        private void SelectTarget(string world, string location, PlatformerStoryPoint candidate)
+        {
             if (candidate != _target || !string.Equals(location, _locationId, StringComparison.Ordinal))
             {
+                _marker?.ClearTarget();
+                _nextPlanAt = 0f;
                 _activeWaypoints = Array.Empty<Transform>();
                 _lastReachedWaypoint = -1;
                 foreach (var route in _routes ?? Array.Empty<AuthoredRoute>())
@@ -182,8 +221,14 @@ namespace Aevareth.UI
             // No authored route: follow the course's real platforms. Falling, respawning or a new
             // objective simply plans again from wherever the avatar now stands.
             Vector2 goal = _target.GuidePosition;
-            if (_graph != null && _graph.TryNext(player, goal, out Vector2 stop, out _)) return stop;
-            return goal;
+            if (_graph == null) return goal;
+            if (_nextPlanAt <= 0f || Time.unscaledTime >= _nextPlanAt &&
+                ((player - _plannedFrom).sqrMagnitude > .09f || (goal - _plannedGoal).sqrMagnitude > .04f))
+            {
+                _plannedStop = _graph.TryNext(player, goal, out Vector2 stop, out _) ? stop : goal;
+                _plannedFrom = player; _plannedGoal = goal; _nextPlanAt = Time.unscaledTime + .1f;
+            }
+            return _plannedStop;
         }
 
         private void OnEnable()
@@ -214,7 +259,9 @@ namespace Aevareth.UI
 
         private void LateUpdate()
         {
-            if (Time.unscaledTime >= _nextRefreshAt) RefreshTarget();
+            if (!ReferenceEquals(_guidedProgress, _owner?.PlatformerProgress) ||
+                !_lookingForOffer && _target == null && Time.unscaledTime >= _nextRefreshAt) RefreshTarget();
+            else if (_lookingForOffer && _player != null) SelectNearbyOffer(_worldId);
             bool onCourse = _target != null && _owner != null &&
                 _course != null && !_course.IsPauseOpen && !_owner.IsModalOpen &&
                 !_owner.IsLoading && !_owner.IsTravelling &&
@@ -240,17 +287,20 @@ namespace Aevareth.UI
             if (aim == Aim.Left) _lastLeft = true; else if (aim == Aim.Right) _lastLeft = false;
             CurrentAim = aim;
 
-            float wave = .5f + .5f * Mathf.Sin(Time.unscaledTime * _blinkSpeed);
+            bool still = AevarethUiPreferences.ReducedMotion;
+            bool steady = still || AevarethUiPreferences.ReducedFlash;
+            float wave = steady ? 1f : .5f + .5f * Mathf.Sin(Time.unscaledTime * _blinkSpeed);
             float scale = 1f;
             if (aim == Aim.Arrived)
             {
                 // A quiet "you are here": the arrow rests and the medallion breathes a little.
-                scale = 1f + wave * _arrivalScale;
+                if (!still) scale = 1f + wave * _arrivalScale;
             }
             else
             {
                 float target = aim == Aim.Right ? 0f : aim == Aim.Left ? 180f : aim == Aim.Up ? 90f : -90f;
-                _angle = Mathf.MoveTowardsAngle(_angle, target - _spriteForwardDegrees, _turnDegreesPerSecond * Time.unscaledDeltaTime);
+                _angle = still ? target - _spriteForwardDegrees :
+                    Mathf.MoveTowardsAngle(_angle, target - _spriteForwardDegrees, _turnDegreesPerSecond * Time.unscaledDeltaTime);
                 if (_direction != null) _direction.localRotation = Quaternion.Euler(0f, 0f, _angle);
             }
             if (_arrow != null)

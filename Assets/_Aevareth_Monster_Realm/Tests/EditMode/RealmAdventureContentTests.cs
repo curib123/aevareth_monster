@@ -20,14 +20,18 @@ namespace Aevareth.Tests.EditMode
         [Test] public void TenChaptersHaveIncreasingAuthoredBranchesAndExplicitUnmeasuredBudgets()
         {
             Assert.That(_catalog.Chapters.Select(c=>c.MapId),Is.EqualTo(RealmAdventureContent.WorldIds));
+            // These serialized estimates belong to the historical whole-realm expansion. They are not timing samples.
             Assert.That(_catalog.Chapters.First().MinHours,Is.EqualTo(4));Assert.That(_catalog.Chapters.Last().MaxHours,Is.EqualTo(12));
             int previous=0;
             foreach(RealmChapter chapter in _catalog.Chapters)
             {
                 // The retired main acts have many more steps; the side branches and hidden trails have three each.
-                var branches=_catalog.Quests.Where(q=>q.MapId==chapter.MapId&&q.Optional&&q.ActivityIds.Length<=3&&!q.Id.EndsWith("-legendary-investigation",StringComparison.Ordinal)).ToArray();
+                var branches=_catalog.Quests.Where(q=>q.MapId==chapter.MapId&&q.Optional&&!q.IsLocalJob&&q.ActivityIds.Length<=3&&!q.Id.EndsWith("-legendary-investigation",StringComparison.Ordinal)).ToArray();
                 Assert.That(branches.Length,Is.GreaterThanOrEqualTo(previous));previous=branches.Length;
-                Assert.That(chapter.MainActivityIds,Has.Length.EqualTo(FallingStarStory.BeatsPerWorld),"The Falling Star is each world's one main story: seven short steps.");
+                var world = FallingStarStory.Find(chapter.MapId);
+                Assert.That(chapter.MainActivityIds, Is.EqualTo(LocalAdventure.ChapterOrder(world)));
+                Assert.That(chapter.MainActivityIds.Length, Is.EqualTo(FallingStarStory.BeatsPerWorld + world.Index / 4));
+                Assert.That(_catalog.Quests.Count(q => q.MapId == world.Id && q.IsLocalJob && !q.Retired), Is.EqualTo(1 + world.Index / 3));
                 Assert.That(chapter.MainActivityIds.Select(id=>_catalog.FindActivity(id).Prompt).Distinct().Count(),Is.EqualTo(chapter.MainActivityIds.Length));
                 Assert.That(branches.All(q=>q.ActivityIds.Length==3),Is.True);
             }
@@ -60,8 +64,12 @@ namespace Aevareth.Tests.EditMode
                 }
             }
             Assert.That(catalog.Chapters.Length, Is.EqualTo(10));
-            Assert.That(catalog.Activities.Length, Is.EqualTo(785 + 70), "Every earlier activity is kept, plus seven Falling Star steps in each of ten worlds.");
-            Assert.That(catalog.Quests.Length, Is.EqualTo(95 + 10), "Every earlier quest is kept, plus one Falling Star quest per world.");
+            int jobs = FallingStarStory.Worlds.Sum(w => LocalAdventure.Jobs(w.Index).Length);
+            int inquiries = FallingStarStory.Worlds.Sum(w => LocalAdventure.Investigations(w.Index).Length);
+            Assert.That(catalog.Activities.Length, Is.EqualTo(785 + 70 + jobs * 2 + inquiries + 1), "Archive, story, job offers and tasks, investigations, Rowan.");
+            Assert.That(catalog.Quests.Length, Is.EqualTo(95 + 10 + jobs + inquiries));
+            Assert.That(catalog.Activities.Select(a => a.Id), Is.EquivalentTo(_catalog.Activities.Select(a => a.Id)));
+            Assert.That(catalog.Quests.Select(q => q.Id), Is.EquivalentTo(_catalog.Quests.Select(q => q.Id)));
             Assert.That(catalog.Challenges.Length, Is.EqualTo(51));
         }
 
@@ -115,12 +123,18 @@ namespace Aevareth.Tests.EditMode
         {
             var puzzles=_catalog.Activities.Where(a=>a.Kind==AdventureKind.Puzzle).ToArray();
             Assert.That(puzzles.Length,Is.GreaterThanOrEqualTo(200));
+            var field = FallingStarStory.Worlds.SelectMany(w => LocalAdventure.Investigations(w.Index).Select(t => t.Id(w.Id))).ToHashSet();
             foreach(var puzzle in puzzles)
             {
-                Assert.That(puzzle.Choices,Has.Length.EqualTo(4),puzzle.Id);
+                Assert.That(puzzle.Choices,Has.Length.EqualTo(field.Contains(puzzle.Id) ? 2 : 4),puzzle.Id);
                 Assert.That(puzzle.Choices.Count(c=>c.Correct),Is.EqualTo(1),puzzle.Id);
                 Assert.That(puzzle.Choices.Where(c=>!c.Correct).All(c=>!string.IsNullOrWhiteSpace(c.Response)&&c.GrantedFlags.Length==0),Is.True,puzzle.Id);
-                Assert.That(puzzle.Choices.Single(c=>c.Id=="hint").Correct,Is.False,puzzle.Id);
+                if (field.Contains(puzzle.Id))
+                {
+                    Assert.That(puzzle.Choices.Single(c => c.Correct).Id, Is.EqualTo("restore"), puzzle.Id);
+                    Assert.That(puzzle.Choices.Select(c => c.Caption), Is.Unique, puzzle.Id);
+                }
+                else Assert.That(puzzle.Choices.Single(c=>c.Id=="hint").Correct,Is.False,puzzle.Id);
             }
             Assert.That(puzzles.Select(p=>p.Prompt).Distinct().Count(),Is.GreaterThanOrEqualTo(180));
             Assert.That(puzzles.Select(p=>Array.FindIndex(p.Choices,c=>c.Correct)).Distinct().Count(),Is.GreaterThan(1),"Solutions must not always occupy the first UI button.");
@@ -132,7 +146,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var finale=_catalog.FindActivity(FallingStarStory.BeatId(map,FallingStarStory.BeatsPerWorld));
                 foreach(string id in new[]{ItemIds.EmpowerElixir,ItemIds.WeakeningFlask})Assert.That(finale.Rewards.Count(grant=>grant.ItemId==id&&grant.Count==1),Is.EqualTo(1),map);
-                Assert.That(finale.Rewards.Count(grant=>grant.ItemId.StartsWith("prism-",StringComparison.Ordinal)&&grant.Count==2),Is.EqualTo(1),map);
+                Assert.That(finale.Rewards.Count(grant=>grant.ItemId.StartsWith("prism-",StringComparison.Ordinal)&&grant.Count==2+FallingStarStory.Find(map).Index/3),Is.EqualTo(1),map);
             }
         }
 
@@ -227,6 +241,110 @@ namespace Aevareth.Tests.EditMode
             }
             Assert.That(saved.Activities.Count(a=>a.Kind==AdventureKind.Camp),Is.EqualTo(174));
             Assert.That(saved.Activities.Where(a=>a.Kind==AdventureKind.Camp).All(a=>a.RewardCoins==0&&a.RewardExperience==0&&a.Rewards.Length==0),Is.True);
+        }
+
+        [TestCase("dawnspire-sanctuary", LocalAdventure.SunTerraceCamp, 89.32f)]
+        [TestCase("venomfen-marsh", LocalAdventure.ReedbedCamp, 73.90f)]
+        [TestCase("venomfen-marsh", LocalAdventure.MarshLandingCamp, 122.50f)]
+        [TestCase("venomfen-marsh", LocalAdventure.SpringCamp, 233.20f)]
+        [Timeout(180000)]
+        public void RoadsideRestHealsAnInjuredCompanionAndReturnsBeforeTakingAnyJob(string region, string campId, float x)
+        {
+            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
+                .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
+            bool rested = false;
+            GuidedCampaignWalk.Play("route-a", null, (session, map, _, phase) =>
+            {
+                if (rested || map.Id != region || phase != "start") return;
+                var origin = session.GetCurrentNode(map);
+                var camp = map.Nodes.Single(n => n.Id == campId);
+                using var course = ExplorationWorldAudit.OpenCourse.Open(region);
+                var points = course.Root.GetComponentsInChildren<Aevareth.UI.PlatformerStoryPoint>(true);
+                var socket = points.Single(p => p.Matches(region, camp.Id));
+                // The Spring's desired center overlaps a neighbor's spacing. The saved supported berth is 1.25 units west.
+                float landing = campId == LocalAdventure.SpringCamp ? 231.95f : x;
+                Assert.That(socket.GuidePosition.x, Is.EqualTo(landing).Within(.02f), campId);
+                Assert.That(Mathf.Abs(socket.GuidePosition.x - x), Is.LessThanOrEqualTo(1.26f), campId);
+                if (campId == LocalAdventure.MarshLandingCamp)
+                {
+                    var crossing = course.Root.GetComponentsInChildren<BoxCollider2D>(true).Single(c => c.name == "Crossing 3");
+                    Assert.That(crossing.enabled && !crossing.isTrigger, Is.True);
+                    Assert.That(crossing.transform.position.x, Is.EqualTo(127.75f).Within(.02f));
+                    var checkpoint = (Transform)new SerializedObject(socket).FindProperty("_checkpoint").objectReferenceValue;
+                    var motor = course.Root.GetComponentInChildren<Aevareth.UI.PlatformerMotor>(true);
+                    var bodyCollider = motor.GetComponent<Collider2D>();
+                    var bodySize = new SerializedObject(bodyCollider).FindProperty("m_Size").vector2Value;
+                    float playerHalfWidth = Mathf.Abs(bodyCollider.transform.lossyScale.x) * bodySize.x * .5f;
+                    Assert.That(playerHalfWidth, Is.GreaterThan(0f));
+                    var campArt = course.Root.GetComponentsInChildren<Transform>(true).Single(tr => tr.name == "Course Visual - " + campId);
+                    float beamLeft = crossing.transform.TransformPoint(crossing.offset - Vector2.right * crossing.size.x * .5f).x;
+                    foreach (float xPosition in new[] { socket.GuidePosition.x, checkpoint.position.x, campArt.position.x })
+                        Assert.That(xPosition + playerHalfWidth + .15f, Is.LessThan(beamLeft), "The standing player and ground artwork clear the raised crossing.");
+                    foreach (string id in LocalAdventure.MarshEncounters)
+                    {
+                        Assert.That(camp.NeighborNodeIds, Does.Contain(id));
+                        var slot = points.Single(p => p.Matches(region, id));
+                        Assert.That(Vector2.Distance(slot.GuidePosition, socket.GuidePosition), Is.LessThan(22f), id);
+                        Assert.That(slot.GuidePosition.y, Is.EqualTo(socket.GuidePosition.y).Within(.15f));
+                    }
+                }
+                // Create a wounded party member in this isolated test journey. Travel and healing use the normal session.
+                typeof(WorldProgress).GetMethod("SetMonsterHp", System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic).Invoke(session.Progress, new object[] { starter.Id, 1 });
+                Assert.That(session.Progress.GetMonsterHp(starter), Is.EqualTo(1));
+                void Travel(string id)
+                {
+                    Assert.That(session.TryBeginPlatformerTravel(map, id), Is.True, session.LastError);
+                    Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                }
+                Travel(camp.Id);
+                var rest = session.GetAdventureActivity(map, camp);
+                Assert.That(rest.Kind, Is.EqualTo(AdventureKind.Camp));
+                int coins = session.Progress.Coins, crystals = session.Progress.Crystals;
+                Assert.That(session.TryResolveAdventureActivity(RealmAdventureCatalog.Load(), rest.Id, "rest", starter.Id,
+                    monsters, Guid.NewGuid().ToString("N")), Is.True, session.LastError);
+                Assert.That(session.Progress.GetMonsterHp(starter), Is.EqualTo(session.Progress.GetMonsterStats(starter).MaxHp));
+                Assert.That(session.Progress.Coins, Is.EqualTo(coins));
+                Assert.That(session.Progress.Crystals, Is.EqualTo(crystals));
+                Travel(origin.Id);
+                rested = true;
+            });
+            Assert.That(rested, Is.True);
+        }
+
+        [TestCase("umbral-hollow", "adv-umbral-hollow-act-civilian-names-trial-a", "Corvin's Vigil Match", 74)]
+        [TestCase("venomfen-marsh", "adv-venomfen-marsh-act-clinic-samples-trial-a", "Vela's Clinic Field Drill", 84)]
+        public void RoadDuelOpensAfterTheClueAndStartsTheAuthoredOpponent(string region, string id, string title, int level)
+        {
+            bool opened = false, locked = false;
+            GuidedCampaignWalk.Play("route-a", null, (session, map, _, phase) =>
+            {
+                if (opened || map.Id != region || session.Progress.CurrentMapId != region) return;
+                var node = map.Nodes.Single(n => n.Id == id);
+                if (!session.IsAdventureComplete(FallingStarStory.BeatId(region, 5)))
+                {
+                    Assert.That(session.IsUnlocked(map, node), Is.False);
+                    locked = true;
+                    return;
+                }
+                Assert.That(locked, Is.True);
+                var origin = session.GetCurrentNode(map);
+                Assert.That(session.TryBeginPlatformerTravel(map, id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                Assert.That(session.VisitNode(map, id, 17), Is.EqualTo(NodeVisitResult.Battle));
+                Assert.That(node.Title, Is.EqualTo(title));
+                Assert.That(session.Encounter.IsTrainer, Is.True);
+                Assert.That(session.Encounter.Enemy, Is.EqualTo(node.TrainerMonster));
+                Assert.That(session.Encounter.Level, Is.EqualTo(level));
+                Assert.That(node.TrainerTeam, Has.Length.EqualTo(4));
+                session.CancelEncounter();
+                Assert.That(session.TryBeginPlatformerTravel(map, origin.Id), Is.True, session.LastError);
+                Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+                opened = true;
+            });
+            Assert.That(opened, Is.True);
         }
 
         [Test] public void EveryWorldHasARealBattleBeforeItsGuardianAndTheGuardianKeepsItsOriginalGates()

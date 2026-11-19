@@ -24263,16 +24263,19 @@ MonoBehaviour:
   _variants:
   - Name: Spores
     Weight: 4
+    Pulses: 0
     Systems:
     - {fileID: 5039383298712587393}
     - {fileID: 1599622206777385249}
   - Name: Toxic Mist
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 1386277336850875721}
     - {fileID: 3613621167135752084}
   - Name: Green Bubbles
     Weight: 3
+    Pulses: 0
     Systems:
     - {fileID: 5384127603784733678}
     - {fileID: 7050063950867898307}

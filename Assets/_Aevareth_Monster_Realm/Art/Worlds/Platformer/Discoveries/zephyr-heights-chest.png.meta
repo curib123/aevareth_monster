@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: a428e5113cad32e43831ba65b68ee5bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1303029528892136422
+    second: zephyr-heights-chest_0
+  - first:
+      213: 8027766401011794265
+    second: zephyr-heights-chest_1
+  - first:
+      213: -6213801998451389279
+    second: zephyr-heights-chest_2
+  - first:
+      213: -5272071161704765457
+    second: zephyr-heights-chest_3
+  - first:
+      213: 8716074294990503
+    second: zephyr-heights-chest_4
+  - first:
+      213: 5384009852658336849
+    second: zephyr-heights-chest_5
+  - first:
+      213: -3926365339315780622
+    second: zephyr-heights-chest_6
+  - first:
+      213: -6650423950478506098
+    second: zephyr-heights-chest_7
+  - first:
+      213: 195425834197621289
+    second: zephyr-heights-chest_8
+  - first:
+      213: -3674768457449702669
+    second: zephyr-heights-chest_9
+  - first:
+      213: -6637964890462132342
+    second: zephyr-heights-chest_10
+  - first:
+      213: -474544727107019077
+    second: zephyr-heights-chest_11
+  - first:
+      213: -7136055789856811190
+    second: zephyr-heights-chest_12
+  - first:
+      213: -2995692020443970733
+    second: zephyr-heights-chest_13
+  - first:
+      213: -5231658347774147358
+    second: zephyr-heights-chest_14
+  - first:
+      213: 578946259456305852
+    second: zephyr-heights-chest_15
+  - first:
+      213: -170171637770424086
+    second: zephyr-heights-chest_16
+  - first:
+      213: 6378815448074095535
+    second: zephyr-heights-chest_17
+  - first:
+      213: 545713070431284131
+    second: zephyr-heights-chest_18
+  - first:
+      213: 5271988931599316331
+    second: zephyr-heights-chest_19
+  - first:
+      213: 5861448050473362148
+    second: zephyr-heights-chest_20
+  - first:
+      213: 6187861766024783922
+    second: zephyr-heights-chest_21
+  - first:
+      213: -1116829070443709432
+    second: zephyr-heights-chest_22
+  - first:
+      213: 7176877426644833981
+    second: zephyr-heights-chest_23
+  - first:
+      213: 5162742068910933917
+    second: zephyr-heights-chest_24
+  - first:
+      213: 524098435184734899
+    second: zephyr-heights-chest_25
+  - first:
+      213: -254131547526994692
+    second: zephyr-heights-chest_26
+  - first:
+      213: -6489717318181631254
+    second: zephyr-heights-chest_27
+  - first:
+      213: -7556848208607975025
+    second: zephyr-heights-chest_28
+  - first:
+      213: 2063103109445756459
+    second: zephyr-heights-chest_29
+  - first:
+      213: -5843123812706260465
+    second: zephyr-heights-chest_30
+  - first:
+      213: 1166636783974552304
+    second: zephyr-heights-chest_31
+  - first:
+      213: -2366150940573527357
+    second: zephyr-heights-chest_32
+  - first:
+      213: -4162685417422675465
+    second: zephyr-heights-chest_33
+  - first:
+      213: -6819515461727056027
+    second: zephyr-heights-chest_34
+  - first:
+      213: -3780606699849402716
+    second: zephyr-heights-chest_35
+  - first:
+      213: 4057112990068793220
+    second: zephyr-heights-chest_36
+  - first:
+      213: -3614234982786374916
+    second: zephyr-heights-chest_37
+  - first:
+      213: -4265061301280961816
+    second: zephyr-heights-chest_38
+  - first:
+      213: -5791785929151947144
+    second: zephyr-heights-chest_39
+  - first:
+      213: 1155559694223503865
+    second: zephyr-heights-chest_40
+  - first:
+      213: -8121289705462598104
+    second: zephyr-heights-chest_41
+  - first:
+      213: 4129715690960783823
+    second: zephyr-heights-chest_42
+  - first:
+      213: -6063341799670814988
+    second: zephyr-heights-chest_43
+  - first:
+      213: 3809987236611431315
+    second: zephyr-heights-chest_44
+  - first:
+      213: -6083142440399449230
+    second: zephyr-heights-chest_45
+  - first:
+      213: 7405957011047081315
+    second: zephyr-heights-chest_46
+  - first:
+      213: -1513258155347921613
+    second: zephyr-heights-chest_47
+  - first:
+      213: 3456645201379669083
+    second: zephyr-heights-chest_48
+  - first:
+      213: 4665358714088064806
+    second: zephyr-heights-chest_49
+  - first:
+      213: -8837063322944765765
+    second: zephyr-heights-chest_50
+  - first:
+      213: -972804657353207372
+    second: zephyr-heights-chest_51
+  - first:
+      213: -4254963385299562834
+    second: zephyr-heights-chest_52
+  - first:
+      213: -3762435300215178340
+    second: zephyr-heights-chest_53
+  - first:
+      213: -4060499954661492567
+    second: zephyr-heights-chest_54
+  - first:
+      213: -7657313567428747242
+    second: zephyr-heights-chest_55
+  - first:
+      213: -4862988069949760727
+    second: zephyr-heights-chest_56
+  - first:
+      213: -1278741944223640674
+    second: zephyr-heights-chest_57
+  - first:
+      213: -6494300340820248933
+    second: zephyr-heights-chest_58
+  - first:
+      213: -8057426907605173467
+    second: zephyr-heights-chest_59
+  - first:
+      213: 7886670151274794063
+    second: zephyr-heights-chest_60
+  - first:
+      213: -7816148330258097853
+    second: zephyr-heights-chest_61
+  - first:
+      213: 3507550172112441605
+    second: zephyr-heights-chest_62
+  - first:
+      213: -5148162055499085944
+    second: zephyr-heights-chest_63
+  - first:
+      213: -4860265955125828391
+    second: zephyr-heights-chest_64
+  - first:
+      213: -7092054711482208244
+    second: zephyr-heights-chest_65
+  - first:
+      213: -483201852838692120
+    second: zephyr-heights-chest_66
+  - first:
+      213: 145938020313658187
+    second: zephyr-heights-chest_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Closed
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 285
+        width: 452
+        height: 470
+      alignment: 9
+      pivot: {x: 0.50442475, y: 0.019148936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7a95dddd297ec4ea573ca3c8532fc6
+      internalID: -1242190745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Opening
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 285
+        width: 452
+        height: 470
+      alignment: 9
+      pivot: {x: 0.50442475, y: 0.019148936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c29485e76713f7f41a5e8e4c2e763379
+      internalID: 118057829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 285
+        width: 452
+        height: 470
+      alignment: 9
+      pivot: {x: 0.50442475, y: 0.019148936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 382c5815208974a439f878774187cfd8
+      internalID: -880162722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9d4a5307e991fab43b5f05fd93cadd90
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Closed: -1242190745
+      Open: -880162722
+      Opening: 118057829
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

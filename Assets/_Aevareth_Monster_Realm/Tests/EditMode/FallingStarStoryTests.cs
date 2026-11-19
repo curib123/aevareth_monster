@@ -92,12 +92,13 @@ namespace Aevareth.Tests.EditMode
                 foreach (var world in FallingStarStory.Worlds)
                 {
                     var chapter = catalog.Chapters.Single(c => c.MapId == world.Id);
-                    Assert.That(chapter.MainActivityIds, Is.EqualTo(world.Beats.Select(b => b.Id)), world.Id);
+                    Assert.That(chapter.MainActivityIds, Is.EqualTo(LocalAdventure.ChapterOrder(world)), world.Id);
                     for (int i = 0; i < world.Beats.Length; i++)
                     {
                         var activity = catalog.FindActivity(world.Beats[i].Id);
                         Assert.That(activity, Is.Not.Null, world.Beats[i].Id);
-                        Assert.That(activity.RequiredFlags, i == 0 ? (IResolveConstraint)Is.Empty : Is.EqualTo(new[] { AdventureFlags.Done(world.Beats[i - 1].Id) }), activity.Id);
+                        int position = Array.IndexOf(chapter.MainActivityIds,activity.Id);
+                        Assert.That(activity.RequiredFlags, position == 0 ? (IResolveConstraint)Is.Empty : Is.EqualTo(new[] { AdventureFlags.Done(chapter.MainActivityIds[position - 1]) }), activity.Id);
                         Assert.That(activity.Postgame, Is.False);
                         Assert.That(activity.Kind == AdventureKind.Challenge, Is.EqualTo(world.Beats[i].Kind == StoryBeatKind.Battle), activity.Id);
                     }
@@ -136,7 +137,7 @@ namespace Aevareth.Tests.EditMode
             {
                 Assert.That(catalog.IsWorldStoryValid(world.Id), Is.True, world.Id);
                 var chapter = catalog.Chapters.Single(c => c.MapId == world.Id);
-                Assert.That(chapter.MainActivityIds, Is.EqualTo(world.Beats.Select(b => b.Id)), world.Id);
+                Assert.That(chapter.MainActivityIds, Is.EqualTo(LocalAdventure.ChapterOrder(world)), world.Id);
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world.Id + ".asset");
                 foreach (var beat in world.Beats)
                 {
@@ -148,13 +149,15 @@ namespace Aevareth.Tests.EditMode
                     // The Guardian keeps its original gate (the shrine just before it); every other step stands alone.
                     Assert.That(node.PrerequisiteNodeIds, node.Id == "guardian" ? (IResolveConstraint)Is.EqualTo(new[] { "shrine" }) : Is.Empty,
                         beat.Id + " must not chain through the earlier road stops.");
-                    string[] gate = beat.Number == 1 ? new string[0] : new[] { AdventureFlags.Done(world.Beats[beat.Number - 2].Id) };
+                    int position=Array.IndexOf(chapter.MainActivityIds,beat.Id);
+                    string[] gate = position == 0 ? new string[0] : new[] { AdventureFlags.Done(chapter.MainActivityIds[position-1]) };
                     Assert.That(node.AdventureRequiredFlags, Is.EqualTo(gate), beat.Id);
                     var fights = new[] { NodeTrigger.Trainer, NodeTrigger.Wild, NodeTrigger.Boss };
                     // A battle step is a real fight; a talking step may stand where a neighbor used to duel (the trainer and team stay saved).
                     if (beat.Kind == StoryBeatKind.Battle) Assert.That(fights.Contains(node.Trigger), Is.True, beat.Id + " trigger " + node.Trigger);
                 }
-                Assert.That(catalog.Quests.Where(q => q.MapId == world.Id && !q.Optional).Select(q => q.Id), Is.EqualTo(new[] { FallingStarStory.QuestId(world.Id) }), world.Id);
+                Assert.That(catalog.Quests.Where(q => q.MapId == world.Id && !q.Optional).Select(q => q.Id),
+                    Is.EquivalentTo(new[] { FallingStarStory.QuestId(world.Id) }.Concat(LocalAdventure.Investigations(world.Index).Select(t=>t.Id(world.Id)))), world.Id);
             }
         }
 

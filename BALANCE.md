@@ -22,7 +22,7 @@ The base battle reward is:
 
 `round(20 × (encounter level + 1) × BattleExperienceScale × encounter multiplier)`
 
-The current values are `BattleExperienceScale = 0.5`, trainer multiplier `1.5`, boss multiplier `2.5`, and quest scale `0.08`. Participant-level reward applies the configured ratio clamp of 0.30–1.50. Quest rewards were left unchanged; the P1 progression fix uses the existing earned-catch-up authority instead of inflating story EXP.
+The current values are `BattleExperienceScale = 0.5`, trainer multiplier `1.5`, boss multiplier `2.5`, and quest scale `0.08`. Participant-level reward applies the configured ratio clamp of 0.30–1.50. Four one-time discoveries per world fund the main route. After Verdant, their combined XP comes from the threshold difference between successive Guardian readiness targets, less the previous Guardian, celebration and current duel rewards. The keeper, first restoration, neighbor and fragment receive 20%, 27%, 23% and 30% of that budget. The active companion receives the quest reward. A free rest can train the owned roster to the current world's readiness target once the fragment has been found.
 
 ### Capture and economy
 
@@ -49,7 +49,13 @@ The configured campaign ranges are monotonic and remain unchanged:
 | Venomfen Marsh | 82 | 92 | 92 |
 | Astral Reverie | 92 | 99 | 99 |
 
-The seeded campaign audit evaluated four scenarios from the actual activity catalog. Its story-only solo path is explicitly optimistic: successful first attempts, free rest, no optional/repeat encounters. The active participant level before each guardian was:
+For the current story, the target solo levels before each Guardian are **11, 19, 29, 39, 49, 59, 69, 79, 89 and 96**. The seeded audit starts with the configured first bond. The opening's moves, earned experience and encounter-only tuning are documented in [Starter balance](docs/starter-balance.md).
+
+The saved ten-world stories reach those levels in the mandatory-reward projection without repeats, purchases, camp training or optional quest XP. In native EditMode battles at each successor's second roaming habitat, an on-level native Common using neutral Basic Strikes won all 16 seeds per world. Median turns from Tideglass through Astral were **2, 2, 2, 3, 4, 3, 4, 4 and 4**. This samples one ordinary habitat per successor and includes enemy moves, passives and criticals.
+
+### Earlier campaign audit
+
+The following results predate the one-time milestone rewards. The audit evaluated four scenarios from the activity catalog and assumed successful fights.
 
 | World | Guardian | Solo | Party 3 round-robin | Party 3 with earned catch-up/rest |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,7 +70,7 @@ The seeded campaign audit evaluated four scenarios from the actual activity cata
 | Venomfen | 92 | 49 | 27 | 87 |
 | Astral | 99 | 55 | 30 | 97 |
 
-There was no level cap hit in these projections. The selected policy is optional-training progression with earned camp catch-up: `CatchUpLevelOffset` is now **5** (the supported upper bound), so a later-world camp floors owned companions at the world minimum plus five levels, capped below that world’s maximum. The deterministic party-with-catch-up path is now within five levels of every Guardian after Verdant; Astral is within two. Verdant intentionally remains the beginner opening where optional wilds and trainers teach the full loop. A person still needs to play this route before beta approval.
+Those projections stayed below the level cap. The earlier campaign relied on optional training and a camp floor five levels above a later world's minimum.
 
 ## Simulation results
 

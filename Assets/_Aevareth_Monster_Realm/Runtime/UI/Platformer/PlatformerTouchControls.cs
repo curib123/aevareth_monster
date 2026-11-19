@@ -147,9 +147,16 @@ namespace Aevareth.UI
             return null;
         }
 
+        private bool OverOtherControl(PointerEventData eventData)
+        {
+            var hit = eventData.pointerCurrentRaycast.gameObject;
+            var receiver = hit != null ? ExecuteEvents.GetEventHandler<IPointerDownHandler>(hit) : null;
+            return receiver != null && receiver != gameObject;
+        }
+
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (!_focused || Blocked || _motor == null || _gestures.ContainsKey(eventData.pointerId)) return;
+            if (!_focused || Blocked || _motor == null || OverOtherControl(eventData) || _gestures.ContainsKey(eventData.pointerId)) return;
             var body = _motor.Body;
             Vector3 player = body.transform.position;
             var collider = body.GetComponent<Collider2D>();
@@ -188,7 +195,7 @@ namespace Aevareth.UI
         {
             if (!_gestures.TryGetValue(eventData.pointerId, out var gesture)) return;
             _gestures.Remove(eventData.pointerId);
-            if (!_focused || Blocked || _motor == null || gesture.Swiped) return;
+            if (!_focused || Blocked || _motor == null || gesture.Swiped || OverOtherControl(eventData)) return;
             float now = Time.unscaledTime;
             if (gesture.Target != null && now - gesture.Started < _holdSeconds &&
                 Vector2.Distance(eventData.position, gesture.Start) < Screen.height * .025f)

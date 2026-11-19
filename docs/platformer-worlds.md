@@ -21,28 +21,32 @@ or revisiting a notice cannot grant them again.
 
 ## Worlds, scale and exploration
 
-The campaign contains 1,414 map locations and retains 785 activities, 95 quests,
-51 challenges and 425 main activities. Each successor adds one optional canonical
-Legendary location. Existing quest, activity, monster, world and location IDs
-remain stable. Width means the saved following-camera bounds in Unity units;
-these course widths already increased through the campaign and are preserved.
+The campaign has 1,476 saved location IDs. A district is a named stretch of
+an existing continuous course. The common default camera width in Unity units is
+`360 + 132*i - 4*i*i`, where `i` runs from 0 to 9 in campaign order. The route
+budget is `180 + 20i`. Authors can tune either value on the saved
+`PlatformerAdventureView`. Optional branches use the remaining space.
+Checkpoint travel sums the horizontal distance between required checkpoints,
+including the shrine and passage. Motor travel measures the two-dimensional
+path a player body followed to those same interactions with normal collision.
+The motor can interact inside a trigger before reaching its center. Both
+columns exclude optional excursions, combat time and conversation time.
 
-| Order | World | Locations | Main activities | Course width | Raised discoveries |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Verdant Reach | 110 | 29 | 578.1 | None (linear road) |
-| 2 | Tideglass Coast | 114 | 32 | 880 | 8 |
-| 3 | Emberfall Peaks | 132 | 35 | 1008 | 12 |
-| 4 | Zephyr Heights | 138 | 38 | 1056 | 14 |
-| 5 | Stormforge Reach | 141 | 41 | 1080 | 16 |
-| 6 | Frostveil Expanse | 147 | 44 | 1128 | 18 |
-| 7 | Dawnspire Sanctuary | 150 | 47 | 1152 | 20 |
-| 8 | Umbral Hollow | 156 | 50 | 1200 | 22 |
-| 9 | Venomfen Marsh | 159 | 53 | 1224 | 24 |
-| 10 | Astral Reverie | 167 | 56 | 1288 | 26 |
+| World | Locations | Width | Checkpoint travel | Motor travel | Districts | Local jobs | Extra story investigations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Verdant Reach | 114 | 360 | 161 | 159.3 | 3 | 1 | 0 |
+| Tideglass Coast | 118 | 488 | 183.3 | 195.1 | 3 | 1 | 0 |
+| Emberfall Peaks | 137 | 608 | 196.8 | 207.1 | 3 | 1 | 0 |
+| Zephyr Heights | 143 | 720 | 214.7 | 222.2 | 4 | 2 | 0 |
+| Stormforge Reach | 147 | 824 | 232.6 | 244.8 | 4 | 2 | 1 |
+| Frostveil Expanse | 153 | 920 | 254.1 | 268.3 | 4 | 2 | 1 |
+| Dawnspire Sanctuary | 157 | 1008 | 273.2 | 284.8 | 5 | 3 | 1 |
+| Umbral Hollow | 163 | 1088 | 286.2 | 298.2 | 5 | 3 | 1 |
+| Venomfen Marsh | 169 | 1160 | 309.5 | 327.2 | 5 | 3 | 2 |
+| Astral Reverie | 175 | 1224 | 322 | 339.2 | 6 | 4 | 2 |
 
-Raised-discovery counts exclude each successor's additional hidden Legendary
-refuge. Existing optional NPC, trainer and treasure interactions occupy these
-alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
+Each successor has a hidden Legendary refuge. Optional residents, trainers and
+treasure also occupy raised alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
 aeries, conductive gantries, glacier shelves, sunstone terraces, moonroot
 balconies, fungal causeways and constellation paths. Checkpoints have standable
 support, and one-way ascent/return ledges preserve the normal platformer motor.
@@ -55,19 +59,23 @@ stable. Successor main-story routes extend east and regional optional paths
 extend west, with boundary walls and bounded cameras. Shared player and HUD
 prefabs retain movement, touch, portrait safe-area and pause behavior.
 
-The exploration extension adds 27 boxes and 60 visible native Common habitats
-to the retained treasure locations. Each world has four boxes and a width-scaled
-set of four to eight new replayable habitats: one near arrival and the remainder
-on optional raised branches. Existing wild encounters remain. Saved `Exploration Adventure` branches use each world's
-platform artwork, short ascents, supported shelves and low route obstacles.
-Verdant Reach is one linear, horizontal road. Its floating platforms, vines and
-raised walks remain as scenery only: their colliders, platform effectors and
-climb volumes are disabled, so nothing can be stood on or climbed. Every story
-stop, checkpoint, treasure box, wild habitat and the hidden Kodorei trigger sits
-on the ground road, and the quest medallion points straight at the next location.
-`VerdantLinearCourseAuthoring` (Tools > Aevareth > Platformer > Make Verdant Reach
-Linear) applies this explicitly and idempotently; `VerdantLinearCourseTests`
-verifies it.
+Each world has four treasure boxes and eight to twelve authored roaming Common
+habitats alongside its other encounters. Each ordinary individual's
+species is stable between approaches. Defeat or capture retires that individual
+in the same save transaction as the battle result. Older completed stops keep
+their completion even when the original outcome is unknown. One signed practice
+reserve per world offers more native encounters on an in-range tap. Two separate
+wildlife slots belong to Venomfen's medicine landing job. Accepting, abandoning
+and resuming the job affects only those slots. The saved `Exploration Adventure`
+branches use regional platform artwork, supported shelves and low obstacles.
+Verdant Reach keeps the whole first-clear route, its four treasure boxes and
+the hidden Kodorei refuge on one horizontal road. The old canopy walks and
+climbing vines remain scenery. Four later optional wildlife habitats,
+`roaming-wild-5` through `roaming-wild-8`, have active one-way steps leading
+to supported shelf checkpoints. All four can be passed on the road.
+`VerdantLinearCourseTests` checks the main route and these four approaches.
+The compact layout is saved in the Verdant scene. The earlier Make Verdant
+Reach Linear tool recognizes the compact layout and preserves its placements.
 
 Verdant's saved scene owns its additive discoveries and character overrides;
 the nine successor prefabs own theirs. The base Verdant prefab alone is not
@@ -97,7 +105,10 @@ world/node identity give stable rolls across retries and reloads. Existing
 completion and commerce claims commit coins, inventory, overflow and story
 bonuses atomically. Already collected legacy boxes cannot claim again.
 
-Saved chest artwork/animation and the shared `StoryDialogueView` show the
+Every box now requires a deliberate short tap on its artwork within interaction
+range. Walking into it, holding to move, swiping or touching a HUD control grants
+nothing. Each world owns its elemental closed/opening/open artwork, idle motion,
+glow, particles and synchronized sound. Saved chest artwork/animation and the shared `StoryDialogueView` show the
 committed reward with icons and one acknowledgement. Larger story-bonus receipts
 retain their complete text. The open chest remains visible and its trigger
 becomes inactive. Routine template dialogue was shortened in 480 conversations
@@ -154,6 +165,14 @@ atmosphere systems per successor have at most 12 particles each, with elemental
 color and motion settings. These bounded assets and settings do not establish
 measured Android frame rate, memory use or physical-device performance.
 
+Selected residents walk short grounded patrols. Their interaction triggers
+travel with them and their checkpoint anchors stay on the safe landing. Residents
+pause for nearby players, open activities and reduced motion. Regional flight
+slots animate four-frame sprites at different depths. Verdant begins with insects,
+then gains butterflies and birds as the road recovers. Later regions gain a
+second flyby after their Guardian. Flights, movement and scenery read progress
+without writing to the journey file.
+
 ## Guardians, hidden Legendaries and progression
 
 | World | Final Ancient Guardian | Hidden Legendary |
@@ -183,12 +202,16 @@ refuge is found by walking the ground road. Legendary encounter and acquisition 
 Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 
-Every canonical refuge has authored elemental clues, a short scale reveal,
-particle burst and original synchronized three-note sound. Discovery commits
-before presentation. Losing or retreating allows another attempt; defeat or
+Every canonical refuge owns an elemental hiding object with intermittent
+concealed eyes, blinking, ambient motion and occasional stronger trembling.
+A deliberate nearby tap starts strong shaking, brighter eyes and an elemental
+particle/audio reveal before the existing encounter presentation. Proximity
+never starts an encounter. Discovery commits before presentation. Losing or retreating allows another attempt; defeat or
 capture permanently closes the encounter. Existing ownership and retained
 experience also prevent reacquisition after release. Discovery, defeat and
 capture use existing story-flag storage without changing the save format.
+See [elemental discoveries](elemental-discoveries.md) for authored owners,
+explicit tools, animation tuning and validation evidence.
 Capture resistance is 3 for new encounters; interrupted saved battles retain
 their saved combat parameters. The exactly-1-HP requirement, native Prism,
 level-one acquisition, Ancient rewards and Rare Shop rules remain intact.
@@ -216,6 +239,14 @@ saved course and encounter/dialogue bindings. `UpgradeAndCaptureWorld` combines
 import, authoring and preview. `AuthorCampaignWorld` registers course scenes;
 it does not rebuild an already completed hierarchy. Preserve asset GUIDs,
 serialized identities, unsaved scenes and real player saves throughout.
+
+`Aevareth.Editor.CampaignWorldAuthoring.Apply` updates selected existing courses
+in campaign order. Set `AEVARETH_AUTHOR_WORLD` to a world ID, a comma-separated
+selection, or `all`, and supply a fresh `AEVARETH_TEST_SESSION` in a closed batch
+Editor. It applies pacing, wildlife, local activities, restoration and encounter
+budgets, then reopens the saved course to check every map location binding.
+Verdant stores its additions in the saved scene. Successors store theirs on the
+existing course prefabs.
 
 `PrepareExplorationPresentation` tunes the saved player/course motors and adds
 the reward sockets to the existing dialogue prefab. `AuthorSelectedExploration`
@@ -314,8 +345,8 @@ tokens. Receipts are under ignored `Logs/ExplorationOverhaul/`:
 The trainer diagnostic additionally ran 744 seeded fights (solo and native
 four-member parties across 124 trainer locations) without stalls. This supports
 mechanical completion, not exhaustive combat balance or measured campaign pacing.
-There is no Android build, physical-device, subjective audio audition or full
-human-playthrough claim for this extension.
+These historical checks cover the Editor build. The November 18 verification
+below includes the subsequent Android package.
 
 ## Monster presentation
 
@@ -339,3 +370,73 @@ points no longer move the player: a place that story state keeps closed is inert
 A passage stays drawn after it is used, a fought creature never stays standing, plain waypoints and finished conversations save
 quietly (no notice dialogue), a Guardian speaks its authored words before the battle prompt, and a solid story barrier lets a player
 on its far side walk back through. See [exploration-audit.md](exploration-audit.md).
+
+## Initial November 18 campaign verification
+
+Unity 6000.5.6f1 ran the campaign checks in closed batch Editor sessions with
+isolated journey files and preference keys. Across the initial and focused
+reruns, 300 distinct current EditMode cases and 45 current PlayMode cases passed.
+The receipts are in the local `Logs/AdventureExpansion/` directory.
+
+- `campaign-state.xml` covers the mandatory journey, reloads after each step,
+  optional interactions, older saves and the Home epilogue. `campaign-final-edit.xml`
+  also checks the ten sets of discovery bindings, local payments and returning
+  residents' greetings. All 1,474 pre-expansion location IDs remain present.
+- `physical-courses.xml` covers a restored-world revisit. The normal motor
+  physically reached all 1,476 triggers, including 40 treasure boxes and 10
+  Legendary refuges, over 241,235 physics ticks. An independent PlayMode run
+  opened the discoveries through their actual interactions and reloaded the
+  rewards. The boardwalk, retreat, Atlas, Journal and next-world tests exercised
+  the saved screens.
+- In 1,748 of 1,792 neutral Verdant trials, the ordinary creature fell in two
+  successful actions. All three starters won 32 of 32 seeded Oakwarden battles
+  after spending the points earned on the mandatory route. Without allocating
+  those points, Leafkit won 32, Aquafin 28 and Flampio 31. All nine successors
+  passed their habitat trials. See [starter balance](starter-balance.md).
+- The 114-actor Verdant course retained its renderer arrays through 128 stationary
+  and walking samples. Repeated hierarchy queries in the comparison produced 256
+  distinct arrays. The Editor's per-thread byte counter could not measure the
+  calibration allocation, so this comparison reports array identity.
+- The camera rendered 20 regional images at 540 × 960 and three boardwalk repair
+  states at 540 × 1440. The local contact sheets are
+  `Previews/campaign-camera-sheet.jpg` and `Previews/boardwalk-camera-sheet.jpg`
+  beneath the receipts directory.
+
+The signed ARM64 Android playtest contains 17 enabled scenes and targets API 36
+with a minimum of API 26. Its receipt is
+`build/AndroidPlaytest/Aevareth-adventure-20261118-cd5e7ae3.json`. The APK is
+657,137,472 bytes, 1.21 MiB larger than the 655,871,557-byte starting build at
+`ad561aed`. Android's signing tool verified the package. ADB reported no attached
+device, so on-device frame timings, memory, thermal behavior and touch feel
+remain unmeasured.
+
+## Regional exploration update
+
+Verdant's direct story road offers three finite wild encounters. Each successor
+adds one, reaching twelve in Astral. One-time activity coins come from a
+single reward owner. The celebration's regional Prism supply grows with the
+number of districts. Finishing Astral's celebration brings a mandatory-only
+solo companion to the level cap after the Guardian battle.
+
+Early relief and Guardian restoration have separate saved stages. The shelter
+can vent smoke while Emberfall's distant kilns are still dark. The wind organ,
+restored clinic intake and completed Orrery each use their own artwork and
+motion. Optional workers and repaired structures also read the saved local
+job. The regional questions, characters and jobs are listed in the
+[Falling Star chapter guide](falling-star-story.md).
+
+The regular adventure playtest uses the separate Android package
+`com.aevareth.monster.adventure.test`. The device guide covers the two-phone
+comparison and the first-time Verdant playthrough. [Android device verification](adventure-android-performance.md)
+
+Unity PlayMode checks exercised the ten Guardians, revisited the 22 local
+jobs after reloading, and followed the same saved journey through all nine
+Atlas handoffs. Four portrait aspect ratios and eight motion poses per
+region produced 320 comparisons against diagnostic camera backgrounds.
+The route planner reused its search memory across 12,288 searches on the
+desktop host. The measured allocation fell from 3,342,336 bytes to zero.
+The allocation probe measures the planner alone.
+
+The local verification report in `Logs/AdventureCompletion/verification-report.html`
+lists each requirement, world and test receipt. It distinguishes authored
+content and Unity checks from human pacing and physical Android measurements.

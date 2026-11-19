@@ -24230,16 +24230,19 @@ MonoBehaviour:
   _variants:
   - Name: Light Rain
     Weight: 4
+    Pulses: 0
     Systems:
     - {fileID: 3764132236827866891}
     - {fileID: 4763800406372536198}
   - Name: Mist
     Weight: 4
+    Pulses: 0
     Systems:
     - {fileID: 6734019728337533966}
     - {fileID: 2679585330072236942}
   - Name: Droplets
     Weight: 2
+    Pulses: 0
     Systems:
     - {fileID: 4880410790376753166}
     - {fileID: 8483449291851389938}

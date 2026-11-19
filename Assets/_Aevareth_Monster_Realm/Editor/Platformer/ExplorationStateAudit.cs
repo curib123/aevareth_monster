@@ -50,7 +50,7 @@ namespace Aevareth.Editor
 
         private sealed class ActorRow
         {
-            public GameObject Visual;
+            public GameObject Visual, PracticeSign;
             public Collider2D Trigger;
             public string Loc, Alt, Identity, Stays;
             public PlatformerStoryPoint Point;
@@ -99,6 +99,7 @@ namespace Aevareth.Editor
                     Actors.Add(new ActorRow
                     {
                         Visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject, Trigger = trigger, Loc = loc,
+                        PracticeSign = actor.FindPropertyRelative("PracticeSign").objectReferenceValue as GameObject,
                         Alt = actor.FindPropertyRelative("AlternativeLocationId").stringValue, Identity = actor.FindPropertyRelative("Identity").stringValue,
                         Stays = actor.FindPropertyRelative("StaysAfterStepId").stringValue, Point = point,
                         OnlyWhenAvailable = point != null && new SerializedObject(point).FindProperty("_onlyWhenAvailable").boolValue,
@@ -184,7 +185,7 @@ namespace Aevareth.Editor
                 }
                 catch (Exception exception)
                 {
-                    result.Add("campaign", "walk", "the guided campaign stopped: " + exception.Message);
+                    result.Add("campaign", "walk", "the guided campaign stopped: " + exception);
                 }
                 foreach (var map in maps)
                 {
@@ -236,6 +237,9 @@ namespace Aevareth.Editor
                 bool wildEvent = node.Trigger == NodeTrigger.Wild && session.HasNodeEvent(map, node);
                 bool unfinished = ExplorationGuidance.HasUnfinishedInteraction(session, map, node);
                 bool completed = session.Progress.HasCompleted(world, node.Id);
+                bool signShown = row.PracticeSign != null && row.PracticeSign.activeSelf;
+                if (node.PracticeReserve && (signShown != completed || signShown && shown))
+                    result.Add(world, "reserve-presentation", Here(node.Id + " must show the original creature until resolved, then its practice sign"));
                 bool canReach = session.CanReachPlatformerLocation(map, node, out _);
                 rig.Owner.TryGetPlatformerActorState(world, node.Id, out bool stateVisible, out bool triggerNeeded);
                 bool wouldInteract = canReach && (node.Trigger == NodeTrigger.Portal || activity?.Kind == AdventureKind.Camp || wildEvent || unfinished);
@@ -246,7 +250,7 @@ namespace Aevareth.Editor
                 if (!string.IsNullOrEmpty(row.Stays) && node.Trigger == NodeTrigger.Wild)
                     result.Add(world, "creature-stays", who + " is set to stay in the world after step " + row.Stays + ", so a defeated creature stays on screen");
                 // Something would open but nothing is there to open it.
-                if (trigger && !shown && wouldInteract && !(row.OnlyWhenAvailable && !stateVisible) && !ShownWhenPlayerStandsInTrigger(rig, row))
+                if (trigger && !shown && !signShown && wouldInteract && !(row.OnlyWhenAvailable && !stateVisible) && !ShownWhenPlayerStandsInTrigger(rig, row))
                     result.Add(world, "ghost-trigger", Here(who + ": entering opens " + (node.Trigger == NodeTrigger.Portal ? "the passage" : activity != null ? activity.Kind.ToString() : node.Trigger.ToString()) + " with no visible character, creature or object"));
                 // A character is standing there that does nothing.
                 if (shown && trigger && !stays && !wouldInteract && node.Trigger != NodeTrigger.None && node.Trigger != NodeTrigger.Treasure)
@@ -259,14 +263,14 @@ namespace Aevareth.Editor
                     result.Add(world, "finished-character-shown", Here(who + " is finished but still shown"));
                 if (shown && node.Trigger == NodeTrigger.Wild && !wildEvent && !stays)
                     result.Add(world, "defeated-creature-shown", Here(who + " is shown while no wild encounter is available there"));
-                if (!shown && node.Trigger == NodeTrigger.Wild && wildEvent && canReach && !row.OnlyWhenAvailable)
+                if (!shown && !signShown && node.Trigger == NodeTrigger.Wild && wildEvent && canReach && !row.OnlyWhenAvailable)
                     result.Add(world, "missing-creature", Here(who + " has a wild encounter available but no creature is shown"));
                 if (shown && stateVisible == false && !stays && !(row.Identity.Length > 0))
                     result.Add(world, "shown-without-state", Here(who + " is shown although its saved state says it should be hidden"));
             }
 
             // The question mark and the arrow follow the active step.
-            var destination = ExplorationGuidance.Destination(session, map) ?? ExplorationGuidance.NextStep(session, map);
+            var destination = ExplorationGuidance.Destination(session, map);
             string marked = rig.Guide.GuidedLocationId;
             bool hasBounds = TryMarkerBounds(rig.Guide, out Bounds bounds);
             var destinationRow = destination != null ? rig.Actors.FirstOrDefault(a => a.Loc == destination.Id || a.Alt == destination.Id) : null;
@@ -288,7 +292,9 @@ namespace Aevareth.Editor
                 else if (!hasBounds)
                     result.Add(world, "marker-missing", Here("the active objective at '" + destination.Id + "' (" + destination.Trigger + ") has no visible character or prop to carry the question mark"));
                 var activity = session.GetAdventureActivity(map, destination);
-                if (hasBounds && activity == null && destination.Trigger != NodeTrigger.None && destination.Trigger != NodeTrigger.Portal)
+                bool questEncounter = destination.Trigger == NodeTrigger.Wild && session.HasNodeEvent(map, destination) &&
+                    RealmAdventureCatalog.Load().Quests.Any(q => session.IsTrackingLocalJob(q) && session.NextLocalJobNode(q) == destination.Id);
+                if (hasBounds && activity == null && !questEncounter && destination.Trigger != NodeTrigger.None && destination.Trigger != NodeTrigger.Portal)
                     result.Add(world, "marker-on-finished", Here("the question mark is over '" + destination.Id + "' which has no unfinished activity"));
                 // The objective must be reachable on foot from the course's entry.
                 var point = rig.Course.GetComponentsInChildren<PlatformerStoryPoint>(true).FirstOrDefault(p => p.Matches(world, destination.Id));
@@ -300,7 +306,13 @@ namespace Aevareth.Editor
                         result.Add(world, "route", Here("no walkable route from the entry to the objective '" + destination.Id + "'"));
                 }
             }
-            else if (hasBounds) result.Add(world, "marker-without-objective", Here("a question mark is placed although there is no objective"));
+            else if (hasBounds)
+            {
+                var near = rig.Actors.FirstOrDefault(a => a.Loc == marked || a.Alt == marked);
+                if (near?.Point == null || rig.Player == null || Vector2.Distance(near.Point.GuidePosition, rig.Player.position) >= 5f ||
+                    !RealmAdventureCatalog.Load().Quests.Any(q => session.CanOfferLocalJob(q) && session.NextLocalJobNode(q) == marked))
+                    result.Add(world, "marker-without-objective", Here("a free-exploration marker must identify a nearby available offer"));
+            }
 
             // Story props show the saved stage.
             foreach (var prop in rig.Props)
@@ -343,7 +355,8 @@ namespace Aevareth.Editor
             var sb = new StringBuilder();
             foreach (var row in rig.Actors)
                 if (row.Visual != null && row.Trigger != null)
-                    sb.Append(row.Loc).Append(':').Append(row.Visual.activeSelf ? 'V' : 'h').Append(row.Trigger.enabled ? 'T' : 't').Append(';');
+                    sb.Append(row.Loc).Append(':').Append(row.Visual.activeSelf ? 'V' : 'h').Append(row.Trigger.enabled ? 'T' : 't')
+                        .Append(row.PracticeSign != null && row.PracticeSign.activeSelf ? 'P' : '-').Append(';');
             sb.Append("marker=").Append(rig.Guide.GuidedLocationId).Append(TryMarkerBounds(rig.Guide, out _) ? "+" : "-");
             foreach (var prop in rig.Props) sb.Append(";prop=").Append(prop.SavedStage());
             return sb.ToString();
@@ -405,7 +418,10 @@ namespace Aevareth.Editor
                         result.Count("sweep-wild");
                         if (!session.CanReachPlatformerLocation(map, node, out _) || !session.HasNodeEvent(map, node)) { result.Count("sweep-wild-skipped"); break; }
                         if (session.Encounter != null) session.CancelEncounter();
-                        bool enteredOk = rig.Owner.TryEnterPlatformerLocation(node.Id, row.Alt, out bool interaction, out bool closed);
+                        bool closed = false;
+                        bool enteredOk = node.PracticeReserve && completedBefore
+                            ? row.Point.RestoreCheckpoint() && row.Point.TryTap()
+                            : rig.Owner.TryEnterPlatformerLocation(node.Id, row.Alt, out _, out closed);
                         if (!enteredOk || session.Encounter == null) { result.Add(world, "wild-no-encounter", who + " showed a creature but entering did not start an encounter (ok=" + enteredOk + ", closed=" + closed + ", " + session.LastError + ")"); break; }
                         if (!session.TryBindEncounterCompanion(Starter, Starter, monsters) || !session.ResolveEncounter(true, false)) { result.Add(world, "wild-resolve", who + ": " + session.LastError); break; }
                         rig.Bind(session);
@@ -413,14 +429,20 @@ namespace Aevareth.Editor
                         bool again = rig.Owner.TryEnterPlatformerLocation(node.Id, row.Alt, out bool second, out _);
                         if (session.Encounter != null) { result.Add(world, "creature-refights", who + " starts a second fight right after the first"); session.CancelEncounter(); }
                         Set(rig.Owner, "_pendingNode", null);
-                        // Leave and return: the habitat may offer a new creature, but never before the player left.
+                        // Leaving a finite individual cannot recreate it. A reserve requires a deliberate tap.
                         var other = map.Nodes.FirstOrDefault(n => n != null && n != node && n.Trigger == NodeTrigger.None && session.CanReachPlatformerLocation(map, n, out _) && rig.Actors.Any(a => a.Loc == n.Id));
                         if (other != null)
                         {
                             rig.Owner.TryEnterPlatformerLocation(other.Id, null, out _, out _);
                             Set(rig.Owner, "_pendingNode", null);
                             rig.Bind(session);
-                            result.Count(row.Visual.activeSelf ? "wild-respawn-after-leaving" : "wild-stays-gone-after-leaving");
+                            if ((node.IsFiniteWild || node.PracticeReserve) && row.Visual.activeSelf)
+                                result.Add(world, "wild-respawn-after-leaving", who + " reappeared after leaving its checkpoint");
+                            if (node.PracticeReserve && (row.Point == null || !row.Point.RequiresTap ||
+                                !row.Point.RestoreCheckpoint() || !row.Point.TryTap() || session.Encounter == null))
+                                result.Add(world, "reserve-tap", who + " did not offer a new practice encounter on tap");
+                            if (session.Encounter != null) session.CancelEncounter();
+                            result.Count("wild-revisit");
                         }
                         break;
                     }

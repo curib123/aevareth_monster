@@ -23,11 +23,11 @@ namespace Aevareth.Tests.EditMode
             foreach (var quest in optional)
             {
                 bool hiddenGuardian = quest.Id.EndsWith(SideQuestRetirement.HiddenGuardianSuffix);
-                Assert.That(quest.Retired, Is.EqualTo(!hiddenGuardian), quest.Id);
+                Assert.That(quest.Retired, Is.EqualTo(!hiddenGuardian && !quest.IsLocalJob), quest.Id);
             }
             Assert.That(optional.Count(q => q.Id.EndsWith(SideQuestRetirement.HiddenGuardianSuffix)), Is.EqualTo(10), "The ten hidden-guardian trails stay playable.");
             Assert.That(catalog.Quests.Where(q => !q.Optional).All(q => !q.Retired), Is.True, "Only optional (retired) quests are retired; required ones never are.");
-            Assert.That(catalog.Quests.Length, Is.EqualTo(105), "No quest was deleted: 95 earlier quests plus ten new ones.");
+            Assert.That(catalog.Quests.Length, Is.EqualTo(135), "105 earlier quests, 22 local jobs and eight connected investigations.");
         }
 
         [Test]

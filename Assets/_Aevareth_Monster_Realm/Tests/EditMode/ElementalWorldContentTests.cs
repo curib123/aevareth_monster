@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
@@ -45,8 +46,39 @@ namespace Aevareth.Tests.EditMode
             var mandatory = catalog.Chapters.Where(chapter => chapter.MapId == worldId)
                 .SelectMany(chapter => chapter.MainActivityIds ?? Array.Empty<string>()).Distinct().ToArray();
             Assert.That(mandatory, Is.Not.Empty);
-            foreach (string activityId in mandatory)
-                Assert.That(boss.AdventureRequiredFlags, Does.Contain(AdventureFlags.Done(activityId)), activityId);
+            int guardianIndex = Array.IndexOf(mandatory, boss.AdventureId);
+            Assert.That(guardianIndex, Is.InRange(1, mandatory.Length - 2), "The Guardian is a main-story battle followed by its closing story step.");
+            var guardianActivity = catalog.FindActivity(boss.AdventureId);
+            Assert.That(guardianActivity, Is.Not.Null);
+            Assert.That(guardianActivity.MapId, Is.EqualTo(worldId));
+            Assert.That(guardianActivity.NodeId, Is.EqualTo(boss.Id));
+            Assert.That(guardianActivity.Kind, Is.EqualTo(AdventureKind.Challenge));
+            Assert.That(boss.AdventureRequiredFlags, Is.EquivalentTo(guardianActivity.RequiredFlags),
+                "The saved Guardian must use its canonical activity's pre-battle gate.");
+            var mainByFlag = mandatory.ToDictionary(AdventureFlags.Done, activityId => activityId);
+            var prerequisites = new HashSet<string>(StringComparer.Ordinal);
+            var pending = new Stack<string>(boss.AdventureRequiredFlags);
+            Assert.That(pending, Is.Not.Empty);
+            while (pending.Count > 0)
+            {
+                string flag = pending.Pop();
+                Assert.That(mainByFlag.ContainsKey(flag), Is.True, flag + " must name a canonical main-story activity.");
+                string activityId = mainByFlag[flag];
+                int activityIndex = Array.IndexOf(mandatory, activityId);
+                Assert.That(activityIndex, Is.LessThan(guardianIndex), "The Guardian cannot require its own victory or a later celebration.");
+                if (!prerequisites.Add(activityId)) continue;
+                var activity = catalog.FindActivity(activityId);
+                Assert.That(activity, Is.Not.Null, activityId);
+                Assert.That(activity.MapId, Is.EqualTo(worldId), activityId);
+                foreach (string dependency in activity.RequiredFlags ?? Array.Empty<string>())
+                {
+                    Assert.That(mainByFlag.ContainsKey(dependency), Is.True, dependency);
+                    Assert.That(Array.IndexOf(mandatory, mainByFlag[dependency]), Is.LessThan(activityIndex), "Story prerequisites must precede their activity.");
+                    pending.Push(dependency);
+                }
+            }
+            Assert.That(prerequisites, Is.EquivalentTo(mandatory.Take(guardianIndex)),
+                "The terminal pre-battle gate must retain every earlier main-story step through its dependency chain.");
             var guardian = boss.TrainerMonster;
             Assert.That(guardian, Is.Not.Null);
             Assert.That(guardian.Id, Is.EqualTo(guardians[index]));
