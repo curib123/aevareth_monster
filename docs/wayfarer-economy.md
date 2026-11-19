@@ -32,6 +32,14 @@ One Ticket can pay for each regular draw. The Crystal prices are 8 for Item, 12 
 
 Monster rolls select from unowned, eligible Common or Rare companions from unlocked worlds. If a rarity pool is exhausted or the collection cannot accept that companion, the draw grants 90 Coins for Common or 160 Coins for Rare. The Hub displays these outcomes and item overflow compensation before the player confirms. The reward, payment and receipt commit together, before the reveal. Skipping a reveal has no effect on the reward.
 
+The reveal celebrates the committed reward by tier (`DrawReveal.TierOf`):
+
+- **Rare:** Rare companions, Astral Feasts, Skill Memory Tomes and Ticket bundles.
+- **Notable:** Common companions, Elder Nectar, Training Reset Seeds, a single Ticket and Crystals.
+- **Common:** Berries, Fruit and Coins, including compensation.
+
+A soft glow gathers behind the sealed reward. It then blooms in the tier's Wayfarer colour, tinted toward a companion's element, with a tier-sized pop and cue: `sfx_inventory_pickup`, `sfx_world_treasure_open` or `ui_victory`. Colours, cues and the pop size are Inspector tuning on `WayfarerDrawView`.
+
 ## Exploration and rewards
 
 The ten saved chest tables retain their recovery and Prism drops and add growth food and Tickets. Later worlds introduce more valuable items and a small Crystal roll. Main story chapters award one increasingly valuable food, with Tickets in alternating chapters. Local jobs award a Ticket and a Tome or Seed. Existing completed nodes, activities and rewards keep their saved claim state. Daily gift day one adds a Berry and day four adds a Ticket.
