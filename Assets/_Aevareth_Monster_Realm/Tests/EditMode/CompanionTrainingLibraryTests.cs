@@ -26,12 +26,20 @@ namespace Aevareth.Tests.EditMode
             _changes = 0;
             _directory = Path.Combine(Path.GetTempPath(), "aevareth-training-library-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory); _path = Path.Combine(_directory, "world.json");
-            File.WriteAllText(_path, "{\"version\":8,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(20) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}" );
+            File.WriteAllText(_path, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(20) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]," +
+                "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             _session = new WorldSession(_path);
             _monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _monster.Id = _monster.DisplayName = "leafkit"; _monster.MaxHp = 60; _monster.Attack = 12;
-            _monster.SkillProgression = BattleSkills.All.Select(skill => skill.Id).ToArray();
+            var moves = BattleSkills.All.ToList();
+            BattleSkill buff = moves.First(skill => skill.Kind == SkillKind.Buff);
+            if (moves.IndexOf(buff) >= SkillLearning.MaximumAutomaticSkills)
+            {
+                moves.Remove(buff);
+                moves.Insert(SkillLearning.MaximumAutomaticSkills - 1, buff);
+            }
+            _monster.SkillProgression = moves.Select(skill => skill.Id).ToArray();
             _canvas = new GameObject("Training Library Test Canvas", typeof(RectTransform), typeof(Canvas));
             _canvas.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1080, 1920);
@@ -102,6 +110,9 @@ namespace Aevareth.Tests.EditMode
             string equippedBefore = _session.Progress.GetEquippedSkills(_monster)[2].Id;
             File.Delete(_path); Directory.CreateDirectory(_path);
             Button("TrainingSlot2").onClick.Invoke();
+            var confirmation = _view.GetComponentInChildren<SkillLearningConfirmation>(true);
+            Assert.That(confirmation.IsOpen, Is.True);
+            confirmation.Confirm();
             Assert.That(_session.Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(equippedBefore));
             Assert.That(Text("TrainingStatus").text, Is.EqualTo(_session.LastError));
             Assert.That(Text("TrainingEquipmentHint").text, Does.Contain(move.DisplayName));
@@ -110,6 +121,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_changes, Is.Zero);
             Directory.Delete(_path);
             Button("TrainingSlot2").onClick.Invoke();
+            confirmation.Confirm();
             Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(move.Id));
             Assert.That(_changes, Is.EqualTo(1));
             Assert.That(state.text,Does.Contain("EQUIPPED IN SLOT 3"));
@@ -156,7 +168,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(card.GetComponent<SkillCardPanel>().Icon.sprite, Is.SameAs(catalog.Find(BattleSkills.All[0].Id).Artwork));
             var artwork=card.GetComponent<SkillCardPanel>().Icon;Assert.That(artwork.isActiveAndEnabled&&artwork.preserveAspect,Is.True);
             foreach(var label in card.GetComponentsInChildren<Text>())if(!string.IsNullOrEmpty(label.text))Assert.That(label.resizeTextMinSize,Is.GreaterThanOrEqualTo(22),label.name);
-            BattleSkill buff = BattleSkills.All.First(skill => skill.Kind == SkillKind.Buff);
+            BattleSkill buff = SkillLearning.Progression(_monster).First(skill => skill.Kind == SkillKind.Buff);
             Assert.That(Button("TrainSkill_" + buff.Id).GetComponentsInChildren<Text>().Single(t=>t.name=="Skill Effect").text,
                 Does.Contain(buff.DurationHits + " attacks made by the affected monster"));
             ((RectTransform)_canvas.transform).sizeDelta = new Vector2(1920, 1080);

@@ -10,10 +10,10 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    public enum ProgressionPhase { Hidden, Experience, LevelUp, SkillUnlocked, Evolution, EvolutionComplete, Summary }
+    public enum ProgressionPhase { Hidden, Experience, LevelUp, SkillUnlocked, Evolution, EvolutionComplete, Summary, SkillChoice }
 
-    /// <summary>Plays committed receipts only. No reward, allocation, learning or save operations live here.</summary>
-    public sealed class ProgressionSequenceController : MonoBehaviour
+    /// <summary>Plays committed progression receipts and passes loadout choices to WorldSession.</summary>
+    public sealed partial class ProgressionSequenceController : MonoBehaviour
     {
         [SerializeField] private Text _participantRibbon, _monsterName, _stageLabel, _phaseLabel, _floatingExp;
         [SerializeField] private Text _growthSummary, _growthProgress, _skills;
@@ -32,6 +32,10 @@ namespace Aevareth.UI
         [Header("Progression motion")]
         [SerializeField, Min(.1f)] private float _levelCelebrationSeconds = 1f;
         [SerializeField, Min(.1f)] private float _evolutionTransitionSeconds = 2.4f;
+        [SerializeField, Min(.1f)] private float _evolutionHoldSeconds = 1f;
+        [SerializeField] private AudioClip _evolutionChargeSound, _slotSound;
+        [SerializeField, Range(.4f, .6f), Tooltip("Share of the transition at which the new form, elemental burst and sound meet.")]
+        private float _evolutionRevealMoment = ProgressionCelebrationGraphic.DefaultEvolutionRevealMoment;
         [SerializeField, Min(.1f), Tooltip("Seconds each newly unlocked skill is revealed.")] private float _skillUnlockSeconds = .85f;
         [SerializeField, Min(.05f), Tooltip("Seconds the phase banner takes to pop in when the phase changes.")] private float _phasePopSeconds = .45f;
         private readonly List<MonsterProgressionRecord> _records = new List<MonsterProgressionRecord>();
@@ -42,6 +46,7 @@ namespace Aevareth.UI
         private Vector3 _phaseScale = Vector3.one, _skillsScale = Vector3.one, _stageScale = Vector3.one;
         private bool _scalesReady;
         private MonsterArtworkSlot _portraitSlot, _afterPortraitSlot;
+        private Vector2 _portraitViewportSize;
         public ProgressionPhase Phase { get; private set; }
         public int DisplayedExperience { get; private set; }
         public int DisplayedLevel { get; private set; }
@@ -57,18 +62,22 @@ namespace Aevareth.UI
         // Other authored views can mirror the existing transition without running a second sequence.
         public Sprite DisplayedPortrait => _portrait != null ? _portrait.sprite : null;
         public Sprite TransitionPortrait => _afterPortrait != null && _afterPortrait.gameObject.activeSelf ? _afterPortrait.sprite : null;
-        public float PortraitOpacity => _portrait != null ? _portrait.color.a : 1f;
-        public float TransitionOpacity => TransitionPortrait != null ? _afterPortrait.color.a : 0f;
+        public Color PortraitTint => _portrait != null ? _portrait.color : Color.white;
+        public Color TransitionTint => TransitionPortrait != null ? _afterPortrait.color : Color.clear;
         public float PortraitScale => _portrait != null ? _portrait.rectTransform.localScale.x : 1f;
         public float TransitionScale => TransitionPortrait != null ? _afterPortrait.rectTransform.localScale.x : 1f;
+        public float EvolutionRevealMoment => Mathf.Clamp(_evolutionRevealMoment, .4f, .6f);
         public Selectable CompletionFocus { private get; set; }
         public bool IsPlaying => Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.Summary;
+        public bool IsModalVisible => IsPlaying && (_standalone || Phase == ProgressionPhase.SkillUnlocked ||
+            Phase == ProgressionPhase.SkillChoice || Phase == ProgressionPhase.Evolution || Phase == ProgressionPhase.EvolutionComplete);
         public bool ReducedMotion => AevarethUiPreferences.ReducedMotion;
         private MonsterProgressionRecord Current => _records.Count > 0 ? _records[Mathf.Clamp(CurrentIndex, 0, _records.Count - 1)] : null;
 
         private void OnEnable()
         {
             if (_advance != null) _advance.onClick.AddListener(Advance);
+            BindSkillLoadout();
             RememberFloatOrigin();
         }
         private void OnDisable()
@@ -81,6 +90,17 @@ namespace Aevareth.UI
         }
         private void Update()
         {
+            if (_portraitViewport != null && _portraitViewport.activeInHierarchy)
+            {
+                Vector2 size = ((RectTransform)_portraitViewport.transform).rect.size;
+                if (_portraitViewportSize != size)
+                {
+                    _portraitViewportSize = size;
+                    FitPortrait(_portrait);
+                    FitPortrait(_afterPortrait);
+                }
+            }
+            UpdateModalFade();
             if (_phaseLabel != null && _scalesReady)
                 _phaseLabel.rectTransform.localScale = _phaseScale * (Phase == ProgressionPhase.Hidden || Phase == ProgressionPhase.Experience || Phase == ProgressionPhase.Summary ? 1f : CuePop);
             if (_portrait != null && Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.LevelUp &&
@@ -88,17 +108,23 @@ namespace Aevareth.UI
                 _portrait.rectTransform.localScale = Vector3.one * MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.6f / (2f * Mathf.PI), .008f, 0f, ReducedMotion).y;
             if (!IsPlaying || Phase == ProgressionPhase.SkillUnlocked || EventSystem.current == null) return;
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
-            if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame()) SkipAnimation();
+            if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame())
+            {
+                if (Phase != ProgressionPhase.SkillChoice) SkipAnimation();
+            }
         }
 
-        public void Present(IReadOnlyList<MonsterProgressionRecord> records, bool animate = true)
+        public void Present(IReadOnlyList<MonsterProgressionRecord> records, bool animate = true,
+            WorldSession session = null, string starterId = null, MonsterDefinition[] catalog = null)
         {
             StopAllCoroutines(); ResetTransient(); _records.Clear();
+            ConfigureSkillLearning(session, starterId, catalog);
             var included = new HashSet<string>(StringComparer.Ordinal);
             if (records != null)
                 foreach (MonsterProgressionRecord record in records)
                     if (record != null && included.Add(record.MonsterId)) _records.Add(record);
             if (_records.Count == 0) { Hide(); return; }
+            _previousFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             gameObject.SetActive(true);
             EnableCharts();
             if (!animate || !Application.isPlaying || !isActiveAndEnabled) { ShowSummary(); return; }
@@ -107,22 +133,32 @@ namespace Aevareth.UI
         public void Hide()
         {
             StopAllCoroutines(); _records.Clear(); ResetTransient(); Phase = ProgressionPhase.Hidden;
-            if (_phaseLabel != null) AevarethUiSkin.SetOutcomeOrnament(_phaseLabel.transform, null);
+            ConfigureSkillLearning(null, null, null);
+            if (_modalRoot != null) _modalRoot.SetActive(false);
             gameObject.SetActive(false);
         }
         public void SkipAnimation()
         {
+            if (Phase == ProgressionPhase.SkillChoice || (_learningSession != null && IsPlaying &&
+                _records.Exists(record => record.Evolutions.Count > 0 || record.NewSkills.Count > 0))) return;
             StopAllCoroutines(); ResetTransient();
             if (_records.Count > 0) ShowSummary();
         }
         public void Continue() { if (Phase == ProgressionPhase.EvolutionComplete) _advanceRequested = true; }
-        private void Advance() { if (Phase == ProgressionPhase.EvolutionComplete) Continue(); else SkipAnimation(); }
+        private void Advance()
+        {
+            if (_retryPending) _retryRequested = true;
+            else if (Phase == ProgressionPhase.EvolutionComplete) Continue();
+            else SkipAnimation();
+        }
 
         private IEnumerator PlayQueue()
         {
             for (CurrentIndex = 0; CurrentIndex < _records.Count; CurrentIndex++)
             {
                 MonsterProgressionRecord record = Current;
+                MonsterDefinition definition = _learningCatalog == null ? null :
+                    Array.Find(_learningCatalog, monster => monster != null && monster.Id == record.MonsterId);
                 ResetTransient();
                 Set(_participantRibbon, Ribbon(false)); Set(_monsterName, record.DisplayName);
                 DisplayedStage = record.InitialStage; StageLabel();
@@ -131,7 +167,7 @@ namespace Aevareth.UI
                 SetExp(record.BeforeExperience, record.BeforeLevel, false);
                 SetPhase(ProgressionPhase.Experience, "+" + record.EarnedExperience + " EXP");
                 Set(_floatingExp, "+" + record.EarnedExperience + " EXP");
-                yield return Wait(.4f, t =>
+                if (!_standalone) yield return Wait(.4f, t =>
                 {
                     if (_floatingExp == null) return;
                     _floatingExp.rectTransform.anchoredPosition = _floatOrigin + Vector2.up * (ReducedMotion ? 0 : t * 65f);
@@ -145,65 +181,78 @@ namespace Aevareth.UI
                     int end = Math.Min(record.AfterExperience, boundary);
                     int start = cursor;
                     SetPhase(ProgressionPhase.Experience, "EXPERIENCE GAINED");
-                    yield return Wait(Mathf.Clamp(1.3f / (record.Levels.Count + 1), .06f, .65f), t =>
+                    if (!_standalone) yield return Wait(Mathf.Clamp(1.3f / (record.Levels.Count + 1), .06f, .65f), t =>
                         SetExp(Mathf.RoundToInt(Mathf.Lerp(start, end, Mathf.SmoothStep(0, 1, t))), level, false));
                     SetExp(end, level, false);
                     cursor = end;
                     if (end != boundary || stepIndex >= record.Levels.Count) continue;
-                    yield return null; // The completed bar is visible before the next level resets it.
+                    if (!_standalone) yield return null; // The completed bar is visible before the next level resets it.
                     ProgressionLevelStep step = record.Levels[stepIndex++];
                     DisplayedLevel = step.Level;
                     StageLabel();
                     Set(_growthSummary, LevelText(record, step));
                     SetPhase(ProgressionPhase.LevelUp, "LEVEL UP!  Lv. " + step.BeforeLevel + " → " + step.Level);
                     Set(_skills, "+" + step.PointsEarned + " manual stat point" + (step.PointsEarned == 1 ? "" : "s"));
-                    Play(_levelSound, .22f);
-                    float levelDuration = Mathf.Max(.1f, _levelCelebrationSeconds);
-                    yield return Wait(Mathf.Clamp(levelDuration / Math.Max(1, record.Levels.Count), .1f, levelDuration),
-                        t => Celebrate(record.Element, t, false));
-                    ResetTransient();
-                    if (step.NewSkills.Count > 0)
+                    if (!_standalone)
                     {
-                        SetPhase(ProgressionPhase.SkillUnlocked, step.NewSkills.Count == 1 ? "NEW SKILL UNLOCKED!" : "NEW SKILLS UNLOCKED!");
-                        Play(_skillSound != null ? _skillSound : _levelSound, .26f);
-                        float each = Mathf.Max(.1f, _skillUnlockSeconds);
-                        foreach (BattleSkill unlocked in step.NewSkills)
-                        {
-                            Set(_skills, unlocked.DisplayName);
-                            ShowUnlockedSkillDetail(unlocked);
-                            yield return Wait(each, t => SkillUnlockFrame(record.Element, t));
-                        }
-                        Set(_skills, SkillNames(step.NewSkills));
-                        yield return Wait(.35f);
-                        ResetTransient();
+                        Play(_levelSound, .22f);
+                        float levelDuration = Mathf.Max(.1f, _levelCelebrationSeconds);
+                        yield return Wait(Mathf.Clamp(levelDuration / Math.Max(1, record.Levels.Count), .1f, levelDuration),
+                            t => CelebrateLevel(record.Element, t));
                     }
+                    ResetTransient();
+                    bool hasEvolution = false;
+                    foreach (ProgressionEvolutionStep evolution in record.Evolutions)
+                        if (evolution.Level == step.Level)
+                        {
+                            hasEvolution = true;
+                            yield return PresentEvolution(record, evolution);
+                        }
+                    // A restored receipt may start before a form that was already presented.
+                    if (!hasEvolution && definition != null && definition.GetEvolutionStage(step.Level) > DisplayedStage)
+                    {
+                        DisplayedStage = definition.GetEvolutionStage(step.Level);
+                        StageLabel();
+                        Art(_portrait, definition.GetFrontForLevel(step.Level));
+                    }
+                    foreach (BattleSkill unlocked in step.NewSkills) yield return PlaySkillUnlock(record, unlocked);
                 }
                 SetExp(record.AfterExperience, record.FinalLevel, true);
                 Set(_growthSummary, SummaryText(record));
-                foreach (ProgressionEvolutionStep evolution in record.Evolutions)
-                {
-                    DisplayedStage = evolution.BeforeStage; StageLabel();
-                    Art(_portrait, evolution.BeforePortrait);
-                    Art(_afterPortrait, evolution.AfterPortrait);
-                    if (_afterPortrait != null) _afterPortrait.gameObject.SetActive(true);
-                    SetPhase(ProgressionPhase.Evolution, "Your monster is evolving!");
-                    Set(_skills, Elements.DisplayName(record.Element) + " essence awakens · Stage " + evolution.BeforeStage + " → " + evolution.Stage);
-                    int element = (int)record.Element;
-                    Play(element >= 0 && element < _evolutionSounds.Length ? _evolutionSounds[element] : _levelSound, .32f);
-                    yield return Wait(ReducedMotion ? .6f : Mathf.Max(.1f, _evolutionTransitionSeconds), t => EvolutionFrame(record.Element, t));
-                    ResetTransient();
-                    DisplayedStage = evolution.Stage; StageLabel();
-                    Art(_portrait, evolution.AfterPortrait);
-                    SetPhase(ProgressionPhase.EvolutionComplete, "Evolution Complete!");
-                    Set(_skills, record.DisplayName + " · " + StageName(evolution.Stage) + "\nForm bonus: 5 points · " + record.FreeStatPoints + " total available");
-                    _advanceRequested = false;
-                    if (_advance != null && _advance.IsInteractable() && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_advance.gameObject);
-                    while (!_advanceRequested) yield return null;
-                }
-                Set(_skills, record.NewSkills.Count > 0 ? "Learned: " + SkillNames(record.NewSkills) : "Your learned skills and equipment are preserved.");
+                Set(_skills, record.NewSkills.Count > 0 ? "Unlocked: " + SkillNames(record.NewSkills) : string.Empty);
                 if (CurrentIndex + 1 < _records.Count) yield return Wait(.45f);
             }
             ShowSummary();
+        }
+
+        private IEnumerator PresentEvolution(MonsterProgressionRecord record, ProgressionEvolutionStep evolution)
+        {
+            if (_learningSession != null && !_learningSession.HasPendingEvolution(record.MonsterId, evolution.Stage))
+            {
+                DisplayedStage = evolution.Stage; StageLabel();
+                Art(_portrait, evolution.AfterPortrait);
+                yield break;
+            }
+            DisplayedStage = evolution.BeforeStage; StageLabel();
+            Art(_portrait, evolution.BeforePortrait);
+            Art(_afterPortrait, evolution.AfterPortrait);
+            if (_afterPortrait != null) _afterPortrait.gameObject.SetActive(true);
+            EvolutionFrame(record.Element, 0f);
+            SetPhase(ProgressionPhase.Evolution, record.DisplayName + " is evolving!");
+            Set(_skills, Elements.DisplayName(record.Element) + " essence · " + StageName(evolution.BeforeStage) + " → " + StageName(evolution.Stage));
+            yield return PlayEvolution(record.Element);
+            if (_learningSession != null)
+                yield return ConfirmPresentation(() => _learningSession.TryCompleteEvolution(record.MonsterId, evolution.Stage));
+            ResetTransient();
+            DisplayedStage = evolution.Stage; StageLabel();
+            Art(_portrait, evolution.AfterPortrait);
+            SetPhase(ProgressionPhase.EvolutionComplete, "Evolution Complete!");
+            Set(_skills, "Form bonus: 5 stat points · " + record.FreeStatPoints + " total available");
+            _advanceRequested = false;
+            if (_advance != null) CommerceUi.Focus(_advance);
+            float elapsed = 0f;
+            while (!_advanceRequested && elapsed < _evolutionHoldSeconds)
+            { elapsed += Time.unscaledDeltaTime; yield return null; }
         }
 
         private IEnumerator Wait(float duration, Action<float> frame = null)
@@ -222,15 +271,12 @@ namespace Aevareth.UI
             CaptureScales();
             _phaseStart = Time.unscaledTime;
             Phase = phase; Set(_phaseLabel, text);
-            // Receipts drive these phases. The existing level/evolution audio and
-            // animation remain their single owner; no duplicate cue is added here.
-            if (_phaseLabel != null) AevarethUiSkin.SetOutcomeOrnament(_phaseLabel.transform,
-                phase == ProgressionPhase.LevelUp ? "ornament_levelup" :
-                phase == ProgressionPhase.Evolution || phase == ProgressionPhase.EvolutionComplete ? "ornament_evolution" :
-                phase == ProgressionPhase.SkillUnlocked ? "ornament_reward" : null);
+            RefreshModal();
+            bool skill = phase == ProgressionPhase.SkillUnlocked || phase == ProgressionPhase.SkillChoice;
+            if (_portraitViewport != null) _portraitViewport.SetActive(!skill);
+            if (IsModalVisible && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             if (_advance == null) return;
-            // The skill reveal is non-skippable: no skip button, and Update() also ignores the cancel action for it.
-            bool skippable = IsPlaying && phase != ProgressionPhase.SkillUnlocked;
+            bool skippable = phase == ProgressionPhase.EvolutionComplete || (_learningSession == null && IsPlaying && !skill);
             _advance.gameObject.SetActive(skippable);
             _advance.interactable = skippable;
             Set(_advance.GetComponentInChildren<Text>(), phase == ProgressionPhase.EvolutionComplete ? "CONTINUE" : "SKIP ANIMATION");
@@ -251,10 +297,12 @@ namespace Aevareth.UI
             Art(_portrait, record.AfterPortrait); Set(_monsterName, record.DisplayName);
             SetExp(record.AfterExperience, record.FinalLevel, true);
             Set(_growthSummary, SummaryText(record)); Set(_participantRibbon, Ribbon(true));
-            Set(_skills, record.NewSkills.Count > 0 ? "Learned: " + SkillNames(record.NewSkills) : "Allocate available points from Companions.");
+            Set(_skills, record.NewSkills.Count > 0 ? "Unlocked: " + SkillNames(record.NewSkills) : "Allocate available points from Companions.");
             SetPhase(ProgressionPhase.Summary, "PROGRESSION COMPLETE");
             if (CompletionFocus != null && CompletionFocus.isActiveAndEnabled && CompletionFocus.IsInteractable() && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(CompletionFocus.gameObject);
+            else if (_standalone && _previousFocus != null && _previousFocus.activeInHierarchy && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(_previousFocus);
         }
         private void SetExp(int experience, int level, bool settled)
         {
@@ -333,6 +381,11 @@ namespace Aevareth.UI
         {
             CelebrationProgress = t;
             if (_effects != null) { _effects.gameObject.SetActive(true); _effects.SetFrame(element, t, false, ReducedMotion); }
+            if (_skillEffects != null)
+            {
+                _skillEffects.gameObject.SetActive(true);
+                _skillEffects.SetFrame(element, t, false, ReducedMotion);
+            }
             float wave = ReducedMotion ? 0f : Mathf.Sin(Mathf.SmoothStep(0f, 1f, t) * Mathf.PI);
             float pop = ReducedMotion ? 1f : Mathf.LerpUnclamped(.6f, 1f, EaseOutBack(Mathf.Clamp01(t / .4f)));
             if (_skills != null) _skills.rectTransform.localScale = _skillsScale * pop;
@@ -341,28 +394,73 @@ namespace Aevareth.UI
                 ReducedMotion || AevarethUiPreferences.ReducedFlash ? 0f : wave * .07f);
         }
 
-        private void Celebrate(MapElement element, float t, bool evolution)
+        private void CelebrateLevel(MapElement element, float t)
         {
             CelebrationProgress = t;
-            if (!evolution && _stageLabel != null && !ReducedMotion)
+            if (_stageLabel != null && !ReducedMotion)
                 _stageLabel.rectTransform.localScale = _stageScale * (1f + Mathf.Sin(Mathf.Clamp01(t / .5f) * Mathf.PI) * .22f);
-            if (_effects != null) { _effects.gameObject.SetActive(true); _effects.SetFrame(element, t, evolution, ReducedMotion); }
+            if (_effects != null) { _effects.gameObject.SetActive(true); _effects.SetFrame(element, t, false, ReducedMotion); }
             float wave = ReducedMotion ? 0 : Mathf.Sin(Mathf.SmoothStep(0f, 1f, t) * Mathf.PI);
-            if (_portrait != null) _portrait.rectTransform.localScale = Vector3.one * (1f + wave * (evolution ? .045f : .075f));
+            if (_portrait != null) _portrait.rectTransform.localScale = Vector3.one * (1f + wave * .075f);
             if (_flash != null) _flash.color = new Color(1f, .94f, .74f,
-                ReducedMotion || AevarethUiPreferences.ReducedFlash ? 0 : wave * (evolution ? .045f : .09f));
+                ReducedMotion || AevarethUiPreferences.ReducedFlash ? 0 : wave * .09f);
         }
+        private IEnumerator PlayEvolution(MapElement element)
+        {
+            int index = (int)element;
+            var cue = index >= 0 && index < _evolutionSounds.Length ? _evolutionSounds[index] : null;
+            float duration = ReducedMotion ? .6f : Mathf.Max(.1f, _evolutionTransitionSeconds);
+            float reveal = EvolutionRevealMoment;
+            float chargeAt = !ReducedMotion && _evolutionChargeSound != null && _evolutionChargeSound.length <= duration * reveal
+                ? reveal - _evolutionChargeSound.length / duration : 1f;
+            bool released = false;
+            yield return Wait(duration, t =>
+            {
+                EvolutionFrame(element, t);
+                if (t >= chargeAt && t < reveal)
+                {
+                    Play(_evolutionChargeSound, .23f);
+                    chargeAt = 1f;
+                }
+                if (released || t < reveal || t >= 1f) return;
+                released = true;
+                Play(cue != null ? cue : _levelSound, .32f);
+            });
+        }
+
         private void EvolutionFrame(MapElement element, float t)
         {
-            Celebrate(element, t, true);
-            float blend = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.35f, .76f, t));
-            if (_portrait != null) _portrait.color = Color.Lerp(Color.white, new Color(1,1,1,0), blend);
+            CelebrationProgress = t;
+            float reveal = EvolutionRevealMoment;
+            bool still = ReducedMotion;
+            if (_effects != null)
+            {
+                _effects.gameObject.SetActive(true);
+                _effects.SetFrame(element, t, true, still, reveal);
+            }
+
+            float blend = ProgressionCelebrationGraphic.Ease(t, reveal - .18f, reveal + .18f);
+            float charge = ProgressionCelebrationGraphic.Ease(t, .04f, reveal) * (1f - blend);
+            float release = ProgressionCelebrationGraphic.Ease(t, reveal - .08f, reveal + .11f) *
+                (1f - ProgressionCelebrationGraphic.Ease(t, reveal + .17f, 1f));
+            bool calmFlash = still || AevarethUiPreferences.ReducedFlash;
+            Color elemental = MapElementGraphic.ElementColor(element);
+            if (_portrait != null)
+            {
+                Color tint = Color.Lerp(Color.white, elemental, calmFlash ? 0f : charge * .3f);
+                tint.a = 1f - blend;
+                _portrait.color = tint;
+                _portrait.rectTransform.localScale = Vector3.one * (still ? 1f : 1f + charge * .09f);
+            }
             if (_afterPortrait != null)
             {
-                _afterPortrait.color = new Color(1,1,1,blend);
-                float reveal = ReducedMotion ? 1f : Mathf.Lerp(.92f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.35f, .95f, t)));
-                _afterPortrait.rectTransform.localScale = Vector3.one * reveal;
+                Color tint = Color.Lerp(Color.white, elemental, calmFlash ? 0f : release * .2f);
+                tint.a = blend;
+                _afterPortrait.color = tint;
+                _afterPortrait.rectTransform.localScale = Vector3.one *
+                    (still ? 1f : Mathf.Lerp(.94f, 1f, blend) + release * .035f);
             }
+            if (_flash != null) _flash.color = new Color(1f, .94f, .74f, calmFlash ? 0f : release * .065f);
         }
         private void ResetTransient()
         {
@@ -375,6 +473,7 @@ namespace Aevareth.UI
             if (_portrait != null) { _portrait.color = Color.white; _portrait.rectTransform.localScale = Vector3.one; }
             if (_afterPortrait != null) { _afterPortrait.color = Color.white; _afterPortrait.rectTransform.localScale = Vector3.one; _afterPortrait.gameObject.SetActive(false); }
             if (_effects != null) _effects.gameObject.SetActive(false);
+            HideSkillLoadout();
             if (_skillRevealRoot != null) _skillRevealRoot.SetActive(false);
             if (_skillElementType != null) _skillElementType.text = string.Empty;
             if (_skillRoleIcon != null) _skillRoleIcon.gameObject.SetActive(false);
@@ -391,7 +490,11 @@ namespace Aevareth.UI
             _floatOriginReady = true;
         }
         private void Play(AudioClip clip, float volume)
-        { if (_audio != null && clip != null && !AevarethUiPreferences.Muted) _audio.PlayOneShot(clip, volume); }
+        {
+            float gain = AevarethUiPreferences.UiVolume;
+            if (_audio != null && clip != null && gain > 0f && !AevarethUiPreferences.Muted)
+                _audio.PlayOneShot(clip, volume * gain);
+        }
         private static void Set(Text text, string value) { if (text != null) text.text = value; }
         private void Art(Image image, Sprite sprite)
         {
@@ -425,11 +528,20 @@ namespace Aevareth.UI
             SetPhase(phase, phase == ProgressionPhase.EvolutionComplete ? "Evolution Complete!" : phase == ProgressionPhase.Evolution ? "Your monster is evolving!" : phase == ProgressionPhase.LevelUp ? "LEVEL UP!" : phase == ProgressionPhase.SkillUnlocked ? "NEW SKILL UNLOCKED!" : "EXPERIENCE GAINED");
             if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.DisplayName+" · "+StageName(record.FinalStage)+"\nForm bonus included in "+record.FreeStatPoints+" available points"); }
             else if (phase == ProgressionPhase.Evolution) { Art(_afterPortrait,record.AfterPortrait); if(_afterPortrait!=null)_afterPortrait.gameObject.SetActive(true); EvolutionFrame(record.Element,progress); }
-            else if (phase == ProgressionPhase.LevelUp) Celebrate(record.Element,progress,false);
+            else if (phase == ProgressionPhase.LevelUp) CelebrateLevel(record.Element, progress);
             else if (phase == ProgressionPhase.SkillUnlocked)
             {
-                if (record.NewSkills.Count > 0) { Set(_skills, record.NewSkills[0].DisplayName); ShowUnlockedSkillDetail(record.NewSkills[0]); }
-                SkillUnlockFrame(record.Element,progress);
+                if (record.NewSkills.Count > 0)
+                {
+                    _unlockSkill = record.NewSkills[0];
+                    Set(_skills, _unlockSkill.DisplayName);
+                    Set(_incomingSkillName, _unlockSkill.DisplayName);
+                    ShowUnlockedSkillDetail(_unlockSkill);
+                    ShowSkillLoadout(false);
+                    Set(_loadoutPrompt, progress < .72f ? "Learning " + _unlockSkill.DisplayName + "…" : "Equipped in slot 3");
+                    if (progress >= .72f && _loadoutSlotLabels.Length > 2) SetSlotLabel(2, _unlockSkill);
+                }
+                SkillUnlockFrame(_unlockSkill?.Element ?? record.Element,progress);
             }
         }
     }

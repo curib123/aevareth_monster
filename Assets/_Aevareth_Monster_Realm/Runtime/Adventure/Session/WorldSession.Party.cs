@@ -111,6 +111,8 @@ namespace Aevareth.Adventure
             { LastError = "Choose an owned companion from your collection."; return false; }
             if (monsterId == starterId)
             { LastError = "Your starter companion cannot be removed."; return false; }
+            if (HasPendingProgressionFor(monsterId))
+            { LastError = "Finish this companion's progression before removing it."; return false; }
             bool owned = false;
             foreach (var monster in GetOwnedMonsters(starterId, catalog))
                 if (monster.Id == monsterId) { owned = true; break; }

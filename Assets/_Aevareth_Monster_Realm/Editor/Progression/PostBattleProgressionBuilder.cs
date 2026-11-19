@@ -13,6 +13,25 @@ namespace Aevareth.Editor
 {
     internal static class PostBattleProgressionBuilder
     {
+        internal const string StandalonePath = AdventureUiBuilder.Root + "/Prefabs/UI/Components/AevarethProgressionSequence.prefab";
+
+        internal static GameObject AuthorStandalone()
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(StandalonePath);
+            if (existing != null) return existing;
+            var container = new GameObject("Progression Authoring", typeof(RectTransform));
+            try
+            {
+                var controller = Build((RectTransform)container.transform);
+                ConfigureCinematic(controller, true);
+                controller.gameObject.name = "Journey Progression";
+                var prefab = PrefabUtility.SaveAsPrefabAsset(controller.gameObject, StandalonePath);
+                if (prefab == null) throw new InvalidOperationException("The Journey Progression prefab could not be saved.");
+                return prefab;
+            }
+            finally { UnityEngine.Object.DestroyImmediate(container); }
+        }
+
         internal static void AuthorExistingSceneBatch()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -24,9 +43,10 @@ namespace Aevareth.Editor
                 var controller = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<ProgressionSequenceController>(true)).Single();
                 var fields = new SerializedObject(controller);
                 AddSkillReveal((RectTransform)controller.transform, fields);
-                fields.ApplyModifiedPropertiesWithoutUndo();
+                ConfigureCinematic(controller, false);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The Battle scene could not be saved.");
+                AuthorStandalone();
             }
             finally
             {
@@ -104,6 +124,130 @@ namespace Aevareth.Editor
             Set(fields,"_skillSound",sound);
             fields.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        internal static void ConfigureCinematic(ProgressionSequenceController controller, bool standalone)
+        {
+            var fields = new SerializedObject(controller);
+            if (fields.FindProperty("_modalRoot").objectReferenceValue != null) return;
+            var root = (RectTransform)controller.transform;
+            root.localScale = Vector3.one;
+            CommerceUi.Region(root, 0f, 0f, 1f, 1f);
+            root.SetAsLastSibling();
+
+            var theme = CommerceUiTheme.Load();
+            if (theme == null) throw new InvalidOperationException("The progression overlay requires its shared UI theme.");
+            var modal = CommerceUi.Rect("Progression Cinematic Overlay", root);
+            var dimmer = modal.gameObject.AddComponent<Image>();
+            dimmer.color = new Color(.012f, .018f, .041f, .96f);
+            var safe = CommerceUi.Rect("Progression Safe Area", modal);
+            safe.gameObject.AddComponent<AevarethSafeArea>();
+            var envelope = CommerceUi.Rect("Progression Card Envelope", safe, .035f, .035f, .965f, .965f);
+            var panel = CommerceUi.Surface("Progression Cinematic Card", envelope, theme, primary: true);
+            panel.raycastTarget = false;
+            var aspect = panel.gameObject.AddComponent<AspectRatioFitter>();
+            aspect.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            aspect.aspectRatio = .80f;
+            var fade = panel.gameObject.AddComponent<CanvasGroup>();
+            var card = panel.rectTransform;
+            var frame = CommerceUi.Art("Progression Gilded Frame", card, theme.Border, 0f, 0f, 1f, 1f);
+            frame.type = Image.Type.Sliced; frame.fillCenter = false; frame.preserveAspect = false;
+            frame.pixelsPerUnitMultiplier = 3f; frame.color = new Color(.88f, .72f, .43f, .85f);
+            var viewport = CommerceUi.Rect("Evolution Stage Art", card, .07f, .20f, .93f, .78f);
+            Move("_flash", card, .035f, .075f, .965f, .94f).SetSiblingIndex(1);
+            Move("_effects", viewport, 0f, .03f, 1f, 1f);
+            Move("_portrait", viewport, .12f, .06f, .88f, .90f);
+            Move("_afterPortrait", viewport, .12f, .06f, .88f, .90f);
+            SetHeading(Move("_monsterName", card, .07f, .892f, .93f, .945f), 40);
+            var phase = Move("_phaseLabel", card, .06f, .813f, .94f, .891f);
+            SetHeading(phase, 48);
+            var ornament = phase.Find("Aevareth Outcome Ornament");
+            if (ornament != null) ornament.gameObject.SetActive(false);
+            SetHeading(Move("_stageLabel", card, .08f, .757f, .92f, .807f), 28);
+            SetHeading(Move("_skills", viewport, .04f, -.088f, .96f, .024f), 27);
+            var advance = Move("_advance", card, .30f, .035f, .70f, .105f);
+            CommerceUi.Region(advance.GetComponentInChildren<Text>(true).rectTransform, .06f, .06f, .94f, .94f);
+            SetHeading(advance, 29);
+
+            var loadout = CommerceUi.Rect("Progression Skill Loadout", card);
+            var effectSocket = CommerceUi.Rect("Progression Skill Sparkles", loadout, .08f, .41f, .92f, .79f);
+            var skillEffects = effectSocket.gameObject.AddComponent<ProgressionCelebrationGraphic>();
+            skillEffects.raycastTarget = false;
+            effectSocket.gameObject.SetActive(false);
+            var incoming = Move("_skillRevealRoot", loadout, .10f, .51f, .90f, .744f);
+            incoming.name = "Progression Skill Card";
+            Place("_skillArt", .035f, .09f, .29f, .91f);
+            Place("_skillElementType", .30f, .14f, .92f, .48f);
+            Place("_skillRoleIcon", .85f, .55f, .96f, .85f);
+            var skillName = CommerceUi.Text("Progression Unlocked Skill", incoming, string.Empty, theme, .30f, .48f, .84f, .92f, 40, true);
+            skillName.color = new Color(1f, .94f, .74f);
+            var slots = fields.FindProperty("_loadoutSlots");
+            var labels = fields.FindProperty("_loadoutSlotLabels");
+            slots.arraySize = labels.arraySize = 4;
+            for (int i = 0; i < 4; i++)
+            {
+                float x = i % 2 == 0 ? .10f : .51f;
+                float y = i < 2 ? .362f : .235f;
+                var button = CommerceUi.Button("Progression Skill Slot " + (i + 1), loadout, "Empty", theme,
+                    x, y, x + .39f, y + .107f, null, false, 29);
+                slots.GetArrayElementAtIndex(i).objectReferenceValue = button;
+                labels.GetArrayElementAtIndex(i).objectReferenceValue = button.GetComponentInChildren<Text>();
+            }
+            var status = CommerceUi.Text("Progression Choice Status", loadout, string.Empty, theme, .08f, .155f, .92f, .224f, 28, true);
+            status.color = new Color(.96f, .89f, .68f);
+            var skip = CommerceUi.Button("Progression Skip Skill", loadout, "SKIP", theme, .30f, .033f, .70f, .107f, null, true, 29);
+            skip.gameObject.SetActive(false);
+            var rune = SkillArtworkView.Create(loadout, "Progression Traveling Skill");
+            if (rune == null) throw new InvalidOperationException("The progression overlay needs the shared skill artwork socket.");
+            CommerceUi.Region((RectTransform)rune.transform, .37f, .48f, .63f, .70f);
+            rune.gameObject.SetActive(false);
+            var saveNotice = CommerceUi.Text("Progression Save Notice", card, string.Empty, theme, .09f, .107f, .91f, .155f, 26, true);
+            saveNotice.color = new Color(1f, .72f, .58f);
+            advance.SetAsLastSibling();
+
+            Set(fields, "_modalRoot", modal.gameObject); Set(fields, "_modalGroup", fade);
+            Set(fields, "_portraitViewport", viewport.gameObject); Set(fields, "_skillLoadout", loadout.gameObject);
+            Set(fields, "_skillEffects", skillEffects);
+            Set(fields, "_incomingSkillName", skillName); Set(fields, "_loadoutPrompt", status);
+            Set(fields, "_travelingSkill", rune); Set(fields, "_skipSkill", skip); Set(fields, "_saveNotice", saveNotice);
+            Set(fields, "_levelSound", UiSound("ui_levelup")); Set(fields, "_skillSound", UiSound("ui_skill"));
+            Set(fields, "_evolutionChargeSound", UiSound("ui_world_unlock_charge")); Set(fields, "_slotSound", UiSound("ui_confirm"));
+            fields.FindProperty("_standalone").boolValue = standalone;
+            fields.FindProperty("_evolutionTransitionSeconds").floatValue = 2.7f;
+            fields.FindProperty("_skillUnlockSeconds").floatValue = 1.14f;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            modal.gameObject.SetActive(false);
+
+            RectTransform Move(string field, Transform parent, float left, float bottom, float right, float top)
+            {
+                var rect = FieldRect(field);
+                rect.SetParent(parent, false);
+                rect.localScale = Vector3.one;
+                CommerceUi.Region(rect, left, bottom, right, top);
+                return rect;
+            }
+
+            void Place(string field, float left, float bottom, float right, float top) =>
+                CommerceUi.Region(FieldRect(field), left, bottom, right, top);
+
+            RectTransform FieldRect(string field)
+            {
+                var reference = fields.FindProperty(field).objectReferenceValue;
+                return (RectTransform)(reference is Component component ? component.transform : ((GameObject)reference).transform);
+            }
+
+            void SetHeading(Transform root, int size)
+            {
+                var label = root.GetComponentInChildren<Text>(true);
+                label.font = theme.Heading != null ? theme.Heading : label.font;
+                label.fontSize = label.resizeTextMaxSize = size;
+                label.resizeTextMinSize = Mathf.Min(20, size);
+                label.resizeTextForBestFit = true;
+                label.color = new Color(.98f, .89f, .63f);
+            }
+        }
+
+        private static AudioClip UiSound(string id) =>
+            AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root + "/Audio/UI/" + id + ".wav");
         private static Text Label(RectTransform parent,string name,float y,float width,float height,int size)=>
             AdventureUiBuilder.Label(name,parent,string.Empty,540,y,width,height,size);
         private static Image Portrait(RectTransform parent,string name)

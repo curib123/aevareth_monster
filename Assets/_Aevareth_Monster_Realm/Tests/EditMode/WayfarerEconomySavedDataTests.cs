@@ -1,0 +1,62 @@
+using System.Linq;
+using Aevareth.Adventure;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace Aevareth.Tests.EditMode
+{
+    public sealed class WayfarerEconomySavedDataTests
+    {
+        private const string Root = "Assets/_Aevareth_Monster_Realm/";
+
+        [TestCase(ItemIds.GrowthBerry, 24, 25)]
+        [TestCase(ItemIds.SpiritFruit, 60, 50)]
+        [TestCase(ItemIds.ElderNectar, 125, 100)]
+        [TestCase(ItemIds.AstralFeast, 300, 200)]
+        [TestCase(ItemIds.TrainingResetSeed, 65, 1)]
+        [TestCase(ItemIds.LearnSkillItem, 30, 1)]
+        [TestCase(WayfarerDrawCatalog.DrawTicketId, 85, 1)]
+        public void ShopUsesAuthoredPricesEffectsAndTransparentSpriteImports(string id, int coins, int strength)
+        {
+            var item = CommerceCatalog.Load().FindItem(id);
+            Assert.That(item, Is.Not.Null, id);
+            Assert.That(item.IsValid && item.IsFieldOnly, Is.True);
+            Assert.That(item.PriceCurrency, Is.EqualTo(Currency.Coins));
+            Assert.That(item.Price, Is.EqualTo(coins));
+            Assert.That(item.Percent, Is.EqualTo(strength));
+            Assert.That(item.Icon, Is.Not.Null);
+            var importer = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(item.Icon)) as TextureImporter;
+            Assert.That(importer, Is.Not.Null);
+            var android = importer.GetPlatformTextureSettings("Android");
+            Assert.That(android.overridden && importer.alphaIsTransparency, Is.True);
+            Assert.That(android.maxTextureSize, Is.EqualTo(256));
+            Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ASTC_5x5));
+        }
+
+        [Test]
+        public void EverySavedWorldCanSupplyProgressionItemsAndLaterWorldsHaveHigherTiers()
+        {
+            var catalog = CommerceCatalog.Load();
+            for (int i = 0; i < RealmAdventureContent.WorldIds.Length; i++)
+            {
+                string id = RealmAdventureContent.WorldIds[i];
+                var treasure = AssetDatabase.LoadAssetAtPath<TreasureRewardTable>(Root + "Data/Adventure/Treasure/" + id + "-treasure.asset");
+                Assert.That(treasure, Is.Not.Null, id);
+                Assert.That(treasure.IsValid(catalog), Is.True, id);
+                Assert.That(treasure.Entries.Any(entry => entry.ItemId == WayfarerDrawCatalog.DrawTicketId), Is.True, id);
+                Assert.That(treasure.Entries.Any(entry => entry.ItemId == ItemIds.AstralFeast), Is.EqualTo(i >= 8), id);
+                Assert.That(treasure.MaximumCrystals > 0, Is.EqualTo(i >= 2), id);
+
+                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + id + ".asset");
+                Assert.That(story, Is.Not.Null, id);
+                var beat = story.Activities.Single(item => item.Id == FallingStarStory.BeatId(id, 2));
+                Assert.That(beat.Rewards.Any(grant => catalog.FindItem(grant.ItemId)?.Effect == ItemEffect.MonsterExperience), Is.True, id);
+                Assert.That(beat.Rewards.Any(grant => grant.ItemId == WayfarerDrawCatalog.DrawTicketId), Is.EqualTo(i % 2 == 0), id);
+            }
+            Assert.That(PeriodicRewardTable.Load().Daily[3].ItemId, Is.EqualTo(WayfarerDrawCatalog.DrawTicketId));
+            var draws = Resources.Load<WayfarerDrawCatalog>(WayfarerDrawCatalog.ResourcePath);
+            Assert.That(draws != null && draws.IsValid, Is.True);
+        }
+    }
+}

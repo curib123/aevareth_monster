@@ -73,7 +73,7 @@ namespace Aevareth.UI
             foreach(var row in _pool)row.gameObject.SetActive(false);
             int index=0;foreach(var item in _catalog.Items)
             {
-                if(item==null||item.Id==ItemIds.CaptureSigil)continue;
+                if(item==null||item.Id==ItemIds.CaptureSigil||item.IsFieldOnly)continue;
                 Button button;
                 if(index<_pool.Count)button=_pool[index];
                 else {button=Instantiate(_productTemplate,_products,false);_pool.Add(button);}

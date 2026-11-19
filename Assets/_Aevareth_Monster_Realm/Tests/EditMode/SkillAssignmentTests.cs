@@ -90,8 +90,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.InitializeCompanionSkills(_monster.Id, new[] { _monster }), Is.True);
             string original = File.ReadAllText(_path);
             var locked = SkillLearning.Progression(_monster)[1];
-            Assert.That(session.TryLearnSkill(_monster.Id, locked.Id, _monster.Id, new[] { _monster }), Is.False);
-            Assert.That(session.TryEquipSkill(_monster.Id, locked.Id, 0, _monster.Id, new[] { _monster }), Is.False);
+            Assert.That(session.TryLearnSkill(_monster.Id, locked.Id, 1, null, _monster.Id, new[] { _monster }, "locked"), Is.False);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Assert.That(session.Progress.GetKnownSkillIds(_monster).Count, Is.EqualTo(1));
             var slots = session.Progress.GetEquippedSkills(_monster);

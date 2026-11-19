@@ -48,7 +48,8 @@ namespace Aevareth.Tests.PlayMode
                 File.WriteAllText(WorldPath, "{\"version\":14,\"activeMonsterId\":\"" + StarterId + "\"," +
                     "\"equippedMonsterIds\":[\"" + StarterId + "\",\"" + TraineeId + "\"]," +
                     "\"capturedMonsterIds\":[\"" + TraineeId + "\"],\"monsterExperience\":[{\"monsterId\":\"" + TraineeId +
-                    "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(10) + "}]," +
+                    "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(45) + "}]," +
+                    "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]," +
                     "\"monsterHealth\":[{\"monsterId\":\"" + TraineeId + "\",\"hp\":7}]}" );
                 _backgroundInput = new BackgroundInputScope();
                 _mouse = InputSystem.AddDevice<Mouse>();
@@ -97,9 +98,12 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(()=>!farm.enabled,"Growth pauses the underlying inline collection.");Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));
             yield return FocusAndClick(Find<Button>("Monster Allocate Hp"));Assert.That(session.Progress.GetMonsterHp(trainee),Is.EqualTo(expectedHp));
             Assert.That(session.Progress.GetMonsterStats(trainee).MaxHp,Is.EqualTo(expectedMaximum));Assert.That(session.Progress.GetFreeStatPoints(trainee),Is.EqualTo(points-1));
-            var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,2);var loaded=new WorldSession(WorldPath);
-            Assert.That(loaded.Progress.GetAllocation(TraineeId).Hp,Is.EqualTo(1));Assert.That(loaded.Progress.GetKnownSkillIds(trainee),Does.Contain(cross.Id));
-            Assert.That(loaded.Progress.GetEquippedSkills(trainee)[2].Id,Is.EqualTo(cross.Id));Assert.That(loaded.Progress.GetEquippedSkills(trainee).Select(m=>m.Id).Distinct().Count(),Is.EqualTo(4));
+            var skill = EligibleUnequippedSkill(session, trainee);
+            yield return LearnAndEquip(skill, 2);
+            var loaded=new WorldSession(WorldPath);
+            Assert.That(loaded.Progress.GetAllocation(TraineeId).Hp,Is.EqualTo(1));Assert.That(loaded.Progress.GetKnownSkillIds(trainee),Does.Contain(skill.Id));
+            Assert.That(loaded.Progress.GetEquippedSkills(trainee)[2].Id,Is.EqualTo(skill.Id));Assert.That(loaded.Progress.GetEquippedSkills(trainee).Select(m=>m.Id).Distinct().Count(),Is.EqualTo(4));
+            Assert.That(loaded.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
             Assert.That(loaded.Progress.ActiveMonsterId,Is.EqualTo(StarterId));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
             yield return Press(Key.Escape);Assert.That(SceneComponent<MonsterCodexView>().IsOpen||home.IsCollectionOpen||collection.IsOpen,Is.False);
             yield return WaitFor(()=>farm.enabled,"Closing direct Growth restores inline browsing.");Assert.That(Find<Button>("ExploreButton").interactable,Is.True);
@@ -150,18 +154,21 @@ namespace Aevareth.Tests.PlayMode
             yield return FocusAndClick(CourseButton("Pause Button"));
             yield return FocusAndClick(CourseButton("Home"));yield return LoadSceneWait(HomePath);
             var home=SceneComponent<HomeScreen>();var collection=home.CollectionView;var trainee=Definition(TraineeId);yield return OpenTrainingWithPointer(collection);
-            yield return FocusAndClick(Find<Button>("Monster Allocate Defence"));var cross=BattleSkills.ForElement(MapElement.Grass)[0];yield return LearnAndEquip(cross,0);
-            Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence,Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id,Is.EqualTo(cross.Id));
+            yield return FocusAndClick(Find<Button>("Monster Allocate Defence"));
+            var skill = EligibleUnequippedSkill(session, trainee);
+            yield return LearnAndEquip(skill, 0);
+            Assert.That(new WorldSession(WorldPath).Progress.GetAllocation(TraineeId).Defence,Is.EqualTo(1));Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(trainee)[0].Id,Is.EqualTo(skill.Id));
             Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));string afterTraining=File.ReadAllText(WorldPath);
-            var library=Find<ScrollRect>("Codex Skill Library");Assert.That(library.content.rect.height,Is.GreaterThan(library.viewport.rect.height));Assert.That(BattleSkills.All.Count,Is.EqualTo(120));
-            EventSystem.current.SetSelectedGameObject(Find<Button>("CodexSkill_"+BattleSkills.All[0].Id).gameObject);yield return null;yield return null;
-            yield return PressControllerDown();Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("CodexSkill_"+BattleSkills.All[1].Id).gameObject));
-            for(int i=2;i<BattleSkills.All.Count;i++){yield return Press(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("CodexSkill_"+BattleSkills.All[i].Id).gameObject));}
-            var last=BattleSkills.All.Last();var locked=Find<Button>("CodexSkill_"+last.Id);Assert.That(last.UnlockLevel,Is.GreaterThan(session.Progress.GetMonsterLevel(TraineeId)));
+            var library=Find<ScrollRect>("Codex Skill Library");Assert.That(library.content.rect.height,Is.GreaterThan(library.viewport.rect.height));
+            var familySkills = SkillLearning.Progression(trainee);
+            EventSystem.current.SetSelectedGameObject(Find<Button>("CodexSkill_"+familySkills[0].Id).gameObject);yield return null;yield return null;
+            yield return PressControllerDown();Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("CodexSkill_"+familySkills[1].Id).gameObject));
+            for(int i=2;i<familySkills.Count;i++){yield return Press(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("CodexSkill_"+familySkills[i].Id).gameObject));}
+            var last=familySkills.Last();var locked=Find<Button>("CodexSkill_"+last.Id);Assert.That(SkillLearning.UnlockLevel(trainee, last),Is.GreaterThan(session.Progress.GetMonsterLevel(TraineeId)));
             Assert.That(locked.GetComponent<SkillCardPanel>().GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("Locked"));
             Bounds visible=RectTransformUtility.CalculateRelativeRectTransformBounds(library.viewport,(RectTransform)locked.transform);
             Assert.That(visible.min.y,Is.GreaterThanOrEqualTo(library.viewport.rect.yMin-1));Assert.That(visible.max.y,Is.LessThanOrEqualTo(library.viewport.rect.yMax+1));
-            yield return Press(Key.Enter);Assert.That(Find<Text>("Monster Skill Notice").text,Does.Contain(last.Requirements));Assert.That(session.Progress.GetKnownSkillIds(trainee),Does.Not.Contain(last.Id));
+            yield return Press(Key.Enter);Assert.That(Find<Text>("Monster Skill Notice").text,Does.Contain("Unlocks at level " + SkillLearning.UnlockLevel(trainee, last)));Assert.That(session.Progress.GetKnownSkillIds(trainee),Does.Not.Contain(last.Id));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(afterTraining));yield return Press(Key.Escape);Assert.That(home.IsCollectionOpen,Is.False);Assert.That(collection.IsOpen,Is.False);
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(TrainingButton(collection).gameObject));
             yield return Click(Find<Button>("ExploreButton"));yield return LoadSceneWait(MapPath);screen=SceneComponent<WorldMapScreen>();
@@ -181,6 +188,12 @@ namespace Aevareth.Tests.PlayMode
         {foreach(string name in new[]{"CompanionsButton","FieldCompanionsButton","WorldSelectionCompanionsButton"})Assert.That(Resources.FindObjectsOfTypeAll<Button>().Any(b=>b.gameObject.scene==SceneManager.GetActiveScene()&&b.name==name&&b.isActiveAndEnabled),Is.False,name+" is retired.");}
         private static IEnumerator LoadSceneWait(string path)
         {yield return WaitFor(()=>SceneManager.GetActiveScene().path==path&&!GildedLoadingScreen.IsVisible&&EventSystem.current!=null&&EventSystem.current.currentInputModule!=null&&Resources.FindObjectsOfTypeAll<CanvasGroup>().Where(g=>g.gameObject.scene==SceneManager.GetActiveScene()&&g.isActiveAndEnabled&&g.GetComponent<Canvas>()!=null).All(g=>g.alpha>=.99f),"The destination scene and input must finish its native transition.");yield return null;RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);}
+        private static BattleSkill EligibleUnequippedSkill(WorldSession session, MonsterDefinition monster)
+        {
+            var equipped = session.Progress.GetEquippedSkills(monster);
+            return SkillLearning.Progression(monster).First(skill =>
+                session.Progress.GetKnownSkillIds(monster).Contains(skill.Id) && !equipped.Contains(skill));
+        }
         private IEnumerator LearnAndEquip(BattleSkill skill, int slot)
         {
             yield return Click(Find<Button>("Monster Skills Tab"));
@@ -190,6 +203,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(equipped.interactable, Is.True, "Learning must request an explicit equipment slot.");
             yield return UiAuditRecorder.Capture("training-selected-" + skill.Id);
             yield return FocusAndClick(equipped);
+            Button confirm = Resources.FindObjectsOfTypeAll<Button>().Single(button => button.name == "Confirm Skill Learning" &&
+                button.isActiveAndEnabled && button.gameObject.scene == SceneManager.GetActiveScene());
+            yield return FocusAndClick(confirm);
             yield return UiAuditRecorder.Capture("training-equipped-" + skill.Id);
         }
         private IEnumerator FocusAndClick(Button button)

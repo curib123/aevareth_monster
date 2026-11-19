@@ -50,6 +50,6 @@ namespace Aevareth.Adventure
         }
 
         private static bool ValidRewardItem(ItemDefinition item) => item != null && item.IsValid && item.Icon != null &&
-            (item.Effect == ItemEffect.Heal || item.IsPrism);
+            (item.Effect == ItemEffect.Heal || item.IsPrism || item.IsFieldOnly);
     }
 }

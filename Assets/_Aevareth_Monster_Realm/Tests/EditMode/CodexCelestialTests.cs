@@ -71,10 +71,11 @@ namespace Aevareth.Tests.EditMode
         {
             var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             var progression=SkillLearning.Progression(monster);
-            var ordered=new[]{progression[1],progression[0],progression[2],progression[3]};
-            Assert.That(ordered[0].Element,Is.Not.EqualTo(monster.Element));
+            var crossElement=progression.First(skill=>skill.Element!=monster.Element);
+            var ordered=new[]{crossElement,progression[0],progression[2],progression[3]};
             string slots=string.Join(",",ordered.Select(skill=>"\""+skill.Id+"\""));
-            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(15)+"}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\""+ordered[0].Id+"\",\"spent\":7}]}");
+            int level=ordered.Max(skill=>SkillLearning.UnlockLevel(monster,skill));
+            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(level)+"}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\""+ordered[0].Id+"\",\"spent\":7}]}");
             string saved=File.ReadAllText(_path);
             _view.Open(new WorldSession(_path),"leafkit",null);Open("leafkit");
             _view.SetTab(true);
@@ -256,7 +257,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data=new SerializedObject(view);
-                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups"})
+                foreach(string name in new[]{"_monsterPresentation","_monsterHeroBackground","_monsterElementIcon","_unknownHeroBackground","_monsterHeroSlot","_monsterHpBar","_monsterHpFill","_monsterHpValue","_monsterTabs","_monsterGrowth","_monsterGrowthPoints","_monsterSkillNotice","_monsterElementMatchups","_monsterSkillItemCount","_skillLearningConfirmation"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,name);
                 foreach(var item in new[]{("_monsterHeroBackgrounds",10),("_monsterElementIcons",10),("_monsterTabButtons",3),("_monsterTabIndicators",3),("_monsterTabIcons",3),("_monsterTabLabels",3),("_monsterFormArt",5),("_monsterGrowthValues",4),("_monsterGrowthButtons",4)})
                 {
@@ -282,6 +283,69 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(border.GetSiblingIndex(),Is.LessThan(fill.GetSiblingIndex()),"The health fill must render above its frame.");
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [TestCase("Home/Home")]
+        [TestCase("World Map/World Map")]
+        public void SharedMonsterDetailsConfirmAndSpendOneItemWhileKeepingBothSkillsUnlocked(string path)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/" + path + ".unity");
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var data = new SerializedObject(view);
+                var confirmation = (SkillLearningConfirmation)data.FindProperty("_skillLearningConfirmation").objectReferenceValue;
+                Assert.That(confirmation.gameObject.activeSelf, Is.False);
+                var modalData = new SerializedObject(confirmation);
+                foreach (string control in new[] { "_confirm", "_cancel" })
+                {
+                    var button = (Button)modalData.FindProperty(control).objectReferenceValue;
+                    Assert.That(button.onClick.GetPersistentTarget(0), Is.SameAs(confirmation));
+                    Assert.That(button.navigation.selectOnDown.transform.IsChildOf(confirmation.transform), Is.True);
+                }
+
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+                var progression = SkillLearning.Progression(monster);
+                SaveMonsterWithLearningItem(monster, SkillLearning.UnlockLevel(monster, progression[4]));
+                var session = new WorldSession(_path);
+                var equipped = session.Progress.GetEquippedSkills(monster);
+                var skill = progression.First(candidate => session.Progress.GetKnownSkillIds(monster).Contains(candidate.Id) && !equipped.Contains(candidate));
+                var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var choose = typeof(MonsterCodexView).GetMethod("ChooseMonsterSkill", flags);
+                var chooseSlot = typeof(MonsterCodexView).GetMethod("EquipMonsterSkill", flags);
+                Assert.That(view.OpenDetail(session, monster.Id, monster.Id, null), Is.True);
+                typeof(MonsterCodexView).GetMethod("ShowMonsterTab", flags).Invoke(view, new object[] { 1 });
+
+                var count = (Text)data.FindProperty("_monsterSkillItemCount").objectReferenceValue;
+                var initialState = SkillPanel(view, skill).GetComponentsInChildren<Text>(true).Single(text => text.name == "Skill State");
+                Assert.That(count.text, Does.Contain("Skill Memory Tome \u00d7 1"));
+                Assert.That(initialState.text, Does.Contain("Unlocked").And.Contain("Unequipped"));
+                string before = File.ReadAllText(_path);
+                choose.Invoke(view, new object[] { Array.IndexOf(progression.ToArray(), skill) });
+                chooseSlot.Invoke(view, new object[] { 1 });
+                var prompt = (Text)modalData.FindProperty("_prompt").objectReferenceValue;
+                var cost = (Text)modalData.FindProperty("_cost").objectReferenceValue;
+                Assert.That(confirmation.IsOpen, Is.True);
+                Assert.That(prompt.text, Does.Contain(equipped[1].DisplayName).And.Contain(skill.DisplayName));
+                Assert.That(cost.text, Does.Contain("1 Skill Memory Tome").And.Contain("1 owned"));
+                confirmation.Cancel();
+                Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+
+                chooseSlot.Invoke(view, new object[] { 1 });
+                confirmation.Confirm();
+                var reloaded = new WorldSession(_path).Progress;
+                Assert.That(reloaded.GetEquippedSkills(monster).Select(move => move?.Id),
+                    Is.EqualTo(equipped.Select((move, index) => index == 1 ? skill.Id : move?.Id)));
+                Assert.That(reloaded.GetKnownSkillIds(monster), Does.Contain(equipped[1].Id).And.Contain(skill.Id));
+                Assert.That(reloaded.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
+                Assert.That(count.text, Does.Contain("Skill Memory Tome \u00d7 0"));
+                choose.Invoke(view, new object[] { Array.IndexOf(progression.ToArray(), equipped[1]) });
+                chooseSlot.Invoke(view, new object[] { 1 });
+                Assert.That(confirmation.IsOpen, Is.False, "Relearning requires another item.");
+                Assert.That(initialState.text, Is.EqualTo("Equipped"));
+                view.Close();
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [TestCase("Home/Home")][TestCase("World Map/World Map")]
@@ -437,9 +501,10 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void SkillTabEquipsAnUnlockedAuthoredMoveThroughTheExistingSession()
         {
-            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
-            var session=new WorldSession(_path);var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             var move=SkillLearning.Progression(monster)[4];
+            SaveMonsterWithLearningItem(monster, SkillLearning.UnlockLevel(monster, move));
+            var session=new WorldSession(_path);
             Assert.That(session.Progress.GetKnownSkillIds(monster),Does.Contain(move.Id));
             Assert.That(session.Progress.GetEquippedSkills(monster).Where(skill=>skill!=null).Select(skill=>skill.Id),Does.Not.Contain(move.Id));
             _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
@@ -450,15 +515,24 @@ namespace Aevareth.Tests.EditMode
             var first=(SkillCardPanel)panels.GetArrayElementAtIndex(0).objectReferenceValue;
             Assert.That(first.GetComponent<Button>().interactable,Is.True);
             first.GetComponent<Button>().onClick.Invoke();
+            var confirmation=_view.GetComponentInChildren<SkillLearningConfirmation>(true);
+            Assert.That(confirmation.IsOpen,Is.True);
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem),Is.EqualTo(1));
+            confirmation.Confirm();
             Assert.That(session.Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
-            Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
+            var reloaded=new WorldSession(_path).Progress;
+            Assert.That(reloaded.GetEquippedSkills(monster)[0].Id,Is.EqualTo(move.Id));
+            Assert.That(reloaded.GetItemCount(ItemIds.LearnSkillItem),Is.Zero);
         }
         [Test] public void SelectingLockedSkillCancelsThePreviousEquipSelection()
         {
-            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
-            var session=new WorldSession(_path);var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
+            var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             var progression=SkillLearning.Progression(monster);
-            var available=progression[4];var locked=progression[5];
+            var available=progression[4];
+            int level=SkillLearning.UnlockLevel(monster,available);
+            var locked=progression.First(skill=>SkillLearning.UnlockLevel(monster,skill)>level);
+            SaveMonsterWithLearningItem(monster,level);
+            var session=new WorldSession(_path);
             _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
             Find("Monster Skills Tab").GetComponent<Button>().onClick.Invoke();
             SkillPanel(_view,available).GetComponent<Button>().onClick.Invoke();
@@ -469,6 +543,7 @@ namespace Aevareth.Tests.EditMode
             SkillPanel(_view,locked).GetComponent<Button>().onClick.Invoke();
             Assert.That(slot.interactable,Is.False,"A locked skill must clear the previous equip selection.");
             slot.onClick.Invoke();
+            Assert.That(_view.GetComponentInChildren<SkillLearningConfirmation>(true).IsOpen,Is.False);
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved),"No skill should be equipped after selecting a locked skill.");
         }
         [Test] public void UnownedMonsterTabsNeverSpendOrLearn()
@@ -628,6 +703,11 @@ namespace Aevareth.Tests.EditMode
         }
         private static void InvokeLifecycle(MonoBehaviour target,string method)=>
             target.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
+        private void SaveMonsterWithLearningItem(MonsterDefinition monster,int level)
+        {
+            File.WriteAllText(_path,"{\"version\":12,\"capturedMonsterIds\":[\""+monster.Id+"\"],\"monsterExperience\":[{\"monsterId\":\""+monster.Id+"\",\"experience\":"+
+                MonsterGrowth.ExperienceForLevel(level)+"}],\"inventory\":[{\"itemId\":\""+ItemIds.LearnSkillItem+"\",\"count\":1}]}");
+        }
         private static SkillCardPanel SkillPanel(MonsterCodexView view,BattleSkill skill)
         {
             var panels=new SerializedObject(view).FindProperty("_skillPanels");

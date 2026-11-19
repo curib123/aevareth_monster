@@ -118,20 +118,20 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void AuthoredCrossElementSkillsAndFourDistinctSlotsPersistAndRespectUnlockLevels()
         {
-            var session = Session(1); var catalog = new[] { _monster };
+            var session = Session(1);
             BattleSkill crossElement = SkillLearning.Progression(_monster)[4];
             BattleSkill late = SkillLearning.Progression(_monster)[5];
             Assert.That(crossElement.Element, Is.Not.EqualTo(_monster.Element));
-            Assert.That(session.TryLearnSkill(_monster.Id, late.Id, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, 0, _monster.Id, catalog), Is.False);
-            session = Session(SkillLearning.UnlockLevel(_monster, crossElement));
-            Assert.That(session.TryLearnSkill(_monster.Id, late.Id, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryLearnSkill(_monster.Id, crossElement.Id, _monster.Id, catalog), Is.True);
-            Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, -1, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, 4, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, 2, _monster.Id, catalog), Is.True);
-            Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, 1, _monster.Id, catalog), Is.False);
+            Assert.That(Learn(session, late.Id, 0), Is.False);
+            Assert.That(Learn(session, crossElement.Id, 0), Is.False);
+            session = Session(SkillLearning.UnlockLevel(_monster, crossElement), learnItems: 1);
+            Assert.That(Learn(session, late.Id, 0), Is.False);
+            Assert.That(Learn(session, crossElement.Id, -1), Is.False);
+            Assert.That(Learn(session, crossElement.Id, 4), Is.False);
+            Assert.That(Learn(session, crossElement.Id, 2), Is.True);
+            Assert.That(Learn(session, crossElement.Id, 1), Is.False);
             var loaded = new WorldSession(_path);
+            Assert.That(loaded.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
             Assert.That(loaded.Progress.GetKnownSkillIds(_monster), Does.Contain(crossElement.Id));
             Assert.That(loaded.Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(crossElement.Id));
             Assert.That(loaded.Progress.GetEquippedSkills(_monster).Select(s => s.Id).Distinct().Count(), Is.EqualTo(4));
@@ -142,13 +142,13 @@ namespace Aevareth.Tests.EditMode
         {
             var progression = SkillLearning.Progression(_monster);
             var move = progression[4];
-            File.WriteAllText(_path, "{\"version\":8,\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
+            File.WriteAllText(_path, "{\"version\":8,\"coins\":30,\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(SkillLearning.UnlockLevel(_monster, move)) + "}]," +
                 "\"learnedSkills\":[{\"monsterId\":\"future-monster\",\"skillIds\":[\"" + progression[0].Id + "\"]},{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\"]}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\",\"" + progression[0].Id + "\",\"" + progression[1].Id + "\",\"" + progression[2].Id + "\"]}]}" );
             var session = new WorldSession(_path); Assert.That(session.LastError, Is.Empty);
-            Assert.That(session.TryLearnSkill(_monster.Id, move.Id, _monster.Id, new[] { _monster }), Is.True);
-            Assert.That(session.TryEquipSkill(_monster.Id, move.Id, 1, _monster.Id, new[] { _monster }), Is.True);
+            Assert.That(session.TryPurchaseItem(CommerceCatalog.Load(), ItemIds.LearnSkillItem, 1, "old-save-learning-item"), Is.True, session.LastError);
+            Assert.That(Learn(session, move.Id, 1), Is.True);
             var saved = JsonUtility.FromJson<TrainingSave>(File.ReadAllText(_path));
             var equipped = saved.equippedSkills.Single(r => r.monsterId == _monster.Id).skillIds;
             Assert.That(equipped[0], Is.EqualTo(progression[3].Id));
@@ -172,7 +172,7 @@ namespace Aevareth.Tests.EditMode
             var session = new WorldSession(_path);
             Assert.That(session.LastError, Is.Not.Empty);
             Assert.That(session.Save(), Is.False);
-            Assert.That(session.TryLearnSkill(_monster.Id, BattleSkills.ForElement(MapElement.Water)[0].Id, _monster.Id, new[] { _monster }), Is.False);
+            Assert.That(Learn(session, BattleSkills.ForElement(MapElement.Water)[0].Id, 0), Is.False);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(document));
         }
         [Test]
@@ -231,21 +231,165 @@ namespace Aevareth.Tests.EditMode
             string original = File.ReadAllText(_path);
             Assert.That(session.TryBeginTravel(map, "trail"), Is.True);
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Hp, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryLearnSkill(_monster.Id, BattleSkills.ForElement(MapElement.Water)[0].Id, _monster.Id, catalog), Is.False);
+            Assert.That(Learn(session, BattleSkills.ForElement(MapElement.Water)[0].Id, 0), Is.False);
             Assert.That(session.IsTravelling, Is.True);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             session.CancelTravel();
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
             EncounterContext pending = session.Encounter;
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Hp, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryLearnSkill(_monster.Id, BattleSkills.ForElement(MapElement.Water)[0].Id, _monster.Id, catalog), Is.False);
-            Assert.That(session.TryEquipSkill(_monster.Id, BattleSkills.ForElement(MapElement.Grass)[0].Id, 0, _monster.Id, catalog), Is.False);
+            Assert.That(Learn(session, BattleSkills.ForElement(MapElement.Water)[0].Id, 0), Is.False);
+            Assert.That(Learn(session, BattleSkills.ForElement(MapElement.Grass)[0].Id, 0), Is.False);
             Assert.That(session.Encounter, Is.SameAs(pending));
         }
-        private WorldSession Session(int level,int? experienceOverride=null)
+        [Test]
+        public void LevelGainEquipsVacantSlotsAndOffersEachRemainingUnlockOnce()
         {
-            File.WriteAllText(_path, "{\"version\":7,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}" );
+            var session = ResolveSkillUnlockBattle(0);
+            var progression = SkillLearning.Progression(_monster);
+            var catalog = new[] { _monster };
+            var reloaded = new WorldSession(_path);
+            Assert.That(reloaded.Progress.GetEquippedSkills(_monster), Is.EqualTo(progression.Take(4)));
+            Assert.That(reloaded.Progress.GetKnownSkillIds(_monster), Is.EqualTo(progression.Take(6).Select(skill => skill.Id)));
+            Assert.That(session.LastBattleProgression.Single().NewSkills, Is.EqualTo(progression.Skip(1).Take(5)));
+            for (int slot = 1; slot < 4; slot++)
+            {
+                string autoEquipped = progression[slot].Id;
+                Assert.That(reloaded.GetPendingSkillUnlockSlot(_monster.Id, autoEquipped), Is.EqualTo(slot));
+                Assert.That(reloaded.TryRevealSkillUnlock(_monster.Id, autoEquipped), Is.True, reloaded.LastError);
+            }
+            string offered = progression[4].Id;
+            string previous = progression[2].Id;
+            Assert.That(reloaded.GetPendingSkillUnlockSlot(_monster.Id, offered), Is.EqualTo(WorldSession.PendingSkillChoice));
+            Assert.That(reloaded.TryResolveSkillUnlock(_monster.Id, offered, 2, previous, _monster.Id, catalog), Is.False);
+            Assert.That(reloaded.TryRevealSkillUnlock(_monster.Id, offered), Is.True, reloaded.LastError);
+            reloaded = new WorldSession(_path);
+            Assert.That(reloaded.HasRevealedSkillUnlock(_monster.Id, offered), Is.True);
+            Assert.That(reloaded.TryResolveSkillUnlock(_monster.Id, offered, 2, progression[1].Id, _monster.Id, catalog), Is.False);
+            Assert.That(reloaded.TryResolveSkillUnlock(_monster.Id, offered, 2, previous, _monster.Id, catalog), Is.True, reloaded.LastError);
+            Assert.That(reloaded.TryResolveSkillUnlock(_monster.Id, offered, 2, previous, _monster.Id, catalog), Is.False);
+            var committed = new WorldSession(_path);
+            Assert.That(committed.Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(offered));
+            Assert.That(committed.Progress.GetKnownSkillIds(_monster), Does.Contain(previous));
+            Assert.That(committed.GetPendingProgression(catalog).Single().NewSkills, Is.EqualTo(new[] { progression[5] }));
+            Assert.That(committed.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
+        }
+
+        [Test]
+        public void SkippedSkillStaysUnlockedAndPaidReplacementIsAtomicAndIdempotent()
+        {
+            var session = ResolveSkillUnlockBattle(1);
+            var catalog = new[] { _monster };
+            var progression = SkillLearning.Progression(_monster);
+            string offered = progression[4].Id, previous = progression[0].Id;
+            Assert.That(Learn(session, offered, 0), Is.False, "Ordinary training cannot bypass the pending free offer.");
+            foreach (var skill in session.GetPendingProgression(catalog).Single().NewSkills)
+            {
+                if (session.GetPendingSkillUnlockSlot(_monster.Id, skill.Id) == WorldSession.PendingSkillChoice)
+                    Assert.That(session.TryResolveSkillUnlock(_monster.Id, skill.Id, -1, null, _monster.Id, catalog), Is.True);
+                else Assert.That(session.TryRevealSkillUnlock(_monster.Id, skill.Id), Is.True);
+            }
+            session = new WorldSession(_path);
+            Assert.That(session.HasPendingProgression, Is.False);
+            Assert.That(session.Progress.GetKnownSkillIds(_monster), Does.Contain(offered));
+            Assert.That(session.Progress.GetEquippedSkills(_monster).Select(skill => skill.Id), Is.EqualTo(progression.Take(4).Select(skill => skill.Id)));
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+            WorldProgress before = session.Progress;
+
+            File.Delete(_path); Directory.CreateDirectory(_path);
+            Assert.That(session.TryLearnSkill(_monster.Id, offered, 0, previous, _monster.Id, catalog, "learn-skipped"), Is.False);
+            Assert.That(session.Progress, Is.SameAs(before));
+            Assert.That(before.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+            Assert.That(before.GetEquippedSkills(_monster)[0].Id, Is.EqualTo(previous));
+            Directory.Delete(_path);
+            Assert.That(session.TryLearnSkill(_monster.Id, offered, 0, progression[1].Id, _monster.Id, catalog, "stale-confirmation"), Is.False);
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+            Assert.That(session.TryLearnSkill(_monster.Id, offered, 0, previous, _monster.Id, catalog, "learn-skipped"), Is.True, session.LastError);
+
+            var reloaded = new WorldSession(_path);
+            Assert.That(reloaded.TryLearnSkill(_monster.Id, offered, 0, previous, _monster.Id, catalog, "learn-skipped"), Is.True);
+            Assert.That(reloaded.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
+            Assert.That(reloaded.Progress.GetEquippedSkills(_monster)[0].Id, Is.EqualTo(offered));
+            Assert.That(reloaded.Progress.GetKnownSkillIds(_monster), Does.Contain(previous));
+            Assert.That(Learn(reloaded, previous, 0), Is.False);
+            Assert.That(reloaded.LastError, Does.Contain("Skill Memory Tome"));
+        }
+
+        [Test]
+        public void AReceiptBeyondSavedExperienceIsRejectedWithoutRewritingTheJourney()
+        {
+            const string saved = "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":0}]," +
+                "\"pendingProgression\":[{\"monsterId\":\"leafkit\",\"beforeExperience\":0,\"afterExperience\":1080," +
+                "\"evolutionStages\":[2],\"skillUnlocks\":[]}]}";
+            File.WriteAllText(_path, saved);
+            var session = new WorldSession(_path);
+            Assert.That(session.LastError, Is.Not.Empty);
+            Assert.That(session.Save(), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+
+        [Test]
+        public void SpringCatchUpPersistsEvolutionAndSkillEventsUntilEachIsHandled()
+        {
+            SetSimultaneousUnlocks();
+            var catalog = new[] { _monster };
+            File.WriteAllText(_path, "{\"version\":15,\"completedNodes\":[\"verdant-reach/guardian\"]}");
+            var session = new WorldSession(_path);
+            Assert.That(session.EarnedCatchUpLevel, Is.GreaterThanOrEqualTo(10));
+            Assert.That(session.TryRecoverCompanions(_monster.Id, catalog), Is.True, session.LastError);
+            var reloaded = new WorldSession(_path);
+            var record = reloaded.GetPendingProgression(catalog).Single();
+            Assert.That(record.FinalLevel, Is.EqualTo(session.EarnedCatchUpLevel));
+            Assert.That(record.NewSkills.Count, Is.EqualTo(5));
+            Assert.That(record.Evolutions.Count, Is.Positive);
+            foreach (var evolution in record.Evolutions)
+                Assert.That(reloaded.TryCompleteEvolution(_monster.Id, evolution.Stage), Is.True, reloaded.LastError);
+            reloaded = new WorldSession(_path);
+            Assert.That(reloaded.GetPendingProgression(catalog).Single().Evolutions, Is.Empty);
+            Assert.That(reloaded.GetPendingProgression(catalog).Single().NewSkills, Is.EqualTo(record.NewSkills));
+            foreach (var skill in record.NewSkills)
+            {
+                Assert.That(reloaded.TryRevealSkillUnlock(_monster.Id, skill.Id), Is.True, reloaded.LastError);
+                if (reloaded.GetPendingSkillUnlockSlot(_monster.Id, skill.Id) == WorldSession.PendingSkillChoice)
+                    Assert.That(reloaded.TryResolveSkillUnlock(_monster.Id, skill.Id, -1, null, _monster.Id, catalog), Is.True);
+            }
+            reloaded = new WorldSession(_path);
+            Assert.That(reloaded.HasPendingProgression, Is.False);
+            Assert.That(reloaded.TryRecoverCompanions(_monster.Id, catalog), Is.True);
+            Assert.That(new WorldSession(_path).GetPendingProgression(catalog), Is.Empty);
+            Assert.That(reloaded.Progress.GetMonsterLevel(_monster.Id), Is.EqualTo(record.FinalLevel));
+            Assert.That(reloaded.Progress.GetKnownSkillIds(_monster).Count, Is.EqualTo(6));
+        }
+
+        private bool Learn(WorldSession session, string skillId, int slot)
+        {
+            string expected = slot >= 0 && slot < 4 ? session.Progress.GetEquippedSkills(_monster)[slot]?.Id : null;
+            return session.TryLearnSkill(_monster.Id, skillId, slot, expected, _monster.Id,
+                new[] { _monster }, Guid.NewGuid().ToString("N"));
+        }
+
+        private WorldSession ResolveSkillUnlockBattle(int learnItems)
+        {
+            SetSimultaneousUnlocks();
+            var session = Session(4, MonsterGrowth.ExperienceForLevel(5) - 1, learnItems);
+            var map = Map(); map.Nodes[0].Level = 4;
+            Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
+            Assert.That(session.TryBindEncounterCompanion(_monster.Id, _monster.Id, new[] { _monster }), Is.True);
+            Assert.That(session.ResolveEncounter(true, false), Is.True, session.LastError);
+            return session;
+        }
+
+        private void SetSimultaneousUnlocks()
+        {
+            _monster.SkillUnlockLevels = Enumerable.Range(0, _monster.SkillProgression.Length)
+                .Select(index => index == 0 ? 1 : index < 6 ? 5 : 100).ToArray();
+        }
+
+        private WorldSession Session(int level,int? experienceOverride=null, int learnItems=0)
+        {
+            File.WriteAllText(_path, "{\"version\":" + (learnItems > 0 ? 15 : 7) + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]" +
+                (learnItems > 0 ? ",\"inventory\":[{\"itemId\":\"learn-skill-item\",\"count\":" + learnItems + "}]" : string.Empty) + "}");
             return new WorldSession(_path);
         }
         private MonsterDefinition Monster(string id)

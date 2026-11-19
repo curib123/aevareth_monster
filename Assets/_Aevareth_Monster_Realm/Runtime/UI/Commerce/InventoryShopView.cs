@@ -283,7 +283,7 @@ namespace Aevareth.UI
             bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0;artwork.color=seen?Color.white:Color.black;
             if(_unifiedShop)FitShopArtwork(artwork,"Detail Artwork Bounds",_monster!=null);
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
-            string description=_item!=null?_item.Description:seen?Elements.DisplayName(_monster.Element)+(_unifiedShop?" · "+_monster.Type:" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster))+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
+            string description=_item!=null?_item.UsageDescription:seen?Elements.DisplayName(_monster.Element)+(_unifiedShop?" · "+_monster.Type:" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster))+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
             if(!UsesShopModal&&!_cleanInventory)CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);
@@ -322,7 +322,11 @@ namespace Aevareth.UI
             }
             else owned.text=(_cleanInventory?string.Empty:"Owned\n")+_session.Progress.GetItemCount(_item.Id);
             if(UsesShopModal&&_shopModalStatus!=null)_shopModalStatus.text=_status.text;
-            if(_cleanInventory&&!_shop&&_inventoryModalStatus!=null)_inventoryModalStatus.text=_status.text;
+            if (_cleanInventory && !_shop)
+            {
+                if (_inventoryModalStatus != null) _inventoryModalStatus.text = _status.text;
+                BindInventoryMonsterItems();
+            }
             CommerceUi.Navigate(ActiveModal??transform);
             foreach(var control in ActiveDetail.GetComponentsInChildren<Button>())if(control.name==previousFocus&&control.interactable){CommerceUi.Focus(control);return;}
         }
@@ -351,6 +355,6 @@ namespace Aevareth.UI
         private void ResetAfterWrite()
         { _item=null;_monster=null;_confirmation=false;RefreshProducts();ShowDetail();FocusDefault(); }
         public bool CancelSelection()
-        { if(_item==null&&_monster==null)return false;if(_confirmation&&!_unifiedShop){_confirmation=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
+        { if(CancelMonsterItemTargets())return true;if(_item==null&&_monster==null)return false;if(_confirmation&&!_unifiedShop){_confirmation=false;ShowDetail();}else{ResetSelection();ShowDetail();}if(UsesShopModal&&(_item!=null||_monster!=null))FocusSelectionAction();else FocusDefault();return true; }
     }
 }

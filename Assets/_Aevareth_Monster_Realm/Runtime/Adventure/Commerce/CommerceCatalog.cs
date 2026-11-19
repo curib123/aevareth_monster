@@ -57,7 +57,14 @@ namespace Aevareth.Adventure
                 new ItemDefinition { Id=ItemIds.SupremeVitalDraught, DisplayName="Supreme Vital Draught", Description="Restore 100% maximum HP to a living monster.", Price=90, Effect=ItemEffect.Heal, Percent=100 },
                 new ItemDefinition { Id=ItemIds.PurifyingDraught, DisplayName="Purifying Draught", Description="Remove Poison, Weaken and Sunder from a companion in battle.", Price=25, Effect=ItemEffect.Cleanse, Percent=100 },
                 new ItemDefinition { Id=ItemIds.AegisTonic, DisplayName="Aegis Tonic", Description="Shield a companion for 30% of its maximum HP for 3 turns in battle.", Price=35, Effect=ItemEffect.Shield, Percent=30, DurationTurns=3 },
-                new ItemDefinition { Id=ItemIds.AegisElixir, DisplayName="Aegis Elixir", Description="Shield a companion for 30% of its maximum HP for 5 turns in battle. A rare Crystal offering.", Price=GameBalance.Current.AegisElixirPrice, PriceCurrency=Currency.Crystals, Effect=ItemEffect.Shield, Percent=30, DurationTurns=5 }
+                new ItemDefinition { Id=ItemIds.AegisElixir, DisplayName="Aegis Elixir", Description="Shield a companion for 30% of its maximum HP for 5 turns in battle. A rare Crystal offering.", Price=GameBalance.Current.AegisElixirPrice, PriceCurrency=Currency.Crystals, Effect=ItemEffect.Shield, Percent=30, DurationTurns=5 },
+                new ItemDefinition { Id=ItemIds.LearnSkillItem, DisplayName="Skill Memory Tome", Description="Learn or equip one unlocked skill from a companion's Skills tab.", Price=30, Effect=ItemEffect.LearnSkill, Percent=1 },
+                new ItemDefinition { Id=ItemIds.GrowthBerry, DisplayName="Growth Berry", Description="Grants 25% of this companion's current level EXP span.", Price=24, Effect=ItemEffect.MonsterExperience, Percent=25 },
+                new ItemDefinition { Id=ItemIds.SpiritFruit, DisplayName="Spirit Fruit", Description="Grants 50% of this companion's current level EXP span.", Price=60, Effect=ItemEffect.MonsterExperience, Percent=50 },
+                new ItemDefinition { Id=ItemIds.ElderNectar, DisplayName="Elder Nectar", Description="Grants 100% of this companion's current level EXP span.", Price=125, Effect=ItemEffect.MonsterExperience, Percent=100 },
+                new ItemDefinition { Id=ItemIds.AstralFeast, DisplayName="Astral Feast", Description="Grants 200% of this companion's current level EXP span.", Price=300, Effect=ItemEffect.MonsterExperience, Percent=200 },
+                new ItemDefinition { Id=WayfarerDrawCatalog.DrawTicketId, DisplayName="Draw Ticket", Description="Redeem at the Wayfarer Draw Hub for one Item, Monster, or Mixed Draw.", Price=85, Effect=ItemEffect.DrawTicket, Percent=1 },
+                new ItemDefinition { Id=ItemIds.TrainingResetSeed, DisplayName="Training Reset Seed", Description="Refund a companion's spent stat points so you can redistribute them.", Price=65, Effect=ItemEffect.ResetTraining, Percent=1 }
             };
             var products=new List<ItemDefinition>(catalog._items);
             foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.Prism(element),DisplayName=Elements.DisplayName(element)+" Prism",Description="Attempt to capture a wild monster, with a higher chance against "+Elements.DisplayName(element)+" monsters.",Price=GameBalance.Current.PrismPrice,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
@@ -65,6 +72,13 @@ namespace Aevareth.Adventure
             return catalog;
         }
 #if UNITY_EDITOR
+        public void AddMissingItem(ItemDefinition item)
+        {
+            if (item == null || !item.IsValid || FindItem(item.Id) != null) return;
+            System.Array.Resize(ref _items, _items.Length + 1);
+            _items[_items.Length - 1] = item;
+        }
+
         public void AddMissingDefaults(CommerceCatalog defaults)
         {
             var items=new List<ItemDefinition>(_items);

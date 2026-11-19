@@ -19,6 +19,7 @@ namespace Aevareth.UI
         [SerializeField] private Sprite _wandererSprite;
         [SerializeField] private Sprite _wayfarerSprite;
         [SerializeField] private StoryDialogueView _storyDialogue;
+        [SerializeField] private ProgressionSequenceController _progression;
         [SerializeField] private string _battleScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         [SerializeField] private string _homeScenePath =
@@ -53,7 +54,7 @@ namespace Aevareth.UI
         public MapDefinition CurrentMap => _currentMap;
         public string PlatformerObjective => _session?.GetQuestObjective();
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => IsPlatformerDiscoveryPlaying || (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
+        public bool IsModalOpen => (_progression != null && _progression.IsPlaying) || IsPlatformerDiscoveryPlaying || (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
         public bool IsSelectingWorld => _worldTravelRoutine != null;
@@ -203,6 +204,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _progression?.Hide();
             _platformerDiscoveryOwner = null;
             _deferringPlatformerEncounter = false;
             FinishCourseSetup();
@@ -225,6 +227,27 @@ namespace Aevareth.UI
         }
 
         private void OnDestroy() { FinishCourseSetup(); ClosePlatformerCourse(); }
+
+        private void LateUpdate()
+        {
+            if (_progression == null || _progression.IsPlaying) return;
+            if (_progression.gameObject.activeSelf)
+            {
+                _progression.Hide();
+                SetTravelControls(true);
+                RestoreMapFocus();
+                RefreshPresentation();
+                if (!IsPlatformerOpen) TryPresentPendingWorldUnlock();
+                _gildedReturnFrame = Time.frameCount;
+                return;
+            }
+            if (_session == null || !_session.HasPendingProgression || _session.HasPendingBattle || _session.Encounter != null ||
+                _isLoading || IsTravelling || GildedLoadingScreen.IsVisible || IsModalOpen) return;
+            _progression.transform.SetAsLastSibling();
+            _progression.Present(_session.GetPendingProgression(_monsterCatalog), true, _session,
+                AppRoot.Instance?.Profile.StarterId, _monsterCatalog);
+            if (_progression.IsPlaying) SetTravelControls(false);
+        }
 
         public bool IsNodeUnlocked(MapNodeDefinition node) => node != null && IsUnlocked(node);
 
@@ -613,7 +636,7 @@ namespace Aevareth.UI
 
         private void Navigate(string path)
         {
-            if(IsFirstJourneyBlocking)return;
+            if (IsFirstJourneyBlocking || (_progression != null && _progression.IsPlaying)) return;
             if (string.IsNullOrWhiteSpace(path) || !Application.CanStreamedLevelBeLoaded(path))
             {
                 ShowModalError("This screen is unavailable. Please try again.");

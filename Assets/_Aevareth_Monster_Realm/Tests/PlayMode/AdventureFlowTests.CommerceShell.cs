@@ -15,7 +15,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, NUnit.Framework.Timeout(600000)]
         public IEnumerator SharedMonsterTabsAllocateAndEquipTheSelectedCompanion()
         {
-            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
+            File.WriteAllText(WorldPath, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(45) + "}],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             yield return LoadScene(HomePath);
             yield return Click(FindButton("Companion Nameplate"));
             var view=SceneComponent<MonsterCodexView>();var session=AppRoot.Instance.World;
@@ -34,13 +35,14 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(roleIcon,Is.Not.Null);Assert.That(roleIcon.isActiveAndEnabled,Is.True);
             Assert.That(roleIcon.Role,Is.EqualTo(skill.Role));
             Assert.That(move.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(move.gameObject);yield return null;yield return null;
-            yield return Click(move);
+            string before = File.ReadAllText(WorldPath);
+            yield return ClickCodexSkillAndSlot(skill.Id, 1);
             Assert.That(session.Progress.GetKnownSkillIds(monster),Does.Contain(skill.Id));
-            var slot=FindButton("Codex Equipped Slot 1");
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(slot.gameObject);yield return null;yield return null;
-            yield return Click(slot);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before));
+            yield return ConfirmCodexSkill();
+            var slot=FindButton("Codex Equipped Slot 1", false);
             Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(skill.Id));
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
             var slotRole=slot.GetComponentInChildren<SkillRoleIcon>(true);
             Assert.That(slotRole,Is.Not.Null);Assert.That(slotRole.isActiveAndEnabled,Is.True);
             Assert.That(slotRole.Role,Is.EqualTo(skill.Role));

@@ -96,6 +96,7 @@ namespace Aevareth.UI
         private int _coinsBeforeBattle;
         private int _experienceBeforeBattle;
         private bool _growthPresented;
+        private bool _resultRequiresProgression;
         private Coroutine _resultSequence;
         private bool _resultFeedbackPlayed, _captureSuccessCuePlayed;
         private bool _resultEntrancePlayed;
@@ -923,6 +924,7 @@ namespace Aevareth.UI
 
         private void ShowResult()
         {
+            if (_resultSequence != null && _progressionController != null && _progressionController.IsPlaying) return;
             if (_skillPanel != null) _skillPanel.Close(false);
             if (_skillEffect != null) _skillEffect.ResetEffect();
             if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
@@ -935,7 +937,7 @@ namespace Aevareth.UI
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
                     _battle.PlayerHp <= 0 ? "Your companion fainted and will sleep until it recovers to full HP." :
-                    NeedsFarmRecovery() ? "Your moves are exhausted. Rest at Home for free, or equip learned moves in Skills." :
+                    NeedsFarmRecovery() ? "Your moves are exhausted. Rest at Home for free, or use a Skill Memory Tome in Skills." :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";
                 else if (_resolved && _world.Progress.Coins > _coinsBeforeBattle)
@@ -975,19 +977,28 @@ namespace Aevareth.UI
             if (_progressionController != null && _resolved && _battle != null && _battle.Victory &&
                 _world.LastBattleProgression.Count > 0)
             {
+                foreach (var record in _world.LastBattleProgression)
+                    if (_world.HasPendingProgressionFor(record.MonsterId))
+                    {
+                        _resultRequiresProgression = true;
+                        break;
+                    }
                 _progressionController.CompletionFocus = _returnButton;
                 if (_resultProgressionGroup != null)
                 { _resultProgressionGroup.alpha = 0f; _resultProgressionGroup.interactable = false; _resultProgressionGroup.blocksRaycasts = false; }
-                _progressionController.Present(_world.LastBattleProgression, !_growthPresented && Application.isPlaying);
+                _progressionController.Present(_world.LastBattleProgression, !_growthPresented || _resultRequiresProgression,
+                    _world, AppRoot.Instance?.Profile.StarterId, _monsters);
                 _growthPresented = true;
                 if (_progressionController.IsPlaying && Application.isPlaying && isActiveAndEnabled)
                 {
+                    if (_resultRequiresProgression && _returnButton != null) _returnButton.interactable = false;
                     CaptureResultMotion();
                     UpdateResultProgression(0f);
                     _resultSequence = StartCoroutine(ShowResultProgression());
                     return;
                 }
                 _progressionController.gameObject.SetActive(false);
+                _resultRequiresProgression = false;
             }
             else if (_progressionController != null) _progressionController.Hide();
             PresentCaptureResult();
@@ -995,17 +1006,11 @@ namespace Aevareth.UI
 
         private IEnumerator ShowResultProgression()
         {
-            float levelElapsed = 0f, evolutionCompleteElapsed = 0f;
+            float levelElapsed = 0f;
             while (_progressionController != null && _progressionController.IsPlaying)
             {
                 if (_progressionController.Phase == ProgressionPhase.LevelUp) levelElapsed += Time.unscaledDeltaTime;
                 else levelElapsed = 0f;
-                if (_progressionController.Phase == ProgressionPhase.EvolutionComplete)
-                {
-                    evolutionCompleteElapsed += Time.unscaledDeltaTime;
-                    if (evolutionCompleteElapsed >= .4f) _progressionController.Continue();
-                }
-                else evolutionCompleteElapsed = 0f;
                 UpdateResultProgression(levelElapsed);
                 yield return null;
             }
@@ -1018,6 +1023,8 @@ namespace Aevareth.UI
 
         private void PresentResultModal()
         {
+            _resultRequiresProgression = false;
+            if (_returnButton != null) _returnButton.interactable = !_loading;
             if (_resultProgressionBackdrop != null) _resultProgressionBackdrop.SetActive(false);
             Canvas.ForceUpdateCanvases();
             RefreshResultModal();
@@ -1072,7 +1079,7 @@ namespace Aevareth.UI
 
         public void ReturnToMap()
         {
-            if (!isActiveAndEnabled || _loading || _busy || (_battle != null && !_battle.IsOver)) return;
+            if (!isActiveAndEnabled || _loading || _busy || _resultRequiresProgression || (_battle != null && !_battle.IsOver)) return;
             if (_saveFailed)
             {
                 _resolved = _world.ResolveBattle(_battle);
@@ -1082,9 +1089,8 @@ namespace Aevareth.UI
                     SetResultNotice("The battle result could not be saved yet. Please try again.");
                     return;
                 }
-                // The player already chose to leave; keep retry errors on the result card.
-                _growthPresented = true;
                 ShowResult();
+                if (_resultRequiresProgression) return;
             }
             if (_battle == null && _encounter != null) _world.CancelEncounter();
             string destination = _battle != null && !_battle.Victory && NeedsFarmRecovery()

@@ -28,6 +28,7 @@ namespace Aevareth.Editor
         [Serializable] private sealed class MapPosition { public string mapId, nodeId; public int facing; }
         [Serializable] private sealed class MonsterExperience { public string monsterId; public int experience; }
         [Serializable] private sealed class SkillRecord { public string monsterId; public string[] skillIds; }
+        [Serializable] private sealed class InventoryRecord { public string itemId; public int count; }
         [Serializable] private sealed class ProgressFixture
         {
             public int version = 14;
@@ -38,6 +39,7 @@ namespace Aevareth.Editor
             public MapPosition[] currentNodes;
             public MonsterExperience[] monsterExperience;
             public SkillRecord[] learnedSkills, equippedSkills;
+            public InventoryRecord[] inventory;
         }
 
         [MenuItem("Tools/Aevareth/Testing/Build Full-Cheat Android Test APK (Batch Only)")]
@@ -102,6 +104,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Lightning Strike must be in the production skill catalog.");
             var fixture = new ProgressFixture
             {
+                inventory = new[] { new InventoryRecord { itemId = ItemIds.LearnSkillItem, count = GameBalance.Current.MaxItemStack } },
                 capturedMonsterIds = monsters.Select(m => m.Id).ToArray(),
                 seenMonsterIds = monsters.Select(m => m.Id).ToArray(),
                 equippedMonsterIds = firstFour,
@@ -134,7 +137,8 @@ namespace Aevareth.Editor
             var validation = new WorldSession(ResourcesFolder + "/world-progress.json");
             if (validation.LoadedSaveVersion != 14 ||
                 validation.Progress.CapturedMonsterIds.Count != 80 ||
-                validation.Progress.EquippedMonsterIds.Count != 4)
+                validation.Progress.EquippedMonsterIds.Count != 4 ||
+                validation.Progress.GetItemCount(ItemIds.LearnSkillItem) != GameBalance.Current.MaxItemStack)
                 throw new InvalidOperationException("Full cheat test save validation failed: " + validation.LastError);
         }
     }

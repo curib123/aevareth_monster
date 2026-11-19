@@ -8,46 +8,124 @@ namespace Aevareth.UI
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ProgressionCelebrationGraphic : MaskableGraphic
     {
+        internal const float DefaultEvolutionRevealMoment = .52f;
         private MapElement _element;
-        private float _time;
+        private float _time, _evolutionRevealMoment;
         private bool _evolution, _still;
-        public void SetFrame(MapElement element, float time, bool evolution, bool still)
+        public void SetFrame(MapElement element, float time, bool evolution, bool still,
+            float evolutionRevealMoment = DefaultEvolutionRevealMoment)
         {
             if (_still && still && _element == element && _evolution == evolution) return;
             _element=element;_time=Mathf.Clamp01(time);_evolution=evolution;_still=still;
+            _evolutionRevealMoment = Mathf.Clamp(evolutionRevealMoment, .4f, .6f);
             SetVerticesDirty();
         }
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
             Vector2 center=rectTransform.rect.center;
+            if (_evolution)
+            {
+                DrawEvolution(mesh, center);
+                return;
+            }
+            Rect socket = rectTransform.rect;
+            float fit = Mathf.Clamp01(Mathf.Min(socket.width, socket.height) / 650f);
+            if (fit <= 0f) return;
             float fade=_still?1f:Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(0f,.18f,_time))*
                 (1f-Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.76f,1f,_time)));
             Color tint=MapElementGraphic.ElementColor(_element);tint.a=.58f*fade;
             Color gold=new Color(1f,.82f,.42f,.56f*fade);
             float spin=_still?0:_time*1.8f;
             float growth=_still?1f:Mathf.Lerp(.9f,1f,Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(0f,.4f,_time)));
-            Ring(mesh,center,196*growth,2,spin,tint);
-            Ring(mesh,center,213*growth,1,-spin,gold);
+            Ring(mesh,center,196*growth*fit,2*fit,spin,tint);
+            Ring(mesh,center,213*growth*fit,fit,-spin,gold);
             for(int i=0;i<10;i++)
             {
                 float angle=i*Mathf.PI*.2f+spin;
                 Vector2 direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
-                Diamond(mesh,center+direction*(213*growth),6,gold);
+                Diamond(mesh,center+direction*(213*growth*fit),6*fit,gold);
             }
             if(_still) return;
-            int count=_evolution?30:20;
-            for(int i=0;i<count;i++)
+            for(int i=0;i<20;i++)
             {
                 float travel=Mathf.Repeat(_time*(1f+i%3*.12f)+i*.371f,1);
                 float angle=i*2.399963f+spin;
                 Vector2 direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
-                Vector2 point=center+direction*(130+travel*145);
+                Vector2 point=center+direction*((130+travel*145)*fit);
                 Color particle=tint;particle.a=(1-travel)*.82f*fade;
-                float size=5+i%4*1.8f;
+                float size=(5+i%4*1.8f)*fit;
                 Element(mesh,point,size,angle,particle);
             }
         }
+
+        private void DrawEvolution(VertexHelper mesh, Vector2 center)
+        {
+            Rect socket = rectTransform.rect;
+            // The full progression overlay and the smaller result portrait share this effect.
+            float fit = Mathf.Clamp01(Mathf.Min(socket.width, socket.height) / 650f);
+            if (fit <= 0f) return;
+            float reveal = _evolutionRevealMoment;
+            float fade = _still ? 1f : Ease(_time, 0f, .19f) * (1f - Ease(_time, reveal + .17f, 1f));
+            float gather = _still ? 0f : Ease(_time, .02f, reveal);
+            float spread = _still ? 0f : Ease(_time, reveal, .96f);
+            float spin = gather * 1.2f + spread * .35f;
+            float ringRadius = (196f - gather * 42f + spread * 61f) * fit;
+            Color tint = MapElementGraphic.ElementColor(_element);
+            tint.a = (.38f + gather * .2f) * fade;
+            Color gold = new Color(1f, .82f, .42f, .46f * fade);
+            Color glow = tint;
+            glow.a = (.11f + gather * .10f) * fade;
+            Halo(mesh, center, ringRadius, 37f * fit, glow);
+            Ring(mesh, center, ringRadius, 2f * fit, spin, tint);
+            Ring(mesh, center, ringRadius + 13f * fit, fit, -spin, gold);
+            for (int i = 0; i < 10; i++)
+                Diamond(mesh, center + Direction(i * Mathf.PI * .2f + spin) * (ringRadius + 13f * fit), 5f * fit, gold);
+            if (_still) return;
+
+            if (!AevarethUiPreferences.ReducedFlash && _time >= reveal && _time < reveal + .29f)
+            {
+                float sweep = Ease(_time, reveal, reveal + .29f);
+                Color edge = Color.Lerp(gold, tint, .4f);
+                edge.a = .42f * Mathf.Sin(sweep * Mathf.PI) * fade;
+                Ring(mesh, center, Mathf.Lerp(106f, 290f, sweep) * fit, 3f * fit, spin, edge, 48);
+            }
+            for (int i = 0; i < 24; i++)
+            {
+                float delay = (i % 5) * .014f;
+                float approach = Ease(_time, .04f + delay, reveal);
+                float departure = Ease(_time, reveal + delay, .97f);
+                float angle = i * 2.399963f + spin + approach * .55f;
+                float radius = (188f - approach * 87f + departure * 174f + (i % 3) * 7f) * fit;
+                float size = (4.5f + (i % 4) * 1.35f) * fit;
+                Color mote = tint;
+                mote.a = (.33f + approach * .28f) * (1f - departure * .52f) * fade;
+                Element(mesh, center + Direction(angle) * radius, size, angle, mote);
+            }
+        }
+
+        internal static float Ease(float time, float start, float end) =>
+            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(start, end, time));
+
+        private static void Halo(VertexHelper mesh, Vector2 center, float radius, float falloff, Color glow)
+        {
+            Color clear = new Color(glow.r, glow.g, glow.b, 0f);
+            const int segments = 40;
+            for (int i = 0; i <= segments; i++)
+            {
+                Vector2 direction = Direction(i * (Mathf.PI * 2f / segments));
+                int first = mesh.currentVertCount;
+                mesh.AddVert(center + direction * (radius - falloff), clear, Vector2.zero);
+                mesh.AddVert(center + direction * radius, glow, Vector2.zero);
+                mesh.AddVert(center + direction * (radius + falloff), clear, Vector2.zero);
+                if (i == 0) continue;
+                mesh.AddTriangle(first - 3, first - 2, first + 1);
+                mesh.AddTriangle(first - 3, first + 1, first);
+                mesh.AddTriangle(first - 2, first - 1, first + 2);
+                mesh.AddTriangle(first - 2, first + 2, first + 1);
+            }
+        }
+
         private void Element(VertexHelper mesh,Vector2 point,float size,float angle,Color tint)
         {
             switch(_element)

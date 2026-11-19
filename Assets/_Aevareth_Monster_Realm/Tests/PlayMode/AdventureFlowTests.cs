@@ -1526,7 +1526,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator EvolutionTransitionsTheResultPortraitOverFourSeconds()
+        public IEnumerator EvolutionBlendsTheResultPortraitBeforeRevealingTheNewForm()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(40) - 1;
             File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
@@ -1542,12 +1542,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True);
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(before));
             Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"));
-            yield return new WaitForSecondsRealtime(2f);
+            yield return WaitFor(() => progression.CelebrationProgress >= progression.EvolutionRevealMoment,
+                "The evolution should reach its synchronized reveal beat.");
             var incoming = FindImage("Result Evolution Art");
             Assert.That(incoming.sprite, Is.SameAs(after));
             Assert.That(incoming.color.a, Is.GreaterThan(0f).And.LessThan(1f), "Both stages blend in the same portrait socket.");
             yield return WaitFor(() => progression.Phase == ProgressionPhase.EvolutionComplete, "The evolved form should finish automatically.");
-            Assert.That(Time.realtimeSinceStartup - began, Is.InRange(3f, 5f));
+            Assert.That(Time.realtimeSinceStartup - began, Is.InRange(2f, 5f));
             yield return WaitFor(() => !progression.IsPlaying, "Evolution should finish without a second Continue action.");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(after));
             Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
@@ -1669,8 +1670,16 @@ namespace Aevareth.Tests.PlayMode
         {
             var progression = SceneComponent<ProgressionSequenceController>();
             if (progression.IsPlaying) progression.SkipAnimation();
-            yield return WaitFor(() => FindObject("Battle Result Card").activeInHierarchy,
-                "The authored result modal must open after progression.");
+            yield return WaitFor(() =>
+            {
+                if (progression.Phase == ProgressionPhase.SkillChoice)
+                {
+                    var skip = FindButton("Progression Skip Skill", false);
+                    if (skip.isActiveAndEnabled && skip.IsInteractable()) skip.onClick.Invoke();
+                }
+                return !progression.IsPlaying && FindObject("Battle Result Card").activeInHierarchy;
+            }, "The authored result modal must open after progression.");
+            yield return null;
         }
 
         private IEnumerator WinCurrentBattle(BattleState preparedBattle = null)

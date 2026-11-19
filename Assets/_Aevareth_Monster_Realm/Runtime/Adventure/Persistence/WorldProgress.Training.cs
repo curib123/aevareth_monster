@@ -16,33 +16,31 @@ namespace Aevareth.Adventure
         private readonly Dictionary<string, StatAllocation> _statAllocations = new Dictionary<string, StatAllocation>(StringComparer.Ordinal);
         private readonly Dictionary<string, List<string>> _learnedSkills = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         private readonly Dictionary<string, string[]> _equippedSkills = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        private readonly HashSet<string> _fixedSkillSlots = new HashSet<string>(StringComparer.Ordinal);
 
         private void InitializeTraining(IEnumerable<KeyValuePair<string, StatAllocation>> allocations,
-            IEnumerable<KeyValuePair<string, List<string>>> learned, IEnumerable<KeyValuePair<string, string[]>> equipped)
+            IEnumerable<KeyValuePair<string, List<string>>> learned, IEnumerable<KeyValuePair<string, string[]>> equipped,
+            IEnumerable<string> fixedSlots)
         {
             if (allocations != null)
                 foreach (var record in allocations) _statAllocations.Add(record.Key, record.Value);
-            // Older saves may contain retired placeholder skill IDs. Accept the
-            // save and discard obsolete slots in memory; legal learned skills
-            // automatically fill equipment gaps on the next battle.
             if (learned != null)
                 foreach (var record in learned)
-                {
-                    var valid=new List<string>();
                     foreach (string id in record.Value)
-                        { string current = BattleSkills.MigrateRetiredId(id);
-                            if (BattleSkills.IsAvailable(current) && !valid.Contains(current)) valid.Add(current); }
-                    _learnedSkills.Add(record.Key,valid);
-                }
+                        RecordUnlockedSkill(record.Key, BattleSkills.MigrateRetiredId(id) ?? id);
             if (equipped != null)
                 foreach (var record in equipped)
                 {
-                    var valid=(string[])record.Value.Clone();
-                    for(int i=0;i<valid.Length;i++)
-                        { valid[i]=BattleSkills.MigrateRetiredId(valid[i]);
-                            if(!BattleSkills.IsAvailable(valid[i])) valid[i]=string.Empty; }
-                    _equippedSkills.Add(record.Key,valid);
+                    var slots = (string[])record.Value.Clone();
+                    var used = new HashSet<string>(StringComparer.Ordinal);
+                    for (int i = 0; i < slots.Length; i++)
+                    {
+                        slots[i] = BattleSkills.MigrateRetiredId(slots[i]) ?? slots[i] ?? string.Empty;
+                        if (!used.Add(slots[i])) slots[i] = string.Empty;
+                    }
+                    _equippedSkills.Add(record.Key, slots);
                 }
+            if (fixedSlots != null) _fixedSkillSlots.UnionWith(fixedSlots);
         }
 
         public StatAllocation GetAllocation(string monsterId) => !string.IsNullOrEmpty(monsterId) &&
@@ -61,7 +59,7 @@ namespace Aevareth.Adventure
             return Math.Max(0, MonsterGrowth.PointBudget(GetMonsterLevel(monster.Id), stages) - GetAllocation(monster.Id).Total);
         }
 
-        /// <summary>Learned skills are derived from the authored progression and current level.</summary>
+        /// <summary>Previously unlocked skills stay in the library after any loadout change.</summary>
         public IReadOnlyList<string> GetKnownSkillIds(MonsterDefinition monster)
         {
             if (monster == null) return Array.Empty<string>();
@@ -73,81 +71,90 @@ namespace Aevareth.Adventure
             return skills.AsReadOnly();
         }
 
-        /// <summary>Unknown saved slots are preserved on disk and use distinct, learned fallbacks at runtime.</summary>
+        internal List<BattleSkill> FindSkillUnlocks(MonsterDefinition monster, int beforeLevel, MonsterStats beforeStats)
+        {
+            var skills = new List<BattleSkill>();
+            int level = GetMonsterLevel(monster.Id);
+            MonsterStats stats = GetMonsterStats(monster);
+            foreach (var skill in SkillLearning.Generate(monster, level, stats, 0))
+                if (!SkillLearning.Eligible(skill, monster, beforeLevel, beforeStats)) skills.Add(skill);
+            return skills;
+        }
+
+        /// <summary>Legacy gaps receive their original fallbacks until their first fixed loadout is saved.</summary>
         public IReadOnlyList<BattleSkill> GetEquippedSkills(MonsterDefinition monster)
         {
             if (monster == null) return Array.Empty<BattleSkill>();
+            _equippedSkills.TryGetValue(monster.Id, out string[] saved);
+            return Array.AsReadOnly(ResolveSkillSlots(monster, saved, !HasFixedSkillSlots(monster.Id)));
+        }
+
+        private BattleSkill[] ResolveSkillSlots(MonsterDefinition monster, string[] saved, bool fillGaps)
+        {
             var moves = new BattleSkill[4];
             var used = new HashSet<string>(StringComparer.Ordinal);
-            IReadOnlyList<string> knownIds = GetKnownSkillIds(monster);
-            var known = new HashSet<string>(knownIds, StringComparer.Ordinal);
             int level = GetMonsterLevel(monster.Id);
             MonsterStats stats = GetMonsterStats(monster);
-            if (_equippedSkills.TryGetValue(monster.Id, out string[] saved))
+            if (saved != null)
                 for (int i = 0; i < moves.Length && i < saved.Length; i++)
                 {
                     BattleSkill skill = BattleSkills.Find(saved[i]);
-                    if (skill != null && SkillLearning.Eligible(skill, monster, level, stats) && known.Contains(skill.Id) && used.Add(skill.Id)) moves[i] = skill;
+                    if (SkillLearning.Eligible(skill, monster, level, stats) && used.Add(skill.Id)) moves[i] = skill;
                 }
-            var native = new List<BattleSkill>();
-            foreach (string id in knownIds)
-            {
-                BattleSkill skill = BattleSkills.Find(id);
-                if (skill != null) native.Add(skill);
-            }
-            for (int i = 0; i < moves.Length; i++)
-                if (moves[i] == null)
-                    foreach (BattleSkill skill in native)
-                        if (known.Contains(skill.Id) && used.Add(skill.Id)) { moves[i] = skill; break; }
-            return Array.AsReadOnly(moves);
+            if (fillGaps)
+                foreach (BattleSkill skill in SkillLearning.Generate(monster, level, stats, 0))
+                {
+                    int slot = Array.IndexOf(moves, null);
+                    if (slot < 0) break;
+                    if (used.Add(skill.Id)) moves[slot] = skill;
+                }
+            return moves;
         }
 
         internal bool MaterializeSkills(MonsterDefinition monster)
         {
             if (monster == null) return false;
             bool changed = false;
-            IReadOnlyList<BattleSkill> equipment = GetEquippedSkills(monster);
-            var known = new List<string>(GetKnownSkillIds(monster));
-            if (!_learnedSkills.TryGetValue(monster.Id, out var stored) || !SameSkills(stored, known))
+            foreach (string id in GetKnownSkillIds(monster))
+                changed |= RecordUnlockedSkill(monster.Id, id);
+            if (!HasFixedSkillSlots(monster.Id))
             {
-                _learnedSkills[monster.Id] = known;
-                changed = true;
-            }
-            var slots = new string[4];
-            for (int i = 0; i < slots.Length; i++) slots[i] = equipment[i]?.Id ?? string.Empty;
-            if (!_equippedSkills.TryGetValue(monster.Id, out var saved) || !SameSkills(saved, slots))
-            {
-                _equippedSkills[monster.Id] = slots;
+                _equippedSkills[monster.Id] = SkillSlotIds(GetEquippedSkills(monster));
+                _fixedSkillSlots.Add(monster.Id);
                 changed = true;
             }
             return changed;
         }
 
-        private static bool SameSkills(IReadOnlyList<string> left, IReadOnlyList<string> right)
+        private static string[] SkillSlotIds(IReadOnlyList<BattleSkill> equipment)
         {
-            if (left.Count != right.Count) return false;
-            for (int i = 0; i < left.Count; i++) if (left[i] != right[i]) return false;
-            return true;
+            var ids = new string[4];
+            for (int slot = 0; slot < ids.Length; slot++) ids[slot] = equipment[slot]?.Id ?? string.Empty;
+            return ids;
         }
 
         internal void SetAllocation(string monsterId, StatAllocation allocation) => _statAllocations[monsterId] = allocation;
-        internal void LearnSkill(string monsterId, string skillId)
+
+        private bool RecordUnlockedSkill(string monsterId, string skillId)
         {
-            if (!_learnedSkills.TryGetValue(monsterId, out List<string> learned))
-            { learned = new List<string>(); _learnedSkills.Add(monsterId, learned); }
-            if (!learned.Contains(skillId)) learned.Add(skillId);
+            if (!_learnedSkills.TryGetValue(monsterId, out var unlocked))
+                _learnedSkills.Add(monsterId, unlocked = new List<string>());
+            if (unlocked.Contains(skillId)) return false;
+            unlocked.Add(skillId);
+            return true;
         }
-        internal void SetEquippedSkill(MonsterDefinition monster, string skillId, int slot)
+
+        internal void SetEquippedSkill(MonsterDefinition monster, string skillId, int slot) =>
+            _equippedSkills[monster.Id][slot] = skillId;
+
+        internal void SetCapturedSkillLoadout(MonsterDefinition monster, IReadOnlyList<BattleSkill> captured)
         {
-            if (!_equippedSkills.TryGetValue(monster.Id, out string[] slots))
-            {
-                IReadOnlyList<BattleSkill> initial = GetEquippedSkills(monster);
-                slots = new string[4];
-                for (int i = 0; i < slots.Length; i++) slots[i] = initial[i]?.Id ?? string.Empty;
-                _equippedSkills.Add(monster.Id, slots);
-            }
-            slots[slot] = skillId;
+            var ids = new string[4];
+            for (int i = 0; i < ids.Length && i < captured.Count; i++) ids[i] = captured[i].Id;
+            _equippedSkills[monster.Id] = SkillSlotIds(ResolveSkillSlots(monster, ids, true));
         }
+
+        internal bool HasFixedSkillSlots(string monsterId) => _fixedSkillSlots.Contains(monsterId);
         internal IEnumerable<KeyValuePair<string, StatAllocation>> StatAllocations => _statAllocations;
         internal IEnumerable<KeyValuePair<string, List<string>>> LearnedSkills => _learnedSkills;
         internal IEnumerable<KeyValuePair<string, string[]>> EquippedSkills => _equippedSkills;

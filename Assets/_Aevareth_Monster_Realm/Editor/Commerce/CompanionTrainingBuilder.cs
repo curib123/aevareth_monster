@@ -175,6 +175,7 @@ namespace Aevareth.Editor
             Set(serialized, "_resetFilters", resetFilters); Set(serialized, "_resultCount", resultCount);
             Set(serialized, "_emptyState", emptyState.gameObject); Set(serialized, "_emptyLabel", emptyLabel);
             Set(serialized, "_equipmentBanner", equipmentBanner);
+            Set(serialized, "_skillLearningConfirmation", MonsterViewAuthoring.BuildSkillLearningConfirmation(panel, CommerceUiTheme.Load()));
             // Training only needs rune sprites. The battle catalog also pulls all effect
             // prefabs and audio into Home/Map, delaying their cold scene entrances.
             var artwork = new Sprite[BattleSkills.All.Count];
