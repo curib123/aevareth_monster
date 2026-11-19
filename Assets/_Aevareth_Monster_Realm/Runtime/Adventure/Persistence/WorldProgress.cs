@@ -227,12 +227,20 @@ namespace Aevareth.Adventure
             _monsterExperience[id] = after;
             if (!PendingProgression.TryGetValue(id, out var pending))
                 pending = new PendingMonsterProgression { monsterId = id, beforeExperience = before };
+            // New growth must be presented again, even when an earlier part of this receipt was already shown.
+            pending.growthPresented = false;
             foreach (BattleSkill skill in FindSkillUnlocks(monster, beforeLevel, beforeStats)
                 .OrderBy(skill => SkillLearning.UnlockLevel(monster, skill)))
             {
                 RecordUnlockedSkill(id, skill.Id);
-                int slot = Array.FindIndex(equipped, string.IsNullOrEmpty);
-                if (slot >= 0) equipped[slot] = skill.Id;
+                int slot = Array.IndexOf(equipped, skill.Id);
+                if (slot < 0)
+                {
+                    // A slot is free when it is empty or holds a saved move this companion can no longer use.
+                    slot = Array.FindIndex(equipped, saved =>
+                        !SkillLearning.Eligible(BattleSkills.Find(saved), monster, afterLevel, default));
+                    if (slot >= 0) equipped[slot] = skill.Id;
+                }
                 if (presentGrowth) pending.skillUnlocks.Add(new PendingSkillUnlock { skillId = skill.Id, slot = slot });
             }
             if (!presentGrowth) return;

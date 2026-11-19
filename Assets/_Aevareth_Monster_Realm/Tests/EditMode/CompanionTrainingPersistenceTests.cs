@@ -361,6 +361,87 @@ namespace Aevareth.Tests.EditMode
             Assert.That(reloaded.Progress.GetKnownSkillIds(_monster).Count, Is.EqualTo(6));
         }
 
+        [Test]
+        public void ReceiptPartsAnUpdateCanNoLongerPresentAreDroppedInsteadOfBlockingTheCompanion()
+        {
+            var session = ResolveSkillUnlockBattle(1);
+            var catalog = new[] { _monster };
+            var progression = SkillLearning.Progression(_monster);
+            // A later catalog moves the two offered moves outside this receipt's level 4 to 5 range.
+            _monster.SkillUnlockLevels[4] = _monster.SkillUnlockLevels[5] = 100;
+            var record = session.GetPendingProgression(catalog).Single();
+            Assert.That(record.NewSkills.Select(skill => skill.Id), Is.EqualTo(progression.Skip(1).Take(3).Select(skill => skill.Id)));
+            foreach (var skill in record.NewSkills)
+                Assert.That(session.TryRevealSkillUnlock(_monster.Id, skill.Id), Is.True, session.LastError);
+            Assert.That(session.HasPendingProgressionFor(_monster.Id), Is.False, "Only presentable parts may keep the companion waiting.");
+            Assert.That(new WorldSession(_path).HasPendingProgression, Is.False);
+
+            session = ResolveSkillUnlockBattle(1);
+            for (int i = 1; i < _monster.SkillUnlockLevels.Length; i++) _monster.SkillUnlockLevels[i] = 100;
+            Assert.That(session.GetPendingProgression(catalog), Is.Empty);
+            Assert.That(session.HasPendingProgressionFor(_monster.Id), Is.False);
+            Assert.That(session.Save(), Is.True, session.LastError);
+            Assert.That(new WorldSession(_path).HasPendingProgression, Is.False, "The discarded receipt is saved with the next commit.");
+        }
+
+        [Test]
+        public void UnlocksFillSavedSlotsWhoseMovesWereRetiredAndNeverDuplicateAnEquippedMove()
+        {
+            SetSimultaneousUnlocks();
+            var progression = SkillLearning.Progression(_monster);
+            File.WriteAllText(_path, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                (MonsterGrowth.ExperienceForLevel(5) - 1) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]," +
+                "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"" + progression[0].Id + "\",\"retired-b\",\"" +
+                progression[2].Id + "\",\"retired-d\"],\"fixedSlots\":true}]}");
+            var session = new WorldSession(_path);
+            Assert.That(session.Progress.GetEquippedSkills(_monster).Count(skill => skill != null), Is.EqualTo(1),
+                "A saved move above the companion's level and retired moves are both unavailable before the level-up.");
+            var map = Map(); map.Nodes[0].Level = 4;
+            Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
+            Assert.That(session.TryBindEncounterCompanion(_monster.Id, _monster.Id, new[] { _monster }), Is.True);
+            Assert.That(session.ResolveEncounter(true, false), Is.True, session.LastError);
+
+            var reloaded = new WorldSession(_path);
+            Assert.That(reloaded.Progress.GetEquippedSkills(_monster).Select(skill => skill?.Id),
+                Is.EqualTo(new[] { progression[0].Id, progression[1].Id, progression[2].Id, progression[3].Id }));
+            Assert.That(reloaded.GetPendingSkillUnlockSlot(_monster.Id, progression[1].Id), Is.EqualTo(1));
+            Assert.That(reloaded.GetPendingSkillUnlockSlot(_monster.Id, progression[2].Id), Is.EqualTo(2),
+                "A move already saved in a slot is revealed there instead of being equipped twice.");
+            Assert.That(reloaded.GetPendingSkillUnlockSlot(_monster.Id, progression[3].Id), Is.EqualTo(3));
+            Assert.That(reloaded.GetPendingSkillUnlockSlot(_monster.Id, progression[4].Id), Is.EqualTo(WorldSession.PendingSkillChoice));
+        }
+
+        [Test]
+        public void AFixedLoadoutWhoseEveryMoveWasRetiredStillBattlesWithoutRewritingItsSlots()
+        {
+            string saved = "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(20) + "}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":" +
+                "[\"gone-a\",\"gone-b\",\"gone-c\",\"gone-d\"],\"fixedSlots\":true}]}";
+            File.WriteAllText(_path, saved);
+            var session = new WorldSession(_path);
+            var equipped = session.Progress.GetEquippedSkills(_monster).Where(skill => skill != null).ToArray();
+            Assert.That(equipped, Is.Not.Empty, "Battle entry needs at least one known move.");
+            Assert.That(equipped.All(skill => session.Progress.GetKnownSkillIds(_monster).Contains(skill.Id)), Is.True);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+            Assert.That(session.Save(), Is.True, session.LastError);
+            Assert.That(File.ReadAllText(_path), Does.Contain("gone-a"), "Reading fallbacks never rewrites the saved slots.");
+        }
+
+        [Test]
+        public void AcknowledgedReceiptsResumeWithoutReplayingTheirGrowth()
+        {
+            var session = ResolveSkillUnlockBattle(1);
+            var catalog = new[] { _monster };
+            var progression = SkillLearning.Progression(_monster);
+            Assert.That(new WorldSession(_path).GetPendingProgression(catalog).Single().GrowthPresented, Is.False,
+                "An unseen receipt plays its EXP and level growth first.");
+            Assert.That(session.TryRevealSkillUnlock(_monster.Id, progression[1].Id), Is.True, session.LastError);
+            var resumed = new WorldSession(_path).GetPendingProgression(catalog).Single();
+            Assert.That(resumed.GrowthPresented, Is.True);
+            Assert.That(resumed.NewSkills, Has.No.Member(progression[1]));
+            Assert.That(resumed.NewSkills, Has.Member(progression[4]));
+        }
+
         private bool Learn(WorldSession session, string skillId, int slot)
         {
             string expected = slot >= 0 && slot < 4 ? session.Progress.GetEquippedSkills(_monster)[slot]?.Id : null;

@@ -25,6 +25,8 @@ namespace Aevareth.Adventure
         public IReadOnlyList<ProgressionLevelStep> Levels { get; }
         public IReadOnlyList<ProgressionEvolutionStep> Evolutions { get; }
         public IReadOnlyList<BattleSkill> NewSkills { get; }
+        /// <summary>True when a saved receipt resumes after its EXP and level growth were already shown.</summary>
+        public bool GrowthPresented { get; private set; }
 
         public static MonsterProgressionRecord Create(MonsterDefinition monster, WorldProgress before, WorldProgress after)
         {
@@ -44,7 +46,35 @@ namespace Aevareth.Adventure
                 if (SkillLearning.UnlockLevel(monster, skill) > 0) skills.Add(skill);
             }
             return new MonsterProgressionRecord(monster, pending.beforeExperience, pending.afterExperience,
-                progress.GetAllocation(monster.Id), skills, pending.evolutionStages);
+                progress.GetAllocation(monster.Id), skills, pending.evolutionStages)
+                { GrowthPresented = pending.growthPresented };
+        }
+
+        /// <summary>
+        /// Removes saved receipt parts that the current catalog can no longer present, such as a skill retired or
+        /// moved outside the receipt's level range by an update. Unpresentable parts would otherwise never be
+        /// acknowledged and would block the companion's skill changes and release forever.
+        /// </summary>
+        internal static bool DiscardUnpresentable(MonsterDefinition monster, PendingMonsterProgression pending)
+        {
+            int beforeLevel = MonsterGrowth.LevelFromExperience(pending.beforeExperience);
+            int afterLevel = MonsterGrowth.LevelFromExperience(pending.afterExperience);
+            bool changed = false;
+            for (int i = pending.skillUnlocks.Count - 1; i >= 0; i--)
+            {
+                BattleSkill skill = BattleSkills.Find(pending.skillUnlocks[i].skillId);
+                if (SkillLearning.UnlockLevel(monster, skill) > beforeLevel &&
+                    SkillLearning.Eligible(skill, monster, afterLevel, default)) continue;
+                pending.skillUnlocks.RemoveAt(i);
+                changed = true;
+            }
+            changed |= pending.evolutionStages.RemoveAll(stage =>
+            {
+                for (int level = beforeLevel + 1; level <= afterLevel; level++)
+                    if (monster.GetEvolutionStage(level) == stage && monster.GetEvolutionStage(level - 1) < stage) return false;
+                return true;
+            }) > 0;
+            return changed;
         }
 
         /// <summary>Read-only authoring sample using exactly the same thresholds and stats as saved receipts.</summary>
@@ -118,6 +148,8 @@ namespace Aevareth.Adventure
         public int beforeExperience, afterExperience;
         public List<int> evolutionStages = new List<int>();
         public List<PendingSkillUnlock> skillUnlocks = new List<PendingSkillUnlock>();
+        /// <summary>Set once any part was acknowledged, so a resumed receipt skips the EXP and level fanfare.</summary>
+        public bool growthPresented;
         public bool IsEmpty => evolutionStages.Count == 0 && skillUnlocks.Count == 0;
 
         public PendingMonsterProgression Copy() => new PendingMonsterProgression
@@ -126,7 +158,8 @@ namespace Aevareth.Adventure
             beforeExperience = beforeExperience,
             afterExperience = afterExperience,
             evolutionStages = new List<int>(evolutionStages),
-            skillUnlocks = new List<PendingSkillUnlock>(skillUnlocks)
+            skillUnlocks = new List<PendingSkillUnlock>(skillUnlocks),
+            growthPresented = growthPresented
         };
 
         public int SkillIndex(string id) => skillUnlocks.FindIndex(unlock => unlock.skillId == id);

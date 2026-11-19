@@ -86,7 +86,11 @@ namespace Aevareth.Adventure
         {
             if (monster == null) return Array.Empty<BattleSkill>();
             _equippedSkills.TryGetValue(monster.Id, out string[] saved);
-            return Array.AsReadOnly(ResolveSkillSlots(monster, saved, !HasFixedSkillSlots(monster.Id)));
+            BattleSkill[] moves = ResolveSkillSlots(monster, saved, !HasFixedSkillSlots(monster.Id));
+            // A fixed loadout whose every saved move was later retired would leave the companion unable to battle.
+            // Read its unlocked fallbacks without rewriting the saved slots.
+            if (Array.TrueForAll(moves, move => move == null)) moves = ResolveSkillSlots(monster, saved, true);
+            return Array.AsReadOnly(moves);
         }
 
         private BattleSkill[] ResolveSkillSlots(MonsterDefinition monster, string[] saved, bool fillGaps)

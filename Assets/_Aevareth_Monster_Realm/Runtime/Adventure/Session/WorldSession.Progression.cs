@@ -17,17 +17,24 @@ namespace Aevareth.Adventure
         public bool HasPendingProgressionFor(string monsterId) =>
             !string.IsNullOrEmpty(monsterId) && Progress.PendingProgression.ContainsKey(monsterId);
 
+        /// <summary>
+        /// Saved receipts for the catalog's companions. Parts the current catalog can no longer present are dropped
+        /// in memory first (and saved with the next commit) so they can never block a companion indefinitely.
+        /// </summary>
         public IReadOnlyList<MonsterProgressionRecord> GetPendingProgression(MonsterDefinition[] catalog)
         {
             if (catalog == null || !HasPendingProgression) return Array.Empty<MonsterProgressionRecord>();
             var records = new List<MonsterProgressionRecord>();
+            var discarded = new List<string>();
             foreach (var pending in Progress.PendingProgression.Values)
             {
                 var monster = Array.Find(catalog, candidate => candidate != null && candidate.Id == pending.monsterId);
                 if (monster == null) continue;
-                var record = MonsterProgressionRecord.Restore(monster, Progress, pending);
-                if (record.Evolutions.Count > 0 || record.NewSkills.Count > 0) records.Add(record);
+                MonsterProgressionRecord.DiscardUnpresentable(monster, pending);
+                if (pending.IsEmpty) { discarded.Add(pending.monsterId); continue; }
+                records.Add(MonsterProgressionRecord.Restore(monster, Progress, pending));
             }
+            foreach (string monsterId in discarded) Progress.PendingProgression.Remove(monsterId);
             return records.AsReadOnly();
         }
 
@@ -105,6 +112,8 @@ namespace Aevareth.Adventure
 
         private bool CommitProgression(WorldProgress progress, PendingMonsterProgression pending)
         {
+            // Every acknowledgement follows the EXP and level presentation, so a resumed receipt skips them.
+            pending.growthPresented = true;
             if (pending.IsEmpty) progress.PendingProgression.Remove(pending.monsterId);
             return CommitTraining(progress);
         }
