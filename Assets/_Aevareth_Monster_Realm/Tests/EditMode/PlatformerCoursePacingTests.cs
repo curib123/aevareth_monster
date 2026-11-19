@@ -16,8 +16,11 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void FirstClearOffersUsableStopsAndRegionalEncountersBetweenMandatoryObjectives()
         {
+            var catalog = RealmAdventureCatalog.Load();
+            var maps = new Dictionary<string, MapDefinition>();
             var positions = new Dictionary<string, Dictionary<string, Vector2>>();
             var trainers = Worlds.ToDictionary(id => id, _ => new HashSet<string>());
+            var firstClearTrainers = Worlds.ToDictionary(id => id, _ => new HashSet<string>());
             var habitats = Worlds.ToDictionary(id => id, _ => new HashSet<string>());
             var families = Worlds.ToDictionary(id => id, _ => new HashSet<string>());
             var wildPools = Worlds.ToDictionary(id => id, _ => new Dictionary<string, string>());
@@ -30,12 +33,24 @@ namespace Aevareth.Tests.EditMode
                 using var course = ExplorationWorldAudit.OpenCourse.Open(id);
                 var points = course.Root.GetComponentsInChildren<PlatformerStoryPoint>(true);
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + id + ".asset");
+                maps[id] = map;
                 positions[id] = map.Nodes.ToDictionary(n => n.Id, n => points.Single(p => p.Matches(id, n.Id)).GuidePosition);
             }
 
-            GuidedCampaignWalk.Play("route-a", null, (session, map, _, phase) =>
+            GuidedCampaignWalk.Play("route-a", null, (session, map, _, _) =>
             {
                 if (map.Id != session.Progress.CurrentMapId) return;
+                if (!session.Progress.HasCompleted(map.Id, "guardian"))
+                {
+                    foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
+                    {
+                        var eventActivity = session.GetAdventureActivity(map, node);
+                        if (eventActivity != null && eventActivity.Kind != AdventureKind.Challenge) continue;
+                        if (session.IsNodeVisible(map, node) && session.CanReachPlatformerLocation(map, node, out _) &&
+                            ExplorationGuidance.HasUnfinishedInteraction(session, map, node))
+                            firstClearTrainers[map.Id].Add(node.Id);
+                    }
+                }
                 var from = session.GetCurrentNode(map);
                 var target = ExplorationGuidance.Destination(session, map) ?? ExplorationGuidance.NextStep(session, map);
                 if (from == null || target == null || from == target) return;
@@ -88,6 +103,27 @@ namespace Aevareth.Tests.EditMode
             foreach (var world in FallingStarStory.Worlds)
             {
                 string id = world.Id;
+                var trainerNodes = maps[id].Nodes.Where(node => node.Trigger == NodeTrigger.Trainer).ToArray();
+                var mainActivities = catalog.Chapters.Single(chapter => chapter.MapId == id).MainActivityIds
+                    .Select(catalog.FindActivity).ToArray();
+                var requiredTrainers = mainActivities.Where(activity => activity.Kind == AdventureKind.Challenge &&
+                    trainerNodes.Any(node => node.Id == activity.NodeId)).Select(activity => activity.NodeId).ToArray();
+                var dialogueSites = mainActivities.Where(activity => activity.Kind != AdventureKind.Challenge &&
+                    trainerNodes.Any(node => node.Id == activity.NodeId)).Select(activity => activity.NodeId).ToArray();
+                var replayable = trainerNodes.Where(node => node.AllowReplay && catalog.Challenges.Any(challenge =>
+                    challenge.MapId == id && challenge.NodeId == node.Id)).ToArray();
+                var optionalFirstClear = firstClearTrainers[id].Except(requiredTrainers).OrderBy(node => node).ToArray();
+                var deferred = trainerNodes.Select(node => node.Id).Except(firstClearTrainers[id]).Except(dialogueSites)
+                    .Except(replayable.Select(node => node.Id)).OrderBy(node => node).ToArray();
+                Assert.That(requiredTrainers, Has.Length.EqualTo(world.Index == 0 ? 0 : 1), id + " mandatory trainer battles.");
+                Assert.That(firstClearTrainers[id], Is.SupersetOf(requiredTrainers), id);
+                Assert.That(replayable, Has.Length.EqualTo(trainerNodes.Count(node => node.AllowReplay)),
+                    id + " replayable trainers have a postgame challenge entry.");
+                TestContext.WriteLine($"{id} trainer inventory: {trainerNodes.Length} saved trainer nodes, " +
+                    $"{requiredTrainers.Length} mandatory, {optionalFirstClear.Length} optional before Guardian " +
+                    $"[{string.Join(", ", optionalFirstClear)}], {replayable.Length} repeatable postgame, " +
+                    $"{dialogueSites.Length} story conversation sockets, {deferred.Length} other finite " +
+                    $"[{string.Join(", ", deferred)}].");
                 string evidence = $"{id}: longest first-clear frontage gap {longest[id]:F1} ({gaps[id]}), " +
                     $"{trainers[id].Count} trainers [{string.Join(", ", trainers[id])}], {habitats[id].Count} finite habitats, " +
                     $"{families[id].Count} Common families [{string.Join(", ", families[id])}], {speakers[id].Count} speaking roles [{string.Join(", ", speakers[id])}]";
