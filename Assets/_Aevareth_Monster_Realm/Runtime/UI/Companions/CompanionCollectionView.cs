@@ -95,9 +95,7 @@ namespace Aevareth.UI
             MonsterDefinition active = _session.GetActiveMonster(_starterId, _catalog);
             if (active != null && active.Id != previousId)
                 AevarethUiRuntime.PlayCue("sfx_monster_card_select");
-            SetStatus(active == null ? string.Empty : _session.IsMonsterSleeping(active)
-                ? DisplayName(active) + " is sleeping and recovering. Wake it at Home before battle."
-                : DisplayName(active) + " is ready to travel with you.", false);
+            SetStatus(active == null ? string.Empty : DisplayName(active) + " is your active companion.", false);
             return true;
         }
 

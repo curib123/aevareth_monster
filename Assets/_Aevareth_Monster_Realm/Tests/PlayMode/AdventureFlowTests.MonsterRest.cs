@@ -54,8 +54,37 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(Quaternion.Angle(fainted.transform.Find("Rest Portrait").localRotation, Quaternion.identity), Is.GreaterThan(5f));
             CaptureRestFrame("sleeping");
             Assert.That(Object.FindAnyObjectByType<SanctuaryScreen>(), Is.Null);
-            now = now.AddMinutes(20); Assert.That(session.TryUpdateRecovery(), Is.True);
-            yield return new WaitForSecondsRealtime(.35f);
+            var sleepButton = CurrentVisibleUi<Button>("Home Sleep Toggle");
+            Assert.That(sleepButton.interactable, Is.False);
+            Assert.That(sleepButton.transform.Find("Sleep Action").GetComponent<Text>().text, Is.EqualTo("Recovering"));
+            var home = SceneComponent<HomeScreen>();
+            home.OpenActiveMonsterDetails();
+            var codex = SceneComponent<MonsterCodexView>();
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            var partyAction = (Button)typeof(MonsterCodexView).GetField("_partyToggle", fields).GetValue(codex);
+            var stats = (Text)typeof(MonsterCodexView).GetField("_stats", fields).GetValue(codex);
+            var hpValue = (Text)typeof(MonsterCodexView).GetField("_monsterHpValue", fields).GetValue(codex);
+            var hpFill = (RectTransform)typeof(MonsterCodexView).GetField("_monsterHpFill", fields).GetValue(codex);
+            int maximum = session.Progress.GetMonsterStats(fainted.Monster).MaxHp;
+            Assert.That(codex.IsDetailOpen, Is.True);
+            Assert.That(partyAction.interactable, Is.False);
+            Assert.That(stats.text, Does.Contain("Sleeping"));
+            Assert.That(hpValue.text, Is.EqualTo("0 / " + maximum));
+
+            now = now.AddMinutes(1);
+            yield return WaitFor(() => hpFill.anchorMax.x > 0f, "Open Codex details show partial recovery.", 5f);
+            Assert.That(hpValue.text, Is.EqualTo(session.Progress.GetMonsterHp(fainted.Monster) + " / " + maximum));
+            Assert.That(partyAction.interactable, Is.False);
+
+            now = now.AddMinutes(20);
+            yield return WaitFor(() => partyAction.interactable && !session.IsMonsterSleeping(fainted.Monster),
+                "The app timer wakes the companion and updates the open details.", 5f);
+            Assert.That(stats.text, Does.Not.Contain("Sleeping"));
+            Assert.That(hpValue.text, Is.EqualTo(maximum + " / " + maximum));
+            Assert.That(hpFill.anchorMax.x, Is.EqualTo(1f));
+            codex.Close();
+            yield return WaitFor(() => !fainted.IsSleeping && !fainted.transform.Find("Sleep Zzz").GetComponent<Text>().enabled,
+                "The resting card automatically ends its sleep animation.", 5f);
             Assert.That(fainted.IsSleeping, Is.False);
             Assert.That(fainted.transform.Find("Rest Portrait").GetComponent<Image>().sprite,
                 Is.SameAs(fainted.Monster.GetFrontForLevel(3)), "Waking restores the authored front-facing form.");

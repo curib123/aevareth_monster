@@ -76,6 +76,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator HomeSleepControlTogglesTheCurrentMonstersArtAndSleepEffect()
         {
+            File.WriteAllText(WorldPath, "{\"version\":14,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":4}]}");
             yield return LoadScene(HomePath);
             var world = AppRoot.Instance.World;
             var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == "flampio");

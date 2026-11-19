@@ -44,12 +44,13 @@ existing Home scene without rebuilding it. `Author Sleep Recovery Visuals` adds
 the HP-driven silhouette reveal, Zzz glyphs, motes and recovery feedback to the
 hero and the rest-card template (see `docs/sleep-recovery-visuals.md`).
 
-Sleep presentation starts automatically when HP is below half. A manual choice
-is session-local: a companion manually put to sleep stays asleep until woken,
-and one manually woken below half stays awake until it recovers to at least half;
-a later drop below half triggers sleep again. Battle members do not show as
-sleeping. Passive HP and skill-use recovery continue under their existing rules
-whether the companion is awake or sleeping, and no save format changes.
+A fainted companion enters recovery sleep when its battle settles. The
+companion becomes available for battle when it reaches full HP and wakes.
+Injured companions above 0 HP can choose to sleep and wake early. The
+`WorldSession` recovery clock runs while a companion sleeps and settles
+elapsed time across restarts. The existing save version stores a fainting lock
+on recovery records that need it. Camp and revival items retain their HP and
+skill-use effects.
 
 Home's Inventory, Rewards and Sleep controls are one authored vertical stack
 (`Home Quick Actions`, a `VerticalLayoutGroup` centred between the header and the

@@ -139,7 +139,7 @@ namespace Aevareth.UI
         {
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
             _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;SetLibraryPartyNotice(string.Empty);
-            _monsterSession=session;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
+            _monsterSession=session;_recoveryRevision=session?.RecoveryRevision??0;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
             _ownedLibrary=false;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
             _train=train;_directDetail=false;
@@ -237,10 +237,8 @@ namespace Aevareth.UI
                 bool visible=i<_results.Count;_cards[i].gameObject.SetActive(visible);
                 if(!visible){_cards[i].Unbind(i);continue;}
                 MonsterCodexEntry entry=_results[i];_cards[i].Bind(entry,OpenEntry);
-                _cards[i].SetPartyState(_ownedLibrary&&entry.Owned,party.Contains(entry.Id),
-                    _monsterSession!=null&&_monsterSession.IsMonsterSleeping(entry.Monster));
-                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,party.Contains(entry.Id),
-                    _monsterSession!=null&&_monsterSession.IsMonsterSleeping(entry.Monster),RequestLibraryRemoval,ToggleLibraryPartyMember);
+                RefreshLibraryPartyRecovery(_cards[i],entry,party.Contains(entry.Id));
+                _cards[i].SetPartyActions(entry,_ownedLibrary&&entry.Owned,RequestLibraryRemoval,ToggleLibraryPartyMember);
                 _cards[i].SetSelected(_entry!=null&&_entry.Id==entry.Id);
             }
             _empty.gameObject.SetActive(_results.Count==0);
@@ -625,6 +623,7 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if(!IsOpen)return;
+            RefreshPartyRecovery();
             if (_commerceHost == null) _commerceHost = GetComponentInParent<CommerceHost>();
             if (_commerceHost != null && _commerceHost.CoversInput) return;
             if (_layoutCanvas == null) _layoutCanvas = GetComponentInParent<Canvas>();

@@ -91,8 +91,7 @@ namespace Aevareth.UI
                 _monsterTypeIcon.enabled=_monsterTypeIcon.sprite!=null;
             }
             if(_monsterHpBar!=null)_monsterHpBar.gameObject.SetActive(_entry.Owned);
-            if(_monsterHpValue!=null)_monsterHpValue.text=_entry.Owned?_entry.CompanionHp+" / "+_entry.CompanionStats.MaxHp:string.Empty;
-            if(_monsterHpFill!=null)_monsterHpFill.anchorMax=new Vector2(_entry.Owned?Mathf.Clamp01(_entry.CompanionHp/(float)_entry.CompanionStats.MaxHp):0f,1f);
+            RefreshDetailRecovery();
             for(int i=0;i<_monsterTabButtons.Length;i++)if(_monsterTabButtons[i]!=null)
             {
                 _monsterTabButtons[i].interactable=i==0||_entry.Discovered;
@@ -182,10 +181,8 @@ namespace Aevareth.UI
                 (showHabitat||string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             _detailBody.text+="\n\n"+ElementMatchupText.ForElement(_entry.Monster.Element);
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);
-            if(_stats!=null)_stats.text=(_entry.Owned?"CURRENT \u00b7 Lv. "+_entry.CompanionLevel:"REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained");
+            if(_stats!=null&&!_entry.Owned)_stats.text="REFERENCE \u00b7 Lv. "+form.Level+" \u00b7 Untrained";
             ShowStatGrid(stats);
-            if(_stats!=null&&_entry.Owned&&_monsterSession!=null&&_monsterSession.IsMonsterSleeping(_entry.Monster))
-                _stats.text+=" · Sleeping / recovering";
             if(_statsGrid!=null)_statsGrid.gameObject.SetActive(overview);
             if(_monsterGrowthPoints!=null)_monsterGrowthPoints.text=_entry.Owned&&_monsterSession!=null?_monsterSession.Progress.GetFreeStatPoints(_entry.Monster)+(_monsterCompactGrowthPoints?string.Empty:" points available"):"Bond to train";
             string[] values={stats.Offence.ToString(),stats.Defence.ToString(),stats.MaxHp.ToString(),(stats.CriticalChance*100f).ToString("0.#")+"%"};
@@ -207,6 +204,26 @@ namespace Aevareth.UI
             var fitter=image.GetComponent<AspectRatioFitter>();
             if(fitter!=null&&sprite!=null&&sprite.rect.height>0f)fitter.aspectRatio=sprite.rect.width/sprite.rect.height;
         }
+        private void RefreshDetailRecovery()
+        {
+            if (_entry == null) return;
+            int hp = 0;
+            int maximum = 1;
+            if (_entry.Owned)
+            {
+                var progress = _monsterSession?.Progress;
+                hp = progress?.GetMonsterHp(_entry.Monster) ?? _entry.CompanionHp;
+                maximum = progress != null ? progress.GetMonsterStats(_entry.Monster).MaxHp : _entry.CompanionStats.MaxHp;
+                if (_stats != null)
+                {
+                    bool sleeping = _monsterSession != null && _monsterSession.IsMonsterSleeping(_entry.Monster);
+                    _stats.text = "CURRENT \u00b7 Lv. " + _entry.CompanionLevel + (sleeping ? " \u00b7 Sleeping / recovering" : string.Empty);
+                }
+            }
+            if (_monsterHpValue != null) _monsterHpValue.text = _entry.Owned ? hp + " / " + maximum : string.Empty;
+            if (_monsterHpFill != null) _monsterHpFill.anchorMax = new Vector2(Mathf.Clamp01((float)hp / maximum), 1f);
+        }
+
         private void PopulateDetailSkills()
         {
             var known=new HashSet<string>();foreach(var skill in _entry.KnownSkills)known.Add(skill.Id);

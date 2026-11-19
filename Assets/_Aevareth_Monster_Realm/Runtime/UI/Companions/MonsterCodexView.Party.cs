@@ -17,7 +17,33 @@ namespace Aevareth.UI
         [SerializeField] private Text _removeConfirmText;
         [SerializeField] private Text _libraryPartyNotice;
         [SerializeField, Min(0f)] private float _collectionActionsHeight=76f;
-        private bool _ownedLibrary;
+        private bool _ownedLibrary, _detailOffersWake;
+        private int _recoveryRevision;
+
+        private void RefreshPartyRecovery()
+        {
+            if(_monsterSession==null||_recoveryRevision==_monsterSession.RecoveryRevision)return;
+            _recoveryRevision=_monsterSession.RecoveryRevision;
+            if(IsDetailOpen)
+            {
+                RefreshPartyDetail();
+                RefreshDetailRecovery();
+            }
+            else if(_ownedLibrary)
+            {
+                var equipped=EquippedIds();
+                for(int i=0;i<_results.Count&&i<_cards.Length;i++)
+                    RefreshLibraryPartyRecovery(_cards[i],_results[i],equipped.Contains(_results[i].Id));
+            }
+            ConfigureNavigation();
+        }
+
+        private void RefreshLibraryPartyRecovery(MonsterCodexCard card, MonsterCodexEntry entry, bool equipped)
+        {
+            bool sleeping=_monsterSession!=null&&_monsterSession.IsMonsterSleeping(entry.Monster);
+            card.SetPartyState(_ownedLibrary&&entry.Owned,equipped,sleeping);
+            card.SetPartyRecovery(equipped,sleeping,_monsterSession!=null&&_monsterSession.IsMonsterRecoveringFromFaint(entry.Monster));
+        }
         private MonsterCodexEntry _pendingRemoval;
         private Button _removalOrigin;
         private bool _removalFromLibrary;
@@ -68,7 +94,10 @@ namespace Aevareth.UI
             if(!owned){if(_partyNotice!=null)_partyNotice.gameObject.SetActive(false);return;}
             bool equipped=EquippedIds().Contains(_entry.Id);
             bool sleeping=_monsterSession.IsMonsterSleeping(_entry.Monster);
-            if(_partyToggleLabel!=null)_partyToggleLabel.text=sleeping?"Wake":equipped?"Remove":"Equip";
+            _detailOffersWake=sleeping;
+            bool recoveringFromFaint=_monsterSession.IsMonsterRecoveringFromFaint(_entry.Monster);
+            _partyToggle.interactable=!recoveringFromFaint;
+            if(_partyToggleLabel!=null)_partyToggleLabel.text=recoveringFromFaint?"Recovering":sleeping?"Wake":equipped?"Remove":"Equip";
             if(_partyToggleIcon!=null)_partyToggleIcon.sprite=equipped&&!sleeping?_partyUnequipIcon:_partyEquipIcon;
             if(_partyNotice!=null)_partyNotice.gameObject.SetActive(!string.IsNullOrEmpty(_partyNotice.text));
         }
@@ -130,10 +159,11 @@ namespace Aevareth.UI
             else Select(_collectionRemoveButton);
         }
 
-        private void ToggleLibraryPartyMember(MonsterCodexEntry entry,Button origin)
+        private void ToggleLibraryPartyMember(MonsterCodexEntry entry,Button origin,bool offersWake)
         {
             if(!IsOpen||IsDetailOpen||!_ownedLibrary||entry==null||!entry.Owned||_monsterSession==null)return;
             bool sleeping=_monsterSession.IsMonsterSleeping(entry.Monster);
+            if(sleeping!=offersWake){RefreshPartyRecovery();return;}
             bool equipped=EquippedIds().Contains(entry.Id);
             bool changed=sleeping?_monsterSession.TrySetMonsterSleeping(entry.Monster,false):equipped
                 ?_monsterSession.TryUnequipMonster(entry.Id,_monsterStarter,_catalog)
@@ -188,6 +218,7 @@ namespace Aevareth.UI
         {
             if(_entry==null||!_entry.Owned||_monsterSession==null)return;
             bool sleeping=_monsterSession.IsMonsterSleeping(_entry.Monster);
+            if(sleeping!=_detailOffersWake){RefreshPartyRecovery();return;}
             bool equipped=EquippedIds().Contains(_entry.Id);
             bool changed=sleeping?_monsterSession.TrySetMonsterSleeping(_entry.Monster,false):equipped
                 ?_monsterSession.TryUnequipMonster(_entry.Id,_monsterStarter,_catalog)

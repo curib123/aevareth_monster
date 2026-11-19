@@ -180,8 +180,9 @@ namespace Aevareth.UI
                 if (shown) _heroReveal.Present(blend, _heroSleep.Reveal, pulse, _heroVisible); else _heroReveal.Clear();
             }
             if (_heroFx == null) return;
-            if (!shown || blend <= .01f && !_heroSleeping) { _heroFx.Hide(); return; }
+            if (!shown) { _heroFx.Hide(); return; }
             if (hasEvent) _heroFx.Pulse(gained, recovered, now);
+            if (blend <= .01f && !_heroSleeping && !_heroFx.HasRecoveryFeedback(now)) { _heroFx.Hide(); return; }
             _heroFx.Present(blend, _heroSleep.Reveal, _heroVisible, now, reducedMotion, reducedFlash);
         }
 

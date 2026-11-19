@@ -67,12 +67,12 @@ namespace Aevareth.Tests.EditMode
             sleep.Observe("a", true, 30, 100, SleepPresentation.PulseGapSeconds + 1f, false, false);
             float pulse = sleep.Flash(SleepPresentation.PulseGapSeconds + 1f);
             Assert.That(pulse, Is.GreaterThan(.9f));
-            sleep.Observe("a", true, 100, 100, SleepPresentation.PulseGapSeconds + 2f, false, false);
+            sleep.Observe("a", false, 100, 100, SleepPresentation.PulseGapSeconds + 2f, false, false);
             float after = SleepPresentation.PulseGapSeconds + 2f + SleepPresentation.FlashSeconds;
             Assert.That(sleep.Flash(SleepPresentation.PulseGapSeconds + 2f), Is.GreaterThan(.9f));
             Assert.That(sleep.Flash(after), Is.GreaterThan(0f), "The fully-recovered glow lasts longer than a pulse.");
             Assert.That(sleep.Flash(after + 2f), Is.Zero);
-            sleep.Observe("a", true, 100, 100, after + 10f, false, false);
+            sleep.Observe("a", false, 100, 100, after + 10f, false, false);
             Assert.That(sleep.Flash(after + 10f), Is.Zero, "No repeated recovery trigger once full.");
         }
 

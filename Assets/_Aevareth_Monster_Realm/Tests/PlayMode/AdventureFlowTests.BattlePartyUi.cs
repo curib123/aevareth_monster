@@ -169,7 +169,7 @@ namespace Aevareth.Tests.PlayMode
                 "The trained fixture must defeat the full authored trainer team. "+battle.LastMessage);
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(300000)]
         public IEnumerator BattlePartySwitchUsesAuthoredSheetAndConsumesOneTurn()
         {
             SeedPartyUiFixture();
@@ -234,17 +234,18 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(panel.HealthFill.fillAmount,Is.EqualTo(battle.PlayerHp/(float)battle.PlayerMaxHp).Within(.001f));
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(300000)]
         public IEnumerator BattleHealingTargetsAnEligibleEquippedReserve()
         {
-            SeedPartyUiFixture(leafkitHp:20,barkskipHp:0);
+            SeedPartyUiFixture(leafkitHp:20,barkskipHp:1);
             var inventory=CommerceCatalog.Load();var seed=new WorldSession(WorldPath);
             Assert.That(seed.TryPurchaseItem(inventory,ItemIds.VitalDraught,1,"party-ui-potion"),Is.True,seed.LastError);
             yield return OpenWildBattle(MapElement.Grass);
             var screen=CurrentBattleScreen();var battle=screen.State;var world=AppRoot.Instance.World;
-            // A seeded faint can recover during a slow scene load. If it does, use real
-            // turn-consuming switches and enemy actions to make it faint in this battle.
+            // Enter with an injured reserve, then let an enemy turn faint it inside this battle.
             yield return EnsurePartyUiReserveFainted(screen,2);
+            yield return WaitFor(() => FindButton("BattleItemsButton", false).interactable,
+                "The forced replacement presentation must finish before opening battle items.");
             int oldHp=battle.GetPartyMember(1).Hp,turn=battle.TurnNumber;
             int quantity=world.Progress.GetItemCount(ItemIds.VitalDraught);
             yield return Click(FindButton("BattleItemsButton"));
@@ -299,12 +300,14 @@ namespace Aevareth.Tests.PlayMode
             return -1;
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(300000)]
         public IEnumerator FaintingForcesAnUncancelableReplacementWithoutAnotherEnemyTurn()
         {
             SeedPartyUiFixture(leadHp:1,barkskipHp:0);
             yield return OpenWildBattle(MapElement.Grass);
             var screen=CurrentBattleScreen();var battle=screen.State;var view=SceneComponent<BattlePartyView>();
+            Assert.That(battle.PlayerPartyCount, Is.EqualTo(3));
+            Assert.That(battle.GetPartyMember(2).Id, Is.EqualTo("bramblekin"), "The fainted Barkskip stays out of the battle.");
             Assert.That(battle.PlayerHp,Is.LessThanOrEqualTo(12),"The seeded lead must remain sufficiently injured for this fixture.");
             for(int attempt=0;attempt<4&&!view.IsOpen&&!battle.IsOver;attempt++)
             {
@@ -333,6 +336,7 @@ namespace Aevareth.Tests.PlayMode
             long now=DateTime.UtcNow.Ticks;
             // The retained inBattle flag also represents an awake companion outside combat.
             File.WriteAllText(WorldPath,"{\"version\":14,\"coins\":300,\"activeMonsterId\":\"flampio\","+
+                "\"storyFlags\":[\"realm-expansion-legacy-cohort\"],"+
                 "\"capturedMonsterIds\":[\"leafkit\",\"barkskip\",\"bramblekin\"],"+
                 "\"equippedMonsterIds\":[\"flampio\",\"leafkit\",\"barkskip\",\"bramblekin\"],"+
                 "\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":"+leadHp+"},"+

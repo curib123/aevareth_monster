@@ -55,6 +55,8 @@ namespace Aevareth.UI
             if (recovered) _recoveredStart = now;
         }
 
+        public bool HasRecoveryFeedback(float now) => now - _recoveredStart < _recoveredSeconds;
+
         /// <param name="blend">0 awake .. 1 asleep.</param>
         /// <param name="reveal">Recovered share of HP, as drawn by the portrait.</param>
         /// <param name="visible">The sprite's visible body in normalized portrait coordinates.</param>
@@ -67,8 +69,9 @@ namespace Aevareth.UI
             float body = Mathf.Max(1f, visible.height * size.y);
             PresentZs(blend, now, reducedMotion);
             PresentMotes(blend, visible, size, body, now, reducedMotion);
-            PresentBurst(blend, reveal, visible, size, body, now, reducedMotion, reducedFlash);
-            PresentTexts(blend, reveal, visible, size, body, now, reducedMotion);
+            float feedback = HasRecoveryFeedback(now) ? 1f : blend;
+            PresentBurst(feedback, reveal, visible, size, body, now, reducedMotion, reducedFlash);
+            PresentTexts(feedback, reveal, visible, size, body, now, reducedMotion);
         }
 
         /// <summary>Hides every graphic and forgets pending events (disable, owner change, pooling).</summary>

@@ -147,8 +147,8 @@ namespace Aevareth.UI
             bool hasEvent = _sleep.TryTakeRecoveryEvent(out int gained, out bool recovered);
             if (_reveal != null) _reveal.Present(blend, _sleep.Reveal, _sleep.Flash(now) * (reducedFlash ? .5f : 1f), _visible);
             if (_fx == null) return;
-            if (blend <= .01f && !_sleeping) { _fx.Hide(); return; }
             if (hasEvent) _fx.Pulse(gained, recovered, now);
+            if (blend <= .01f && !_sleeping && !_fx.HasRecoveryFeedback(now)) { _fx.Hide(); return; }
             _fx.Present(blend, _sleep.Reveal, _visible, now, reducedMotion, reducedFlash);
         }
         private void OnDisable()
@@ -161,6 +161,7 @@ namespace Aevareth.UI
             _zzz.rectTransform.anchoredPosition = _zzzPosition;
             if (_reveal != null) _reveal.Clear();
             if (_fx != null) _fx.Hide();
+            _sleep.Forget();
         }
     }
 }

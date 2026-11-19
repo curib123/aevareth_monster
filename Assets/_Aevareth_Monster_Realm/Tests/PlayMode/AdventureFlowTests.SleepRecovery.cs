@@ -14,11 +14,6 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        /// <summary>
-        /// The sleeping silhouette, Zzz and recovery feedback follow the real HP authority: a partial reveal, one announcement
-        /// per real gain with its actual amount, nothing on plain refreshes, a single full-recovery confirmation while still
-        /// asleep, Reduced Motion, and the original artwork restored on wake. Recovery rates and sleep rules are not touched.
-        /// </summary>
         [UnityTest, Timeout(300000)]
         public IEnumerator SleepingHeroAndCardRevealRealHpAndAnnounceEachGainOnce()
         {
@@ -72,33 +67,24 @@ namespace Aevareth.Tests.PlayMode
             yield return new WaitForSecondsRealtime(1.2f);
             Assert.That(fx.IsShowingGain || fx.VisibleBurstMotes > 0, Is.False, "Refreshes without an HP change never repeat the feedback.");
 
-            // Full recovery while still asleep: one confirmation; the monster keeps sleeping and keeps its Zzz.
-            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(30)), Is.True);
-            Assert.That(world.Progress.GetMonsterHp(monster), Is.EqualTo(maximum));
-            yield return WaitFor(() => fx.IsShowingRecovered, "Full recovery is confirmed.", 5f);
-            Assert.That(fx.GainText, Is.EqualTo("+" + (maximum - recovered) + " HP"));
-            Assert.That(world.IsMonsterSleeping(monster), Is.True, "Sleep rules are unchanged: a recovered monster sleeps until woken.");
-            yield return new WaitForSecondsRealtime(.45f);
-            Assert.That(fx.IsShowingRecovered, Is.True);
-            yield return UiAuditRecorder.Capture("home-sleep-recovery-full");
-            CaptureRestFrame("sleep-recovery-full");
-            yield return new WaitForSecondsRealtime(2.2f);
-            Assert.That(reveal.Reveal, Is.EqualTo(1f).Within(.01f));
-            Assert.That(reveal.IsRevealing, Is.True, "Still asleep at full HP: fully coloured, still the sleeping presentation.");
-            Assert.That(fx.ZOpacity, Is.GreaterThan(.5f), "A fully recovered sleeper keeps its Zzz.");
-            Assert.That(fx.IsShowingRecovered, Is.False, "The confirmation plays once.");
-
-            // Reduced Motion keeps the cues readable but still.
             AevarethUiPreferences.ReducedMotion = true;
             yield return null; yield return null;
             Assert.That(fx.VisibleMotes, Is.Zero, "Reduced Motion removes drifting motes.");
             Assert.That(fx.ZOpacity, Is.GreaterThan(.5f), "Reduced Motion keeps a still Zzz.");
+
+            // The full-HP update wakes the monster and independently displays its recovery confirmation.
+            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(30)), Is.True);
+            Assert.That(world.Progress.GetMonsterHp(monster), Is.EqualTo(maximum));
+            Assert.That(world.IsMonsterSleeping(monster), Is.False);
+            yield return WaitFor(() => fx.IsShowingRecovered, "Full recovery is confirmed.", 5f);
+            Assert.That(fx.GainText, Is.EqualTo("+" + (maximum - recovered) + " HP"));
+            Assert.That(reveal.IsRevealing, Is.False, "Reduced Motion wakes the portrait immediately.");
+            Assert.That(fx.ZOpacity, Is.Zero, "The waking portrait stops showing Zzz.");
+            yield return UiAuditRecorder.Capture("home-sleep-recovery-full");
+            CaptureRestFrame("sleep-recovery-full");
+            yield return WaitFor(() => !fx.IsShowingRecovered, "The confirmation ends once.", 5f);
             AevarethUiPreferences.ReducedMotion = false;
 
-            // Waking restores the original front artwork and material regardless of HP.
-            yield return Click(CurrentVisibleUi<Button>("Home Sleep Toggle"));
-            Assert.That(world.IsMonsterSleeping(monster), Is.False);
-            yield return WaitFor(() => !reveal.IsRevealing && fx.ZOpacity == 0f, "Waking restores the original artwork and hides the sleep overlay.", 5f);
             Assert.That(hero.material, Is.SameAs(hero.defaultMaterial), "Awake: the original sprite material.");
             Assert.That(hero.sprite, Is.SameAs(monster.GetFrontForLevel(world.Progress.GetMonsterLevel(monster.Id))));
             yield return WaitFor(() => !cardReveal.IsRevealing, "The rest card wakes with its monster.");

@@ -366,13 +366,6 @@ namespace Aevareth.UI
             return wayfarer ? _wayfarerSprite : _wandererSprite;
         }
 
-        private MonsterDefinition ActiveCompanion()
-        {
-            if (_session != null && AppRoot.Instance != null)
-                return _session.GetActiveMonster(AppRoot.Instance.Profile.StarterId, _monsterCatalog);
-            return _monsterCatalog.Length > 0 ? _monsterCatalog[0] : null;
-        }
-
         public void OpenWorldSelection()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
@@ -594,11 +587,11 @@ namespace Aevareth.UI
         {
             if (_isLoading || IsTravelling || _session == null || _session.Encounter == null) return;
             var root = AppRoot.Instance;
-            var active = ActiveCompanion();
+            var active = root == null ? null : _session.GetBattleReadyMonster(root.Profile.StarterId, _monsterCatalog);
             if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
             {
                 _battleRecoveryRequired=true;
-                ShowModalError(_session.LastError + " Choose an awake equipped companion, or return Home to put one to sleep.");
+                ShowModalError("Choose an awake equipped companion or wait for recovery.");
                 return;
             }
             Navigate(_battleScenePath);
@@ -786,12 +779,12 @@ namespace Aevareth.UI
         {
             if (!isActiveAndEnabled || _session?.Encounter != encounter) return true;
             var root = AppRoot.Instance;
-            var active = ActiveCompanion();
+            var active = root == null ? null : _session.GetBattleReadyMonster(root.Profile.StarterId, _monsterCatalog);
             if (root == null || active == null || !_session.CanBattleWith(active.Id, root.Profile.StarterId, _monsterCatalog))
             {
                 _battleRecoveryRequired = true;
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = "Journey paused",
-                    Text = "Your companion cannot battle. Return Home to wake an equipped companion or let one sleep to recover HP." } },
+                    Text = "Your party needs an awake companion. You can wait for recovery or return Home to manage your party." } },
                     () => FinishEncounterRecovery(encounter), cancelled: () => CancelEncounterDialogue(encounter));
                 return false;
             }

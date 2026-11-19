@@ -76,7 +76,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(control.targetGraphic.raycastTarget, Is.True);
             Assert.That(control.transform.IsChildOf(Find("Companion Nameplate")), Is.False);
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
-            var session = new WorldSession(Path.Combine(Path.GetTempPath(), "home-sleep-" + System.Guid.NewGuid().ToString("N") + ".json"));
+            string path = Path.Combine(Path.GetTempPath(), "home-sleep-" + System.Guid.NewGuid().ToString("N") + ".json");
+            File.WriteAllText(path, "{\"version\":11,\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":20}]}");
+            var session = new WorldSession(path);
             hub.RefreshParty(session, monster);
             Assert.That(session.IsMonsterSleeping(monster), Is.False);
             Assert.That(control.transform.Find("Sleep Icon").GetComponent<Image>().sprite.name, Is.EqualTo("nav_art_sleep"));

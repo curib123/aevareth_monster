@@ -60,27 +60,26 @@ namespace Aevareth.UI
                 _reveal = _revealTarget; _eventBaseHp = hp; _hasEvent = false; _eventGain = 0; _eventRecovered = false;
                 return;
             }
+            bool recovered = _sleeping && maxHp > 0 && hp >= maxHp && _hp >= 0 && _hp < maxHp;
+            if (recovered)
+            {
+                if (announce) { AevarethUiRuntime.PlayCue(RecoveredCue); Raise(hp, true); }
+                _flashSeconds = FlashSeconds * 1.6f;
+                _flashUntil = now + _flashSeconds;
+                _nextPulse = now + PulseGapSeconds;
+            }
             if (sleeping != _sleeping)
             {
                 _sleeping = sleeping;
-                if (announce) AevarethUiRuntime.PlayCue(sleeping ? StartCue : WakeCue);
+                if (announce && !recovered) AevarethUiRuntime.PlayCue(sleeping ? StartCue : WakeCue);
                 if (reduced) { _visualSleeping = sleeping; _blend = sleeping ? 1f : 0f; }
                 _nextPulse = now + PulseGapSeconds;
                 _eventBaseHp = hp;   // a new rest starts its own recovery count
             }
-            else if (sleeping && hp > _hp && _hp >= 0)
+            else if (!recovered && sleeping && hp > _hp && _hp >= 0 && now >= _nextPulse)
             {
-                bool recovered = maxHp > 0 && hp >= maxHp && _hp < maxHp;
-                if (recovered)
-                {
-                    if (announce) { AevarethUiRuntime.PlayCue(RecoveredCue); Raise(hp, true); }
-                    _flashSeconds = FlashSeconds * 1.6f; _flashUntil = now + _flashSeconds; _nextPulse = now + PulseGapSeconds;
-                }
-                else if (now >= _nextPulse)
-                {
-                    if (announce) { AevarethUiRuntime.PlayCue(PulseCue); Raise(hp, false); }
-                    _flashSeconds = FlashSeconds; _flashUntil = now + _flashSeconds; _nextPulse = now + PulseGapSeconds;
-                }
+                if (announce) { AevarethUiRuntime.PlayCue(PulseCue); Raise(hp, false); }
+                _flashSeconds = FlashSeconds; _flashUntil = now + _flashSeconds; _nextPulse = now + PulseGapSeconds;
             }
             // Lost HP restarts the count rather than going negative; an inactive view only reports what it can show.
             if (_eventBaseHp < 0 || hp < _eventBaseHp || !announce) _eventBaseHp = hp;

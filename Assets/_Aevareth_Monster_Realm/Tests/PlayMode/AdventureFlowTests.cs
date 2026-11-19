@@ -1062,7 +1062,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator DefeatSavesZeroHpAndReturnsHomeForExplicitSleepRecovery()
+        public IEnumerator DefeatSavesZeroHpAndRecoversAutomaticallyAtHome()
         {
             // The first bond never starts below the configured starter level (3: two free points).
             int initialExperience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
@@ -1091,25 +1091,21 @@ namespace Aevareth.Tests.PlayMode
             var world = AppRoot.Instance.World;
             var card = Object.FindAnyObjectByType<MonsterRestCard>();
             var monster = card.Monster;
-            Assert.That(card.IsSleeping, Is.False, "Returning Home does not enter Sleeping Mode automatically.");
-            Assert.That(world.Progress.GetMonsterHp(monster), Is.Zero);
-            Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
-            Assert.That(world.Progress.GetMonsterHp(monster), Is.Zero, "An awake monster must not recover HP.");
-            Assert.That(new WorldSession(WorldPath).Progress.GetMonsterHp(monster), Is.Zero);
-            var sleep = CurrentVisibleUi<Button>("Home Sleep Toggle");
-            yield return Click(sleep);
-            Assert.That(world.IsMonsterSleeping(monster), Is.True);
             Assert.That(card.IsSleeping, Is.True);
+            Assert.That(world.Progress.GetMonsterHp(monster), Is.Zero);
+            Assert.That(new WorldSession(WorldPath).IsMonsterRecoveringFromFaint(monster), Is.True);
+            var sleep = CurrentVisibleUi<Button>("Home Sleep Toggle");
+            Assert.That(sleep.interactable, Is.False);
             Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(1)), Is.True);
             int recovered = world.Progress.GetMonsterHp(monster);
             Assert.That(recovered, Is.GreaterThan(0).And.LessThan(world.Progress.GetMonsterStats(monster).MaxHp));
-            yield return Click(sleep);
-            Assert.That(world.IsMonsterSleeping(monster), Is.False);
-            Assert.That(card.IsSleeping, Is.False);
+            Assert.That(world.IsMonsterRecoveringFromFaint(monster), Is.True);
+            Assert.That(sleep.interactable, Is.False);
             Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
-            Assert.That(world.Progress.GetMonsterHp(monster), Is.EqualTo(recovered), "Waking stops recovery immediately.");
+            yield return WaitFor(() => !card.IsSleeping, "The Home card wakes when the battle injury is fully recovered.");
+            Assert.That(world.IsMonsterSleeping(monster), Is.False);
             var saved = new WorldSession(WorldPath).Progress;
-            Assert.That(saved.GetMonsterHp(monster), Is.EqualTo(recovered));
+            Assert.That(saved.GetMonsterHp(monster), Is.EqualTo(saved.GetMonsterStats(monster).MaxHp));
             Assert.That(saved.Coins, Is.EqualTo(coins));
         }
 
@@ -1448,7 +1444,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(firstBattle.PlayerLevel, Is.EqualTo(startLevel));
             Assert.That(firstBattle.EnemyLevel, Is.EqualTo(MonsterGrowth.ClampLevel(encounter.Level)));
             Assert.That(firstBattle.EnemyMaxHp,
-                Is.EqualTo(GameBalance.Current.EnemyStats(encounter.Enemy,encounter.Level,encounter.Node.Strategy,encounter.Node.DifficultyTier).MaxHp));
+                Is.EqualTo(GameBalance.Current.EnemyStats(encounter.Map, encounter.Node, encounter.Enemy, encounter.Level).MaxHp));
             int reward = MonsterGrowth.RewardExperience(encounter.Level, false, false,firstBattle.PlayerLevel);
             int afterFirst=initialExperience+reward;
             int coinsBefore = AppRoot.Instance.World.Progress.Coins;
@@ -1489,24 +1485,28 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(HomePath);
             AssertRetiredUiUnavailable("CompanionsButton");
             Assert.That(string.Join(" ",CurrentHomeCard("flampio").GetComponentsInChildren<Text>().Select(t=>t.text)),Does.Contain("Lv. "+newLevel));
-            // Only a sleeping companion recovers HP; rest to full before the replay, then wake for battle.
+            // Recover from any injuries before the next battle.
             var participant = ActiveDefinition();
-            Assert.That(AppRoot.Instance.World.TrySetMonsterSleeping(participant, true), Is.True, AppRoot.Instance.World.LastError);
+            var world = AppRoot.Instance.World;
+            if (world.Progress.GetMonsterHp(participant) < world.Progress.GetMonsterStats(participant).MaxHp)
+                Assert.That(world.TrySetMonsterSleeping(participant, true), Is.True, world.LastError);
             Assert.That(AdvanceAutomaticRestBy(TimeSpan.FromMinutes(20)), Is.True);
-            Assert.That(AppRoot.Instance.World.TrySetMonsterSleeping(participant, false), Is.True, AppRoot.Instance.World.LastError);
+            Assert.That(world.IsMonsterSleeping(participant), Is.False);
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterHp(participant),
                 Is.EqualTo(AppRoot.Instance.World.Progress.GetMonsterStats(participant).MaxHp));
-            Object.FindAnyObjectByType<HomeScreen>().RefreshParty();
-            yield return OpenWildBattle(MapElement.Grass);
-            BattleState replay = CurrentBattleScreen().State;
-            Assert.That(replay.PlayerLevel, Is.EqualTo(newLevel));
-            Assert.That(replay.PlayerMaxHp, Is.GreaterThan(firstBattle.PlayerMaxHp));
-            int repeatReward=MonsterGrowth.RewardExperience(replay.EnemyLevel,false,false,replay.PlayerLevel);
+            int coinsBeforeNextBattle = world.Progress.Coins;
+            yield return LoadScene(MapPath);
+            var nextNode = encounter.Map.Nodes.Single(node => node.Id == "roaming-wild-2");
+            yield return OpenFixtureBattle(encounter.Map, nextNode);
+            BattleState nextBattle = CurrentBattleScreen().State;
+            Assert.That(nextBattle.PlayerLevel, Is.EqualTo(newLevel));
+            Assert.That(nextBattle.PlayerHp, Is.EqualTo(nextBattle.PlayerMaxHp));
+            Assert.That(nextBattle.PlayerMaxHp, Is.GreaterThan(firstBattle.PlayerMaxHp));
+            int nextReward = MonsterGrowth.RewardExperience(nextBattle.EnemyLevel, false, false, nextBattle.PlayerLevel);
             yield return WinCurrentBattle();
             saved = new WorldSession(WorldPath).Progress;
-            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst+repeatReward));
-            Assert.That(saved.Coins, Is.EqualTo(coinsBefore + encounter.Node.RewardCoins + GameBalance.Current.RepeatCoins(false,false)),
-                "Replays grant configured repeat coins/participant EXP while authored location rewards remain once-only.");
+            Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst + nextReward));
+            Assert.That(saved.Coins, Is.EqualTo(coinsBeforeNextBattle + nextNode.RewardCoins));
         }
 
         [UnityTest]

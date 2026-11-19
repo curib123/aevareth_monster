@@ -68,10 +68,10 @@ namespace Aevareth.Tests.EditMode
             Assert.That(sleep.TryTakeRecoveryEvent(out _, out _), Is.False, "An event is consumed once.");
             sleep.Observe("a", true, 30, 100, SleepPresentation.PulseGapSeconds + 8f, false, true);
             Assert.That(sleep.TryTakeRecoveryEvent(out _, out _), Is.False, "A refresh without an HP change never adds feedback.");
-            sleep.Observe("a", true, 100, 100, SleepPresentation.PulseGapSeconds + 9f, false, true);
+            sleep.Observe("a", false, 100, 100, SleepPresentation.PulseGapSeconds + 9f, false, true);
             Assert.That(sleep.TryTakeRecoveryEvent(out gained, out recovered), Is.True);
             Assert.That(gained, Is.EqualTo(70)); Assert.That(recovered, Is.True, "Full recovery is announced once, while still asleep.");
-            sleep.Observe("a", true, 100, 100, SleepPresentation.PulseGapSeconds + 30f, false, true);
+            sleep.Observe("a", false, 100, 100, SleepPresentation.PulseGapSeconds + 30f, false, true);
             Assert.That(sleep.TryTakeRecoveryEvent(out _, out _), Is.False);
         }
 

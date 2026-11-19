@@ -934,7 +934,7 @@ namespace Aevareth.UI
                 string description = _battle.Captured
                     ? $"{_encounter.Enemy.DisplayName} joined your collection."
                     : _battle.Victory ? "The path ahead is now open." :
-                    _battle.PlayerHp <= 0 ? "Your companion is fainted. Use Rest at Home to restore HP and move uses for free." :
+                    _battle.PlayerHp <= 0 ? "Your companion fainted and will sleep until it recovers to full HP." :
                     NeedsFarmRecovery() ? "Your moves are exhausted. Rest at Home for free, or equip learned moves in Skills." :
                     "Your companion is safe. The encounter is waiting on the map.";
                 if (_saveFailed) description = "The battle result is ready, but progress could not be saved. Return to Map will try saving again.";

@@ -17,7 +17,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _removeButton, _partyButton;
         [SerializeField] private Text _partyButtonLabel;
         private UnityAction _clicked, _removeClicked, _partyClicked;
-        private bool _owned;
+        private bool _owned, _offersWake;
         public Button Button=>_button;
         public Image Art=>_art;
         public Button RemoveButton=>_removeButton;
@@ -50,15 +50,20 @@ namespace Aevareth.UI
             _partyState.gameObject.SetActive(visible);
             if(visible)_partyState.text=(equipped?"EQUIPPED":"RESERVE")+(sleeping?" · SLEEPING":"");
         }
-        public void SetPartyActions(MonsterCodexEntry entry, bool visible, bool equipped, bool sleeping,
-            Action<MonsterCodexEntry,Button> remove, Action<MonsterCodexEntry,Button> toggle)
+        public void SetPartyRecovery(bool equipped, bool sleeping, bool recoveringFromFaint)
+        {
+            _offersWake=sleeping;
+            if(_partyButtonLabel!=null)_partyButtonLabel.text=recoveringFromFaint?"Recovering":sleeping?"Wake":equipped?"Unequip":"Equip";
+            if(_partyButton!=null)_partyButton.interactable=!recoveringFromFaint;
+        }
+        public void SetPartyActions(MonsterCodexEntry entry, bool visible,
+            Action<MonsterCodexEntry,Button> remove, Action<MonsterCodexEntry,Button,bool> toggle)
         {
             ClearPartyActions();
             if(_actions!=null)_actions.gameObject.SetActive(visible);
             if(!visible)return;
-            if(_partyButtonLabel!=null)_partyButtonLabel.text=sleeping?"Wake":equipped?"Unequip":"Equip";
             if(_removeButton!=null&&remove!=null){_removeClicked=()=>remove(entry,_removeButton);_removeButton.onClick.AddListener(_removeClicked);}
-            if(_partyButton!=null&&toggle!=null){_partyClicked=()=>toggle(entry,_partyButton);_partyButton.onClick.AddListener(_partyClicked);}
+            if(_partyButton!=null&&toggle!=null){_partyClicked=()=>toggle(entry,_partyButton,_offersWake);_partyButton.onClick.AddListener(_partyClicked);}
         }
         private void ClearPartyActions()
         {

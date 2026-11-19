@@ -3,7 +3,7 @@
 While a monster sleeps, the Home hero and each equipped monster's rest card show its sprite as a dark silhouette. The
 original colours return from the bottom of the visible body to the top in step with current HP / maximum HP. This is
 presentation only. `WorldSession` still owns HP, the sleeping flag, recovery rates, timestamps and battle availability,
-and no save data changed.
+and the persisted fainting lock. The existing save version accepts the optional lock field on each recovery record.
 
 ## What the player sees
 
@@ -20,14 +20,24 @@ and no save data changed.
   floating "+N HP" shows the actual HP gained. The existing `sfx_sleep_pulse` cue plays. Recovery ticks inside the
   existing 6 s pulse gap are collected and announced together. A refresh without an HP change never repeats the feedback.
 - **Full recovery.** A stronger burst, a halo, and an upright "Fully recovered!" with the final "+N HP" beneath it,
-  shown once, together with the existing `sfx_sleep_recovered` cue. A fully recovered monster keeps sleeping (and keeps
-  its Zzz) until it is woken; the sleep rules are unchanged.
+  shown once, together with the existing `sfx_sleep_recovered` cue. Full HP wakes the monster and starts the existing
+  wake animation. The confirmation remains visible as the portrait returns to its awake state.
 - **Falling asleep and waking.** The silhouette fades in and out with the existing 0.55 s sleep blend, which already
   cross-fades the front and back artwork at its midpoint. Waking always restores the original sprite and material,
   whatever the HP.
 - **Reduced Motion.** The reveal follows HP immediately, the Z glyphs are still, and there are no motes or bursts.
   The silhouette, boundary, "+HP" and confirmation remain. **Reduced Flash** halves the boundary pulse and softens the
   burst and halo.
+
+## Recovery rules
+
+- A monster that reaches 0 HP enters automatic sleep when the battle settles. It stays unavailable for new battles
+  and manual waking until it reaches full HP. During a suspended battle, the checkpoint retains the party and its HP,
+  and those participants recover after the battle settles.
+- An injured monster above 0 HP can sleep voluntarily and wake early. Any sleeping monster wakes at full HP, including
+  after elapsed offline time or an instant full heal.
+- Older saves at 0 HP enter automatic recovery. Older records with positive HP retain their recorded voluntary sleep
+  or awake state because the older format did not record the cause of sleep. Full-HP sleep records clear at settlement.
 
 ## How it is built
 
@@ -58,8 +68,8 @@ material.
   glow sprite); and camera renders of five families and stages at 0%, 50% and 100%. The camera renders need a graphics
   batch Editor (no `-nographics`); set `AEVARETH_SLEEP_REVEAL_DIR` to keep the frames.
 - `AdventureFlowTests.SleepingHeroAndCardRevealRealHpAndAnnounceEachGainOnce` (PlayMode): partial-HP reveal on the
-  hero and rest card, Zzz and motes, a real gain with its exact "+N HP", no repeat, full recovery while asleep,
-  Reduced Motion, and wake. Set `AEVARETH_REST_CAPTURE_DIR` to render in-game Home frames.
+  hero and rest card, Zzz and motes, the exact "+N HP", and one full recovery confirmation during automatic waking
+  with Reduced Motion. Set `AEVARETH_REST_CAPTURE_DIR` to render in-game Home frames.
 
 ## Limits
 
