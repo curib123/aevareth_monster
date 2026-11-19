@@ -113,11 +113,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.GetMonsterHp(early), Is.EqualTo(world.Progress.GetMonsterStats(early).MaxHp));
             Assert.That(world.Progress.HasSeenMonster(early.Id), Is.True);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
-            Assert.That(quote.Odds.Single(row => row.WeightPercent == 20).Label, Does.Contain("80 Coins"));
+            Assert.That(quote.Odds.Single(row => row.WeightPercent == 20).Label, Does.Contain("160 Coins"));
             Assert.That(world.TryDraw(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster, "monster-two", out var second),
                 Is.True, world.LastError);
             Assert.That(second.MonsterId, Is.Empty);
-            Assert.That(second.Coins, Is.EqualTo(80));
+            Assert.That(second.Coins, Is.EqualTo(160));
             Assert.That(world.Progress.CapturedMonsterIds, Is.EqualTo(new[] { early.Id }));
         }
 

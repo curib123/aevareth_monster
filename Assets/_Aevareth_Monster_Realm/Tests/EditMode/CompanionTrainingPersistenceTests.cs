@@ -142,7 +142,8 @@ namespace Aevareth.Tests.EditMode
         {
             var progression = SkillLearning.Progression(_monster);
             var move = progression[4];
-            File.WriteAllText(_path, "{\"version\":8,\"coins\":30,\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
+            int tomePrice = CommerceCatalog.Load().FindItem(ItemIds.LearnSkillItem).Price;
+            File.WriteAllText(_path, "{\"version\":8,\"coins\":" + tomePrice + ",\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(SkillLearning.UnlockLevel(_monster, move)) + "}]," +
                 "\"learnedSkills\":[{\"monsterId\":\"future-monster\",\"skillIds\":[\"" + progression[0].Id + "\"]},{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\"]}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\",\"" + progression[0].Id + "\",\"" + progression[1].Id + "\",\"" + progression[2].Id + "\"]}]}" );

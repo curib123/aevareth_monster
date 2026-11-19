@@ -10,13 +10,13 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
-        [TestCase(ItemIds.GrowthBerry, 24, 25)]
-        [TestCase(ItemIds.SpiritFruit, 60, 50)]
-        [TestCase(ItemIds.ElderNectar, 125, 100)]
-        [TestCase(ItemIds.AstralFeast, 300, 200)]
-        [TestCase(ItemIds.TrainingResetSeed, 65, 1)]
-        [TestCase(ItemIds.LearnSkillItem, 30, 1)]
-        [TestCase(WayfarerDrawCatalog.DrawTicketId, 85, 1)]
+        [TestCase(ItemIds.GrowthBerry, 60, 25)]
+        [TestCase(ItemIds.SpiritFruit, 130, 50)]
+        [TestCase(ItemIds.ElderNectar, 280, 100)]
+        [TestCase(ItemIds.AstralFeast, 600, 200)]
+        [TestCase(ItemIds.TrainingResetSeed, 100, 1)]
+        [TestCase(ItemIds.LearnSkillItem, 150, 1)]
+        [TestCase(WayfarerDrawCatalog.DrawTicketId, 180, 1)]
         public void ShopUsesAuthoredPricesEffectsAndTransparentSpriteImports(string id, int coins, int strength)
         {
             var item = CommerceCatalog.Load().FindItem(id);

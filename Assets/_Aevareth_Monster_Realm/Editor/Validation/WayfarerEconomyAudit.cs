@@ -12,8 +12,8 @@ namespace Aevareth.Editor
     {
         private static readonly (string Id, int Price)[] CoinTargets =
         {
-            (ItemIds.GrowthBerry, 24), (ItemIds.SpiritFruit, 60), (ItemIds.ElderNectar, 125), (ItemIds.AstralFeast, 300),
-            (WayfarerDrawCatalog.DrawTicketId, 85), (ItemIds.TrainingResetSeed, 65), (ItemIds.LearnSkillItem, 30)
+            (ItemIds.GrowthBerry, 60), (ItemIds.SpiritFruit, 130), (ItemIds.ElderNectar, 280), (ItemIds.AstralFeast, 600),
+            (WayfarerDrawCatalog.DrawTicketId, 180), (ItemIds.TrainingResetSeed, 100), (ItemIds.LearnSkillItem, 150)
         };
 
         [Serializable]

@@ -291,7 +291,7 @@ MonoBehaviour:
   - Id: learn-skill-item
     DisplayName: Skill Memory Tome
     Description: Learn or equip one unlocked skill from a companion's Skills tab.
-    Price: 30
+    Price: 150
     PriceCurrency: 0
     Effect: 8
     Percent: 1
@@ -302,7 +302,7 @@ MonoBehaviour:
   - Id: growth-berry
     DisplayName: Growth Berry
     Description: Grants 25% of this companion's current level EXP span.
-    Price: 24
+    Price: 60
     PriceCurrency: 0
     Effect: 9
     Percent: 25
@@ -313,7 +313,7 @@ MonoBehaviour:
   - Id: spirit-fruit
     DisplayName: Spirit Fruit
     Description: Grants 50% of this companion's current level EXP span.
-    Price: 60
+    Price: 130
     PriceCurrency: 0
     Effect: 9
     Percent: 50
@@ -324,7 +324,7 @@ MonoBehaviour:
   - Id: elder-nectar
     DisplayName: Elder Nectar
     Description: Grants 100% of this companion's current level EXP span.
-    Price: 125
+    Price: 280
     PriceCurrency: 0
     Effect: 9
     Percent: 100
@@ -335,7 +335,7 @@ MonoBehaviour:
   - Id: astral-feast
     DisplayName: Astral Feast
     Description: Grants 200% of this companion's current level EXP span.
-    Price: 300
+    Price: 600
     PriceCurrency: 0
     Effect: 9
     Percent: 200
@@ -347,7 +347,7 @@ MonoBehaviour:
     DisplayName: Draw Ticket
     Description: Redeem at the Wayfarer Draw Hub for one Item, Monster, or Mixed
       Draw.
-    Price: 85
+    Price: 180
     PriceCurrency: 0
     Effect: 11
     Percent: 1
@@ -358,7 +358,7 @@ MonoBehaviour:
   - Id: training-reset-seed
     DisplayName: Training Reset Seed
     Description: Refund a companion's spent stat points so you can redistribute them.
-    Price: 65
+    Price: 100
     PriceCurrency: 0
     Effect: 10
     Percent: 1

@@ -157,18 +157,18 @@ namespace Aevareth.Adventure
                     Entry("Growth Berry ×2", 50, item, 2, GrowthBerry), Entry("Spirit Fruit", 25, item, 1, SpiritFruit),
                     Entry("Draw Ticket", 15, tickets, 1), Entry("Elder Nectar", 8, item, 1, ElderNectar),
                     Entry("Astral Feast", 2, item, 1, AstralFeast)),
-                Pool(DrawMode.Monster, 12, 1, "One eligible companion or at least 45 Coins.",
-                    Entry(common, 80, DrawRewardKind.Common, 45), Entry(rare, 20, DrawRewardKind.Rare, 80)),
+                Pool(DrawMode.Monster, 12, 1, "One eligible companion or at least 90 Coins.",
+                    Entry(common, 80, DrawRewardKind.Common, 90), Entry(rare, 20, DrawRewardKind.Rare, 160)),
                 Pool(DrawMode.Mixed, 10, 1, "A growth item, an eligible companion, or Coins in its place.",
                     Entry("Growth Berry ×2", 42, item, 2, GrowthBerry), Entry("Spirit Fruit", 24, item, 1, SpiritFruit),
                     Entry("Elder Nectar", 12, item, 1, ElderNectar), Entry("Astral Feast", 3, item, 1, AstralFeast),
-                    Entry(common, 15, DrawRewardKind.Common, 45), Entry(rare, 4, DrawRewardKind.Rare, 80)),
+                    Entry(common, 15, DrawRewardKind.Common, 90), Entry(rare, 4, DrawRewardKind.Rare, 160)),
                 Pool(DrawMode.DailySpin, 0, 0, "A growth item, a Draw Ticket, or Coins.",
                     Entry("12 Coins", 55, DrawRewardKind.Coins, 12), Entry("Growth Berry", 30, item, 1, GrowthBerry),
                     Entry("Spirit Fruit", 12, item, 1, SpiritFruit), Entry("Draw Ticket", 3, tickets, 1)),
                 Pool(DrawMode.WeeklySpecial, 0, 0, "An item, Draw Tickets, an eligible Rare companion, or Coins in its place.",
                     Entry("Elder Nectar", 35, item, 1, ElderNectar), Entry("Astral Feast", 25, item, 1, AstralFeast),
-                    Entry("Draw Ticket ×2", 20, tickets, 2), Entry(rare, 15, DrawRewardKind.Rare, 80),
+                    Entry("Draw Ticket ×2", 20, tickets, 2), Entry(rare, 15, DrawRewardKind.Rare, 160),
                     Entry("Skill Memory Tome ×2", 5, item, 2, SkillMemoryTome))
             };
             return catalog;

@@ -46,18 +46,18 @@ MonoBehaviour:
   - Mode: 1
     CrystalCost: 12
     TicketCost: 1
-    MinimumReward: One eligible companion or at least 45 Coins.
+    MinimumReward: One eligible companion or at least 90 Coins.
     Entries:
     - Label: Common companion
       Weight: 80
       Kind: 4
       ItemId: 
-      Amount: 45
+      Amount: 90
     - Label: Rare companion
       Weight: 20
       Kind: 5
       ItemId: 
-      Amount: 80
+      Amount: 160
   - Mode: 2
     CrystalCost: 10
     TicketCost: 1
@@ -87,12 +87,12 @@ MonoBehaviour:
       Weight: 15
       Kind: 4
       ItemId: 
-      Amount: 45
+      Amount: 90
     - Label: Rare companion
       Weight: 4
       Kind: 5
       ItemId: 
-      Amount: 80
+      Amount: 160
   - Mode: 3
     CrystalCost: 0
     TicketCost: 0
@@ -143,7 +143,7 @@ MonoBehaviour:
       Weight: 15
       Kind: 5
       ItemId: 
-      Amount: 80
+      Amount: 160
     - Label: "Skill Memory Tome \xD72"
       Weight: 5
       Kind: 0
