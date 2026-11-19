@@ -371,7 +371,7 @@ namespace Aevareth.Tests.EditMode
             var updated=(WorldProgress)copy.Invoke(session.Progress,null);
             int level=evolves?GameBalance.Current.EvolutionTwo:2;
             typeof(WorldProgress).GetMethod("AddMonsterExperience",BindingFlags.Instance|BindingFlags.NonPublic)
-                .Invoke(updated,new object[]{"m0",MonsterGrowth.ExperienceForLevel(level)});
+                .Invoke(updated,new object[]{_catalog[0],MonsterGrowth.ExperienceForLevel(level),true});
             Assert.That(updated.GetMonsterLevel("m0"),Is.GreaterThan(1));
             if(evolves)Assert.That(_catalog[0].GetEvolutionStage(level),Is.GreaterThan(1));
             typeof(WorldSession).GetMethod("PersistBattleParty",BindingFlags.Instance|BindingFlags.NonPublic)

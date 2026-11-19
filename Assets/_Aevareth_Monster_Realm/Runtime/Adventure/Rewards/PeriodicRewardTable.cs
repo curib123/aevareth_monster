@@ -57,10 +57,11 @@ namespace Aevareth.Adventure
             var table = CreateInstance<PeriodicRewardTable>();
             table._daily = new[]
             {
-                new PeriodicReward { Coins = 20 },
+                // Day 1 and day 4 also carry the Wayfarer Berry and Draw Ticket authored into the saved table.
+                new PeriodicReward { Coins = 20, ItemId = ItemIds.GrowthBerry, ItemCount = 1 },
                 new PeriodicReward { ItemId = ItemIds.VitalDraught, ItemCount = 1 },
                 new PeriodicReward { ItemId = ItemIds.Prism(MapElement.Grass), ItemCount = 1 },
-                new PeriodicReward { Coins = 30 },
+                new PeriodicReward { Coins = 30, ItemId = WayfarerDrawCatalog.DrawTicketId, ItemCount = 1 },
                 new PeriodicReward { ItemId = ItemIds.SkillRenewalTonic, ItemCount = 1 },
                 new PeriodicReward { ItemId = ItemIds.GreaterVitalDraught, ItemCount = 1 },
                 new PeriodicReward { Coins = 20, ItemId = ItemIds.RevivalDraught, ItemCount = 1 }

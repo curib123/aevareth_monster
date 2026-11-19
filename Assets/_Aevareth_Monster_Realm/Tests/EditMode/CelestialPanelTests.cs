@@ -78,13 +78,13 @@ namespace Aevareth.Tests.EditMode
         {
             Component card = SkillCard();
             BattleSkill skill = BattleSkills.ForElement(MapElement.Grass)[0];
-            Invoke(card, "Show", skill, _first, 999, "Equipped", false, false, false);
+            Invoke(card, "Show", skill, _first, 999, "Equipped", false, false, false, false);
             Assert.That(Property<BattleSkill>(card, "Skill"), Is.SameAs(skill));
             Assert.That(Property<Image>(card, "Icon").sprite, Is.SameAs(SkillArtworkView.Resolve(skill)));
             Assert.That(Texts(card), Does.Contain(skill.DisplayName));
             Assert.That(Texts(card), Does.Contain("25 / 25"));
             Assert.That(Texts(card), Does.Contain("Equipped"));
-            Invoke(card, "Show", skill, _first, -2, "Unlearned", true, true, false);
+            Invoke(card, "Show", skill, _first, -2, "Unlearned", true, true, false, false);
             Assert.That(Texts(card), Does.Contain("Unlearned"));
             Assert.That(Texts(card), Does.Not.Contain("-2"));
             Assert.That(skill.MaxUses, Is.EqualTo(25));
@@ -127,7 +127,7 @@ namespace Aevareth.Tests.EditMode
         {
             Component card = SkillCard();
             BattleSkill skill = BattleSkills.ForElement(MapElement.Grass)[0];
-            Invoke(card, "Show", skill, _first, -1, "UNLEARNED · level 80 / offence 44 / defence 32 / form 5 when available", true, false, false);
+            Invoke(card, "Show", skill, _first, -1, "UNLEARNED · level 80 / offence 44 / defence 32 / form 5 when available", true, false, false, false);
             ((RectTransform)card.transform).sizeDelta = new Vector2(960, 168);
             Text state = card.GetComponentsInChildren<Text>().Single(t => t.text.StartsWith("UNLEARNED"));
             Assert.That(state.text, Does.StartWith("UNLEARNED\n"));

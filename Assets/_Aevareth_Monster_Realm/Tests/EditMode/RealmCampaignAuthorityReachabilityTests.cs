@@ -76,6 +76,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(supplies[regionalPrism.Id], Is.EqualTo(regionalSupply), world.Id + " native capture supply");
                 int expectedValue = regionalSupply * regionalPrism.Price + commerce.FindItem(ItemIds.VitalDraught).Price +
                     commerce.FindItem(ItemIds.EmpowerElixir).Price + commerce.FindItem(ItemIds.WeakeningFlask).Price;
+                // Chapter 2 also pays one growth food that rises in tier across the worlds, plus a Draw Ticket in alternating worlds.
+                string food = world.Index < 3 ? ItemIds.GrowthBerry : world.Index < 6 ? ItemIds.SpiritFruit :
+                    world.Index < 9 ? ItemIds.ElderNectar : ItemIds.AstralFeast;
+                expectedValue += commerce.FindItem(food).Price +
+                    (world.Index % 2 == 0 ? commerce.FindItem(WayfarerDrawCatalog.DrawTicketId).Price : 0);
                 Assert.That(retailCoins, Is.EqualTo(expectedValue), world.Id + " full supply basket");
                 int remaining = Math.Max(0, MonsterGrowth.ExperienceToNextLevel(endXp) - MonsterGrowth.ExperienceIntoLevel(endXp));
                 int events = journey.Stops.Count(s => s.Map == world.Id && s.Event);

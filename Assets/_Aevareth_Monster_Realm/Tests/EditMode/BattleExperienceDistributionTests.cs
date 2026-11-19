@@ -71,7 +71,7 @@ namespace Aevareth.Tests.EditMode
             var battle=Party();battle.Attack(false);Assert.That(battle.TrySwitchPlayer(1),Is.True);battle.Attack(false);
             var progress=new WorldProgress();
             typeof(WorldProgress).GetMethod("AddMonsterExperience",BindingFlags.Instance|BindingFlags.NonPublic)
-                .Invoke(progress,new object[]{_lead.Id,MonsterGrowth.MaxExperience});
+                .Invoke(progress,new object[]{_lead,MonsterGrowth.MaxExperience,true});
             var awards=BattleExperienceDistribution.Calculate(100,battle,progress);
             Assert.That(awards,Is.EqualTo(new[]{0,100}));
         }
@@ -81,12 +81,12 @@ namespace Aevareth.Tests.EditMode
             var battle=Party();battle.Attack(false);Assert.That(battle.TrySwitchPlayer(1),Is.True);battle.Attack(false);
             var progress=new WorldProgress();
             var add=typeof(WorldProgress).GetMethod("AddMonsterExperience",BindingFlags.Instance|BindingFlags.NonPublic);
-            add.Invoke(progress,new object[]{_lead.Id,MonsterGrowth.MaxExperience-5});
+            add.Invoke(progress,new object[]{_lead,MonsterGrowth.MaxExperience-5,true});
             var awards=BattleExperienceDistribution.Calculate(100,battle,progress);
             Assert.That(awards.Sum(),Is.EqualTo(100));
             Assert.That(awards[0],Is.LessThanOrEqualTo(5));
             Assert.That(awards[1],Is.GreaterThanOrEqualTo(95));
-            add.Invoke(progress,new object[]{_lead.Id,awards[0]});
+            add.Invoke(progress,new object[]{_lead,awards[0],true});
             Assert.That(progress.GetMonsterExperience(_lead.Id),Is.LessThanOrEqualTo(MonsterGrowth.MaxExperience));
             Assert.That(progress.GetMonsterLevel(_lead.Id),Is.LessThanOrEqualTo(MonsterGrowth.MaxLevel));
         }
