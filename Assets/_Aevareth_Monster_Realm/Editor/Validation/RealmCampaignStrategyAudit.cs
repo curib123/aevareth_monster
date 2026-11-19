@@ -175,6 +175,9 @@ namespace Aevareth.Editor
                 _crystalsAtEntry = _session.Progress.Crystals;
                 _battles.Clear();
                 _worlds.Add(_result);
+                var arrival = _session.GetCurrentNode(map);
+                if (arrival?.Trigger == NodeTrigger.None && !_session.Progress.HasCompleted(map.Id, arrival.Id))
+                    Require(_session.CompleteNode(map, arrival));
             }
 
             private void FinishWorld()
