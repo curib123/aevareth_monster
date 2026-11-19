@@ -6,6 +6,7 @@ using UnityEngine;
 namespace Aevareth.UI
 {
     /// <summary>Shows authored course characters and encounter art for the current saved story state.</summary>
+    [DefaultExecutionOrder(80)]
     public sealed class PlatformerStoryPresentation : MonoBehaviour
     {
         [Serializable]
@@ -31,35 +32,111 @@ namespace Aevareth.UI
         private float _lastPlayerX, _reviewAt;
         private readonly Dictionary<GameObject, (SpriteRenderer[] Sprites, Renderer[] Labels)> _renderers =
             new Dictionary<GameObject, (SpriteRenderer[], Renderer[])>();
-        private readonly Dictionary<string, int> _nearest = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> _nearest = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<Transform, ResidentVisual> _residentVisuals = new Dictionary<Transform, ResidentVisual>();
+        private readonly Dictionary<string, ResidentVisual> _visibleResidents =
+            new Dictionary<string, ResidentVisual>(StringComparer.OrdinalIgnoreCase);
+        private Camera _residentCamera;
         private string _objective;
+
+        private sealed class ResidentVisual
+        {
+            public readonly string Identity;
+            public readonly List<SpriteRenderer> Parts = new List<SpriteRenderer>();
+            public SpriteRenderer Body;
+
+            public ResidentVisual(string identity) => Identity = identity;
+        }
+
+        private static readonly Dictionary<string, string> ResidentAliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Lira, Grove Keeper"] = "lira",
+            ["Lira and the Ten Keepers"] = "lira",
+            ["A Lantern Road Tender"] = "shelter-tender",
+            ["The Practical Keeper"] = "practical-keeper",
+            ["The Neighbor's Witness"] = "neighbor-witness",
+            ["The Shrine Sentinel"] = "sentinel"
+        };
 
         /// <summary>The course's player, used to pick the nearest copy of a character and to let a player through a story barrier.</summary>
         internal Transform Player => _player;
 
-        internal bool IsResidentVisible(string identity) =>
-            !string.IsNullOrEmpty(identity) && _nearest.TryGetValue(identity, out int index) &&
-            _actors[index].Visual != null && _actors[index].Visual.activeInHierarchy;
-
-        internal bool IsResidentOnScreen(string identity, Camera camera)
+        internal static string CanonicalResidentIdentity(string identity)
         {
-            if (!IsResidentVisible(identity) || camera == null) return false;
-            var parts = Artwork(_actors[_nearest[identity]].Visual);
-            foreach (var body in parts.Sprites)
+            if (string.IsNullOrWhiteSpace(identity)) return string.Empty;
+            identity = identity.Trim();
+            return ResidentAliases.TryGetValue(identity, out string canonical) ? canonical : identity;
+        }
+
+        internal void RegisterResidentVisual(string identity, Transform body, SpriteRenderer artwork)
+        {
+            identity = CanonicalResidentIdentity(identity);
+            if (identity.Length == 0 || body == null || artwork == null) return;
+            if (!_residentVisuals.TryGetValue(body, out var visual))
             {
-                if (!body.enabled || !body.gameObject.activeInHierarchy || body.sprite == null || body.color.a <= .01f) continue;
-                Bounds bounds = body.bounds;
-                var lower = camera.WorldToViewportPoint(bounds.min);
-                var upper = camera.WorldToViewportPoint(bounds.max);
-                if (upper.z > 0f && lower.x < 1f && upper.x > 0f && lower.y < 1f && upper.y > 0f) return true;
+                visual = new ResidentVisual(identity);
+                _residentVisuals.Add(body, visual);
             }
+            if (visual.Body == null || artwork.transform == body) visual.Body = artwork;
+            if (!visual.Parts.Contains(artwork)) visual.Parts.Add(artwork);
+        }
+
+        private void RefreshResidentVisibility()
+        {
+            if (_residentCamera == null || _residentVisuals.Count == 0) return;
+            _visibleResidents.Clear();
+            foreach (var visual in _residentVisuals.Values)
+            {
+                if (!IsArtworkOnScreen(visual.Body)) continue;
+                if (!_visibleResidents.TryGetValue(visual.Identity, out var current) || PreferResident(visual.Body, current.Body))
+                    _visibleResidents[visual.Identity] = visual;
+            }
+            if (_visibleResidents.Count > 0)
+                foreach (var actor in _nearest)
+                    if (_visibleResidents.ContainsKey(actor.Key) && IsCastOnScreen(_actors[actor.Value].Visual))
+                        _visibleResidents.Remove(actor.Key);
+
+            foreach (var visual in _residentVisuals.Values)
+            {
+                bool show = _visibleResidents.TryGetValue(visual.Identity, out var visible) && visible == visual;
+                foreach (var part in visual.Parts)
+                    if (part != null && part.forceRenderingOff == show) part.forceRenderingOff = !show;
+            }
+        }
+
+        private bool PreferResident(SpriteRenderer candidate, SpriteRenderer current)
+        {
+            // During a stage change both bodies can be active. Keep the one that is further through its fade-in.
+            if (!Mathf.Approximately(candidate.color.a, current.color.a)) return candidate.color.a > current.color.a;
+            return _player != null && Mathf.Abs(candidate.transform.position.x - _player.position.x) <
+                Mathf.Abs(current.transform.position.x - _player.position.x);
+        }
+
+        private bool IsCastOnScreen(GameObject visual)
+        {
+            if (visual == null || !visual.activeInHierarchy) return false;
+            var parts = Artwork(visual);
+            foreach (var body in parts.Sprites)
+                if (!body.forceRenderingOff && IsArtworkOnScreen(body)) return true;
             return false;
+        }
+
+        private bool IsArtworkOnScreen(SpriteRenderer artwork)
+        {
+            if (artwork == null || !artwork.enabled || !artwork.gameObject.activeInHierarchy ||
+                artwork.sprite == null || artwork.color.a <= .01f ||
+                (_residentCamera.cullingMask & (1 << artwork.gameObject.layer)) == 0) return false;
+            Bounds bounds = artwork.bounds;
+            Vector3 lower = _residentCamera.WorldToViewportPoint(bounds.min);
+            Vector3 upper = _residentCamera.WorldToViewportPoint(bounds.max);
+            return upper.z > 0f && lower.x < 1f && upper.x > 0f && lower.y < 1f && upper.y > 0f;
         }
 
         public void BindOwner(WorldMapScreen owner)
         {
             _owner = owner;
             _progress = null;
+            _residentCamera = GetComponent<PlatformerAdventureView>()?.CourseCamera;
             GetComponentInChildren<PlatformerAmbientFlights>(true)?.Bind(owner);
             foreach (var patrol in GetComponentsInChildren<PlatformerResidentPatrol>(true)) patrol.Bind(owner);
         }
@@ -81,7 +158,7 @@ namespace Aevareth.UI
                 var parts = Artwork(actor.Visual);
                 foreach (var renderer in parts.Sprites)
                 {
-                    if (renderer.sprite == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
+                    if (renderer.sprite == null || !renderer.enabled || renderer.forceRenderingOff || !renderer.gameObject.activeInHierarchy) continue;
                     if (!any) { bounds = renderer.bounds; any = true; } else bounds.Encapsulate(renderer.bounds);
                 }
                 if (!any) continue;
@@ -113,7 +190,19 @@ namespace Aevareth.UI
             Refresh();
         }
 
-        private void LateUpdate() => Refresh();
+        private void LateUpdate()
+        {
+            // Resolve residents after the camera and landmark motion have moved for this frame.
+            Refresh();
+            RefreshResidentVisibility();
+        }
+
+        private void OnDisable()
+        {
+            foreach (var visual in _residentVisuals.Values)
+                foreach (var part in visual.Parts)
+                    if (part != null) part.forceRenderingOff = false;
+        }
 
         private void Refresh()
         {
@@ -155,25 +244,27 @@ namespace Aevareth.UI
             }
 
             _nearest.Clear();
-            if (_player != null)
-                for (int i = 0; i < _actors.Length; i++)
-                {
-                    var actor = _actors[i];
-                    if (!_available[i] || actor.Visual == null || string.IsNullOrEmpty(actor.Identity)) continue;
-                    if (!_nearest.TryGetValue(actor.Identity, out int previous)) { _nearest.Add(actor.Identity, i); continue; }
-                    var other = _actors[previous];
-                    bool isTarget = !string.IsNullOrEmpty(_objective) && (actor.LocationId == _objective || actor.AlternativeLocationId == _objective);
-                    bool otherTarget = !string.IsNullOrEmpty(_objective) && (other.LocationId == _objective || other.AlternativeLocationId == _objective);
-                    float distance = Mathf.Abs(actor.Visual.transform.position.x - _player.position.x);
-                    if (isTarget != otherTarget ? isTarget : distance < Mathf.Abs(other.Visual.transform.position.x - _player.position.x))
-                        _nearest[actor.Identity] = i;
-                }
+            for (int i = 0; i < _actors.Length; i++)
+            {
+                var actor = _actors[i];
+                if (!_available[i] || actor.Visual == null) continue;
+                string identity = CanonicalResidentIdentity(actor.Identity);
+                if (identity.Length == 0) continue;
+                if (!_nearest.TryGetValue(identity, out int previous)) { _nearest.Add(identity, i); continue; }
+                var other = _actors[previous];
+                bool isTarget = !string.IsNullOrEmpty(_objective) && (actor.LocationId == _objective || actor.AlternativeLocationId == _objective);
+                bool otherTarget = !string.IsNullOrEmpty(_objective) && (other.LocationId == _objective || other.AlternativeLocationId == _objective);
+                bool isCloser = _player != null && Mathf.Abs(actor.Visual.transform.position.x - x) <
+                    Mathf.Abs(other.Visual.transform.position.x - x);
+                if (isTarget != otherTarget ? isTarget : isCloser) _nearest[identity] = i;
+            }
             for (int i = 0; i < _actors.Length; i++)
             {
                 var actor = _actors[i];
                 if (actor.Visual == null) continue;
                 bool show = _available[i];
-                if (show && _player != null && !string.IsNullOrEmpty(actor.Identity)) show = _nearest[actor.Identity] == i;
+                string identity = CanonicalResidentIdentity(actor.Identity);
+                if (show && identity.Length > 0) show = _nearest[identity] == i;
                 if (actor.Visual.activeSelf != show) actor.Visual.SetActive(show);
                 bool enableTrigger = _needsTrigger[i] && (!_available[i] || show);
                 if (actor.Trigger != null && actor.Trigger.enabled != enableTrigger) actor.Trigger.enabled = enableTrigger;

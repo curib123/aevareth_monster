@@ -14,7 +14,7 @@ namespace Aevareth.UI
         {
             public Transform Part;
             public SpriteRenderer Artwork;
-            [Tooltip("When this returning resident is already on screen at an actionable role, keep only that body.")] public string Resident;
+            [Tooltip("The resident this artwork belongs to, so the course can show one copy of that resident.")] public string Resident;
             public Action Movement;
             public Vector2 Distance;
             public float Degrees;
@@ -31,10 +31,10 @@ namespace Aevareth.UI
         [SerializeField] private Sprite[] _wingFrames = Array.Empty<Sprite>();
         private Camera _camera;
         private float _elapsed;
-        private PlatformerStoryPresentation _cast;
+
         private void Awake()
         {
-            _cast = GetComponentInParent<PlatformerStoryPresentation>();
+            var presentation = GetComponentInParent<PlatformerStoryPresentation>();
             _camera = _course != null ? _course.CourseCamera : null;
             foreach (var track in _tracks)
             {
@@ -42,6 +42,17 @@ namespace Aevareth.UI
                 track.Origin = track.Part.localPosition;
                 track.Rotation = track.Part.localRotation;
                 track.FacesLeft = track.Artwork != null && track.Artwork.flipX;
+
+                if (presentation == null || track.Artwork == null || string.IsNullOrWhiteSpace(track.Resident)) continue;
+                string resident = PlatformerStoryPresentation.CanonicalResidentIdentity(track.Resident);
+                Track body = track;
+                // A resident can carry animated artwork. It follows the visibility of its parent body.
+                foreach (var parent in _tracks)
+                    if (parent.Part != null && body.Part.IsChildOf(parent.Part) &&
+                        string.Equals(resident, PlatformerStoryPresentation.CanonicalResidentIdentity(parent.Resident), StringComparison.OrdinalIgnoreCase))
+                        body = parent;
+                presentation.RegisterResidentVisual(resident, body.Part, body.Artwork);
+                if (body != track) presentation.RegisterResidentVisual(resident, body.Part, track.Artwork);
             }
         }
 
@@ -57,8 +68,6 @@ namespace Aevareth.UI
                 if (track.Part == null || !track.Part.gameObject.activeInHierarchy ||
                     Mathf.Abs(track.Part.position.x - bounds.x) > halfView + Mathf.Abs(track.Distance.x)) continue;
                 float progress = _stage.RestorationProgress;
-                if (!string.IsNullOrEmpty(track.Resident) && track.Artwork != null && _cast != null)
-                    track.Artwork.enabled = !_cast.IsResidentOnScreen(track.Resident, _camera);
                 if (track.Movement == Action.Kindle)
                 {
                     if (track.Artwork != null) track.Artwork.enabled = still || progress >= track.Phase;

@@ -55,13 +55,10 @@ namespace Aevareth.UI
         private Color[] _fromTints = Array.Empty<Color>();
         private bool _bound;
         private PlatformerStoryPresentation _presentation;
-        private Camera _workerCamera;
         private readonly HashSet<Collider2D> _passed = new HashSet<Collider2D>();
         private readonly Dictionary<GameObject, SpriteRenderer[]> _renderers = new Dictionary<GameObject, SpriteRenderer[]>();
         private WorldProgress _lastProgress;
         private int _savedStage;
-        private string _workerIdentity;
-        private SpriteRenderer[] _workerArtwork = Array.Empty<SpriteRenderer>();
 
         public string WorldId => _worldId;
         public string MarkerLocationId => _markerLocationId;
@@ -80,11 +77,14 @@ namespace Aevareth.UI
             if (!string.IsNullOrEmpty(_localJob) && _stages.Length > 1)
             {
                 _presentation = GetComponentInParent<PlatformerStoryPresentation>();
-                _workerCamera = GetComponentInParent<PlatformerAdventureView>()?.CourseCamera;
-                _workerIdentity = RealmAdventureCatalog.Load()?.FindActivity(_localJob)?.Speaker;
+                string resident = RealmAdventureCatalog.Load()?.FindActivity(_localJob)?.Speaker;
                 // The working stage adds the resident to the same damaged landmark shown before acceptance.
-                foreach (var obj in _stages[1].Show)
-                    if (obj != null && !Contains(_stages[0].Show, obj)) _workerArtwork = Renderers(obj);
+                if (_presentation != null && !string.IsNullOrWhiteSpace(resident))
+                    foreach (var obj in _stages[1].Show)
+                    {
+                        if (obj == null || Contains(_stages[0].Show, obj)) continue;
+                        foreach (var part in Renderers(obj)) _presentation.RegisterResidentVisual(resident, obj.transform, part);
+                    }
             }
             _shown = -1;
             _time = -1f;
@@ -129,13 +129,6 @@ namespace Aevareth.UI
         private void LateUpdate()
         {
             if (!_bound || _owner == null || StageCount == 0) return;
-            if (_workerArtwork.Length > 0 && _workerArtwork[0].gameObject.activeInHierarchy && _presentation != null)
-            {
-                // A resident with an active story role elsewhere still has only one body in this world.
-                bool show = !_presentation.IsResidentOnScreen(_workerIdentity, _workerCamera);
-                foreach (var part in _workerArtwork)
-                    if (part.enabled != show) part.enabled = show;
-            }
             if (_time >= 0f)
             {
                 if (AevarethUiPreferences.ReducedMotion) { FinishTransition(); UpdateGates(); return; }

@@ -43,7 +43,7 @@ namespace Aevareth.Tests.EditMode
                 Set(presenter, "_player", player);
                 Set(presenter, "_actors", new[] {
                     new PlatformerStoryPresentation.Actor { Visual = firstVisual, Trigger = firstTrigger, WorldId = map.Id, LocationId = first.Id, Identity = "lira" },
-                    new PlatformerStoryPresentation.Actor { Visual = secondVisual, Trigger = secondTrigger, WorldId = map.Id, LocationId = second.Id, Identity = "lira" }
+                    new PlatformerStoryPresentation.Actor { Visual = secondVisual, Trigger = secondTrigger, WorldId = map.Id, LocationId = second.Id, Identity = "Lira, Grove Keeper" }
                 });
                 Invoke(presenter, "OnEnable");
                 Assert.That(firstVisual.activeSelf, Is.True);
@@ -68,6 +68,102 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(secondVisual.activeSelf, Is.False);
             }
             finally { Object.DestroyImmediate(course); Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(map); }
+        }
+
+        [Test]
+        public void ResidentCrossfadeShowsOneBodyAndGivesVisibleQuestActorPriority()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var ownerObject = new GameObject("Owner");
+            var course = new GameObject("Course");
+            var texture = new Texture2D(16, 16);
+            var sprite = Sprite.Create(texture, new Rect(0f, 0f, 16f, 16f), Vector2.one * .5f, 16f, 0, SpriteMeshType.FullRect);
+            ownerObject.SetActive(false);
+            try
+            {
+                map.Id = "resident-visibility-test";
+                var node = new MapNodeDefinition { Id = "quest-actor", Trigger = NodeTrigger.Npc };
+                map.Nodes = new[] { node };
+                var session = new WorldSession();
+                session.SelectMap(map);
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", session);
+                Set(owner, "_currentMap", map);
+
+                var camera = new GameObject("Camera").AddComponent<Camera>();
+                camera.transform.SetParent(course.transform);
+                camera.transform.position = Vector3.back * 10f;
+                camera.orthographic = true;
+                camera.orthographicSize = 5f;
+                camera.aspect = 1f;
+
+                SpriteRenderer CreateArtwork(string name, Transform parent, float x)
+                {
+                    var artwork = new GameObject(name).AddComponent<SpriteRenderer>();
+                    artwork.transform.SetParent(parent);
+                    artwork.transform.localPosition = Vector3.right * x;
+                    artwork.sprite = sprite;
+                    return artwork;
+                }
+
+                var actor = CreateArtwork("Quest actor", course.transform, 30f);
+                var trigger = actor.gameObject.AddComponent<BoxCollider2D>();
+                var working = CreateArtwork("Working resident", course.transform, -2f);
+                var restored = CreateArtwork("Restored resident", course.transform, 2f);
+                var tools = CreateArtwork("Work tools", restored.transform, 0f);
+                var neighbor = CreateArtwork("Other resident", course.transform, -3f);
+                working.color = new Color(1f, 1f, 1f, .6f);
+                restored.color = tools.color = new Color(1f, 1f, 1f, .4f);
+
+                var presenter = course.AddComponent<PlatformerStoryPresentation>();
+                Set(presenter, "_owner", owner);
+                Set(presenter, "_residentCamera", camera);
+                Set(presenter, "_actors", new[] { new PlatformerStoryPresentation.Actor
+                {
+                    Visual = actor.gameObject, Trigger = trigger, WorldId = map.Id, LocationId = node.Id, Identity = "LIRA"
+                } });
+                var register = typeof(PlatformerStoryPresentation).GetMethod("RegisterResidentVisual",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                register.Invoke(presenter, new object[] { "Lira, Grove Keeper", working.transform, working });
+                register.Invoke(presenter, new object[] { "lira", restored.transform, restored });
+                register.Invoke(presenter, new object[] { "lira", restored.transform, tools });
+                register.Invoke(presenter, new object[] { "Neighbor", neighbor.transform, neighbor });
+                Invoke(presenter, "OnEnable");
+
+                Invoke(presenter, "RefreshResidentVisibility");
+                Assert.That(working.forceRenderingOff, Is.False);
+                Assert.That(restored.forceRenderingOff && tools.forceRenderingOff, Is.True);
+                Assert.That(neighbor.forceRenderingOff, Is.False, "Different residents can share the same artwork.");
+
+                working.color = new Color(1f, 1f, 1f, .3f);
+                restored.color = tools.color = new Color(1f, 1f, 1f, .7f);
+                Invoke(presenter, "RefreshResidentVisibility");
+                Assert.That(working.forceRenderingOff, Is.True, "Only the more visible stage body is drawn during the handoff.");
+                Assert.That(restored.forceRenderingOff || tools.forceRenderingOff, Is.False);
+
+                actor.transform.position = Vector3.right * 5.25f;
+                Invoke(presenter, "RefreshResidentVisibility");
+                Assert.That(actor.forceRenderingOff, Is.False);
+                Assert.That(working.forceRenderingOff && restored.forceRenderingOff && tools.forceRenderingOff, Is.True,
+                    "A quest actor's sprite can enter the view before its pivot.");
+                Assert.That(working.enabled && restored.enabled && tools.enabled, Is.True, "Stage animation still owns renderer enablement.");
+                Assert.That(trigger.enabled, Is.True);
+                Assert.That(presenter.TryGetVisibleBounds(map.Id, node.Id, out _), Is.True, "The quest marker still tracks the actor.");
+
+                actor.transform.position = Vector3.right * 30f;
+                working.gameObject.SetActive(false);
+                Invoke(presenter, "RefreshResidentVisibility");
+                Assert.That(restored.forceRenderingOff || tools.forceRenderingOff, Is.False);
+                Assert.That(trigger.enabled, Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(course);
+                Object.DestroyImmediate(ownerObject);
+                Object.DestroyImmediate(map);
+                Object.DestroyImmediate(sprite);
+                Object.DestroyImmediate(texture);
+            }
         }
 
         [TestCase(false)]

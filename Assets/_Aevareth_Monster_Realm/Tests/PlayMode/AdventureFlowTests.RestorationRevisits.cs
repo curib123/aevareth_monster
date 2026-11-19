@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
@@ -171,6 +172,8 @@ namespace Aevareth.Tests.PlayMode
                 Answer(task.Id(worldId), "restore");
                 yield return null;
                 AssertRestorationMarker(course,worldId,ExplorationGuidance.Destination(world,map).Id);
+                if (task.Key == "shelter-flue")
+                    yield return CaptureRestoration(course, prop, worldId+"-"+task.Key+"-crossfade", duringTransition: true);
                 yield return WaitFor(() => prop.ShownStage == 2 && !prop.IsTransitioning, task.Key+" finished", 15f);
                 AssertRestoredLocal(prop, task.Key);
                 yield return CaptureRestoration(course, prop, worldId+"-"+task.Key+"-after");
@@ -259,17 +262,38 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(deck.isActiveAndEnabled && deck.usedByEffector, Is.True, key+" restored crossing");
         }
 
-        private static void AssertSingleVisibleResident(PlatformerAdventureView course,PlatformerStoryProp prop)
+        private static bool ResidentArtworkInView(Camera camera, SpriteRenderer artwork)
         {
-            bool InView(Transform part)
+            if (artwork == null || !artwork.enabled || !artwork.gameObject.activeInHierarchy || artwork.sprite == null ||
+                artwork.color.a <= .01f) return false;
+            var bounds = artwork.bounds;
+            var lower = camera.WorldToViewportPoint(bounds.min);
+            var upper = camera.WorldToViewportPoint(bounds.max);
+            return upper.z > 0f && lower.x < 1f && upper.x > 0f && lower.y < 1f && upper.y > 0f;
+        }
+
+        private static void AssertSingleVisibleResident(PlatformerAdventureView course, PlatformerStoryProp prop,
+            bool duringTransition)
+        {
+            var camera = course.CourseCamera;
+            var residents = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            int stagedBodies = 0;
+            void Count(string identity, SpriteRenderer[] artwork)
             {
-                Vector3 point = course.CourseCamera.WorldToViewportPoint(part.position);
-                return point.z > 0f && point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
+                if (string.IsNullOrEmpty(identity) || !artwork.Any(sprite => ResidentArtworkInView(camera, sprite))) return;
+                stagedBodies++;
+                residents.TryGetValue(identity, out int visible);
+                residents[identity] = visible + (artwork.Any(sprite => !sprite.forceRenderingOff &&
+                    ResidentArtworkInView(camera, sprite)) ? 1 : 0);
             }
-            var cast = CourseActors(course);
-            bool HasOriginal(string speaker) => cast.Any(a => a.Identity == speaker && a.Visual != null &&
-                a.Visual.activeInHierarchy && InView(a.Visual.transform) &&
-                a.Visual.GetComponentsInChildren<SpriteRenderer>().Any(body=>body.enabled && body.sprite!=null));
+
+            var worker = prop.transform.Find("Working resident");
+            if (worker != null)
+            {
+                var activity = RealmAdventureCatalog.Load().FindActivity(prop.Steps[prop.Steps.Length-1]);
+                Count(activity?.Speaker, worker.GetComponentsInChildren<SpriteRenderer>());
+            }
+
             var motion = prop.GetComponent<PlatformerRestorationMotion>();
             if (motion != null)
             {
@@ -277,12 +301,16 @@ namespace Aevareth.Tests.PlayMode
                     .GetField("_tracks",NonPublicInstance).GetValue(motion);
                 foreach (var track in tracks)
                 {
-                    if (string.IsNullOrEmpty(track.Resident) || track.Artwork == null || !track.Part.gameObject.activeInHierarchy ||
-                        !InView(track.Part)) continue;
+                    if (string.IsNullOrEmpty(track.Resident) || track.Artwork == null || track.Part == null ||
+                        tracks.Any(parent => parent.Part != null && parent.Part != track.Part &&
+                            string.Equals(parent.Resident, track.Resident, StringComparison.OrdinalIgnoreCase) &&
+                            track.Part.IsChildOf(parent.Part))) continue;
+                    Count(track.Resident, track.Part.GetComponentsInChildren<SpriteRenderer>());
                     var world = FallingStarStory.Find(prop.WorldId);
-                    if (prop.ShownStage == 2 && !world.Beats.Any(beat => beat.Speaker == track.Resident))
+                    if (prop.ShownStage == 2 && ResidentArtworkInView(camera, track.Artwork) &&
+                        !world.Beats.Any(beat => beat.Speaker == track.Resident))
                     {
-                        Assert.That(track.Artwork.enabled,Is.True,prop.name+" must show "+track.Resident+" at the repaired worksite");
+                        Assert.That(track.Artwork.forceRenderingOff,Is.False,prop.name+" must show "+track.Resident+" at the repaired worksite");
                         AssertTradeArtwork(course,prop,track);
                         var job = LocalAdventure.Jobs(world.Index).FirstOrDefault(task=>task.Key == prop.name);
                         if (job != null)
@@ -292,16 +320,23 @@ namespace Aevareth.Tests.PlayMode
                                 prop.name+" no longer has a resident or an offer trigger at the former giver's spot");
                         }
                     }
-                    if (!string.IsNullOrEmpty(track.Resident) && track.Artwork != null && track.Artwork.enabled &&
-                        track.Artwork.gameObject.activeInHierarchy && InView(track.Part))
-                        Assert.That(HasOriginal(track.Resident),Is.False,prop.name+" duplicates "+track.Resident);
                 }
             }
-            var worker = prop.transform.Find("Working resident");
-            if (worker == null || !worker.gameObject.activeInHierarchy || !InView(worker)) return;
-            var activity = RealmAdventureCatalog.Load().FindActivity(prop.Steps[prop.Steps.Length-1]);
-            if (activity == null || !worker.GetComponentsInChildren<SpriteRenderer>().Any(body=>body.enabled)) return;
-            Assert.That(HasOriginal(activity.Speaker),Is.False,prop.name+" duplicates its working resident "+activity.Speaker);
+            if (duringTransition)
+                Assert.That(stagedBodies, Is.EqualTo(2), "Both stage bodies must overlap in the camera during the crossfade.");
+
+            var cast = CourseActors(course);
+            foreach (var resident in residents)
+            {
+                int visibleCast = cast.Count(actor => actor.Visual != null &&
+                    string.Equals(actor.Identity, resident.Key, StringComparison.OrdinalIgnoreCase) &&
+                    actor.Visual.GetComponentsInChildren<SpriteRenderer>().Any(sprite => !sprite.forceRenderingOff &&
+                        ResidentArtworkInView(camera, sprite)));
+                if (duringTransition)
+                    Assert.That(resident.Value + visibleCast, Is.EqualTo(1), prop.name+" should show one "+resident.Key);
+                else
+                    Assert.That(resident.Value + visibleCast, Is.LessThanOrEqualTo(1), prop.name+" duplicates "+resident.Key);
+            }
         }
 
         private static void AssertTradeArtwork(PlatformerAdventureView course,PlatformerStoryProp site,
@@ -323,7 +358,7 @@ namespace Aevareth.Tests.PlayMode
                     if (actor.Visual == null || !actor.Visual.activeInHierarchy) continue;
                     foreach (var other in actor.Visual.GetComponentsInChildren<SpriteRenderer>())
                     {
-                        if (!other.enabled || other.sprite != body) continue;
+                        if (!other.enabled || other.forceRenderingOff || other.sprite != body) continue;
                         var screen = course.CourseCamera.WorldToViewportPoint(other.bounds.center);
                         Assert.That(screen.z > 0f && screen.x >= 0f && screen.x <= 1f && screen.y >= 0f && screen.y <= 1f,
                             Is.False,site.name+" shares its local worker artwork with nearby "+actor.LocationId);
@@ -342,7 +377,8 @@ namespace Aevareth.Tests.PlayMode
             }
         }
 
-        private static IEnumerator CaptureRestoration(PlatformerAdventureView course, PlatformerStoryProp prop, string name)
+        private static IEnumerator CaptureRestoration(PlatformerAdventureView course, PlatformerStoryProp prop, string name,
+            bool duringTransition = false)
         {
             string output = Environment.GetEnvironmentVariable("AEVARETH_RESTORATION_EVIDENCE");
             bool record = !string.IsNullOrWhiteSpace(output);
@@ -367,8 +403,11 @@ namespace Aevareth.Tests.PlayMode
                 follow.enabled = false;
                 camera.transform.position = new Vector3(prop.transform.position.x, prop.transform.position.y+1.55f, position.z);
                 // Allow the visible residents and their restored-site substitutes to see the actual camera.
-                yield return null;
-                AssertSingleVisibleResident(course,prop);
+                if (duringTransition)
+                    yield return WaitFor(() => prop.IsTransitioning && prop.RestorationProgress >= .25f, name, 15f);
+                else
+                    yield return null;
+                AssertSingleVisibleResident(course, prop, duringTransition);
                 if (!record) yield break;
                 camera.targetTexture = frame;
                 foreach (var layer in courseLayers) sync.Invoke(layer,null);
