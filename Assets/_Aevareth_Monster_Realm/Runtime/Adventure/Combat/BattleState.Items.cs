@@ -242,6 +242,8 @@ namespace Aevareth.Adventure
         public string ItemUseError(ItemDefinition item,int targetPartyIndex)
         {
             if(item==null||!item.IsValid) return "This item is unavailable.";
+            if(item.Effect==ItemEffect.LearnSkill) return "Use this item from the companion's Skills tab.";
+            if(item.IsFieldOnly) return "Use this item outside battle.";
             if(IsOver) return "This battle has ended.";
             if(NeedsPlayerReplacement) return "Choose another companion first.";
             Fighter target=null;
@@ -502,13 +504,19 @@ namespace Aevareth.Adventure
         private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)
         {
             var skills=new List<BattleSkill>();
+            int slotCount = Math.Min(4, saved.Length);
             foreach(var move in saved)
             {
+                if (skills.Count == slotCount) break;
                 var skill=BattleSkills.Find(BattleSkills.MigrateRetiredId(move.id));
-                if(SkillLearning.Eligible(skill,monster,level,stats)&&skills.Count<4&&!skills.Contains(skill))skills.Add(skill);
+                if(SkillLearning.Eligible(skill,monster,level,stats)&&!skills.Contains(skill))skills.Add(skill);
             }
-            foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
-                if(skills.Count<4&&!skills.Contains(skill))skills.Add(skill);
+            if (skills.Count < slotCount)
+                foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
+                {
+                    if (skills.Count == slotCount) break;
+                    if (!skills.Contains(skill)) skills.Add(skill);
+                }
             return skills.AsReadOnly();
         }
         internal void ReconcileRestoredSkillUses(WorldProgress progress,BattleSnapshot snapshot)

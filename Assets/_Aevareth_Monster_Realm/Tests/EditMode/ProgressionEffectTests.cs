@@ -47,6 +47,40 @@ namespace Aevareth.Tests.EditMode
             }
             finally { Object.DestroyImmediate(root); }
         }
+
+        [TestCase(280f, 420f)]
+        [TestCase(650f, 650f)]
+        public void EvolutionGathersAndReleasesWithinTheAuthoredPortraitSocket(float width, float height)
+        {
+            var root = new GameObject("Evolution effects", typeof(RectTransform), typeof(CanvasRenderer));
+            var graphic = root.AddComponent<ProgressionCelebrationGraphic>();
+            graphic.rectTransform.sizeDelta = new Vector2(width, height);
+            bool reducedFlash = AevarethUiPreferences.ReducedFlash;
+            try
+            {
+                AevarethUiPreferences.ReducedFlash = false;
+                Rect bounds = graphic.rectTransform.rect;
+                graphic.SetFrame(MapElement.Fire, .42f, true, false, .55f);
+                var gathered = Capture(graphic);
+                graphic.SetFrame(MapElement.Fire, .72f, true, false, .55f);
+                var released = Capture(graphic);
+                Assert.That(gathered, Is.Not.Empty);
+                Assert.That(released.Count, Is.GreaterThan(gathered.Count), "Release adds one outward ripple.");
+                foreach (Vector3 vertex in released) Assert.That(bounds.Contains(vertex), Is.True, vertex.ToString());
+
+                AevarethUiPreferences.ReducedFlash = true;
+                graphic.SetFrame(MapElement.Fire, .72f, true, false, .55f);
+                var softer = Capture(graphic);
+                Assert.That(softer.Count, Is.EqualTo(gathered.Count), "Elemental motes remain while the bright ripple is disabled.");
+                Assert.That(softer, Is.Not.EqualTo(gathered), "Reduced flash keeps the gathering and release motion.");
+            }
+            finally
+            {
+                AevarethUiPreferences.ReducedFlash = reducedFlash;
+                Object.DestroyImmediate(root);
+            }
+        }
+
         private static List<Vector3> Capture(ProgressionCelebrationGraphic graphic)
         {
             using(var vertices=new VertexHelper())

@@ -8,18 +8,23 @@ using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
+        private const string SkillChoiceCompanionId = "emberlyn";
+        private const string LevelFortySkillId = "fire-smoke-screen-hex";
+
         private void SeedEvolutionBattle() => File.WriteAllText(WorldPath,
             "{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
             (MonsterGrowth.ExperienceForLevel(40)-1)+"}]}");
 
         [UnityTest]
-        public IEnumerator CommittedProgressionAnimatesEvolutionAndNewSkillsWithoutChangingSavedRewards()
+        public IEnumerator CommittedProgressionAnimatesEvolutionWithoutChangingSavedRewards()
         {
             SeedEvolutionBattle();
             yield return OpenWildBattle(MapElement.Grass);
@@ -33,23 +38,33 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(record.MonsterId,Is.EqualTo("flampio"));
             Assert.That(record.EarnedExperience,Is.EqualTo(reward));
             Assert.That(record.AfterExperience,Is.EqualTo(before+reward));
-            string saved=File.ReadAllText(WorldPath);
+            string beforeEvolution = File.ReadAllText(WorldPath);
             Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Experience));
             var floating=FindText("ProgressionFloatingExp");
             Assert.That(floating.text,Does.Contain("+"+reward+" EXP"));
             Assert.That(floating.rectTransform.anchoredPosition.x,Is.EqualTo(754).Within(1));
             Assert.That(floating.rectTransform.anchoredPosition.y,Is.InRange(1190f,1256f));
             yield return CaptureProgression("progression-experience-native.png");
-            yield return WaitFor(()=>view.Phase==ProgressionPhase.Evolution,"Produced-form evolution must follow the level/skill notices.");
-            yield return new WaitForSecondsRealtime(.95f);
+            yield return WaitFor(()=>view.Phase==ProgressionPhase.Evolution,"Produced-form evolution must follow the level notice.");
+            var beforeArt = FindImage("Result Monster Art");
+            var afterArt = FindImage("Result Evolution Art");
+            yield return WaitFor(() => view.CelebrationProgress >= view.EvolutionRevealMoment &&
+                beforeArt.color.a > 0f && afterArt.color.a > 0f, "The live result card must show both forms at the reveal.");
+            Assert.That(view.Phase, Is.EqualTo(ProgressionPhase.Evolution));
+            Assert.That(beforeArt.sprite, Is.SameAs(record.Evolutions[0].BeforePortrait));
+            Assert.That(afterArt.sprite, Is.SameAs(record.Evolutions[0].AfterPortrait));
+            Assert.That(FindObject("Result Progression Effect").activeInHierarchy, Is.True);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(beforeEvolution), "Playing the reveal must preserve the committed battle rewards.");
             yield return CaptureProgression("progression-transform-native.png");
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"Evolution must reveal the final produced sprite and offer Continue.");
             Assert.That(view.DisplayedStage,Is.EqualTo(4));
             Assert.That(FindText("ProgressionSkills").text,Does.Contain("Form bonus"));
             Assert.That(session.Progress.GetAllocation("flampio").Total,Is.Zero);
+            string saved = File.ReadAllText(WorldPath);
             yield return CaptureProgression("progression-evolved-native.png");
             yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"The result card must finish the evolution automatically.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            Assert.That(new WorldSession(WorldPath).HasPendingProgression, Is.False);
             Assert.That(view.DisplayedExperience,Is.EqualTo(before+reward));
             int committedExperience=session.Progress.GetMonsterExperience("flampio"),committedCoins=session.Progress.Coins;
             Assert.That(session.ResolveBattle(CurrentBattleScreen().State),Is.True,"Acknowledging an existing committed receipt is idempotent success.");
@@ -62,8 +77,197 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"),Is.EqualTo(before+reward));
         }
 
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator SkippedBattleUnlockCostsOneItemWhenLearnedInTheHomeCodex()
+        {
+            yield return OpenFullSkillChoiceBattle();
+            var session = AppRoot.Instance.World;
+            var companion = ActiveDefinition();
+            var view = SceneComponent<ProgressionSequenceController>();
+            string[] equipped = EquippedSkillIds(session, companion);
+            int earnedExperience = session.Progress.GetMonsterExperience(companion.Id);
+            int earnedCoins = session.Progress.Coins;
+            yield return Click(FindButton("Progression Skip Skill"));
+
+            var skipped = new WorldSession(WorldPath);
+            Assert.That(skipped.HasPendingProgression, Is.False);
+            Assert.That(skipped.Progress.GetKnownSkillIds(companion), Does.Contain(LevelFortySkillId));
+            Assert.That(EquippedSkillIds(skipped, companion), Is.EqualTo(equipped));
+            Assert.That(skipped.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+            Assert.That(skipped.TryResolveSkillUnlock(companion.Id, LevelFortySkillId, 0, equipped[0], "flampio", new[] { companion }), Is.False);
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "Skipping a skill must finish the committed progression.");
+            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+
+            yield return LoadScene(HomePath);
+            yield return Click(FindButton("Companion Nameplate"));
+            yield return Click(FindButton("Monster Skills Tab"));
+            string beforeLearning = File.ReadAllText(WorldPath);
+            yield return ClickCodexSkillAndSlot(LevelFortySkillId, 1);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(beforeLearning), "Inspecting the skill and choosing a slot are read-only.");
+            Assert.That(FindText("Skill Learning Cost").text, Does.Contain("Skill Memory Tome"));
+            yield return Click(FindButton("Cancel Skill Learning"));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(beforeLearning));
+            yield return ClickCodexSkillAndSlot(LevelFortySkillId, 1);
+            yield return ConfirmCodexSkill();
+
+            var learned = new WorldSession(WorldPath);
+            Assert.That(learned.Progress.GetKnownSkillIds(companion), Does.Contain(equipped[0]), "The displaced move remains unlocked.");
+            equipped[0] = LevelFortySkillId;
+            Assert.That(EquippedSkillIds(learned, companion), Is.EqualTo(equipped));
+            Assert.That(learned.Progress.GetKnownSkillIds(companion), Does.Contain(LevelFortySkillId));
+            Assert.That(learned.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
+            Assert.That(learned.Progress.GetMonsterExperience(companion.Id), Is.EqualTo(earnedExperience));
+            Assert.That(learned.Progress.Coins, Is.EqualTo(earnedCoins));
+        }
+
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator BattleSkillChoiceReplacesOnlyTheChosenSlotForFreeAndKeepsTheEvolution()
+        {
+            yield return OpenFullSkillChoiceBattle();
+            var session = AppRoot.Instance.World;
+            var companion = ActiveDefinition();
+            var battle = CurrentBattleScreen().State;
+            var view = SceneComponent<ProgressionSequenceController>();
+            string[] expected = EquippedSkillIds(session, companion);
+            expected[2] = LevelFortySkillId;
+            int experience = session.Progress.GetMonsterExperience(companion.Id), coins = session.Progress.Coins;
+            yield return Click(FindButton("Progression Skill Slot 3"));
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The evolved form must reach the result summary.");
+            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+
+            string saved = File.ReadAllText(WorldPath);
+            Assert.That(session.ResolveBattle(battle), Is.True);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved), "Replaying the victory receipt must preserve the resolved choice and rewards.");
+            var reopened = new WorldSession(WorldPath);
+            Assert.That(reopened.HasPendingProgression, Is.False);
+            Assert.That(EquippedSkillIds(reopened, companion), Is.EqualTo(expected));
+            Assert.That(reopened.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+            Assert.That(reopened.Progress.GetMonsterExperience(companion.Id), Is.EqualTo(experience));
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(coins));
+        }
+
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator SkippingTheEvolutionSavesTheSameFormAndStillWaitsForAFullLoadoutChoice()
+        {
+            SeedFullSkillChoiceBattle();
+            yield return OpenWildBattle(MapElement.Grass);
+            var session = AppRoot.Instance.World;
+            var companion = ActiveDefinition();
+            string[] original = EquippedSkillIds(session, companion);
+            yield return WinCurrentBattle();
+            int experience = session.Progress.GetMonsterExperience(companion.Id), coins = session.Progress.Coins;
+            var view = SceneComponent<ProgressionSequenceController>();
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Evolution, "The level 40 evolution must begin.");
+            var skip = FindButton("ProgressionAdvance");
+            Assert.That(skip.isActiveAndEnabled && skip.IsInteractable(), Is.True, "Skip must be offered once the evolution begins.");
+            yield return Click(skip);
+            yield return WaitFor(() => view.Phase == ProgressionPhase.SkillChoice, "Skip must still stop at the explicit slot choice.");
+            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            var saved = new WorldSession(WorldPath);
+            Assert.That(saved.HasPendingEvolution(companion.Id, 4), Is.False, "Skipping records the evolution exactly like watching it.");
+            Assert.That(saved.HasRevealedSkillUnlock(companion.Id, LevelFortySkillId), Is.True);
+            Assert.That(EquippedSkillIds(saved, companion), Is.EqualTo(original), "Skip never chooses a slot for the player.");
+            yield return Click(FindButton("Progression Skip Skill"));
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The skipped sequence must reach the result summary.");
+            var settled = new WorldSession(WorldPath);
+            Assert.That(settled.HasPendingProgression, Is.False);
+            Assert.That(settled.Progress.GetKnownSkillIds(companion), Does.Contain(LevelFortySkillId));
+            Assert.That(settled.Progress.GetMonsterExperience(companion.Id), Is.EqualTo(experience));
+            Assert.That(settled.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(settled.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+        }
+
         [UnityTest]
-        public IEnumerator DisablingTheBattleOwnerStopsProgressionAndReopensItsFinalSummary()
+        public IEnumerator HomeResumesAnOpenSkillChoiceAfterReloadWithoutReplayingEvolution()
+        {
+            yield return OpenFullSkillChoiceBattle();
+            var monster = ActiveDefinition();
+            var session = AppRoot.Instance.World;
+            int experience = session.Progress.GetMonsterExperience(monster.Id), coins = session.Progress.Coins;
+            string[] original = EquippedSkillIds(session, monster);
+            Assert.That(new WorldSession(WorldPath).HasPendingEvolution(monster.Id, 4), Is.False);
+
+            yield return DestroyAppRoots();
+            yield return LoadScene(HomePath);
+            var controller = SceneComponent<ProgressionSequenceController>();
+            yield return WaitFor(() =>
+            {
+                Assert.That(controller.Phase, Is.Not.EqualTo(ProgressionPhase.Evolution).And.Not.EqualTo(ProgressionPhase.SkillUnlocked));
+                return controller.Phase == ProgressionPhase.SkillChoice;
+            }, "Only the open choice should resume at Home.");
+            Assert.That(controller.DisplayedStage, Is.EqualTo(4));
+            yield return Click(FindButton("Progression Skip Skill"));
+            yield return WaitFor(() => !controller.gameObject.activeSelf, "Home should reopen after settling the saved choice.");
+
+            var restored = new WorldSession(WorldPath);
+            Assert.That(restored.HasPendingProgression, Is.False);
+            Assert.That(restored.Progress.GetMonsterExperience(monster.Id), Is.EqualTo(experience));
+            Assert.That(restored.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(EquippedSkillIds(restored, monster), Is.EqualTo(original));
+            Assert.That(restored.Progress.GetKnownSkillIds(monster), Does.Contain(LevelFortySkillId));
+        }
+
+        private void SeedFullSkillChoiceBattle() =>
+            File.WriteAllText(WorldPath, "{\"version\":15,\"activeMonsterId\":\"" + SkillChoiceCompanionId +
+                "\",\"capturedMonsterIds\":[\"" + SkillChoiceCompanionId + "\"],\"equippedMonsterIds\":[\"" + SkillChoiceCompanionId +
+                "\"],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}],\"monsterExperience\":[{\"monsterId\":\"" +
+                SkillChoiceCompanionId + "\",\"experience\":" + (MonsterGrowth.ExperienceForLevel(40) - 1) + "}]}");
+
+        private IEnumerator OpenFullSkillChoiceBattle()
+        {
+            SeedFullSkillChoiceBattle();
+            yield return OpenWildBattle(MapElement.Grass);
+            var session = AppRoot.Instance.World;
+            var companion = ActiveDefinition();
+            Assert.That(companion.Id, Is.EqualTo(SkillChoiceCompanionId));
+            Assert.That(CurrentBattleScreen().State.PlayerMonster.Id, Is.EqualTo(companion.Id));
+            Assert.That(SkillLearning.UnlockLevel(companion, BattleSkills.Find(LevelFortySkillId)), Is.EqualTo(40));
+            string[] original = EquippedSkillIds(session, companion);
+            Assert.That(original.All(id => !string.IsNullOrEmpty(id)), Is.True, "The fixture must start with all four slots filled.");
+            yield return WinCurrentBattle();
+            var view = SceneComponent<ProgressionSequenceController>();
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Evolution, "The same level unlock must reveal the evolved form first.");
+            Assert.That(view.DisplayedPortrait, Is.SameAs(companion.GetFrontForLevel(39)));
+            yield return WaitFor(() => view.Phase == ProgressionPhase.SkillChoice, "A new unlock in a full loadout must wait for an explicit choice.");
+            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            Assert.That(EquippedSkillIds(session, companion), Is.EqualTo(original));
+            Assert.That(session.GetPendingSkillUnlockSlot(companion.Id, LevelFortySkillId), Is.EqualTo(-1));
+            Assert.That(new WorldSession(WorldPath).HasRevealedSkillUnlock(companion.Id, LevelFortySkillId), Is.True,
+                "The revealed choice must survive a restart before clicking Skip or a slot.");
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+        }
+
+        private static string[] EquippedSkillIds(WorldSession session, MonsterDefinition companion) =>
+            session.Progress.GetEquippedSkills(companion).Select(skill => skill?.Id).ToArray();
+
+        private IEnumerator ClickCodexSkillAndSlot(string skillId, int slot)
+        {
+            // Authored cards keep their builder names while showing the selected companion's learnset in order,
+            // so find the card by the skill it currently displays.
+            var skill = SceneComponent<MonsterCodexView>().GetComponentsInChildren<SkillCardPanel>()
+                .Single(panel => panel.name.StartsWith("CodexSkill_", StringComparison.Ordinal) && panel.Skill?.Id == skillId)
+                .GetComponent<Button>();
+            Assert.That(skill, Is.Not.Null, "The Codex Skills tab must show " + skillId + ".");
+            EventSystem.current.SetSelectedGameObject(skill.gameObject);
+            yield return null;
+            yield return null;
+            yield return Click(skill);
+            var target = FindButton("Codex Equipped Slot " + slot);
+            EventSystem.current.SetSelectedGameObject(target.gameObject);
+            yield return null;
+            yield return null;
+            yield return Click(target);
+        }
+
+        private IEnumerator ConfirmCodexSkill()
+        {
+            Button confirm = Resources.FindObjectsOfTypeAll<Button>().Single(button => button.name == "Confirm Skill Learning" &&
+                button.isActiveAndEnabled && button.gameObject.scene == SceneManager.GetActiveScene());
+            yield return Click(confirm);
+        }
+
+        [UnityTest]
+        public IEnumerator DisablingTheBattleOwnerStopsProgressionAndResumesAnUnfinishedEvolution()
         {
             SeedEvolutionBattle();
             yield return OpenWildBattle(MapElement.Grass);
@@ -75,25 +279,28 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             Assert.That(view.IsPlaying,Is.False,"Disabling its owner must stop the presentation.");
             owner.enabled=true;
-            yield return null;
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Evolution, "The unfinished evolution should resume on reopening.");
+            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The resumed evolution should finish.");
             Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Summary));
             Assert.That(view.DisplayedStage,Is.EqualTo(4));
-            Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            Assert.That(new WorldSession(WorldPath).HasPendingProgression, Is.False);
         }
 
         [UnityTest]
-        public IEnumerator SkippingCompletedEvolutionRestoresReturnFocusWithoutAnotherReward()
+        public IEnumerator ContinuingCompletedEvolutionRestoresReturnFocusWithoutAnotherReward()
         {
             SeedEvolutionBattle();
             yield return OpenWildBattle(MapElement.Grass);
             yield return WinCurrentBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"The evolved form needs a Continue action.");
-            Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleReturnButton").gameObject));
+            var advance = FindButton("ProgressionAdvance");
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(advance.gameObject));
             string saved=File.ReadAllText(WorldPath);
-            view.SkipAnimation();view.SkipAnimation();
-            yield return null;
-            Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Summary));
+            yield return Click(advance);
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary && FindButton("BattleReturnButton", false).interactable,
+                "The evolution confirmation should return control to the victory result.");
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleReturnButton").gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }

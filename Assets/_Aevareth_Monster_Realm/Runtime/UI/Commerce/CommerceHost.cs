@@ -13,6 +13,7 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class CommerceHost : MonoBehaviour, ICancelHandler
     {
+        private const string DrawPage = "Draws";
         [SerializeField] private CommerceUiTheme _theme;
         [SerializeField] private CommerceCatalog _catalog;
         [SerializeField] private MonsterDefinition[] _monsters=Array.Empty<MonsterDefinition>();
@@ -36,6 +37,7 @@ namespace Aevareth.UI
         [SerializeField] private Button _identityClose;
         private GameObject _returnFocus,_revealedFocus;
         [SerializeField] private InventoryShopView _inventory;
+        [SerializeField] private WayfarerDrawView _drawHub;
         [SerializeField] private SharedSettingsView _settings;
         private bool _chromeBound;
         private WorldSession _session;
@@ -48,14 +50,25 @@ namespace Aevareth.UI
         private WorldSession _previewSession;
         private JourneyProfile _previewProfile;
         public bool IsOpen => _overlay!=null&&_overlay.gameObject.activeSelf;
-        /// <summary>The visible commerce page ("Inventory", "Shop", "Settings", "Identity"), or empty when closed.</summary>
+        /// <summary>The visible commerce page, or empty when closed.</summary>
         public string PageName => IsOpen&&_page!=null?_page:string.Empty;
         public bool CoversInput => IsOpen||_cancelFrame==Time.frameCount;
         public InventoryShopView InventoryView => _page=="Shop"&&_inventory!=null&&_inventory.DedicatedShop!=null?_inventory.DedicatedShop:_inventory;
-        public Transform NavigationRoot => IsOpen?(InventoryView!=null&&InventoryView.ActiveModal!=null?InventoryView.ActiveModal:_frame):null;
+        public Transform NavigationRoot => !IsOpen ? null :
+            (_page == DrawPage ? _drawHub?.ActiveModal : InventoryView?.ActiveModal) ?? _frame;
         public bool CanOpen => (!Application.isPlaying && _previewSession != null)||IsOpen||(_worldMap!=null?_worldMap.CanOpenCommerce:_home!=null?_home.CanOpenCommerce:false);
         public void OpenInventory() { if(!Prepare("Inventory"))return;_inventory.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); }
         public void OpenShop() { if (!Prepare("Shop")) return; InventoryView.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); InventoryView.ShowShop(true); }
+        public void OpenDrawHub()
+        {
+            if (_drawHub == null || !Prepare(DrawPage)) return;
+            _drawHub.Open(_session, _starter, _maps, _monsters, _catalog, _theme, ReturnFromDrawHub, Changed);
+        }
+        private void ReturnFromDrawHub()
+        {
+            OpenShop();
+            CommerceUi.Focus(_drawHub.ShopEntry);
+        }
         public void OpenIdentity()
         {
             if(!Prepare("Identity"))return;var root=AppRoot.Instance;var profile=_previewProfile??(root!=null?root.SavedProfile:null);
@@ -106,9 +119,12 @@ namespace Aevareth.UI
             }
             _overlay.gameObject.SetActive(true);_overlay.SetAsLastSibling();_page=page;
             _inventory.gameObject.SetActive(page=="Inventory" || page=="Shop"&&_inventory.DedicatedShop==null);if(_inventory.DedicatedShop!=null)_inventory.DedicatedShop.gameObject.SetActive(page=="Shop");_settings.gameObject.SetActive(page=="Settings");_identityPanel.gameObject.SetActive(page=="Identity");
-            _body=(RectTransform)((page=="Inventory"||page=="Shop")?InventoryView.transform:page=="Settings"?_settings.transform:_identityPanel);
+            if (_drawHub != null) _drawHub.gameObject.SetActive(page == DrawPage);
+            _body=(RectTransform)(page==DrawPage?_drawHub.transform:
+                (page=="Inventory"||page=="Shop")?InventoryView.transform:page=="Settings"?_settings.transform:_identityPanel);
             _close.gameObject.SetActive(page=="Inventory"&&!_inventory.UsesCleanInventory||page=="Shop"&&!InventoryView.UsesUnifiedShop);
-            _header.SetActive(page=="Inventory"||page=="Shop");_dock.SetActive(page=="Inventory"||page=="Shop");
+            bool showCommerceChrome = page == "Inventory" || page == "Shop" || page == DrawPage;
+            _header.SetActive(showCommerceChrome);_dock.SetActive(showCommerceChrome);
             _openedFrame=Time.frameCount;_lastCoins=int.MinValue;
             _revealedFocus=null;
             _home?.RefreshPresentationModalState();Fit();RefreshBalance();AevarethUiRuntime.PlayCue("sfx_ui_modal_open");return true;
@@ -125,6 +141,7 @@ namespace Aevareth.UI
             if(_chromeBound||!HasAuthoredShell())return;
             _avatar.onClick.AddListener(OpenIdentity);_bag.onClick.AddListener(OpenInventory);_gear.onClick.AddListener(OpenSettings);_close.onClick.AddListener(Close);
             if(_shop!=null)_shop.onClick.AddListener(OpenShop);
+            if (_drawHub != null && _drawHub.ShopEntry != null) _drawHub.ShopEntry.onClick.AddListener(OpenDrawHub);
             _identityClose.onClick.AddListener(Close);
             _destinations[0].onClick.AddListener(NavigateHome);_destinations[1].onClick.AddListener(NavigateAdventure);_destinations[2].onClick.AddListener(NavigateCodex);_chromeBound=true;
         }
@@ -134,6 +151,7 @@ namespace Aevareth.UI
             if(_identityClose!=null)_identityClose.onClick.RemoveListener(Close);
             if(_avatar!=null)_avatar.onClick.RemoveListener(OpenIdentity);if(_bag!=null)_bag.onClick.RemoveListener(OpenInventory);if(_gear!=null)_gear.onClick.RemoveListener(OpenSettings);if(_close!=null)_close.onClick.RemoveListener(Close);
             if(_shop!=null)_shop.onClick.RemoveListener(OpenShop);
+            if (_drawHub != null && _drawHub.ShopEntry != null) _drawHub.ShopEntry.onClick.RemoveListener(OpenDrawHub);
             if(_destinations[0]!=null)_destinations[0].onClick.RemoveListener(NavigateHome);if(_destinations[1]!=null)_destinations[1].onClick.RemoveListener(NavigateAdventure);if(_destinations[2]!=null)_destinations[2].onClick.RemoveListener(NavigateCodex);_chromeBound=false;
         }
         private void NavigateHome()=>Navigate(0);
@@ -157,7 +175,7 @@ namespace Aevareth.UI
         {
             if(Application.isPlaying)throw new InvalidOperationException("Preview is edit-mode only.");
             _previewSession=session;_previewProfile=profile;
-            if(page==3)OpenIdentity();else if(page==4)OpenSettings();else{if(page>0)OpenShop();else OpenInventory();if(page==2)InventoryView.ShowMonsters(true);}
+            if(page==3)OpenIdentity();else if(page==4)OpenSettings();else if (page==5) OpenDrawHub();else{if(page>0)OpenShop();else OpenInventory();if(page==2)InventoryView.ShowMonsters(true);}
         }
         public void ApplyLayout() => Fit();
         private void Navigate(int destination)
@@ -221,14 +239,27 @@ namespace Aevareth.UI
             if(!IsOpen)return;PortraitResponsiveLayout.GetDisplayBounds(GetComponent<Canvas>(),out var display,out var safe);if(_lastSize!=_overlay.rect.size||_lastSafe!=safe||_lastDisplay!=display)Fit();RefreshBalance();
             if(EventSystem.current==null)return;var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(_openedFrame!=Time.frameCount&&input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
-            var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(NavigationRoot)){if(InventoryView!=null&&InventoryView.ActiveModal!=null){CommerceUi.Navigate(NavigationRoot);foreach(var control in NavigationRoot.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);break;}}else FocusClose();}
+            var navigation = NavigationRoot;
+            var focus=EventSystem.current.currentSelectedGameObject;if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(navigation)){if(navigation!=_frame){CommerceUi.Navigate(navigation);foreach(var control in navigation.GetComponentsInChildren<Selectable>())if(control.IsInteractable()){CommerceUi.Focus(control);break;}}else FocusClose();}
             else if(focus!=_revealedFocus)
             {
                 // Reveal keyboard/controller movement once, allowing touch dragging and inertia between focus changes.
                 _revealedFocus=focus;var scroll=focus.GetComponentInParent<ScrollRect>();if(scroll!=null&&!CommerceUi.PointerIsPressed())CommerceUi.Reveal(scroll,focus);
             }
         }
-        private void Cancel(){if(_cancelFrame==Time.frameCount||_openedFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;if(_page=="Settings"&&_settings.Back())return;if((_page=="Inventory"||_page=="Shop")&&InventoryView.CancelSelection())return;Close();}
+        private void Cancel()
+        {
+            if (_cancelFrame == Time.frameCount || _openedFrame == Time.frameCount) return;
+            _cancelFrame = Time.frameCount;
+            if (_page == DrawPage)
+            {
+                if (!_drawHub.CancelResult()) ReturnFromDrawHub();
+                return;
+            }
+            if (_page == "Settings" && _settings.Back()) return;
+            if ((_page == "Inventory" || _page == "Shop") && InventoryView.CancelSelection()) return;
+            Close();
+        }
         public void OnCancel(BaseEventData data){Cancel();data.Use();}
         private void OnDisable(){Close();UnbindChrome();}
     }

@@ -45,6 +45,8 @@ namespace Aevareth.UI
         [SerializeField] private CommerceHost _commerceHost;
         [SerializeField] private PeriodicRewardsView _rewards;
         [SerializeField] private AdsTestPanel _adsTestPanel;
+        [SerializeField] private ProgressionSequenceController _progression;
+        private GameObject _progressionFocus;
         public bool CanOpenCommerce => !_isLoading && ((_commerceHost != null && _commerceHost.IsOpen) || !IsCollectionOpen || (_codexView != null && _codexView.IsOpen));
 
         /// <summary>Raised once a scene transition has actually begun (not when a request was refused).</summary>
@@ -74,7 +76,7 @@ namespace Aevareth.UI
         }
         public Button CollectionLowerButton => _exploreButton;
         public void ReportRecoveryError(string message) => ShowError(message);
-        public bool IsCollectionOpen => (_adsTestPanel != null && _adsTestPanel.IsOpen) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || (_rewards != null && _rewards.IsOpen) || (_commerceHost != null && _commerceHost.IsOpen) || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
+        public bool IsCollectionOpen => (_progression != null && _progression.IsPlaying) || (_adsTestPanel != null && _adsTestPanel.IsOpen) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || (_rewards != null && _rewards.IsOpen) || (_commerceHost != null && _commerceHost.IsOpen) || (_collectionView != null && _collectionView.IsOpen) || (_codexView != null && _codexView.IsOpen) ||
             (TryGetComponent<SanctuaryScreen>(out var farm) && farm.IsAssignmentOpen) ||
             (TryGetComponent<AevarethSettingsPanel>(out var settings) && settings.IsOpen);
         public bool CanOpenPresentationSettings => !_isLoading && !IsCollectionOpen;
@@ -102,9 +104,34 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _progression?.Hide();
+            _progressionFocus = null;
             CloseCompanions();
             if (_codexView != null) _codexView.Close();
             UnbindButtons();
+        }
+
+        private void LateUpdate()
+        {
+            if (_progression == null || _progression.IsPlaying) return;
+            if (_progression.gameObject.activeSelf)
+            {
+                _progression.Hide();
+                RefreshParty(false);
+                RefreshPresentationModalState();
+                if (_progressionFocus != null && _progressionFocus.activeInHierarchy && EventSystem.current != null)
+                    EventSystem.current.SetSelectedGameObject(_progressionFocus);
+                _progressionFocus = null;
+                return;
+            }
+            var root = AppRoot.Instance;
+            if (root == null || !root.World.HasPendingProgression || root.World.HasPendingBattle ||
+                _isLoading || GildedLoadingScreen.IsVisible || IsCollectionOpen) return;
+            _progressionFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            _progression.transform.SetAsLastSibling();
+            _progression.Present(root.World.GetPendingProgression(_monsterCatalog), true, root.World,
+                root.Profile.StarterId, _monsterCatalog);
+            if (_progression.IsPlaying) RefreshPresentationModalState();
         }
 
         public void OpenCompanions()

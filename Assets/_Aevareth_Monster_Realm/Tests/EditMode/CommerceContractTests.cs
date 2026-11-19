@@ -60,6 +60,17 @@ namespace Aevareth.Tests.EditMode
                             Assert.That(item.Description,Does.Contain(item.Percent+"% of its maximum HP"),item.Id);
                             Assert.That(item.Description,Does.Contain(item.DurationTurns+(item.DurationTurns==1?" turn":" turns")),item.Id);
                             Assert.That(item.Description,Does.Contain("battle"),item.Id);break;
+                        case ItemEffect.LearnSkill:
+                            Assert.That(item.Description,Does.Contain("unlocked skill"),item.Id);
+                            Assert.That(item.Description,Does.Contain("Skills tab"),item.Id);break;
+                        case ItemEffect.MonsterExperience:
+                            Assert.That(item.Description,Does.Contain(item.Percent+"%"),item.Id);
+                            Assert.That(item.Description,Does.Contain("EXP span"),item.Id);break;
+                        case ItemEffect.ResetTraining:
+                            Assert.That(item.Description,Does.Contain("stat points"),item.Id);
+                            Assert.That(item.Description,Does.Contain("redistribute"),item.Id);break;
+                        case ItemEffect.DrawTicket:
+                            Assert.That(item.Description,Does.Contain("Draw Hub"),item.Id);break;
                         default: Assert.Fail("Unexpected effect for "+item.Id);break;
                     }
                 }

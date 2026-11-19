@@ -55,6 +55,43 @@ namespace Aevareth.Editor
         /// <summary>Patch only the existing saved progression owner with its authored skill reveal socket.</summary>
         public static void AuthorBattleProgressionPresentation() => PostBattleProgressionBuilder.AuthorExistingSceneBatch();
 
+        [MenuItem("Tools/Aevareth/Project/Bind Journey Progression Presentation")]
+        public static void BindJourneyProgressionPresentation()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PostBattleProgressionBuilder.StandalonePath);
+            if (prefab == null || prefab.GetComponent<ProgressionSequenceController>() == null)
+                throw new InvalidOperationException("Author the progression sequence prefab before binding journey screens.");
+
+            BindJourneyProgression<HomeScreen>(Root + "/Scenes/Home/Home.unity", prefab);
+            BindJourneyProgression<WorldMapScreen>(MapPath, prefab);
+        }
+
+        private static void BindJourneyProgression<TOwner>(string path, GameObject prefab) where TOwner : MonoBehaviour
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var owner = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<TOwner>(true)).Single();
+                var fields = new SerializedObject(owner);
+                var binding = fields.FindProperty("_progression");
+                if (binding.objectReferenceValue != null) return;
+                var canvas = owner.GetComponentInParent<Canvas>();
+                if (canvas == null) throw new InvalidOperationException("The progression owner has no canvas in " + path);
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, canvas.transform);
+                binding.objectReferenceValue = instance.GetComponent<ProgressionSequenceController>();
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the progression binding in " + path);
+            }
+            finally
+            {
+                if (opened) EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
         /// <summary>Authors progression UI using existing definitions; never recreates regions or monsters.</summary>
         public static void BuildProgressionAndRender()
         {

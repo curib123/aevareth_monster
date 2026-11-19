@@ -2534,7 +2534,9 @@ MonoBehaviour:
     RewardCoins: 80
     RewardExperience: 18326
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: spirit-fruit
+      Count: 1
     Postgame: 0
   - Id: zephyr-heights-star-3
     MapId: zephyr-heights
@@ -2761,7 +2763,11 @@ MonoBehaviour:
     RewardCoins: 51
     RewardExperience: 145
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: learn-skill-item
+      Count: 1
     Postgame: 0
   Quests:
   - Id: zephyr-heights-promise

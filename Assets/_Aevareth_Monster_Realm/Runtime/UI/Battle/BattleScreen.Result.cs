@@ -70,7 +70,7 @@ namespace Aevareth.UI
         private void AllocateResultStat(MonsterStat stat)
         {
             var monster = _resultDisplayedMonster != null ? _resultDisplayedMonster : _playerMonster;
-            if (!_resolved || _saveFailed || _loading || _world == null || monster == null ||
+            if (!_resolved || _saveFailed || _loading || _resultRequiresProgression || _world == null || monster == null ||
                 _battle == null || !_battle.IsOver || AppRoot.Instance == null) return;
             if (!_world.TryAllocateStat(monster.Id, stat, AppRoot.Instance.Profile.StarterId, _monsters))
             {
@@ -255,6 +255,13 @@ namespace Aevareth.UI
         private void UpdateResultProgression(float levelElapsed)
         {
             if (_progressionController == null) return;
+            if (_resultProgressionGroup != null)
+            {
+                bool visible = _progressionController.IsModalVisible;
+                _resultProgressionGroup.alpha = visible ? 1f : 0f;
+                _resultProgressionGroup.interactable = visible;
+                _resultProgressionGroup.blocksRaycasts = visible;
+            }
             int index = _progressionController.CurrentIndex;
             if (_world != null && index >= 0 && index < _world.LastBattleProgression.Count)
             {
@@ -283,7 +290,8 @@ namespace Aevareth.UI
                 bool celebrating = phase == ProgressionPhase.LevelUp || phase == ProgressionPhase.SkillUnlocked || phase == ProgressionPhase.Evolution;
                 _resultCelebration.gameObject.SetActive(celebrating);
                 if (celebrating) _resultCelebration.SetFrame(_progressionController.DisplayedElement,
-                    _progressionController.CelebrationProgress, phase == ProgressionPhase.Evolution, _progressionController.ReducedMotion);
+                    _progressionController.CelebrationProgress, phase == ProgressionPhase.Evolution,
+                    _progressionController.ReducedMotion, _progressionController.EvolutionRevealMoment);
             }
             if (_resultCurrentLevel != null)
             {
@@ -296,7 +304,7 @@ namespace Aevareth.UI
                 if (_resultMonsterArt.sprite != _progressionController.DisplayedPortrait)
                 { _resultMonsterArt.sprite = _progressionController.DisplayedPortrait; FitResultMonsterArt(_resultMonsterArt); }
                 _resultMonsterArt.enabled = true;
-                _resultMonsterArt.color = new Color(_resultPortraitColor.r, _resultPortraitColor.g, _resultPortraitColor.b, _resultPortraitColor.a * _progressionController.PortraitOpacity);
+                _resultMonsterArt.color = _resultPortraitColor * _progressionController.PortraitTint;
                 _resultMonsterArt.rectTransform.localScale = _resultPortraitScale * _progressionController.PortraitScale;
             }
             if (_resultEvolutionArt != null)
@@ -305,7 +313,7 @@ namespace Aevareth.UI
                 if (next != null && _resultEvolutionArt.sprite != next)
                 { _resultEvolutionArt.sprite = next; FitResultMonsterArt(_resultEvolutionArt); }
                 _resultEvolutionArt.enabled = next != null;
-                _resultEvolutionArt.color = new Color(_resultEvolutionColor.r, _resultEvolutionColor.g, _resultEvolutionColor.b, _resultEvolutionColor.a * _progressionController.TransitionOpacity);
+                _resultEvolutionArt.color = _resultEvolutionColor * _progressionController.TransitionTint;
                 _resultEvolutionArt.rectTransform.localScale = _resultEvolutionScale * _progressionController.TransitionScale;
             }
         }

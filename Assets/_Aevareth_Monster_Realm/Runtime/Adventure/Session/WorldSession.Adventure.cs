@@ -230,7 +230,7 @@ namespace Aevareth.Adventure
                 updated.AddCoins(activity.RewardCoins);
                 updated.AddCrystals(activity.RewardCrystals);
                 var active=GetActiveMonster(starterId,monsters);if(active==null)return AdventureFail(activityId,"Choose an owned companion.");
-                updated.AddMonsterExperience(active.Id,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
+                updated.AddMonsterExperience(active,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
                 if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
                 {
                     if(grant==null||grant.Count<0||_adventureCommerce?.FindItem(grant.ItemId)==null)return AdventureFail(activityId,"This activity has an invalid configured reward.");

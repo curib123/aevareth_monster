@@ -103,7 +103,9 @@ namespace Aevareth.Tests.EditMode
         {
             var script = AssetDatabase.LoadAssetAtPath<BattleTutorialScript>(ScriptPath);
             var lessons = script.ItemLessons;
-            var behaviours = Enum.GetValues(typeof(ItemEffect)).Cast<ItemEffect>().Where(effect => effect != ItemEffect.Capture).ToArray();
+            // Field-only growth, training and draw items never appear in the battle bag, so they have no battle lesson.
+            var behaviours = Enum.GetValues(typeof(ItemEffect)).Cast<ItemEffect>()
+                .Where(effect => effect != ItemEffect.Capture && !new ItemDefinition { Effect = effect }.IsFieldOnly).ToArray();
             Assert.That(lessons.Select(lesson => lesson.Effect), Is.EquivalentTo(behaviours),
                 "Items that share a behaviour share one lesson; Prisms are taught by the capture lesson.");
             Assert.That(lessons.Select(lesson => lesson.Bit).Distinct().Count(), Is.EqualTo(lessons.Length));

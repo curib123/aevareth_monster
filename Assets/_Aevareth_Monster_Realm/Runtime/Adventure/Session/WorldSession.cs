@@ -30,6 +30,7 @@ namespace Aevareth.Adventure
             public AllocationData[] statAllocations;
             public SkillData[] learnedSkills;
             public SkillData[] equippedSkills;
+            public PendingMonsterProgression[] pendingProgression;
             public SkillUseData[] skillUses;
             public int skillSeed;
             public SkillSeedData[] monsterSkillSeeds;
@@ -153,7 +154,7 @@ namespace Aevareth.Adventure
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
-                    (data.version >= 15 && data.crystals < 0))
+                    (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -188,7 +189,9 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? data.commerceClaims : null,
                     data.version >= 12 ? ReadPendingItemBattle(data) : null,
                     data.version >= 14 ? data.equippedMonsterIds : null,
-                    data.version >= 15 ? data.crystals : 0);
+                    data.version >= 15 ? data.crystals : 0,
+                    data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
+                    data.version >= 15 ? data.pendingProgression : null);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
@@ -928,12 +931,12 @@ namespace Aevareth.Adventure
                     int leadLevel = battle != null ? battle.GetPartyMember(0).Level : Progress.GetMonsterLevel(Encounter.CompanionId);
                     int reward = MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
                         Encounter.Node.Trigger == NodeTrigger.Boss, leadLevel);
-                    if (battle == null) updated.AddMonsterExperience(Encounter.CompanionId, reward);
+                    if (battle == null) updated.AddMonsterExperience(Encounter.CompanionDefinition, reward);
                     else
                     {
                         int[] shares = BattleExperienceDistribution.Calculate(reward, battle, Progress);
                         for (int i = 0; i < shares.Length; i++)
-                            if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Id, shares[i]);
+                            if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Definition, shares[i]);
                     }
                 }
             }
@@ -973,8 +976,7 @@ namespace Aevareth.Adventure
             {
                 updated.SetSkillSeed(Encounter.Enemy.Id, battle != null ? battle.EnemySkillSeed : SkillLearning.Seed(updated.GetSkillSeed(Encounter.Enemy.Id), Encounter.Node.Id));
                 updated.MaterializeSkills(Encounter.Enemy);
-                if(battle!=null)
-                    for(int slot=0;slot<battle.EnemySkills.Count;slot++)updated.SetEquippedSkill(Encounter.Enemy,battle.EnemySkills[slot].Id,slot);
+                if (battle != null) updated.SetCapturedSkillLoadout(Encounter.Enemy, battle.EnemySkills);
             }
             if (battle != null)
                 for (int i = 0; i < battle.PlayerPartyCount; i++)
@@ -1147,6 +1149,7 @@ namespace Aevareth.Adventure
                     farmSlots = progress.CopyFarmSlots(),
                     statAllocations = ToAllocations(progress),
                     learnedSkills = ToLearnedSkills(progress),
+                    pendingProgression = new List<PendingMonsterProgression>(progress.PendingProgression.Values).ToArray(),
                     skillUses = ToSkillUses(progress),
                     equippedSkills = ToEquippedSkills(progress),
                     skillSeed = progress.SkillSeed,

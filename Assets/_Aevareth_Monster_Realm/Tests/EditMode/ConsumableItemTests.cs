@@ -84,7 +84,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void DefaultsDefineTheSevenNewItemsAsValidDistinctProducts()
         {
             Assert.That(_catalog.IsValid, Is.True);
-            Assert.That(_catalog.Items.Count, Is.EqualTo(24), "Ten Prisms and fourteen consumables, including the Crystal-priced Aegis Elixir.");
+            Assert.That(_catalog.Items.Count, Is.EqualTo(31), "Ten Prisms, fourteen battle consumables, and seven field items.");
             foreach (string id in NewIds) Assert.That(Item(id)?.IsValid, Is.True, id);
             Assert.That(Item(ItemIds.RevivalPotion).Effect, Is.EqualTo(ItemEffect.Revive));
             Assert.That(Item(ItemIds.RevivalPotion).Percent, Is.EqualTo(100), "The Revival Potion returns a monster at 100% HP.");
@@ -125,7 +125,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.IsValid, Is.True);
             var icons = new System.Collections.Generic.HashSet<Sprite>();
             foreach (var item in saved.Items.Where(item => !item.IsPrism)) { Assert.That(item.Icon, Is.Not.Null, item.Id); icons.Add(item.Icon); }
-            Assert.That(icons.Count, Is.EqualTo(14), "Every consumable has its own icon.");
+            Assert.That(icons.Count, Is.EqualTo(saved.Items.Count(item => !item.IsPrism)), "Every shop item outside the Prisms has its own icon.");
+            Assert.That(icons.Count, Is.GreaterThanOrEqualTo(21), "The Wayfarer foods, Ticket, Tome and Seed keep their own icons.");
+            var training = saved.FindItem(ItemIds.LearnSkillItem);
+            Assert.That(training.DisplayName, Is.EqualTo("Skill Memory Tome"));
+            Assert.That(training.Price, Is.EqualTo(Item(ItemIds.LearnSkillItem).Price));
+            Assert.That(training.Description, Is.EqualTo(Item(ItemIds.LearnSkillItem).Description));
             foreach (string id in NewIds)
             {
                 var item = saved.FindItem(id);

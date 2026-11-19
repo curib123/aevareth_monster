@@ -331,6 +331,7 @@ namespace Aevareth.Editor
                 FantasyUiStyle.ApplyToScene(scene);
                 BattleHudStyle.Apply(canvas.transform);
                 BattleHudArtworkAuthoring.ConfigureResultModal(screen);
+                PostBattleProgressionBuilder.ConfigureCinematic(progression, false);
                 EditorSceneManager.SaveScene(scene, ScenePath);
             }
             finally

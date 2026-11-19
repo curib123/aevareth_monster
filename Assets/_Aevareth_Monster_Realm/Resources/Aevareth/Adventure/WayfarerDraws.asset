@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1143f787b5ce49d485397e094c55a292, type: 3}
+  m_Name: WayfarerDraws
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.WayfarerDrawCatalog
+  _pools:
+  - Mode: 0
+    CrystalCost: 8
+    TicketCost: 1
+    MinimumReward: A growth item or Draw Ticket, with Coins for any bag overflow.
+    Entries:
+    - Label: "Growth Berry \xD72"
+      Weight: 50
+      Kind: 0
+      ItemId: growth-berry
+      Amount: 2
+    - Label: Spirit Fruit
+      Weight: 25
+      Kind: 0
+      ItemId: spirit-fruit
+      Amount: 1
+    - Label: Draw Ticket
+      Weight: 15
+      Kind: 3
+      ItemId: 
+      Amount: 1
+    - Label: Elder Nectar
+      Weight: 8
+      Kind: 0
+      ItemId: elder-nectar
+      Amount: 1
+    - Label: Astral Feast
+      Weight: 2
+      Kind: 0
+      ItemId: astral-feast
+      Amount: 1
+  - Mode: 1
+    CrystalCost: 12
+    TicketCost: 1
+    MinimumReward: One eligible companion or at least 90 Coins.
+    Entries:
+    - Label: Common companion
+      Weight: 80
+      Kind: 4
+      ItemId: 
+      Amount: 90
+    - Label: Rare companion
+      Weight: 20
+      Kind: 5
+      ItemId: 
+      Amount: 160
+  - Mode: 2
+    CrystalCost: 10
+    TicketCost: 1
+    MinimumReward: A growth item, an eligible companion, or Coins in its place.
+    Entries:
+    - Label: "Growth Berry \xD72"
+      Weight: 42
+      Kind: 0
+      ItemId: growth-berry
+      Amount: 2
+    - Label: Spirit Fruit
+      Weight: 24
+      Kind: 0
+      ItemId: spirit-fruit
+      Amount: 1
+    - Label: Elder Nectar
+      Weight: 12
+      Kind: 0
+      ItemId: elder-nectar
+      Amount: 1
+    - Label: Astral Feast
+      Weight: 3
+      Kind: 0
+      ItemId: astral-feast
+      Amount: 1
+    - Label: Common companion
+      Weight: 15
+      Kind: 4
+      ItemId: 
+      Amount: 90
+    - Label: Rare companion
+      Weight: 4
+      Kind: 5
+      ItemId: 
+      Amount: 160
+  - Mode: 3
+    CrystalCost: 0
+    TicketCost: 0
+    MinimumReward: A growth item, a Draw Ticket, or Coins.
+    Entries:
+    - Label: 12 Coins
+      Weight: 55
+      Kind: 1
+      ItemId: 
+      Amount: 12
+    - Label: Growth Berry
+      Weight: 30
+      Kind: 0
+      ItemId: growth-berry
+      Amount: 1
+    - Label: Spirit Fruit
+      Weight: 12
+      Kind: 0
+      ItemId: spirit-fruit
+      Amount: 1
+    - Label: Draw Ticket
+      Weight: 3
+      Kind: 3
+      ItemId: 
+      Amount: 1
+  - Mode: 4
+    CrystalCost: 0
+    TicketCost: 0
+    MinimumReward: An item, Draw Tickets, an eligible Rare companion, or Coins in
+      its place.
+    Entries:
+    - Label: Elder Nectar
+      Weight: 35
+      Kind: 0
+      ItemId: elder-nectar
+      Amount: 1
+    - Label: Astral Feast
+      Weight: 25
+      Kind: 0
+      ItemId: astral-feast
+      Amount: 1
+    - Label: "Draw Ticket \xD72"
+      Weight: 20
+      Kind: 3
+      ItemId: 
+      Amount: 2
+    - Label: Rare companion
+      Weight: 15
+      Kind: 5
+      ItemId: 
+      Amount: 160
+    - Label: "Skill Memory Tome \xD72"
+      Weight: 5
+      Kind: 0
+      ItemId: learn-skill-item
+      Amount: 2

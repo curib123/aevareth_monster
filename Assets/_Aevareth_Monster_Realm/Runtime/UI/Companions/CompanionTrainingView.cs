@@ -34,6 +34,7 @@ namespace Aevareth.UI
         [SerializeField] private GameObject _emptyState;
         [SerializeField] private Image _equipmentBanner;
         [SerializeField] private Sprite[] _skillArtwork = Array.Empty<Sprite>();
+        [SerializeField] private SkillLearningConfirmation _skillLearningConfirmation;
 
         private sealed class Binding
         {
@@ -61,6 +62,7 @@ namespace Aevareth.UI
         private Action _changed, _closed;
         private bool _showSkills, _knownOnly;
         private int _elementIndex = -1;
+        private int _cancelFrame = -1;
         private Vector2 _lastSize;
         private Vector2 _lastDisplay;
         private Rect _lastSafe;
@@ -68,11 +70,14 @@ namespace Aevareth.UI
         private InputField _listeningSearch;
 
         public bool IsOpen { get; private set; }
+        private bool SkillLearningOpen => _skillLearningConfirmation != null && _skillLearningConfirmation.IsOpen;
+        private int LearnSkillItemCount => _session?.Progress.GetItemCount(ItemIds.LearnSkillItem) ?? 0;
 
         public void Open(WorldSession session, string starterId, MonsterDefinition[] catalog, string monsterId,
             Action changed, Action closed)
         {
             Unbind(); ClearRows();
+            if (_skillLearningConfirmation != null) _skillLearningConfirmation.Dismiss();
             _session = session; _starterId = starterId;
             _catalog = catalog ?? Array.Empty<MonsterDefinition>();
             _monster = null;
@@ -80,7 +85,7 @@ namespace Aevareth.UI
                 foreach (MonsterDefinition owned in _session.GetOwnedMonsters(_starterId, _catalog))
                     if (owned.Id == monsterId) { _monster = owned; break; }
             _changed = changed; _closed = closed;
-            _showSkills = false; _knownOnly = false; _elementIndex = -1; _pendingSkillId = null;
+            _showSkills = false; _knownOnly = false; _elementIndex = -1; _cancelFrame = -1; _pendingSkillId = null;
             IsOpen = true;
             transform.SetAsLastSibling();
             gameObject.SetActive(true);
@@ -113,17 +118,27 @@ namespace Aevareth.UI
         public void Close()
         {
             if (!IsOpen) return;
+            if (_skillLearningConfirmation != null) _skillLearningConfirmation.Dismiss();
             IsOpen = false;
             Action closed = _closed; _closed = null; _changed = null;
             gameObject.SetActive(false);
             closed?.Invoke();
         }
 
-        public void OnCancel(BaseEventData eventData) { Close(); eventData.Use(); }
+        public void OnCancel(BaseEventData eventData) { Cancel(); eventData.Use(); }
+
+        private void Cancel()
+        {
+            if (_cancelFrame == Time.frameCount) return;
+            _cancelFrame = Time.frameCount;
+            if (SkillLearningOpen) _skillLearningConfirmation.Cancel();
+            else Close();
+        }
 
         private void OnDisable()
         {
             Unbind(); ClearRows(); _lastFocus = null; _pendingSkillId = null;
+            if (_skillLearningConfirmation != null) _skillLearningConfirmation.Dismiss();
             if (!IsOpen) return;
             IsOpen = false;
             Action closed = _closed; _closed = null; _changed = null;
@@ -139,8 +154,9 @@ namespace Aevareth.UI
             if (EventSystem.current == null) return;
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame())
-            { Close(); return; }
+            { Cancel(); return; }
             GameObject focused = EventSystem.current.currentSelectedGameObject;
+            if (SkillLearningOpen) { _skillLearningConfirmation.KeepFocus(focused); return; }
             if (focused == null || !focused.transform.IsChildOf(transform) || !focused.activeInHierarchy ||
                 (focused.TryGetComponent<Selectable>(out var control) && !control.IsInteractable()))
             { Focus(_close); return; }
@@ -190,6 +206,7 @@ namespace Aevareth.UI
 
         private void ShowTab(bool skills)
         {
+            if (SkillLearningOpen) return;
             _showSkills = skills;
             _growthGroup.SetActive(!skills); _skillGroup.SetActive(skills);
             _equipment.gameObject.SetActive(skills); _filters.gameObject.SetActive(skills);
@@ -203,7 +220,7 @@ namespace Aevareth.UI
             }
             ApplyLayout(); _scroll.StopMovement(); _scroll.verticalNormalizedPosition = 1f;
             ConfigureNavigation();
-            if (skills) SetStatus(_commercePresentation ? "" : "Learn any unlocked move, then choose a slot to equip it. Browsing never changes training.", false);
+            if (skills) SetStatus(_commercePresentation ? "" : "Choose an unlocked skill to learn with a " + SkillLearningConfirmation.ItemName + ".", false);
         }
 
         private void Allocate(MonsterStat stat)
@@ -219,41 +236,58 @@ namespace Aevareth.UI
 
         private void ChooseSkill(string id)
         {
-            if (!IsOpen || _monster == null || _session == null) return;
+            if (!IsOpen || !_showSkills || _monster == null || _session == null || SkillLearningOpen) return;
             BattleSkill skill = BattleSkills.Find(id);
             if (skill == null) return;
-            if (!SkillLearning.Eligible(skill, _monster, _session.Progress.GetMonsterLevel(_monster.Id), _session.Progress.GetMonsterStats(_monster)))
+            _pendingSkillId = null;
+            var known = new HashSet<string>(_session.Progress.GetKnownSkillIds(_monster), StringComparer.Ordinal);
+            if (!known.Contains(id))
             {
-                _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " unlocks at level " + SkillLearning.UnlockLevel(_monster, skill) + ". " + skill.Description, false);
+                Refresh(); SetStatus(skill.DisplayName + " unlocks at level " + SkillLearning.UnlockLevel(_monster, skill) + ". " + skill.Description, false);
                 AevarethUiSkin.ApplyStatusLabel(_status, "state_lock"); AevarethUiRuntime.PlayCue("ui_locked"); return;
             }
             var equipped = _session.Progress.GetEquippedSkills(_monster);
             for (int i = 0; i < equipped.Count; i++)
                 if (equipped[i] != null && equipped[i].Id == id)
-                { _pendingSkillId = null; Refresh(); SetStatus(skill.DisplayName + " is already equipped in slot " + (i + 1) + ". Choose another learned move to replace a slot.", false); return; }
-            var known = new HashSet<string>(_session.Progress.GetKnownSkillIds(_monster), StringComparer.Ordinal);
-            if (!known.Contains(id))
+                { Refresh(); SetStatus(skill.DisplayName + " is already equipped in slot " + (i + 1) + ".", false); return; }
+            if (_session.HasPendingProgressionFor(_monster.Id) || LearnSkillItemCount == 0)
             {
-                if (!_session.TryLearnSkill(_monster.Id, id, _starterId, _catalog))
-                { SetStatus(_session.LastError, true); return; }
-                _changed?.Invoke();
-                AevarethUiRuntime.PlayCue("ui_skill");
+                Refresh();
+                SetStatus(_session.HasPendingProgressionFor(_monster.Id) ? "Finish this companion's progression first." :
+                    "Learning " + skill.DisplayName + " requires 1 " + SkillLearningConfirmation.ItemName + ".", false);
+                return;
             }
             _pendingSkillId = id;
             Refresh();
-            SetStatus("Choose a slot above for " + skill.DisplayName + ". The other three moves stay equipped.", false);
+            SetStatus("Choose a slot for " + skill.DisplayName + ".", false);
             if (_slotButtons.Length > 0) Focus(_slotButtons[0]);
         }
 
         private void Equip(int slot)
         {
-            if (!IsOpen || _monster == null || _session == null || string.IsNullOrEmpty(_pendingSkillId)) return;
-            if (!_session.TryEquipSkill(_monster.Id, _pendingSkillId, slot, _starterId, _catalog))
-            { SetStatus(_session.LastError, true); return; }
-            string name = BattleSkills.Find(_pendingSkillId)?.DisplayName ?? _pendingSkillId;
+            if (!IsOpen || !_showSkills || _monster == null || _session == null || _skillLearningConfirmation == null ||
+                SkillLearningOpen || slot < 0 || slot >= _slotButtons.Length) return;
+            BattleSkill skill = BattleSkills.Find(_pendingSkillId);
+            if (skill == null) return;
+            Button origin = _slotButtons[slot];
+            BattleSkill previous = origin.GetComponent<SkillCardPanel>()?.Skill;
+            _skillLearningConfirmation.Show(skill, previous, slot, LearnSkillItemCount,
+                () => ConfirmSkill(skill, previous?.Id, slot), () => Focus(origin));
+        }
+
+        private void ConfirmSkill(BattleSkill skill, string previousId, int slot)
+        {
+            if (!_session.TryLearnSkill(_monster.Id, skill.Id, slot, previousId, _starterId, _catalog, Guid.NewGuid().ToString("N")))
+            {
+                if (LearnSkillItemCount == 0) _pendingSkillId = null;
+                Refresh();
+                SetStatus(_session.LastError, true);
+                Focus(_pendingSkillId == null ? _skillsTab : _slotButtons[slot]);
+                return;
+            }
             _pendingSkillId = null;
             Refresh(); _changed?.Invoke();
-            SetStatus(name + " equipped in slot " + (slot + 1) + ". Training saved.", false);
+            SetStatus(skill.DisplayName + " equipped in slot " + (slot + 1) + ". Training saved.", false);
             AevarethUiSkin.ApplyStatusLabel(_status, "state_save");
             AevarethUiRuntime.PlayCue("ui_confirm");
             Focus(_skillsTab);
@@ -308,8 +342,8 @@ namespace Aevareth.UI
             var known = new HashSet<string>(progress.GetKnownSkillIds(_monster), StringComparer.Ordinal);
             var equipped = progress.GetEquippedSkills(_monster);
             BattleSkill pending = string.IsNullOrEmpty(_pendingSkillId) ? null : BattleSkills.Find(_pendingSkillId);
-            _equipmentHint.text = pending != null ? "Selected: " + pending.DisplayName + " · choose a slot below" :
-                "YOUR FOUR MOVES · CHOOSE A LEARNED MOVE BELOW";
+            _equipmentHint.text = pending != null ? pending.DisplayName + " \u00b7 choose a slot \u00b7 1 " + SkillLearningConfirmation.ItemName :
+                SkillLearningConfirmation.ItemName + " \u00d7 " + LearnSkillItemCount + " \u00b7 1 per skill change";
             if (_equipmentBanner != null && !_commercePresentation) _equipmentBanner.color = pending != null ? new Color(.18f, .16f, .10f) : new Color(.055f, .085f, .12f);
             for (int i = 0; i < _slotButtons.Length; i++)
             {
@@ -327,7 +361,7 @@ namespace Aevareth.UI
             foreach (SkillRow row in _rows)
             {
                 BattleSkill skill = row.Skill;
-                bool learned = known.Contains(skill.Id), unlocked = SkillLearning.Eligible(skill, _monster, level, stats);
+                bool unlocked = known.Contains(skill.Id);
                 int equippedSlot = -1;
                 for (int i = 0; i < equipped.Count; i++)
                     if (equipped[i] != null && equipped[i].Id == skill.Id) { equippedSlot = i; break; }
@@ -337,15 +371,16 @@ namespace Aevareth.UI
                 row.Meta.text = Elements.DisplayName(skill.Element) + " · " + skill.Type + " · " + skill.Tier + " · " + _session.Progress.GetSkillUses(_monster.Id,skill) + "/" + skill.MaxUses + " uses";
                 row.Details.text = skill.Description;
                 row.Border.color = selected ? Gold : new Color(.27f, .36f, .44f);
-                row.State.text = equippedSlot >= 0 ? "LEARNED · EQUIPPED IN SLOT " + (equippedSlot + 1) :
-                    selected ? "SELECTED · CHOOSE A SLOT ABOVE" : learned ? "LEARNED · READY TO EQUIP" : unlocked ? "AVAILABLE TO LEARN" :
+                row.State.text = equippedSlot >= 0 ? "EQUIPPED IN SLOT " + (equippedSlot + 1) :
+                    selected ? "SELECTED · CHOOSE A SLOT ABOVE" : unlocked ? "UNLOCKED · UNEQUIPPED" :
                     "LOCKED · LEVEL " + SkillLearning.UnlockLevel(_monster, skill);
-                row.State.color = _commercePresentation ? CommerceUi.Ink : learned ? Gold : unlocked ? Ivory : Muted;
-                row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : learned ? "CHOOSE SLOT" : unlocked ? "LEARN MOVE" : "LV. " + SkillLearning.UnlockLevel(_monster, skill);
-                SkillCardPanel.Attach(row.Button).Show(skill,SkillArtworkView.Resolve(skill),learned?progress.GetSkillUses(_monster.Id,skill):-1,row.State.text,!learned&&!unlocked);
+                row.State.color = _commercePresentation ? CommerceUi.Ink : unlocked ? Gold : Muted;
+                row.Action.text = equippedSlot >= 0 ? "EQUIPPED" : selected ? "SELECTED" : unlocked ? "LEARN MOVE" : "LV. " + SkillLearning.UnlockLevel(_monster, skill);
+                SkillCardPanel.Attach(row.Button).Show(skill,SkillArtworkView.Resolve(skill),unlocked?progress.GetSkillUses(_monster.Id,skill):-1,row.State.text,!unlocked,
+                    preserveStateWhenDepleted:true);
                 // Locked and equipped cards stay focusable so controller users can read every move.
                 row.Button.interactable = true;
-                if(row.Button.GetComponent<SkillCardPanel>()==null)AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, learned, unlocked);
+                if(row.Button.GetComponent<SkillCardPanel>()==null)AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, unlocked, unlocked);
             }
             ApplyFilters();
             if (_commercePresentation) ApplyCommerceTraining();
@@ -408,7 +443,7 @@ namespace Aevareth.UI
         {
             _elementFilterLabel.text = _elementIndex < 0 ? "ELEMENT: ALL  ›" :
                 "ELEMENT: " + Elements.DisplayName(Elements.All[_elementIndex]).ToUpperInvariant() + "  ›";
-            _knownFilterLabel.text = _knownOnly ? "SHOW: LEARNED  ›" : "SHOW: ALL MOVES  ›";
+            _knownFilterLabel.text = _knownOnly ? "SHOW: UNLOCKED  ›" : "SHOW: ALL MOVES  ›";
             var known = _monster != null && _session != null ? new HashSet<string>(
                 _session.Progress.GetKnownSkillIds(_monster), StringComparer.Ordinal) : new HashSet<string>();
             string query = _searchInput != null ? _searchInput.text.Trim() : string.Empty;
@@ -465,6 +500,7 @@ namespace Aevareth.UI
 
         private void ConfigureNavigation()
         {
+            if (SkillLearningOpen) return;
             var controls = new List<Selectable>();
             AddControl(controls, _close);
             if(_commercePresentation)foreach(var chrome in new[]{_commerceHeader,_commerceDock})if(chrome!=null)foreach(var control in chrome.GetComponentsInChildren<Selectable>())AddControl(controls,control);

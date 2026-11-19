@@ -185,7 +185,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(saved.IsValid, Is.True);
                 var restored = Restore(saved,player,enemy);
                 Assert.That(restored.PlayerHp, Is.EqualTo(battle.PlayerHp));
-                Assert.That(restored.Skills, Has.Count.EqualTo(4));
+                // A checkpoint restores the moves it saved; it never equips an extra move the player did not choose.
+                Assert.That(restored.Skills, Has.Count.EqualTo(saved.playerMoves.Length));
                 Assert.That(restored.Skills.All(s => player.SkillProgression.Contains(s.Id)), Is.True);
                 Assert.That(restored.GetSkillUses(restored.Skills.ToList().FindIndex(s=>s.Id=="grass-grovebark-bulwark")), Is.EqualTo(1));
                 Assert.That(restored.GetSkillUses(restored.Skills.ToList().FindIndex(s=>s.Id=="grass-root-aegis")), Is.EqualTo(2));

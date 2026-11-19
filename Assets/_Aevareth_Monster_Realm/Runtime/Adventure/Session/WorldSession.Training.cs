@@ -8,7 +8,7 @@ namespace Aevareth.Adventure
         [Serializable] private sealed class AllocationData
         { public string monsterId; public int offence, defence, hp, critical; }
         [Serializable] private sealed class SkillData
-        { public string monsterId; public string[] skillIds; }
+        { public string monsterId; public string[] skillIds; public bool fixedSlots; }
 
         public bool TryAllocateStat(string monsterId, MonsterStat stat, string starterId, MonsterDefinition[] catalog)
         {
@@ -43,48 +43,56 @@ namespace Aevareth.Adventure
             return true;
         }
 
-        public bool TryLearnSkill(string monsterId, string skillId, string starterId, MonsterDefinition[] catalog)
+        public bool TryLearnSkill(string monsterId, string skillId, int slot, string expectedSkillId,
+            string starterId, MonsterDefinition[] catalog, string confirmationId)
         {
-            if (!TryTrainingMonster(monsterId, starterId, catalog, out MonsterDefinition monster)) return false;
-            BattleSkill skill = BattleSkills.Find(skillId);
-            if (skill == null) return TrainingError("Choose a skill from the training library.");
-            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monsterId), Progress.GetMonsterStats(monster)))
-                return TrainingError("This skill is not unlocked in this companion's progression.");
-            foreach (string known in Progress.GetKnownSkillIds(monster))
-                if (known == skill.Id) { LastError = string.Empty; return true; }
-            WorldProgress updated = Progress.Copy(); updated.MaterializeSkills(monster); updated.LearnSkill(monsterId, skill.Id);
+            if (!ValidMonsterId(monsterId) || !ValidMonsterId(skillId))
+                return TrainingError("Choose an owned companion and unlocked skill.");
+            string operation = "learn-skill:" + monsterId + ":" + skillId + ":" + slot + ":" + (expectedSkillId ?? string.Empty);
+            if (!CheckCommerceReceipt(confirmationId, operation, out bool done)) return false;
+            if (done) return true;
+            if (!TryTrainingMonster(monsterId, starterId, catalog, out var monster)) return false;
+            if (HasPendingProgressionFor(monsterId))
+                return TrainingError("Finish this companion's progression first.");
+            if (!ValidateSkillChange(monster, skillId, slot, expectedSkillId)) return false;
+
+            var updated = Progress.Copy();
+            updated.MaterializeSkills(monster);
+            updated.SetEquippedSkill(monster, skillId, slot);
+            if (!updated.ChangeItem(ItemIds.LearnSkillItem, -1))
+                return TrainingError("You need a Skill Memory Tome to change this slot.");
+            updated.RecordCommerceReceipt(confirmationId, operation);
             return CommitTraining(updated);
         }
 
-        public bool TryEquipSkill(string monsterId, string skillId, int slot, string starterId, MonsterDefinition[] catalog)
+        private bool ValidateSkillChange(MonsterDefinition monster, string skillId, int slot, string expectedSkillId)
         {
-            if (!TryTrainingMonster(monsterId, starterId, catalog, out MonsterDefinition monster)) return false;
             if (slot < 0 || slot >= 4) return TrainingError("Choose one of the four skill slots.");
             BattleSkill skill = BattleSkills.Find(skillId);
-            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monsterId), Progress.GetMonsterStats(monster)))
+            if (!SkillLearning.Eligible(skill, monster, Progress.GetMonsterLevel(monster.Id), Progress.GetMonsterStats(monster)))
                 return TrainingError("This skill is unavailable at the companion's current level.");
-            bool learned = false;
-            foreach (string known in Progress.GetKnownSkillIds(monster)) if (known == skillId) { learned = true; break; }
-            if (!learned) return TrainingError("Learn this skill before equipping it.");
             IReadOnlyList<BattleSkill> equipped = Progress.GetEquippedSkills(monster);
-            for (int i = 0; i < equipped.Count; i++)
-                if (equipped[i] != null && equipped[i].Id == skillId)
-                {
-                    if (i == slot) { LastError = string.Empty; return true; }
-                    return TrainingError("Each equipped move must be distinct. This skill is already in slot " + (i + 1) + ".");
-                }
-            WorldProgress updated = Progress.Copy(); updated.MaterializeSkills(monster); updated.SetEquippedSkill(monster, skillId, slot);
-            return CommitTraining(updated);
+            if ((equipped[slot]?.Id ?? string.Empty) != (expectedSkillId ?? string.Empty))
+                return TrainingError("This slot changed. Choose its skill again before confirming.");
+            foreach (var current in equipped)
+                if (current?.Id == skill.Id) return TrainingError("This skill is already equipped.");
+            return true;
         }
 
         private bool TryTrainingMonster(string monsterId, string starterId, MonsterDefinition[] catalog, out MonsterDefinition monster)
         {
+            string error = TrainingMonsterError(monsterId, starterId, catalog, out monster);
+            return error.Length == 0 || TrainingError(error);
+        }
+
+        private string TrainingMonsterError(string monsterId, string starterId, MonsterDefinition[] catalog, out MonsterDefinition monster)
+        {
             monster = null;
-            if (!string.IsNullOrEmpty(_loadError)) return TrainingError(_loadError);
-            if (IsTravelling || Encounter != null || HasPendingBattle) return TrainingError("Finish or cancel the current journey action before training.");
+            if (!string.IsNullOrEmpty(_loadError)) return _loadError;
+            if (IsTravelling || Encounter != null || HasPendingBattle) return "Finish or cancel the current journey action before training.";
             foreach (MonsterDefinition owned in GetOwnedMonsters(starterId, catalog))
-                if (owned.Id == monsterId) { monster = owned; return true; }
-            return TrainingError("Choose an owned companion from your collection to train.");
+                if (owned.Id == monsterId) { monster = owned; return string.Empty; }
+            return "Choose an owned companion from your collection to train.";
         }
         private bool TrainingError(string message) { LastError = message; return false; }
         private bool CommitTraining(WorldProgress updated)
@@ -139,6 +147,12 @@ namespace Aevareth.Adventure
                 foreach (SkillData record in records)
                     yield return new KeyValuePair<string, string[]>(record.monsterId, (string[])record.skillIds.Clone());
         }
+        private static IEnumerable<string> ReadFixedSkillSlots(SkillData[] records)
+        {
+            if (records != null)
+                foreach (var record in records)
+                    if (record.fixedSlots) yield return record.monsterId;
+        }
         private static AllocationData[] ToAllocations(WorldProgress progress)
         {
             var records = new List<AllocationData>();
@@ -158,7 +172,8 @@ namespace Aevareth.Adventure
         {
             var records = new List<SkillData>();
             foreach (var record in progress.EquippedSkills)
-                records.Add(new SkillData { monsterId = record.Key, skillIds = (string[])record.Value.Clone() });
+                records.Add(new SkillData { monsterId = record.Key, skillIds = (string[])record.Value.Clone(),
+                    fixedSlots = progress.HasFixedSkillSlots(record.Key) });
             return records.ToArray();
         }
     }

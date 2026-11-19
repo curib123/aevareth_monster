@@ -124,6 +124,7 @@ namespace Aevareth.UI
         }
         private void OnDisable()
         {
+            ResetSkillLearning();
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
             _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
             foreach(var pair in _listeners)if(pair.Key!=null)pair.Key.onClick.RemoveListener(pair.Value);_listeners.Clear();
@@ -137,9 +138,10 @@ namespace Aevareth.UI
         }
         public void Open(WorldSession session,string starterId,Action closed,Action<string> train=null)
         {
+            ResetSkillLearning();
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
             _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;SetLibraryPartyNotice(string.Empty);
-            _monsterSession=session;_recoveryRevision=session?.RecoveryRevision??0;_monsterStarter=starterId;_pendingMonsterSkill=null;_monsterTab=0;
+            _monsterSession=session;_recoveryRevision=session?.RecoveryRevision??0;_monsterStarter=starterId;_monsterTab=0;
             _ownedLibrary=false;
             _index=new MonsterCodexIndex(_catalog,_maps,session?.Progress,starterId);
             _train=train;_directDetail=false;
@@ -165,6 +167,7 @@ namespace Aevareth.UI
         public void Close()
         {
             if(!IsOpen)return;
+            ResetSkillLearning();
             if(_removeConfirmRoot!=null)_removeConfirmRoot.SetActive(false);
             _pendingRemoval=null;_removalOrigin=null;_removalFromLibrary=false;
             IsOpen=false;Action callback=_closed;_closed=null;
@@ -271,7 +274,8 @@ namespace Aevareth.UI
         {
             bool changed=!IsDetailOpen||_entry==null||_entry.Id!=entry.Id;
             if(_partyNotice!=null)_partyNotice.text=string.Empty;
-            _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;_pendingMonsterSkill=null;
+            ResetSkillLearning();
+            _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;
             if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Level<=entry.CompanionLevel)_form=i;
             foreach(var card in _cards)
             {
@@ -289,6 +293,7 @@ namespace Aevareth.UI
         {
             if(_directDetail){Close();return;}
             bool changed=IsDetailOpen;
+            ResetSkillLearning();
             _detail.SetActive(false);_library.SetActive(true);_cancelFrame=Time.frameCount;
             RefreshResults();
             ConfigureNavigation();
@@ -539,6 +544,8 @@ namespace Aevareth.UI
             if(_entry!=null&&_entry.Discovered&&_monsterTab==1)
             {
                 DetailAuthoredText(_equippedLabel,rowWidth,ref top);
+                DetailAuthoredText(_monsterSkillItemCount,rowWidth,ref top);
+                DetailAuthoredText(_monsterSkillNotice,rowWidth,ref top);
                 if(_entry.Owned&&_equippedRoot!=null)
                 {
                     int columns=rowWidth>=760?2:1;float cardWidth=(rowWidth-12*(columns-1))/columns;
@@ -552,7 +559,6 @@ namespace Aevareth.UI
                     }
                     float total=Mathf.Max(0,rowTop-12);PlaceTop(_equippedRoot,rowWidth*.5f,top,rowWidth,total);top+=total+16;
                 }
-                DetailAuthoredText(_monsterSkillNotice,rowWidth,ref top);
                 DetailAuthoredText(_skillLibraryLabel,rowWidth,ref top);
                 foreach(var panel in _skillPanels)if(panel!=null&&panel.gameObject.activeSelf)
                 {float cardHeight=panel.LayoutArchive(rowWidth,true,true);PlaceTop((RectTransform)panel.transform,rowWidth*.5f,top,rowWidth,cardHeight);top+=cardHeight+14;}
@@ -637,6 +643,7 @@ namespace Aevareth.UI
             var input=EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if(input?.cancel?.action!=null&&input.cancel.action.WasPerformedThisFrame()){Cancel();return;}
             GameObject focus=EventSystem.current.currentSelectedGameObject;
+            if (SkillLearningOpen) { _skillLearningConfirmation.KeepFocus(focus); return; }
             if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy)
             {
                 if(focus==null||!focus.activeInHierarchy||!focus.transform.IsChildOf(_removeConfirmRoot.transform))Select(_removeCancelButton);
@@ -653,6 +660,7 @@ namespace Aevareth.UI
         }
         private void ConfigureNavigation()
         {
+            if (SkillLearningOpen) return;
             GameObject page=_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy?_removeConfirmRoot:IsDetailOpen?_detail:_library;if(page==null)return;
             var controls=new List<Selectable>();
             foreach(var control in page.GetComponentsInChildren<Selectable>())if(control.IsInteractable())controls.Add(control);
@@ -677,7 +685,9 @@ namespace Aevareth.UI
         private void Cancel()
         {
             if(_cancelFrame==Time.frameCount)return;_cancelFrame=Time.frameCount;
+            if (SkillLearningOpen) { _skillLearningConfirmation.Cancel(); return; }
             if(_removeConfirmRoot!=null&&_removeConfirmRoot.activeInHierarchy){CancelCollectionRemoval();return;}
+            if (_pendingMonsterSkill != null) { ResetSkillLearning(); RefreshDetail(); return; }
             if(_search.isFocused){_search.DeactivateInputField();Select(_close);return;}
             if(IsDetailOpen)BackToLibrary();else if(_filtersOpen)SetFiltersOpen(false);else Close();
         }

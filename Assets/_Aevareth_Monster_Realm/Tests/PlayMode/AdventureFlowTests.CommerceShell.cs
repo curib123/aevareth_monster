@@ -15,7 +15,8 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, NUnit.Framework.Timeout(600000)]
         public IEnumerator SharedMonsterTabsAllocateAndEquipTheSelectedCompanion()
         {
-            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
+            File.WriteAllText(WorldPath, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(45) + "}],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             yield return LoadScene(HomePath);
             yield return Click(FindButton("Companion Nameplate"));
             var view=SceneComponent<MonsterCodexView>();var session=AppRoot.Instance.World;
@@ -28,23 +29,28 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("Monster Skills Tab"));
             var known=session.Progress.GetKnownSkillIds(monster);
             var equipped=session.Progress.GetEquippedSkills(monster);
-            var skill=SkillLearning.Progression(monster).First(s=>known.Contains(s.Id)&&!equipped.Any(item=>item!=null&&item.Id==s.Id));
-            var move=view.GetComponentsInChildren<SkillCardPanel>().Single(panel=>panel.name.StartsWith("CodexSkill_")&&panel.Skill==skill).GetComponent<Button>();
+            var skill=SkillLearning.Progression(monster).Where(s=>known.Contains(s.Id)&&!equipped.Any(item=>item!=null&&item.Id==s.Id))
+                .OrderBy(s=>s.Type==SkillType.Attack?0:1).First();
+            var move=view.GetComponentsInChildren<SkillCardPanel>().Single(panel=>panel.name.StartsWith("CodexSkill_")&&panel.Skill?.Id==skill.Id).GetComponent<Button>();
             var roleIcon=move.GetComponentInChildren<SkillRoleIcon>(true);
             Assert.That(roleIcon,Is.Not.Null);Assert.That(roleIcon.isActiveAndEnabled,Is.True);
             Assert.That(roleIcon.Role,Is.EqualTo(skill.Role));
-            Assert.That(move.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(move.gameObject);yield return null;yield return null;
-            yield return Click(move);
+            // The icon carries an attack's Ranged or Direct role; Buff, Shield and Debuff moves name their type, which matches their role.
+            if(skill.Type==SkillType.Attack)
+                Assert.That(move.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
+            string before = File.ReadAllText(WorldPath);
+            yield return ClickCodexSkillAndSlot(skill.Id, 1);
             Assert.That(session.Progress.GetKnownSkillIds(monster),Does.Contain(skill.Id));
-            var slot=FindButton("Codex Equipped Slot 1");
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(slot.gameObject);yield return null;yield return null;
-            yield return Click(slot);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before));
+            yield return ConfirmCodexSkill();
+            var slot=FindButton("Codex Equipped Slot 1", false);
             Assert.That(new WorldSession(WorldPath).Progress.GetEquippedSkills(monster)[0].Id,Is.EqualTo(skill.Id));
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
             var slotRole=slot.GetComponentInChildren<SkillRoleIcon>(true);
             Assert.That(slotRole,Is.Not.Null);Assert.That(slotRole.isActiveAndEnabled,Is.True);
             Assert.That(slotRole.Role,Is.EqualTo(skill.Role));
-            Assert.That(slot.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
+            if(skill.Type==SkillType.Attack)
+                Assert.That(slot.GetComponentsInChildren<Text>(true).Single(t=>t.name=="Skill Role").text,Does.Not.Contain(skill.Role.ToString()));
             Assert.That(SceneComponent<MonsterCodexView>(),Is.SameAs(view));
         }
 

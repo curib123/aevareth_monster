@@ -1,9 +1,11 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -12,6 +14,7 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ProgressionSequenceViewTests
     {
+        private const string AssetsRoot = "Assets/_Aevareth_Monster_Realm/";
         private GameObject _root;
         private MonsterDefinition _monster, _other;
         private Texture2D _texture;
@@ -51,6 +54,54 @@ namespace Aevareth.Tests.EditMode
             AevarethUiPreferences.ReducedMotion=_reducedMotion; AevarethUiPreferences.ReducedFlash=_reducedFlash;
             if (_root != null) Object.DestroyImmediate(_root);
             foreach (Object asset in new Object[]{_monster,_other,_first,_second,_texture}) if(asset!=null) Object.DestroyImmediate(asset);
+        }
+
+        [Test]
+        public void SavedBattleAndJourneyProgressionBindTheirCinematicAndAllFourChoices()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                AssetsRoot + "Prefabs/UI/Components/AevarethProgressionSequence.prefab")?.GetComponent<ProgressionSequenceController>();
+            Assert.That(prefab, Is.Not.Null);
+            Check(prefab, true);
+
+            var scene = EditorSceneManager.OpenPreviewScene(AssetsRoot + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var controller = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<ProgressionSequenceController>(true)).Single();
+                Check(controller, false);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+
+            static void Check(ProgressionSequenceController controller, bool standalone)
+            {
+                var data = new SerializedObject(controller);
+                Assert.That(data.FindProperty("_standalone").boolValue, Is.EqualTo(standalone));
+                Assert.That(controller.gameObject.activeSelf, Is.False);
+                var overlay = (GameObject)data.FindProperty("_modalRoot").objectReferenceValue;
+                Assert.That(overlay, Is.Not.Null);
+                Assert.That(overlay.activeSelf, Is.False);
+                Assert.That(overlay.GetComponent<Image>().raycastTarget, Is.True);
+                Assert.That(overlay.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null);
+                foreach (string field in new[] { "_portrait", "_afterPortrait", "_effects", "_skillArt", "_skillEffects",
+                    "_travelingSkill", "_saveNotice", "_advance", "_skipSkill", "_evolutionChargeSound", "_skillSound", "_slotSound" })
+                    Assert.That(data.FindProperty(field).objectReferenceValue, Is.Not.Null, field);
+                var slots = data.FindProperty("_loadoutSlots");
+                var labels = data.FindProperty("_loadoutSlotLabels");
+                Assert.That(slots.arraySize, Is.EqualTo(4));
+                Assert.That(labels.arraySize, Is.EqualTo(4));
+                for (int i = 0; i < 4; i++)
+                {
+                    var button = (Button)slots.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.That(button.gameObject.name, Is.EqualTo("Progression Skill Slot " + (i + 1)));
+                    Assert.That(button.transform.IsChildOf(overlay.transform), Is.True);
+                    Assert.That(labels.GetArrayElementAtIndex(i).objectReferenceValue, Is.EqualTo(button.GetComponentInChildren<Text>(true)));
+                }
+                var sounds = data.FindProperty("_evolutionSounds");
+                Assert.That(sounds.arraySize, Is.EqualTo(10));
+                for (int i = 0; i < sounds.arraySize; i++)
+                    Assert.That(sounds.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null, ((MapElement)i).ToString());
+            }
         }
         [Test] public void SkipShowsTheExactFinalExpLevelStageAndSprite()
         {
@@ -97,6 +148,28 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_afterPortrait.gameObject.activeSelf,Is.False);
             Assert.That(_flash.color,Is.EqualTo(Color.clear));
         }
+
+        [Test] public void EvolutionRevealMomentCrossfadesTheTwoAuthoredFormsAndSettlesAtFullSize()
+        {
+            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1080);
+            const float reveal = .55f;
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_evolutionRevealMoment").floatValue = reveal;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Preview(receipt, "Evolution", reveal);
+            Assert.That(_portrait.sprite, Is.SameAs(_first));
+            Assert.That(_afterPortrait.sprite, Is.SameAs(_second));
+            Assert.That(_portrait.color.a, Is.EqualTo(.5f).Within(.001f));
+            Assert.That(_afterPortrait.color.a, Is.EqualTo(.5f).Within(.001f));
+            Assert.That(_flash.color.a, Is.GreaterThan(0f));
+            Preview(receipt, "Evolution", .83f);
+            Assert.That(_afterPortrait.color.a, Is.EqualTo(1f));
+            Assert.That(_afterPortrait.rectTransform.localScale.x, Is.GreaterThan(1f));
+            Preview(receipt, "Evolution", 1f);
+            Assert.That(_afterPortrait.color, Is.EqualTo(Color.white));
+            Assert.That(_afterPortrait.rectTransform.localScale, Is.EqualTo(Vector3.one));
+        }
+
         [Test] public void SkillUnlockAnimatesTheSkillNameAndSettlesWithSkipRestoringIt()
         {
             var skills=new GameObject("Skills",typeof(RectTransform),typeof(Text)).GetComponent<Text>();
@@ -166,7 +239,7 @@ namespace Aevareth.Tests.EditMode
         {
             var first=MonsterProgressionRecord.Preview(_monster,0,100);
             var second=MonsterProgressionRecord.Preview(_other,880,1080);
-            Call("Present",new[]{first,second,first},false);
+            ((ProgressionSequenceController)_controller).Present(new[] { first, second, first }, false);
             Assert.That(Value("ParticipantCount"),Is.EqualTo(2));
             Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));
             Assert.That(_portrait.sprite,Is.SameAs(_second));
@@ -183,7 +256,7 @@ namespace Aevareth.Tests.EditMode
             Call("Hide");
             Assert.That(label.rectTransform.anchoredPosition, Is.EqualTo(origin), "Builder cleanup must preserve authored placement before first enable.");
             var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1097);
-            Call("Present", new[]{receipt}, false);
+            ((ProgressionSequenceController)_controller).Present(new[] { receipt }, false);
             label.rectTransform.anchoredPosition += Vector2.up * 65;
             _root.SetActive(false);
             _root.SetActive(true);

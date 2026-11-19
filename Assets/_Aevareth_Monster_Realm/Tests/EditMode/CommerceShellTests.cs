@@ -46,6 +46,30 @@ namespace Aevareth.Tests.EditMode
             Assert.That(shell.GetComponentsInChildren<Image>(true).Count(image=>image.enabled&&image.sprite==CommerceUiTheme.Load().Terrace),Is.EqualTo(1));
         }
 
+        [Test]
+        public void DrawHubUsesOneAuthoredPageAndResultOverlayInTheSharedShopShell()
+        {
+            var shell = AssetDatabase.LoadAssetAtPath<GameObject>(Aevareth.Editor.CommerceShellBuilder.PrefabPath);
+            var hub = shell.GetComponentsInChildren<WayfarerDrawView>(true).Single();
+            var fields = new SerializedObject(hub);
+            Assert.That(hub.gameObject.activeSelf, Is.False);
+            var modes = fields.FindProperty("_modes");
+            Assert.That(modes.arraySize, Is.EqualTo(5));
+            Assert.That(Enumerable.Range(0, modes.arraySize).Select(i =>
+                ((Button)modes.GetArrayElementAtIndex(i).objectReferenceValue).name), Is.EqualTo(new[]
+                {
+                    "Draw Mode Item Draws", "Draw Mode Monster Draws", "Draw Mode Mixed Draws",
+                    "Draw Mode Free Daily Spin", "Draw Mode Weekly Special Draw"
+                }));
+            var entry = (Button)fields.FindProperty("_shopEntry").objectReferenceValue;
+            Assert.That(entry.GetComponentInParent<InventoryShopView>(true).UsesUnifiedShop, Is.True);
+            var result = (GameObject)fields.FindProperty("_result").objectReferenceValue;
+            Assert.That(result.activeSelf, Is.False);
+            Assert.That(result.transform.parent, Is.SameAs(hub.transform.parent), "The result covers the entire commerce frame.");
+            foreach (string control in new[] { "_skip", "_done" })
+                Assert.That(((Button)fields.FindProperty(control).objectReferenceValue).transform.IsChildOf(result.transform), Is.True);
+        }
+
         [TestCase("Home/Home")]
         [TestCase("World Map/World Map")]
         public void StaticCommerceShellExistsBeforePlayWithSavedBindings(string sceneName)
@@ -62,7 +86,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(shells[0]),
                     Is.EqualTo(Root + "/Prefabs/UI/CommerceShell.prefab"));
                 var serialized = new SerializedObject(hosts[0]);
-                foreach (string name in new[] { "_overlay", "_frame", "_header", "_dock", "_coins", "_close", "_avatar", "_bag", "_shop", "_gear", "_adventurerHead", "_inventory", "_settings", "_identityPanel", "_identityName", "_identityDetails", "_identityHead", "_identityClose", "_firstBondArt", "_firstBondName" })
+                foreach (string name in new[] { "_overlay", "_frame", "_header", "_dock", "_coins", "_close", "_avatar", "_bag", "_shop", "_gear", "_adventurerHead", "_inventory", "_drawHub", "_settings", "_identityPanel", "_identityName", "_identityDetails", "_identityHead", "_identityClose", "_firstBondArt", "_firstBondName" })
                 {
                     var field = serialized.FindProperty(name);
                     Assert.That(field, Is.Not.Null, name);

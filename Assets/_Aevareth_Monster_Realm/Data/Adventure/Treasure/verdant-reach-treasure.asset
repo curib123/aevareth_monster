@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.TreasureRewardTable
   MinimumCoins: 35
   MaximumCoins: 65
+  MinimumCrystals: 0
+  MaximumCrystals: 0
   ItemRolls: 1
   Entries:
   - ItemId: vital-draught
@@ -29,5 +31,15 @@ MonoBehaviour:
   - ItemId: 
     UseWorldPrism: 1
     Weight: 4
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: growth-berry
+    UseWorldPrism: 0
+    Weight: 4
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: draw-ticket
+    UseWorldPrism: 0
+    Weight: 2
     MinimumCount: 1
     MaximumCount: 1

@@ -3030,7 +3030,11 @@ MonoBehaviour:
     RewardCoins: 110
     RewardExperience: 34476
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: elder-nectar
+      Count: 1
+    - ItemId: draw-ticket
+      Count: 1
     Postgame: 0
   - Id: dawnspire-sanctuary-star-3
     MapId: dawnspire-sanctuary
@@ -3210,7 +3214,11 @@ MonoBehaviour:
     RewardCoins: 43
     RewardExperience: 190
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: training-reset-seed
+      Count: 1
     Postgame: 0
   - Id: dawnspire-sanctuary-local-gate-latch-offer
     MapId: dawnspire-sanctuary
