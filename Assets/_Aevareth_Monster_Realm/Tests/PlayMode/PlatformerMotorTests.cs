@@ -88,6 +88,21 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator GroundedWaitsForPhysicalSupport()
+        {
+            _body.position = new Vector2(0f, .55f);
+            _body.linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            Assert.That(_body.position.y, Is.GreaterThan(.52f), "The falling body is still above the floor.");
+            Assert.That(_motor.Grounded, Is.False, "Grounded animation and dust require a supporting contact.");
+
+            for (int i = 0; i < 12 && !_motor.Grounded; i++) yield return new WaitForFixedUpdate();
+            Assert.That(_motor.Grounded, Is.True, "The motor must recognize the floor after landing.");
+            Assert.That(_body.position.y, Is.EqualTo(.5f).Within(.02f));
+        }
+
+        [UnityTest]
         public IEnumerator JumpJustAfterLeavingALedgeIsForgivenButCannotRepeat()
         {
             for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();

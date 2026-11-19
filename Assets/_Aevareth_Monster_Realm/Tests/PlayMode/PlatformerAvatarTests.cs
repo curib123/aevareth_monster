@@ -103,7 +103,8 @@ namespace Aevareth.Tests.PlayMode
                     Set(app, "_profile", new JourneyProfile(characterId));
                     var floor = new GameObject("Floor");
                     floor.transform.position = new Vector2(0f, -.5f);
-                    floor.AddComponent<BoxCollider2D>().size = new Vector2(30f, 1f);
+                    var floorShape = floor.AddComponent<BoxCollider2D>();
+                    floorShape.size = new Vector2(30f, 1f);
                     var player = Object.Instantiate(prefab, new Vector3(0f, .02f, 0f), Quaternion.identity);
                     GameObject wall = null, ceiling = null;
                     try
@@ -114,9 +115,18 @@ namespace Aevareth.Tests.PlayMode
                         Assert.That(animator, Is.Not.Null, characterId + " needs an authored Animator");
                         var renderer = animator.GetComponent<SpriteRenderer>();
                         Assert.That(renderer, Is.Not.Null);
+                        void AssertStandingOnFloor(string phase)
+                        {
+                            Assert.That(motor.Grounded, Is.True, characterId + " " + phase);
+                            Assert.That(renderer.transform.position.y, Is.EqualTo(floorShape.bounds.max.y).Within(.02f),
+                                characterId + " " + phase + " must keep its authored sole anchor on the floor.");
+                        }
+
                         var expected = typeof(PlatformerAvatar).GetField("_" + characterId + "Controller", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(avatar);
                         Assert.That(animator.runtimeAnimatorController, Is.SameAs(expected));
+                        for (int i = 0; i < 10 && !motor.Grounded; i++) yield return new WaitForFixedUpdate();
                         yield return WaitForState(animator, "Idle", 2f);
+                        AssertStandingOnFloor("idle");
                         Capture(animator, characterId, "idle");
                         float blinkDeadline = Time.realtimeSinceStartup + 4f;
                         while ((renderer.sprite == null || renderer.sprite.name != "Platformer_Blink") &&
@@ -129,7 +139,12 @@ namespace Aevareth.Tests.PlayMode
                         Assert.That(renderer.flipX, Is.False);
                         var steps = new HashSet<Sprite>();
                         float walkDeadline = Time.realtimeSinceStartup + .6f;
-                        while (Time.realtimeSinceStartup < walkDeadline) { steps.Add(renderer.sprite); yield return null; }
+                        while (Time.realtimeSinceStartup < walkDeadline)
+                        {
+                            AssertStandingOnFloor("walk");
+                            steps.Add(renderer.sprite);
+                            yield return null;
+                        }
                         Assert.That(steps.Count, Is.GreaterThanOrEqualTo(3), characterId + " should alternate walking poses");
                         var setRunning = typeof(PlatformerMotor).GetMethod("SetRunning", new[] { typeof(bool) });
                         Assert.That(setRunning, Is.Not.Null, "The motor must expose running input.");
@@ -137,6 +152,12 @@ namespace Aevareth.Tests.PlayMode
                         yield return new WaitForSeconds(.12f);
                         Assert.That(animator.GetFloat("WalkRate"), Is.GreaterThan(1.1f),
                             characterId + " should animate a faster stride while running.");
+                        float runDeadline = Time.realtimeSinceStartup + .45f;
+                        while (Time.realtimeSinceStartup < runDeadline)
+                        {
+                            AssertStandingOnFloor("run");
+                            yield return null;
+                        }
                         setRunning.Invoke(motor, new object[] { false });
                         motor.SetMove(.5f);
                         yield return new WaitForSeconds(.12f);
@@ -377,7 +398,7 @@ namespace Aevareth.Tests.PlayMode
             finally { setInstance.Invoke(null, new object[] { previousApp }); Object.Destroy(appObject); Object.Destroy(eventObject); }
         }
 
-        private static IEnumerator WaitForState(Animator animator, string name, float timeout)
+        internal static IEnumerator WaitForState(Animator animator, string name, float timeout)
         {
             float until = Time.realtimeSinceStartup + timeout;
             while (Time.realtimeSinceStartup < until)
@@ -411,20 +432,22 @@ namespace Aevareth.Tests.PlayMode
             if (!string.IsNullOrWhiteSpace(directory)) RenderCamera(camera, directory, character + "-course-" + state, player);
         }
 
-        private static void RenderCamera(Camera camera, string directory, string name, Transform player = null)
+        internal static void RenderCamera(Camera camera, string directory, string name, Transform player = null,
+            int width = 540, int height = 960, System.Action updateScenery = null)
         {
             System.IO.Directory.CreateDirectory(directory);
-            var target = new RenderTexture(540, 960, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             Texture2D capture = null;
             var previous = RenderTexture.active;
             var previousTarget = camera.targetTexture;
             float previousAspect = camera.aspect;
             try
             {
-                target.Create();
+                Assert.That(target.Create(), Is.True, "The requested camera evidence target must be allocated.");
                 camera.targetTexture = target;
-                camera.aspect = 9f / 16f;
+                camera.aspect = width / (float)height;
                 camera.GetComponent<PlatformerCamera>()?.SnapToTarget();
+                updateScenery?.Invoke();
                 Canvas.ForceUpdateCanvases();
                 if (player != null)
                 {
@@ -435,8 +458,8 @@ namespace Aevareth.Tests.PlayMode
                 if (GraphicsSettings.currentRenderPipeline == null) camera.Render();
                 else RenderPipeline.SubmitRenderRequest(camera, new UniversalRenderPipeline.SingleCameraRequest { destination = target });
                 RenderTexture.active = target;
-                capture = new Texture2D(540, 960, TextureFormat.RGBA32, false);
-                capture.ReadPixels(new Rect(0, 0, 540, 960), 0, 0);
+                capture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                capture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                 capture.Apply();
                 System.IO.File.WriteAllBytes(System.IO.Path.Combine(directory, name + ".png"), capture.EncodeToPNG());
             }
@@ -446,6 +469,7 @@ namespace Aevareth.Tests.PlayMode
                 camera.targetTexture = previousTarget;
                 camera.aspect = previousAspect;
                 camera.GetComponent<PlatformerCamera>()?.SnapToTarget();
+                updateScenery?.Invoke();
                 if (capture != null) Object.Destroy(capture);
                 target.Release();
                 Object.Destroy(target);
