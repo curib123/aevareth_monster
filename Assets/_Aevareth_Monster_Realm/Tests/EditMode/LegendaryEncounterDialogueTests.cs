@@ -38,9 +38,10 @@ namespace Aevareth.Tests.EditMode
                 if (legendary)
                 {
                     Assert.That(dialogue.CurrentText, Does.StartWith(map.Nodes[0].Dialogue));
-                    Assert.That(dialogue.CurrentText, Does.Contain("exactly 1 HP").And.Contain("Fire Prism"));
+                    Assert.That(dialogue.CurrentText, Does.Contain("1% of its maximum HP or less")
+                        .And.Contain("round up").And.Contain("Fire Prism").And.Contain("revisit this world"));
                 }
-                else Assert.That(dialogue.CurrentText, Does.StartWith("A wild Ember Witness appeared!").And.Not.Contain("exactly 1 HP"));
+                else Assert.That(dialogue.CurrentText, Does.StartWith("A wild Ember Witness appeared!").And.Not.Contain("maximum HP"));
                 var portrait = typeof(StoryDialogueView).GetField("_portrait", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(dialogue) as Image;
                 Assert.That(portrait.sprite, Is.SameAs(enemy.Front));
                 Assert.That(session.Encounter, Is.Not.Null, "The existing battle acknowledgement must remain pending.");

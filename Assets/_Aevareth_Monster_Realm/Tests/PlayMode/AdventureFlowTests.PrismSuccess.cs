@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
@@ -50,11 +51,18 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator OpenAndSelectPrism(ItemDefinition prism)
         {
             yield return Click(FindButton("BattleItemsButton"));
+            yield return SelectPrismInOpenDrawer(prism);
+        }
+
+        private IEnumerator SelectPrismInOpenDrawer(ItemDefinition prism)
+        {
             var drawer=SceneComponent<BattleItemView>();
+            Assert.That(drawer.IsOpen,Is.True);
             var button=ActiveCommerceButton("BattleItem_"+prism.Id);
             CommerceUi.Reveal(drawer.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products"),button.gameObject);
             yield return null;
             yield return Click(button);
+            Assert.That(drawer.SelectedItem?.Id,Is.EqualTo(prism.Id),"The native pointer selects the requested Prism row.");
         }
 
         private IEnumerator AssertCapturedCompanionInHome(string monsterId)
@@ -66,6 +74,126 @@ namespace Aevareth.Tests.PlayMode
                 .Count(button=>button.name=="Companion_"+monsterId),Is.EqualTo(1),
                 "The captured species appears exactly once in the owned companion collection.");
             home.CloseCompanions();
+        }
+
+        private IEnumerator LoadLegendaryCaptureFixture(int hp, int seed)
+        {
+            // Controlled combat fixture for the saved Battle screen. Exploration reachability is tested separately.
+            File.WriteAllText(WorldPath,"{\"version\":15,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"secret-kodorei-canopy\"}]," +
+                "\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/wild-ruins\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]," +
+                "\"activeMonsterId\":\"flampio\",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(30) + "}]," +
+                "\"inventory\":[{\"itemId\":\"prism-land\",\"count\":3},{\"itemId\":\"prism-fire\",\"count\":1}]}");
+            yield return LoadScene(MapPath);
+            var root = AppRoot.Instance;
+            var map = CurrentMapScreen().CurrentMap;
+            var refuge = map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
+            var target = WorldSession.HiddenLegendary(refuge);
+            Assert.That(target.Id, Is.EqualTo("kodorei"));
+            Assert.That(root.World.VisitNode(map, refuge.Id, seed), Is.EqualTo(NodeVisitResult.Battle), root.World.LastError);
+            int authoredHp = target.MaxHp;
+            BattleState prepared;
+            try
+            {
+                target.MaxHp = 201;
+                prepared = root.World.CreateBattle(root.Profile.StarterId, Resources.FindObjectsOfTypeAll<MonsterDefinition>(), seed);
+            }
+            finally { target.MaxHp = authoredHp; }
+            SetLegendaryFixtureHp(prepared, hp);
+            yield return LoadScene(BattlePath);
+            Assert.That(CurrentBattleScreen().State, Is.SameAs(prepared));
+            Assert.That(prepared.EnemyMaxHp, Is.EqualTo(201));
+            Assert.That(prepared.LegendaryCaptureHpThreshold, Is.EqualTo(3));
+            yield return WaitForBattleAction();
+        }
+
+        private static void SetLegendaryFixtureHp(BattleState battle, int hp)
+        {
+            var enemy = NativeField<object>(battle, "_enemy");
+            enemy.GetType().GetField("Hp", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(enemy, hp);
+        }
+
+        [UnityTest]
+        public IEnumerator LegendaryCaptureDrawerRejectsBlockedPrismsAndPresentsAnEscapedThrow()
+        {
+            const int seed = 2;
+            yield return LoadLegendaryCaptureFixture(4, seed);
+            var world = AppRoot.Instance.World;
+            var screen = CurrentBattleScreen();
+            var battle = screen.State;
+            var commerce = CommerceCatalog.Load();
+            var matching = commerce.PrismFor(battle.EnemyElement);
+            var wrong = commerce.PrismFor(MapElement.Fire);
+            int matchingStock = world.Progress.GetItemCount(matching.Id);
+            int wrongStock = world.Progress.GetItemCount(wrong.Id);
+            string before = File.ReadAllText(WorldPath);
+            Assert.That(FindText("EncounterType").text, Does.Contain("CAPTURE AT 3 HP OR LESS"));
+            yield return Click(FindButton("BattleItemsButton"));
+            Assert.That(FindText("Battle Item Guidance").text, Does.Contain("Land Prism").And.Contain("alive at 3 HP or less"));
+            yield return SelectPrismInOpenDrawer(matching);
+            Assert.That(FindText("Battle Item Rejection").text, Does.Contain("3 HP or less"));
+            Assert.That(FindText("Selected Item Effect").text, Does.Contain("0% capture chance").And.Contain("4/201 HP"));
+            Assert.That(SceneComponent<BattleItemView>().UseButton, Is.Null);
+            CapturePrismPreview("legendary-above-capture-range");
+            yield return null;
+
+            SetLegendaryFixtureHp(battle, 3);
+            typeof(BattleScreen).GetMethod("Refresh", BindingFlags.Instance | BindingFlags.NonPublic, null, Type.EmptyTypes, null).Invoke(screen, null);
+            Assert.That(FindText("EncounterType").text, Does.Contain("IN CAPTURE RANGE").And.Contain("3 HP OR LESS"));
+            yield return SelectPrismInOpenDrawer(wrong);
+            Assert.That(FindText("Battle Item Rejection").text, Does.Contain("Land Prism"));
+            Assert.That(SceneComponent<BattleItemView>().UseButton, Is.Null);
+            CapturePrismPreview("legendary-in-range-wrong-prism");
+            Assert.That(battle.TurnNumber, Is.Zero);
+            Assert.That(world.Progress.GetItemCount(matching.Id), Is.EqualTo(matchingStock));
+            Assert.That(world.Progress.GetItemCount(wrong.Id), Is.EqualTo(wrongStock));
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(before));
+            yield return null;
+
+            Assert.That(new System.Random(seed).NextDouble(), Is.GreaterThan(battle.PrismChance(battle.EnemyElement)));
+            yield return SelectPrismInOpenDrawer(matching);
+            Assert.That(FindText("Selected Item Effect").text, Does.Contain("3/201 HP"));
+            yield return Click(ActiveCommerceButton("Use Battle Item"));
+            Assert.That(FindImage("Battle Item Effect").sprite, Is.SameAs(matching.Icon));
+            yield return WaitForBattleAction();
+            Assert.That(battle.TurnNumber, Is.EqualTo(1));
+            Assert.That(battle.Captured, Is.False);
+            Assert.That(battle.LastMessage, Does.Contain("escaped the capture"));
+            Assert.That(world.Progress.GetItemCount(matching.Id), Is.EqualTo(matchingStock - 1));
+            var reloaded = new WorldSession(WorldPath);
+            Assert.That(reloaded.HasPendingBattle, Is.True);
+            Assert.That(reloaded.Progress.CapturedMonsterIds, Does.Not.Contain(battle.EnemyMonster.Id));
+        }
+
+        [UnityTest]
+        public IEnumerator LegendaryBelowItsHpLimitCapturesThroughTheSavedBattleScreenAndReloadsClaimed()
+        {
+            const int seed = 1;
+            yield return LoadLegendaryCaptureFixture(2, seed);
+            var world = AppRoot.Instance.World;
+            var battle = CurrentBattleScreen().State;
+            var encounter = world.Encounter;
+            var prism = CommerceCatalog.Load().PrismFor(battle.EnemyElement);
+            int stock = world.Progress.GetItemCount(prism.Id);
+            Assert.That(FindText("EncounterType").text, Does.Contain("IN CAPTURE RANGE"));
+            Assert.That(battle.PrismChance(battle.EnemyElement), Is.GreaterThan(new System.Random(seed).NextDouble()));
+            yield return OpenAndSelectPrism(prism);
+            Assert.That(FindText("Selected Item Effect").text, Does.Contain("% capture chance").And.Contain("2/201 HP"));
+            yield return Click(ActiveCommerceButton("Use Battle Item"));
+            yield return WaitForBattleAction();
+            Assert.That(battle.Captured && battle.Victory && battle.IsOver, Is.True);
+            Assert.That(battle.EnemyHp, Is.EqualTo(2));
+            var progression = SceneComponent<ProgressionSequenceController>();
+            if (progression.IsPlaying) progression.SkipAnimation();
+            yield return WaitFor(() => FindObject("Battle Capture Result Card").activeInHierarchy, "The matching Prism result presents the Legendary capture card.");
+            Assert.That(FindImage("Capture Result Monster Art").sprite, Is.SameAs(encounter.Enemy.GetFrontForLevel(1)));
+            Assert.That(FindImage("Capture Result Prism").sprite, Is.SameAs(prism.Icon));
+            CapturePrismPreview("legendary-successful-capture-result");
+            var reloaded = new WorldSession(WorldPath);
+            Assert.That(reloaded.HasPendingBattle, Is.False);
+            Assert.That(reloaded.Progress.GetItemCount(prism.Id), Is.EqualTo(stock - 1));
+            Assert.That(reloaded.Progress.CapturedMonsterIds.Count(id => id == encounter.Enemy.Id), Is.EqualTo(1));
+            Assert.That(reloaded.Progress.HasStoryFlag(WorldSession.LegendaryCapturedFlag(encounter.Enemy.Id)), Is.True);
+            Assert.That(reloaded.IsHiddenLegendaryAvailable(encounter.Map, encounter.Node), Is.False);
         }
 
         [UnityTest]

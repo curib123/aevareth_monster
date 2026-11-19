@@ -46430,8 +46430,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 540, y: 1872}
-  m_SizeDelta: {x: 500, y: 25}
+  m_AnchoredPosition: {x: 540, y: 1856}
+  m_SizeDelta: {x: 750, y: 38}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1796301841
 MonoBehaviour:
@@ -46445,8 +46445,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0.01, g: 0.025, b: 0.06, a: 0.9}
-  m_EffectDistance: {x: 1.5, y: -2}
+  m_EffectColor: {r: 0.01, g: 0.025, b: 0.06, a: 1}
+  m_EffectDistance: {x: 2, y: -2.5}
   m_UseGraphicAlpha: 1
 --- !u!114 &1796301842
 MonoBehaviour:
@@ -46461,7 +46461,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.91, g: 0.79, b: 0.53, a: 1}
+  m_Color: {r: 1, g: 0.98, b: 0.91, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -46470,11 +46470,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 19
-    m_FontStyle: 0
+    m_FontSize: 30
+    m_FontStyle: 1
     m_BestFit: 1
-    m_MinSize: 14
-    m_MaxSize: 19
+    m_MinSize: 25
+    m_MaxSize: 30
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 0

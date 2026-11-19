@@ -77,7 +77,7 @@ namespace Aevareth.UI
                 SetResultNotice(_world.LastError);
                 return;
             }
-            SetResultNotice(string.Empty);
+            SetResultNotice(LegendaryRetryNotice);
             RefreshResultStats();
         }
 
@@ -115,8 +115,13 @@ namespace Aevareth.UI
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
                 defeat ? "Return Home to recover." :
-                _battle == null ? _resultDescription != null ? _resultDescription.text : string.Empty : string.Empty);
+                _battle == null ? _resultDescription?.text ?? string.Empty : LegendaryRetryNotice);
         }
+
+        private string LegendaryRetryNotice => _battle?.Victory == true && _encounter != null &&
+            _world.Progress.IsLegendaryDepleted(_encounter.Map.Id, _encounter.Node.Id)
+                ? "Leave this world and return to its refuge for another chance to capture it."
+                : string.Empty;
 
         private void StopCaptureResult()
         {

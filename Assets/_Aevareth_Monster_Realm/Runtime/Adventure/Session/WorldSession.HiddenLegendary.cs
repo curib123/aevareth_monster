@@ -34,13 +34,13 @@ namespace Aevareth.Adventure
         {
             ValidateMap(map);
             if (Progress.CurrentMapId != map.Id) return true;
+            var updated = Progress.Copy();
+            if (!updated.ClearLegendaryDepletion(map.Id)) return true;
             if (IsTravelling || Encounter != null || HasPendingBattle)
             {
                 LastError = "Finish or cancel the current journey before leaving the world.";
                 return false;
             }
-            var updated = Progress.Copy();
-            if (!updated.ClearLegendaryDepletion(map.Id)) return true;
             if (!TrySave(updated)) return false;
             Progress = updated;
             return true;

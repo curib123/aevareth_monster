@@ -225,7 +225,7 @@ the checkpoint; completing that battle leaves the canonical reward available.
 Each hidden Legendary is optional and requires the existing `wild-ruins`
 milestone. Successor refuges require elevated exploration; Verdant's Kodorei
 refuge is found by walking the ground road. Legendary encounter and acquisition levels remain one.
-Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
+The matching elemental Prism can capture a living Legendary at 1% maximum HP or less, rounded up to at least 1 HP. Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 
 Every canonical refuge owns an elemental hiding object with intermittent

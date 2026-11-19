@@ -360,6 +360,11 @@ namespace Aevareth.UI
         public void OpenWorldSelection()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
+            if (IsPlatformerOpen && !_session.TryLeaveWorld(_currentMap))
+            {
+                ShowFeedback(_session.LastError);
+                return;
+            }
             ClosePlatformerCourse();
             _guidedDestinationId=null;_guidedMap=null;
             MapDefinition inspected = _mapIndex >= 0 && _mapIndex < _maps.Length ? _maps[_mapIndex] : _currentMap;
@@ -598,6 +603,11 @@ namespace Aevareth.UI
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
+            if (IsPlatformerOpen && !_session.TryLeaveWorld(_currentMap))
+            {
+                ShowFeedback(_session.LastError);
+                return;
+            }
             Navigate(_homeScenePath);
         }
 
@@ -697,7 +707,7 @@ namespace Aevareth.UI
                 bool hiddenLegendary = WorldSession.HiddenLegendary(encounter.Node) != null;
                 string introduction = hiddenLegendary
                     ? (string.IsNullOrWhiteSpace(encounter.Node.Dialogue) ? encounter.Enemy.DisplayName + " emerges from its hidden refuge." : encounter.Node.Dialogue) +
-                        "\nLower it to exactly 1 HP, then use a " + Elements.DisplayName(encounter.Enemy.Element) + " Prism to attempt capture. Defeat or capture ends this discovery."
+                        "\nUse a " + Elements.DisplayName(encounter.Enemy.Element) + " Prism at 1% of its maximum HP or less (round up). If it faints, leave and revisit this world to try again."
                     : "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,
