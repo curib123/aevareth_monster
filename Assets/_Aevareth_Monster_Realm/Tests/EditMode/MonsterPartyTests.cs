@@ -254,7 +254,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SleepingEquippedMonstersRemainOnTeamButCannotJoinBattle()
         {
-            var session = Load(new[] { "m1", "m2" });
+            var session = Load(new[] { "m1", "m2" }, extra: ",\"monsterHealth\":[{\"monsterId\":\"m0\",\"hp\":1},{\"monsterId\":\"m1\",\"hp\":1}]");
             Assert.That(session.CanBattleWith("m1", "m0", _catalog), Is.False);
             Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
             Assert.That(session.TryEquipMonster("m2", "m0", _catalog), Is.True, session.LastError);
@@ -278,7 +278,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void AllSleepingEquippedMonstersBlockBattleEntry()
         {
-            var session = Load(new[] { "m1" });
+            var session = Load(new[] { "m1" }, extra: ",\"monsterHealth\":[{\"monsterId\":\"m0\",\"hp\":1},{\"monsterId\":\"m1\",\"hp\":1}]");
             Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
             Assert.That(session.TrySetMonsterSleeping(_catalog[0], true), Is.True);
             Assert.That(session.TrySetMonsterSleeping(_catalog[1], true), Is.True);
@@ -357,23 +357,26 @@ namespace Aevareth.Tests.EditMode
         [TestCase(false)] [TestCase(true)]
         public void FaintedPartyMemberStaysFaintedWhenLevelOrEvolutionIncreasesMaxHealth(bool evolves)
         {
-            _catalog[1].EvolutionFront=new Sprite[2];
-            var session=Load(new[]{"m1"},extra:",\"monsterHealth\":[{\"monsterId\":\"m1\",\"hp\":0}]");
+            _catalog[0].EvolutionFront=new Sprite[2];
+            var session=Load(new[]{"m1"},extra:",\"monsterHealth\":[{\"monsterId\":\"m0\",\"hp\":1}]");
             Assert.That(session.TryEquipMonster("m1","m0",_catalog),Is.True,session.LastError);
-            _catalog[50].MaxHp=400;
+            _catalog[50].MaxHp=400;_catalog[50].Attack=100;
             session.SelectMap(_map);session.VisitNode(_map,"wild",1);
             var battle=session.CreateBattle("m0",_catalog,42);
-            Assert.That(battle.GetPartyMember(1).Hp,Is.Zero);
+            for(int i=0;i<10&&!battle.NeedsPlayerReplacement&&!battle.IsOver;i++)
+                Assert.That(session.TryBattleAttack(battle),Is.True,session.LastError);
+            Assert.That(battle.NeedsPlayerReplacement,Is.True);
+            Assert.That(battle.GetPartyMember(0).Hp,Is.Zero);
             var copy=typeof(WorldProgress).GetMethod("Copy",BindingFlags.Instance|BindingFlags.NonPublic);
             var updated=(WorldProgress)copy.Invoke(session.Progress,null);
             int level=evolves?GameBalance.Current.EvolutionTwo:2;
             typeof(WorldProgress).GetMethod("AddMonsterExperience",BindingFlags.Instance|BindingFlags.NonPublic)
-                .Invoke(updated,new object[]{"m1",MonsterGrowth.ExperienceForLevel(level)});
-            Assert.That(updated.GetMonsterLevel("m1"),Is.GreaterThan(1));
-            if(evolves)Assert.That(_catalog[1].GetEvolutionStage(level),Is.GreaterThan(1));
+                .Invoke(updated,new object[]{"m0",MonsterGrowth.ExperienceForLevel(level)});
+            Assert.That(updated.GetMonsterLevel("m0"),Is.GreaterThan(1));
+            if(evolves)Assert.That(_catalog[0].GetEvolutionStage(level),Is.GreaterThan(1));
             typeof(WorldSession).GetMethod("PersistBattleParty",BindingFlags.Instance|BindingFlags.NonPublic)
                 .Invoke(session,new object[]{updated,battle,true});
-            Assert.That(updated.GetMonsterHp(_catalog[1]),Is.Zero,"A level-up or evolution cannot revive a defeated fighter.");
+            Assert.That(updated.GetMonsterHp(_catalog[0]),Is.Zero,"A level-up or evolution cannot revive a defeated fighter.");
         }
 
         [Test]
@@ -413,6 +416,17 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TrySwitchBattleMonster(battle,1,"forced-switch",turn),Is.True,session.LastError);
             Assert.That(battle.TurnNumber,Is.EqualTo(turn));
             Assert.That(battle.PlayerHp,Is.EqualTo(reserveHp),"Forced replacement must not provoke an extra attack.");
+            session.CancelEncounter();
+
+            var resumed = new WorldSession(_path);
+            Assert.That(resumed.TryResumeItemBattle(new[] { _map }, _catalog, "m0"), Is.True, resumed.LastError);
+            Assert.That(resumed.IsMonsterInBattle("m0"), Is.True);
+            Assert.That(resumed.TryUpdateRecovery("m0", _catalog), Is.True);
+            Assert.That(resumed.Progress.GetMonsterHp(_catalog[0]), Is.Zero);
+            battle = resumed.CreateBattle("m0", _catalog, 72);
+            Assert.That(resumed.TryBattleRetreat(battle), Is.True, resumed.LastError);
+            Assert.That(resumed.IsMonsterRecoveringFromFaint(_catalog[0]), Is.True);
+            Assert.That(new WorldSession(_path).IsMonsterRecoveringFromFaint(_catalog[0]), Is.True);
         }
 
         [Test]

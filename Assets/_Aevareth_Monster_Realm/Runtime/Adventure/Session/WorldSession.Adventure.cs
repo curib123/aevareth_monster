@@ -220,7 +220,7 @@ namespace Aevareth.Adventure
             {
                 ApplyEarnedCatchUp(updated,starterId,monsters);
                 foreach(var monster in GetOwnedMonsters(starterId,monsters))
-                {updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);updated.RestoreSkillUses(monster.Id);updated.SetRecovery(monster.Id,RecoveryNow,0,!updated.IsRecovering(monster.Id));}
+                {updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);updated.RestoreSkillUses(monster.Id);updated.ReconcileRecovery(monster,RecoveryNow);}
                 MapElement element=_adventureMaps.TryGetValue(activity.MapId,out var campMap)?campMap.Element:MapElement.Grass;
                 long total=PrismTotal(updated);int supply=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-total);
                 if(supply>0&&!updated.ChangeItem(ItemIds.Prism(element),supply))return AdventureFail(activityId,"The camp supply could not be stored.");

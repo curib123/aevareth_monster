@@ -76,7 +76,7 @@ namespace Aevareth.Adventure
                 int maximum = updated.GetMonsterStats(monster).MaxHp;
                 int hp = updated.GetMonsterHp(monster);
                 updated.SetMonsterHp(monster.Id, (int)Math.Min(maximum, (long)hp + Math.Max(1, (long)maximum * Math.Min(10, value) / 100)));
-                ResumeRecovery(updated, monster);
+                updated.ReconcileRecovery(monster, RecoveryNow);
                 updated.ClaimCommerce(dayClaim);
             }
             else if (kind == (int)AdOpportunity.BattleVictory || kind == (int)AdOpportunity.ExplorationChest)

@@ -81,6 +81,7 @@ namespace Aevareth.Adventure
             if(!updated.HasRandomSkills(monster.Id)) updated.SetSkillSeed(monster.Id,SkillLearning.Seed(updated.SkillSeed,monster.Id));
             updated.MaterializeSkills(monster);
             updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);
+            updated.ReconcileRecovery(monster, RecoveryNow);
             updated.RecordCommerceReceipt(transactionId,operation);
             return CommitCommerce(updated);
         }
@@ -92,11 +93,16 @@ namespace Aevareth.Adventure
             if(IsTravelling || Encounter!=null || HasPendingItemBattle) return "Finish the current journey action first.";
             MonsterDefinition target=OwnedCommerceMonster(monsterId,starterId,monsters);
             if(target==null) return "Choose an owned monster.";
-            int hp=Progress.GetMonsterHp(target);
+            return InventoryHealthUseError(item, target, Progress);
+        }
+
+        private string InventoryHealthUseError(ItemDefinition item, MonsterDefinition target, WorldProgress progress)
+        {
+            int hp=progress.GetMonsterHp(target);
             if(item.Effect==ItemEffect.Revive) return hp>0?"This monster has not fainted.":string.Empty;
             if(item.Effect==ItemEffect.RestoreSkills)
                 return hp<=0?"Revive this monster before restoring its skills.":HasFullSkillUses(target)?"All of this monster's skills already have full uses.":string.Empty;
-            return hp<=0?"This potion cannot revive a fainted monster.":hp>=Progress.GetMonsterStats(target).MaxHp?"This monster already has full HP.":string.Empty;
+            return hp<=0?"This potion cannot revive a fainted monster.":hp>=progress.GetMonsterStats(target).MaxHp?"This monster already has full HP.":string.Empty;
         }
 
         public bool TryUseInventoryItem(CommerceCatalog catalog,string itemId,string monsterId,string starterId,MonsterDefinition[] monsters,string transactionId)
@@ -108,7 +114,12 @@ namespace Aevareth.Adventure
             string error=InventoryItemUseError(item,monsterId,starterId,monsters);
             if(error.Length>0) return CommerceFail(error);
             var monster=OwnedCommerceMonster(monsterId,starterId,monsters);
-            var updated=Progress.Copy();int maximum=updated.GetMonsterStats(monster).MaxHp;
+            var updated=Progress.Copy();
+            long now = RecoveryNow;
+            updated.AdvanceRecovery(monster, now, false, null);
+            error = InventoryHealthUseError(item, monster, updated);
+            if (error.Length > 0) return CommerceFail(error);
+            int maximum=updated.GetMonsterStats(monster).MaxHp;
             if(item.Effect==ItemEffect.RestoreSkills)
             {
                 foreach(var skill in updated.GetEquippedSkills(monster)) if(skill!=null)
@@ -122,9 +133,11 @@ namespace Aevareth.Adventure
                 updated.SetMonsterHp(monsterId,(int)Math.Min(maximum,restored));
             }
             if(!updated.ChangeItem(itemId,-1)) return CommerceFail("No items remaining.");
-            ResumeRecovery(updated,monster);
+            updated.ReconcileRecovery(monster, now);
             updated.RecordCommerceReceipt(transactionId,operation);
-            return CommitCommerce(updated);
+            if (!CommitCommerce(updated)) return false;
+            RecoveryRevision++;
+            return true;
         }
 
         private bool HasFullSkillUses(MonsterDefinition monster)

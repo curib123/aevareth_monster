@@ -301,6 +301,11 @@ namespace Aevareth.Adventure
             {
                 if (Encounter.CompanionId == monsterId)
                 {
+                    if (ReferenceEquals(Encounter, _activeBattleEncounter) && _activeBattle != null)
+                    {
+                        LastError = string.Empty;
+                        return true;
+                    }
                     return CanBattleWith(monsterId, starterId, catalog);
                 }
                 LastError = "The encounter companion has already been chosen.";
@@ -887,6 +892,7 @@ namespace Aevareth.Adventure
                             updated.SetSkillSeed(Encounter.Enemy.Id, SkillLearning.Seed(updated.SkillSeed, Encounter.Enemy.Id));
                         updated.MaterializeSkills(Encounter.Enemy);
                         updated.SetMonsterHp(Encounter.Enemy.Id, updated.GetMonsterStats(Encounter.Enemy).MaxHp);
+                        updated.ReconcileRecovery(Encounter.Enemy, RecoveryNow);
                     }
                     updated.ClaimCommerce(claim);
                 }
@@ -936,6 +942,7 @@ namespace Aevareth.Adventure
                 return false;
 
             Progress = updated;
+            if (battle != null) RecoveryRevision++;
             if (completedBeat != null) _pendingStoryChanges.Add(completedBeat);
             LastBattleProgression = progression.AsReadOnly();
             Encounter = null;
@@ -1025,8 +1032,7 @@ namespace Aevareth.Adventure
             if (Encounter?.CompanionDefinition != null && IsMonsterInBattle(Encounter.CompanionId))
             {
                 var updated = Progress.Copy();
-                updated.SetMonsterHp(Encounter.CompanionId, _activeBattle.PlayerHp);
-                ResumeRecovery(updated, Encounter.CompanionDefinition);
+                PersistBattleParty(updated, _activeBattle, true);
                 if (!TrySave(updated)) return;
                 Progress = updated;
                 RecoveryRevision++;

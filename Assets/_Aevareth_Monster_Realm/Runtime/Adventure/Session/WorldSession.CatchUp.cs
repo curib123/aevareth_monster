@@ -38,7 +38,11 @@ namespace Aevareth.Adventure
             updated.AddMonsterExperience(starter.Id, floor - updated.GetMonsterExperience(starter.Id));
             updated.MaterializeSkills(starter);
             // A healthy first bond stays at full health; an injured one keeps its HP and recovers normally.
-            if (healthy) updated.SetMonsterHp(starter.Id, updated.GetMonsterStats(starter).MaxHp);
+            if (healthy)
+            {
+                updated.SetMonsterHp(starter.Id, updated.GetMonsterStats(starter).MaxHp);
+                updated.ReconcileRecovery(starter, RecoveryNow);
+            }
             return CommitTraining(updated);
         }
 

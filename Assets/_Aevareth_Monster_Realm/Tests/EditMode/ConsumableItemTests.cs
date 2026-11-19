@@ -413,6 +413,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.InventoryItemUseError(potion, "m0", "m0", _monsters), Is.EqualTo("This monster has not fainted."));
             Assert.That(session.TryUseInventoryItem(_catalog, ItemIds.RevivalPotion, "m1", "m0", _monsters, "revive-m1"), Is.True, session.LastError);
             Assert.That(session.Progress.GetMonsterHp(_monsters[1]), Is.EqualTo(session.Progress.GetMonsterStats(_monsters[1]).MaxHp));
+            Assert.That(session.IsMonsterSleeping(_monsters[1]), Is.False);
             Assert.That(session.Progress.GetItemCount(ItemIds.RevivalPotion), Is.EqualTo(1));
             Assert.That(session.TryUseInventoryItem(_catalog, ItemIds.RevivalPotion, "m1", "m0", _monsters, "revive-m1-again"), Is.False, "Already revived.");
             Assert.That(session.Progress.GetItemCount(ItemIds.RevivalPotion), Is.EqualTo(1));
@@ -425,6 +426,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TryUseInventoryItem(_catalog, ItemIds.RevivalDraught, "m1", "m0", _monsters, "revive-half"), Is.True, session.LastError);
             int maximum = session.Progress.GetMonsterStats(_monsters[1]).MaxHp;
             Assert.That(session.Progress.GetMonsterHp(_monsters[1]), Is.EqualTo((maximum * 50 + 99) / 100));
+            Assert.That(session.IsMonsterRecoveringFromFaint(_monsters[1]), Is.True);
+            Assert.That(new WorldSession(_path).IsMonsterRecoveringFromFaint(_monsters[1]), Is.True);
         }
 
         [Test] public void InventorySkillRenewalRestoresSpentUsesAndBattleOnlyItemsAreRefused()

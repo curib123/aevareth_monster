@@ -33,11 +33,14 @@ namespace Aevareth.Adventure
             {
                 int oldMaximum = Progress.GetMonsterStats(monster).MaxHp;
                 int newMaximum = updated.GetMonsterStats(monster).MaxHp;
-                updated.SetMonsterHp(monsterId, (int)Math.Min(newMaximum,
-                    (long)Progress.GetMonsterHp(monster) + Math.Max(0, newMaximum - oldMaximum)));
+                int hp = Progress.GetMonsterHp(monster);
+                if (hp > 0)
+                    updated.SetMonsterHp(monsterId, (int)Math.Min(newMaximum, (long)hp + Math.Max(0, newMaximum - oldMaximum)));
+                if (newMaximum != oldMaximum) updated.ReconcileRecovery(monster, RecoveryNow);
             }
-            if (stat == MonsterStat.Hp && _recoveryCatalog != null) ResumeRecovery(updated, monster);
-            return CommitTraining(updated);
+            if (!CommitTraining(updated)) return false;
+            if (stat == MonsterStat.Hp) RecoveryRevision++;
+            return true;
         }
 
         public bool TryLearnSkill(string monsterId, string skillId, string starterId, MonsterDefinition[] catalog)

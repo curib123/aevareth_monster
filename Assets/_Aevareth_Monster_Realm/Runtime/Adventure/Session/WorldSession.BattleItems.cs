@@ -76,7 +76,8 @@ namespace Aevareth.Adventure
             }
             if(deferPresentation&&preview.HasMultiHitOutcome)battle.BeginHitPlayback(preview);
             else battle.PublishTransaction(preview);
-            RecoveryRevision++;return true;
+            if(!preview.IsOver)RecoveryRevision++;
+            return true;
         }
 
         internal bool TryPublishBattleHit(BattleState battle,bool enemy,int index) => battle!=null &&
@@ -104,10 +105,14 @@ namespace Aevareth.Adventure
                 }
                 int maximum=progress.GetMonsterStats(monster).MaxHp;
                 bool evolved=finished&&monster.GetEvolutionStage(progress.GetMonsterLevel(monster.Id))!=monster.GetEvolutionStage(Progress.GetMonsterLevel(monster.Id));
-                if(member.Hp<=0)progress.SetMonsterHp(monster.Id,0);
+                if(member.Hp<=0)
+                {
+                    progress.SetMonsterHp(monster.Id,0);
+                    progress.SetRecovery(monster.Id,RecoveryNow,0,true);
+                }
                 else if(evolved)progress.PreserveEvolvedHealth(monster,member.Hp,member.MaxHp,RecoveryNow);
                 else progress.SetMonsterHp(monster.Id,(int)Math.Min(maximum,(long)member.Hp+Math.Max(0,maximum-member.MaxHp)));
-                if(finished)ResumeRecovery(progress,monster);
+                if(finished)progress.ReconcileRecovery(monster,RecoveryNow);
                 else progress.SetRecovery(monster.Id,RecoveryNow,progress.RecoveryFraction(monster.Id),true);
             }
         }
@@ -133,10 +138,9 @@ namespace Aevareth.Adventure
                 var active=saved.state.playerParty[saved.state.activePlayerIndex];
                 if(active.monsterId!=saved.companionId)return CommerceFail("The saved battle's active companion is inconsistent. Your save is preserved.");
                 var equipped=new HashSet<string>(StringComparer.Ordinal);
+                // Recovery can wake a reserve while the battle is suspended. The checkpoint owns its roster.
                 foreach(var member in GetEquippedMonsters(starterId,monsters))
-                    if(!IsMonsterSleeping(member))equipped.Add(member.Id);
-                if(equipped.Count!=saved.state.playerParty.Length)
-                    return CommerceFail("The saved battle party does not match your equipped companions. Your save is preserved.");
+                    equipped.Add(member.Id);
                 foreach(var entry in saved.state.playerParty)
                 {
                     var member=OwnedCommerceMonster(entry.monsterId,starterId,monsters);

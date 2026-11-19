@@ -6,7 +6,7 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         [Serializable] private sealed class RecoveryData
-        { public string monsterId; public long utcTicks; public double fraction; public bool inBattle; }
+        { public string monsterId; public long utcTicks; public double fraction; public bool inBattle; public bool requiresFullRecovery; }
         private readonly Func<DateTime> _utcNow = () => DateTime.UtcNow;
         private string _recoveryStarter;
         private MonsterDefinition[] _recoveryCatalog;
@@ -19,23 +19,44 @@ namespace Aevareth.Adventure
         public bool IsMonsterSleeping(MonsterDefinition monster)
         {
             return monster != null && !string.IsNullOrEmpty(monster.Id) &&
-                !IsMonsterInBattle(monster.Id) && Progress.IsRecovering(monster.Id);
+                !IsMonsterInBattle(monster.Id) && Progress.GetMonsterHp(monster) < Progress.GetMonsterStats(monster).MaxHp &&
+                (Progress.IsRecovering(monster.Id) || RequiresFullRecovery(monster));
         }
+
+        public bool IsMonsterRecoveringFromFaint(MonsterDefinition monster) =>
+            IsMonsterSleeping(monster) && RequiresFullRecovery(monster);
+
+        private bool RequiresFullRecovery(MonsterDefinition monster) =>
+            Progress.GetMonsterHp(monster) == 0 || Progress.RequiresFullRecovery(monster.Id);
 
         public bool TrySetMonsterSleeping(MonsterDefinition monster, bool sleeping)
         {
-            if (monster == null || string.IsNullOrEmpty(monster.Id) || IsMonsterInBattle(monster.Id)) return false;
-            if (!string.IsNullOrEmpty(_loadError)) { LastError = _loadError; return false; }
-            if (IsMonsterSleeping(monster) == sleeping) { LastError = string.Empty; return true; }
+            if (monster == null || string.IsNullOrEmpty(monster.Id)) return FarmError("Choose a companion.");
+            if (IsMonsterInBattle(monster.Id)) return FarmError("This companion is in battle.");
+            if (!string.IsNullOrEmpty(_loadError)) return FarmError(_loadError);
+
             long now = RecoveryNow;
             var updated = Progress.Copy();
-            updated.AdvanceRecovery(monster, now, false, null);
-            updated.SetRecovery(monster.Id, now, updated.RecoveryFraction(monster.Id), !sleeping);
-            if (!TrySave(updated)) return false;
-            Progress = updated;
-            RecoveryRevision++;
-            LastError = string.Empty;
-            return true;
+            bool changed = updated.AdvanceRecovery(monster, now, false, null);
+            string error = string.Empty;
+            if (!sleeping && updated.RequiresFullRecovery(monster.Id))
+                error = "This companion must recover to full HP before waking.";
+            else if (sleeping && updated.GetMonsterHp(monster) >= updated.GetMonsterStats(monster).MaxHp)
+                error = "This companion already has full HP.";
+            else if (updated.IsRecovering(monster.Id) != sleeping)
+            {
+                updated.SetRecovery(monster.Id, now, updated.RecoveryFraction(monster.Id), !sleeping);
+                changed = true;
+            }
+
+            if (changed)
+            {
+                if (!TrySave(updated)) return false;
+                Progress = updated;
+                RecoveryRevision++;
+            }
+            LastError = error;
+            return error.Length == 0;
         }
 
         private bool TryBattleMemberHp(string id,out int hp)
@@ -117,11 +138,6 @@ namespace Aevareth.Adventure
             return Math.Max(0, seconds);
         }
 
-        private void ResumeRecovery(WorldProgress progress, MonsterDefinition monster)
-        {
-            double fraction = progress.GetMonsterHp(monster) >= progress.GetMonsterStats(monster).MaxHp ? 0 : progress.RecoveryFraction(monster.Id);
-            progress.SetRecovery(monster.Id, RecoveryNow, fraction, !progress.IsRecovering(monster.Id));
-        }
         private static bool ValidRecovery(RecoveryData[] records)
         {
             if (records == null) return true;
@@ -134,13 +150,13 @@ namespace Aevareth.Adventure
         private static IEnumerable<MonsterRecoveryRecord> ReadRecovery(RecoveryData[] records)
         {
             if (records != null) foreach (var record in records)
-                yield return new MonsterRecoveryRecord(record.monsterId, record.utcTicks, record.fraction, record.inBattle);
+                yield return new MonsterRecoveryRecord(record.monsterId, record.utcTicks, record.fraction, record.inBattle, record.requiresFullRecovery);
         }
         private static RecoveryData[] ToRecovery(WorldProgress progress)
         {
             var records = new List<RecoveryData>();
             foreach (var record in progress.MonsterRecovery)
-                records.Add(new RecoveryData { monsterId = record.MonsterId, utcTicks = record.UtcTicks, fraction = record.Fraction, inBattle = record.InBattle });
+                records.Add(new RecoveryData { monsterId = record.MonsterId, utcTicks = record.UtcTicks, fraction = record.Fraction, inBattle = record.InBattle, requiresFullRecovery = record.RequiresFullRecovery });
             return records.ToArray();
         }
     }

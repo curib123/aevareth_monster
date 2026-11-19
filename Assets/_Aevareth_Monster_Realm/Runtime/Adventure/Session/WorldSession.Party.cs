@@ -56,11 +56,14 @@ namespace Aevareth.Adventure
             var party = GetEquippedMonsters(starterId, catalog);
             var active = GetActiveMonster(starterId, catalog);
             foreach (var monster in party)
-                if (active != null && monster.Id == active.Id && Progress.GetMonsterHp(monster) > 0 && !IsMonsterSleeping(monster)) return monster;
+                if (active != null && monster.Id == active.Id && IsReadyForBattle(monster)) return monster;
             foreach (var monster in party)
-                if (Progress.GetMonsterHp(monster) > 0 && !IsMonsterSleeping(monster)) return monster;
+                if (IsReadyForBattle(monster)) return monster;
             return null;
         }
+
+        private bool IsReadyForBattle(MonsterDefinition monster) =>
+            !IsMonsterInBattle(monster.Id) && !IsMonsterSleeping(monster);
 
         public bool TryEquipMonster(string monsterId, string starterId, MonsterDefinition[] catalog)
         {

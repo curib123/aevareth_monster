@@ -12,9 +12,12 @@ namespace Aevareth.Adventure
                 if (monster.Id == id)
                 {
                     if (!IsMonsterEquipped(id, starterId, catalog)) { LastError = "Equip this companion before entering battle."; return false; }
-                    if (IsMonsterSleeping(monster)) { LastError = "This companion is sleeping and recovering. Wake it before battle."; return false; }
-                    if (Progress.GetMonsterHp(monster) <= 0) { LastError = "This companion is fainted. Put it to sleep to recover."; return false; }
-                    LastError = _loadError ?? string.Empty; return true;
+                    if (!string.IsNullOrEmpty(_loadError)) return FarmError(_loadError);
+                    if (IsMonsterInBattle(id)) return FarmError("This companion is already in battle.");
+                    if (IsMonsterRecoveringFromFaint(monster)) return FarmError("This companion must recover to full HP before battle.");
+                    if (IsMonsterSleeping(monster)) return FarmError("This companion is sleeping and recovering. Wake it before battle.");
+                    LastError = string.Empty;
+                    return true;
                 }
             LastError = "Choose an owned companion from your collection."; return false;
         }
@@ -28,7 +31,7 @@ namespace Aevareth.Adventure
             if (!TryBindEncounterCompanion(monster.Id, starterId, catalog))throw new InvalidOperationException(LastError);
             var equipped = GetEquippedMonsters(starterId, catalog);
             var ready = new List<MonsterDefinition>();
-            foreach (var member in equipped) if (!IsMonsterSleeping(member)) ready.Add(member);
+            foreach (var member in equipped) if (IsReadyForBattle(member)) ready.Add(member);
             bool leadEquipped = false;
             foreach (var member in ready) if (member.Id == monster.Id) leadEquipped = true;
             if (!leadEquipped || Progress.GetMonsterHp(monster) <= 0) throw new InvalidOperationException("Choose a healthy equipped companion.");
@@ -105,11 +108,13 @@ namespace Aevareth.Adventure
             var updated = Progress.Copy(); bool any = false;
             foreach (var m in GetOwnedMonsters(starterId, catalog))
                 if (Progress.IsResting(m.Id))
-                { updated.SetMonsterHp(m.Id, updated.GetMonsterStats(m).MaxHp); updated.RestoreSkillUses(m.Id); any = true; }
+                { updated.SetMonsterHp(m.Id, updated.GetMonsterStats(m).MaxHp); updated.ReconcileRecovery(m, RecoveryNow); updated.RestoreSkillUses(m.Id); any = true; }
             if (!any) return FarmError("Place a companion in a paddock to help it recover.");
             updated.GrantStoryFlag("sanctuary-first-rest");
             if (updated.HasStoryFlag("lanterns-homecoming")) updated.GrantStoryFlag("sanctuary-epilogue");
-            return CommitSanctuary(updated);
+            if (!CommitSanctuary(updated)) return false;
+            RecoveryRevision++;
+            return true;
         }
         private bool CanManageFarm()
         {
