@@ -117,7 +117,7 @@ namespace Aevareth.UI
         public void Present(IReadOnlyList<MonsterProgressionRecord> records, bool animate = true,
             WorldSession session = null, string starterId = null, MonsterDefinition[] catalog = null)
         {
-            StopAllCoroutines(); ResetTransient(); _records.Clear();
+            StopAllCoroutines(); ResetTransient(); _records.Clear(); _fastForward = false;
             ConfigureSkillLearning(session, starterId, catalog);
             var included = new HashSet<string>(StringComparer.Ordinal);
             if (records != null)
@@ -132,15 +132,28 @@ namespace Aevareth.UI
         }
         public void Hide()
         {
-            StopAllCoroutines(); _records.Clear(); ResetTransient(); Phase = ProgressionPhase.Hidden;
+            StopAllCoroutines(); _records.Clear(); ResetTransient(); Phase = ProgressionPhase.Hidden; _fastForward = false;
             ConfigureSkillLearning(null, null, null);
             if (_modalRoot != null) _modalRoot.SetActive(false);
             gameObject.SetActive(false);
         }
+        /// <summary>True after Skip while saved evolutions or unlocks are still being acknowledged at full speed.</summary>
+        public bool IsFastForwarding => _fastForward && IsPlaying;
         public void SkipAnimation()
         {
-            if (Phase == ProgressionPhase.SkillChoice || (_learningSession != null && IsPlaying &&
-                _records.Exists(record => record.Evolutions.Count > 0 || record.NewSkills.Count > 0))) return;
+            if (Phase == ProgressionPhase.SkillChoice) return;
+            if (_learningSession != null && IsPlaying &&
+                _records.Exists(record => record.Evolutions.Count > 0 || record.NewSkills.Count > 0))
+            {
+                // Saved receipts must still record each evolution and unlock, so Skip finishes the same
+                // acknowledgements instantly instead of abandoning them. Full-loadout choices still wait.
+                if (_fastForward) return;
+                _fastForward = true;
+                _advanceRequested = true;
+                if (_audio != null) _audio.Stop();
+                if (_advance != null && !_retryPending) { _advance.interactable = false; _advance.gameObject.SetActive(false); }
+                return;
+            }
             StopAllCoroutines(); ResetTransient();
             if (_records.Count > 0) ShowSummary();
         }
@@ -160,6 +173,8 @@ namespace Aevareth.UI
                 MonsterDefinition definition = _learningCatalog == null ? null :
                     Array.Find(_learningCatalog, monster => monster != null && monster.Id == record.MonsterId);
                 ResetTransient();
+                // A resumed receipt already showed its EXP and level growth; go straight to what is still unacknowledged.
+                bool fanfare = !_standalone && !record.GrowthPresented;
                 Set(_participantRibbon, Ribbon(false)); Set(_monsterName, record.DisplayName);
                 DisplayedStage = record.InitialStage; StageLabel();
                 Art(_portrait, record.BeforePortrait);
@@ -167,7 +182,7 @@ namespace Aevareth.UI
                 SetExp(record.BeforeExperience, record.BeforeLevel, false);
                 SetPhase(ProgressionPhase.Experience, "+" + record.EarnedExperience + " EXP");
                 Set(_floatingExp, "+" + record.EarnedExperience + " EXP");
-                if (!_standalone) yield return Wait(.4f, t =>
+                if (fanfare) yield return Wait(.4f, t =>
                 {
                     if (_floatingExp == null) return;
                     _floatingExp.rectTransform.anchoredPosition = _floatOrigin + Vector2.up * (ReducedMotion ? 0 : t * 65f);
@@ -181,19 +196,19 @@ namespace Aevareth.UI
                     int end = Math.Min(record.AfterExperience, boundary);
                     int start = cursor;
                     SetPhase(ProgressionPhase.Experience, "EXPERIENCE GAINED");
-                    if (!_standalone) yield return Wait(Mathf.Clamp(1.3f / (record.Levels.Count + 1), .06f, .65f), t =>
+                    if (fanfare) yield return Wait(Mathf.Clamp(1.3f / (record.Levels.Count + 1), .06f, .65f), t =>
                         SetExp(Mathf.RoundToInt(Mathf.Lerp(start, end, Mathf.SmoothStep(0, 1, t))), level, false));
                     SetExp(end, level, false);
                     cursor = end;
                     if (end != boundary || stepIndex >= record.Levels.Count) continue;
-                    if (!_standalone) yield return null; // The completed bar is visible before the next level resets it.
+                    if (fanfare) yield return null; // The completed bar is visible before the next level resets it.
                     ProgressionLevelStep step = record.Levels[stepIndex++];
                     DisplayedLevel = step.Level;
                     StageLabel();
                     Set(_growthSummary, LevelText(record, step));
                     SetPhase(ProgressionPhase.LevelUp, "LEVEL UP!  Lv. " + step.BeforeLevel + " → " + step.Level);
                     Set(_skills, "+" + step.PointsEarned + " manual stat point" + (step.PointsEarned == 1 ? "" : "s"));
-                    if (!_standalone)
+                    if (fanfare)
                     {
                         Play(_levelSound, .22f);
                         float levelDuration = Mathf.Max(.1f, _levelCelebrationSeconds);
@@ -249,16 +264,17 @@ namespace Aevareth.UI
             SetPhase(ProgressionPhase.EvolutionComplete, "Evolution Complete!");
             Set(_skills, "Form bonus: 5 stat points · " + record.FreeStatPoints + " total available");
             _advanceRequested = false;
-            if (_advance != null) CommerceUi.Focus(_advance);
+            if (_advance != null && !_fastForward) CommerceUi.Focus(_advance);
             float elapsed = 0f;
-            while (!_advanceRequested && elapsed < _evolutionHoldSeconds)
+            while (!_advanceRequested && !_fastForward && elapsed < _evolutionHoldSeconds)
             { elapsed += Time.unscaledDeltaTime; yield return null; }
         }
 
+        /// <summary>Animates a timed beat; after Skip it lands on the beat's final frame at once.</summary>
         private IEnumerator Wait(float duration, Action<float> frame = null)
         {
             float elapsed = 0;
-            while (elapsed < duration)
+            while (elapsed < duration && !_fastForward)
             {
                 frame?.Invoke(Mathf.Clamp01(elapsed / duration));
                 elapsed += Time.unscaledDeltaTime;
@@ -276,7 +292,9 @@ namespace Aevareth.UI
             if (_portraitViewport != null) _portraitViewport.SetActive(!skill);
             if (IsModalVisible && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             if (_advance == null) return;
-            bool skippable = phase == ProgressionPhase.EvolutionComplete || (_learningSession == null && IsPlaying && !skill);
+            // Skip is offered once the sequence begins (including the evolution itself); unlock reveals and slot
+            // choices stay explicit, and a skipped sequence finishes its saved acknowledgements without a button.
+            bool skippable = !_fastForward && (phase == ProgressionPhase.EvolutionComplete || (IsPlaying && !skill));
             _advance.gameObject.SetActive(skippable);
             _advance.interactable = skippable;
             Set(_advance.GetComponentInChildren<Text>(), phase == ProgressionPhase.EvolutionComplete ? "CONTINUE" : "SKIP ANIMATION");
@@ -289,6 +307,7 @@ namespace Aevareth.UI
         }
         private void ShowSummary()
         {
+            _fastForward = false;
             CurrentIndex = _records.Count - 1;
             MonsterProgressionRecord record = Current;
             if (record == null) return;
@@ -492,7 +511,8 @@ namespace Aevareth.UI
         private void Play(AudioClip clip, float volume)
         {
             float gain = AevarethUiPreferences.UiVolume;
-            if (_audio != null && clip != null && gain > 0f && !AevarethUiPreferences.Muted)
+            // A skipped sequence stays silent instead of firing every remaining cue in one frame.
+            if (_audio != null && clip != null && gain > 0f && !AevarethUiPreferences.Muted && !_fastForward)
                 _audio.PlayOneShot(clip, volume * gain);
         }
         private static void Set(Text text, string value) { if (text != null) text.text = value; }

@@ -161,10 +161,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.ActiveMonsterId,Is.EqualTo(StarterId));string afterTraining=File.ReadAllText(WorldPath);
             var library=Find<ScrollRect>("Codex Skill Library");Assert.That(library.content.rect.height,Is.GreaterThan(library.viewport.rect.height));
             var familySkills = SkillLearning.Progression(trainee);
-            EventSystem.current.SetSelectedGameObject(Find<Button>("CodexSkill_"+familySkills[0].Id).gameObject);yield return null;yield return null;
-            yield return PressControllerDown();Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("CodexSkill_"+familySkills[1].Id).gameObject));
-            for(int i=2;i<familySkills.Count;i++){yield return Press(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(Find<Button>("CodexSkill_"+familySkills[i].Id).gameObject));}
-            var last=familySkills.Last();var locked=Find<Button>("CodexSkill_"+last.Id);Assert.That(SkillLearning.UnlockLevel(trainee, last),Is.GreaterThan(session.Progress.GetMonsterLevel(TraineeId)));
+            EventSystem.current.SetSelectedGameObject(CodexSkill(familySkills[0].Id).gameObject);yield return null;yield return null;
+            yield return PressControllerDown();Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(CodexSkill(familySkills[1].Id).gameObject));
+            for(int i=2;i<familySkills.Count;i++){yield return Press(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(CodexSkill(familySkills[i].Id).gameObject));}
+            var last=familySkills.Last();var locked=CodexSkill(last.Id);Assert.That(SkillLearning.UnlockLevel(trainee, last),Is.GreaterThan(session.Progress.GetMonsterLevel(TraineeId)));
             Assert.That(locked.GetComponent<SkillCardPanel>().GetComponentsInChildren<Text>().Single(t=>t.name=="Skill State").text,Does.Contain("Locked"));
             Bounds visible=RectTransformUtility.CalculateRelativeRectTransformBounds(library.viewport,(RectTransform)locked.transform);
             Assert.That(visible.min.y,Is.GreaterThanOrEqualTo(library.viewport.rect.yMin-1));Assert.That(visible.max.y,Is.LessThanOrEqualTo(library.viewport.rect.yMax+1));
@@ -198,7 +198,7 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return Click(Find<Button>("Monster Skills Tab"));
             yield return UiAuditRecorder.Capture("training-skills");
-            yield return FocusAndClick(Find<Button>("CodexSkill_" + skill.Id));
+            yield return FocusAndClick(CodexSkill(skill.Id));
             var equipped=Find<Button>("Codex Equipped Slot " + (slot+1));
             Assert.That(equipped.interactable, Is.True, "Learning must request an explicit equipment slot.");
             yield return UiAuditRecorder.Capture("training-selected-" + skill.Id);
@@ -240,6 +240,15 @@ namespace Aevareth.Tests.PlayMode
         }
         private static MonsterDefinition Definition(string id) => Resources.FindObjectsOfTypeAll<MonsterDefinition>()
             .First(monster => monster.Id == id && monster.Front != null);
+        /// <summary>Authored Codex cards keep their builder names and show the companion's learnset in order.</summary>
+        private static Button CodexSkill(string skillId)
+        {
+            var card = Object.FindObjectsByType<SkillCardPanel>().SingleOrDefault(panel =>
+                panel.gameObject.scene == SceneManager.GetActiveScene() && panel.name.StartsWith("CodexSkill_", StringComparison.Ordinal) &&
+                panel.Skill?.Id == skillId);
+            Assert.That(card, Is.Not.Null, "The Codex Skills tab must show " + skillId + ".");
+            return card.GetComponent<Button>();
+        }
         private static T Find<T>(string name) where T : Component
         {
             T component = Resources.FindObjectsOfTypeAll<T>().SingleOrDefault(candidate =>

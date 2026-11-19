@@ -146,6 +146,37 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(reopened.Progress.Coins, Is.EqualTo(coins));
         }
 
+        [UnityTest, NUnit.Framework.Timeout(600000)]
+        public IEnumerator SkippingTheEvolutionSavesTheSameFormAndStillWaitsForAFullLoadoutChoice()
+        {
+            SeedFullSkillChoiceBattle();
+            yield return OpenWildBattle(MapElement.Grass);
+            var session = AppRoot.Instance.World;
+            var companion = ActiveDefinition();
+            string[] original = EquippedSkillIds(session, companion);
+            yield return WinCurrentBattle();
+            int experience = session.Progress.GetMonsterExperience(companion.Id), coins = session.Progress.Coins;
+            var view = SceneComponent<ProgressionSequenceController>();
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Evolution, "The level 40 evolution must begin.");
+            var skip = FindButton("ProgressionAdvance");
+            Assert.That(skip.isActiveAndEnabled && skip.IsInteractable(), Is.True, "Skip must be offered once the evolution begins.");
+            yield return Click(skip);
+            yield return WaitFor(() => view.Phase == ProgressionPhase.SkillChoice, "Skip must still stop at the explicit slot choice.");
+            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            var saved = new WorldSession(WorldPath);
+            Assert.That(saved.HasPendingEvolution(companion.Id, 4), Is.False, "Skipping records the evolution exactly like watching it.");
+            Assert.That(saved.HasRevealedSkillUnlock(companion.Id, LevelFortySkillId), Is.True);
+            Assert.That(EquippedSkillIds(saved, companion), Is.EqualTo(original), "Skip never chooses a slot for the player.");
+            yield return Click(FindButton("Progression Skip Skill"));
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The skipped sequence must reach the result summary.");
+            var settled = new WorldSession(WorldPath);
+            Assert.That(settled.HasPendingProgression, Is.False);
+            Assert.That(settled.Progress.GetKnownSkillIds(companion), Does.Contain(LevelFortySkillId));
+            Assert.That(settled.Progress.GetMonsterExperience(companion.Id), Is.EqualTo(experience));
+            Assert.That(settled.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(settled.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+        }
+
         [UnityTest]
         public IEnumerator HomeResumesAnOpenSkillChoiceAfterReloadWithoutReplayingEvolution()
         {
@@ -176,12 +207,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(restored.Progress.GetKnownSkillIds(monster), Does.Contain(LevelFortySkillId));
         }
 
-        private IEnumerator OpenFullSkillChoiceBattle()
-        {
+        private void SeedFullSkillChoiceBattle() =>
             File.WriteAllText(WorldPath, "{\"version\":15,\"activeMonsterId\":\"" + SkillChoiceCompanionId +
                 "\",\"capturedMonsterIds\":[\"" + SkillChoiceCompanionId + "\"],\"equippedMonsterIds\":[\"" + SkillChoiceCompanionId +
                 "\"],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}],\"monsterExperience\":[{\"monsterId\":\"" +
                 SkillChoiceCompanionId + "\",\"experience\":" + (MonsterGrowth.ExperienceForLevel(40) - 1) + "}]}");
+
+        private IEnumerator OpenFullSkillChoiceBattle()
+        {
+            SeedFullSkillChoiceBattle();
             yield return OpenWildBattle(MapElement.Grass);
             var session = AppRoot.Instance.World;
             var companion = ActiveDefinition();
@@ -208,7 +242,12 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator ClickCodexSkillAndSlot(string skillId, int slot)
         {
-            var skill = FindButton("CodexSkill_" + skillId);
+            // Authored cards keep their builder names while showing the selected companion's learnset in order,
+            // so find the card by the skill it currently displays.
+            var skill = SceneComponent<MonsterCodexView>().GetComponentsInChildren<SkillCardPanel>()
+                .Single(panel => panel.name.StartsWith("CodexSkill_", StringComparison.Ordinal) && panel.Skill?.Id == skillId)
+                .GetComponent<Button>();
+            Assert.That(skill, Is.Not.Null, "The Codex Skills tab must show " + skillId + ".");
             EventSystem.current.SetSelectedGameObject(skill.gameObject);
             yield return null;
             yield return null;

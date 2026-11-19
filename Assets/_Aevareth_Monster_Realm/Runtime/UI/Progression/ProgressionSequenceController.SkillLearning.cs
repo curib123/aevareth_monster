@@ -29,7 +29,7 @@ namespace Aevareth.UI
         private MonsterDefinition _unlockMonster;
         private BattleSkill _unlockSkill;
         private GameObject _previousFocus;
-        private bool _loadoutBound, _choiceAccepted, _retryPending, _retryRequested;
+        private bool _loadoutBound, _choiceAccepted, _retryPending, _retryRequested, _fastForward;
         private int _destinationSlot;
         private float _modalOpenedAt;
 

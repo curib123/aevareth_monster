@@ -23,22 +23,29 @@ namespace Aevareth.Tests.PlayMode
             var home = SceneComponent<HomeScreen>();
             var session = AppRoot.Instance.World;
             var monster = home.MonsterCatalog.Single(candidate => candidate.Id == "flampio");
-            var skill = SkillLearning.Progression(monster).Single(move => SkillLearning.UnlockLevel(monster, move) == 10);
             var slots = session.Progress.GetEquippedSkills(monster).Select(move => move?.Id).ToArray();
-            int emptySlot = System.Array.IndexOf(slots, null);
-            Assert.That(emptySlot, Is.GreaterThanOrEqualTo(0));
-            Assert.That(session.EarnedCatchUpLevel, Is.InRange(10, 14));
+            int earned = session.EarnedCatchUpLevel;
+            Assert.That(earned, Is.GreaterThanOrEqualTo(10), "The completed guardian must earn rest growth across the level 10 form.");
+            // Every move unlocked between level 9 and the earned level fills a vacant slot in unlock order.
+            var unlocks = SkillLearning.Progression(monster)
+                .Where(move => SkillLearning.UnlockLevel(monster, move) > 9 && SkillLearning.UnlockLevel(monster, move) <= earned)
+                .OrderBy(move => SkillLearning.UnlockLevel(monster, move)).ToArray();
+            Assert.That(unlocks, Is.Not.Empty);
+            Assert.That(unlocks.Length, Is.LessThanOrEqualTo(slots.Count(id => id == null)),
+                "This fixture covers vacant-slot unlocks; full-loadout choices have their own tests.");
+            foreach (var move in unlocks) slots[System.Array.IndexOf(slots, null)] = move.Id;
             Assert.That(session.TryRecoverCompanions(monster.Id, home.MonsterCatalog), Is.True, session.LastError);
 
             var controller = SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(() => controller.Phase == ProgressionPhase.Evolution, "Rest must play the earned evolution.");
             Assert.That(controller.DisplayedPortrait, Is.SameAs(monster.GetFrontForLevel(9)));
             yield return WaitFor(() => controller.Phase == ProgressionPhase.EvolutionComplete, "The cinematic must reveal the produced form.");
-            Assert.That(controller.DisplayedPortrait, Is.SameAs(monster.GetFrontForLevel(session.EarnedCatchUpLevel)));
+            int evolvedAt = Enumerable.Range(10, earned - 9)
+                .First(level => monster.GetEvolutionStage(level) > monster.GetEvolutionStage(level - 1));
+            Assert.That(controller.DisplayedPortrait, Is.SameAs(monster.GetFrontForLevel(evolvedAt)));
             yield return WaitFor(() => controller.Phase == ProgressionPhase.SkillUnlocked, "Home must show the unlock earned through rest.");
             Assert.That(controller.IsModalVisible && home.IsCollectionOpen, Is.True);
             Assert.That(FindObject("Progression Skill Card").activeInHierarchy, Is.True);
-            slots[emptySlot] = skill.Id;
             Assert.That(session.Progress.GetEquippedSkills(monster).Select(move => move?.Id), Is.EqualTo(slots));
             yield return WaitFor(() => !controller.gameObject.activeSelf, "Home controls must return after the cinematic.");
             Assert.That(home.IsCollectionOpen, Is.False);
