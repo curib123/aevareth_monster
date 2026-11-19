@@ -6433,6 +6433,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 1329101097}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -7930,6 +7935,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -22821,6 +22831,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -25384,6 +25399,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -54605,6 +54625,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -80281,6 +80306,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -80777,6 +80807,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -81856,6 +81891,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 0}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -91466,6 +91506,17 @@ Transform:
   - {fileID: 802589894}
   m_Father: {fileID: 197545219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1518090766 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1341850108298267405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!1 &1518446796
 GameObject:
   m_ObjectHideFlags: 0
@@ -91553,6 +91604,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 1005274385}
   _practiceSign: {fileID: 772512954}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -115252,6 +115308,11 @@ MonoBehaviour:
   _legendaryReveal: {fileID: 0}
   _tapArtwork: {fileID: 793031289}
   _practiceSign: {fileID: 0}
+  _passage: 0
+  _passageLabel: {fileID: 0}
+  _passageLabelShadow: {fileID: 0}
+  _passageReadyColor: {r: 0.79, g: 1, b: 0.85, a: 1}
+  _passageLockedColor: {r: 1, g: 0.84, b: 0.65, a: 1}
   _interactionDistance: 2.4
   _onlyWhenAvailable: 1
   _chestRetrySeconds: 1.5
@@ -116019,6 +116080,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -147.00003
       objectReference: {fileID: 0}
+    - target: {fileID: 207096675878930062, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_Size.x
+      value: 3.502019
+      objectReference: {fileID: 0}
+    - target: {fileID: 207096675878930062, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_Size.y
+      value: 2.4145312
+      objectReference: {fileID: 0}
+    - target: {fileID: 207096675878930062, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.5175781
+      objectReference: {fileID: 0}
+    - target: {fileID: 207096675878930062, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.18945312
+      objectReference: {fileID: 0}
     - target: {fileID: 369469083187467385, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 158.09981
@@ -116215,6 +116292,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -176.7
       objectReference: {fileID: 0}
+    - target: {fileID: 1341850108298267405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: _passage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1341850108298267405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: _tapArtwork
+      value:
+      objectReference: {fileID: 1877577458}
+    - target: {fileID: 1341850108298267405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: _passageLabel
+      value:
+      objectReference: {fileID: 1091125522}
+    - target: {fileID: 1341850108298267405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: _passageLabelShadow
+      value:
+      objectReference: {fileID: 820516771}
     - target: {fileID: 1378759906836526430, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.7998915
@@ -117349,7 +117442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7508718033454428314, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _tapTargets.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7508718033454428314, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: '_tapTargets.Array.data[0]'
@@ -117375,6 +117468,10 @@ PrefabInstance:
       propertyPath: '_tapTargets.Array.data[5]'
       value: 
       objectReference: {fileID: 1518446798}
+    - target: {fileID: 7508718033454428314, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: '_tapTargets.Array.data[6]'
+      value:
+      objectReference: {fileID: 1518090766}
     - target: {fileID: 7533473362796682104, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 166.1998

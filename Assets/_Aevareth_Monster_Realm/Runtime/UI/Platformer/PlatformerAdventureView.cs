@@ -139,6 +139,14 @@ namespace Aevareth.UI
             return false;
         }
 
+        internal bool CanRestoreLocation(string worldId, string locationId)
+        {
+            if (_storyPoints == null) return false;
+            foreach (var point in _storyPoints)
+                if (point != null && point.Matches(worldId, locationId)) return point.HasCheckpoint;
+            return false;
+        }
+
         internal bool TryGetPlayerPosition(out Vector2 position)
         {
             var body = _controls != null ? _controls.PlayerBody : null;
@@ -163,7 +171,9 @@ namespace Aevareth.UI
             foreach (var parallax in GetComponentsInChildren<PlatformerParallax>()) parallax.ApplyCameraMotion();
         }
 
-        public bool TryRestoreSavedLocation()
+        public bool TryRestoreSavedLocation() => TryRestoreSavedLocation(false);
+
+        internal bool TryRestoreSavedLocation(bool suppressArrivalInteraction)
         {
             if (_owner == null || _storyPoints == null ||
                 !_owner.TryGetPlatformerLocation(out string worldId, out string locationId)) return false;
@@ -172,8 +182,12 @@ namespace Aevareth.UI
             foreach (var point in _storyPoints)
             {
                 if (point == null || !point.Matches(worldId, locationId)) continue;
+                _controls?.CancelHeldInput();
                 if (!point.RestoreCheckpoint()) return false;
+                Physics2D.SyncTransforms();
+                if (suppressArrivalInteraction) point.SuppressReturnUntilExit(_controls != null ? _controls.PlayerBody : null);
                 if (_camera != null) _camera.SnapToTarget();
+                foreach (var parallax in GetComponentsInChildren<PlatformerParallax>()) parallax.ApplyCameraMotion();
                 return true;
             }
             return false;

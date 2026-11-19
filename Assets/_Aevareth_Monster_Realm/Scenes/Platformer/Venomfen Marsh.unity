@@ -215,6 +215,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 2.798963
       objectReference: {fileID: 0}
+    - target: {fileID: 2313705992566594173, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _passage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313705992566594173, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _tapArtwork
+      value:
+      objectReference: {fileID: 1889615695}
+    - target: {fileID: 2313705992566594173, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _passageLabel
+      value:
+      objectReference: {fileID: 1889615694}
+    - target: {fileID: 2313705992566594173, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _passageLabelShadow
+      value:
+      objectReference: {fileID: 1889615693}
     - target: {fileID: 2614983857938978895, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.79896331
@@ -270,6 +286,22 @@ PrefabInstance:
     - target: {fileID: 2900549602666538922, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2971457926037351084, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Size.x
+      value: 2.5917406
+      objectReference: {fileID: 0}
+    - target: {fileID: 2971457926037351084, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Size.y
+      value: 2.8878164
+      objectReference: {fileID: 0}
+    - target: {fileID: 2971457926037351084, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2971457926037351084, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.3967815
       objectReference: {fileID: 0}
     - target: {fileID: 3269490927448436132, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalScale.x
@@ -327,6 +359,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 2.25376773
       objectReference: {fileID: 0}
+    - target: {fileID: 4102799033744732399, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _tapTargets.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102799033744732399, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: '_tapTargets.Array.data[6]'
+      value:
+      objectReference: {fileID: 1889615692}
+    - target: {fileID: 4102799033744732399, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: '_tapTargets.Array.data[7]'
+      value:
+      objectReference: {fileID: 1889615696}
     - target: {fileID: 4715378499233930930, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.27176762
@@ -391,6 +435,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 2.36424351
       objectReference: {fileID: 0}
+    - target: {fileID: 8074754932445594844, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _passage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8074754932445594844, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _tapArtwork
+      value:
+      objectReference: {fileID: 1889615699}
+    - target: {fileID: 8074754932445594844, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _passageLabel
+      value:
+      objectReference: {fileID: 1889615698}
+    - target: {fileID: 8074754932445594844, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: _passageLabelShadow
+      value:
+      objectReference: {fileID: 1889615697}
     - target: {fileID: 8267569784867229957, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.93200016
@@ -463,6 +523,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9021192747302186109, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Size.x
+      value: 2.5917406
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021192747302186109, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Size.y
+      value: 2.8878164
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021192747302186109, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9021192747302186109, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.3967815
+      objectReference: {fileID: 0}
     - target: {fileID: 9205049537577189525, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.259739
@@ -478,6 +554,58 @@ PrefabInstance:
 --- !u!4 &1889615691 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5806250396711564936, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1889615692 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2313705992566594173, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
+--- !u!102 &1889615693 stripped
+TextMesh:
+  m_CorrespondingSourceObject: {fileID: 1222081086870734933, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+--- !u!102 &1889615694 stripped
+TextMesh:
+  m_CorrespondingSourceObject: {fileID: 5757195981084605628, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1889615695 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1123874964066363860, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1889615696 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8074754932445594844, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
+--- !u!102 &1889615697 stripped
+TextMesh:
+  m_CorrespondingSourceObject: {fileID: 3866096675630606576, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+--- !u!102 &1889615698 stripped
+TextMesh:
+  m_CorrespondingSourceObject: {fileID: 7480285467221354171, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1889615699 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 147264088850008661, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
   m_PrefabInstance: {fileID: 1889615690}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1919570657

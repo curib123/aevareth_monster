@@ -201,17 +201,17 @@ namespace Aevareth.UI
             if (_description != null) _description.text = string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
             bool unlocked = IsUnlocked(map);
             bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
-            if (_status != null) _status.text = unlocked ? (_session != null && _session.IsWorldCompleted(map) ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
+            if (_status != null) _status.text = unlocked ? (!ready ? "COURSE UNAVAILABLE" : _session != null && _session.IsWorldCompleted(map) ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
                 _current != null && _current.Id == map.Id ? "YOUR CURRENT WORLD" : "AVAILABLE TO EXPLORE") : LockedReason(map);
             if (_gilded && _status != null)
-                _status.text = Elements.DisplayName(map.Element) + " · " + (!unlocked ? "Locked" :
+                _status.text = Elements.DisplayName(map.Element) + " · " + (!unlocked ? "Locked" : !ready ? "Course unavailable" :
                     _session != null && _session.IsWorldCompleted(map) ? "Completed" :
                     _current != null && _current.Id == map.Id ? "Current realm" : "Available");
             if (_enterButton != null)
             {
                 _enterButton.interactable = unlocked && ready && _available;
                 Text label = _enterButton.GetComponentInChildren<Text>(true);
-                if (label != null) label.text = !ready ? "COMING SOON" : unlocked ? "EXPLORE WORLD" : "WORLD LOCKED";
+                if (label != null) label.text = !unlocked ? "WORLD LOCKED" : ready ? "EXPLORE WORLD" : "COMING SOON";
             }
             int discovered = 0;
             for (int i = 0; i < _portraits.Length; i++)

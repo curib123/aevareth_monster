@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Aevareth.Adventure;
+using UnityEngine;
 
 namespace Aevareth.UI
 {
@@ -17,6 +18,10 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerLegendaryReveal _legendaryReveal;
         [SerializeField] private SpriteRenderer _tapArtwork;
         [SerializeField] private GameObject _practiceSign;
+        [SerializeField] private bool _passage;
+        [SerializeField] private TextMesh _passageLabel, _passageLabelShadow;
+        [SerializeField] private Color _passageReadyColor = new Color(.79f, 1f, .85f);
+        [SerializeField] private Color _passageLockedColor = new Color(1f, .84f, .65f);
         [SerializeField, Min(.1f)] private float _interactionDistance = 2.4f;
         [SerializeField] private bool _onlyWhenAvailable;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
@@ -26,15 +31,50 @@ namespace Aevareth.UI
         private bool _inDiscovery;
 
         private bool PracticeSignShown => _practiceSign != null && _practiceSign.activeInHierarchy;
-        public bool RequiresTap => _chest != null || _legendaryReveal != null || PracticeSignShown;
+        private bool WithinInteractionRange => _player != null &&
+            Vector2.Distance(_player.position, GuidePosition) <= _interactionDistance;
+        public bool RequiresTap => _passage || _chest != null || _legendaryReveal != null || PracticeSignShown;
+
+        private WorldProgress _lastPassageProgress;
+        private bool _passageLabelBound, _lastPassageInRange, _lastPassageTravelling;
+
+        private void LateUpdate()
+        {
+            if (!_passage || _owner == null || _passageLabel == null) return;
+            bool near = WithinInteractionRange;
+            bool travelling = _owner.IsTravelling;
+            var progress = _owner.PlatformerProgress;
+            if (_passageLabelBound && ReferenceEquals(progress, _lastPassageProgress) &&
+                near == _lastPassageInRange && travelling == _lastPassageTravelling) return;
+            if (!_owner.TryDescribePlatformerPassage(_worldId, _locationId, out string destination, out var status)) return;
+            _passageLabelBound = true;
+            _lastPassageProgress = progress;
+            _lastPassageInRange = near;
+            _lastPassageTravelling = travelling;
+            string hint = status == WorldMapScreen.PassageStatus.Crossing ? "Entering..." :
+                status == WorldMapScreen.PassageStatus.Locked ? "Locked" :
+                status == WorldMapScreen.PassageStatus.Unavailable ? "Unavailable" :
+                near ? "Tap / click to travel" : string.Empty;
+            string text = destination + (hint.Length > 0 ? "\n" + hint : string.Empty);
+            _passageLabel.text = text;
+            _passageLabel.color = status == WorldMapScreen.PassageStatus.Ready || status == WorldMapScreen.PassageStatus.Crossing ?
+                _passageReadyColor : _passageLockedColor;
+            if (_passageLabelShadow != null) _passageLabelShadow.text = text;
+        }
 
         internal bool ContainsTap(Camera camera, Vector2 screenPosition)
         {
-            if (!RequiresTap || !isActiveAndEnabled || camera == null || _tapArtwork == null ||
+            if (!RequiresTap || !isActiveAndEnabled || _passage && !WithinInteractionRange ||
+                camera == null || _tapArtwork == null ||
                 !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy ||
                 !TryGetComponent<BoxCollider2D>(out var hitbox) || !hitbox.enabled || !hitbox.isTrigger) return false;
             Vector3 position = camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
                 _tapArtwork.transform.position.z - camera.transform.position.z));
+            if (_passage)
+            {
+                Bounds art = _tapArtwork.bounds;
+                if (art.Contains(new Vector3(position.x, position.y, art.center.z))) return true;
+            }
             Vector3 scale = hitbox.transform.lossyScale;
             if (Mathf.Abs(scale.x) < .0001f || Mathf.Abs(scale.y) < .0001f) return false;
             Vector2 local = (Vector2)hitbox.transform.InverseTransformPoint(position) - hitbox.offset;
@@ -43,18 +83,22 @@ namespace Aevareth.UI
             return Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y;
         }
 
-        /// <summary>Deliberate nearby input is the only way to activate a chest or hidden Legendary.</summary>
+        /// <summary>Deliberate nearby input activates the authored interaction.</summary>
         public bool TryTap()
         {
-            if (!RequiresTap || !isActiveAndEnabled || _inDiscovery || _player == null ||
-                Vector2.Distance(_player.position, GuidePosition) > _interactionDistance) return false;
-            return TryActivate(true);
+            if (!RequiresTap || !isActiveAndEnabled || _inDiscovery || !WithinInteractionRange) return false;
+            if (!_passage) return TryActivate(true);
+            if (_tapArtwork == null || !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy ||
+                _owner == null || !_owner.TryUsePlatformerPassage(_worldId, _locationId)) return false;
+            _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
+            return true;
         }
 
         public void BindOwner(WorldMapScreen owner)
         {
             if (_owner != owner) { CancelDiscovery(); _handled = false; }
             _owner = owner;
+            _passageLabelBound = false;
             if (_chest != null) _chest.Bind(owner, _worldId, _locationId);
         }
 
@@ -68,9 +112,11 @@ namespace Aevareth.UI
             (string.Equals(_locationId, locationId, System.StringComparison.Ordinal) ||
              !string.IsNullOrEmpty(_alternativeLocationId) && string.Equals(_alternativeLocationId, locationId, System.StringComparison.Ordinal));
 
+        internal bool HasCheckpoint => _player != null && _respawn != null && _checkpoint != null;
+
         public bool RestoreCheckpoint()
         {
-            if (_player == null || _respawn == null || _checkpoint == null) return false;
+            if (!HasCheckpoint) return false;
             var position = _checkpoint.position;
             _player.linearVelocity = Vector2.zero;
             _player.angularVelocity = 0f;

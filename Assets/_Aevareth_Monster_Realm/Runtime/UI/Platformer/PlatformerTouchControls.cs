@@ -156,7 +156,8 @@ namespace Aevareth.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (!_focused || Blocked || _motor == null || OverOtherControl(eventData) || _gestures.ContainsKey(eventData.pointerId)) return;
+            if (eventData.button != PointerEventData.InputButton.Left || !_focused || Blocked ||
+                _motor == null || OverOtherControl(eventData) || _gestures.ContainsKey(eventData.pointerId)) return;
             var body = _motor.Body;
             Vector3 player = body.transform.position;
             var collider = body.GetComponent<Collider2D>();

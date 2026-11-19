@@ -11,6 +11,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace Aevareth.Tests.PlayMode
 {
@@ -359,8 +360,8 @@ namespace Aevareth.Tests.PlayMode
             try
             {
                 path.SetValue(tideglass, "Assets/missing-tideglass.unity");
-                Assert.That(screen.SelectWorld("tideglass-coast"), Is.True);
-                yield return WaitFor(() => !screen.IsSelectingWorld, "A missing scene must return control to the Atlas.");
+                Assert.That(screen.SelectWorld("tideglass-coast"), Is.False);
+                Assert.That(screen.IsSelectingWorld, Is.False, "A missing scene must leave the Atlas available.");
                 Assert.That(screen.IsWorldSelectionOpen, Is.True);
                 Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
                 Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(saved));
@@ -369,7 +370,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator UnlockedTideglassIsEnteredManuallyAndCannotCompleteItsPlaceholder()
+        public IEnumerator UnlockedTideglassCanBeEnteredFromTheAtlasWithoutUnlockingEmberfall()
         {
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();
@@ -387,10 +388,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(verdant.Id));
             screen.ShowWorldMap();
             yield return EnterWorld(tideglass.Id);
-            var placeholder = Resources.FindObjectsOfTypeAll<PlatformerAdventureView>()
-                .Single(view => view.gameObject.scene == SceneManager.GetActiveScene() && view.gameObject.activeInHierarchy);
-            Assert.That(placeholder.SupportsLocation(tideglass.Id, "arrival"), Is.True);
-            Assert.That(placeholder.GetComponentsInChildren<PlatformerStoryPoint>(true), Is.Empty);
+            AssertCampaignCourseBindings(ActiveCampaignCourse(), tideglass);
             Assert.That(world.IsWorldCompleted(tideglass), Is.False);
             Assert.That(world.IsWorldUnlocked(emberfall), Is.False);
             Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(tideglass.Id));
@@ -398,7 +396,7 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(MapPath);
             screen = CurrentMapScreen();
             yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap.Id == tideglass.Id,
-                "The saved placeholder entry must reopen without changing its checkpoint.");
+                "The saved Tideglass entry must reopen without changing its checkpoint.");
             Assert.That(Resources.FindObjectsOfTypeAll<PlatformerAdventureView>().Any(view =>
                 view.gameObject.scene == SceneManager.GetActiveScene() && view.SupportsLocation(verdant.Id, "arrival")), Is.False,
                 "Resuming Tideglass must not require loading Verdant's independent course.");
@@ -408,70 +406,228 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(screen.CurrentMap.Id, Is.EqualTo(verdant.Id));
         }
 
-        [UnityTest, Timeout(240000)]
-        public IEnumerator AReadyPassageDoesNotAutomaticallyTravelToAnotherWorld()
+        [UnityTest, Timeout(300000)]
+        public IEnumerator MousePassageAndTouchReturnRestoreSavedCourseLandings()
         {
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
-            var map = screen.CurrentMap;
-            var guardian = map.Nodes.Single(node => node.Id == "guardian");
-            var passage = map.Nodes.Single(node => node.Id == "world-passage");
-            CompleteFixtureNode(map, guardian, new System.Collections.Generic.HashSet<string>());
-            Assert.That(world.TryBeginPlatformerTravel(map, passage.Id), Is.True, world.LastError);
-            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
-            var destination = ScriptableObject.CreateInstance<MapDefinition>();
-            var mapsField = typeof(WorldMapScreen).GetField("_maps", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-            var originalMaps = (MapDefinition[])mapsField.GetValue(screen);
-            string originalTarget = passage.TargetWorldId;
-            try
-            {
-                destination.Id = map.Id;
-                destination.Nodes = new[] { map.Nodes.Single(node => node.Id == "arrival"), passage };
-                mapsField.SetValue(screen, new[] { destination });
-                passage.TargetWorldId = destination.Id;
-                Assert.That(screen.CanEnterPlatformerWorld(destination), Is.True);
-                typeof(WorldMapScreen).GetMethod("DispatchNode", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                    .Invoke(screen, new object[] { passage, false });
-                Assert.That(screen.IsSelectingWorld, Is.False, "A passage must never begin an automatic world transfer.");
-                Assert.That(world.Progress.HasCompleted(map.Id, passage.Id), Is.True, "Reaching the passage must save its story milestone without travelling.");
-                yield return null;
-                Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
-                Assert.That(screen.IsPlatformerOpen, Is.True);
-            }
-            finally
-            {
-                passage.TargetWorldId = originalTarget;
-                mapsField.SetValue(screen, originalMaps);
-                Object.Destroy(destination);
-            }
+            var source = screen.CurrentMap;
+            var destination = WorldMaps().Single(map => map.Id == "tideglass-coast");
+            var sourceCourse = ActiveCampaignCourse();
+            var outward = CoursePassage(sourceCourse, source, destination);
+            yield return UnlockPassageDestination(source, destination);
+            Assert.That(outward.TryTap(), Is.False, "An unlocked passage still requires a nearby player.");
+            yield return PlacePlayerAtPassage(sourceCourse, outward);
+            var player = CampaignPlayerBody(sourceCourse.GetComponentInChildren<PlatformerMotor>());
+            var passageTrigger = outward.GetComponent<BoxCollider2D>();
+            string before = System.IO.File.ReadAllText(WorldPath);
+            player.position = new Vector2(passageTrigger.bounds.center.x, player.position.y);
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            Assert.That(passageTrigger.bounds.Intersects(player.GetComponent<Collider2D>().bounds), Is.True,
+                "The avatar must overlap the passage trigger to verify that entry is deliberate.");
+            Assert.That(screen.IsSelectingWorld, Is.False);
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(source.Id));
+            Assert.That(world.Progress.HasCompleted(source.Id, "world-passage"), Is.False);
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(before),
+                "Standing in the passage trigger does not travel or commit the milestone.");
+            yield return WaitFor(() => PassageLabel(outward).Contains(destination.DisplayName) &&
+                PassageLabel(outward).Contains("Tap"), "A nearby passage names its destination and offers travel.");
+
+            yield return TapCoursePassage(sourceCourse, outward, touch: false);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination &&
+                !screen.IsSelectingWorld, "A mouse click opens the destination course.", 90f);
+            var destinationCourse = ActiveCampaignCourse();
+            AssertCampaignCourseBindings(destinationCourse, destination);
+            Assert.That(sourceCourse.gameObject.activeInHierarchy, Is.False);
+            Assert.That(world.Progress.GetCurrentNodeId(source.Id), Is.EqualTo("world-passage"));
+            Assert.That(world.Progress.HasCompleted(source.Id, "world-passage"), Is.True);
+            Assert.That(world.Progress.HasCompleted(source.Id, "guardian"), Is.True);
+            AssertPassageLanding(destinationCourse, destination, "arrival");
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(destination.Id));
+            Assert.That(world.IsWorldUnlocked(WorldMaps().Single(map => map.Id == "emberfall-peaks")), Is.False);
+
+            var back = CoursePassage(destinationCourse, destination, source);
+            yield return PlacePlayerAtPassage(destinationCourse, back);
+            yield return WaitFor(() => PassageLabel(back).Contains(source.DisplayName),
+                "The return passage identifies the earlier world.");
+            yield return TapCoursePassage(destinationCourse, back, touch: true);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == source &&
+                !screen.IsSelectingWorld, "A touch tap can return to the previously unlocked world.", 90f);
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(sourceCourse));
+            AssertCampaignCourseBindings(sourceCourse, source);
+            AssertPassageLanding(sourceCourse, source, "world-passage");
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(destination.Id), Is.EqualTo("world-passage"));
+            RequirePassageArtwork(outward);
+            yield return new WaitForFixedUpdate();
+            Assert.That(screen.IsSelectingWorld, Is.False, "Landing inside the return trigger cannot send the player back.");
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator VerdantPassageWaitsForTheNextWorldToBeReady()
+        public IEnumerator LockedPassageNamesDestinationAndLeavesSavedProgressUntouched()
         {
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
-            var map = screen.CurrentMap;
-            var guardian = map.Nodes.Single(node => node.Id == "guardian");
-            var passage = map.Nodes.Single(node => node.Id == "world-passage");
-            var water = WorldMaps().Single(worldMap => worldMap.Id == passage.TargetWorldId);
-            CompleteFixtureNode(map, guardian, new System.Collections.Generic.HashSet<string>());
-            Assert.That(world.TryBeginPlatformerTravel(map, passage.Id), Is.True, world.LastError);
-            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
-            Assert.That(world.TryUsePortal(map, passage, water), Is.True, world.LastError);
-            Assert.That(world.Progress.HasCompleted(map.Id, passage.Id), Is.True);
-            world.SelectMap(map);
-            Assert.That(world.TryBeginPlatformerTravel(map, guardian.Id), Is.True, world.LastError);
-            Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
-            yield return ReachCourseLocation(passage);
+            var source = screen.CurrentMap;
+            var destination = WorldMaps().Single(map => map.Id == "tideglass-coast");
+            Assert.That(world.IsWorldUnlocked(destination), Is.False);
+            var course = ActiveCampaignCourse();
+            var point = CoursePassage(course, source, destination);
+            yield return PlacePlayerAtPassage(course, point);
+            yield return WaitFor(() => PassageLabel(point).Contains(destination.DisplayName) &&
+                PassageLabel(point).Contains("Locked"), "A locked passage visibly names its destination.");
+
+            string before = System.IO.File.ReadAllText(WorldPath);
+            yield return TapCoursePassage(course, point, touch: false);
             var notice = SceneComponent<StoryDialogueView>();
-            yield return WaitFor(() => notice.IsOpen && notice.CurrentText.Contains("World Map to choose"),
-                "The passage must direct the player to choose a destination on the Atlas.");
-            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(map.Id));
+            yield return WaitFor(() => notice.IsOpen && notice.CurrentText.Contains(world.GetWorldLockedReason(destination)),
+                "Clicking a locked passage explains the unmet progression requirement.");
             Assert.That(screen.IsSelectingWorld, Is.False);
-            Assert.That(SceneComponent<PlatformerAdventureView>().gameObject.activeInHierarchy, Is.True);
+            Assert.That(screen.CurrentMap, Is.SameAs(source));
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(course));
+            Assert.That(world.Progress.HasCompleted(source.Id, "world-passage"), Is.False);
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(before));
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator InterruptedPassageTravelPreservesProgressAndCanBeRetried()
+        {
+            yield return OpenMap(legacyRoute: true);
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            var source = screen.CurrentMap;
+            var destination = WorldMaps().Single(map => map.Id == "tideglass-coast");
+            yield return UnlockPassageDestination(source, destination);
+            var course = ActiveCampaignCourse();
+            var point = CoursePassage(course, source, destination);
+            yield return PlacePlayerAtPassage(course, point);
+            string before = System.IO.File.ReadAllText(WorldPath);
+            Vector2 position = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>()).position;
+
+            Assert.That(point.TryTap(), Is.True);
+            Assert.That(screen.IsSelectingWorld, Is.True, "The passage starts an interruptible transition before saving.");
+            var loads = (System.Collections.Generic.HashSet<string>)typeof(WorldMapScreen)
+                .GetField("_loadingCourses", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(screen);
+            yield return WaitFor(() => loads.Contains(destination.Id), "The destination scene load must be in flight.");
+            Assert.That(screen.IsSelectingWorld, Is.True);
+            screen.enabled = false;
+            yield return null;
+            screen.enabled = true;
+            yield return WaitFor(() => screen.IsPlatformerOpen && !screen.IsSelectingWorld,
+                "Reopening the owner after interruption restores the source course.");
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(course));
+            Assert.That(Vector2.Distance(CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>()).position, position),
+                Is.LessThan(.25f));
+            Assert.That(world.Progress.CurrentMapId, Is.EqualTo(source.Id));
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(before));
+            yield return WaitFor(() => !loads.Contains(destination.Id), "The interrupted additive load must finish cleanup.", 120f);
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(course), "The completed background load must not activate the destination.");
+            Assert.That(System.IO.File.ReadAllText(WorldPath), Is.EqualTo(before));
+
+            yield return TapCoursePassage(course, point, touch: false);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination &&
+                !screen.IsSelectingWorld, "Retry enters the destination after an interruption.", 90f);
+            AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival");
+        }
+
+        private IEnumerator UnlockPassageDestination(MapDefinition source, MapDefinition destination)
+        {
+            var screen = CurrentMapScreen();
+            var world = AppRoot.Instance.World;
+            CompleteFixtureNode(source, source.Nodes.Single(node => node.Id == "guardian"),
+                new System.Collections.Generic.HashSet<string>());
+            screen.RefreshAdventurePresentation();
+            yield return null;
+            if (screen.IsWorldUnlockOpen)
+                yield return Click(FindButton("WorldUnlockSkipButton"));
+            yield return WaitFor(() => screen.IsPlatformerOpen && !screen.IsModalOpen,
+                "The unlocked passage remains in the current course.");
+            Assert.That(world.IsWorldUnlocked(destination), Is.True);
+        }
+
+        private static PlatformerStoryPoint CoursePassage(PlatformerAdventureView course, MapDefinition map, MapDefinition destination)
+        {
+            var node = map.Nodes.Single(candidate => candidate.Trigger == NodeTrigger.Portal &&
+                candidate.TargetWorldId == destination.Id);
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true)
+                .Single(candidate => candidate.Matches(map.Id, node.Id));
+            Assert.That(point.RequiresTap, Is.True, map.Id + "/" + node.Id);
+            return point;
+        }
+
+        private static IEnumerator PlacePlayerAtPassage(PlatformerAdventureView course, PlatformerStoryPoint point)
+        {
+            Assert.That(point.RestoreCheckpoint(), Is.True, "The passage has an authored nearby landing.");
+            Physics2D.SyncTransforms();
+            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            RequirePassageArtwork(point);
+        }
+
+        private static SpriteRenderer RequirePassageArtwork(PlatformerStoryPoint point)
+        {
+            var artwork = (SpriteRenderer)typeof(PlatformerStoryPoint)
+                .GetField("_tapArtwork", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(point);
+            Assert.That(artwork, Is.Not.Null, "Passages use the saved tap artwork binding.");
+            Assert.That(artwork.enabled && artwork.gameObject.activeInHierarchy, Is.True, "Passage artwork is visible in the active course.");
+            return artwork;
+        }
+
+        private static string PassageLabel(PlatformerStoryPoint point)
+        {
+            var label = (TextMesh)typeof(PlatformerStoryPoint)
+                .GetField("_passageLabel", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(point);
+            Assert.That(label, Is.Not.Null, "Passages have a saved destination label.");
+            Assert.That(label.gameObject.activeInHierarchy, Is.True);
+            return label.text;
+        }
+
+        private IEnumerator TapCoursePassage(PlatformerAdventureView course, PlatformerStoryPoint point, bool touch)
+        {
+            Vector3 projection = course.CourseCamera.WorldToScreenPoint(RequirePassageArtwork(point).bounds.center);
+            var position = (Vector2)projection;
+            Assert.That(projection.z, Is.GreaterThan(0));
+            Assert.That(course.CourseCamera.pixelRect.Contains(position), Is.True, "A nearby passage is inside the course camera.");
+            if (touch)
+            {
+                _scrollTouch ??= InputSystem.AddDevice<Touchscreen>();
+                InputSystem.QueueStateEvent(_scrollTouch, new TouchState
+                {
+                    touchId = 1, position = position, phase = UnityEngine.InputSystem.TouchPhase.Began
+                });
+                yield return null;
+                InputSystem.QueueStateEvent(_scrollTouch, new TouchState
+                {
+                    touchId = 1, position = position, phase = UnityEngine.InputSystem.TouchPhase.Ended
+                });
+            }
+            else
+            {
+                InputSystem.QueueStateEvent(_mouse, new MouseState { position = position });
+                yield return null;
+                InputSystem.QueueStateEvent(_mouse, new MouseState { position = position }.WithButton(MouseButton.Left));
+                yield return null;
+                InputSystem.QueueStateEvent(_mouse, new MouseState { position = position });
+            }
+            yield return null;
+        }
+
+        private static void AssertPassageLanding(PlatformerAdventureView course, MapDefinition map, string nodeId)
+        {
+            var world = AppRoot.Instance.World;
+            Assert.That(world.Progress.GetCurrentNodeId(map.Id), Is.EqualTo(nodeId));
+            var body = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
+            Assert.That(Vector2.Distance(body.position, CampaignCheckpoint(course, map.Id, nodeId)),
+                Is.LessThan(.25f), "The player lands at the saved checkpoint.");
+            Vector3 position = course.CourseCamera.transform.position;
+            var camera = course.CourseCamera.GetComponent<PlatformerCamera>();
+            camera.SnapToTarget();
+            Assert.That(Vector3.Distance(course.CourseCamera.transform.position, position), Is.LessThan(.25f),
+                "The active camera already follows the restored landing.");
+            Assert.That(course.GetComponentsInChildren<PlatformerParallax>().Any(parallax => parallax.isActiveAndEnabled), Is.True);
         }
 
         [UnityTest]

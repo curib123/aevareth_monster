@@ -56,7 +56,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.True);
             node.IsStory=true;Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.False);
             node.Trigger=NodeTrigger.Treasure;Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.True);
-            SetProgress("Complete",_map,node);
+            Assert.That(_session.CompleteNode(_map, node), Is.True, _session.LastError);
             Assert.That(method.Invoke(null,new object[]{_session,_map,node}),Is.False);
         }
 

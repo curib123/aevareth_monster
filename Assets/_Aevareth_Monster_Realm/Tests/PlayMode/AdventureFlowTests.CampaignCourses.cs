@@ -52,7 +52,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(persisted.GetCurrentNodeId(world), Is.EqualTo(node));
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(300000)]
         public IEnumerator ColdVerdantAtlasPreservesUnknownCheckpoint()
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True);

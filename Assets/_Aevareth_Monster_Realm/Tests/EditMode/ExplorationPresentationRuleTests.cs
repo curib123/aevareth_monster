@@ -29,7 +29,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(visible && needed, Is.True, "A passage that can be used is drawn.");
                 Assert.That(session.CompleteNode(map, passage), Is.True);
                 Assert.That(owner.TryGetPlatformerActorState(map.Id, "passage", out visible, out needed), Is.True);
-                Assert.That(visible, Is.True, "Once used, the passage is still there: the guide keeps leading to it and walking in still opens the way on.");
+                Assert.That(visible, Is.True, "After travel, the passage stays visible and can be tapped again.");
                 Assert.That(needed, Is.True);
             }
             finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(map); }

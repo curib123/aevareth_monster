@@ -22,6 +22,11 @@ namespace Aevareth.UI
         [SerializeField] private PlatformerAdventureView _verdantCourse;
         private PlatformerAdventureView _activeCourse;
         private readonly Dictionary<string, PlatformerAdventureView> _loadedCourses = new Dictionary<string, PlatformerAdventureView>(StringComparer.Ordinal);
+        private readonly HashSet<string> _loadingCourses = new HashSet<string>(StringComparer.Ordinal);
+        private MapNodeDefinition _passageInTransit;
+
+        internal enum PassageStatus { Ready, Locked, Unavailable, Crossing }
+
         [SerializeField] private int _platformerCanvasSortingOrder = 100;
         private PlatformerAdventureView _platformerView;
         private Canvas _platformerCanvas;
@@ -103,57 +108,199 @@ namespace Aevareth.UI
             if (entry == null || entry.Template == null || string.IsNullOrWhiteSpace(entry.ScenePath)) yield break;
             if (_loadedCourses.TryGetValue(map.Id, out var cached) && cached != null) yield break;
             if (!Application.CanStreamedLevelBeLoaded(entry.ScenePath)) yield break;
-            var scene = SceneManager.GetSceneByPath(entry.ScenePath);
+            if (_loadingCourses.Add(map.Id))
+            {
+                var scene = SceneManager.GetSceneByPath(entry.ScenePath);
+                if (scene.IsValid() && scene.isLoaded)
+                {
+                    StowLoadedCourse(map, scene);
+                }
+                else
+                {
+                    StartCourseLoad(map, entry.ScenePath);
+                }
+            }
+            while (_loadingCourses.Contains(map.Id)) yield return null;
+        }
+
+        private void StartCourseLoad(MapDefinition map, string scenePath)
+        {
+            AsyncOperation operation = null;
+#if AEVARETH_ADVENTURE_PROFILE
+            double loadStarted = Core.AdventurePlaytestProfile.Now;
+#endif
+            try { operation = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Additive); }
+            catch (Exception exception) { Debug.LogWarning("Could not load the platformer course: " + exception.Message); }
+            if (operation == null)
+            {
+                _loadingCourses.Remove(map.Id);
+                return;
+            }
+            // Unity cannot cancel an additive load. Stow or unload its result even if travel was interrupted.
+            operation.completed += _ =>
+            {
+#if AEVARETH_ADVENTURE_PROFILE
+                Core.AdventurePlaytestProfile.Record("course-load", scenePath, loadStarted);
+#endif
+                StowLoadedCourse(map, SceneManager.GetSceneByPath(scenePath));
+            };
+        }
+
+        private void StowLoadedCourse(MapDefinition map, Scene scene)
+        {
             if (!scene.IsValid() || !scene.isLoaded)
             {
-                AsyncOperation operation = null;
-#if AEVARETH_ADVENTURE_PROFILE
-                double loadStarted = Core.AdventurePlaytestProfile.Now;
-#endif
-                try { operation = SceneManager.LoadSceneAsync(entry.ScenePath, LoadSceneMode.Additive); }
-                catch (Exception exception) { Debug.LogWarning("Could not load the platformer course: " + exception.Message); }
-                if (operation == null) yield break;
-                yield return operation;
-#if AEVARETH_ADVENTURE_PROFILE
-                Core.AdventurePlaytestProfile.Record("course-load", entry.ScenePath, loadStarted);
-#endif
-                scene = SceneManager.GetSceneByPath(entry.ScenePath);
+                _loadingCourses.Remove(map.Id);
+                return;
             }
-            if (!scene.IsValid() || !scene.isLoaded) yield break;
-            PlatformerAdventureView course = null;
-            foreach (var root in scene.GetRootGameObjects())
+            try
             {
-                var candidate = root.GetComponent<PlatformerAdventureView>();
-                if (candidate == null) continue;
-                if (course != null) { course = null; break; }
-                course = candidate;
-            }
-            string location = PlatformerLocationId(map);
-            if (course != null && course.CourseCamera != null && location != null && course.SupportsLocation(map.Id, location) &&
-                gameObject.scene.IsValid() && gameObject.scene.isLoaded)
-            {
+                if (this == null || !gameObject.scene.IsValid() || !gameObject.scene.isLoaded) return;
+                PlatformerAdventureView course = null;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    var candidate = root.GetComponent<PlatformerAdventureView>();
+                    if (candidate == null) continue;
+                    if (course != null) return;
+                    course = candidate;
+                }
+
+                if (course == null || course.CourseCamera == null) return;
                 course.gameObject.SetActive(false);
                 SceneManager.MoveGameObjectToScene(course.gameObject, gameObject.scene);
                 _loadedCourses[map.Id] = course;
                 if (_maps != null && _maps.Length > 0 && _maps[0] != null && map.Id == _maps[0].Id) _verdantCourse = course;
             }
-            yield return SceneManager.UnloadSceneAsync(scene);
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Could not prepare the platformer course: " + exception.Message);
+            }
+            finally
+            {
+                var unload = SceneManager.UnloadSceneAsync(scene);
+                if (unload == null) _loadingCourses.Remove(map.Id);
+                else unload.completed += _ => _loadingCourses.Remove(map.Id);
+            }
         }
 
-        public bool CanEnterPlatformerWorld(MapDefinition map)
+        private bool TryGetReadyCourse(MapDefinition map, string location, out PlatformerAdventureView course)
         {
-            if (map == null || map.Nodes == null || map.Nodes.Length == 0) return false;
-            string location = PlatformerLocationId(map);
-            if (location == null) return false;
+            if (!_loadedCourses.TryGetValue(map.Id, out course) || course == null) course = _verdantCourse;
+            return course != null && course.CourseCamera != null && !string.IsNullOrEmpty(location) &&
+                course.CanRestoreLocation(map.Id, location);
+        }
+
+        public bool CanEnterPlatformerWorld(MapDefinition map) =>
+            map != null && CanEnterPlatformerWorldAt(map, PlatformerLocationId(map));
+
+        private bool CanEnterPlatformerWorldAt(MapDefinition map, string location)
+        {
+            if (string.IsNullOrEmpty(location)) return false;
+            if (TryGetReadyCourse(map, location, out _)) return true;
+            if (_loadedCourses.TryGetValue(map.Id, out var loaded) && loaded != null) return false;
             var entry = FindCourseScene(map);
-            // The first world may already have its authored course attached to the
-            // atlas. A stale/incomplete scene entry must not make that course unplayable.
-            if (_verdantCourse != null && _verdantCourse.CourseCamera != null &&
-                _verdantCourse.SupportsLocation(map.Id, location)) return true;
             return entry != null && entry.Template != null && entry.Template.CourseCamera != null &&
-                   !string.IsNullOrWhiteSpace(entry.ScenePath) &&
-                   (entry.Template.SupportsLocation(map.Id, location) ||
+                   !string.IsNullOrWhiteSpace(entry.ScenePath) && Application.CanStreamedLevelBeLoaded(entry.ScenePath) &&
+                   (entry.Template.CanRestoreLocation(map.Id, location) ||
                     entry.SceneOnlyLocations != null && Array.IndexOf(entry.SceneOnlyLocations, location) >= 0);
+        }
+
+        private bool CanEnterThroughPassage(MapDefinition destination, string arrival)
+        {
+            string remembered = _session.Progress.GetCurrentNodeId(destination.Id);
+            return CanEnterPlatformerWorldAt(destination, arrival) &&
+                (string.IsNullOrEmpty(remembered) || remembered == arrival || CanEnterPlatformerWorldAt(destination, remembered));
+        }
+
+        private MapDefinition PassageDestination(MapNodeDefinition node) =>
+            node != null && node.Trigger == NodeTrigger.Portal ? FindWorld(node.TargetWorldId) : null;
+
+        internal bool TryDescribePlatformerPassage(string worldId, string locationId, out string title, out PassageStatus status)
+        {
+            title = string.Empty;
+            status = PassageStatus.Unavailable;
+            if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
+            var node = FindNode(locationId);
+            if (node == null || node.Trigger != NodeTrigger.Portal) return false;
+            var destination = PassageDestination(node);
+            title = destination != null ? "To " + destination.DisplayName :
+                string.IsNullOrWhiteSpace(node.Title) ? "Passage" : node.Title;
+            if (destination == null) return true;
+            if (_passageInTransit == node) status = PassageStatus.Crossing;
+            else if (!_session.IsWorldUnlocked(destination) ||
+                !_session.Progress.HasCompleted(worldId, locationId) && !_session.CanReachPlatformerLocation(_currentMap, node, out _))
+                status = PassageStatus.Locked;
+            else if (_session.TryGetPortalArrival(_currentMap, node, destination, true, out var arrival, out _) &&
+                CanEnterThroughPassage(destination, arrival.Id))
+                status = PassageStatus.Ready;
+            return true;
+        }
+
+        internal bool TryUsePlatformerPassage(string worldId, string locationId)
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled || !IsPlatformerOpen || !CanProcessPlatformerStory ||
+                _currentMap.Id != worldId || _session.HasPendingBattle || _session.Encounter != null) return false;
+            var node = FindNode(locationId);
+            var destination = PassageDestination(node);
+            if (destination == null)
+            {
+                ShowFeedback("The destination of this passage is unavailable.");
+                return false;
+            }
+            if (!_session.TryGetPortalArrival(_currentMap, node, destination, true, out var arrival, out string error))
+            {
+                AevarethUiRuntime.PlayCue("sfx_world_blocked_path");
+                ShowFeedback(error);
+                return false;
+            }
+            if (!CanEnterThroughPassage(destination, arrival.Id))
+            {
+                ShowFeedback(destination.DisplayName + " does not have an available landing for this passage.");
+                return false;
+            }
+            _lastNodeCommandFrame = Time.frameCount;
+            _passageInTransit = node;
+            _worldTravelRoutine = StartCoroutine(TravelThroughPassage(_currentMap, node, destination));
+            return true;
+        }
+
+        private IEnumerator TravelThroughPassage(MapDefinition source, MapNodeDefinition node, MapDefinition destination)
+        {
+            yield return null;
+            yield return LoadPlatformerCourse(destination);
+            _passageInTransit = null;
+            _worldTravelRoutine = null;
+            if (source != _currentMap || !IsPlatformerOpen || IsModalOpen || _isLoading) yield break;
+            if (!_session.TryGetPortalArrival(source, node, destination, true, out var arrival, out string error))
+            {
+                ShowFeedback(error);
+                yield break;
+            }
+            if (!TryGetReadyCourse(destination, arrival.Id, out var course) ||
+                !CanEnterThroughPassage(destination, arrival.Id) || GetComponent<Canvas>() == null)
+            {
+                ShowFeedback(destination.DisplayName + " could not restore its landing. Your journey is still here.");
+                yield break;
+            }
+            if (!_session.TryUsePortal(source, node, destination, true))
+            {
+                ShowFeedback(_session.LastError);
+                yield break;
+            }
+#if AEVARETH_ADVENTURE_PROFILE
+            Core.AdventurePlaytestProfile.Record("passage", node.Id, 0, _session.Progress);
+#endif
+            ClosePlatformerCourse();
+            _currentMap = destination;
+            _mapIndex = Array.IndexOf(_maps, destination);
+            _activeCourse = course;
+            _pendingNode = null;
+            _guidedDestinationId = null;
+            _guidedMap = null;
+            _encounterSeeds.Clear();
+            OpenPlatformerCourse(false, passageArrival: true);
+            RefreshPresentation();
+            RestoreMapFocus();
         }
 
         public void OpenPlatformerCourse()
@@ -162,16 +309,16 @@ namespace Aevareth.UI
             OpenExploration();
         }
 
-        private void OpenPlatformerCourse(bool returningFromBattle)
+        private void OpenPlatformerCourse(bool returningFromBattle, bool passageArrival = false)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling ||
                 !CanOfferPlatformerCourse || _activeCourse.gameObject.activeSelf) return;
             var canvas = GetComponent<Canvas>();
             var camera = _activeCourse.CourseCamera;
             if (canvas == null || camera == null) { ShowFeedback("The walking route is unavailable."); return; }
-            if (!PrepareExplorationEntry(returningFromBattle)) { ShowFeedback(_session.LastError); return; }
+            if (!passageArrival && !PrepareExplorationEntry(returningFromBattle)) { ShowFeedback(_session.LastError); return; }
             ActivatePlatformerCourse(canvas, camera);
-            if (_activeCourse.TryRestoreSavedLocation())
+            if (_activeCourse.TryRestoreSavedLocation(passageArrival))
             {
 #if AEVARETH_ADVENTURE_PROFILE
                 var progress = _session.Progress;
@@ -317,12 +464,11 @@ namespace Aevareth.UI
             var activity = _session.GetAdventureActivity(_currentMap, node);
             bool camp = activity?.Kind == AdventureKind.Camp;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
-            // A passage is a standing place, like a chest or a camp: it stays drawn after it was used, because walking into it still
-            // opens the way on and the guide keeps leading the player to it.
+            // A passage keeps its artwork and tap target across story locks and return visits.
             bool passage = node.Trigger == NodeTrigger.Portal;
             bool available = _session.Progress.HasCompleted(worldId, node.Id) || _session.IsUnlocked(_currentMap, node);
             bool unfinished = ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node);
-            visible = available && (treasure || camp || passage || (node.Trigger == NodeTrigger.Wild
+            visible = passage || available && (treasure || camp || (node.Trigger == NodeTrigger.Wild
                 ? _session.HasNodeEvent(_currentMap, node)
                 : unfinished));
             triggerNeeded = node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.Legendary :
@@ -436,12 +582,13 @@ namespace Aevareth.UI
             if (!CanProcessPlatformerStory) return false;
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
+            if (node.Trigger == NodeTrigger.Portal) { closed = true; return false; }
             if (node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id)) return true;
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);
                 var alternative = string.IsNullOrWhiteSpace(alternativeLocationId) ? null : FindNode(alternativeLocationId);
-                if (alternative != null && (previous == alternative ||
+                if (alternative != null && alternative.Trigger != NodeTrigger.Portal && (previous == alternative ||
                     !_session.CanReachPlatformerLocation(_currentMap, node, out _)) &&
                     _session.CanReachPlatformerLocation(_currentMap, alternative, out _)) node = alternative;
                 if (!_session.CanReachPlatformerLocation(_currentMap, node, out _))
@@ -463,10 +610,10 @@ namespace Aevareth.UI
                 if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
                 var activity = _session.GetAdventureActivity(_currentMap, node);
                 bool wildEncounter = node.Trigger == NodeTrigger.Wild && _session.HasNodeEvent(_currentMap, node);
-                if (node.Trigger == NodeTrigger.Portal || activity?.Kind == AdventureKind.Camp || wildEncounter ||
+                if (activity?.Kind == AdventureKind.Camp || wildEncounter ||
                     ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node))
                 {
-                    DispatchNode(node, arrived && node.Trigger != NodeTrigger.Portal && !wildEncounter);
+                    DispatchNode(node, arrived && !wildEncounter);
                     if (WorldSession.HiddenLegendary(node) != null &&
                         !HasCommittedPlatformerLegendaryEncounter(_currentMap.Id, node.Id)) return false;
                     interaction = node.Trigger != NodeTrigger.None || activity != null;

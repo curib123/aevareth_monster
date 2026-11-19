@@ -218,16 +218,7 @@ namespace Aevareth.UI
             _encounterRoutine=null;
             if(_worldUnlock!=null) _worldUnlock.Interrupt();
             RestoreUnlockTime();
-            bool selectingWorld = _worldTravelRoutine != null;
-            if (selectingWorld) StopCoroutine(_worldTravelRoutine);
-            _worldTravelRoutine = null;
-            if (_worldSelection != null)
-            {
-                if (selectingWorld) _worldSelection.SetAvatarPosition(_worldTravelOrigin);
-                _worldSelection.SetWalking(false);
-                _worldSelection.SetFade(0f);
-                _worldSelection.SetInteraction(true);
-            }
+            CancelWorldSelectionTravel();
             if (_collectionView != null) _collectionView.Close();
             if (_gildedCodex != null) _gildedCodex.Close();
             if (_session != null && _session.IsTravelling) _session.CancelTravel();
@@ -388,13 +379,24 @@ namespace Aevareth.UI
             _worldSelection.Open(this, null, _currentMap, inspected, CharacterSprite(), revealMonsters);
         }
 
+        private MapDefinition FindWorld(string id)
+        {
+            if (_maps == null || string.IsNullOrWhiteSpace(id)) return null;
+            foreach (var map in _maps)
+                if (map != null && map.Id == id) return map;
+            return null;
+        }
+
         public bool SelectWorld(string id)
         {
             if (!Application.isPlaying || !isActiveAndEnabled || _isLoading || IsTravelling || IsModalOpen ||
                 _session == null || _worldSelection == null || !IsWorldSelectionOpen) return false;
-            MapDefinition destination = null;
-            foreach (MapDefinition map in _maps)
-                if (map != null && map.Id == id) { destination = map; break; }
+            if (_session.HasPendingBattle || _session.Encounter != null)
+            {
+                ShowFeedback("Finish the current battle before travelling.");
+                return false;
+            }
+            var destination = FindWorld(id);
             if (destination == null) { ShowFeedback("This world is unavailable."); return false; }
             _worldSelection.Inspect(destination);
             if (!_session.IsWorldUnlocked(destination))
@@ -407,7 +409,6 @@ namespace Aevareth.UI
                 ShowFeedback("This platform adventure is not available yet. Your saved progress is preserved.");
                 return false;
             }
-            _mapIndex = Array.IndexOf(_maps, destination);
             _worldTravelOrigin = _worldSelection.AvatarPosition;
             _worldTravelRoutine = StartCoroutine(TravelToWorld(destination));
             return true;
@@ -418,7 +419,9 @@ namespace Aevareth.UI
             if (_worldTravelRoutine == null) return;
             StopCoroutine(_worldTravelRoutine);
             _worldTravelRoutine = null;
-            if (_worldSelection != null)
+            bool wasPassage = _passageInTransit != null;
+            _passageInTransit = null;
+            if (!wasPassage && _worldSelection != null)
             {
                 _worldSelection.SetAvatarPosition(_worldTravelOrigin);
                 _worldSelection.SetWalking(false);
@@ -453,11 +456,8 @@ namespace Aevareth.UI
                 yield return null;
             }
             yield return LoadPlatformerCourse(destination);
-            _loadedCourses.TryGetValue(destination.Id, out var loadedCourse);
             string savedLocation = PlatformerLocationId(destination);
-            bool ready = loadedCourse != null && loadedCourse.SupportsLocation(destination.Id, savedLocation) ||
-                _verdantCourse != null && _verdantCourse.SupportsLocation(destination.Id, savedLocation);
-            if (!ready)
+            if (!TryGetReadyCourse(destination, savedLocation, out _) || GetComponent<Canvas>() == null)
             {
                 _worldTravelRoutine = null;
                 _worldSelection.SetFade(0f);
@@ -486,6 +486,7 @@ namespace Aevareth.UI
                 yield break;
             }
             _currentMap = destination;
+            _mapIndex = Array.IndexOf(_maps, destination);
             RefreshPresentation();
             OpenExploration(true);
         }
@@ -543,21 +544,6 @@ namespace Aevareth.UI
                     case NodeVisitResult.Battle:
                         _pendingNode = node;
                         ShowEncounter();
-                        break;
-                    case NodeVisitResult.Portal:
-                        bool needsMilestone = !_session.Progress.HasCompleted(_currentMap.Id, node.Id) ||
-                            !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) && !_session.Progress.HasStoryFlag(node.GrantedStoryFlag) ||
-                            _session.GetActiveStoryPhase(_currentMap, node) != null;
-                        if (needsMilestone && !_session.CompleteNode(_currentMap, node))
-                        {
-                            ShowFeedback(_session.LastError);
-                            break;
-                        }
-                        RefreshPresentation();
-#if AEVARETH_ADVENTURE_PROFILE
-                        Core.AdventurePlaytestProfile.Record("passage", node.Id, 0, _session.Progress);
-#endif
-                        ShowFeedback("Open the World Map to choose your next destination.");
                         break;
                 }
             }

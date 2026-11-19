@@ -44,6 +44,9 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(view.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null, path);
                     var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                     Assert.That(points, Is.Not.Empty, path + " must contain its own story triggers.");
+                    var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;
+                    Assert.That(controls, Is.Not.Null, path);
+                    var tapTargets = new SerializedObject(controls).FindProperty("_tapTargets");
                     Assert.That(sceneOnly, Is.EquivalentTo(map.Nodes.Where(n => !template.SupportsLocation(worldId, n.Id)).Select(n => n.Id)),
                         worldId + " cold entry must register exactly the scene-owned overrides.");
                     foreach (var node in map.Nodes)
@@ -65,6 +68,21 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(player.transform.IsChildOf(view.transform), Is.True, context + " must bind its own course player.");
                         Assert.That(pointFields.FindProperty("_respawn").objectReferenceValue, Is.Not.Null, context);
                         Assert.That(point.GetComponent<BoxCollider2D>().isTrigger, Is.True, context);
+                        if (node.Trigger == NodeTrigger.Portal)
+                        {
+                            Assert.That(pointFields.FindProperty("_passage").boolValue, Is.True, context);
+                            Assert.That(point.RequiresTap, Is.True, context);
+                            var artwork = pointFields.FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+                            Assert.That(artwork, Is.Not.Null, context);
+                            Assert.That(artwork.sprite, Is.Not.Null, context);
+                            var label = pointFields.FindProperty("_passageLabel").objectReferenceValue as TextMesh;
+                            var shadow = pointFields.FindProperty("_passageLabelShadow").objectReferenceValue as TextMesh;
+                            Assert.That(label, Is.Not.Null, context);
+                            Assert.That(shadow, Is.Not.Null, context);
+                            Assert.That(label, Is.Not.SameAs(shadow), context);
+                            Assert.That(Enumerable.Range(0, tapTargets.arraySize)
+                                .Count(i => tapTargets.GetArrayElementAtIndex(i).objectReferenceValue == point), Is.EqualTo(1), context);
+                        }
                         Assert.That(point.RestoreCheckpoint(), Is.True, context);
                         Assert.That(player.position, Is.EqualTo((Vector2)checkpoint.position), context);
                     }
@@ -341,30 +359,37 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void UnbuiltPassageDoesNotChangeWorldOrLeaveTravelRunning()
         {
-            var scene = EditorSceneManager.OpenScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity", OpenSceneMode.Additive);
+            var scene = EditorSceneManager.OpenPreviewScene(AtlasPath);
             var source = ScriptableObject.CreateInstance<MapDefinition>();
             try
             {
                 var owner = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                var passage = new MapNodeDefinition { Id = "passage", Trigger = NodeTrigger.Portal, TargetWorldId = "future-unauthored-world", GrantedStoryFlag = "passage-story" };
+                var passage = new MapNodeDefinition { Id = "passage", Title = "Unbuilt passage", Trigger = NodeTrigger.Portal,
+                    TargetWorldId = "future-unauthored-world", GrantedStoryFlag = "passage-story" };
                 source.Id = "passage-test";
                 source.Nodes = new[] { passage };
                 var session = new WorldSession();
                 session.SelectMap(source);
-                Assert.That(session.VisitNode(source, passage.Id, 0), Is.EqualTo(NodeVisitResult.Portal));
+                var progress = session.Progress;
                 typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, session);
                 typeof(WorldMapScreen).GetField("_currentMap", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(owner, source);
-                typeof(WorldMapScreen).GetMethod("DispatchNode", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(owner, new object[] { passage, false });
+                var arguments = new object[] { source.Id, passage.Id, null, null };
+                var describe = typeof(WorldMapScreen).GetMethod("TryDescribePlatformerPassage", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.That(describe.Invoke(owner, arguments), Is.EqualTo(true));
+                Assert.That(arguments[2], Is.EqualTo(passage.Title));
+                Assert.That(arguments[3]?.ToString(), Is.EqualTo("Unavailable"));
+                Assert.That(owner.TryEnterPlatformerLocation(passage.Id), Is.False);
+                Assert.That(owner.IsTravelling, Is.False);
                 Assert.That(owner.IsSelectingWorld, Is.False);
+                Assert.That(session.Progress, Is.SameAs(progress));
                 Assert.That(session.Progress.CurrentMapId, Is.EqualTo(source.Id));
-                Assert.That(session.Progress.HasCompleted(source.Id, passage.Id), Is.True, "The passage milestone is saved without a world transfer.");
-                Assert.That(session.Progress.HasStoryFlag("passage-story"), Is.True);
+                Assert.That(session.Progress.HasCompleted(source.Id, passage.Id), Is.False);
+                Assert.That(session.Progress.HasStoryFlag("passage-story"), Is.False);
             }
             finally
             {
                 Object.DestroyImmediate(source);
-                EditorSceneManager.CloseScene(scene, true);
+                EditorSceneManager.ClosePreviewScene(scene);
             }
         }
 
