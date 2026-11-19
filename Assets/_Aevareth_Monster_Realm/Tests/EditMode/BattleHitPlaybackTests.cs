@@ -29,8 +29,11 @@ namespace Aevareth.Tests.EditMode
 
         private BattleState Battle(string id, bool enemy = false)
         {
-            var skill = BattleSkillPipeline.Find(id);
-            var quiet = BattleSkills.Find("grass-grove-focus");
+            var skill = BattleSkills.Find(id);
+            var quiet = BattleSkills.Find("ice-crystal-poise");
+            Assert.That(skill, Is.Not.Null, id);
+            Assert.That(quiet, Is.Not.Null);
+            Assert.That(quiet.DealsDamage, Is.False);
             return BattleLab.Create(Monster("hero"), Monster("foe"), 7, 20, 20,
                 new[] { enemy ? quiet : skill }, new[] { enemy ? skill : quiet });
         }
@@ -55,7 +58,7 @@ namespace Aevareth.Tests.EditMode
         {
             var lead = Monster("lead"); var reserve = Monster("reserve"); var foe = Monster("foe");
             var single = BattleSkills.Find("grass-leaf-dart");
-            var multi = BattleSkillPipeline.Find("grass-rootfist-barrage");
+            var multi = BattleSkills.Find("grass-rootfist-barrage");
             lead.SkillProgression = reserve.SkillProgression = new[] { single.Id };
             foe.SkillProgression = new[] { multi.Id };
             var stats = MonsterStats.For(lead, 20); var reserveStats = MonsterStats.For(reserve, 20);
