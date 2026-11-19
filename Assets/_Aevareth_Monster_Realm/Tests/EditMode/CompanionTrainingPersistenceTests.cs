@@ -138,20 +138,22 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.Progress.ActiveMonsterId, Is.Empty);
         }
         [Test]
-        public void UnknownMonsterAndSkillRecordsSurviveUnrelatedAndTargetedCopies()
+        public void UnknownMonsterRecordsSurviveAndUnavailableSkillSlotsUseFallbacks()
         {
             var progression = SkillLearning.Progression(_monster);
             var move = progression[4];
             File.WriteAllText(_path, "{\"version\":8,\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(SkillLearning.UnlockLevel(_monster, move)) + "}]," +
-                "\"learnedSkills\":[{\"monsterId\":\"future-monster\",\"skillIds\":[\"future-move\"]},{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\"]}]," +
+                "\"learnedSkills\":[{\"monsterId\":\"future-monster\",\"skillIds\":[\"" + progression[0].Id + "\"]},{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\"]}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\",\"" + progression[0].Id + "\",\"" + progression[1].Id + "\",\"" + progression[2].Id + "\"]}]}" );
             var session = new WorldSession(_path); Assert.That(session.LastError, Is.Empty);
             Assert.That(session.TryLearnSkill(_monster.Id, move.Id, _monster.Id, new[] { _monster }), Is.True);
             Assert.That(session.TryEquipSkill(_monster.Id, move.Id, 1, _monster.Id, new[] { _monster }), Is.True);
             var saved = JsonUtility.FromJson<TrainingSave>(File.ReadAllText(_path));
-            Assert.That(saved.equippedSkills.Single(r => r.monsterId == _monster.Id).skillIds[0], Is.EqualTo("future-move"));
-            Assert.That(saved.learnedSkills.Single(r => r.monsterId == "future-monster").skillIds, Does.Contain("future-move"));
+            var equipped = saved.equippedSkills.Single(r => r.monsterId == _monster.Id).skillIds;
+            Assert.That(equipped[0], Is.EqualTo(progression[3].Id));
+            Assert.That(equipped[1], Is.EqualTo(move.Id));
+            Assert.That(saved.learnedSkills.Single(r => r.monsterId == "future-monster").skillIds, Does.Contain(progression[0].Id));
             Assert.That(new WorldSession(_path).Progress.GetAllocation("future-monster").Offence, Is.EqualTo(7));
             Assert.That(session.GetOwnedMonsters(_monster.Id, new[] { _monster, Monster("future-monster") }).Count, Is.EqualTo(1));
         }
