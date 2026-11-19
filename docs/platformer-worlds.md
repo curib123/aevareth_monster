@@ -97,6 +97,31 @@ Common reserves fill previously implicit teams. Battle party authority deploys
 the next opponent and awards victory only after the full team falls. Legacy
 single-opponent battle checkpoints still resume their original saved battle.
 
+`PlatformerCoursePacingTests` measures trainer availability along the main
+route. Optional trainers in the table become actionable before the Guardian
+as the player advances the main story. Taking optional prerequisites can
+open further one-time battles. The road column counts encounters along the
+required route, where trainers and wildlife share the available space.
+
+| World | Trainer nodes | Mandatory trainers | Optional trainers unlocked on first clear | Repeatable postgame trainers | Trainers on the first-clear road | Finite habitats on the first-clear road |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Verdant Reach | 14 | 0 | 2 | 4 | 1 | 3 |
+| Tideglass Coast | 13 | 1 | 2 | 4 | 2 | 4 |
+| Emberfall Peaks | 12 | 1 | 2 | 4 | 2 | 5 |
+| Zephyr Heights | 12 | 1 | 2 | 4 | 2 | 6 |
+| Stormforge Reach | 12 | 1 | 2 | 4 | 2 | 7 |
+| Frostveil Expanse | 12 | 1 | 2 | 4 | 2 | 8 |
+| Dawnspire Sanctuary | 12 | 1 | 2 | 4 | 3 | 9 |
+| Umbral Hollow | 12 | 1 | 3 | 4 | 4 | 10 |
+| Venomfen Marsh | 12 | 1 | 3 | 4 | 4 | 11 |
+| Astral Reverie | 13 | 1 | 3 | 5 | 4 | 12 |
+
+Each world uses one Trainer-trigger node for a story conversation. Verdant's
+first mandatory encounter is wildlife. Across the ten courses, the longest
+stretch between usable attractions on the required route is 18.9–24.4 units
+per world. Road encounters become more varied through new habitats and
+trainer tactics as required motor travel grows from 159.3 to 339.2 units.
+
 Each world's four boxes reference its editable `TreasureRewardTable` under
 `Data/Adventure/Treasure/`. Inclusive coin ranges progress from 35–65 to 80–119;
 the first six worlds roll one item and the last four roll two. Weighted entries
