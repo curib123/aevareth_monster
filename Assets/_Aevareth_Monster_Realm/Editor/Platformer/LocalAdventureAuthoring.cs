@@ -37,6 +37,52 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Aevareth/Story/Ground Replaced Resident Artwork")]
+        public static void GroundReplacedResidentArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+
+            var scene = EditorSceneManager.OpenScene(VerdantLinearCourseAuthoring.ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                if (AlignResidentArtwork(course, "adv-lost-cartographer-evidence", "NeighborWitness"))
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + scene.path);
+                }
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+
+            string path = Root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[1];
+            var tideglass = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                if (AlignResidentArtwork(tideglass.GetComponent<PlatformerAdventureView>(), "adv-lens-keeper-resolution", "PracticalKeeper") &&
+                    PrefabUtility.SaveAsPrefabAsset(tideglass, path) == null)
+                    throw new InvalidOperationException("Could not save " + path);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(tideglass); }
+        }
+
+        private static bool AlignResidentArtwork(PlatformerAdventureView course, string location, string expectedSprite)
+        {
+            var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+            var visual = (GameObject)Actor(actors, location).FindPropertyRelative("Visual").objectReferenceValue;
+            var render = visual.transform.Find("Artwork/Sprite").GetComponent<SpriteRenderer>();
+            if (render.sprite.name != expectedSprite)
+                throw new InvalidOperationException("Review the replacement artwork before aligning " + location);
+            float rise = visual.transform.position.y - SpriteBottom(render);
+            if (Mathf.Abs(rise) < .001f) return false;
+            render.transform.position += Vector3.up * rise;
+            EditorUtility.SetDirty(render.transform);
+            if (PrefabUtility.IsPartOfPrefabInstance(render.transform))
+                PrefabUtility.RecordPrefabInstancePropertyModifications(render.transform);
+            return true;
+        }
+
         [MenuItem("Tools/Aevareth/Story/Apply Local Adventures To Selected World")]
         public static void Apply()
         {
@@ -285,9 +331,15 @@ namespace Aevareth.Editor
         {
             var render = visual.GetComponentInChildren<SpriteRenderer>(true);
             if (render == null || sprite == null || render.sprite == sprite) return;
-            if (render.sprite != null) render.transform.localScale *= render.sprite.bounds.size.y / sprite.bounds.size.y;
+            if (render.sprite == null) { render.sprite = sprite; return; }
+            float bottom = SpriteBottom(render);
+            render.transform.localScale *= render.sprite.bounds.size.y / sprite.bounds.size.y;
             render.sprite = sprite;
+            render.transform.position += Vector3.up * (bottom - SpriteBottom(render));
         }
+
+        private static float SpriteBottom(SpriteRenderer render) =>
+            render.transform.TransformPoint(0f, render.sprite.bounds.min.y, 0f).y;
 
         private static void SetStage(SerializedProperty stages, int index, params GameObject[] shown)
         {

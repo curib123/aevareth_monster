@@ -5,6 +5,7 @@ using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
@@ -16,6 +17,7 @@ namespace Aevareth.Editor
         internal const string ElementalPresentationRoot = "Elemental Presentation";
         private static readonly string[] ExplorationMotifs = { "Pearl Tide Pools", "Basalt Chimneys", "Cloudstone Aeries", "Conductive Gantries",
             "Glacier Shelves", "Sunstone Terraces", "Moonroot Balconies", "Fungal Causeways", "Dreamstone Constellations" };
+        private const float VerdantShelfArtworkOffset = .1f;
 
         /// <summary>Upgrades one existing course's saved presentation without rebuilding its player, HUD or story owners.</summary>
         [MenuItem("Tools/Aevareth/Project/Upgrade Selected World Presentation")]
@@ -303,6 +305,7 @@ namespace Aevareth.Editor
 
         private static void AuthorDiscoveryAlcove(GameObject course, MapDefinition map, Transform parent, Dictionary<string, Sprite> sprites, MapNodeDefinition node, float height, int pattern, int biome, float surfaceOffset)
         {
+            if (map.Id == "verdant-reach") surfaceOffset += VerdantShelfArtworkOffset;
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, node.Id));
             float x = point.transform.localPosition.x;
             var branch = new GameObject((node.Legendary ? "Hidden Refuge - " : "Discovery - ") + node.Id).transform;
@@ -375,6 +378,90 @@ namespace Aevareth.Editor
             art.GetComponent<SpriteRenderer>().sprite = sprite;
             float width = Mathf.Abs(platform.size.x * platform.transform.lossyScale.x);
             FitPresentationArtwork(art, sprite, platform.transform.position.x, PresentationTop(platform) - .5f + surfaceOffset, width + .08f, .6f, false);
+        }
+
+        [MenuItem("Tools/Aevareth/Platformer/Ground Misaligned Scenery")]
+        public static void GroundMisalignedScenery()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+
+            var scene = EditorSceneManager.OpenScene(VerdantScene, OpenSceneMode.Additive);
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var exploration = course.transform.Find("Exploration Adventure");
+                var markers = exploration.Cast<Transform>()
+                    .Select(branch => branch.Find("Discovery Detail")).Where(marker => marker != null).ToArray();
+                var treads = exploration.GetComponentsInChildren<BoxCollider2D>(true)
+                    .Where(platform => platform.enabled && platform.usedByEffector && platform.transform.Find("Platform Artwork") != null).ToArray();
+                if (markers.Length != 9) throw new InvalidOperationException("Review the saved Verdant scenery shelves.");
+                if (treads.Length != 20) throw new InvalidOperationException("Review the saved Verdant walkable ledges.");
+                int treadChanges = 0;
+                foreach (var tread in treads)
+                {
+                    var art = tread.transform.Find("Platform Artwork").GetComponent<SpriteRenderer>();
+                    if (art.sprite.name != "verdant-reach-platform")
+                        throw new InvalidOperationException("Review the Verdant tread at " + tread.transform.parent.name + "/" + tread.name);
+                    if (SeatScenery(art, PresentationTop(tread) - .5f + VerdantShelfArtworkOffset)) treadChanges++;
+                }
+                int markerChanges = 0;
+                foreach (var marker in markers)
+                {
+                    var shelf = marker.parent.Find("Discovery Shelf").GetComponent<BoxCollider2D>();
+                    var art = marker.GetComponent<SpriteRenderer>();
+                    if (art.sprite.name != "fernbrook-waymarker")
+                        throw new InvalidOperationException("Review the saved Verdant waymarker at " + marker.parent.name);
+                    // Decorative shelves keep their original, lower painted edge.
+                    float inset = shelf.enabled ? 0f : VerdantShelfArtworkOffset;
+                    if (SeatScenery(art, PresentationTop(shelf) - inset)) markerChanges++;
+                }
+                if (markerChanges + treadChanges > 0)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + scene.path);
+                    Debug.Log($"GROUNDED_VERDANT_ART markers={markerChanges} treads={treadChanges}");
+                }
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+
+            string path = CampaignRoot + "Prefabs/FrostveilExpanseCourse.prefab";
+            var frostveil = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var road = frostveil.transform.Find("Campaign Ground").GetComponentsInChildren<BoxCollider2D>(true)
+                    .Where(collider => collider.enabled && !collider.isTrigger).Select(PresentationTop).ToArray();
+                if (road.Length == 0 || road.Max() - road.Min() > .002f)
+                    throw new InvalidOperationException("Review the Frostveil road elevations before seating its landmarks.");
+                var altars = frostveil.transform.Find(ElementalPresentationRoot + "/World Landmarks and Terrain Details")
+                    .Cast<Transform>().Where(landmark => landmark.name.StartsWith("Landmark - ", StringComparison.Ordinal)).ToArray();
+                if (altars.Length != 17) throw new InvalidOperationException("Review the saved Frostveil snow altars.");
+                int changes = 0;
+                foreach (var altar in altars)
+                {
+                    var art = altar.GetComponent<SpriteRenderer>();
+                    if (art.sprite.name != "Landmark") throw new InvalidOperationException("Review the Frostveil artwork at " + altar.name);
+                    if (SeatScenery(art, road[0])) changes++;
+                }
+                if (changes > 0)
+                {
+                    if (PrefabUtility.SaveAsPrefabAsset(frostveil, path) == null) throw new InvalidOperationException("Could not save " + path);
+                    Debug.Log("GROUNDED_FROSTVEIL_ALTARS " + changes);
+                }
+            }
+            finally { PrefabUtility.UnloadPrefabContents(frostveil); }
+        }
+
+        private static bool SeatScenery(SpriteRenderer art, float supportTop)
+        {
+            float rise = supportTop - art.transform.TransformPoint(0f, art.sprite.bounds.min.y, 0f).y;
+            if (Mathf.Abs(rise) < .001f) return false;
+            art.transform.position += Vector3.up * rise;
+            EditorUtility.SetDirty(art.transform);
+            if (PrefabUtility.IsPartOfPrefabInstance(art.transform))
+                PrefabUtility.RecordPrefabInstancePropertyModifications(art.transform);
+            return true;
         }
 
         private static void AuthorElementalLandmarks(GameObject course, MapDefinition map, Transform root, Dictionary<string, Sprite> sprites, int index)

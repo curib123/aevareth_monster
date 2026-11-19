@@ -5,6 +5,7 @@ using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
@@ -17,6 +18,87 @@ namespace Aevareth.Tests.EditMode
     public sealed class ExplorationWorldAuditTests
     {
         private static readonly string[] Worlds = RealmAdventureContent.WorldIds;
+
+        [TestCase("Verdant Reach", "adv-lost-cartographer-evidence", "NeighborWitness")]
+        [TestCase("Tideglass Coast", "adv-lens-keeper-resolution", "PracticalKeeper")]
+        public void ReplacedResidentArtworkMeetsItsSavedGroundAnchor(string world, string location, string spriteName)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/" + world + ".unity");
+            try
+            {
+                var visual = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+                    .Single(item => item.name == "Course Visual - " + location);
+                var render = visual.Find("Artwork/Sprite").GetComponent<SpriteRenderer>();
+                Assert.That(render.sprite.name, Is.EqualTo(spriteName));
+                float feet = render.transform.TransformPoint(0f, render.sprite.bounds.min.y, 0f).y;
+                Assert.That(feet, Is.EqualTo(visual.position.y).Within(.001f));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
+        public void VerdantWaymarkersSitOnTheirDecorativeShelves()
+        {
+            using (var course = ExplorationWorldAudit.OpenCourse.Open("verdant-reach"))
+            {
+                var markers = course.Root.transform.Find("Exploration Adventure").Cast<Transform>()
+                    .Select(branch => branch.Find("Discovery Detail")).Where(marker => marker != null).ToArray();
+                Assert.That(markers.Length, Is.EqualTo(9));
+                string[] walkable = { "Discovery - roaming-wild-5", "Discovery - roaming-wild-6",
+                    "Discovery - roaming-wild-7", "Discovery - roaming-wild-8" };
+                foreach (var marker in markers)
+                {
+                    var shelf = marker.parent.Find("Discovery Shelf").GetComponent<BoxCollider2D>();
+                    Assert.That(shelf.enabled, Is.EqualTo(walkable.Contains(marker.parent.name)), marker.parent.name);
+                    float shelfTop = shelf.transform.TransformPoint(shelf.offset + Vector2.up * shelf.size.y * .5f).y;
+                    var renderer = marker.GetComponent<SpriteRenderer>();
+                    float foot = marker.TransformPoint(0f, renderer.sprite.bounds.min.y, 0f).y;
+                    Assert.That(foot, Is.EqualTo(shelfTop - (shelf.enabled ? 0f : .1f)).Within(.002f), marker.parent.name);
+                }
+            }
+        }
+
+        [Test]
+        public void VerdantActiveLedgeArtworkMeetsTheColliderTread()
+        {
+            using (var course = ExplorationWorldAudit.OpenCourse.Open("verdant-reach"))
+            {
+                var treads = course.Root.transform.Find("Exploration Adventure")
+                    .GetComponentsInChildren<BoxCollider2D>(true)
+                    .Where(platform => platform.enabled && platform.usedByEffector && platform.transform.Find("Platform Artwork") != null).ToArray();
+                Assert.That(treads.Length, Is.EqualTo(20));
+                foreach (var tread in treads)
+                {
+                    var art = tread.transform.Find("Platform Artwork").GetComponent<SpriteRenderer>();
+                    Assert.That(art.sprite.name, Is.EqualTo("verdant-reach-platform"));
+                    float support = tread.transform.TransformPoint(tread.offset + Vector2.up * tread.size.y * .5f).y;
+                    float paintedTread = art.transform.TransformPoint(0f, art.sprite.bounds.min.y, 0f).y + .4f;
+                    Assert.That(paintedTread, Is.EqualTo(support).Within(.002f), tread.transform.parent.name + "/" + tread.name);
+                }
+            }
+        }
+
+        [Test]
+        public void FrostveilSnowAltarsSitOnTheSavedRoad()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Frostveil Expanse.unity");
+            try
+            {
+                var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var road = course.transform.Find("Campaign Ground").GetComponentsInChildren<BoxCollider2D>(true).First(box => box.enabled && !box.isTrigger);
+                float roadTop = road.transform.TransformPoint(road.offset + Vector2.up * road.size.y * .5f).y;
+                var altars = course.transform.Find("Elemental Presentation/World Landmarks and Terrain Details").Cast<Transform>()
+                    .Where(landmark => landmark.name.StartsWith("Landmark - ", System.StringComparison.Ordinal)).ToArray();
+                Assert.That(altars.Length, Is.EqualTo(17));
+                foreach (var altar in altars)
+                {
+                    var renderer = altar.GetComponent<SpriteRenderer>();
+                    float foot = altar.TransformPoint(0f, renderer.sprite.bounds.min.y, 0f).y;
+                    Assert.That(foot, Is.EqualTo(roadTop).Within(.002f), altar.name);
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
 
         [Test]
         public void CommittedInventoryMatchesCanonicalMapAssets()
