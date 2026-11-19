@@ -2199,7 +2199,9 @@ MonoBehaviour:
     RewardCoins: 60
     RewardExperience: 6291
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: growth-berry
+      Count: 1
     Postgame: 0
   - Id: tideglass-coast-star-3
     MapId: tideglass-coast
@@ -2382,7 +2384,11 @@ MonoBehaviour:
     RewardCoins: 42
     RewardExperience: 115
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: learn-skill-item
+      Count: 1
     Postgame: 0
   - Id: tideglass-coast-rowan-at-the-pier
     MapId: tideglass-coast

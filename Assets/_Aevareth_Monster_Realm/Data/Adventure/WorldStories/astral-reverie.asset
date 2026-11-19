@@ -3634,7 +3634,9 @@ MonoBehaviour:
     RewardCoins: 140
     RewardExperience: 30844
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: astral-feast
+      Count: 1
     Postgame: 0
   - Id: astral-reverie-star-3
     MapId: astral-reverie
@@ -3955,7 +3957,11 @@ MonoBehaviour:
     RewardCoins: 52
     RewardExperience: 235
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: training-reset-seed
+      Count: 1
     Postgame: 0
   - Id: astral-reverie-inquiry-first-bearing
     MapId: astral-reverie

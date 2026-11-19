@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.PeriodicRewardTable
   _daily:
   - Coins: 20
-    ItemId: 
-    ItemCount: 0
+    ItemId: growth-berry
+    ItemCount: 1
   - Coins: 0
     ItemId: vital-draught
     ItemCount: 1
@@ -23,8 +23,8 @@ MonoBehaviour:
     ItemId: prism-land
     ItemCount: 1
   - Coins: 30
-    ItemId: 
-    ItemCount: 0
+    ItemId: draw-ticket
+    ItemCount: 1
   - Coins: 0
     ItemId: skill-renewal-tonic
     ItemCount: 1

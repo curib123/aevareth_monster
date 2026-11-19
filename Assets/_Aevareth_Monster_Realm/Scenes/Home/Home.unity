@@ -178485,7 +178485,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 38e696133d6385c47a4c4cc3bdb6ebd7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a1680264c722b154cb57ca37aa614be1, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -278106,7 +278106,7 @@ MonoBehaviour:
   _identityHead: {fileID: 2026817433}
   _identityClose: {fileID: 2026817434}
   _inventory: {fileID: 2026817426}
-  _drawHub: {fileID: 0}
+  _drawHub: {fileID: 1443750947}
   _settings: {fileID: 2026817427}
 --- !u!114 &1252638268
 MonoBehaviour:
@@ -312697,6 +312697,17 @@ MonoBehaviour:
   _icon: {fileID: 1138653914}
   _ring: {fileID: 335307194}
   _disc: {fileID: 950906703}
+--- !u!114 &1443750947 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5315031588124809270, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 1654143380}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36907d6bfee745ca934963d2ee312622, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.WayfarerDrawView
 --- !u!1 &1443905997
 GameObject:
   m_ObjectHideFlags: 0

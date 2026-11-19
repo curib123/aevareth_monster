@@ -2315,7 +2315,11 @@ MonoBehaviour:
     RewardCoins: 70
     RewardExperience: 12950
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: growth-berry
+      Count: 1
+    - ItemId: draw-ticket
+      Count: 1
     Postgame: 0
   - Id: emberfall-peaks-star-3
     MapId: emberfall-peaks
@@ -2497,7 +2501,11 @@ MonoBehaviour:
     RewardCoins: 31
     RewardExperience: 130
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: learn-skill-item
+      Count: 1
     Postgame: 0
   Quests:
   - Id: emberfall-peaks-promise

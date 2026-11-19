@@ -82,6 +82,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("Confirm Draw", false).interactable, Is.False);
             Assert.That(FindText("Draw Status").text, Does.Contain("already claimed"));
 
+            // Home anchors the protected clock to the real date before the fake source is installed, so start the
+            // five daily claims just after a weekly reset; otherwise the result depends on the day the test runs.
+            clock.Pass(world.GetDrawQuote(DrawMode.WeeklySpecial, DrawPayment.Free, null, null, null).AvailableIn +
+                TimeSpan.FromMinutes(5));
             for (int day = 0; day < WayfarerDrawCatalog.WeeklyRequiredClaims; day++)
             {
                 if (day > 0) clock.Pass(TimeSpan.FromDays(1));

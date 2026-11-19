@@ -125,7 +125,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.IsValid, Is.True);
             var icons = new System.Collections.Generic.HashSet<Sprite>();
             foreach (var item in saved.Items.Where(item => !item.IsPrism)) { Assert.That(item.Icon, Is.Not.Null, item.Id); icons.Add(item.Icon); }
-            Assert.That(icons.Count, Is.EqualTo(15), "Every shop item outside the Prisms has its own icon.");
+            Assert.That(icons.Count, Is.EqualTo(saved.Items.Count(item => !item.IsPrism)), "Every shop item outside the Prisms has its own icon.");
+            Assert.That(icons.Count, Is.GreaterThanOrEqualTo(21), "The Wayfarer foods, Ticket, Tome and Seed keep their own icons.");
             var training = saved.FindItem(ItemIds.LearnSkillItem);
             Assert.That(training.DisplayName, Is.EqualTo("Skill Memory Tome"));
             Assert.That(training.Price, Is.EqualTo(Item(ItemIds.LearnSkillItem).Price));
