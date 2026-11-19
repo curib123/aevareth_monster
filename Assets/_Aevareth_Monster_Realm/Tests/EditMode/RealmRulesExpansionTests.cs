@@ -94,10 +94,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_world.TryUseBattleSkill(battle,0),Is.False);Assert.That(battle.GetSkillUses(0),Is.EqualTo(uses));Assert.That(battle.TurnNumber,Is.Zero);Assert.That(battle.PlayerHp,Is.EqualTo(hp));Assert.That(battle.EnemyHp,Is.EqualTo(enemy));
             Directory.Delete(_path);File.WriteAllText(_path,original);
         }
-        [Test] public void NewSaveSchemaProtectsFutureFifteen()
+        [Test] public void CurrentSaveSchemaProtectsAnUnsupportedFutureVersion()
         {
-            Assert.That(_world.Save(),Is.True);Assert.That(File.ReadAllText(_path),Does.Contain("\"version\": 14"));
-            string future="{\"version\":15}";File.WriteAllText(_path,future);var reloaded=new WorldSession(_path);Assert.That(reloaded.Save(),Is.False);Assert.That(File.ReadAllText(_path),Is.EqualTo(future));
+            Assert.That(_world.Save(), Is.True);
+            Assert.That(new WorldSession(_path).LoadedSaveVersion, Is.EqualTo(15));
+            const string future = "{\"version\":2147483647}";
+            File.WriteAllText(_path, future);
+            var reloaded = new WorldSession(_path);
+            Assert.That(reloaded.Save(), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(future));
         }
         [Test] public void EveryPrismTargetsEveryWildElementAndWeakeningNeverHurtsChance()
         {
@@ -176,12 +181,14 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void DurableCommandsRejectStaleTurnsAndReplayAcceptedResultOnlyOnce()
         {
-            var battle=Battle();var kind=typeof(WorldSession).Assembly.GetType("Aevareth.Adventure.BattleCommandKind");Assert.That(kind,Is.Not.Null);
-            object attack=Enum.Parse(kind,"Attack"),skill=Enum.Parse(kind,"Skill");
-            Assert.That(Invoke(_world,"TryExecuteBattleCommand",battle,attack,-1,"action",0),Is.EqualTo(true));Assert.That(battle.TurnNumber,Is.EqualTo(1));
-            Assert.That(Invoke(_world,"TryExecuteBattleCommand",battle,attack,-1,"action",0),Is.EqualTo(true));Assert.That(battle.TurnNumber,Is.EqualTo(1));
-            Assert.That(Invoke(_world,"TryExecuteBattleCommand",battle,skill,0,"action",1),Is.EqualTo(false));
-            Assert.That(Invoke(_world,"TryExecuteBattleCommand",battle,skill,0,"stale",0),Is.EqualTo(false));Assert.That(battle.TurnNumber,Is.EqualTo(1));
+            var battle = Battle();
+            Assert.That(_world.TryExecuteBattleCommand(battle, BattleCommandKind.Attack, -1, "action", 0), Is.True);
+            Assert.That(battle.TurnNumber, Is.EqualTo(1));
+            Assert.That(_world.TryExecuteBattleCommand(battle, BattleCommandKind.Attack, -1, "action", 0), Is.True);
+            Assert.That(battle.TurnNumber, Is.EqualTo(1));
+            Assert.That(_world.TryExecuteBattleCommand(battle, BattleCommandKind.Skill, 0, "action", 1), Is.False);
+            Assert.That(_world.TryExecuteBattleCommand(battle, BattleCommandKind.Skill, 0, "stale", 0), Is.False);
+            Assert.That(battle.TurnNumber, Is.EqualTo(1));
         }
         [TestCase(1)] [TestCase(2)] [TestCase(3)] [TestCase(4)] [TestCase(5)] [TestCase(6)]
         [TestCase(7)] [TestCase(8)] [TestCase(9)] [TestCase(10)] [TestCase(11)] [TestCase(12)]

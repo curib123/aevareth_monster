@@ -42,7 +42,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
             var loaded = new WorldSession(_path);
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_path)).version, Is.EqualTo(14));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_path)).version, Is.EqualTo(15));
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("retired-future-world"));
             Assert.That(loaded.Progress.CapturedMonsterIds, Does.Contain("future-monster"));
             Assert.That(loaded.Progress.HasStoryFlag("kept-story"), Is.True);

@@ -65,7 +65,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
 
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(14));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(15));
             var loaded = new WorldSession(_savePath);
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
@@ -144,7 +144,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("{ interrupted save")]
-        [TestCase("{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
+        [TestCase("{\"version\":2147483647,\"monsterExperience\":[{\"monsterId\":\"future\",\"experience\":0}]}")]
         [TestCase("{\"version\":4,\"activeMonsterId\":\"leaf\\nkit\"}")]
         public void CorruptFutureAndInvalidVersionFourSelectionCannotBeOverwritten(string document)
         {
