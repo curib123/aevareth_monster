@@ -65,6 +65,26 @@ namespace Aevareth.Adventure
         }
     }
 
+    /// <summary>How strongly a committed draw reward is celebrated. Presentation only; it never changes the reward.</summary>
+    public enum DrawRevealTier { Common, Notable, Rare }
+
+    public static class DrawReveal
+    {
+        /// <summary>Rare companions, Feasts, Tomes and Ticket bundles are rare; Commons, Nectar, Seeds, a Ticket and Crystals are notable.</summary>
+        public static DrawRevealTier TierOf(DrawResult result, MonsterDefinition monster)
+        {
+            if (monster != null && !string.IsNullOrEmpty(result.MonsterId))
+                return monster.Type == MonsterType.Rare ? DrawRevealTier.Rare : DrawRevealTier.Notable;
+            if (result.ItemCount > 0 && (result.ItemId == ItemIds.AstralFeast || result.ItemId == ItemIds.LearnSkillItem))
+                return DrawRevealTier.Rare;
+            if (result.Tickets >= 2) return DrawRevealTier.Rare;
+            if ((result.ItemCount > 0 && (result.ItemId == ItemIds.ElderNectar || result.ItemId == ItemIds.TrainingResetSeed)) ||
+                result.Tickets == 1 || result.Crystals > 0)
+                return DrawRevealTier.Notable;
+            return DrawRevealTier.Common;
+        }
+    }
+
     public readonly struct DrawResult
     {
         public DrawMode Mode { get; }

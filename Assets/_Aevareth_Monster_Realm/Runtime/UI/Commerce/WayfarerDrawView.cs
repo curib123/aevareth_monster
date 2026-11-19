@@ -20,6 +20,17 @@ namespace Aevareth.UI
         [SerializeField] private Image _rewardArt;
         [SerializeField] private Text _odds, _minimumReward, _status, _tickets, _crystals, _drawLabel, _rewardText;
         [SerializeField, Min(.1f)] private float _revealSeconds = 1.3f;
+        [Header("Rarity reveal")]
+        [SerializeField, Tooltip("Authored glow behind the reward; its colour, strength and pop follow the committed reward's tier.")]
+        private Image _rarityGlow;
+        [SerializeField, Tooltip("Common, Notable and Rare glow colours in the Wayfarer palette.")]
+        private Color[] _rarityColors = { new Color(1f, .95f, .84f, .45f), new Color(.91f, .72f, .4f, .68f), new Color(1f, .85f, .48f, .92f) };
+        [SerializeField, Tooltip("Reveal cue for Common, Notable and Rare rewards.")]
+        private string[] _rarityCues = { "sfx_inventory_pickup", "sfx_world_treasure_open", "ui_victory" };
+        [SerializeField, Range(0f, .5f), Tooltip("Glow pop at the reveal for a Rare reward; Notable and Common use smaller shares.")]
+        private float _rarePop = .22f;
+        [SerializeField, Range(0f, 1f), Tooltip("How much a companion reward's element colours its glow.")]
+        private float _elementTint = .45f;
 
         private static readonly DrawMode[] Modes =
             { DrawMode.Item, DrawMode.Monster, DrawMode.Mixed, DrawMode.DailySpin, DrawMode.WeeklySpecial };
@@ -38,6 +49,9 @@ namespace Aevareth.UI
         private bool _controlsBound;
         private float _nextRefresh;
         private int _lastDrawFrame = -1;
+        private DrawRevealTier _tier;
+        private Color _glowColor;
+        public DrawRevealTier RevealTier => _tier;
         private MonsterArtworkSlot _rewardArtSlot;
 
         internal Button ShopEntry => _shopEntry;
@@ -197,7 +211,31 @@ namespace Aevareth.UI
             else if (artwork == null && reward.Crystals > 0) artwork = _theme.Crystal;
             _rewardArt.sprite = artwork;
             _rewardArt.enabled = _rewardArt.sprite != null;
+            _tier = DrawReveal.TierOf(reward, monster);
+            _glowColor = _rarityColors != null && (int)_tier < _rarityColors.Length ? _rarityColors[(int)_tier] : Color.white;
+            if (monster != null)
+            {
+                // A companion's glow leans toward its element so the reveal reads as that monster's arrival.
+                Color element = MapElementGraphic.ElementColor(monster.Element);
+                _glowColor = new Color(Mathf.Lerp(_glowColor.r, element.r, _elementTint),
+                    Mathf.Lerp(_glowColor.g, element.g, _elementTint), Mathf.Lerp(_glowColor.b, element.b, _elementTint), _glowColor.a);
+            }
+            SetGlow(0f, 1f);
         }
+
+        /// <summary>Sets the authored rarity glow to a share of its tier strength and a scale; absent glows are ignored.</summary>
+        private void SetGlow(float strength, float scale)
+        {
+            if (_rarityGlow == null) return;
+            float flash = AevarethUiPreferences.ReducedFlash ? .6f : 1f;
+            Color color = _glowColor;
+            color.a *= Mathf.Clamp01(strength) * flash;
+            _rarityGlow.color = color;
+            _rarityGlow.enabled = color.a > 0f;
+            _rarityGlow.rectTransform.localScale = Vector3.one * (AevarethUiPreferences.ReducedMotion ? 1f : scale);
+        }
+
+        private float TierPop => _tier == DrawRevealTier.Rare ? _rarePop : _tier == DrawRevealTier.Notable ? _rarePop * .5f : _rarePop * .25f;
 
         private void OnRectTransformDimensionsChange()
         {
@@ -220,21 +258,28 @@ namespace Aevareth.UI
             float duration = Mathf.Max(.1f, _revealSeconds);
             for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
-                float swell = Mathf.Sin(Mathf.PI * Mathf.Clamp01(elapsed / duration));
+                float progress = Mathf.Clamp01(elapsed / duration);
+                float swell = Mathf.Sin(Mathf.PI * progress);
                 _sealMotion.localScale = _sealScale * (1f + swell * .14f);
                 if (_mode == DrawMode.DailySpin)
                     _sealMotion.localRotation = _sealRotation * Quaternion.Euler(0f, 0f,
                         360f * Mathf.SmoothStep(0f, 1f, elapsed / duration));
+                // Anticipation: the seal gathers a faint glow that brightens toward the reveal.
+                SetGlow(.35f * Mathf.SmoothStep(0f, 1f, progress), 1f + swell * .05f);
                 yield return null;
             }
             ShowReward();
-            const float fadeSeconds = .22f;
-            for (float elapsed = 0; elapsed < fadeSeconds; elapsed += Time.unscaledDeltaTime)
+            const float fadeSeconds = .22f, popSeconds = .42f;
+            for (float elapsed = 0; elapsed < popSeconds; elapsed += Time.unscaledDeltaTime)
             {
-                _rewardFade.alpha = Mathf.SmoothStep(.45f, 1f, elapsed / fadeSeconds);
+                _rewardFade.alpha = Mathf.SmoothStep(.45f, 1f, Mathf.Clamp01(elapsed / fadeSeconds));
+                // The tier decides how strongly the glow blooms; it settles back to its resting strength.
+                float pop = Mathf.Sin(Mathf.PI * Mathf.Clamp01(elapsed / popSeconds));
+                SetGlow(1f, 1f + pop * TierPop);
                 yield return null;
             }
             _rewardFade.alpha = 1f;
+            SetGlow(1f, 1f);
             _reveal = null;
         }
 
@@ -255,7 +300,9 @@ namespace Aevareth.UI
             _rewardFade.alpha = 1f;
             _skip.gameObject.SetActive(false);
             _done.gameObject.SetActive(true);
-            AevarethUiRuntime.PlayCue("ui_notification");
+            SetGlow(1f, 1f);
+            string cue = _rarityCues != null && (int)_tier < _rarityCues.Length ? _rarityCues[(int)_tier] : null;
+            AevarethUiRuntime.PlayCue(string.IsNullOrEmpty(cue) ? "ui_notification" : cue);
             CommerceUi.Navigate(_result.transform);
             CommerceUi.Focus(_done);
         }
@@ -282,6 +329,7 @@ namespace Aevareth.UI
             _reveal = null;
             if (!_controlsBound) return;
             ResetSeal();
+            SetGlow(0f, 1f);
             _result.SetActive(false);
         }
 

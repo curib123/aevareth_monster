@@ -181,6 +181,30 @@ namespace Aevareth.Tests.EditMode
         private static int PaidSeed(Func<int, bool> accepts) => Enumerable.Range(1, 1000).First(seed => accepts(PaidRoll(seed, 0)));
         private static int PaidRoll(int seed, int sequence) => new System.Random(SkillLearning.Seed(seed, "draw:v1:paid:" + sequence)).Next(100);
 
+        [Test]
+        public void RevealTiersCelebrateRareCompanionsAndPremiumItemsMoreThanEverydayRewards()
+        {
+            var common = Monster("common-friend", MonsterType.Common);
+            var rare = Monster("rare-friend", MonsterType.Rare);
+            Assert.That(DrawReveal.TierOf(Result(monsterId: rare.Id, level: 5), rare), Is.EqualTo(DrawRevealTier.Rare));
+            Assert.That(DrawReveal.TierOf(Result(monsterId: common.Id, level: 5), common), Is.EqualTo(DrawRevealTier.Notable));
+            Assert.That(DrawReveal.TierOf(Result(ItemIds.AstralFeast, 1), null), Is.EqualTo(DrawRevealTier.Rare));
+            Assert.That(DrawReveal.TierOf(Result(ItemIds.LearnSkillItem, 2), null), Is.EqualTo(DrawRevealTier.Rare));
+            Assert.That(DrawReveal.TierOf(Result(tickets: 2), null), Is.EqualTo(DrawRevealTier.Rare));
+            Assert.That(DrawReveal.TierOf(Result(ItemIds.ElderNectar, 1), null), Is.EqualTo(DrawRevealTier.Notable));
+            Assert.That(DrawReveal.TierOf(Result(tickets: 1), null), Is.EqualTo(DrawRevealTier.Notable));
+            Assert.That(DrawReveal.TierOf(Result(ItemIds.GrowthBerry, 2), null), Is.EqualTo(DrawRevealTier.Common));
+            Assert.That(DrawReveal.TierOf(Result(ItemIds.SpiritFruit, 1), null), Is.EqualTo(DrawRevealTier.Common));
+            Assert.That(DrawReveal.TierOf(Result(coins: 160), null), Is.EqualTo(DrawRevealTier.Common),
+                "Compensation for an exhausted rarity is celebrated as Coins, never as the companion it replaced.");
+        }
+
+        private static DrawResult Result(string itemId = null, int count = 0, string monsterId = null, int level = 0,
+            int coins = 0, int crystals = 0, int tickets = 0) =>
+            (DrawResult)Activator.CreateInstance(typeof(DrawResult),
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null,
+                new object[] { DrawMode.Item, itemId, count, monsterId, level, coins, crystals, tickets }, null);
+
         private MonsterDefinition Monster(string id, MonsterType type, MonsterAcquisitionMethods acquisition = MonsterAcquisitionMethods.Legacy)
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();

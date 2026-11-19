@@ -25,6 +25,7 @@ namespace Aevareth.Editor
         {
             Author();
             CommerceShellBuilder.AuthorDrawHub();
+            CommerceShellBuilder.AuthorDrawRarityReveal();
             CommerceShellBuilder.AuthorMonsterItemInventory();
             RefreshSkillTomeArtwork(CommerceCatalog.Load().FindItem(ItemIds.LearnSkillItem).Icon);
         }

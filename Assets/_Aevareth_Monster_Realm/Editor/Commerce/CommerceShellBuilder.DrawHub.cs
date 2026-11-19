@@ -11,6 +11,39 @@ namespace Aevareth.Editor
 {
     public static partial class CommerceShellBuilder
     {
+        /// <summary>Adds the rarity glow behind the saved draw reveal once; reruns leave a bound glow untouched.</summary>
+        [MenuItem("Tools/Aevareth/Commerce/Author Draw Rarity Reveal")]
+        public static void AuthorDrawRarityReveal()
+        {
+            Guard(allowScopedSession: true);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a clean batch Editor with AEVARETH_TEST_SESSION.");
+            var theme = CommerceUiTheme.Load();
+            if (theme == null || theme.Circle == null) throw new InvalidOperationException("The existing Commerce theme circle is required.");
+            var prefab = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var view = prefab.GetComponentInChildren<WayfarerDrawView>(true);
+                if (view == null) throw new InvalidOperationException("Author the Draw Hub before its rarity reveal.");
+                var settings = new SerializedObject(view);
+                if (settings.FindProperty("_rarityGlow").objectReferenceValue != null) return;
+                var sealedReward = ((GameObject)settings.FindProperty("_sealedReward").objectReferenceValue).transform;
+                var card = sealedReward.parent;
+                // Behind both the sealed medallion and the revealed artwork, never blocking either control.
+                var glow = CommerceUi.Art("Draw Rarity Glow", card, theme.Circle, .14f, .32f, .86f, .86f);
+                glow.preserveAspect = true;
+                glow.raycastTarget = false;
+                glow.color = Color.clear;
+                glow.enabled = false;
+                glow.transform.SetSiblingIndex(sealedReward.GetSiblingIndex());
+                Set(settings, "_rarityGlow", glow);
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                if (PrefabUtility.SaveAsPrefabAsset(prefab, PrefabPath) == null)
+                    throw new InvalidOperationException("The shared Commerce shell could not be saved.");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(prefab); }
+        }
+
         [MenuItem("Tools/Aevareth/Commerce/Author Draw Hub")]
         public static void AuthorDrawHub()
         {
