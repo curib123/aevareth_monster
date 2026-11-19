@@ -68,6 +68,9 @@ Everything runs in a closed, clean batch Editor with an explicit `AEVARETH_TEST_
   (EditMode); `PlatformerStoryGateTests` and `AdventureFlowTests.ExplorationAudit` (PlayMode).
 * Facts without tests: `Tools/Aevareth/Platformer/Audit Exploration Worlds (Read Only)` and `... Audit Exploration States (Read Only)`
   write JSON and findings under `AEVARETH_AUDIT_DIR` (outside Assets); `AEVARETH_AUDIT_WORLD` selects one world.
+* The unfiltered world audit also writes `exploration-inventory.md`. After changing map locations, copy its output to
+  `docs/exploration-inventory.md`. EditMode compares that file against the current canonical map assets and checks every
+  primary and alternative location against the physical story points in the registered saved course scene.
 * The saved Verdant scene corrections: `Tools/Aevareth/Platformer/Apply Exploration Audit Fixes` (idempotent).
 
 ## Verification evidence and limits

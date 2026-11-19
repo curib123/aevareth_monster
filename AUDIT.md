@@ -42,20 +42,9 @@ Commit: `e4f5cab2` — `Correct tactical audit case count`
 
 ## Verified authored-world evidence
 
-The explicit saved-course authoring pass completed all 10 canonical worlds with zero reported findings. Each world has authored points/actors and four treasure chests; replayable roaming habitats now scale from 8 in the first two worlds to 12 in the final two, for 13–17 total wild nodes including the existing story/secret encounters. The widening is additive, rotates the existing five native Common families, and is covered by the saved-binding tests; no runtime spawner was introduced.
+The November 16 saved-course authoring pass completed all 10 canonical worlds with zero reported findings. Each world had authored points and actors, four treasure chests, and eight to twelve roaming Common habitats. The habitats rotate the existing five native Common families and have saved-binding coverage.
 
-| World | Nodes | Wild | Trainers | Boss | Chests |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Verdant Reach | 114 | 13 | 14 | 1 | 4 |
-| Tideglass Coast | 118 | 13 | 13 | 1 | 4 |
-| Emberfall Peaks | 137 | 14 | 12 | 1 | 4 |
-| Zephyr Heights | 143 | 14 | 12 | 1 | 4 |
-| Stormforge Reach | 147 | 15 | 12 | 1 | 4 |
-| Frostveil Expanse | 153 | 15 | 12 | 1 | 4 |
-| Dawnspire Sanctuary | 157 | 16 | 12 | 1 | 4 |
-| Umbral Hollow | 163 | 16 | 12 | 1 | 4 |
-| Venomfen Marsh | 167 | 17 | 12 | 1 | 4 |
-| Astral Reverie | 175 | 17 | 13 | 1 | 4 |
+Venomfen Marsh had 167 location IDs on November 16. Commit `81c5578c` added `local-medicine-landing-wild-1` and `local-medicine-landing-wild-2` on November 18, bringing the map to 169 locations and 19 wild encounters. The [generated exploration inventory](docs/exploration-inventory.md) lists current counts for all ten worlds.
 
 The tactical policy audit covered 360 authored-progression battles in Zephyr Heights and Umbral Hollow. It reported zero illegal actions and zero stalls; the former five Zephmoth stalls in the broad stress simulation did not reproduce in the authored policy matrix.
 

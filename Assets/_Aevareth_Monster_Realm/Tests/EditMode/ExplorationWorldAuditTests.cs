@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
@@ -16,6 +17,15 @@ namespace Aevareth.Tests.EditMode
     public sealed class ExplorationWorldAuditTests
     {
         private static readonly string[] Worlds = RealmAdventureContent.WorldIds;
+
+        [Test]
+        public void CommittedInventoryMatchesCanonicalMapAssets()
+        {
+            string path = Path.Combine(Application.dataPath, "..", "docs", "exploration-inventory.md");
+            var committed = File.ReadAllText(path).Replace("\r\n", "\n");
+            Assert.That(committed, Is.EqualTo(ExplorationWorldAudit.BuildInventory()),
+                "Regenerate the inventory with the all-world Exploration World Audit after changing map locations.");
+        }
 
         [TestCaseSource(nameof(Worlds))]
         public void SavedCourseAgreesWithItsMapStoryChestsDialogueAndTransitions(string worldId)

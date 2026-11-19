@@ -44,6 +44,20 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(view.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null, path);
                     var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                     Assert.That(points, Is.Not.Empty, path + " must contain its own story triggers.");
+                    var boundPoints = fields.FindProperty("_storyPoints");
+                    Assert.That(Enumerable.Range(0, boundPoints.arraySize)
+                        .Select(i => boundPoints.GetArrayElementAtIndex(i).objectReferenceValue), Is.EquivalentTo(points),
+                        path + " must bind every physical story point exactly once.");
+                    Assert.That(map.Nodes.Select(n => n.Id), Is.Unique, worldId + " has duplicate map IDs.");
+                    var pointLocations = points.SelectMany(point =>
+                    {
+                        var pointFields = new SerializedObject(point);
+                        string location = pointFields.FindProperty("_locationId").stringValue;
+                        string alternative = pointFields.FindProperty("_alternativeLocationId").stringValue;
+                        return string.IsNullOrEmpty(alternative) ? new[] { location } : new[] { location, alternative };
+                    });
+                    Assert.That(pointLocations, Is.EquivalentTo(map.Nodes.Select(n => n.Id)),
+                        path + " must cover each map ID exactly once, including alternative locations.");
                     var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;
                     Assert.That(controls, Is.Not.Null, path);
                     var tapTargets = new SerializedObject(controls).FindProperty("_tapTargets");

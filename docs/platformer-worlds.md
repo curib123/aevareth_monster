@@ -21,7 +21,8 @@ or revisiting a notice cannot grant them again.
 
 ## Worlds, scale and exploration
 
-The campaign has 1,476 saved location IDs. A district is a named stretch of
+The [generated exploration inventory](exploration-inventory.md) lists the
+campaign's saved location and encounter counts. A district is a named stretch of
 an existing continuous course. The common default camera width in Unity units is
 `360 + 132*i - 4*i*i`, where `i` runs from 0 to 9 in campaign order. The route
 budget is `180 + 20i`. Authors can tune either value on the saved
@@ -32,18 +33,18 @@ path a player body followed to those same interactions with normal collision.
 The motor can interact inside a trigger before reaching its center. Both
 columns exclude optional excursions, combat time and conversation time.
 
-| World | Locations | Width | Checkpoint travel | Motor travel | Districts | Local jobs | Extra story investigations |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Verdant Reach | 114 | 360 | 161 | 159.3 | 3 | 1 | 0 |
-| Tideglass Coast | 118 | 488 | 183.3 | 195.1 | 3 | 1 | 0 |
-| Emberfall Peaks | 137 | 608 | 196.8 | 207.1 | 3 | 1 | 0 |
-| Zephyr Heights | 143 | 720 | 214.7 | 222.2 | 4 | 2 | 0 |
-| Stormforge Reach | 147 | 824 | 232.6 | 244.8 | 4 | 2 | 1 |
-| Frostveil Expanse | 153 | 920 | 254.1 | 268.3 | 4 | 2 | 1 |
-| Dawnspire Sanctuary | 157 | 1008 | 273.2 | 284.8 | 5 | 3 | 1 |
-| Umbral Hollow | 163 | 1088 | 286.2 | 298.2 | 5 | 3 | 1 |
-| Venomfen Marsh | 169 | 1160 | 309.5 | 327.2 | 5 | 3 | 2 |
-| Astral Reverie | 175 | 1224 | 322 | 339.2 | 6 | 4 | 2 |
+| World | Width | Checkpoint travel | Motor travel | Districts | Local jobs | Extra story investigations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Verdant Reach | 360 | 161 | 159.3 | 3 | 1 | 0 |
+| Tideglass Coast | 488 | 183.3 | 195.1 | 3 | 1 | 0 |
+| Emberfall Peaks | 608 | 196.8 | 207.1 | 3 | 1 | 0 |
+| Zephyr Heights | 720 | 214.7 | 222.2 | 4 | 2 | 0 |
+| Stormforge Reach | 824 | 232.6 | 244.8 | 4 | 2 | 1 |
+| Frostveil Expanse | 920 | 254.1 | 268.3 | 4 | 2 | 1 |
+| Dawnspire Sanctuary | 1008 | 273.2 | 284.8 | 5 | 3 | 1 |
+| Umbral Hollow | 1088 | 286.2 | 298.2 | 5 | 3 | 1 |
+| Venomfen Marsh | 1160 | 309.5 | 327.2 | 5 | 3 | 2 |
+| Astral Reverie | 1224 | 322 | 339.2 | 6 | 4 | 2 |
 
 Each successor has a hidden Legendary refuge. Optional residents, trainers and
 treasure also occupy raised alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
@@ -90,8 +91,8 @@ checkpoints and fall recovery remain authoritative.
 
 ## Trainers, boxes and concise dialogue
 
-The 124 trainer locations contain four singles, 14 pairs, 30 triples and 76
-four-member teams. Existing explicit rosters remain; progression-scaled native
+The authored trainer locations contain four singles, 14 pairs, 30 triples and
+76 four-member teams. Existing explicit rosters remain; progression-scaled native
 Common reserves fill previously implicit teams. Battle party authority deploys
 the next opponent and awards victory only after the full team falls. Legacy
 single-opponent battle checkpoints still resume their original saved battle.
@@ -220,9 +221,11 @@ Modern world completion requires its Guardian, chapter main activities and all
 mandatory world quests. The successor checks its predecessor's Guardian and
 story completion. Emberfall also retains the restored beacon, Lanterns
 homecoming and Home-rest gates. Existing legacy victories and visited worlds
-remain available without save-format changes. Passages record their milestone
-and return to the Atlas. The Home epilogue and postgame require the full modern
-campaign. Unlock-notice acknowledgement retains its existing retry semantics.
+remain available without save-format changes. A nearby mouse or touch tap
+activates a passage. Travel commits the milestone and both courses' landings
+together before opening the destination course. The Home epilogue and postgame
+require the full modern campaign. Unlock-notice acknowledgement retains its
+existing retry semantics.
 
 ## Editor workflow and evidence
 
@@ -383,7 +386,7 @@ The receipts are in the local `Logs/AdventureExpansion/` directory.
   also checks the ten sets of discovery bindings, local payments and returning
   residents' greetings. All 1,474 pre-expansion location IDs remain present.
 - `physical-courses.xml` covers a restored-world revisit. The normal motor
-  physically reached all 1,476 triggers, including 40 treasure boxes and 10
+  physically reached the checkpoints for all 1,476 location IDs, including 40 treasure boxes and 10
   Legendary refuges, over 241,235 physics ticks. An independent PlayMode run
   opened the discoveries through their actual interactions and reloaded the
   rewards. The boardwalk, retreat, Atlas, Journal and next-world tests exercised
