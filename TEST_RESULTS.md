@@ -1,5 +1,47 @@
 # Aevareth: Monster Realm — Test Results
 
+## Exploration validation — 2026-11-19
+
+Validation runs in the main checkout with Unity 6000.5.6f1 and a fresh
+`AEVARETH_TEST_SESSION` for each closed batch Editor. Local receipts are in
+`Logs/ExplorationValidation-20261119/`. The November 13 full-suite counts are
+documented in [Exploration world audit](docs/exploration-audit.md). The
+November 16 core selection covered 339 EditMode cases and recorded 338 passes
+with one intentional skip.
+
+| Recorded run | Passed | Failed | Skipped | Inconclusive | Receipt |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Focused PlayMode | 29 | 2 | 0 | 0 | `focused-play.xml` |
+| First completed focused EditMode | 367 | 19 | 0 | 0 | `focused-edit-r2.xml` |
+
+The focused PlayMode run passed 20 traversal cases across all ten courses and
+the historical chest, creature, passage, far-side gate, quiet story and
+Guardian dialogue regressions. The two battle-control cases stopped during
+fixture setup because the legacy route entered the meadow before its required
+investigations. The live Verdant opening covered 74.4 units of physical
+movement, collected an optional cache, and won two battles using the Battle
+scene controls. Flampio reached level 5 with 364 XP and the journey ended that
+test with 186 coins. A cold reload retained the earned progress.
+
+All 52 focused inventory and binding cases and all 11 trainer pacing cases
+passed. The inventory found 1,476 stable IDs and 1,475 physical locations.
+Verdant's two route-witness choices share a point. Venomfen's current 169
+locations include the two Medicine Landing encounters added after the
+November 16 audit. The first-clear road offers one reachable trainer in
+Verdant and four in each of the final three worlds. The ten roads offer 3–12
+finite roadside habitats. [Exploration location inventory](docs/exploration-inventory.md)
+
+The first graphics-enabled EditMode run was stopped during repeated scene
+loads under memory pressure. An early focused retry exposed two fixture
+constructor compiler errors, which were corrected. The first unfiltered
+PlayMode launch stopped after a script reload while tests were running.
+These attempts produced no test XML.
+
+At this initial checkpoint, the frozen, unfiltered EditMode retry was still
+running. Full PlayMode and final regression verification are pending.
+
+## Open beta verification — 2026-11-16
+
 Date: 2026-11-16. Seeded balance validation ran in the disposable validation project; P1 saved-content checks ran against the production checkout in closed batch Editors. Every run used an explicit `AEVARETH_TEST_SESSION`; production saves and preference keys were not used.
 
 ## Results matrix

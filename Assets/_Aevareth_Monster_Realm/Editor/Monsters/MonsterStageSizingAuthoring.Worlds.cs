@@ -205,26 +205,56 @@ namespace Aevareth.Editor
             {
                 var visual = actors.GetArrayElementAtIndex(i).FindPropertyRelative("Visual").objectReferenceValue as GameObject;
                 if (visual == null) continue;
-                var label = visual.transform.Find("Location Label");
-                if (label == null || label.GetComponent<TextMesh>() == null) continue;
                 var monsters = visual.GetComponentsInChildren<SpriteRenderer>(true)
                     .Where(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _)).ToArray();
-                if (monsters.Length == 0) continue;
-                float top = monsters.Max(renderer => WorldVisibleTop(renderer, policy));
-                float rise = top + WorldLabelClearance - label.position.y;
-                if (rise <= .0001f) continue;
-                label.position += Vector3.up * rise;
-                RecordWorldTransform(label);
-                // Keep the designer's shadow offset and typography intact.
-                var shadow = visual.transform.Find("Location Label Shadow");
-                if (shadow != null)
-                {
-                    shadow.position += Vector3.up * rise;
-                    RecordWorldTransform(shadow);
-                }
-                changes++;
+                if (monsters.Length > 0 && ClearWorldLabel(visual.transform, monsters.Max(renderer => WorldVisibleTop(renderer, policy)))) changes++;
             }
             return changes;
+        }
+
+        internal static bool UpdateWorldEncounterSprite(GameObject visual, Sprite expected, MonsterStageSizing policy)
+        {
+            if (expected == null || !policy.TryGetForm(expected, out _, out _))
+                throw new InvalidOperationException("Missing canonical encounter artwork for " + visual.name);
+            var renderer = visual.GetComponentsInChildren<SpriteRenderer>(true)
+                .Single(candidate => candidate.sprite != null && policy.TryGetForm(candidate.sprite, out _, out _));
+            if (renderer.sprite == expected) return false;
+
+            var theme = CommerceUiTheme.Load();
+            Vector3 GroundPoint()
+            {
+                var sprite = renderer.sprite;
+                Rect visible = policy.VisibleBounds(sprite, theme != null ? theme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1));
+                return renderer.transform.TransformPoint(WorldSpritePoint(renderer, policy.GroundContact(sprite, visible)));
+            }
+
+            Vector3 ground = GroundPoint();
+            renderer.sprite = expected;
+            renderer.transform.position += ground - GroundPoint();
+            FitWorld(renderer, policy);
+            RecordWorldTransform(renderer.transform);
+            EditorUtility.SetDirty(renderer);
+            if (PrefabUtility.IsPartOfPrefabInstance(renderer)) PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+            ClearWorldLabel(visual.transform, WorldVisibleTop(renderer, policy));
+            return true;
+        }
+
+        private static bool ClearWorldLabel(Transform visual, float top)
+        {
+            var label = visual.Find("Location Label");
+            if (label == null || label.GetComponent<TextMesh>() == null) return false;
+            float rise = top + WorldLabelClearance - label.position.y;
+            if (rise <= .0001f) return false;
+            label.position += Vector3.up * rise;
+            RecordWorldTransform(label);
+            // Keep the designer's shadow offset and typography intact.
+            var shadow = visual.Find("Location Label Shadow");
+            if (shadow != null)
+            {
+                shadow.position += Vector3.up * rise;
+                RecordWorldTransform(shadow);
+            }
+            return true;
         }
 
         /// <summary>Uses the shared family/form policy without moving the authored ground contact.</summary>

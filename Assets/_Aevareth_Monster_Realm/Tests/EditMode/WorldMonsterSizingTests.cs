@@ -34,8 +34,6 @@ namespace Aevareth.Tests.EditMode
                 var course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var renderers = course.GetComponentsInChildren<SpriteRenderer>(true)
                     .Where(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _)).ToArray();
-                Assert.That(renderers.Length, Is.EqualTo(worldId == "verdant-reach" ? 18 : 10),
-                    "Include Verdant's saved scene additions, inherited monsters and all successor habitats.");
                 foreach (var renderer in renderers)
                 {
                     AssertMatchesPolicy(renderer, policy, worldId + "/" + renderer.name);
@@ -47,12 +45,18 @@ namespace Aevareth.Tests.EditMode
                 var actors = Actors(presenter);
                 var required = map.Nodes.Where(node => node.Id == "guardian" ||
                     node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal) || WorldSession.HiddenLegendary(node) != null).ToArray();
-                Assert.That(required.Length, Is.EqualTo(6), worldId + " must retain four habitats, its Guardian and its hidden Legendary.");
+                var encounterRenderers = new HashSet<SpriteRenderer>();
+                Assert.That(required.Count(node => node.Id == "guardian"), Is.EqualTo(1));
+                Assert.That(required.Count(node => WorldSession.HiddenLegendary(node) != null), Is.EqualTo(1));
+                Assert.That(required.Count(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal)),
+                    Is.EqualTo(8 + Array.IndexOf(RealmAdventureContent.WorldIds, worldId) / 2));
                 foreach (var node in required)
                 {
                     var actor = actors.Single(item => item.WorldId == worldId && item.LocationId == node.Id);
                     var renderer = actor.Visual.GetComponentsInChildren<SpriteRenderer>(true)
                         .Single(item => item.sprite != null && policy.TryGetForm(item.sprite, out _, out _));
+                    Assert.That(renderers, Does.Contain(renderer), worldId + "/" + node.Id);
+                    Assert.That(encounterRenderers.Add(renderer), Is.True, "Each encounter owns a distinct saved sprite.");
                     var expected = node.Id == "guardian" ? node.TrainerMonster : node.WildPool.Single();
                     Assert.That(renderer.sprite, Is.SameAs(expected.GetFrontForLevel(expected.ResolveEncounterLevel(node.Level))), worldId + "/" + node.Id);
                     Assert.That(policy.TryGetForm(renderer.sprite, out var family, out int stage), Is.True);

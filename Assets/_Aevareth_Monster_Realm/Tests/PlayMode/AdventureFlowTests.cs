@@ -1870,20 +1870,18 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator OpenFixtureBattle(MapDefinition map, MapNodeDefinition node)
         {
-            // Battle presentation fixtures consume domain encounters even when a biome has no playable course.
+            // These presentation checks start from a saved battle checkpoint. The live-course tests exercise walking and quest rewards.
             CurrentMapScreen().OpenWorldSelection();
             var session = AppRoot.Instance.World;
             foreach (var earlier in WorldMaps().TakeWhile(candidate => candidate != map))
                 CompleteFixtureNode(earlier, earlier.Nodes.Single(candidate => candidate.Trigger == NodeTrigger.Boss), new HashSet<string>());
             session.SelectMap(map);
             Assert.That(session.Progress.CurrentMapId, Is.EqualTo(map.Id), session.LastError);
+            PrepareBattleFixtureStory(session, map, node);
             CompleteRequirements(map, node, new HashSet<string>());
-            MoveFixtureToNode(map, node);
             if (session.Progress.IsWildDepleted(map.Id, node.Id))
-            {
-                MoveFixtureToNode(map, map.Nodes.Single(candidate => candidate.Id == node.NeighborNodeIds[0]));
-                MoveFixtureToNode(map, node);
-            }
+                ArriveAtBattleFixtureLocation(session, map, EntryNode(map));
+            ArriveAtBattleFixtureLocation(session, map, node);
             Assert.That(session.VisitNode(map, node.Id, 17), Is.EqualTo(NodeVisitResult.Battle), session.LastError);
             var encounter = session.Encounter;
             yield return LoadScene(BattlePath);
@@ -1899,6 +1897,33 @@ namespace Aevareth.Tests.PlayMode
                 "; enemy: "+(encounter?.Enemy?.Id??"<none>")+
                 "; companion: "+(encounter?.CompanionId??"<none>"));
             Assert.That(session.Encounter, Is.SameAs(encounter));
+        }
+
+        private static void PrepareBattleFixtureStory(WorldSession session, MapDefinition map, MapNodeDefinition node)
+        {
+            if (PostgameRules.IsLegacy(session.Progress)) return;
+            var story = FallingStarStory.Find(map.Id);
+            Assert.That(story, Is.Not.Null, map.Id);
+            string[] order = LocalAdventure.ChapterOrder(story);
+            int lastPrerequisite = Array.IndexOf(order, node.AdventureId) - 1;
+            var requiredFlags = new HashSet<string>(node.AdventureRequiredFlags ?? Array.Empty<string>());
+            for (int i = 0; i < order.Length; i++)
+                if (requiredFlags.Contains(AdventureFlags.Done(order[i]))) lastPrerequisite = Math.Max(lastPrerequisite, i);
+
+            var completed = order.Take(lastPrerequisite + 1).Where(id => !session.IsAdventureComplete(id)).ToArray();
+            if (completed.Length == 0) return;
+            ValidationSession.RequireSafeStorage();
+            // Model a checkpoint after these story steps while retaining the exact HP, XP and item stock under test.
+            var grant = typeof(WorldProgress).GetMethod("GrantStoryFlag", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            foreach (string id in completed)
+                grant.Invoke(session.Progress, new object[] { AdventureFlags.Done(id) });
+            Assert.That(session.Save(), Is.True, session.LastError);
+        }
+
+        private static void ArriveAtBattleFixtureLocation(WorldSession session, MapDefinition map, MapNodeDefinition node)
+        {
+            Assert.That(session.TryBeginPlatformerTravel(map, node.Id), Is.True, map.Id + "/" + node.Id + ": " + session.LastError);
+            Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
         }
 
         private static void AssertBattleContacts(Image enemy, Image player,
@@ -2169,8 +2194,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitFor(() => CurrentMapScreen() != null && CurrentMapScreen().CurrentMap != null,
                     "The independent starting course must load before the world is ready.");
             if (path == BattlePath)
-                yield return WaitFor(() => Resources.FindObjectsOfTypeAll<BattlePrismDeployment>()
-                    .Where(item => item.gameObject.scene == SceneManager.GetActiveScene()).All(item => !item.IsPlaying),
+                yield return WaitFor(() => !CurrentBattleScreen().IsPresentingAction,
                     "The authored prism deployment must finish before battle pointer interaction.");
             RecoveryTestClock.FreezeSystemClock(AppRoot.Instance?.World);
         }

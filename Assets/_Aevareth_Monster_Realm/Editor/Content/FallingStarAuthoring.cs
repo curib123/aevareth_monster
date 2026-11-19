@@ -94,6 +94,7 @@ namespace Aevareth.Editor
                 EditorUtility.SetDirty(map);
                 AssetDatabase.SaveAssetIfDirty(map);
             }
+            PlatformerWorldSceneAuthoring.RefreshArrivalHabitatArtwork(map, depth);
             string prismId = ItemIds.Prism(map.Element);
             var celebration = story.Activities.Single(a => a.Id == world.Last.Id);
             var savedPrisms = celebration.Rewards.Single(item => item.ItemId == prismId);

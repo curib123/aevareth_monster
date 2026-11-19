@@ -1,0 +1,478 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using UnityEditor;
+using UnityEngine;
+
+namespace Aevareth.Editor
+{
+    /// <summary>Simulates campaign decisions through WorldSession and its real battle commands, without course physics.</summary>
+    public static class RealmCampaignStrategyAudit
+    {
+        public enum Strategy { MainStory, Balanced, OptionalQuests, Practice }
+        private const string Data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+        private static readonly DateTime TrialTime = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        [Serializable]
+        public sealed class Report
+        {
+            public string Policy, Starter, Blocker;
+            public int Seed, StartingPrisms;
+            public bool Completed;
+            public WorldResult[] Worlds;
+        }
+
+        [Serializable]
+        public sealed class WorldResult
+        {
+            public string World;
+            public int Coins, Crystals, BattleXp, QuestXp, CatchUpXp, Camps, Jobs, Investigations, Chests, PracticeWins;
+            public string[] Party, RemainingItems;
+            public BattleResult[] Battles;
+        }
+
+        [Serializable]
+        public sealed class BattleResult
+        {
+            public string Location, Opponent, Lead, Outcome;
+            public int AttemptsAtLocation, EnemyLevel, LeadLevel, LeadHp, LeadMaxHp, Turns, Xp, Coins, SkillUses, PrismsUsed, HealingUsed;
+            public int[] EnemyLevels, PartyLevels;
+        }
+
+        [Serializable]
+        private sealed class ReportSet
+        {
+            public Report[] Runs;
+        }
+
+        public static void Run()
+        {
+            string output = RealmBalanceAudit.ReadOnlyOutputPath();
+            var reports = new List<Report>();
+            foreach (Strategy policy in Enum.GetValues(typeof(Strategy)))
+            foreach (string starter in new[] { "leafkit", "aquafin", "flampio" })
+            foreach (int seed in new[] { 7, 43, 109 })
+                reports.Add(Simulate(policy, starter, seed));
+            Directory.CreateDirectory(output);
+            File.WriteAllText(Path.Combine(output, "realm-campaign-strategies.json"),
+                JsonUtility.ToJson(new ReportSet { Runs = reports.ToArray() }, true));
+            Debug.Log($"Campaign strategy audit completed {reports.Count(report => report.Completed)}/{reports.Count} journeys.");
+        }
+
+        public static Report Simulate(Strategy policy, string starter, int seed)
+        {
+            if (!JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a batch Editor with AEVARETH_TEST_SESSION.");
+            if (seed <= 0) throw new ArgumentOutOfRangeException(nameof(seed));
+            string directory = JourneySavePaths.DirectoryPath;
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "campaign-strategy-" + Guid.NewGuid().ToString("N") + ".json");
+            try
+            {
+                return new Journey(path, policy, starter, seed).Play();
+            }
+            finally { File.Delete(path); }
+        }
+
+        private sealed class Journey
+        {
+            private readonly WorldSession _session;
+            private readonly Strategy _policy;
+            private readonly string _starter;
+            private readonly int _seed;
+            private readonly RealmAdventureCatalog _catalog = RealmAdventureCatalog.Load();
+            private readonly CommerceCatalog _commerce = CommerceCatalog.Load();
+            private readonly MapDefinition[] _maps = RealmAdventureContent.WorldIds
+                .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/" + id + ".asset")).ToArray();
+            private readonly MonsterDefinition[] _monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Data + "Monsters" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                .OrderBy(monster => monster.Id, StringComparer.Ordinal).ToArray();
+            private readonly List<WorldResult> _worlds = new List<WorldResult>();
+            private readonly List<BattleResult> _battles = new List<BattleResult>();
+            private MapDefinition _map;
+            private WorldResult _result;
+            private int _coinsAtEntry, _crystalsAtEntry;
+
+            public Journey(string path, Strategy policy, string starter, int seed)
+            {
+                _policy = policy; _starter = starter; _seed = seed;
+                var fresh = new WorldSession(path, () => TrialTime);
+                if (!fresh.TryInitializeAdventure(_catalog, _commerce, starter, _monsters))
+                    throw new InvalidOperationException(fresh.LastError);
+                // Pin the generated journey seed after the real starter kit is saved and before learning any moves.
+                string document = File.ReadAllText(path);
+                var seedField = new Regex(@"(""skillSeed""\s*:\s*)[0-9]+");
+                if (seedField.Matches(document).Count != 1)
+                    throw new InvalidOperationException("The fresh journey did not save a unique skill seed.");
+                File.WriteAllText(path, seedField.Replace(document,
+                    match => match.Groups[1].Value + seed.ToString(CultureInfo.InvariantCulture), 1));
+                _session = new WorldSession(path, () => TrialTime);
+            }
+
+            public Report Play()
+            {
+                Require(_session.TryInitializeAdventure(_catalog, _commerce, _starter, _monsters));
+                Require(_session.EnsureStarterLevel(_starter, _monsters));
+                _session.SelectMap(_maps[0]);
+                var report = new Report
+                {
+                    Policy = _policy.ToString(), Starter = _starter, Seed = _seed,
+                    StartingPrisms = _commerce.Items.Where(item => item.IsPrism).Sum(item => _session.Progress.GetItemCount(item.Id))
+                };
+                for (int step = 0; step < 400 && !PostgameRules.MainAdventureComplete(_session.Progress); step++)
+                {
+                    var map = _maps.Single(candidate => candidate.Id == _session.Progress.CurrentMapId);
+                    if (_map != map) BeginWorld(map);
+                    var next = ExplorationGuidance.Destination(_session, map) ?? ExplorationGuidance.NextStep(_session, map);
+                    if (next == null)
+                    {
+                        report.Blocker = map.Id + ": " + _session.GetQuestObjective();
+                        break;
+                    }
+                    var stop = ChooseOptional(next) ?? next;
+                    if (stop.Trigger == NodeTrigger.Portal)
+                    {
+                        Reach(stop);
+                        Require(_session.TryUsePortal(map, stop, _maps.Single(target => target.Id == stop.TargetWorldId)));
+                        FinishWorld();
+                        continue;
+                    }
+                    var activity = _session.GetAdventureActivity(map, stop);
+                    bool encounter = activity?.Kind == AdventureKind.Challenge ||
+                        activity == null && (stop.Trigger == NodeTrigger.Trainer || stop.Trigger == NodeTrigger.Wild || stop.Trigger == NodeTrigger.Boss);
+                    if (encounter)
+                    {
+                        // The introductory meadow is attempted at its earned level and carried health.
+                        if (map != _maps[0] || stop.Id != "wild-meadow" || Attempts(stop) > 0) RestBefore(stop);
+                        PrepareParty(stop);
+                    }
+                    Reach(stop);
+                    if (!Visit(stop, activity, stop != next))
+                    {
+                        string outcome = _battles.Last().Outcome;
+                        if (outcome != "stalled" && (stop != next && !IsJobEncounter(stop) || Attempts(stop) < 3)) continue;
+                        report.Blocker = map.Id + "/" + stop.Id + ": " + outcome;
+                        break;
+                    }
+                }
+                FinishWorld();
+                report.Completed = PostgameRules.MainAdventureComplete(_session.Progress);
+                if (!report.Completed && report.Blocker == null) report.Blocker = "The journey exceeded its decision limit.";
+                report.Worlds = _worlds.ToArray();
+                return report;
+            }
+
+            private void BeginWorld(MapDefinition map)
+            {
+                _map = map;
+                _result = new WorldResult { World = map.Id };
+                _coinsAtEntry = _session.Progress.Coins;
+                _crystalsAtEntry = _session.Progress.Crystals;
+                _battles.Clear();
+                _worlds.Add(_result);
+            }
+
+            private void FinishWorld()
+            {
+                if (_result == null || _result.Battles != null) return;
+                _result.Coins = _session.Progress.Coins - _coinsAtEntry;
+                _result.Crystals = _session.Progress.Crystals - _crystalsAtEntry;
+                _result.Jobs = _catalog.Quests.Count(quest => quest.MapId == _map.Id && _session.IsLocalJobFinished(quest));
+                _result.Investigations = OptionalInvestigations().Count(quest => quest.ActivityIds.All(_session.IsAdventureComplete));
+                _result.Party = _session.GetEquippedMonsters(_starter, _monsters)
+                    .Select(monster => monster.Id + ":" + _session.Progress.GetMonsterLevel(monster.Id)).ToArray();
+                _result.RemainingItems = _session.Progress.Inventory.OrderBy(item => item.Key, StringComparer.Ordinal)
+                    .Select(item => item.Key + ":" + item.Value).ToArray();
+                _result.Battles = _battles.ToArray();
+            }
+
+            private MapNodeDefinition ChooseOptional(MapNodeDefinition next)
+            {
+                if (_policy == Strategy.OptionalQuests)
+                {
+                    foreach (var quest in _catalog.Quests.Where(quest => quest.MapId == _map.Id && quest.IsLocalJob && !quest.Retired))
+                    {
+                        var node = _map.Nodes.FirstOrDefault(candidate => candidate.Id == _session.NextLocalJobNode(quest));
+                        if (node != null && CanVisit(node)) return node;
+                    }
+                    if (next.Trigger == NodeTrigger.Boss || next.Trigger == NodeTrigger.Portal)
+                    {
+                        foreach (var quest in OptionalInvestigations())
+                        {
+                            var id = quest.ActivityIds.FirstOrDefault(activityId => !_session.IsAdventureComplete(activityId));
+                            if (id == null) continue;
+                            var step = _catalog.FindActivity(id);
+                            var node = _map.Nodes.FirstOrDefault(candidate => candidate.Id == step.NodeId);
+                            if (node != null && CanVisit(node) && _session.GetAdventureActivity(_map, node) == step &&
+                                ExplorationGuidance.HasUnfinishedInteraction(_session, _map, node)) return node;
+                        }
+                    }
+                }
+                // Optional combat and rewards are a deliberate detour once the shrine objective opens.
+                if (next.Trigger != NodeTrigger.Boss && next.Trigger != NodeTrigger.Portal) return null;
+                if (_policy == Strategy.Balanced)
+                {
+                    if (_result.Chests == 0)
+                    {
+                        var chest = _map.Nodes.FirstOrDefault(node => node.Trigger == NodeTrigger.Treasure &&
+                            ExplorationGuidance.HasUnfinishedInteraction(_session, _map, node) && CanVisit(node));
+                        if (chest != null) return chest;
+                    }
+                    if (!_battles.Any(battle => battle.Location.StartsWith("roaming-wild-", StringComparison.Ordinal)))
+                    {
+                        var habitat = _map.Nodes.FirstOrDefault(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal) &&
+                            node.IsFiniteWild && _session.HasNodeEvent(_map, node) && CanVisit(node));
+                        if (habitat != null) return habitat;
+                    }
+                    var main = _catalog.Chapters.Single(chapter => chapter.MapId == _map.Id).MainActivityIds;
+                    if (!_battles.Any(battle => !main.Any(id => _catalog.FindActivity(id).NodeId == battle.Location) &&
+                        _map.Nodes.Any(node => node.Id == battle.Location && node.Trigger == NodeTrigger.Trainer)))
+                        return _map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer && CanVisit(node) &&
+                                ExplorationGuidance.HasUnfinishedInteraction(_session, _map, node) &&
+                                !_session.Progress.HasCompleted(_map.Id, node.Id))
+                            .OrderBy(node => node.Level).FirstOrDefault();
+                }
+                if (_policy == Strategy.Practice)
+                {
+                    var reserve = _map.Nodes.Single(node => node.PracticeReserve);
+                    if (Attempts(reserve) < 3 && CanVisit(reserve)) return reserve;
+                    return _map.Nodes.FirstOrDefault(node => reserve.PrerequisiteNodeIds.Contains(node.Id) &&
+                        !_session.Progress.HasCompleted(_map.Id, node.Id) && Attempts(node) < 3 &&
+                        CanVisit(node) && _session.HasNodeEvent(_map, node));
+                }
+                return null;
+            }
+
+            private bool CanVisit(MapNodeDefinition node) =>
+                _session.IsNodeVisible(_map, node) && _session.CanReachPlatformerLocation(_map, node, out _);
+
+            private IEnumerable<RealmQuest> OptionalInvestigations() => _catalog.Quests.Where(quest =>
+                quest.MapId == _map.Id && quest.Optional && !quest.IsLocalJob && !quest.Retired &&
+                quest.ActivityIds.All(id => _catalog.FindActivity(id)?.Postgame == false));
+
+            private bool IsJobEncounter(MapNodeDefinition node) => _catalog.Quests.Any(quest =>
+                quest.MapId == _map.Id && quest.IsLocalJob && quest.EncounterNodeIds.Contains(node.Id));
+
+            private int Attempts(MapNodeDefinition node) => _battles.Count(battle => battle.Location == node.Id);
+
+            private void RestBefore(MapNodeDefinition node)
+            {
+                // GetAdventureActivity resolves explicit current-world bindings and filters retired camps.
+                var camps = _map.Nodes.Select(stop => (Node: stop, Activity: _session.GetAdventureActivity(_map, stop)))
+                    .Where(camp => camp.Activity?.Kind == AdventureKind.Camp && !camp.Activity.Postgame &&
+                        PostgameRules.HasFlags(_session.Progress, camp.Activity.RequiredFlags) && CanVisit(camp.Node)).ToArray();
+                var camp = camps.FirstOrDefault(candidate => candidate.Activity.Id == _map.Id + "-camp-" + node.Id);
+                if (camp.Node == null)
+                    camp = camps.OrderBy(candidate => (candidate.Node.FieldPosition - node.FieldPosition).sqrMagnitude).FirstOrDefault();
+                if (camp.Node == null) return;
+                Reach(camp.Node);
+                ResolveActivity(camp.Activity);
+            }
+
+            private void PrepareParty(MapNodeDefinition node)
+            {
+                var lead = _session.GetBattleReadyMonster(_starter, _monsters);
+                if (lead == null) return;
+                if (node.Trigger != NodeTrigger.Trainer && node.Trigger != NodeTrigger.Boss)
+                {
+                    Train(lead);
+                    return;
+                }
+                if (!node.TryGetTrainerTeam(out var team, out string error)) throw new InvalidOperationException(error);
+                var party = _session.GetEquippedMonsters(_starter, _monsters);
+                foreach (var member in party)
+                {
+                    Train(member);
+                    EquipForEncounter(member, team);
+                }
+                if (Attempts(node) > 0 && party.Count > 1)
+                {
+                    var tactics = party.Where(member => member != lead && _session.CanBattleWith(member.Id, _starter, _monsters))
+                        .OrderByDescending(member => _session.Progress.GetMonsterStats(member).Offence *
+                            _session.Progress.GetEquippedSkills(member).Where(skill => skill != null && skill.DealsDamage)
+                                .Select(skill => DamageRank(skill, team)).DefaultIfEmpty(10000).Max()).FirstOrDefault();
+                    if (tactics != null) Require(_session.TrySetActiveMonster(tactics.Id, _starter, _monsters));
+                }
+            }
+
+            private void Train(MonsterDefinition monster)
+            {
+                while (_session.Progress.GetFreeStatPoints(monster) > 0)
+                {
+                    var spent = _session.Progress.GetAllocation(monster.Id);
+                    var stat = spent.Offence <= spent.Defence + spent.Hp ? MonsterStat.Offence :
+                        spent.Defence <= spent.Hp ? MonsterStat.Defence : MonsterStat.Hp;
+                    Require(_session.TryAllocateStat(monster.Id, stat, _starter, _monsters));
+                }
+            }
+
+            private void EquipForEncounter(MonsterDefinition monster, TrainerTeamMember[] team)
+            {
+                var known = _session.Progress.GetKnownSkillIds(monster).Select(BattleSkills.Find).ToArray();
+                var shield = known.Where(skill => skill.Kind == SkillKind.Shield)
+                    .OrderByDescending(skill => skill.ShieldHpPercent).FirstOrDefault();
+                var wanted = known.Where(skill => skill.DealsDamage).OrderByDescending(skill => DamageRank(skill, team))
+                    .Take(shield == null ? 4 : 3).ToList();
+                if (shield != null) wanted.Add(shield);
+                foreach (var skill in wanted)
+                {
+                    var equipped = _session.Progress.GetEquippedSkills(monster);
+                    if (equipped.Contains(skill)) continue;
+                    int slot = Enumerable.Range(0, equipped.Count).First(index => !wanted.Contains(equipped[index]));
+                    Require(_session.TryEquipSkill(monster.Id, skill.Id, slot, _starter, _monsters));
+                }
+            }
+
+            private static int DamageRank(BattleSkill skill, TrainerTeamMember[] team) =>
+                skill.PowerPercent * team.Sum(member => Elements.EffectivenessPercent(skill.Element, member.Monster.Element)) / team.Length;
+
+            private void Reach(MapNodeDefinition node)
+            {
+                if (_session.GetCurrentNode(_map) == node) return;
+                Require(_session.TryBeginPlatformerTravel(_map, node.Id));
+                Require(_session.ArriveAtNode());
+            }
+
+            private bool Visit(MapNodeDefinition node, AdventureActivity activity, bool optional)
+            {
+                if (activity != null && activity.Kind != AdventureKind.Challenge)
+                {
+                    ResolveActivity(activity);
+                    return true;
+                }
+                int attempt = Attempts(node) + 1;
+                int seed = SkillLearning.Seed(_seed, _map.Id + "/" + node.Id + "/" + attempt);
+                bool completed = _session.Progress.HasCompleted(_map.Id, node.Id);
+                switch (_session.VisitNode(_map, node.Id, seed))
+                {
+                    case NodeVisitResult.Dialogue:
+                        Require(_session.CompleteNode(_map, node));
+                        return true;
+                    case NodeVisitResult.Empty:
+                        if (node.Trigger == NodeTrigger.Treasure && !completed && _session.Progress.HasCompleted(_map.Id, node.Id))
+                            _result.Chests++;
+                        return true;
+                    case NodeVisitResult.Battle:
+                        return Fight(node, attempt, seed, completed, optional);
+                    default:
+                        throw new InvalidOperationException(_map.Id + "/" + node.Id + ": " + _session.LastError);
+                }
+            }
+
+            private void ResolveActivity(AdventureActivity activity)
+            {
+                var choices = activity.Choices.Where(choice => choice.Correct && PostgameRules.HasFlags(_session.Progress, choice.RequiredFlags));
+                var selection = choices.FirstOrDefault(choice => choice.Id == "route-a") ?? choices.First();
+                int priorXp = TotalXp();
+                Require(_session.TryResolveAdventureActivity(_catalog, activity.Id, selection.Id, _starter, _monsters, Token()));
+                if (activity.Kind == AdventureKind.Camp)
+                {
+                    _result.Camps++;
+                    _result.CatchUpXp += TotalXp() - priorXp;
+                }
+                else _result.QuestXp += TotalXp() - priorXp;
+            }
+
+            private bool Fight(MapNodeDefinition node, int attempt, int seed, bool completed, bool optional)
+            {
+                var ready = _session.GetBattleReadyMonster(_starter, _monsters);
+                if (ready == null)
+                {
+                    _session.CancelEncounter();
+                    _battles.Add(new BattleResult { Location = node.Id, AttemptsAtLocation = attempt, Outcome = "no ready companion" });
+                    return false;
+                }
+                int oldCoins = _session.Progress.Coins;
+                // Compare XP on the participants only, excluding the starting XP of a new catch or Guardian reward.
+                var before = _session.GetEquippedMonsters(_starter, _monsters)
+                    .ToDictionary(monster => monster.Id, monster => _session.Progress.GetMonsterExperience(monster.Id));
+                var battle = _session.CreateBattle(_starter, _monsters, seed);
+                var result = new BattleResult
+                {
+                    Location = node.Id, Opponent = battle.EnemyMonster.Id, Lead = battle.PlayerMonster.Id,
+                    AttemptsAtLocation = attempt, EnemyLevel = battle.EnemyLevel, LeadLevel = battle.GetPartyMember(0).Level,
+                    LeadHp = battle.PlayerHp, LeadMaxHp = battle.PlayerMaxHp,
+                    EnemyLevels = Enumerable.Range(0, battle.EnemyTeamCount).Select(index => battle.GetEnemyTeamMember(index).Level).ToArray(),
+                    PartyLevels = Enumerable.Range(0, battle.PlayerPartyCount).Select(index => battle.GetPartyMember(index).Level).ToArray()
+                };
+                _battles.Add(result);
+                bool capture = optional && _policy == Strategy.Balanced && !completed && node.IsFiniteWild &&
+                    before.Count < WorldSession.PartyCapacity && battle.EnemyMonster.Id != _starter &&
+                    !_session.Progress.CapturedMonsterIds.Contains(battle.EnemyMonster.Id);
+                for (int commands = 0; commands < 180 && !battle.IsOver; commands++) Turn(battle, result, capture);
+                result.Turns = battle.TurnNumber;
+                if (!battle.IsOver)
+                {
+                    result.Outcome = "stalled";
+                    return false;
+                }
+                result.Outcome = battle.Captured ? "captured" : battle.Victory ? "victory" : "defeat";
+                result.Xp = before.Sum(member => _session.Progress.GetMonsterExperience(member.Key) - member.Value);
+                result.Coins = _session.Progress.Coins - oldCoins;
+                _result.BattleXp += result.Xp;
+                if (node.PracticeReserve && completed && battle.Victory) _result.PracticeWins++;
+                if (battle.Captured && capture || node.Trigger == NodeTrigger.Boss && battle.Victory &&
+                    before.Count < WorldSession.PartyCapacity && _session.Progress.CapturedMonsterIds.Contains(battle.EnemyMonster.Id))
+                    Require(_session.TryEquipMonster(battle.EnemyMonster.Id, _starter, _monsters));
+                return battle.Victory || battle.Captured;
+            }
+
+            private void Turn(BattleState battle, BattleResult result, bool capture)
+            {
+                if (battle.NeedsPlayerReplacement)
+                {
+                    int slot = Enumerable.Range(0, battle.PlayerPartyCount).First(battle.CanSwitchPlayer);
+                    Require(_session.TrySwitchBattleMonster(battle, slot, Token(), battle.TurnNumber));
+                    return;
+                }
+                if (capture && result.PrismsUsed < 2)
+                {
+                    var prism = _commerce.Items.Where(item => item.IsPrism && _session.BattleItemUseError(battle, item).Length == 0)
+                        .OrderByDescending(item => _session.PrismCaptureChance(battle, item)).FirstOrDefault();
+                    if (prism != null)
+                    {
+                        int basicDamage = Math.Max(1, battle.PlayerAttack - battle.EnemyDefence / 2);
+                        if (battle.EnemyHp * 2 <= battle.EnemyMaxHp || basicDamage >= battle.EnemyHp)
+                        {
+                            Require(_session.TryCapturePrism(battle, prism.Id, Token(), battle.TurnNumber));
+                            result.PrismsUsed++;
+                        }
+                        else Require(_session.TryBattleAttack(battle));
+                        return;
+                    }
+                }
+                if (battle.PlayerHp * 4 < battle.PlayerMaxHp)
+                {
+                    var medicine = _commerce.Items.Where(item => item.Effect == ItemEffect.Heal)
+                        .OrderBy(item => item.Percent).FirstOrDefault(item =>
+                            _session.BattleItemUseError(battle, item, battle.ActivePlayerIndex).Length == 0);
+                    if (medicine != null)
+                    {
+                        Require(_session.TryUseBattleItem(battle, medicine, Token()));
+                        result.HealingUsed++;
+                        return;
+                    }
+                }
+                int skill = RealmBalanceAudit.ChooseMove(battle, battle.PlayerMonster.Passive, battle.EnemyMonster.Passive);
+                int usesBefore = skill < 0 ? 0 : battle.GetSkillUses(skill);
+                Require(_session.TryExecuteBattleCommand(battle, skill < 0 ? BattleCommandKind.Attack : BattleCommandKind.Skill,
+                    skill, Token(), battle.TurnNumber));
+                if (skill >= 0) result.SkillUses += usesBefore - battle.GetSkillUses(skill);
+            }
+
+            private int TotalXp() => _session.Progress.MonsterExperience.Values.Sum();
+            private static string Token() => Guid.NewGuid().ToString("N");
+
+            private void Require(bool success)
+            {
+                if (!success) throw new InvalidOperationException((_map?.Id ?? _starter) + " " +
+                    (_map == null ? "" : _session.GetCurrentNode(_map)?.Id) + ": " + _session.LastError);
+            }
+        }
+    }
+}

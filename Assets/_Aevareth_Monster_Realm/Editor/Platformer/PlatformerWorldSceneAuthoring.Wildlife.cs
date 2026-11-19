@@ -25,6 +25,54 @@ namespace Aevareth.Editor
         [MenuItem("Tools/Aevareth/Platformer/Update Regional Flight Paths")]
         public static void AuthorRegionalFlights() => AuthorWildlife(true);
 
+        [MenuItem("Tools/Aevareth/Platformer/Refresh Arrival Habitat Artwork")]
+        public static void RefreshArrivalHabitatArtwork()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Run in a closed clean batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (var world in FallingStarStory.Worlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + world.Id + ".asset");
+                RefreshArrivalHabitatArtwork(map, world.Index);
+            }
+        }
+
+        internal static void RefreshArrivalHabitatArtwork(MapDefinition map, int worldIndex)
+        {
+            const string location = "roaming-wild-1";
+            var node = map.Nodes.Single(n => n.Id == location && n.Trigger == NodeTrigger.Wild);
+            var monster = node.WildPool.Single();
+            var expected = monster.GetFrontForLevel(monster.ResolveEncounterLevel(node.Level));
+            var policy = MonsterStageSizing.Load();
+            string path = CampaignRoot + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[worldIndex];
+            Scene scene = default;
+            GameObject course = null;
+            try
+            {
+                if (worldIndex == 0)
+                {
+                    scene = EditorSceneManager.OpenScene(VerdantScene, OpenSceneMode.Additive);
+                    course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single().gameObject;
+                }
+                else course = PrefabUtility.LoadPrefabContents(path);
+                var presentation = course.GetComponent<PlatformerStoryPresentation>();
+                var actors = new SerializedObject(presentation).FindProperty("_actors");
+                var actor = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
+                    .Single(item => item.FindPropertyRelative("WorldId").stringValue == map.Id &&
+                        item.FindPropertyRelative("LocationId").stringValue == location);
+                var visual = (GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue;
+                if (!MonsterStageSizingAuthoring.UpdateWorldEncounterSprite(visual, expected, policy)) return;
+                SaveExplorationCourse(course, path, scene, worldIndex);
+                Debug.Log("ARRIVAL_HABITAT_ARTWORK " + map.Id + "/" + location + " " + monster.Id + " level=" + node.Level);
+            }
+            finally
+            {
+                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
+                else if (course != null) PrefabUtility.UnloadPrefabContents(course);
+            }
+        }
+
         private static void AuthorWildlife(bool flightsOnly)
         {
             RequireIdleCleanScenes();

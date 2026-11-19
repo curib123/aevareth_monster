@@ -41,6 +41,34 @@ The first sparring trainer takes a median of three landed Basic Strikes or five 
 
 The earlier Falling Star calibration at revision `f4b12018` on 18 November 2026 produced trained Oakwarden medians of seven, nine and six turns. Untrained win counts were 32, 28 and 31 per 32 attempts for Leafkit, Aquafin and Flampio. The following historical sections record the retired route and its earlier move sets from 9 November 2026.
 
+## Campaign strategy evidence
+
+`RealmCampaignStrategyAudit` starts with an empty seeded journey and follows
+the saved chapter and prerequisite order through `WorldSession`. It uses the
+normal training, camp, battle, Prism, item and reward transactions. Each
+strategy can equip earned Guardians when it has an open party slot.
+
+| Strategy | Optional activity |
+| --- | --- |
+| Main story | Follows the chapter objective and rests at authored camps. |
+| Balanced | Makes time for one box, a finite roaming encounter and a regional trainer per world when available. |
+| Optional quests | Completes local jobs and available regional investigations, including the two Medicine Landing encounters. |
+| Practice | Clears the prerequisite for each practice reserve and attempts three encounters at the signed reserve. |
+
+Run the focused `RealmBalanceSimulationTests` in a closed batch Editor with a
+fresh `AEVARETH_TEST_SESSION`. Its JSON receipts are recorded in the native
+test XML. The larger matched starter and seed
+matrix is available through `Aevareth.Editor.RealmCampaignStrategyAudit.Run`.
+It writes `realm-campaign-strategies.json` to `AEVARETH_REALM_OUTPUT` or
+`Logs/RealmBalance`.
+
+Each receipt records party and opponent levels, attempts, outcomes, turns,
+move uses, consumed Prisms and healing, XP from battles, quests and catch-up,
+coins, crystals and the remaining inventory. The seeded trials exercise
+combat and campaign transactions. The course physics, touch interactions and
+camera evidence are documented separately in
+[Platformer worlds](platformer-worlds.md).
+
 ## Earlier opening moves
 
 Verdant Reach's natives are all Grass (Land). In the element chart, Land is

@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
             Fixture("proto-fixture-withering-curse", "Withering Curse", "Dark", "Debuff", 0, 10, 20, "None", 0, "\"applies\":\"Curse\",\"conditionTurns\":3"),
             Fixture("proto-fixture-blightdart", "Blightdart", "Poison", "Debuff", 60, 12, 10, "Poison", 3, "\"applies\":\"None\"")) + "]}";
 
-        private static string Fixture(string id, string name, string element, string category, int power, int uses, int unlock,
+        internal static string Fixture(string id, string name, string element, string category, int power, int uses, int unlock,
             string status, int statusTurns, string effects) =>
             "{\"id\":\"" + id + "\",\"name\":\"" + name + "\",\"element\":\"" + element + "\",\"category\":\"" + category +
             "\",\"readiness\":\"LogicOnly\",\"wave\":2,\"power\":" + power + ",\"uses\":" + uses + ",\"unlockLevel\":" + unlock +

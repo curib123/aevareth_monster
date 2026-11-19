@@ -48,7 +48,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         private static BattleSkill Skill(string id) => BattleSkills.Find(id);
-        private static BattleSkill Focus => Skill("grass-grove-focus");   // Buff: Empower
+        private static BattleSkill Empower => Skill("fire-kiln-heart");
         private static BattleSkill Aegis => Skill("grass-root-aegis");    // Shield
         private static BattleSkill Thorns => Skill("grass-thornbind");    // Debuff: Weaken, with a 75% hit
 
@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
         private BattleState Battle(int playerOffence, params string[] enemySkills)
         {
             var player = Monster("player"); var enemy = Monster("enemy");
-            var skills = new[] { "grass-grove-focus", "grass-root-aegis", "grass-thornbind", "grass-leaf-dart" }.Select(BattleSkills.Find).ToArray();
+            var skills = new[] { Empower, Aegis, Thorns, Skill("grass-leaf-dart") };
             player.SkillProgression = skills.Select(s => s.Id).ToArray();
             var equipment = (enemySkills.Length > 0 ? enemySkills : new[] { "grass-leaf-dart" }).Select(BattleSkills.Find).ToArray();
             enemy.SkillProgression = equipment.Select(s => s.Id).ToArray();
@@ -120,7 +120,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.GetStatusHits(false, StatusKind.Focus), Is.Zero);
             Assert.That(battle.GetStatusTurns(false, StatusKind.Focus), Is.Zero);
             Assert.That(battle.PlayerCriticalChance, Is.EqualTo(0f), "The replaced buff's critical bonus is gone.");
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(Empower.DurationHits));
             Assert.That(Effects(battle, false), Is.EqualTo(1));
             Assert.That(battle.StatusAfterPlayerAction(false).Hits(StatusKind.Focus), Is.Zero);
         }
@@ -143,13 +143,14 @@ namespace Aevareth.Tests.EditMode
         {
             var battle = Battle();
             Assert.That(battle.TryUseSkill(0), Is.True); battle.Attack(false);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(2));
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(Empower.DurationHits - 1));
             Assert.That(battle.TryUseSkill(0), Is.True);
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3), "Refreshed to its budget, not 5.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(Empower.DurationHits));
             Assert.That(battle.TryUseSkill(1), Is.True);
             int shield = battle.PlayerShield;
             Assert.That(battle.TryUseSkill(1), Is.True);
-            Assert.That(battle.PlayerShield, Is.LessThanOrEqualTo(battle.PlayerMaxHp * 30 / 100), "A recast shield never stacks above one shield.");
+            Assert.That(battle.PlayerShield, Is.LessThanOrEqualTo(battle.PlayerMaxHp * Aegis.ShieldHpPercent / 100),
+                "A recast shield never stacks above one shield.");
             Assert.That(shield, Is.GreaterThan(0));
             Assert.That(Effects(battle, false), Is.EqualTo(1));
         }
@@ -204,7 +205,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.PreviewSkillDamage(3), Is.LessThan(plain), "Fixture: Weaken lowers the player's offence.");
             Assert.That(battle.TryUseSkill(0), Is.True);
             Assert.That(Active(battle, false, StatusKind.Weaken, StatusKind.Poison, StatusKind.Sunder), Is.Zero, "Debuff to Buff: the debuff is removed.");
-            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(3), "The new buff receives its own full budget.");
+            Assert.That(battle.GetStatusHits(false, StatusKind.Empower), Is.EqualTo(Empower.DurationHits), "The new buff receives its own full budget.");
             Assert.That(battle.PreviewSkillDamage(3), Is.GreaterThan(plain), "Only Empower now modifies offence; Weaken's penalty is gone.");
             Assert.That(Effects(battle, false), Is.EqualTo(1));
         }
@@ -263,7 +264,7 @@ namespace Aevareth.Tests.EditMode
         {
             var battle = Battle();
             SeedShield(battle, true, 4000);
-            OpponentUses(battle, Focus);
+            OpponentUses(battle, Empower);
             Assert.That(battle.EnemyShield, Is.Zero, "The opponent's own buff replaces its shield.");
             Assert.That(battle.GetStatusHits(true, StatusKind.Empower), Is.GreaterThan(0));
             OpponentUses(battle, Aegis);
@@ -312,9 +313,14 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void ElementalConditionsAreDebuffsUnderTheSameRule()
         {
-            var prototypes = SkillPrototypeCatalog.Load().ToDictionary(p => p.Record.name, p => p.Skill);
+            string soak = ModularCombatEffectTests.Fixture("proto-fixture-soak", "Soak", "Water", "Debuff", 0, 4, 1, "None", 0,
+                "\"applies\":\"Soaked\",\"conditionTurns\":3");
+            string burn = ModularCombatEffectTests.Fixture("proto-fixture-burn", "Burn", "Fire", "Ranged", 90, 4, 1, "None", 0,
+                "\"applies\":\"Burn\",\"conditionTurns\":3");
+            var moves = SkillPrototypeCatalog.Parse("{\"system\":\"AevarethSkillPrototypes\",\"version\":1,\"skills\":[" + soak + "," + burn + "]}")
+                .ToDictionary(prototype => prototype.Record.name, prototype => prototype.Skill);
             var lab = BattleLab.Create(Monster("hero"), Monster("foe"), 11, 20, 20,
-                new[] { prototypes["Brine Veil"], prototypes["Cinder Brand"], Focus, Aegis }, new[] { Skill("grass-leaf-dart") });
+                new[] { moves["Soak"], moves["Burn"], Empower, Aegis }, new[] { Skill("grass-leaf-dart") });
             Seed(lab, true, StatusKind.Guard, 3);
             Assert.That(lab.TryUseSkill(0), Is.True, lab.LastMessage);
             Assert.That(lab.EnemyCondition, Is.EqualTo(ElementalCondition.Soaked));
@@ -368,17 +374,17 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void TheOpponentNeverTradesItsActiveShieldForABuff()
         {
-            var battle = Battle("grass-grove-focus", "grass-leaf-dart");
+            var battle = Battle(Empower.Id, "grass-leaf-dart");
             var plan = typeof(BattleState).GetMethod("PlanEnemyIntent", Private);
             typeof(BattleState).GetProperty(nameof(BattleState.TurnNumber)).SetValue(battle, 1);
             plan.Invoke(battle, null);
-            Assert.That(battle.EnemyIntentSkill, Is.SameAs(Focus), "Fixture: without a shield the opponent buffs on this beat.");
+            Assert.That(battle.EnemyIntentSkill, Is.SameAs(Empower), "Fixture: without a shield the opponent buffs on this beat.");
             SeedShield(battle, true, 3000);
             plan.Invoke(battle, null);
-            Assert.That(battle.EnemyIntentSkill, Is.Not.SameAs(Focus), "Its buff would replace its own shield.");
+            Assert.That(battle.EnemyIntentSkill, Is.Not.SameAs(Empower), "Its buff would replace its own shield.");
             typeof(BattleState).GetProperty(nameof(BattleState.DifficultyTier)).SetValue(battle, 3);
             plan.Invoke(battle, null);
-            Assert.That(battle.EnemyIntentSkill, Is.Not.SameAs(Focus), "Tiered tactics keep the shield too.");
+            Assert.That(battle.EnemyIntentSkill, Is.Not.SameAs(Empower), "Tiered tactics keep the shield too.");
         }
 
         // ------------------------------------------------------------------ presentation

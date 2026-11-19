@@ -179,12 +179,13 @@ namespace Aevareth.Tests.EditMode
             MonsterDefinition starter = Monster("leafkit");
             MonsterDefinition captured = Monster("aquafin");
             WriteSave("", "aquafin", "aquafin");
-            string document = File.ReadAllText(_savePath);
             var session = new WorldSession(_savePath);
-            Begin(session, Map(Monster("rillkit")));
             var catalog = new[] { starter, captured };
+            Assert.That(session.TryEquipMonster(starter.Id, starter.Id, catalog), Is.True, session.LastError);
+            string document = File.ReadAllText(_savePath);
+            Begin(session, Map(Monster("rillkit")));
 
-            Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, catalog), Is.True);
+            Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, catalog), Is.True, session.LastError);
             Assert.That(session.TryBindEncounterCompanion(starter.Id, starter.Id, catalog), Is.True);
             Assert.That(session.TryBindEncounterCompanion(captured.Id, starter.Id, catalog), Is.False);
             Assert.That(session.Encounter.CompanionId, Is.EqualTo(starter.Id));
@@ -364,7 +365,7 @@ namespace Aevareth.Tests.EditMode
         {
             MonsterDefinition starter = Monster("leafkit");
             MonsterDefinition participant = Monster("aquafin");
-            WriteSave("", participant.Id);
+            WriteSave("", participant.Id, participant.Id);
             var session = new WorldSession(_savePath);
             Begin(session, Map(starter, 15));
             Assert.That(session.TryBindEncounterCompanion(participant.Id, starter.Id, new[] { starter, participant }), Is.True);

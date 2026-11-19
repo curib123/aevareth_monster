@@ -1,8 +1,10 @@
 using System;
+using System.IO;
 using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEngine;
@@ -65,13 +67,75 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(Field<int>(row,"Turns"),Is.LessThan(120),"seed "+seed);
             }
         }
-        [Test] public void AuditEntryPointRequiresDisposableIdentityAndExternalOutput()
+        [Test] public void LegacyAuthoringGuardRequiresDisposableIdentityAndExternalOutput()
         {
             var method=AuditType().GetMethod("ValidateTarget",BindingFlags.Public|BindingFlags.Static);Assert.That(method,Is.Not.Null);
             var rejected=Assert.Throws<TargetInvocationException>(()=>method.Invoke(null,new object[]{"C:/Users/studi/aevareth_monster","CodexValidation","AevarethExplorationValidated","C:/Temp/audit"}));
             Assert.That(rejected.InnerException,Is.TypeOf<InvalidOperationException>());
             rejected=Assert.Throws<TargetInvocationException>(()=>method.Invoke(null,new object[]{"C:/Users/studi/aevareth-sigil-validation","CodexValidation","AevarethExplorationValidated","C:/Users/studi/aevareth-sigil-validation/Assets/audit"}));
             Assert.That(rejected.InnerException,Is.TypeOf<InvalidOperationException>());
+        }
+
+        [Test] public void FirstClearAuditValidatesCurrentBattleBindingsInsteadOfRetiredTrials()
+        {
+            var catalog = RealmAdventureCatalog.Load();
+            var maps = RealmAdventureContent.WorldIds.Select(id => UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + id + ".asset")).ToArray();
+            Assert.That(() => RealmBalanceAudit.ValidateFirstClearBattles(catalog, maps), Throws.Nothing);
+            var broken = ScriptableObject.CreateInstance<MapDefinition>();
+            try
+            {
+                broken.Id = maps[0].Id;
+                broken.Nodes = maps[0].Nodes.Where(node => node.Id != "guardian").ToArray();
+                Assert.That(() => RealmBalanceAudit.ValidateFirstClearBattles(catalog, new[] { broken }),
+                    Throws.InvalidOperationException.With.Message.Contains(broken.Id));
+            }
+            finally { Object.DestroyImmediate(broken); }
+        }
+
+        [TestCase(RealmCampaignStrategyAudit.Strategy.MainStory, "leafkit", 7)]
+        [TestCase(RealmCampaignStrategyAudit.Strategy.Balanced, "aquafin", 43)]
+        [TestCase(RealmCampaignStrategyAudit.Strategy.OptionalQuests, "flampio", 109)]
+        [TestCase(RealmCampaignStrategyAudit.Strategy.Practice, "leafkit", 43)]
+        public void SeededCampaignPlaysRealBattleCommandsAndPaysProgression(RealmCampaignStrategyAudit.Strategy strategy, string starter, int seed)
+        {
+            var report = RealmCampaignStrategyAudit.Simulate(strategy, starter, seed);
+            var path = Path.Combine(JourneySavePaths.DirectoryPath, $"campaign-{strategy}-{starter}-{seed}.json");
+            File.WriteAllText(path, JsonUtility.ToJson(report, true));
+            TestContext.WriteLine("CAMPAIGN_RECEIPT " + JsonUtility.ToJson(report));
+            Assert.That(report.StartingPrisms, Is.EqualTo(GameBalance.Current.FreePrismFloor), "The fresh journey receives its actual starter kit.");
+            Assert.That(report.Completed, Is.True, report.Blocker);
+            Assert.That(report.Worlds.Select(world => world.World), Is.EqualTo(RealmAdventureContent.WorldIds));
+            foreach (var world in report.Worlds)
+            {
+                Assert.That(world.Camps, Is.Positive, world.World);
+                var guardian = world.Battles.Last(battle => battle.Location == "guardian");
+                Assert.That(guardian.Outcome, Is.EqualTo("victory"), world.World);
+                Assert.That(guardian.Turns, Is.Positive, world.World);
+                if (guardian.LeadLevel < MonsterGrowth.MaxLevel)
+                    Assert.That(guardian.Xp, Is.Positive, world.World + " grants XP to the uncapped lead.");
+                Assert.That(guardian.Coins, Is.Positive, world.World);
+                Assert.That(world.Battles.Any(battle => battle.Outcome == "stalled"), Is.False, world.World);
+                TestContext.WriteLine($"{world.World}: {string.Join(", ", world.Party)}, Guardian {guardian.LeadLevel}/{guardian.EnemyLevel}" +
+                    $" in {guardian.AttemptsAtLocation} attempt(s), {guardian.Turns} turns, {world.Coins} coins, " +
+                    $"{world.BattleXp}/{world.QuestXp}/{world.CatchUpXp} battle/quest/catch-up XP, {world.Camps} camps.");
+                switch (strategy)
+                {
+                    case RealmCampaignStrategyAudit.Strategy.MainStory:
+                        Assert.That(world.Battles.Select(battle => battle.Location).Distinct().Count(), Is.EqualTo(2), world.World);
+                        break;
+                    case RealmCampaignStrategyAudit.Strategy.Balanced:
+                        Assert.That(world.Chests, Is.EqualTo(1), world.World);
+                        Assert.That(world.Battles.Any(battle => battle.Location.StartsWith("roaming-wild-", StringComparison.Ordinal)), Is.True, world.World);
+                        break;
+                    case RealmCampaignStrategyAudit.Strategy.OptionalQuests:
+                        Assert.That(world.Jobs, Is.EqualTo(LocalAdventure.Jobs(FallingStarStory.Find(world.World).Index).Length), world.World);
+                        break;
+                    case RealmCampaignStrategyAudit.Strategy.Practice:
+                        Assert.That(world.PracticeWins, Is.EqualTo(2), world.World);
+                        break;
+                }
+            }
         }
         [Test] public void MandatoryFallingStarFightsAndStepsProjectThePartyLevelAtEachGuardian()
         {
@@ -93,7 +157,7 @@ namespace Aevareth.Tests.EditMode
             TestContext.WriteLine("FALLING_STAR_LEVEL_REPORT"+System.Environment.NewLine+string.Join(System.Environment.NewLine,lines));
             Assert.That(lines.Count,Is.EqualTo(10));
         }
-        [Test] public void EarnedCatchUpPolicyKeepsLaterGuardiansWithinFiveLevels()
+        [Test] public void EarnedCatchUpProjectsTheAuthoredGuardianCampFloor()
         {
             Assert.That(GameBalance.Current.EarnedCatchUpEnabled, Is.True);
             Assert.That(GameBalance.Current.CatchUpLevelOffset, Is.EqualTo(5));
@@ -103,10 +167,11 @@ namespace Aevareth.Tests.EditMode
             object curve=method.Invoke(null,new object[]{catalog,maps,"earned-catch-up-policy",3,true,true});
             var worlds=((System.Collections.IEnumerable)curve.GetType().GetField("Worlds").GetValue(curve)).Cast<object>().ToArray();
             Assert.That(worlds.Length,Is.EqualTo(10));
-            for(int i=1;i<worlds.Length;i++)
+            for(int i=0;i<worlds.Length;i++)
             {
                 var type=worlds[i].GetType();int guardian=(int)type.GetField("GuardianLevel").GetValue(worlds[i]);int active=(int)type.GetField("ActiveBeforeGuardian").GetValue(worlds[i]);
-                Assert.That(active,Is.InRange(guardian-5,guardian),"world "+i+" uses the earned catch-up floor rather than an unbounded story reward.");
+                Assert.That(active,Is.InRange(GameBalance.Current.GuardianReadyLevel(i),guardian),
+                    "World "+i+" uses the earned preparation floor at its authored Guardian camp.");
             }
         }
         [Test] public void CanonicalCampaignAccountsForEveryMandatoryFallingStarFightOnce()

@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TryAllocateStat(_monster.Id, MonsterStat.Critical, _monster.Id, new[] { _monster }), Is.False);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
         }
-        [TestCase(1, 1)] [TestCase(10, 3)] [TestCase(40, 9)]
+        [TestCase(1, 1)] [TestCase(10, 3)] [TestCase(40, 5)] [TestCase(100, 9)]
         public void AuthoredMovesAreDerivedFromLevelWithoutAWrite(int level, int count)
         {
             var session = Session(level); string original = File.ReadAllText(_path);
@@ -124,7 +124,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(crossElement.Element, Is.Not.EqualTo(_monster.Element));
             Assert.That(session.TryLearnSkill(_monster.Id, late.Id, _monster.Id, catalog), Is.False);
             Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, 0, _monster.Id, catalog), Is.False);
-            session = Session(20);
+            session = Session(SkillLearning.UnlockLevel(_monster, crossElement));
             Assert.That(session.TryLearnSkill(_monster.Id, late.Id, _monster.Id, catalog), Is.False);
             Assert.That(session.TryLearnSkill(_monster.Id, crossElement.Id, _monster.Id, catalog), Is.True);
             Assert.That(session.TryEquipSkill(_monster.Id, crossElement.Id, -1, _monster.Id, catalog), Is.False);
@@ -141,12 +141,12 @@ namespace Aevareth.Tests.EditMode
         public void UnknownMonsterAndSkillRecordsSurviveUnrelatedAndTargetedCopies()
         {
             var progression = SkillLearning.Progression(_monster);
+            var move = progression[4];
             File.WriteAllText(_path, "{\"version\":8,\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
-                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(20) + "}]," +
+                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(SkillLearning.UnlockLevel(_monster, move)) + "}]," +
                 "\"learnedSkills\":[{\"monsterId\":\"future-monster\",\"skillIds\":[\"future-move\"]},{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\"]}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\",\"" + progression[0].Id + "\",\"" + progression[1].Id + "\",\"" + progression[2].Id + "\"]}]}" );
             var session = new WorldSession(_path); Assert.That(session.LastError, Is.Empty);
-            var move = progression[4];
             Assert.That(session.TryLearnSkill(_monster.Id, move.Id, _monster.Id, new[] { _monster }), Is.True);
             Assert.That(session.TryEquipSkill(_monster.Id, move.Id, 1, _monster.Id, new[] { _monster }), Is.True);
             var saved = JsonUtility.FromJson<TrainingSave>(File.ReadAllText(_path));
