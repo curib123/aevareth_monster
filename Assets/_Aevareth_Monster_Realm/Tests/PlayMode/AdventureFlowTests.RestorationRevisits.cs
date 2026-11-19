@@ -342,7 +342,13 @@ namespace Aevareth.Tests.PlayMode
         private static void AssertTradeArtwork(PlatformerAdventureView course,PlatformerStoryProp site,
             PlatformerRestorationMotion.Track resident)
         {
-            int variant = site.name == "shelter-flue" ? 2 : site.name == "windsock" ? 4 : site.name == "supply-sled" ? 1 : 0;
+            int variant = site.name switch
+            {
+                "shelter-flue" => 2,
+                "station-lamp" or "supply-sled" => 3,
+                "windsock" or "medicine-landing" => 4,
+                _ => 0
+            };
             if (variant == 0 || resident.Movement != PlatformerRestorationMotion.Action.Walk) return;
             var chapter = FallingStarStory.Find(site.WorldId);
             var job = LocalAdventure.Jobs(chapter.Index).Single(j=>j.Key == site.name);
@@ -351,18 +357,15 @@ namespace Aevareth.Tests.PlayMode
             var giver = ActorAt(course,job.GiverNode);
             Assert.That(giver.Visual.GetComponentsInChildren<SpriteRenderer>(true).Any(s=>s.sprite==body),Is.True);
             Assert.That(site.transform.Find("Working resident").GetComponentInChildren<SpriteRenderer>(true).sprite,Is.EqualTo(body));
-            if (site.name != "supply-sled")
+            foreach (var actor in CourseActors(course))
             {
-                foreach (var actor in CourseActors(course))
+                if (actor.Visual == null || !actor.Visual.activeInHierarchy) continue;
+                foreach (var other in actor.Visual.GetComponentsInChildren<SpriteRenderer>())
                 {
-                    if (actor.Visual == null || !actor.Visual.activeInHierarchy) continue;
-                    foreach (var other in actor.Visual.GetComponentsInChildren<SpriteRenderer>())
-                    {
-                        if (!other.enabled || other.forceRenderingOff || other.sprite != body) continue;
-                        var screen = course.CourseCamera.WorldToViewportPoint(other.bounds.center);
-                        Assert.That(screen.z > 0f && screen.x >= 0f && screen.x <= 1f && screen.y >= 0f && screen.y <= 1f,
-                            Is.False,site.name+" shares its local worker artwork with nearby "+actor.LocationId);
-                    }
+                    if (!other.enabled || other.forceRenderingOff || other.sprite != body) continue;
+                    var screen = course.CourseCamera.WorldToViewportPoint(other.bounds.center);
+                    Assert.That(screen.z > 0f && screen.x >= 0f && screen.x <= 1f && screen.y >= 0f && screen.y <= 1f,
+                        Is.False,site.name+" shares its local worker artwork with nearby "+actor.LocationId);
                 }
             }
             var dialogue = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);

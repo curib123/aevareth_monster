@@ -107,56 +107,75 @@ namespace Aevareth.Editor
         }
 
         [MenuItem("Tools/Aevareth/Story/Bind Worksite Trades")]
-        public static void BindWorksiteTrades()
+        public static void BindWorksiteTrades() => BindWorksiteTrades("shelter-flue", "windsock", "supply-sled");
+
+        [MenuItem("Tools/Aevareth/Story/Distinguish Nearby Worksite Residents")]
+        public static void BindDistinctWorksiteResidents() => BindWorksiteTrades("station-lamp", "supply-sled", "medicine-landing");
+
+        private static void BindWorksiteTrades(params string[] jobKeys)
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Run this explicit tool in an isolated batch Editor.");
             var catalog = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(Root+"Resources/Aevareth/UI/StoryDialogueCatalog.asset");
-            foreach (var world in FallingStarStory.Worlds.Where(w=>w.Index == 2 || w.Index == 3 || w.Index == 5))
+            foreach (var world in FallingStarStory.Worlds)
             {
-                BindTradePortraits(catalog,world);
-                if (world.Index == 5) continue; // The fjord's own cook keeps the existing arctic body.
-                ApplyCourse(world,null,null,(course,chapter,damaged,restored) =>
+                var job = LocalAdventure.Jobs(world.Index).SingleOrDefault(task => jobKeys.Contains(task.Key));
+                if (job == null) continue;
+                BindTradePortrait(catalog, world, job);
+                ApplyCourse(world, null, null, (course, chapter, damaged, restored) =>
                 {
-                    var job = LocalAdventure.Jobs(chapter.Index).Single(j=>j.Key == "shelter-flue" || j.Key == "windsock");
                     var cast = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
-                    var body = Resident(chapter,job,cast);
-                    var giver = (GameObject)Actor(cast,job.GiverNode).FindPropertyRelative("Visual").objectReferenceValue;
-                    var site = course.transform.Find("Local restorations/"+job.Key);
-                    string title = job.Key == "shelter-flue" ? "Cook by the stove" : "Courier at the reopened post";
-                    AssignSprite(giver,body);
-                    AssignSprite(site.Find("Working resident").gameObject,body);
-                    AssignSprite(site.Find("Restored/"+title).gameObject,body);
+                    var body = Resident(chapter, job, cast);
+                    var giver = (GameObject)Actor(cast, job.GiverNode).FindPropertyRelative("Visual").objectReferenceValue;
+                    var site = course.transform.Find("Local restorations/" + job.Key);
+                    AssignSprite(giver, body);
+                    AssignSprite(site.Find("Working resident").gameObject, body);
+                    AssignSprite(site.Find("Restored/" + TradeRestoredBody(job.Key)).gameObject, body);
                 });
             }
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
-            Debug.Log("WORKSITE_TRADES_BOUND two region-specific bodies and three portrait sets");
+            Debug.Log("WORKSITE_TRADES_BOUND " + string.Join(", ", jobKeys));
         }
 
         private static int SupportVariant(StoryWorld world,LocalAdventure.Task task) => task.Key switch
         {
             "shelter-flue" => 2, // The regional baker carries loaves.
             "windsock" => 4,     // The courier's winged jacket differs from the nearby surveyor's scroll.
+            "station-lamp" or "supply-sled" => 3, // Keep the first body variant for the nearby camp resident.
+            "medicine-landing" => 4, // Fern uses the second body variant at the clinic.
             _ => Array.IndexOf(LocalAdventure.Jobs(world.Index),task) % 4 + 1
+        };
+
+        private static string TradeRestoredBody(string jobKey) => jobKey switch
+        {
+            "shelter-flue" => "Cook by the stove",
+            "windsock" => "Courier at the reopened post",
+            "station-lamp" => "Waiting passenger",
+            "supply-sled" => "Shelter cook receiving the sled",
+            "medicine-landing" => "Ferrier receiving medicine",
+            _ => null
         };
 
         private static void BindTradePortraits(StoryDialogueCatalog catalog,StoryWorld world)
         {
             foreach (var job in LocalAdventure.Jobs(world.Index))
-            {
-                if (job.Key != "shelter-flue" && job.Key != "windsock" && job.Key != "supply-sled") continue;
-                string id = "activity/"+job.Id(world.Id);
-                var face = SpriteAt(Root+"Art/Worlds/Platformer/"+world.Name+"/"+world.Id+"-cast.png",
-                    "SupportPortrait"+SupportVariant(world,job));
-                if (job.Key != "supply-sled") catalog.Characters.Single(c=>c.Name == job.Speaker).Portrait = face;
-                foreach (var conversation in catalog.Conversations)
-                    if (conversation.Key.StartsWith(id+"/",StringComparison.Ordinal) ||
-                        conversation.Key.StartsWith(id+"-offer/",StringComparison.Ordinal))
-                        foreach (var line in conversation.Lines)
-                            if (line.Speaker == job.Speaker) line.Portrait = face;
-            }
+                if (TradeRestoredBody(job.Key) != null) BindTradePortrait(catalog, world, job);
+        }
+
+        private static void BindTradePortrait(StoryDialogueCatalog catalog, StoryWorld world, LocalAdventure.Task job)
+        {
+            string id = "activity/" + job.Id(world.Id);
+            var face = SpriteAt(Root + "Art/Worlds/Platformer/" + world.Name + "/" + world.Id + "-cast.png",
+                "SupportPortrait" + SupportVariant(world, job));
+            // The shared Shelter Cook character keeps the Emberfall portrait as its default.
+            if (job.Key != "supply-sled") catalog.Characters.Single(character => character.Name == job.Speaker).Portrait = face;
+            foreach (var conversation in catalog.Conversations)
+                if (conversation.Key.StartsWith(id + "/", StringComparison.Ordinal) ||
+                    conversation.Key.StartsWith(id + "-offer/", StringComparison.Ordinal))
+                    foreach (var line in conversation.Lines)
+                        if (line.Speaker == job.Speaker) line.Portrait = face;
         }
 
         [MenuItem("Tools/Aevareth/Story/Apply Verdant Spring Butterfly")]

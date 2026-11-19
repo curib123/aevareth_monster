@@ -8144,26 +8144,26 @@ MonoBehaviour:
   - Key: activity/frostveil-expanse-local-supply-sled-offer/prompt
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+      Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Our flour and blankets are on a sled behind the drift. Could you pull
         it out?
   - Key: activity/frostveil-expanse-local-supply-sled-offer/response/accept
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+      Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Thank you! Recover the supply sled.
   - Key: activity/frostveil-expanse-local-supply-sled/prompt
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+      Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: Recover the supply sled?
   - Key: activity/frostveil-expanse-local-supply-sled/response/restore
     Lines:
     - Speaker: Shelter Cook
-      Portrait: {fileID: -68863050, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
+      Portrait: {fileID: -2008399, guid: 0344bcd13e1229342ae6e7237eca26a5, type: 3}
       Expression: 
       Text: The shelves are full again. Stay by the stove as long as you like.
   - Key: activity/frostveil-expanse-local-windbreak-offer/prompt
@@ -9971,26 +9971,26 @@ MonoBehaviour:
   - Key: activity/stormforge-reach-local-station-lamp-offer/prompt
     Lines:
     - Speaker: Station Attendant
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
       Expression: 
       Text: The waiting platform stays dark even when the rails hum. Can you seat
         its loose lamp?
   - Key: activity/stormforge-reach-local-station-lamp-offer/response/accept
     Lines:
     - Speaker: Station Attendant
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
       Expression: 
       Text: Thank you! Mend the platform lamp.
   - Key: activity/stormforge-reach-local-station-lamp/prompt
     Lines:
     - Speaker: Station Attendant
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
       Expression: 
       Text: Mend the platform lamp?
   - Key: activity/stormforge-reach-local-station-lamp/response/restore
     Lines:
     - Speaker: Station Attendant
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
       Expression: 
       Text: People can see the platform edge. Here come the first passengers.
   - Key: activity/stormforge-reach-main-1/prompt
@@ -16167,26 +16167,26 @@ MonoBehaviour:
   - Key: activity/venomfen-marsh-local-medicine-landing-offer/prompt
     Lines:
     - Speaker: Reed Ferrier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Two frightened marsh creatures guard our dock. Calm or befriend both,
         then raise the landing signal.
   - Key: activity/venomfen-marsh-local-medicine-landing-offer/response/accept
     Lines:
     - Speaker: Reed Ferrier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Thank you! Clear the medicine landing.
   - Key: activity/venomfen-marsh-local-medicine-landing/prompt
     Lines:
     - Speaker: Reed Ferrier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: Clear the medicine landing?
   - Key: activity/venomfen-marsh-local-medicine-landing/response/restore
     Lines:
     - Speaker: Reed Ferrier
-      Portrait: {fileID: 0}
+      Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
       Expression: 
       Text: The signal is up. Our medicine boat has a safe place to land.
   - Key: activity/venomfen-marsh-local-nesting-mat-offer/prompt
@@ -21644,7 +21644,7 @@ MonoBehaviour:
     Portrait: {fileID: -1852813248, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Expressions: []
   - Name: Reed Ferrier
-    Portrait: {fileID: 1044551173, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
+    Portrait: {fileID: 1313073889, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
     Expressions: []
   - Name: Reed Weaver
     Portrait: {fileID: 386469093, guid: 5a4b01b45fa17bf40a993519a4eb111d, type: 3}
@@ -21713,7 +21713,7 @@ MonoBehaviour:
     Portrait: {fileID: 0}
     Expressions: []
   - Name: Station Attendant
-    Portrait: {fileID: 1021794376, guid: 441d33df79823354e98019735a4d07e3, type: 3}
+    Portrait: {fileID: 1378360911, guid: 441d33df79823354e98019735a4d07e3, type: 3}
     Expressions: []
   - Name: Stormgate Sentinel
     Portrait: {fileID: 0}

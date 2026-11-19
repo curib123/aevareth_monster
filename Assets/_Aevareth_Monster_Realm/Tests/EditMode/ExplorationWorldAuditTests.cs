@@ -64,5 +64,53 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(found, Is.True);
             }
         }
+
+        [TestCase("stormforge-reach", "station-lamp", "Waiting passenger", "trail-path-brook-wild-meadow-1", 3)]
+        [TestCase("frostveil-expanse", "supply-sled", "Shelter cook receiving the sled", "trail-path-brook-wild-meadow-1", 3)]
+        [TestCase("venomfen-marsh", "medicine-landing", "Ferrier receiving medicine", "adv-research-station-resolution", 4)]
+        public void WorksiteResidentIsDistinctFromNeighborAndMatchesItsDialogue(string worldId,
+            string jobKey, string restoredName, string neighborNode, int variant)
+        {
+            using (var course = ExplorationWorldAudit.OpenCourse.Open(worldId))
+            {
+                var chapter = FallingStarStory.Find(worldId);
+                var job = LocalAdventure.Jobs(chapter.Index).Single(task => task.Key == jobKey);
+                var actors = new SerializedObject(course.Root.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+                Sprite ActorBody(string location)
+                {
+                    var actor = Enumerable.Range(0, actors.arraySize).Select(index => actors.GetArrayElementAtIndex(index))
+                        .Single(entry => entry.FindPropertyRelative("LocationId").stringValue == location);
+                    var visual = (GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue;
+                    return visual.GetComponentInChildren<SpriteRenderer>(true).sprite;
+                }
+
+                var body = ActorBody(job.GiverNode);
+                var neighbor = ActorBody(neighborNode);
+                Assert.That(body.name, Is.EqualTo("SupportChibi" + variant));
+                Assert.That(neighbor, Is.Not.Null);
+                Assert.That(body, Is.Not.EqualTo(neighbor));
+                var site = course.Root.transform.Find("Local restorations/" + jobKey);
+                Assert.That(site.Find("Working resident").GetComponentInChildren<SpriteRenderer>(true).sprite, Is.EqualTo(body));
+                Assert.That(site.Find("Restored/" + restoredName).GetComponentInChildren<SpriteRenderer>(true).sprite, Is.EqualTo(body));
+
+                var catalog = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);
+                var key = "activity/" + job.Id(worldId);
+                foreach (var suffix in new[] { "-offer/prompt", "-offer/response/accept", "/prompt", "/response/restore" })
+                {
+                    var line = catalog.Resolve(key + suffix, null, null, null).Single();
+                    Assert.That(line.Speaker, Is.EqualTo(job.Speaker));
+                    var portrait = catalog.PortraitFor(line);
+                    Assert.That(portrait.name, Is.EqualTo("SupportPortrait" + variant));
+                    Assert.That(portrait.texture, Is.SameAs(body.texture));
+                }
+                if (jobKey == "supply-sled")
+                {
+                    var emberfallCook = catalog.Characters.Single(character => character.Name == job.Speaker);
+                    var emberfallLine = catalog.Resolve("activity/emberfall-peaks-local-shelter-flue-offer/prompt", null, null, null).Single();
+                    Assert.That(emberfallCook.Portrait, Is.EqualTo(catalog.PortraitFor(emberfallLine)));
+                    Assert.That(emberfallCook.Portrait.texture, Is.Not.SameAs(body.texture));
+                }
+            }
+        }
     }
 }
