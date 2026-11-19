@@ -35,7 +35,8 @@ namespace Aevareth.Tests.EditMode
             foreach (string required in new[]
             {
                 "Welcome home, Wayfarer! This is your sanctuary, where you can care for your companions and prepare for the adventures ahead.",
-                "After a tough battle, your monsters may need rest. Let them sleep here to recover their health and prepare their skills for the next adventure.",
+                "After a tough battle, tap Sleep to help an injured companion recover HP. A fainted companion falls asleep automatically.",
+                "Sleeping recovers HP. Your companion wakes automatically at full HP and can join your next battle.",
                 "Every monster has a story! Open your Codex to discover their abilities, evolution stages, and the companions you've encountered.",
                 "Your Inventory holds the items you've collected. You can find Prism Orbs, useful supplies, and adventure rewards here.",
                 "Need supplies for your journey? Visit the Shop to find helpful items and special monsters waiting to join your adventure.",

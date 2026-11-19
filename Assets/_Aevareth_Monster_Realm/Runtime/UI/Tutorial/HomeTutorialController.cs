@@ -250,6 +250,8 @@ namespace Aevareth.UI
                 bool here = beat.Context == TutorialContext.Any || context == beat.Context;
                 RectTransform rect = null; Button button = null;
                 if (here) TutorialTargetRegistry.TryResolve(beat.TargetIds, out rect, out button);
+                if (here && (beat.Expect == TutorialExpectation.MonsterAwake && !_home.IsActiveMonsterSleeping ||
+                    IsRecoveryActionUnavailable(beat))) break;
                 if (rect != null)
                 {
                     unavailable = offContext = 0f;
@@ -303,6 +305,16 @@ namespace Aevareth.UI
             }
             _awaitingNavigation = false;
             HideArrow();
+        }
+
+        private bool IsRecoveryActionUnavailable(TutorialBeat beat)
+        {
+            if (beat.Expect != TutorialExpectation.MonsterSleepChanged && beat.Expect != TutorialExpectation.MonsterAwake)
+                return false;
+            var monster = _home.ActiveMonster;
+            var world = AppRoot.Instance?.World;
+            return monster != null && world != null && (world.IsMonsterRecoveringFromFaint(monster) ||
+                world.Progress.GetMonsterHp(monster) >= world.Progress.GetMonsterStats(monster).MaxHp);
         }
 
         private bool Met(TutorialBeat beat, bool startedSleeping)

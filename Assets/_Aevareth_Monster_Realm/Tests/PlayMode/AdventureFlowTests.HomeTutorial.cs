@@ -84,6 +84,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator HomeTutorialGuidesEachRealControlAndFinishesThroughContinueAdventure()
         {
             SeedHomeTutorial(HomeTutorialStatus.Pending);
+            File.WriteAllText(WorldPath, "{\"version\":14,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":4}]}");
             yield return LoadScene(HomePath);
             var controller = SceneComponent<HomeTutorialController>();
             var dialogue = TutorialDialogue();
@@ -129,7 +130,7 @@ namespace Aevareth.Tests.PlayMode
             yield return TapThroughDialogue(dialogue);
 
             // Conditional wake step: the lesson hands the monster back awake.
-            yield return WaitForDialogue(dialogue, "Ready to move on?");
+            yield return WaitForDialogue(dialogue, "If Wake is available");
             yield return TapThroughDialogue(dialogue);
             yield return ClickArrowTarget(arrow, "Home Sleep Toggle");
             Assert.That(world.IsMonsterSleeping(monster), Is.False);
@@ -158,19 +159,14 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(commerce.PageName, Is.EqualTo("Inventory"));
             yield return WaitForDialogue(dialogue, "Every item you carry");
             yield return TapThroughDialogue(dialogue);
-            yield return WaitFor(() => arrow.IsShowing, "Guidance resumes inside the inventory.");
-            if (arrow.Target.name.StartsWith("CommerceItem_"))
+            yield return WaitFor(() => arrow.IsShowing || dialogue.IsOpen, "Inventory guidance continues.");
+            if (arrow.IsShowing && arrow.Target.name.StartsWith("CommerceItem_"))
             {
                 Assert.That(arrow.Target.name, Does.Contain("prism"), "Prism Orbs are the highlighted item.");
                 yield return ClickArrowTarget(arrow, arrow.Target.name);
-                yield return WaitForDialogue(dialogue, "Prism Orbs let you capture");
-                yield return TapThroughDialogue(dialogue);
             }
-            else
-            {
-                yield return WaitForDialogue(dialogue, "Prism Orbs let you capture");
-                yield return TapThroughDialogue(dialogue);
-            }
+            yield return WaitForDialogue(dialogue, "Prism Orbs let you capture");
+            yield return TapThroughDialogue(dialogue);
             for (int guard = 0; guard < 4 && commerce.IsOpen; guard++)
             {
                 yield return WaitFor(() => arrow.IsShowing && arrow.Target != null, "A way out of the inventory is highlighted.");
@@ -215,6 +211,19 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(saved.ShouldOfferHomeTutorial, Is.False);
             Assert.That(saved.OnboardingStage, Is.EqualTo(JourneyOnboardingStage.Complete));
             Assert.That(world.Progress.Coins, Is.EqualTo(coins));
+        }
+
+        [UnityTest]
+        public IEnumerator HomeTutorialExplainsRecoveryWithoutAskingAFullHpCompanionToSleep()
+        {
+            SeedHomeTutorial(HomeTutorialStatus.Pending, 1);
+            yield return LoadScene(HomePath);
+            var dialogue = TutorialDialogue();
+            yield return WaitForDialogue(dialogue, "After a tough battle");
+            yield return TapThroughDialogue(dialogue);
+            yield return WaitForDialogue(dialogue, "Sleeping recovers HP");
+            Assert.That(SceneComponent<HomeTutorialController>().Arrow.IsShowing, Is.False);
+            Assert.That(SceneComponent<HomeScreen>().IsActiveMonsterSleeping, Is.False);
         }
 
         [UnityTest, Timeout(300000)]

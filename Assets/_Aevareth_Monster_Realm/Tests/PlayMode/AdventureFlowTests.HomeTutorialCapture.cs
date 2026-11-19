@@ -68,6 +68,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 yield return DestroyAppRoots();   // the persistent AppRoot would otherwise keep the previous in-memory profile
                 SeedHomeTutorial(HomeTutorialStatus.Pending, shot.step);
+                File.WriteAllText(WorldPath, "{\"version\":14,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":4}]}");
                 yield return LoadScene(HomePath);
                 var dialogue = TutorialDialogue();
                 yield return WaitForDialogue(dialogue, shot.dialogue);

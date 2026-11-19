@@ -13,14 +13,15 @@ Dialogue -> tap to continue -> arrow appears -> player taps the real button -> r
 | Step | Teaches | Arrow target(s) | Completes when |
 | --- | --- | --- | --- |
 | `welcome` | The Home screen | none | dialogue acknowledged |
-| `rest` | Sleep recovers HP/skill uses; sleeping monsters cannot battle | Home Sleep Toggle | sleep state actually changed |
-| `wake` (conditional) | Hands the monster back awake | Home Sleep Toggle | companion is awake |
+| `rest` | Voluntary sleep, automatic sleep on fainting, and automatic wake at full HP | Home Sleep Toggle when available | sleep starts or the action is unavailable |
+| `wake` (conditional) | Wake a voluntary sleeper early | Home Sleep Toggle when available | companion is awake or needs full recovery |
 | `codex` | All Monsters, Captured/Equipped, overview, stats/skills, evolution forms | Codex dock button, an on-screen Codex entry, detail Back, Codex dock Home | Codex opened, detail opened, back to Home |
 | `inventory` | Item list, Prism Orbs and capture | Home bag (top of the Home quick-action stack, above Rewards), the Prism row, close/dock Home | inventory opened, back to Home |
 | `shop` | Items, coins, rare shop monsters, nothing bought until confirmed | header shop, a shop monster row, close/dock Home | shop opened, back to Home |
 | `continue` | Verdant Reach adventure | Continue Adventure | real transition to the World Map starts |
 
-The `wake` step is skipped when the companion is already awake. Optional highlights (a Codex entry, the Prism
+The `wake` step is skipped when the companion is already awake. Sleep and Wake highlights are skipped when
+full HP or fainting makes the action unavailable. Optional highlights (a Codex entry, the Prism
 row, a shop monster) are skipped when nothing suitable is on screen. A required target that stays unavailable
 for `FallbackSeconds` produces an authored fallback line and the lesson moves on, so the player is never stuck.
 No lesson buys, grants, spends, captures, damages or heals anything. Sleep and Wake are the player's own taps.

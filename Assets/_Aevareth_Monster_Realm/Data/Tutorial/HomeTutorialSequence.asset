@@ -42,8 +42,8 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - After a tough battle, your monsters may need rest. Let them sleep here to
-        recover their health and prepare their skills for the next adventure.
+      - After a tough battle, tap Sleep to help an injured companion recover HP.
+        A fainted companion falls asleep automatically.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -57,16 +57,14 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 1
       Optional: 0
-      FallbackLine: '{starter} cannot rest right now. Rest is available here whenever
-        they are at home.'
+      FallbackLine: You can use Sleep at Home when your companion is injured.
     - Kind: 0
       Context: 1
       Lines:
-      - Sleeping recovers health and skill uses at the usual pace, and the usual
-        recovery rules decide when a monster wakes. A sleeping monster cannot join
-        a battle.
-      - Check their health and condition on the nameplate at any time. Sleep is always
-        your choice, even when {starter} is already at full strength.
+      - Sleeping recovers HP. Your companion wakes automatically at full HP and can
+        join your next battle.
+      - Check their health and condition on the nameplate. A fainted companion needs
+        full HP before it can wake.
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -78,7 +76,7 @@ MonoBehaviour:
     - Kind: 0
       Context: 1
       Lines:
-      - Ready to move on? Tap Wake to bring {starter} back.
+      - 'If Wake is available, tap it to end {starter}''s rest early.'
       TargetIds: []
       ExpectContext: 0
       Expect: 0
@@ -92,8 +90,7 @@ MonoBehaviour:
       ExpectContext: 0
       Expect: 2
       Optional: 0
-      FallbackLine: '{starter} will wake on their own when the usual recovery rules
-        say so.'
+      FallbackLine: '{starter} will wake automatically at full HP.'
   - Id: codex
     Applies: 0
     Beats:

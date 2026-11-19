@@ -206,18 +206,18 @@ namespace Aevareth.Editor
             new TutorialStepDefinition { Id = "rest", Beats = new[]
             {
                 Say(TutorialContext.Home,
-                    "After a tough battle, your monsters may need rest. Let them sleep here to recover their health and prepare their skills for the next adventure."),
+                    "After a tough battle, tap Sleep to help an injured companion recover HP. A fainted companion falls asleep automatically."),
                 Point(TutorialContext.Home, new[] { "home.sleep" }, expect: TutorialExpectation.MonsterSleepChanged,
-                    fallback: "{starter} cannot rest right now. Rest is available here whenever they are at home."),
+                    fallback: "You can use Sleep at Home when your companion is injured."),
                 Say(TutorialContext.Home,
-                    "Sleeping recovers health and skill uses at the usual pace, and the usual recovery rules decide when a monster wakes. A sleeping monster cannot join a battle.",
-                    "Check their health and condition on the nameplate at any time. Sleep is always your choice, even when {starter} is already at full strength.")
+                    "Sleeping recovers HP. Your companion wakes automatically at full HP and can join your next battle.",
+                    "Check their health and condition on the nameplate. A fainted companion needs full HP before it can wake.")
             } },
             new TutorialStepDefinition { Id = "wake", Applies = TutorialStepCondition.OnlyWhileMonsterSleeping, Beats = new[]
             {
-                Say(TutorialContext.Home, "Ready to move on? Tap Wake to bring {starter} back."),
+                Say(TutorialContext.Home, "If Wake is available, tap it to end {starter}'s rest early."),
                 Point(TutorialContext.Home, new[] { "home.sleep" }, expect: TutorialExpectation.MonsterAwake,
-                    fallback: "{starter} will wake on their own when the usual recovery rules say so.")
+                    fallback: "{starter} will wake automatically at full HP.")
             } },
             new TutorialStepDefinition { Id = "codex", Beats = new[]
             {
