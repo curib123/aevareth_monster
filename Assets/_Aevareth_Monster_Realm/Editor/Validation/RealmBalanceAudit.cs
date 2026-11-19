@@ -291,7 +291,14 @@ namespace Aevareth.Editor
             {
                 double full=PrismRules.Chance(prism,target,100,100,rarity,resistance,legendary),half=PrismRules.Chance(prism,target,50,100,rarity,resistance,legendary),low=PrismRules.Chance(prism,target,1,100,rarity,resistance,legendary);
                 double matching=PrismRules.Chance(target,target,1,100,rarity,resistance,legendary);
-                if(full<=0||low>=1||full>half||half>low||matching<low)throw new InvalidOperationException("Capture monotonic/bounded invariant failed.");
+                if(legendary)
+                {
+                    if(full!=0||half!=0||matching<=0||matching>=1||low!=(prism==target?matching:0))
+                        throw new InvalidOperationException("Legendary Prism eligibility invariant failed.");
+                    if(prism!=target)continue;
+                }
+                else if(full<=0||low>=1||full>half||half>low||matching<low)
+                    throw new InvalidOperationException("Capture monotonic/bounded invariant failed.");
                 rows.Add(new CaptureRow{Prism=Elements.DisplayName(prism),Target=Elements.DisplayName(target),Rarity=rarity,Resistance=resistance,Legendary=legendary,FullHp=full,HalfHp=half,OneHp=low,WeakenedExpectedAttempts=1/low,WeakenedAttemptsFor90Percent=Math.Ceiling(Math.Log(.1)/Math.Log(1-low))});
             }
             return rows.ToArray();

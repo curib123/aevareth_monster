@@ -28,8 +28,13 @@ namespace Aevareth.Tests.EditMode
         }
         private static MonsterDefinition Monster(string id,int hp,int offence){var m=Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset"));m.Id=id;m.DisplayName=id;m.MaxHp=hp;m.Attack=offence;m.Defence=6;m.CritPercent=0;return m;}
         private WorldSession Load(string extra="")
-        {File.WriteAllText(_path,"{\"version\":13,\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"inventory\":[{\"itemId\":\"prism-land\",\"count\":1}]"+extra+"}");return new WorldSession(_path);}
+        {File.WriteAllText(_path,"{\"version\":13,\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"inventory\":[{\"itemId\":\"prism-land\",\"count\":1},{\"itemId\":\"prism-fire\",\"count\":1}]"+extra+"}");return new WorldSession(_path);}
         private BattleState Battle(WorldSession world,int seed=1){world.SelectMap(_map);Assert.That(world.VisitNode(_map,"wild",1),Is.EqualTo(NodeVisitResult.Battle));return world.CreateBattle("hero",Monsters,seed);}
+        private static void SetEnemyHp(BattleState battle, int hp)
+        {
+            var enemy=typeof(BattleState).GetField("_enemy",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(battle);
+            enemy.GetType().GetField("Hp",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(enemy,hp);
+        }
         [Test] public void DefaultBattleExperienceScalePreservesThresholdsAndHalfPeerReward()
         {Assert.That(MonsterGrowth.ExperienceForLevel(40),Is.EqualTo(16380));Assert.That(MonsterGrowth.RewardExperience(40,false,false,40),Is.EqualTo(410));Assert.That(MonsterGrowth.RewardExperience(40,true,false,40),Is.EqualTo(615));Assert.That(MonsterGrowth.RewardExperience(40,true,true,40),Is.EqualTo(1025));}
 
@@ -183,27 +188,66 @@ namespace Aevareth.Tests.EditMode
             Assert.That(node.TryGetTrainerTeam(out team,out _),Is.True);Assert.That(team[0].Level,Is.EqualTo(9));
         }
 
-        [Test] public void LegendaryEncounterStartsAtLevelOneAndRejectsPrismsAboveOneHpWithoutSpending()
+        [TestCase(1,1)] [TestCase(100,1)] [TestCase(101,2)] [TestCase(200,2)] [TestCase(201,3)] [TestCase(int.MaxValue,21474837)]
+        public void LegendaryCaptureHpLimitRoundsUpWithoutOverflow(int maximum, int threshold)
         {
-            _enemy.Type=MonsterType.Legendary;_map.Nodes[0].Level=80;
+            Assert.That(PrismRules.LegendaryHpThreshold(maximum),Is.EqualTo(threshold));
+        }
+
+        [TestCase(0,MapElement.Grass,false)] [TestCase(1,MapElement.Grass,true)] [TestCase(3,MapElement.Grass,true)]
+        [TestCase(4,MapElement.Grass,false)] [TestCase(1,MapElement.Fire,false)] [TestCase(3,MapElement.Fire,false)]
+        public void LegendaryPrismChanceRequiresLivingHpInRangeAndMatchingElement(int hp, MapElement prism, bool eligible)
+        {
+            var chance=PrismRules.Chance(prism,MapElement.Grass,hp,201,2,2f,true);
+            Assert.That(chance>0,Is.EqualTo(eligible));
+        }
+
+        [Test] public void LegendaryEncounterStartsAtLevelOneAndRejectsPrismsAboveLimitWithoutSpending()
+        {
+            _enemy.Type=MonsterType.Legendary;_enemy.MaxHp=201;_map.Nodes[0].Level=80;
             var world=Load();var battle=Battle(world);
             Assert.That(world.Encounter.Level,Is.EqualTo(1));Assert.That(battle.EnemyLevel,Is.EqualTo(1));
-            Assert.That(battle.EnemyHp,Is.GreaterThan(1));
+            Assert.That(battle.LegendaryCaptureHpThreshold,Is.EqualTo(3));
+            Assert.That(battle.EnemyHp,Is.GreaterThan(battle.LegendaryCaptureHpThreshold));
             var prism=CommerceCatalog.Load().PrismFor(MapElement.Grass);
             int turn=battle.TurnNumber;string before=File.ReadAllText(_path);
-            Assert.That(world.BattleItemUseError(battle,prism),Does.Contain("exactly 1 HP"));
+            Assert.That(world.BattleItemUseError(battle,prism),Does.Contain("3 HP or less"));
             Assert.That(battle.PrismChance(MapElement.Grass),Is.Zero);
             Assert.That(world.TryCapturePrism(battle,prism.Id,"legendary-too-healthy",turn),Is.False);
-            Assert.That(world.LastError,Does.Contain("exactly 1 HP"));
+            Assert.That(world.LastError,Does.Contain("3 HP or less"));
             Assert.That(battle.TurnNumber,Is.EqualTo(turn));Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(1));
             Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
-            var legacyCapture=new BattleState(_hero,_enemy,false,1);
-            Assert.That(legacyCapture.TryCapture(),Is.False);Assert.That(legacyCapture.LastMessage,Does.Contain("exactly 1 HP"));
-            Assert.That(legacyCapture.TurnNumber,Is.Zero);
             var reopened=new WorldSession(_path);
             Assert.That(reopened.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,reopened.LastError);
             var restored=reopened.CreateBattle("hero",Monsters,99);
-            Assert.That(restored.EnemyLevel,Is.EqualTo(1));Assert.That(restored.ItemUseError(prism),Does.Contain("exactly 1 HP"));
+            Assert.That(restored.EnemyLevel,Is.EqualTo(1));Assert.That(restored.ItemUseError(prism),Does.Contain("3 HP or less"));
+        }
+
+        [Test] public void LegendaryRejectsMismatchedPrismWithoutSpendingAtItsHpLimit()
+        {
+            _enemy.Type=MonsterType.Legendary;_enemy.MaxHp=201;
+            var world=Load();var battle=Battle(world);
+            SetEnemyHp(battle,battle.LegendaryCaptureHpThreshold);
+            var wrongPrism=CommerceCatalog.Load().PrismFor(MapElement.Fire);
+            string matchingPrism=Elements.DisplayName(MapElement.Grass)+" Prism";
+            int turn=battle.TurnNumber;string before=File.ReadAllText(_path);
+            Assert.That(world.BattleItemUseError(battle,wrongPrism),Does.Contain(matchingPrism));
+            Assert.That(battle.PrismChance(MapElement.Fire),Is.Zero);
+            Assert.That(world.TryCapturePrism(battle,wrongPrism.Id,"wrong-legendary-prism",turn),Is.False);
+            Assert.That(world.LastError,Does.Contain(matchingPrism));
+            Assert.That(battle.TurnNumber,Is.EqualTo(turn));Assert.That(world.Progress.GetItemCount(wrongPrism.Id),Is.EqualTo(1));
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+        }
+
+        [Test] public void LegacyCaptureWithoutAnItemCannotCaptureLegendaryWithinItsHpLimit()
+        {
+            _enemy.Type=MonsterType.Legendary;_enemy.MaxHp=1;
+            var legacyCapture=new BattleState(_hero,_enemy,false,1);
+            Assert.That(legacyCapture.EnemyHp,Is.EqualTo(1));
+            Assert.That(legacyCapture.CaptureChance,Is.Zero);
+            Assert.That(legacyCapture.TryCapture(),Is.False);
+            Assert.That(legacyCapture.LastMessage,Does.Contain(Elements.DisplayName(MapElement.Grass)+" Prism"));
+            Assert.That(legacyCapture.TurnNumber,Is.Zero);
         }
 
         [Test] public void LegendaryAtOneHpAllowsAnOrdinaryPrismAttempt()
@@ -244,15 +288,17 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.ResolveEncounter(false,false),Is.True,"A rejected forged capture does not prevent retreat.");
         }
 
-        [Test] public void ActualLegendaryPrismCaptureAtOneHpCommitsNormally()
+        [TestCase(1,1)] [TestCase(201,3)] public void ActualLegendaryPrismCaptureAtLimitCommitsNormally(int maximum, int hp)
         {
-            _enemy.Type=MonsterType.Legendary;_enemy.MaxHp=1;var prism=CommerceCatalog.Load().PrismFor(MapElement.Grass);
+            _enemy.Type=MonsterType.Legendary;_enemy.MaxHp=maximum;var prism=CommerceCatalog.Load().PrismFor(MapElement.Grass);
             for(int seed=0;seed<100;seed++)
             {
                 var world=Load();var battle=Battle(world,seed);
+                Assert.That(battle.LegendaryCaptureHpThreshold,Is.EqualTo(hp));
+                SetEnemyHp(battle,hp);
                 Assert.That(world.TryCapturePrism(battle,prism.Id,"actual-capture-"+seed,battle.TurnNumber),Is.True,world.LastError);
                 if(!battle.Captured)continue;
-                Assert.That(battle.Victory,Is.True);Assert.That(battle.EnemyHp,Is.EqualTo(1));
+                Assert.That(battle.Victory,Is.True);Assert.That(battle.EnemyHp,Is.EqualTo(hp));
                 var reopened=new WorldSession(_path);
                 Assert.That(reopened.Progress.CapturedMonsterIds,Does.Contain(_enemy.Id));
                 Assert.That(reopened.Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(1));

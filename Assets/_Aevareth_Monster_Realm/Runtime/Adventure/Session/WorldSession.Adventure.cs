@@ -282,7 +282,7 @@ namespace Aevareth.Adventure
             else if(node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)
             {if(!node.TryGetTrainerTeam(out var trainerTeam,out string trainerError))return CommerceFail(trainerError);enemy=trainerTeam[0].Monster;enemyLevel=trainerTeam[0].Level;}
             if(enemy==null||(node.Trigger!=NodeTrigger.Wild&&node.Trigger!=NodeTrigger.Trainer&&node.Trigger!=NodeTrigger.Boss))return CommerceFail("This challenge needs a configured encounter.");
-            var updated=Progress.Copy();updated.CurrentMapId=map.Id;updated.SetCurrentNode(map.Id,node.Id);
+            var updated=Progress.Copy();updated.SetCurrentMap(map.Id);updated.SetCurrentNode(map.Id,node.Id);
             if(!CommitCommerce(updated))return false;
             _adventureCatalog=catalog;_adventureMaps[map.Id]=map;Encounter=new EncounterContext(map,node,enemy,enemyLevel);Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
         }

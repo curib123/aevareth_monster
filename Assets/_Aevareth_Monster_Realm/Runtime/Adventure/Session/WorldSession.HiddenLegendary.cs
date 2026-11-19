@@ -16,18 +16,34 @@ namespace Aevareth.Adventure
         public static string LegendaryDefeatedFlag(string monsterId) => "legendary-defeated:" + monsterId;
         public static string LegendaryCapturedFlag(string monsterId) => "legendary-captured:" + monsterId;
 
-        /// <summary>Permanent encounter availability; normal world and exploration gates remain separate.</summary>
+        /// <summary>Encounter availability for this visit, including permanent capture claims.</summary>
         public bool IsHiddenLegendaryAvailable(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
             var monster = HiddenLegendary(node);
-            if (monster == null) return false;
-            // Released companions retain their experience entry, even when first acquired at level one.
-            // Older completed hidden nodes also retain the already-earned defeat/capture outcome.
-            return !Progress.HasStoryFlag(LegendaryDefeatedFlag(monster.Id)) &&
-                !Progress.HasStoryFlag(LegendaryCapturedFlag(monster.Id)) &&
-                !Progress.HasCompleted(map.Id, node.Id) && !WasCaptured(monster.Id) &&
-                !Progress.MonsterExperience.ContainsKey(monster.Id);
+            return monster != null && !Progress.IsLegendaryDepleted(map.Id, node.Id) && !HasClaimedHiddenLegendary(monster);
+        }
+
+        // Released companions retain their experience entry, even when first acquired at level one.
+        private bool HasClaimedHiddenLegendary(MonsterDefinition monster) => monster != null &&
+            (Progress.HasStoryFlag(LegendaryCapturedFlag(monster.Id)) || WasCaptured(monster.Id) ||
+                Progress.MonsterExperience.ContainsKey(monster.Id));
+
+        /// <summary>Ends a course visit while preserving the saved location for re-entry.</summary>
+        public bool TryLeaveWorld(MapDefinition map)
+        {
+            ValidateMap(map);
+            if (Progress.CurrentMapId != map.Id) return true;
+            if (IsTravelling || Encounter != null || HasPendingBattle)
+            {
+                LastError = "Finish or cancel the current journey before leaving the world.";
+                return false;
+            }
+            var updated = Progress.Copy();
+            if (!updated.ClearLegendaryDepletion(map.Id)) return true;
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
         }
 
         private bool RecordHiddenLegendaryDiscovery(MonsterDefinition monster)
