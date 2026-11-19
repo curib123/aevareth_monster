@@ -30,5 +30,21 @@ namespace Aevareth.Tests.EditMode
             }
             finally{Object.DestroyImmediate(player);Object.DestroyImmediate(enemy);}
         }
+
+        [Test]
+        public void GuardianTrialUsesTheSavedEncounterBudget()
+        {
+            const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
+            var player = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(data + "Monsters/leafkit.asset");
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(data + "Maps/umbral-hollow.asset");
+            var node = map.Nodes.Single(candidate => candidate.Id == "guardian");
+            var enemy = node.TrainerMonster;
+            var defaultStats = GameBalance.Current.EnemyStats(enemy, node.Level, node.Strategy, node.DifficultyTier);
+            var expected = GameBalance.Current.EnemyStats(map, node, enemy, node.Level);
+            var moves = RealmLoadoutPolicyAudit.SelectEquipment(player, enemy, node.Level, "balanced", 7, "authored-progression");
+            var trial = RealmBalanceAudit.SimulateGuardian(map, node, player, node.Level, "balanced", 7, moves);
+            Assert.That(trial.EnemyMaxHp, Is.EqualTo(expected.MaxHp).And.LessThan(defaultStats.MaxHp));
+            Assert.That(trial.EnemyOffence, Is.EqualTo(expected.Offence).And.LessThan(defaultStats.Offence));
+        }
     }
 }

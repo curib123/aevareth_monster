@@ -42,9 +42,7 @@ namespace Aevareth.Editor
         }
         public static void Run()
         {
-            string output=Environment.GetEnvironmentVariable("AEVARETH_REALM_OUTPUT");if(string.IsNullOrWhiteSpace(output))output="C:/Users/studi/aevareth-sigil-validation/Logs/RealmExpansion";
-            output=Path.GetFullPath(output);RealmBalanceAudit.ValidateTarget(Path.GetFullPath(Path.Combine(Application.dataPath,"..")),PlayerSettings.companyName,PlayerSettings.productName,output);
-            if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Run the audit in the idle validation Editor.");
+            string output=RealmBalanceAudit.ReadOnlyOutputPath();
             string source=Path.Combine(output,"realm-balance-audit.json");if(!File.Exists(source))throw new InvalidOperationException("Run the current canonical balance audit first.");
             var campaign=JsonUtility.FromJson<RealmBalanceAudit.Report>(File.ReadAllText(source));var rows=new List<Row>();int[] seeds={0,7,47,143,2026};
             foreach(string world in new[]{"zephyr-heights","umbral-hollow"})
@@ -60,7 +58,7 @@ namespace Aevareth.Editor
                         foreach(string build in new[]{"none","balanced","offence","defence"})foreach(int seed in seeds)foreach(string library in new[]{"authored-progression"})
                         {
                             var skills=SelectEquipment(player,boss.TrainerMonster,level,build,seed,library);
-                            var result=RealmBalanceAudit.SimulateWithEquipment(player,boss.TrainerMonster,level,boss.Level,build,boss.Strategy,boss.DifficultyTier,seed,120,true,skills);
+                            var result=RealmBalanceAudit.SimulateGuardian(map,boss,player,level,build,seed,skills);
                             result.Scenario="tactical-library:"+world+":"+library;
                             rows.Add(new Row{World=world,Library=library,LevelBand=band,AssumesExplicitTraining=false,Combat=result});
                         }

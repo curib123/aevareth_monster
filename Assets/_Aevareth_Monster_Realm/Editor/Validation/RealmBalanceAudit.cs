@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
+using Aevareth.Core;
 using UnityEditor;
 using UnityEngine;
 
@@ -74,11 +75,7 @@ namespace Aevareth.Editor
         [MenuItem("Aevareth/Validation/Realm Balance Audit")]
         public static void Run()
         {
-            string project=Path.GetFullPath(Path.Combine(Application.dataPath,".."));
-            string output=Environment.GetEnvironmentVariable("AEVARETH_REALM_OUTPUT");
-            if(string.IsNullOrWhiteSpace(output))output=Path.Combine(ValidationProject,"Logs/RealmExpansion");
-            output=Path.GetFullPath(output);ValidateTarget(project,PlayerSettings.companyName,PlayerSettings.productName,output);
-            if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Run the audit in the idle validation Editor.");
+            string output=ReadOnlyOutputPath();
             var maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
             if(maps.Any(m=>m==null))throw new InvalidOperationException("The ten canonical maps must be authored before the audit.");
             var species=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(AssetDatabase.GUIDToAssetPath)
@@ -93,7 +90,7 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The authored catalog does not match current content. Rebuild it before measuring balance.");
             }
             finally{UnityEngine.Object.DestroyImmediate(expected);}
-            if(maps.Sum(m=>m.Nodes.Count(IsMainTrial))!=60)throw new InvalidOperationException("All sixty mandatory trainer trials must be authored before measuring balance.");
+            ValidateFirstClearBattles(catalog,maps);
             var campaigns=new[]{CampaignAudit(catalog,maps,"expanded-solo",1,true),CampaignAudit(catalog,maps,"expanded-party3-round-robin",3,true),CampaignAuditWithCatchUp(catalog,maps,"expanded-party3-free-earned-rest",3,true,true),CampaignAudit(catalog,maps,"original-51-only",1,false)};
             var trials=new List<Trial>();
             foreach(var monster in species)
@@ -113,8 +110,7 @@ namespace Aevareth.Editor
                 int campaignLevel=campaigns[0].Worlds.Single(w=>w.World==map.Id).ActiveBeforeGuardian;
                 foreach(string build in Builds)foreach(int seed in Seeds)foreach(bool campaign in new[]{false,true})
                 {
-                    var row=SimulateCore(player,boss.TrainerMonster,campaign?campaignLevel:boss.Level,boss.Level,build,boss.Strategy,boss.DifficultyTier,seed,120,true,null,
-                        GameBalance.Current.EnemyStats(map, boss, boss.TrainerMonster, boss.Level));
+                    var row=SimulateGuardian(map,boss,player,campaign?campaignLevel:boss.Level,build,seed);
                     row.Scenario=(campaign?"starter-at-campaign-level:":"starter-at-boss-level:")+map.Id;trials.Add(row);
                 }
             }
@@ -131,7 +127,7 @@ namespace Aevareth.Editor
             var report=new Report{Unity=Application.unityVersion,Identity=PlayerSettings.companyName+"/"+PlayerSettings.productName,TimestampUtc=DateTime.UtcNow.ToString("O"),
                 Species=species.Length,Worlds=maps.Length,MaximumRounds=120,UniqueCapturePairs=100,ProbabilityObservations=captures.Length*3,Levels=Levels,Seeds=Seeds,Builds=Builds,
                 RulesResource=GameBalance.ResourcePath,BotPolicy="Native seeded generated learnset; enemy equips four actual moves; visible enemy intent power/status/passives inform survival estimates; four slots chosen for high damage, a sustainable direct move and shield/debuff; legal finite uses; finishing hit, survival shield/cleanse, drain and status estimates; neutral basic strike after useful moves deplete. Enemy uses actual deterministic authored strategy and bounded training. Full HP/uses reset only between independent trials; no items or cross-element manual training.",
-                CampaignOrder="Ordered canonical MainActivityIds with prerequisite activity/first-correct-choice closure and mandatory trial flags. Original meadow/canopy/ruins inserted before main3/4/5, then sentinel/guardian. Root Warden settles during the Water lantern return before Tideglass guardian. Party3 rotates active recipient at every XP-bearing event; its separate free-earned-rest scenario applies configured owned-companion floor at realm entry with catch-up XP recorded separately; no shared EXP or loot grants.",
+                CampaignOrder="The current campaign follows the saved MainActivityIds and their prerequisite activity/choice closure. The original 51-fight row is a historical comparison. The three-companion projection rotates active recipients and applies the configured entry and Guardian camp floors in its earned-rest variant. This projection assumes every scheduled battle is won and excludes shared EXP, capture and loot.",
                 Limitations="Seeded bot observations are reproducible comparisons, not optimal-play or statistical win-rate certification. Solo path is optimistic successful-first-attempt completion with free rest and no optional/postgame/repeat encounters. World travel feasibility is owned by content graph validation. Fixed-HP capture attempt estimates assume independent rolls and exclude changing HP, stock and enemy responses. Several level1builds coincide because their point budget is zero. No human hours, mobile performance, audio or subjective difficulty claim.",
                 Findings=findings.ToArray(),UsedPlayerSkillIds=trials.SelectMany(t=>t.Moves).Where(m=>m.Spent>0).Select(m=>m.Id).Distinct(StringComparer.Ordinal).OrderBy(id=>id,StringComparer.Ordinal).ToArray(),
                 UnusedPlayerSkillIds=BattleSkills.All.Select(s=>s.Id).Except(trials.SelectMany(t=>t.Moves).Where(m=>m.Spent>0).Select(m=>m.Id),StringComparer.Ordinal).OrderBy(id=>id,StringComparer.Ordinal).ToArray(),
@@ -140,14 +136,50 @@ namespace Aevareth.Editor
             File.WriteAllText(Path.Combine(output,"realm-balance-audit.json"),JsonUtility.ToJson(report,true));
             File.WriteAllText(Path.Combine(output,"realm-balance-trials.json"),JsonUtility.ToJson(new Trials{Rows=trials.ToArray()},true));
             File.WriteAllText(Path.Combine(output,"realm-balance-settings.json"),JsonUtility.ToJson(GameBalance.Current,true));
-            Debug.Log("Realm balance audit wrote "+trials.Count+" actual seeded battles, "+captures.Length*3+" capture probabilities and three campaign curves to "+output);
+            Debug.Log("Realm balance audit wrote "+trials.Count+" seeded battle simulations, "+captures.Length*3+" capture probabilities and "+campaigns.Length+" campaign curves to "+output);
+        }
+
+        internal static string ReadOnlyOutputPath()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            string output = Environment.GetEnvironmentVariable("AEVARETH_REALM_OUTPUT");
+            if (string.IsNullOrWhiteSpace(output))
+                output = Path.Combine(Application.dataPath, "..", "Logs", "RealmBalance");
+            string destination = Path.GetFullPath(output).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string assets = Path.GetFullPath(Application.dataPath);
+            if (string.Equals(destination, assets, StringComparison.OrdinalIgnoreCase) ||
+                destination.StartsWith(assets + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Balance audit output must be outside Assets.");
+            return destination;
+        }
+
+        public static void ValidateFirstClearBattles(RealmAdventureCatalog catalog, MapDefinition[] maps)
+        {
+            foreach (var map in maps)
+            {
+                var chapter = catalog.Chapters.Single(candidate => candidate.MapId == map.Id);
+                var battles = chapter.MainActivityIds.Select(catalog.FindActivity)
+                    .Where(activity => activity?.Kind == AdventureKind.Challenge)
+                    .Select(activity => map.Nodes.SingleOrDefault(node => node.Id == activity.NodeId)).ToArray();
+                if (battles.Length != 2 || battles[0] == null || battles[1] == null ||
+                    (battles[0].Trigger != NodeTrigger.Wild && battles[0].Trigger != NodeTrigger.Trainer) ||
+                    battles[1].Trigger != NodeTrigger.Boss || battles[1].Id != "guardian")
+                    throw new InvalidOperationException(map.Id + " must bind both canonical first-clear battles.");
+            }
         }
 
         public static MonsterStats StatsForAudit(MonsterDefinition monster,int level,string build)=>MonsterStats.For(monster,level,Allocation(monster,level,build));
         public static Trial Simulate(MonsterDefinition player,MonsterDefinition enemy,int playerLevel,int enemyLevel,string build,EnemyStrategy strategy,int tier,int seed,int maximumRounds,bool boss)
             =>SimulateCore(player,enemy,playerLevel,enemyLevel,build,strategy,tier,seed,maximumRounds,boss,null);
-        public static Trial SimulateWithEquipment(MonsterDefinition player,MonsterDefinition enemy,int playerLevel,int enemyLevel,string build,EnemyStrategy strategy,int tier,int seed,int maximumRounds,bool boss,IReadOnlyList<BattleSkill> equipment)
-            =>SimulateCore(player,enemy,playerLevel,enemyLevel,build,strategy,tier,seed,maximumRounds,boss,equipment);
+        public static Trial SimulateGuardian(MapDefinition map,MapNodeDefinition guardian,MonsterDefinition player,int playerLevel,
+            string build,int seed,IReadOnlyList<BattleSkill> equipment=null)
+        {
+            if(!guardian.TryGetTrainerTeam(out var team,out string error))throw new InvalidOperationException(error);
+            var opponent=team[0];
+            return SimulateCore(player,opponent.Monster,playerLevel,opponent.Level,build,guardian.Strategy,guardian.DifficultyTier,
+                seed,120,true,equipment,GameBalance.Current.EnemyStats(map,guardian,opponent.Monster,opponent.Level));
+        }
         private static Trial SimulateCore(MonsterDefinition player,MonsterDefinition enemy,int playerLevel,int enemyLevel,string build,EnemyStrategy strategy,int tier,int seed,int maximumRounds,bool boss,IReadOnlyList<BattleSkill> equipmentOverride,MonsterStats? encounterStats=null)
         {
             if(player==null||enemy==null||maximumRounds<1||maximumRounds>120)throw new ArgumentException("Simulation requires valid monsters and a cap of1–120 rounds.");
@@ -195,7 +227,7 @@ namespace Aevareth.Editor
             if(result.Count==0)throw new InvalidOperationException("Audit equipment must contain an unlocked move.");return result.AsReadOnly();
         }
         private static bool Damaging(BattleSkill skill)=>skill.Kind==SkillKind.Ranged||skill.Kind==SkillKind.Direct||skill.Kind==SkillKind.Debuff&&skill.PowerPercent>0;
-        private static int ChooseMove(BattleState battle,PassiveKind playerPassive,PassiveKind enemyPassive)
+        internal static int ChooseMove(BattleState battle,PassiveKind playerPassive,PassiveKind enemyPassive)
         {
             int best=-1,bestDamage=1;int basic=Math.Max(1,battle.PlayerAttack-battle.EnemyDefence/2);double bestScore=Math.Max(0,basic-battle.EnemyShield)+Math.Min(basic,battle.EnemyShield)*.75;int incoming=PredictedIntentDamage(battle,playerPassive,enemyPassive);
             for(int i=0;i<battle.Skills.Count;i++)if(battle.CanUseSkill(i))bestDamage=Math.Max(bestDamage,Math.Max(0,battle.PreviewSkillDamage(i)-battle.EnemyShield));
@@ -277,6 +309,14 @@ namespace Aevareth.Editor
             internal RealmAdventureCatalog Catalog;internal MapDefinition[] Maps;internal int[] Xp;internal bool Expanded,CatchUp;
             internal int Events;internal HashSet<string> Completed=new HashSet<string>(StringComparer.Ordinal),Flags=new HashSet<string>(StringComparer.Ordinal),Visiting=new HashSet<string>(StringComparer.Ordinal);
             internal CampaignWorld World;internal Campaign Result;
+            internal void ApplyFloor(int level)
+            {
+                int floor=MonsterGrowth.ExperienceForLevel(level);
+                for(int i=0;i<Xp.Length;i++)
+                {
+                    int add=Math.Max(0,floor-Xp[i]);Xp[i]+=add;World.CatchUpExperience+=add;
+                }
+            }
             internal void Award(int amount,bool quest)
             {int index=Events%Xp.Length,before=Xp[index];Xp[index]=(int)Math.Min(MonsterGrowth.MaxExperience,(long)Xp[index]+Math.Max(0,amount));World.AppliedExperience+=Xp[index]-before;World.DiscardedAtCap+=amount-(Xp[index]-before);if(quest)World.QuestExperience+=amount;else World.BattleExperience+=amount;Events++;}
             internal void Battle(MapDefinition map,MapNodeDefinition node)
@@ -332,7 +372,7 @@ namespace Aevareth.Editor
             for(int world=0;world<maps.Length;world++)
             {
                 var map=maps[world];sim.World=new CampaignWorld{World=map.Id,GuardianLevel=map.Nodes.Single(n=>n.Id=="guardian").Level};
-                if(sim.CatchUp&&GameBalance.Current.EarnedCatchUpEnabled){int floor=MonsterGrowth.ExperienceForLevel(GameBalance.Current.CatchUpLevel(world));for(int i=0;i<sim.Xp.Length;i++){int add=Math.Max(0,floor-sim.Xp[i]);sim.Xp[i]+=add;sim.World.CatchUpExperience+=add;}}
+                if(sim.CatchUp&&GameBalance.Current.EarnedCatchUpEnabled)sim.ApplyFloor(GameBalance.Current.CatchUpLevel(world));
                 if(expanded)
                 {
                     // The Falling Star: seven steps per world. The fought ones (a friendly duel and the Guardian) are battles; the rest are quest steps.
@@ -341,6 +381,8 @@ namespace Aevareth.Editor
                         var step=catalog.FindActivity(id);
                         if(step.Kind==AdventureKind.Challenge)
                         {
+                            if(step.NodeId=="guardian"&&sim.CatchUp&&GameBalance.Current.EarnedCatchUpEnabled)
+                                sim.ApplyFloor(GameBalance.Current.GuardianReadyLevel(world));
                             sim.Battle(map,map.Nodes.Single(n=>n.Id==step.NodeId));
                             sim.Completed.Add(step.Id);sim.Flags.Add(AdventureFlags.Done(step.Id));sim.World.MainActivities++;
                         }
