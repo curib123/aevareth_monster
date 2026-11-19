@@ -38,7 +38,37 @@ PlayMode launch stopped after a script reload while tests were running.
 These attempts produced no test XML.
 
 At this initial checkpoint, the frozen, unfiltered EditMode retry was still
-running. Full PlayMode and final regression verification are pending.
+running. Full PlayMode and final regression verification were pending.
+
+### Follow-up on `c92fb3a1`
+
+The main checkout was rechecked in Unity 6000.5.6f1 with a fresh scoped session
+for each closed batch Editor. Local receipts are in
+`Logs/ExplorationContinuation-20261119-173320/`. EditMode was headless and PlayMode
+used D3D11.
+
+| Run | Passed | Failed | Skipped | Inconclusive | Receipt |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Unfiltered EditMode at the checkpoint | 3,081 | 203 | 1 | 8 | `full-edit.xml` |
+| Traversal, Verdant opening and pointer battle checks at the checkpoint | 21 | 2 | 0 | 0 | `focused-play.xml` |
+| Focused campaign, persistence and artwork regression checks | 85 | 1 | 0 | 0 | `regression-edit.xml` |
+| Saved monster placement, captions and portrait camera framing | 36 | 0 | 0 | 0 | `art-edit.xml` |
+| Updated trainer and wild Prism pointer tests | 2 | 0 | 0 | 0 | `battle-play.xml` |
+
+The unfiltered run exposed old sprite transforms overriding the refreshed
+prefabs in nine saved scenes. The explicit authoring tool now fits the saved
+scene before updating its prefab and applies the shared caption clearance.
+The first focused rerun found a low Dawnspire Guardian caption, which passed
+with the other artwork and framing cases after the clearance fix.
+
+All four representative strategy runs completed all ten worlds. The
+Balanced run collected one cache in every world after visiting the authored
+arrival waypoint. The state audit passed with the current locked-passage tap
+behavior. The twenty physical traversal cases and the live Verdant opening
+passed in the initial PlayMode selection. Both pointer battle cases passed
+after updating their support-skill and Prism result assertions.
+
+An unfiltered post-fix rerun and device validation remain pending.
 
 ## Open beta verification — 2026-11-16
 
