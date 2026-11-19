@@ -317,6 +317,147 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.GetCurrentNodeId(forest.Id), Is.EqualTo(portal.Id));
         }
 
+        [Test]
+        public void PlatformerPassageRequiresTheCurrentWorldAndAnUnlockedDestination()
+        {
+            MapDefinition forest = Map(), coast = Map();
+            coast.Id = "coast";
+            coast.RequiredWorldId = forest.Id;
+            coast.RequiredWorldNodeId = "entry";
+            var portal = forest.Nodes[1];
+            portal.Trigger = NodeTrigger.Portal;
+            portal.TargetWorldId = coast.Id;
+            var session = new WorldSession(_path);
+            session.SelectMap(forest);
+
+            string original = File.ReadAllText(_path);
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(session.LastError, Does.Contain("unlock this world"));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
+
+            Assert.That(session.CompleteNode(forest, forest.Nodes[0]), Is.True);
+            portal.RequiredStoryFlag = "road-open";
+            original = File.ReadAllText(_path);
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
+
+            portal.RequiredStoryFlag = null;
+            session.SelectMap(coast);
+            original = File.ReadAllText(_path);
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
+        }
+
+        [Test]
+        public void PlatformerPassageCommitsTheLandingAndSourceMilestonesTogetherAndCanBeUsedAgain()
+        {
+            MapDefinition forest = Map(), coast = Map();
+            coast.Id = "coast";
+            var portal = forest.Nodes[1];
+            portal.Trigger = NodeTrigger.Portal;
+            portal.TargetWorldId = coast.Id;
+            portal.TargetNodeId = "wild";
+            portal.GrantedStoryFlag = "portal-opened";
+            portal.StoryPhases = new[] { new NodeStoryPhase { Id = "crossing", GrantedStoryFlag = "portal-crossed" } };
+            var returnPortal = coast.Nodes[0];
+            returnPortal.Trigger = NodeTrigger.Portal;
+            returnPortal.TargetWorldId = forest.Id;
+            var session = new WorldSession(_path);
+            session.SelectMap(coast);
+            Assert.That(session.TrySetFacing(coast, NodeFacing.Left), Is.True);
+            session.SelectMap(forest);
+            string original = File.ReadAllText(_path);
+
+            File.Delete(_path);
+            Directory.CreateDirectory(_path);
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(session.Progress.CurrentMapId, Is.EqualTo(forest.Id));
+            Assert.That(session.Progress.GetCurrentNodeId(forest.Id), Is.EqualTo("entry"));
+            Assert.That(session.Progress.GetCurrentNodeId(coast.Id), Is.EqualTo("entry"));
+            Assert.That(session.Progress.HasCompleted(forest.Id, portal.Id), Is.False);
+            Assert.That(session.Progress.HasStoryFlag("portal-opened"), Is.False);
+            Assert.That(session.Progress.HasStoryFlag("portal-crossed"), Is.False);
+
+            Directory.Delete(_path);
+            File.WriteAllText(_path, original);
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.True, session.LastError);
+            session = new WorldSession(_path);
+            Assert.That(session.Progress.CurrentMapId, Is.EqualTo(coast.Id));
+            Assert.That(session.Progress.GetCurrentNodeId(forest.Id), Is.EqualTo(portal.Id));
+            Assert.That(session.Progress.GetCurrentNodeId(coast.Id), Is.EqualTo(portal.TargetNodeId));
+            Assert.That(session.Progress.GetFacing(forest.Id), Is.EqualTo(NodeFacing.Right));
+            Assert.That(session.Progress.GetFacing(coast.Id), Is.EqualTo(NodeFacing.Left));
+            Assert.That(session.Progress.HasStoryFlag("portal-opened"), Is.True);
+            Assert.That(session.Progress.HasStoryFlag("portal-crossed"), Is.True);
+            Assert.That(session.Progress.Coins, Is.EqualTo(portal.RewardCoins));
+
+            Assert.That(UsePlatformerPassage(session, coast, returnPortal, forest), Is.True, session.LastError);
+            Assert.That(session.Progress.CurrentMapId, Is.EqualTo(forest.Id));
+            Assert.That(session.Progress.GetCurrentNodeId(forest.Id), Is.EqualTo(portal.Id));
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.True, session.LastError);
+            Assert.That(session.Progress.Coins, Is.EqualTo(portal.RewardCoins), "Repeated passage travel should preserve the one-time reward.");
+        }
+
+        [Test]
+        public void PlatformerPassageRefusesSuspendedBattlesWithoutWritingTheSave()
+        {
+            var forest = Map();
+            var coast = Map();
+            coast.Id = "coast";
+            var portal = forest.Nodes[0];
+            portal.Trigger = NodeTrigger.Portal;
+            portal.TargetWorldId = coast.Id;
+            var hero = coast.EncounterPool[0];
+            hero.Id = "starter";
+            hero.SkillProgression = new[] { BattleSkills.ForElement(hero.Element)[0].Id };
+            var session = new WorldSession(_path);
+            session.SelectMap(forest);
+            Assert.That(session.TryBeginTravel(forest, "wild"), Is.True, session.LastError);
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(session.ArriveAtNode(), Is.True, session.LastError);
+            Assert.That(session.VisitNode(forest, "wild", 1), Is.EqualTo(NodeVisitResult.Battle));
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            var enemy = forest.EncounterPool[0];
+            enemy.SkillProgression = new[] { BattleSkills.ForElement(enemy.Element)[0].Id };
+            session.CreateBattle(hero.Id, new[] { hero, enemy }, 1);
+            session.CancelEncounter();
+            Assert.That(session.Encounter, Is.Null);
+            Assert.That(session.HasPendingBattle, Is.True);
+            string original = File.ReadAllText(_path);
+
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(session.LastError, Does.Contain("encounter"));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
+        }
+
+        [TestCase(null)]
+        [TestCase("entry")]
+        public void PlatformerPassagePreservesAnUnmappedSavedCheckpoint(string explicitLanding)
+        {
+            var forest = Map();
+            var coast = Map();
+            coast.Id = "coast";
+            var portal = forest.Nodes[0];
+            portal.Trigger = NodeTrigger.Portal;
+            portal.TargetWorldId = coast.Id;
+            portal.TargetNodeId = explicitLanding;
+            const string original = "{\"version\":15,\"currentMapId\":\"forest\",\"currentNodes\":[{\"mapId\":\"coast\",\"nodeId\":\"archived-landing\"}]}";
+            File.WriteAllText(_path, original);
+            var session = new WorldSession(_path);
+            Assert.That(session.Progress.GetCurrentNodeId(coast.Id), Is.EqualTo("archived-landing"));
+            Assert.That(UsePlatformerPassage(session, forest, portal, coast), Is.False);
+            Assert.That(session.LastError, Does.Contain("arrival checkpoint"));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
+        }
+
+        private static bool UsePlatformerPassage(WorldSession session, MapDefinition source,
+            MapNodeDefinition portal, MapDefinition destination)
+        {
+            var method = typeof(WorldSession).GetMethod("TryUsePortal", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+                null, new[] { typeof(MapDefinition), typeof(MapNodeDefinition), typeof(MapDefinition), typeof(bool) }, null);
+            return (bool)method.Invoke(session, new object[] { source, portal, destination, true });
+        }
+
         private MapDefinition Map()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>(); _assets.Add(map);

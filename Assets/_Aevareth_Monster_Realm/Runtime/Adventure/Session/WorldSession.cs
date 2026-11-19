@@ -493,18 +493,68 @@ namespace Aevareth.Adventure
             return pool[new System.Random(seed).Next(pool.Length)];
         }
 
-        public bool TryUsePortal(MapDefinition source, MapNodeDefinition node, MapDefinition destination)
+        public bool TryUsePortal(MapDefinition source, MapNodeDefinition node, MapDefinition destination) =>
+            TryUsePortal(source, node, destination, false);
+
+        internal bool TryGetPortalArrival(MapDefinition source, MapNodeDefinition node, MapDefinition destination,
+            bool fromPlatformer, out MapNodeDefinition arrival, out string error)
         {
             ValidateNode(source, node);
             ValidateMap(destination);
-            if (node.Trigger != NodeTrigger.Portal || node.TargetWorldId != destination.Id || IsTravelling || Encounter != null ||
-                GetCurrentNode(source) != node || !IsWorldUnlocked(source) ||
-                (!Progress.HasCompleted(source.Id, node.Id) && !IsUnlocked(source, node)) || !IsWorldUnlocked(destination))
-            { LastError = "This passage is not available yet."; return false; }
-            MapNodeDefinition arrival = string.IsNullOrEmpty(node.TargetNodeId) ? GetCurrentNode(destination) : FindNode(destination, node.TargetNodeId);
-            if (arrival == null) { LastError = "The passage has no safe destination."; return false; }
+            arrival = null;
+            if (node.Trigger != NodeTrigger.Portal || node.TargetWorldId != destination.Id || source.Id == destination.Id)
+            {
+                error = "This passage has no valid destination.";
+                return false;
+            }
+            if (Progress.CurrentMapId != source.Id || (!fromPlatformer && GetCurrentNode(source) != node))
+            {
+                error = "Reach the passage before travelling.";
+                return false;
+            }
+            if (!string.IsNullOrEmpty(_loadError))
+            {
+                error = _loadError;
+                return false;
+            }
+            if (!CanReachPlatformerLocation(source, node, out error)) return false;
+            error = GetWorldLockedReason(destination);
+            if (error.Length > 0) return false;
+
+            string remembered = fromPlatformer ? Progress.GetCurrentNodeId(destination.Id) : null;
+            if (!string.IsNullOrEmpty(remembered) && FindNode(destination, remembered) == null)
+            {
+                error = "This passage cannot restore the saved arrival checkpoint.";
+                return false;
+            }
+            string targetId = string.IsNullOrEmpty(node.TargetNodeId) ? remembered : node.TargetNodeId;
+            arrival = string.IsNullOrEmpty(targetId) ? GetCurrentNode(destination) : FindNode(destination, targetId);
+            if (arrival == null || string.IsNullOrWhiteSpace(arrival.Id))
+            {
+                error = "This passage has no available arrival checkpoint.";
+                return false;
+            }
+            return true;
+        }
+
+        internal bool TryUsePortal(MapDefinition source, MapNodeDefinition node, MapDefinition destination, bool fromPlatformer)
+        {
+            if (!TryGetPortalArrival(source, node, destination, fromPlatformer, out var arrival, out string error))
+            {
+                LastError = error;
+                return false;
+            }
+
             WorldProgress updated = Progress.Copy();
-            updated.Complete(source, node);
+            var phase = GetActiveStoryPhase(source, node);
+            CompleteConfiguredNode(updated, source, node);
+            if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
+            if (fromPlatformer)
+            {
+                var previous = GetCurrentNode(source);
+                updated.SetCurrentNode(source.Id, node.Id);
+                if (previous != node) updated.SetFacing(source.Id, FacingBetween(source, previous, node));
+            }
             updated.ClearWildDepletion(source.Id);
             updated.CurrentMapId = destination.Id;
             updated.SetCurrentNode(destination.Id, arrival.Id);
