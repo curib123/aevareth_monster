@@ -53,10 +53,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(imageField, Is.Not.Null, "The saved reveal needs its own authored continent artwork socket.");
                 var image = imageField.objectReferenceValue as Image;
                 Assert.That(image, Is.Not.Null, "The reveal socket must be bound in the saved scene.");
+                var phase = fields.FindProperty("_phase").objectReferenceValue as Text;
+                Assert.That(phase, Is.Not.Null);
+                Vector3 authoredScale = image.rectTransform.localScale;
+                Vector2 authoredPosition = image.rectTransform.anchoredPosition;
                 var fadeField = fields.FindProperty("_fade");
                 Assert.That(fadeField, Is.Not.Null, "The reveal needs an authored transition fade.");
                 var fade = fadeField.objectReferenceValue as CanvasGroup;
                 Assert.That(fade, Is.Not.Null);
+                float authoredOpacity = fade.alpha;
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + worldId + ".asset");
                 var art = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/Worlds/Atlas/Continents/" + worldId + ".png");
                 Assert.That(map, Is.Not.Null);
@@ -66,21 +71,54 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(image.sprite, Is.SameAs(art));
                 Assert.That(image.color, Is.EqualTo(Color.black), "The selected continent begins as a silhouette.");
                 Assert.That(fade.alpha, Is.EqualTo(0f), "The reveal eases in from the course.");
+                Assert.That(phase.text, Is.EqualTo("THE ANCIENT SEAL AWAKENS"));
+                Assert.That(image.rectTransform.localScale.x, Is.LessThan(authoredScale.x));
+                Assert.That(image.rectTransform.anchoredPosition.y, Is.LessThan(authoredPosition.y));
                 var frame = typeof(WorldUnlockReveal).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic);
                 frame.Invoke(reveal, new object[] { 1.4f });
                 Assert.That(image.color.r, Is.InRange(.01f, .99f), "The silhouette gradually gains color.");
                 frame.Invoke(reveal, new object[] { 2.5f });
                 Assert.That(image.color, Is.EqualTo(Color.white), "The same illustrated continent is fully revealed.");
-                Assert.That(fade.alpha, Is.EqualTo(1f));
+                Assert.That(fade.alpha, Is.EqualTo(authoredOpacity));
+                frame.Invoke(reveal, new object[] { 3.5f });
+                Assert.That(phase.text, Is.EqualTo("A NEW REALM IS OPEN"));
+                Assert.That(image.rectTransform.localScale, Is.EqualTo(authoredScale));
+                Assert.That(image.rectTransform.anchoredPosition, Is.EqualTo(authoredPosition));
                 frame.Invoke(reveal, new object[] { 5f });
                 Assert.That(fade.alpha, Is.EqualTo(0f), "The reveal eases out before returning control.");
+                frame.Invoke(reveal, new object[] { 1.4f });
                 reveal.Interrupt();
+                Assert.That(image.rectTransform.localScale, Is.EqualTo(authoredScale));
+                Assert.That(image.rectTransform.anchoredPosition, Is.EqualTo(authoredPosition));
+                Assert.That(fade.alpha, Is.EqualTo(authoredOpacity));
             }
             finally
             {
                 if (hadPreference) PlayerPrefs.SetInt(key, previous); else PlayerPrefs.DeleteKey(key);
                 EditorSceneManager.ClosePreviewScene(scene);
             }
+        }
+
+        [Test]
+        public void SavedUnlockRevealBindsDistinctAudioClipsToTheExistingSource()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity");
+            try
+            {
+                var reveal = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldUnlockReveal>(true)).Single();
+                var fields = new SerializedObject(reveal);
+                var audio = (AudioSource)fields.FindProperty("_audio").objectReferenceValue;
+                Assert.That(audio, Is.SameAs(reveal.GetComponent<AudioSource>()));
+                Assert.That(audio, Is.Not.Null);
+                Assert.That(audio.playOnAwake, Is.False);
+                Assert.That(audio.loop, Is.False);
+                Assert.That(audio.spatialBlend, Is.Zero);
+                var clips = new[] { "_chargeCue", "_sealBreakCue", "_resolveCue" }
+                    .Select(field => fields.FindProperty(field).objectReferenceValue as AudioClip).ToArray();
+                Assert.That(clips, Has.None.Null);
+                Assert.That(clips.Distinct().Count(), Is.EqualTo(3));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [Test]

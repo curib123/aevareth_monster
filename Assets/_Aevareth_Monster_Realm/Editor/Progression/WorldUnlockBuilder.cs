@@ -40,11 +40,26 @@ namespace Aevareth.Editor
                 Set(fields, "_continent", image);
                 Set(fields, "_scrim", scrim);
                 Set(fields, "_fade", fade);
-                fields.ApplyModifiedPropertiesWithoutUndo();
+                BindSoundtrack(fields);
+                if (!fields.ApplyModifiedPropertiesWithoutUndo() && !scene.isDirty) return;
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The unlock reveal could not be saved.");
             }
             finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void BindSoundtrack(SerializedObject reveal)
+        {
+            BindCue(reveal, "_chargeCue", "ui_world_unlock_charge");
+            BindCue(reveal, "_sealBreakCue", "ui_world_unlock_break");
+            BindCue(reveal, "_resolveCue", "ui_world_unlock_resolve");
+        }
+
+        private static void BindCue(SerializedObject reveal, string field, string name)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root + "/Audio/UI/" + name + ".wav");
+            if (clip == null) throw new InvalidOperationException("The world unlock cue is missing: " + name);
+            Set(reveal, field, clip);
         }
 
         private static Image CreateContinentArtwork(RectTransform composition)
@@ -102,7 +117,7 @@ namespace Aevareth.Editor
             Set(fields,"_continent",continent); Set(fields,"_scrim",scrim);
             Set(fields,"_fade",fade);
             Set(fields,"_title",title); Set(fields,"_phase",phase); Set(fields,"_runes",graphic); Set(fields,"_audio",audio);
-            Set(fields,"_chime",AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/light-release.wav"));
+            BindSoundtrack(fields);
             fields.ApplyModifiedPropertiesWithoutUndo();
             root.gameObject.SetActive(false);
             return reveal;

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using Aevareth.UI;
@@ -176,16 +177,31 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(initialSave));
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(300000)]
         public IEnumerator WorldUnlockAnimatedRevealFinishesAndReturnsWithoutMovingThePlayer()
         {
-            string motion=AevarethUiPreferences.ReducedMotionKey;
-            bool existed=PlayerPrefs.HasKey(motion); int previous=PlayerPrefs.GetInt(motion);
-            _restoreAtlasPreferences=()=> { if(existed) PlayerPrefs.SetInt(motion,previous); else PlayerPrefs.DeleteKey(motion); };
-            PlayerPrefs.SetInt(motion,0);
+            string motion = AevarethUiPreferences.ReducedMotionKey, muted = AevarethUiPreferences.MutedKey;
+            string volume = AevarethUiPreferences.WorldSfxVolumeKey;
+            bool hadMotion = PlayerPrefs.HasKey(motion), hadMuted = PlayerPrefs.HasKey(muted), hadVolume = PlayerPrefs.HasKey(volume);
+            int oldMotion = PlayerPrefs.GetInt(motion), oldMuted = PlayerPrefs.GetInt(muted);
+            float oldVolume = PlayerPrefs.GetFloat(volume);
+            _restoreAtlasPreferences = () =>
+            {
+                if (hadMotion) PlayerPrefs.SetInt(motion, oldMotion); else PlayerPrefs.DeleteKey(motion);
+                if (hadMuted) PlayerPrefs.SetInt(muted, oldMuted); else PlayerPrefs.DeleteKey(muted);
+                if (hadVolume) PlayerPrefs.SetFloat(volume, oldVolume); else PlayerPrefs.DeleteKey(volume);
+            };
+            PlayerPrefs.SetInt(motion, 0);
+            PlayerPrefs.SetInt(muted, 0);
+            PlayerPrefs.SetFloat(volume, .4f);
             yield return PrepareLiveWorldUnlock();
             var reveal=SceneComponent<WorldUnlockReveal>();
             var island=FindComponent<Image>("Unlock Continent Artwork");
+            var audio = reveal.GetComponent<AudioSource>();
+            Assert.That(audio.clip, Is.SameAs(ReadUnlockField<AudioClip>(reveal, "_chargeCue")));
+            float authoredVolume = ReadUnlockField<float>(reveal, "_audioVolume");
+            float gain = ReadUnlockField<float>(reveal, "_sfxGain");
+            Assert.That(audio.volume, Is.EqualTo(authoredVolume * gain * .4f).Within(.001f));
             var target=WorldMaps().Single(map=>map.Id=="tideglass-coast");
             var atlasIsland=Resources.FindObjectsOfTypeAll<AtlasContinent>().Single(c=>c.gameObject.scene==SceneManager.GetActiveScene()&&c.Map==target);
             Assert.That(island.enabled,Is.True);
@@ -193,7 +209,10 @@ namespace Aevareth.Tests.PlayMode
             var course=SceneComponent<PlatformerAdventureView>();
             Vector3 camera=course.CourseCamera.transform.position;
             Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
+            yield return WaitFor(() => reveal.Progress >= .24f, "The seal must open.");
+            Assert.That(audio.clip, Is.SameAs(ReadUnlockField<AudioClip>(reveal, "_sealBreakCue")));
             yield return WaitFor(()=>reveal.Progress>.6f,"The seal must give way to the illuminated realm.");
+            Assert.That(audio.clip, Is.SameAs(ReadUnlockField<AudioClip>(reveal, "_resolveCue")));
             Assert.That(FindComponent<RawImage>("Unlock Realm Terrain").color,Is.EqualTo(Color.white));
             Assert.That(island.color,Is.EqualTo(Color.white));
             Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.001f),
@@ -202,6 +221,8 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(()=>!reveal.IsOpen,"The animated reveal must return automatically.");
             yield return null;
             Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);
+            Assert.That(audio.clip, Is.Null, "Finishing the reveal clears its cue.");
+            Assert.That(audio.volume, Is.EqualTo(authoredVolume));
             Assert.That(Vector3.Distance(course.CourseCamera.transform.position,camera),Is.LessThan(.001f));
             Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.05f));
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
@@ -212,6 +233,7 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return PrepareLiveWorldUnlock();
             WorldMapScreen screen=CurrentMapScreen();
+            var audio = SceneComponent<WorldUnlockReveal>().GetComponent<AudioSource>();
             var course=SceneComponent<PlatformerAdventureView>();
             Vector3 camera=course.CourseCamera.transform.position;
             Vector2 hero=course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position;
@@ -229,6 +251,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(Vector3.Distance(course.CourseCamera.transform.position,camera),Is.LessThan(.001f));
             Assert.That(Vector2.Distance(course.GetComponentInChildren<PlatformerMotor>().GetComponent<Rigidbody2D>().position,hero),Is.LessThan(.05f));
             Assert.That(Time.timeScale, Is.EqualTo(1f));
+            Assert.That(audio.clip, Is.Null);
             Assert.That(AppRoot.Instance.World.GetCurrentNode(screen.CurrentMap).Id,Is.EqualTo(node));
             Assert.That(AppRoot.Instance.World.Progress.Coins,Is.EqualTo(coins));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()),Is.Null);
@@ -257,11 +280,13 @@ namespace Aevareth.Tests.PlayMode
         {
             yield return PrepareLiveWorldUnlock();
             WorldMapScreen screen=CurrentMapScreen();
+            var audio = SceneComponent<WorldUnlockReveal>().GetComponent<AudioSource>();
             MapDefinition pending=AppRoot.Instance.World.PendingWorldUnlock(WorldMaps());
             string saved=File.ReadAllText(WorldPath);
             screen.enabled=false; yield return null;
             Assert.That(Time.timeScale, Is.EqualTo(1f), "Interrupting the reveal must resume simulation.");
             Assert.That(SceneComponent<WorldUnlockReveal>().IsOpen,Is.False);
+            Assert.That(audio.clip, Is.Null);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(new WorldSession(WorldPath).PendingWorldUnlock(WorldMaps()),Is.SameAs(pending));
             screen.enabled=true; yield return null;
@@ -298,9 +323,12 @@ namespace Aevareth.Tests.PlayMode
                 if(hadMotion) PlayerPrefs.SetInt(motion,oldMotion); else PlayerPrefs.DeleteKey(motion);
                 if(hadMuted) PlayerPrefs.SetInt(muted,oldMuted); else PlayerPrefs.DeleteKey(muted);
             };
-            PlayerPrefs.SetInt(motion,1); PlayerPrefs.SetInt(muted,1);
+            PlayerPrefs.SetInt(motion,1); PlayerPrefs.SetInt(muted,0);
             yield return PrepareLiveWorldUnlock();
             WorldUnlockReveal reveal=SceneComponent<WorldUnlockReveal>();
+            var audio = reveal.GetComponent<AudioSource>();
+            Assert.That(audio.clip, Is.SameAs(ReadUnlockField<AudioClip>(reveal, "_resolveCue")),
+                "Reduced motion starts at the final reveal cue.");
             Assert.That(FindComponent<RawImage>("Unlock Realm Terrain").color,Is.EqualTo(Color.white));
             var island=FindComponent<Image>("Unlock Continent Artwork");
             Assert.That(island.color,Is.EqualTo(Color.white));
@@ -308,13 +336,18 @@ namespace Aevareth.Tests.PlayMode
             Vector3 scale=island.rectTransform.localScale;
             yield return new WaitForSecondsRealtime(.25f);
             Assert.That(island.rectTransform.localScale,Is.EqualTo(scale),"Reduced motion must keep the artwork still.");
-            Assert.That(reveal.GetComponent<AudioSource>().isPlaying,Is.False);
+            PlayerPrefs.SetInt(muted, 1);
+            yield return WaitFor(() => audio.clip == null, "Muting must clear the active unlock cue.");
+            Assert.That(audio.isPlaying, Is.False);
             yield return CaptureAtlasIfRequested("unlock-reduced-motion");
             yield return WaitFor(()=>!reveal.IsOpen,"The reveal must finish on its own without blocking the adventure.");
             yield return null;
             Assert.That(CurrentMapScreen().IsPlatformerOpen,Is.True);
             Assert.That(AppRoot.Instance.World.PendingWorldUnlock(WorldMaps()),Is.Null);
         }
+
+        private static T ReadUnlockField<T>(WorldUnlockReveal reveal, string field) =>
+            (T)typeof(WorldUnlockReveal).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reveal);
 
         private IEnumerator PrepareLiveWorldUnlock()
         {
@@ -340,6 +373,8 @@ namespace Aevareth.Tests.PlayMode
             screen.RefreshAdventurePresentation();
             yield return null;
             Assert.That(screen.IsWorldUnlockOpen,Is.True);
+            Assert.That(screen.IsPlatformerOpen, Is.True);
+            Assert.That(screen.IsWorldSelectionOpen, Is.False, "The course stays behind the transition.");
             Assert.That(FindButton("WorldUnlockSkipButton").interactable,Is.True,"Skip is available from the first frame.");
             Assert.That(FindObject("Atlas Header").activeInHierarchy,Is.False,"The unlock scene must not compete with atlas headings.");
             Assert.That(FindObject("Atlas Realm Guide").activeInHierarchy,Is.False);

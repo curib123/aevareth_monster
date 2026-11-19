@@ -340308,7 +340308,10 @@ MonoBehaviour:
   _phase: {fileID: 1505325902}
   _runes: {fileID: 2086260086}
   _audio: {fileID: 1574618801}
-  _chime: {fileID: 8300000, guid: bfa7b03e6096719419c4db4fd0a0c625, type: 3}
+  _chargeCue: {fileID: 8300000, guid: 2595f7ccc4e8471fb95b667dce009db3, type: 3}
+  _sealBreakCue: {fileID: 8300000, guid: 2367f7cad73f448388e728d932ab5479, type: 3}
+  _resolveCue: {fileID: 8300000, guid: 75e1a1507e02445f9c5aa989a3c5c4f3, type: 3}
+  _sfxGain: 0.65
   _duration: 5
 --- !u!114 &1574618803
 MonoBehaviour:

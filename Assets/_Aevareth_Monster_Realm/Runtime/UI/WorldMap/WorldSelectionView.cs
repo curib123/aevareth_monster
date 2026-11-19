@@ -332,6 +332,8 @@ namespace Aevareth.UI
         }
         internal Sprite GetContinentArtwork(MapDefinition map)
         {
+            if (_continents.Length == 0 && _worldScroll != null && _worldScroll.content != null)
+                _continents = _worldScroll.content.GetComponentsInChildren<AtlasContinent>(true);
             foreach (var continent in _continents)
                 if (continent != null && continent.Map == map) return continent.Artwork;
             return null;

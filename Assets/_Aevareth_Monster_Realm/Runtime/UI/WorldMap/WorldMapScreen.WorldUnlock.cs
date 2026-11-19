@@ -24,33 +24,35 @@ namespace Aevareth.UI
             if (target == null) return;
             _unlockTarget = target;
             _unlockReturnPlatformer = IsPlatformerOpen;
-            _unlockInspected = _worldSelection.InspectedMap;
             _unlockFocus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-            _unlockCamera = _worldSelection.Scroll.content.anchoredPosition;
-            // Leave the exploration view alive underneath. Reopening it would reset its camera.
-            _worldSelection.Open(this, _session, _currentMap, target, CharacterSprite());
-            _worldSelection.SetCinematic(true);
-            _worldSelection.FocusRealm(target);
-            _worldSelection.SetInteraction(false);
             if (_unlockReturnPlatformer)
             {
+                // Fade over the actual course. Its camera and atlas stay where the player left them.
                 _unlockPreviousTimeScale = Time.timeScale;
                 _unlockPausedTime = true;
                 Time.timeScale = 0f;
             }
+            else
+            {
+                _unlockInspected = _worldSelection.InspectedMap;
+                _unlockCamera = _worldSelection.Scroll.content.anchoredPosition;
+                _worldSelection.Open(this, _session, _currentMap, target, CharacterSprite());
+                _worldSelection.SetCinematic(true);
+                _worldSelection.FocusRealm(target);
+                _worldSelection.SetInteraction(false);
+            }
             try
             {
-                _worldUnlock.Begin(target, _worldSelection.GetNode(target), ReturnFromWorldUnlock,
-                    progress => _worldSelection.SetContinentUnlockProgress(target, progress),
-                    _worldSelection.GetContinentArtwork(target));
+                var node = _unlockReturnPlatformer ? null : _worldSelection.GetNode(target);
+                System.Action<float> revealAtlasContinent = _unlockReturnPlatformer ? null :
+                    progress => _worldSelection.SetContinentUnlockProgress(target, progress);
+                _worldUnlock.Begin(target, node, ReturnFromWorldUnlock, revealAtlasContinent, _worldSelection.GetContinentArtwork(target));
             }
             catch
             {
                 RestoreUnlockTime();
                 _unlockTarget = null;
-                _worldSelection.SetCinematic(false);
-                if (_unlockReturnPlatformer) _worldSelection.Close();
-                else _worldSelection.SetInteraction(true);
+                if (!_unlockReturnPlatformer) RestoreUnlockAtlas();
                 throw;
             }
         }
@@ -71,24 +73,22 @@ namespace Aevareth.UI
             // The shared UI cancel action remains performed for this whole frame. Keep the field
             // modal-gated until the next frame so one Escape cannot also close exploration.
             _unlockReturnFrame = Time.frameCount;
-            _worldSelection.SetCinematic(false);
             bool saved = !acknowledged || _session.TryAcknowledgeWorldUnlock(target);
-            if (_unlockReturnPlatformer)
-            {
-                _worldSelection.Close();
-                _platformerView?.RestoreFocus();
-            }
-            else
-            {
-                _worldSelection.SetInteraction(true);
-                _worldSelection.Inspect(_unlockInspected != null ? _unlockInspected : _currentMap);
-                _worldSelection.RestoreFocus();
-                _worldSelection.RestoreCamera(_unlockCamera);
-            }
+            if (_unlockReturnPlatformer) _platformerView?.RestoreFocus();
+            else RestoreUnlockAtlas();
             if (EventSystem.current != null && _unlockFocus != null && _unlockFocus.activeInHierarchy)
                 EventSystem.current.SetSelectedGameObject(_unlockFocus);
             _unlockFocus = null;
             if (!saved) ShowFeedback("Realm unlocked. The reveal could not be marked as seen and will be available again. " + _session.LastError);
+        }
+
+        private void RestoreUnlockAtlas()
+        {
+            _worldSelection.SetCinematic(false);
+            _worldSelection.SetInteraction(true);
+            _worldSelection.Inspect(_unlockInspected != null ? _unlockInspected : _currentMap);
+            _worldSelection.RestoreFocus();
+            _worldSelection.RestoreCamera(_unlockCamera);
         }
     }
 }
