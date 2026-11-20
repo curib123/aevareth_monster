@@ -146,7 +146,7 @@ namespace Aevareth.UI
                 string odds = Mathf.RoundToInt(chance * 100f) + "% capture chance";
                 _selectedEffect.text = battle != null && battle.IsWildLegendary
                     ? $"{odds} · {battle.EnemyHp}/{battle.EnemyMaxHp} HP"
-                    : odds + " · Works on every legal wild";
+                    : chance > 0f ? odds + " · Works on every legal wild" : odds;
             }
             bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
                 item.TargetsCompanion;

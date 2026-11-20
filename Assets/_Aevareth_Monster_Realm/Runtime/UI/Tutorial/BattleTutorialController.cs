@@ -96,7 +96,7 @@ namespace Aevareth.UI
             if (!_aborted && !_quiet && state.IsOver && root.SavedProfile.ShouldOfferLesson(TutorialLesson.LevelUp))
                 yield return FinishLevelUpLesson(root, state);
             if (!_aborted && !_quiet && !state.IsOver && root.SavedProfile.ShouldOfferLesson(TutorialLesson.Capture) &&
-                !root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) && world.IsTutorialCaptureGuaranteed(state))
+                !root.SavedProfile.ShouldOfferLesson(TutorialLesson.Battle) && world.IsTutorialCaptureTarget(state))
                 yield return RunCaptureLesson(root, state, world);
             while (!_aborted && !_quiet && !state.IsOver)
             {

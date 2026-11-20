@@ -105,7 +105,7 @@ namespace Aevareth.Editor
             s.CaptureThrow = new[]
             {
                 "The capture chance is shown before you throw: it's {chance}% right now. Weakening a monster first raises the chance.",
-                "This is your very first capture, so I'll lend the Prism a little of my strength. Throw it!"
+                "Throw it!"
             };
             s.CaptureSuccess = new[]
             {

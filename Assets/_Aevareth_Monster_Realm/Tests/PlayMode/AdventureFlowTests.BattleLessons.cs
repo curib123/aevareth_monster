@@ -119,7 +119,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(LessonTimeoutMilliseconds)]
-        public IEnumerator FirstCaptureLessonGuidesTheRealBagPrismAndThrowAndGuaranteesOneCapture()
+        public IEnumerator FirstCaptureLessonOpensAboveHalfChanceAndGuidesTheRealBagPrismAndThrow()
         {
             new JourneyProfileStore(ProfilePath).Save(LessonProfile("flampio", HomeTutorialStatus.Completed, HomeTutorialStatus.Pending, false));
             File.WriteAllText(WorldPath, MeadowWorld(null, ",\"inventory\":[{\"itemId\":\"prism-water\",\"count\":3}]"));
@@ -131,17 +131,17 @@ namespace Aevareth.Tests.PlayMode
             int seed = -1;
             for (int candidate = 2; candidate < 600 && seed < 0; candidate++)
             {
-                if (new System.Random(candidate).NextDouble() < .9) continue;
+                if (new System.Random(candidate).NextDouble() >= .5) continue;
                 var preview = world.GetWildPreview(map, node, candidate);
                 if (preview != null && preview.Id != root.Profile.StarterId && (preview.Type == MonsterType.Common || preview.Type == MonsterType.Rare))
                     seed = candidate;
             }
-            Assert.That(seed, Is.GreaterThan(0), "A seed whose first roll would normally fail is available.");
+            Assert.That(seed, Is.GreaterThan(0), "A seed whose first roll beats any chance above 50% is available.");
             Assert.That(world.VisitNode(map, node.Id, seed), Is.EqualTo(NodeVisitResult.Battle), world.LastError);
             var prepared = world.CreateBattle(root.Profile.StarterId, Resources.FindObjectsOfTypeAll<MonsterDefinition>(), seed);
-            double roll = new System.Random(seed).NextDouble();
-            Assert.That(roll, Is.GreaterThan(prepared.PrismChance(prism.PrismElement)), "Without the lesson this throw would fail.");
-            Assert.That(world.IsTutorialCaptureGuaranteed(prepared, prism), Is.True);
+            Assert.That(world.IsTutorialCaptureTarget(prepared), Is.True);
+            Assert.That(prepared.EnemyHp, Is.LessThan(prepared.EnemyMaxHp), "The lesson's target opens wounded.");
+            Assert.That(world.PrismCaptureChance(prepared, prism), Is.GreaterThan(WorldSession.TutorialCaptureChance), "The real chance is above 50% before the throw.");
             int quantity = world.Progress.GetItemCount(prism.Id);
             yield return LoadScene(BattlePath);
             var screen = CurrentBattleScreen(); var state = screen.State;
@@ -170,7 +170,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => arrow.IsShowing && arrow.Target == (RectTransform)use.transform, "The arrow points at Use.");
             Assert.That(state.TurnNumber, Is.Zero, "No Prism was thrown for the player.");
             yield return Click(use);
-            yield return WaitFor(() => state.Captured, "The guaranteed capture commits.", 20f);
+            yield return WaitFor(() => state.Captured, "The real roll succeeds and the capture commits.", 20f);
             Assert.That(FindImage("Battle Item Effect").gameObject.activeInHierarchy, Is.True, "The selected Prism is thrown.");
             Assert.That(world.Progress.GetItemCount(prism.Id), Is.EqualTo(quantity - 1), "Exactly one Prism is used.");
             Assert.That(new WorldSession(WorldPath).HasUsedTutorialCapture, Is.True, "The claim is saved with the capture.");
@@ -196,7 +196,7 @@ namespace Aevareth.Tests.PlayMode
             StringAssert.Contains("%", all, "The real chance is shown before the throw.");
             StringAssert.Contains("Codex", all, "The guide explains where to equip the new companion.");
             Assert.That(root.SavedProfile.CaptureTutorial, Is.EqualTo(HomeTutorialStatus.Completed));
-            Assert.That(root.World.TutorialCaptureOffered, Is.False, "The guarantee ends with the lesson.");
+            Assert.That(root.World.TutorialCaptureOffered, Is.False, "The lesson's target ends with the lesson.");
         }
 
         [UnityTest, Timeout(LessonTimeoutMilliseconds)]

@@ -268,19 +268,24 @@ namespace Aevareth.Adventure
                 default:return "This item is unavailable.";
             }
         }
+        /// <summary>Before the first turn, lowers the opponent to the highest HP at which a <paramref name="prism"/> throw's real
+        /// chance exceeds <paramref name="minimum"/>. Returns false, leaving HP unchanged, when no living HP reaches it.</summary>
+        internal bool OpenWithCaptureChance(MapElement prism,double minimum)
+        {
+            if(TurnNumber!=0||IsOver)return false;
+            int opening=_enemy.Hp;
+            while(_enemy.Hp>1&&PrismChance(prism)<=minimum)_enemy.Hp--;
+            if(PrismChance(prism)>minimum)return true;
+            _enemy.Hp=opening;return false;
+        }
         internal bool TryUseItem(ItemDefinition item) => TryUseItem(item,ActivePlayerIndex);
-        internal bool TryUseItem(ItemDefinition item,int targetPartyIndex) => UseItem(item,targetPartyIndex,false);
-        /// <summary>The first-capture lesson's single attempt. Only an otherwise legal Prism attempt (positive chance) succeeds;
-        /// trainer, guardian and Legendary rules still apply, and the same random value is still drawn.</summary>
-        internal bool TryUseGuaranteedCaptureItem(ItemDefinition item,int targetPartyIndex) => UseItem(item,targetPartyIndex,true);
-        private bool UseItem(ItemDefinition item,int targetPartyIndex,bool guaranteedCapture)
+        internal bool TryUseItem(ItemDefinition item,int targetPartyIndex)
         {
             if(ItemUseError(item,targetPartyIndex).Length>0)return false;
             int actor=ActivePlayerIndex;
             if(item.Effect==ItemEffect.Capture)
             {
-                double chance=PrismChance(item.PrismElement);
-                ResolveCapture(guaranteedCapture&&chance>0?1.0:chance);
+                ResolveCapture(PrismChance(item.PrismElement));
                 RecordPartyOutcome(actor,false,0);RecordSuccessfulCapture(actor);return true;
             }
             BeginTurn();LastMessage=_player.Name+" used "+item.DisplayName+".";

@@ -15,6 +15,7 @@ namespace Aevareth.Adventure
             if(canonical==null||!canonical.IsValid)return "This item is unavailable.";
             if(canonical.Effect==ItemEffect.Capture && HasClaimedHiddenLegendary(HiddenLegendary(Encounter.Node)))
                 return "This Legendary has already been claimed.";
+            if(canonical.Effect==ItemEffect.Capture && OwnsOpponent(battle))return AlreadyOwnedError;
             if(Progress.GetItemCount(canonical.Id)<=0)return "No items remaining.";
             string error=battle.ItemUseError(canonical,targetIndex);
             if(error.Length>0)return error;
@@ -41,9 +42,8 @@ namespace Aevareth.Adventure
             if(!CheckCommerceReceipt(transactionId,operation,out bool done))return false;if(done)return true;
             if(expectedTurn!=battle.TurnNumber)return CommerceFail("This confirmation belongs to an earlier turn.");
             string error=BattleItemUseError(battle,item,targetIndex);if(error.Length>0)return CommerceFail(error);
-            bool guaranteed=item.Effect==ItemEffect.Capture&&IsTutorialCaptureGuaranteed(battle,item);
             var preview=deferPresentation?battle.CreateCinematicPreview():battle.CopyForTransaction();
-            if(!(guaranteed?preview.TryUseGuaranteedCaptureItem(item,targetIndex):preview.TryUseItem(item,targetIndex)))return CommerceFail("This item cannot be used now.");
+            if(!preview.TryUseItem(item,targetIndex))return CommerceFail("This item cannot be used now.");
             var updated=Progress.Copy();if(!updated.ChangeItem(item.Id,-1))return CommerceFail("No items remaining.");
             updated.RecordCommerceReceipt(transactionId,operation);return CommitBattleTurn(battle,preview,updated,deferPresentation);
         }

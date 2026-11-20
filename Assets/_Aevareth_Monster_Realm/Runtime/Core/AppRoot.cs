@@ -23,8 +23,9 @@ namespace Aevareth.Core
             get
             {
                 var world = _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath));
-                // The world's single first-capture guarantee exists only while the saved journey still owes that lesson.
-                world.TutorialCaptureOffered = _savedProfile.ShouldOfferLesson(TutorialLesson.Capture);
+                // The capture lesson's target exists only while that lesson is owed and can run (after the battle lesson).
+                world.TutorialCaptureOffered = _savedProfile.ShouldOfferLesson(TutorialLesson.Capture) &&
+                    !_savedProfile.ShouldOfferLesson(TutorialLesson.Battle);
                 return world;
             }
         }
