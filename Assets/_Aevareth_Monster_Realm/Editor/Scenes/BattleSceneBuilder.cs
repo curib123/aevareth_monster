@@ -149,8 +149,12 @@ namespace Aevareth.Editor
                 location.color = Gold;
                 Image enemyPanel = Surface("Enemy Status Panel", content, 540, 1803, 1010, 194);
                 Text encounterType = BattleLabel("EncounterType", content,
-                    "WILD ENCOUNTER", 540, 1872, 500, 25, 19);
-                encounterType.color = Gold;
+                    "WILD ENCOUNTER", 540, 1856, 750, 38, 30);
+                encounterType.color = new Color(1f, .98f, .91f);
+                encounterType.fontStyle = FontStyle.Bold;
+                var encounterShadow = encounterType.GetComponent<Shadow>();
+                encounterShadow.effectColor = new Color(.01f, .025f, .06f);
+                encounterShadow.effectDistance = new Vector2(2f, -2.5f);
                 Text enemyName = BattleLabel("EnemyName", content,
                     enemy.DisplayName + "  Lv. 5", 540, 1833, 880, 42, 32, true);
                 RectTransform enemyFill = HpTrack("Enemy", content, 480, 1796, 730, 16);
@@ -327,6 +331,7 @@ namespace Aevareth.Editor
                 FantasyUiStyle.ApplyToScene(scene);
                 BattleHudStyle.Apply(canvas.transform);
                 BattleHudArtworkAuthoring.ConfigureResultModal(screen);
+                PostBattleProgressionBuilder.ConfigureCinematic(progression, false);
                 EditorSceneManager.SaveScene(scene, ScenePath);
             }
             finally

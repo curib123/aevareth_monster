@@ -537,6 +537,7 @@ namespace Aevareth.UI
         private void LayoutIdentityControls(RectTransform root, Vector2 size, float scale, float itemLift)
         {
             float center = size.x * .5f;
+            Place(root, "EncounterType", center, size.y - 64f * scale, 750f * scale, 38f * scale);
             if (_enemyHealthPanel != null && _playerHealthPanel != null)
             {
                 float referenceWidth = Mathf.Max(1f, _healthPanelReferenceWidth);

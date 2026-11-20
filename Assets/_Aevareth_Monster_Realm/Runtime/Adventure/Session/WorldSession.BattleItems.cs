@@ -13,6 +13,8 @@ namespace Aevareth.Adventure
             if(battle.HasPendingHitPlayback)return "The current battle turn is still being presented.";
             var canonical=item==null?null:CanonicalItem(item.Id);
             if(canonical==null||!canonical.IsValid)return "This item is unavailable.";
+            if(canonical.Effect==ItemEffect.Capture && HasClaimedHiddenLegendary(HiddenLegendary(Encounter.Node)))
+                return "This Legendary has already been claimed.";
             if(Progress.GetItemCount(canonical.Id)<=0)return "No items remaining.";
             string error=battle.ItemUseError(canonical,targetIndex);
             if(error.Length>0)return error;

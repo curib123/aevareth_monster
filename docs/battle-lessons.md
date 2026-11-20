@@ -29,7 +29,7 @@ Offered in the journey's first wild or trainer battle (never a Guardian, a Legen
 
 Offered in the next eligible wild battle once the battle lesson is finished or skipped.
 
-1. A wild monster can join the team; trainers' monsters and Ancient Guardians cannot be captured; Legendaries need exactly 1 HP.
+1. A wild monster can join the team. Trainers' monsters and Ancient Guardians cannot be captured. A Legendary must be alive at 1% maximum HP or less (rounded up to at least 1 HP) and requires the matching Prism.
 2. Arrow on the item bag (`BattleItemsButton`).
 3. Prism elements: the matching Prism if owned, otherwise any owned Prism. The row is scrolled into view before the arrow appears.
 4. The real capture chance from the normal formula, then the arrow on **Use this Prism**.

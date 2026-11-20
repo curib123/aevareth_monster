@@ -53,16 +53,12 @@ namespace Aevareth.Tests.EditMode
         private BattleState Enter(WorldSession session)
         { Assert.That(session.VisitNode(_map,"wild",0),Is.EqualTo(NodeVisitResult.Battle)); return session.CreateBattle(_player.Id,Catalog,0); }
         [TestCase(1)] [TestCase(7)] [TestCase(8)]
-        public void LegacySavesStartWithBalancedFullUsesWithoutRewriting(int version)
+        public void LegacySavesStartWithFullAuthoredUsesWithoutRewriting(int version)
         {
             string original="{\"version\":"+version+"}"; File.WriteAllText(_path,original);
             var session=new WorldSession(_path);
-            foreach(MapElement element in Elements.All)
-            {
-                var skills=BattleSkills.NativeLearnset(element); int[] limits={25,15,10,10,10,5,25,15,10,10,10,5};
-                for(int i=0;i<skills.Count;i++)
-                { Assert.That(Capacity(skills[i]),Is.EqualTo(limits[i])); Assert.That(Call<int>(session.Progress,"GetSkillUses",_player.Id,skills[i]),Is.EqualTo(limits[i])); }
-            }
+            foreach (var skill in BattleSkills.All)
+                Assert.That(session.Progress.GetSkillUses(_player.Id, skill), Is.EqualTo(skill.MaxUses), skill.Id);
             Assert.That(File.ReadAllText(_path),Is.EqualTo(original));
         }
         [Test] public void ConfirmedMoveCommitsExactlyOneUseBeforeItsTurnAndSurvivesReload()
@@ -94,18 +90,34 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void ReequippingAndASecondBattleNeverRefillTheSpentMove()
         {
-            File.WriteAllText(_path,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
+            File.WriteAllText(_path,"{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}],\"inventory\":[{\"itemId\":\"learn-skill-item\",\"count\":2}]}");
             var session=new WorldSession(_path); var battle=Enter(session); var skill=battle.Skills[0];
             Assert.That(Call<bool>(session,"TryUseBattleSkill",battle,0),Is.True); battle.Retreat(); Assert.That(session.ResolveBattle(battle),Is.True);
             string other=BattleSkills.ForElement(MapElement.Water)[0].Id;
-            Assert.That(session.TryLearnSkill(_player.Id,other,_player.Id,Catalog),Is.True);
-            Assert.That(session.TryEquipSkill(_player.Id,other,0,_player.Id,Catalog),Is.True);
-            Assert.That(session.TryEquipSkill(_player.Id,skill.Id,0,_player.Id,Catalog),Is.True);
+            Assert.That(session.TryLearnSkill(_player.Id,other,0,skill.Id,_player.Id,Catalog,"equip-other"),Is.True);
+            Assert.That(session.TryLearnSkill(_player.Id,skill.Id,0,other,_player.Id,Catalog,"restore-original"),Is.True);
             var loaded=new WorldSession(_path); var next=Enter(loaded);
+            Assert.That(loaded.Progress.GetItemCount(ItemIds.LearnSkillItem),Is.Zero);
             Assert.That(Call<int>(next,"GetSkillUses",0),Is.EqualTo(Capacity(skill)-1));
             Assert.That(Call<bool>(session,"TryUseBattleSkill",battle,0),Is.False,"A stale battle cannot spend current progression.");
             var unrelated=new BattleState(_player,_enemy,false,0);
             Assert.That(Call<bool>(loaded,"TryUseBattleSkill",unrelated,0),Is.False,"Only the session-owned battle may spend uses.");
+        }
+        [Test]
+        public void FixedVacanciesSurviveBattleCheckpointsWithoutFillingWithOtherUnlockedSkills()
+        {
+            string id = _player.SkillProgression[0];
+            File.WriteAllText(_path, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(20) + "}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"fixedSlots\":true,\"skillIds\":[\"\",\"\",\"" +
+                id + "\",\"\"]}]}");
+            var session = new WorldSession(_path);
+            Assert.That(session.Progress.GetKnownSkillIds(_player).Count, Is.GreaterThan(1));
+            Assert.That(Enter(session).Skills.Select(skill => skill.Id), Is.EqualTo(new[] { id }));
+            var restored = new WorldSession(_path);
+            Assert.That(restored.TryResumeItemBattle(new[] { _map }, Catalog, _player.Id), Is.True, restored.LastError);
+            Assert.That(restored.CreateBattle(_player.Id, Catalog, 0).Skills.Select(skill => skill.Id), Is.EqualTo(new[] { id }));
+            Assert.That(restored.Progress.GetEquippedSkills(_player).Select(skill => skill?.Id),
+                Is.EqualTo(new[] { null, null, id, null }));
         }
         [Test] public void FreeSpringRecoversAllOwnedCompanionsAndPreservesUnknownRecords()
         {

@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using Aevareth.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -91,6 +93,50 @@ namespace Aevareth.Editor
                 if (platform != null) UnityEngine.Object.DestroyImmediate(platform);
                 EditorSceneManager.ClosePreviewScene(preview);
             }
+        }
+
+        [MenuItem("Tools/Aevareth/Platformer/Align Painted Treads")]
+        public static void AlignPaintedTreads()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+
+            // Measure the walkable plank and stone bands below the painted coral and rails.
+            AlignPaintedTreads("TideglassPlaceholder", 116f / 169f);
+            AlignPaintedTreads("StormforgeReachCourse", 120f / 201f);
+        }
+
+        private static void AlignPaintedTreads(string prefab, float treadHeight)
+        {
+            string path = "Assets/_Aevareth_Monster_Realm/Prefabs/" + prefab + ".prefab";
+            var course = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var treads = course.GetComponentsInChildren<SpriteRenderer>(true).Where(art => art.enabled &&
+                    art.sprite != null && art.sprite.name == "Platform" &&
+                    (art.name == "Elemental Surface Artwork" || art.name == "Elemental Terrain Artwork" || art.name == "Platform Artwork")).ToArray();
+                if (treads.Length == 0) throw new InvalidOperationException("The saved treads are missing from " + prefab);
+                int adjusted = 0;
+                foreach (var art in treads)
+                {
+                    var support = art.transform.parent.GetComponent<BoxCollider2D>();
+                    if (support == null || support.isTrigger || art.GetComponent<Collider2D>() != null)
+                        throw new InvalidOperationException("Preserve the " + prefab + " support for " + art.transform.parent.name);
+                    float top = support.transform.TransformPoint(support.offset + Vector2.up * (support.size.y * .5f)).y;
+                    var bounds = art.sprite.bounds;
+                    float deck = art.transform.TransformPoint(0f, bounds.min.y + bounds.size.y * treadHeight, 0f).y;
+                    if (Mathf.Abs(top - deck) < .001f) continue;
+                    var position = art.transform.localPosition;
+                    position.y += art.transform.parent.InverseTransformVector(Vector3.up * (top - deck)).y;
+                    art.transform.localPosition = position;
+                    adjusted++;
+                }
+                if (adjusted > 0 && PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                    throw new InvalidOperationException("Could not save the painted treads in " + prefab);
+                Debug.Log("PAINTED_TREADS " + prefab + " inspected=" + treads.Length + " adjusted=" + adjusted);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
         }
 
         private static Sprite PrepareSprite()

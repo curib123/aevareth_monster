@@ -73,7 +73,7 @@ namespace Aevareth.UI
             foreach(var row in _pool)row.gameObject.SetActive(false);
             int index=0;foreach(var item in _catalog.Items)
             {
-                if(item==null||item.Id==ItemIds.CaptureSigil)continue;
+                if(item==null||item.Id==ItemIds.CaptureSigil||item.IsFieldOnly)continue;
                 Button button;
                 if(index<_pool.Count)button=_pool[index];
                 else {button=Instantiate(_productTemplate,_products,false);_pool.Add(button);}
@@ -88,7 +88,10 @@ namespace Aevareth.UI
             }
             _products.sizeDelta=new Vector2(0,Mathf.Max(_productHeight,Mathf.CeilToInt(index/(float)Mathf.Max(1,_productColumns))*(_productHeight+_productGap)-_productGap));
             _selection.SetActive(false);_guidance.gameObject.SetActive(true);
-            _guidance.text="Choose an item. Accepted use takes one turn.";
+            BattleState battle = _previewSession != null ? _previewBattle : _owner.State;
+            _guidance.text = battle != null && battle.IsWildLegendary
+                ? $"Use a {Elements.DisplayName(battle.EnemyElement)} Prism while this Legendary is alive at {battle.LegendaryCaptureHpThreshold} HP or less."
+                : "Choose an item. Accepted use takes one turn.";
             _scroll.StopMovement();_scroll.verticalNormalizedPosition=1;
             _owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();Navigate();CommerceUi.Focus(_buttons.Count>0?_buttons[0]:_close);AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
             _revealedFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
@@ -134,8 +137,17 @@ namespace Aevareth.UI
             _selectedName.text=item.DisplayName+" \u00b7 "+Count(item)+" remaining";
             string target=item.Effect==ItemEffect.Capture||item.Effect==ItemEffect.Weaken?"enemy":
                 item.Effect==ItemEffect.Revive||item.Effect==ItemEffect.RestoreSkills?"companion":"active companion";
-            _selectedEffect.text=item.IsPrism?Mathf.RoundToInt((float)(_previewSession!=null?_previewBattle.PrismChance(item.PrismElement):_owner.PrismCaptureChance(item))*100f)+"% capture chance \u00b7 Works on every legal wild":item.Description;
             string error=_previewSession!=null?(Count(item)<=0?"No items remaining.":_previewBattle.ItemUseError(item)):_owner.ItemUseError(item);
+            _selectedEffect.text = item.Description;
+            if (item.IsPrism)
+            {
+                BattleState battle = _previewSession != null ? _previewBattle : _owner.State;
+                float chance = _previewSession != null ? (float)battle.PrismChance(item.PrismElement) : _owner.PrismCaptureChance(item);
+                string odds = Mathf.RoundToInt(chance * 100f) + "% capture chance";
+                _selectedEffect.text = battle != null && battle.IsWildLegendary
+                    ? $"{odds} · {battle.EnemyHp}/{battle.EnemyMaxHp} HP"
+                    : odds + " · Works on every legal wild";
+            }
             bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
                 item.TargetsCompanion;
             _use.GetComponentInChildren<Text>(true).text=item.IsPrism?"Use this Prism":chooseTarget?"Choose companion":"Use on "+target;

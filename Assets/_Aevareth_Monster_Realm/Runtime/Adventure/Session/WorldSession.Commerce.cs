@@ -88,6 +88,9 @@ namespace Aevareth.Adventure
 
         public string InventoryItemUseError(ItemDefinition item,string monsterId,string starterId,MonsterDefinition[] monsters)
         {
+            if(item?.Effect==ItemEffect.LearnSkill) return "Use this item from the companion's Skills tab.";
+            if(item?.Effect==ItemEffect.DrawTicket) return "Redeem this ticket at the Wayfarer Draw Hub.";
+            if(IsMonsterItem(item?.Id)) return MonsterItemUseError(item,monsterId,starterId,monsters);
             if(item==null || !item.IsValid || item.Effect!=ItemEffect.Heal&&item.Effect!=ItemEffect.Revive&&item.Effect!=ItemEffect.RestoreSkills) return "Use this item during battle.";
             if(Progress.GetItemCount(item.Id)<=0) return "No items remaining.";
             if(IsTravelling || Encounter!=null || HasPendingItemBattle) return "Finish the current journey action first.";
@@ -107,6 +110,7 @@ namespace Aevareth.Adventure
 
         public bool TryUseInventoryItem(CommerceCatalog catalog,string itemId,string monsterId,string starterId,MonsterDefinition[] monsters,string transactionId)
         {
+            if(IsMonsterItem(itemId)) return TryUseMonsterItem(catalog,itemId,monsterId,starterId,monsters,transactionId);
             ItemDefinition item=catalog!=null&&catalog.IsValid?catalog.FindItem(itemId):null;
             string operation="use-item:"+itemId+":"+monsterId;
             if(!CheckCommerceReceipt(transactionId,operation,out bool done)) return false;

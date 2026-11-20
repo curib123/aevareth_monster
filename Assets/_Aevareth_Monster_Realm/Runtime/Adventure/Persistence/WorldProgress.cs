@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace Aevareth.Adventure
 {
@@ -9,6 +10,7 @@ namespace Aevareth.Adventure
     /// <summary>Persistent region progress, independent of character creation.</summary>
     public sealed partial class WorldProgress
     {
+        private const string LegendaryDepletionPrefix = "legendary-depleted:";
         private readonly List<string> _completedNodes;
         private readonly List<string> _storyFlags;
         private readonly List<string> _capturedMonsterIds;
@@ -18,8 +20,10 @@ namespace Aevareth.Adventure
         private readonly Dictionary<string, int> _monsterExperience;
         private readonly Dictionary<string, NodeFacing> _facings;
         private readonly List<string> _depletedWildNodes;
+        internal readonly Dictionary<string, PendingMonsterProgression> PendingProgression =
+            new Dictionary<string, PendingMonsterProgression>(StringComparer.Ordinal);
 
-        public string CurrentMapId { get; internal set; }
+        public string CurrentMapId { get; private set; }
         public IReadOnlyCollection<string> CompletedNodes { get; }
         public IReadOnlyCollection<string> StoryFlags { get; }
         public IReadOnlyCollection<string> CapturedMonsterIds { get; }
@@ -51,12 +55,16 @@ namespace Aevareth.Adventure
             IEnumerable<KeyValuePair<string,int>> inventory = null,
             IEnumerable<KeyValuePair<string,string>> commerceTransactions = null,
             IEnumerable<string> commerceClaims = null, ItemBattleCheckpoint pendingItemBattle = null,
-            IEnumerable<string> equippedMonsterIds = null, int crystals = 0)
+            IEnumerable<string> equippedMonsterIds = null, int crystals = 0,
+            IEnumerable<string> fixedSkillSlots = null,
+            IEnumerable<PendingMonsterProgression> pendingProgression = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
             if (monsterRecovery != null) foreach (var record in monsterRecovery) _monsterRecovery.Add(record.MonsterId, record);
-            InitializeTraining(statAllocations, learnedSkills, equippedSkills);
+            InitializeTraining(statAllocations, learnedSkills, equippedSkills, fixedSkillSlots);
+            if (pendingProgression != null)
+                foreach (var pending in pendingProgression) PendingProgression.Add(pending.monsterId, pending.Copy());
             InitializeSkillUses(skillUses);
             _skillSeed = skillSeed;
             if (monsterSkillSeeds != null)
@@ -131,6 +139,9 @@ namespace Aevareth.Adventure
         public bool IsWildDepleted(string mapId, string nodeId) =>
             !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) && _depletedWildNodes.Contains(NodeKey(mapId, nodeId));
 
+        internal bool IsLegendaryDepleted(string mapId, string nodeId) =>
+            HasStoryFlag(LegendaryDepletionPrefix + NodeKey(mapId, nodeId));
+
         public WildOutcome GetIndividualOutcome(string mapId, string nodeId)
         {
             if (!HasCompleted(mapId, nodeId)) return WildOutcome.Available;
@@ -144,6 +155,21 @@ namespace Aevareth.Adventure
             GrantStoryFlag((captured ? "wild-captured/" : "wild-defeated/") + NodeKey(mapId, nodeId));
 
         internal void SetFacing(string mapId, NodeFacing facing) => _facings[mapId] = facing;
+        internal void SetCurrentMap(string mapId)
+        {
+            if (CurrentMapId != mapId && !string.IsNullOrEmpty(CurrentMapId)) ClearLegendaryDepletion(CurrentMapId);
+            CurrentMapId = mapId;
+        }
+
+        internal void DepleteLegendary(string mapId, string nodeId) =>
+            GrantStoryFlag(LegendaryDepletionPrefix + NodeKey(mapId, nodeId));
+
+        internal bool ClearLegendaryDepletion(string mapId)
+        {
+            string prefix = LegendaryDepletionPrefix + NodeKey(mapId, string.Empty);
+            return _storyFlags.RemoveAll(flag => flag.StartsWith(prefix, StringComparison.Ordinal)) > 0;
+        }
+
         internal void DepleteWild(string mapId, string nodeId) => AddUnique(_depletedWildNodes, NodeKey(mapId, nodeId));
         internal void ClearWildDepletion(string mapId)
         {
@@ -174,7 +200,8 @@ namespace Aevareth.Adventure
             var copy = new WorldProgress(CurrentMapId, _completedNodes, _storyFlags, _capturedMonsterIds, Coins,
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
                 _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
-                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds,Crystals);
+                _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds,Crystals,
+                _fixedSkillSlots,PendingProgression.Values);
             copy.Periodic = Periodic.Clone();
             return copy;
         }
@@ -185,10 +212,46 @@ namespace Aevareth.Adventure
             _equippedMonsterIds.AddRange(ids);
         }
 
-        internal void AddMonsterExperience(string monsterId, int experience)
+        internal void AddMonsterExperience(MonsterDefinition monster, int experience, bool presentGrowth = true)
         {
-            _monsterExperience[monsterId] = (int)Math.Min(MonsterGrowth.MaxExperience,
-                (long)GetMonsterExperience(monsterId) + Math.Max(0, experience));
+            if (monster == null || experience <= 0) return;
+            string id = monster.Id;
+            int before = GetMonsterExperience(id);
+            int after = (int)Math.Min(MonsterGrowth.MaxExperience, (long)before + experience);
+            int beforeLevel = MonsterGrowth.LevelFromExperience(before), afterLevel = MonsterGrowth.LevelFromExperience(after);
+            if (afterLevel == beforeLevel) { _monsterExperience[id] = after; return; }
+
+            MonsterStats beforeStats = GetMonsterStats(monster);
+            MaterializeSkills(monster);
+            string[] equipped = _equippedSkills[id];
+            _monsterExperience[id] = after;
+            if (!PendingProgression.TryGetValue(id, out var pending))
+                pending = new PendingMonsterProgression { monsterId = id, beforeExperience = before };
+            // New growth must be presented again, even when an earlier part of this receipt was already shown.
+            pending.growthPresented = false;
+            foreach (BattleSkill skill in FindSkillUnlocks(monster, beforeLevel, beforeStats)
+                .OrderBy(skill => SkillLearning.UnlockLevel(monster, skill)))
+            {
+                RecordUnlockedSkill(id, skill.Id);
+                int slot = Array.IndexOf(equipped, skill.Id);
+                if (slot < 0)
+                {
+                    // A slot is free when it is empty or holds a saved move this companion can no longer use.
+                    slot = Array.FindIndex(equipped, saved =>
+                        !SkillLearning.Eligible(BattleSkills.Find(saved), monster, afterLevel, default));
+                    if (slot >= 0) equipped[slot] = skill.Id;
+                }
+                if (presentGrowth) pending.skillUnlocks.Add(new PendingSkillUnlock { skillId = skill.Id, slot = slot });
+            }
+            if (!presentGrowth) return;
+            for (int level = beforeLevel + 1; level <= afterLevel; level++)
+            {
+                int stage = monster.GetEvolutionStage(level);
+                if (stage > monster.GetEvolutionStage(level - 1)) pending.evolutionStages.Add(stage);
+            }
+            if (pending.IsEmpty) return;
+            pending.afterExperience = after;
+            PendingProgression[id] = pending;
         }
 
         internal void InitializeMonsterExperience(string monsterId, int level)

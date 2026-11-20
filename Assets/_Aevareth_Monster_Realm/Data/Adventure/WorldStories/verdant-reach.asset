@@ -2060,7 +2060,11 @@ MonoBehaviour:
     RewardCoins: 50
     RewardExperience: 1250
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: growth-berry
+      Count: 1
+    - ItemId: draw-ticket
+      Count: 1
     Postgame: 0
   - Id: verdant-reach-star-3
     MapId: verdant-reach
@@ -2241,7 +2245,11 @@ MonoBehaviour:
     RewardCoins: 25
     RewardExperience: 100
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: learn-skill-item
+      Count: 1
     Postgame: 0
   Quests:
   - Id: verdant-reach-promise

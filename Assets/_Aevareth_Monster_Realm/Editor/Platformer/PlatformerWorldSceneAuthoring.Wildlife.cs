@@ -45,32 +45,42 @@ namespace Aevareth.Editor
             var monster = node.WildPool.Single();
             var expected = monster.GetFrontForLevel(monster.ResolveEncounterLevel(node.Level));
             var policy = MonsterStageSizing.Load();
-            string path = CampaignRoot + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[worldIndex];
-            Scene scene = default;
-            GameObject course = null;
-            try
+            bool Refresh(GameObject course)
             {
-                if (worldIndex == 0)
-                {
-                    scene = EditorSceneManager.OpenScene(VerdantScene, OpenSceneMode.Additive);
-                    course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single().gameObject;
-                }
-                else course = PrefabUtility.LoadPrefabContents(path);
                 var presentation = course.GetComponent<PlatformerStoryPresentation>();
                 var actors = new SerializedObject(presentation).FindProperty("_actors");
                 var actor = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
                     .Single(item => item.FindPropertyRelative("WorldId").stringValue == map.Id &&
                         item.FindPropertyRelative("LocationId").stringValue == location);
                 var visual = (GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue;
-                if (!MonsterStageSizingAuthoring.UpdateWorldEncounterSprite(visual, expected, policy)) return;
-                SaveExplorationCourse(course, path, scene, worldIndex);
-                Debug.Log("ARRIVAL_HABITAT_ARTWORK " + map.Id + "/" + location + " " + monster.Id + " level=" + node.Level);
+                return MonsterStageSizingAuthoring.UpdateWorldEncounterSprite(visual, expected, policy);
             }
-            finally
+
+            // Fit the scene's own ground placement before changing the inherited sprite.
+            string scenePath = CampaignRoot + "Scenes/Platformer/" + map.DisplayName + ".unity";
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+            try
             {
-                if (scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
-                else if (course != null) PrefabUtility.UnloadPrefabContents(course);
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                bool spriteChanged = Refresh(view.gameObject);
+                int labelsAdjusted = MonsterStageSizingAuthoring.EnsureWorldLabelClearance(view.gameObject, policy);
+                if (spriteChanged || labelsAdjusted > 0)
+                {
+                    EditorSceneManager.MarkSceneDirty(scene);
+                    if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + scenePath);
+                    Debug.Log("ARRIVAL_HABITAT_ARTWORK " + scenePath + " " + monster.Id + " level=" + node.Level + " labels=" + labelsAdjusted);
+                }
             }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+
+            if (worldIndex == 0) return;
+            string prefabPath = CampaignRoot + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[worldIndex];
+            var prefab = PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                if (Refresh(prefab)) SaveExplorationCourse(prefab, prefabPath, default, worldIndex);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(prefab); }
         }
 
         private static void AuthorWildlife(bool flightsOnly)

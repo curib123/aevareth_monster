@@ -9,13 +9,16 @@ namespace Aevareth.UI
     {
         [SerializeField] private Image _monsterTypeIcon;
         [SerializeField] private Sprite[] _monsterTypeIcons = System.Array.Empty<Sprite>();
+        [SerializeField] private Text _monsterSkillItemCount;
+        [SerializeField] private SkillLearningConfirmation _skillLearningConfirmation;
         private SkillRuneLibrary _runeLibrary;
         private MonsterCodexEntry _populatedSkillsEntry;
+        private int LearnSkillItemCount => _monsterSession?.Progress.GetItemCount(ItemIds.LearnSkillItem) ?? 0;
         private void ShowMonsterTab(int tab)
         {
             if(_entry==null||tab<0||tab>2||tab>0&&!_entry.Discovered)return;
-            _monsterTab=tab;_pendingMonsterSkill=null;
-            if(_monsterSkillNotice!=null)_monsterSkillNotice.text=string.Empty;
+            ResetSkillLearning();
+            _monsterTab=tab;
             RefreshDetail();
             if(_detailScroll!=null){_detailScroll.StopMovement();_detailScroll.verticalNormalizedPosition=1;}
         }
@@ -35,34 +38,86 @@ namespace Aevareth.UI
         }
         private void ChooseMonsterSkill(int index)
         {
-            if(_monsterTab!=1||_entry==null||!_entry.Discovered||index<0||index>=SkillLearning.Progression(_entry.Monster).Count)return;
-            if(!string.IsNullOrEmpty(_pendingMonsterSkill)){_pendingMonsterSkill=null;RefreshDetail();}
-            var skill=SkillLearning.Progression(_entry.Monster)[index];
-            SetMonsterSkillNotice(skill.DisplayName+" · "+skill.Description+ElementMatchupText.ForSkill(skill));
-            if(!_entry.Owned||_monsterSession==null)return;
-            if(!SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats))
-            {SetMonsterSkillNotice(skill.DisplayName+" · Unlocks at level "+SkillLearning.UnlockLevel(_entry.Monster,skill)+"\n"+skill.Description+ElementMatchupText.ForSkill(skill));return;}
-            foreach(var equipped in _entry.EquippedSkills)if(equipped!=null&&equipped.Id==skill.Id)
-                return;
-            if(!_monsterSession.TryLearnSkill(_entry.Id,skill.Id,_monsterStarter,_catalog))
-            {SetMonsterSkillNotice(_monsterSession.LastError);return;}
-            _pendingMonsterSkill=skill.Id;RefreshMonsterSnapshot();
-            SetMonsterSkillNotice(skill.DisplayName+" · Choose an equipped slot"+ElementMatchupText.ForSkill(skill));
+            if (_monsterTab != 1 || _entry == null || !_entry.Discovered || SkillLearningOpen) return;
+            var progression = SkillLearning.Progression(_entry.Monster);
+            if (index < 0 || index >= progression.Count) return;
+            _pendingMonsterSkill = null;
+            BattleSkill skill = progression[index];
+            string state = "Unlocks at level " + SkillLearning.UnlockLevel(_entry.Monster, skill);
+            bool unlocked = _entry.Owned && _monsterSession != null && HasMonsterSkill(_entry.KnownSkills, skill);
+            bool unequipped = unlocked && !HasMonsterSkill(_entry.EquippedSkills, skill);
+            if (unlocked)
+            {
+                if (!unequipped) state = "Equipped";
+                else if (_monsterSession.HasPendingProgressionFor(_entry.Id)) state = "Finish this companion's progression first";
+                else if (LearnSkillItemCount == 0) state = "Unequipped. Requires 1 " + SkillLearningConfirmation.ItemName;
+                else
+                {
+                    state = "Choose a slot to learn";
+                    _pendingMonsterSkill = skill.Id;
+                }
+            }
+            if (_monsterSkillNotice != null)
+                _monsterSkillNotice.text = skill.DisplayName + " \u00b7 " + state + "\n" + skill.Description + ElementMatchupText.ForSkill(skill);
+            RefreshDetail();
+            if (unequipped && _detailScroll != null)
+            {
+                _detailScroll.StopMovement();
+                _detailScroll.verticalNormalizedPosition = 1f;
+                if (_pendingMonsterSkill != null)
+                {
+                    int slot = 0;
+                    for (int i = 0; i < _entry.EquippedSkills.Count; i++)
+                        if (_entry.EquippedSkills[i] == null) { slot = i; break; }
+                    Select(_equippedPanels[slot].GetComponent<Button>());
+                }
+                else if (_monsterTabButtons.Length > 1) Select(_monsterTabButtons[1]);
+            }
         }
+
+        private static bool HasMonsterSkill(IReadOnlyList<BattleSkill> skills, BattleSkill skill)
+        {
+            foreach (BattleSkill candidate in skills)
+                if (candidate?.Id == skill.Id) return true;
+            return false;
+        }
+
+        private bool SkillLearningOpen => _skillLearningConfirmation != null && _skillLearningConfirmation.IsOpen;
+
         private void EquipMonsterSkill(int slot)
         {
-            if(_monsterTab!=1||_entry==null||!_entry.Owned||_monsterSession==null||string.IsNullOrEmpty(_pendingMonsterSkill))return;
-            if(!_monsterSession.TryEquipSkill(_entry.Id,_pendingMonsterSkill,slot,_monsterStarter,_catalog))
-            {SetMonsterSkillNotice(_monsterSession.LastError);return;}
-            _pendingMonsterSkill=null;RefreshMonsterSnapshot();
-            SetMonsterSkillNotice(string.Empty);
+            if (_monsterTab != 1 || _entry == null || !_entry.Owned || _monsterSession == null ||
+                _skillLearningConfirmation == null || SkillLearningOpen || slot < 0 || slot >= _entry.EquippedSkills.Count) return;
+            BattleSkill skill = BattleSkills.Find(_pendingMonsterSkill);
+            if (skill == null) return;
+            BattleSkill previous = _entry.EquippedSkills[slot];
+            Button origin = _equippedPanels[slot].GetComponent<Button>();
+            string monsterId = _entry.Id;
+            _skillLearningConfirmation.Show(skill, previous, slot, LearnSkillItemCount,
+                () => ConfirmMonsterSkill(monsterId, skill, previous?.Id, slot, origin),
+                () => { ConfigureNavigation(); Select(origin); });
         }
-        private void SetMonsterSkillNotice(string text)
+
+        private void ConfirmMonsterSkill(string monsterId, BattleSkill skill, string previousId, int slot, Button origin)
         {
-            if(_monsterSkillNotice==null)return;
-            _monsterSkillNotice.text=text;_monsterSkillNotice.gameObject.SetActive(_monsterTab==1&&!string.IsNullOrEmpty(text));
-            if(_frame!=null)LayoutDetails(_frame.rect.size);
+            if (_monsterTab != 1 || _entry?.Id != monsterId || _pendingMonsterSkill != skill.Id) return;
+            bool changed = _monsterSession.TryLearnSkill(monsterId, skill.Id, slot, previousId,
+                _monsterStarter, _catalog, System.Guid.NewGuid().ToString("N"));
+            if (changed || LearnSkillItemCount == 0) _pendingMonsterSkill = null;
+            if (_monsterSkillNotice != null)
+                _monsterSkillNotice.text = changed ? skill.DisplayName + " equipped in slot " + (slot + 1) + "." : _monsterSession.LastError;
+            RefreshMonsterSnapshot();
+            Select(changed ? _monsterTabButtons[1] : origin);
+            AevarethUiRuntime.PlayCue(changed ? "ui_confirm" : "ui_error");
         }
+
+        private void ResetSkillLearning()
+        {
+            _pendingMonsterSkill = null;
+            if (_skillLearningConfirmation != null) _skillLearningConfirmation.Dismiss();
+            if (_monsterSkillNotice != null) _monsterSkillNotice.text = string.Empty;
+        }
+
         private void RefreshDetail()
         {
             if(_entry==null)return;
@@ -122,6 +177,12 @@ namespace Aevareth.UI
             if(_runes!=null)_runes.gameObject.SetActive(_monsterPresentation==null&&_entry.Discovered);
             if(_equippedRoot!=null)_equippedRoot.gameObject.SetActive(_entry.Owned&&(_monsterPresentation==null?!growth:skills));
             if(_equippedLabel!=null)_equippedLabel.gameObject.SetActive(_entry.Discovered&&(_monsterPresentation==null?!growth:skills));
+            if (_monsterSkillItemCount != null)
+            {
+                _monsterSkillItemCount.gameObject.SetActive(_entry.Owned && skills);
+                _monsterSkillItemCount.text = SkillLearningConfirmation.ItemName + " \u00d7 " + LearnSkillItemCount +
+                    " \u00b7 1 per skill change";
+            }
             if(_formLabel!=null)_formLabel.gameObject.SetActive(_entry.Discovered&&overview);
             if(_stats!=null)_stats.gameObject.SetActive(_entry.Discovered&&overview&&_monsterPresentation==null);
             if(_detailBody!=null)_detailBody.gameObject.SetActive(overview);
@@ -242,13 +303,13 @@ namespace Aevareth.UI
             {
                 if(_skillPanels[i]==null)continue;
                 if(i>=progression.Count){_skillPanels[i].Show(null,null,0,string.Empty,false,true);_skillPanels[i].gameObject.SetActive(false);continue;}
-                BattleSkill skill=progression[i];bool learned=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
-                bool eligible=_entry.Owned&&SkillLearning.Eligible(skill,_entry.Monster,_entry.CompanionLevel,_entry.CompanionStats);
-                string state=isEquipped?"Equipped":learned?"Learned":
-                    eligible?"Available to learn":"Unlocks at level "+SkillLearning.UnlockLevel(_entry.Monster,skill);
+                BattleSkill skill=progression[i];bool unlocked=known.Contains(skill.Id),isEquipped=equipped.Contains(skill.Id);
+                string state=isEquipped?"Equipped":unlocked?"Unlocked \u00b7 Unequipped":
+                    "Locked \u00b7 Level "+SkillLearning.UnlockLevel(_entry.Monster,skill);
                 _skillPanels[i].SetCornerRoleVisible(false);
                 _skillPanels[i].SetLibraryLockVisible(true);
-                _skillPanels[i].Show(skill,Rune(skill),learned?_entry.GetSkillUses(skill):-1,state,!learned&&!eligible,true);
+                _skillPanels[i].Show(skill,Rune(skill),unlocked?_entry.GetSkillUses(skill):-1,state,!unlocked,true,
+                    preserveStateWhenDepleted:true);
             }
             _populatedSkillsEntry=_entry;
         }

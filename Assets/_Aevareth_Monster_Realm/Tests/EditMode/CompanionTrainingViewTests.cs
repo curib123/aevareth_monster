@@ -93,9 +93,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetEquippedSkills(_monster).Select(skill => skill.Id), Is.EqualTo(original));
             Assert.That(Text("TrainingStatus").text, Does.Contain("slot"));
             Button("TrainingSlot2").onClick.Invoke();
+            Assert.That(Text("Skill Learning Prompt").text, Does.Contain(BattleSkills.Find(original[2]).DisplayName));
+            Assert.That(Text("Skill Learning Cost").text, Does.Contain("1 Skill Memory Tome").And.Contain("1 owned"));
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
+            Confirmation.Confirm();
             var loaded = new WorldSession(_path);
             Assert.That(loaded.Progress.GetEquippedSkills(_monster)[2].Id, Is.EqualTo(water.Id));
             Assert.That(loaded.Progress.GetEquippedSkills(_monster).Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(4));
+            Assert.That(loaded.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.Zero);
+            Assert.That(loaded.Progress.GetKnownSkillIds(_monster), Does.Contain(original[2]));
             Assert.That(loaded.Progress.ActiveMonsterId, Is.Empty);
         }
 
@@ -141,13 +147,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Button("TrainingSlot1").interactable, Is.True);
             File.Delete(_path); Directory.CreateDirectory(_path);
             Button("TrainingSlot1").onClick.Invoke();
+            Confirmation.Confirm();
             Assert.That(changes, Is.Zero);
+            Assert.That(session.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
             Assert.That(session.Progress.GetEquippedSkills(_monster)[1].Id, Is.EqualTo(originalSlot));
             Assert.That(Text("TrainingStatus").text, Is.EqualTo(session.LastError));
             Assert.That(Button("TrainingSlot1").interactable, Is.True);
 
             Directory.Delete(_path);
             Button("TrainingSlot1").onClick.Invoke();
+            Confirmation.Confirm();
             Assert.That(changes, Is.EqualTo(1));
             Assert.That(new WorldSession(_path).Progress.GetEquippedSkills(_monster)[1].Id, Is.EqualTo(water.Id));
         }
@@ -181,17 +190,18 @@ namespace Aevareth.Tests.EditMode
             WorldSession session = SessionAtLevel(1);
             _view.Open(session, _monster.Id, new[] { _monster }, _monster.Id, null, null);
             Button("CompanionTrainingSkillsTab").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(21));
-            BattleSkill locked = BattleSkills.Find(_monster.SkillProgression[4]);
+            var progression = SkillLearning.Progression(_monster);
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(progression.Count));
+            BattleSkill locked = progression.First(skill => SkillLearning.UnlockLevel(_monster, skill) > 1);
             Assert.That(Button("TrainSkill_" + locked.Id).interactable, Is.True, "Locked move descriptions must remain reachable by controller.");
             string original = File.ReadAllText(_path);
             Button("TrainSkill_" + locked.Id).onClick.Invoke();
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Button("TrainingElementFilter").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(12));
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(progression.Count(skill => skill.Element == MapElement.Grass)));
             Assert.That(Text("TrainingElementFilterLabel").text, Does.Contain("LAND"));
-            for (int i = 0; i < 10; i++) Button("TrainingElementFilter").onClick.Invoke();
-            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(21));
+            for (int i = 0; i < Elements.All.Count; i++) Button("TrainingElementFilter").onClick.Invoke();
+            Assert.That(_view.GetComponentsInChildren<Button>().Count(button => button.name.StartsWith("TrainSkill_")), Is.EqualTo(progression.Count));
         }
 
         [Test]
@@ -208,10 +218,12 @@ namespace Aevareth.Tests.EditMode
 
         private WorldSession SessionAtLevel(int level)
         {
-            File.WriteAllText(_path, "{\"version\":7,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(level) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}");
+            File.WriteAllText(_path, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                MonsterGrowth.ExperienceForLevel(level) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]," +
+                "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             return new WorldSession(_path);
         }
+        private SkillLearningConfirmation Confirmation => _view.GetComponentInChildren<SkillLearningConfirmation>(true);
         private Button Button(string name) => _view.GetComponentsInChildren<Button>(true).Single(button => button.name == name);
         private Text Text(string name) => _view.GetComponentsInChildren<Text>(true).Single(text => text.name == name);
     }

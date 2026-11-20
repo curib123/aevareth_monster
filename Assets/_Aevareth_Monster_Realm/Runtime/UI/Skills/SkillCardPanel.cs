@@ -110,7 +110,8 @@ namespace Aevareth.UI
             _showLibraryLock=visible;_archiveValid=false;
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(visible&&_skillLocked&&_skill!=null);
         }
-        public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false,bool authoredBattleLayout=false)
+        public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false,bool authoredBattleLayout=false,
+            bool preserveStateWhenDepleted=false)
         {
             EnsureVisuals();
             if(_archiveValid){_role.gameObject.SetActive(true);SetFont(_effect,24);}
@@ -130,7 +131,8 @@ namespace Aevareth.UI
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(_showLibraryLock&&locked&&skill!=null);
             _effect.text=skill?.Description??string.Empty;
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
-            _state.text=skill==null?"Choose a learned move":(depleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
+            _state.text=skill==null?"Choose a learned move":
+                (depleted&&!preserveStateWhenDepleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
             _state.gameObject.SetActive(!string.IsNullOrEmpty(_state.text));
             if(locked&&!compact){int separator=_state.text.IndexOf(" · ",System.StringComparison.Ordinal);if(separator>=0)_state.text=_state.text.Substring(0,separator)+"\n"+_state.text.Substring(separator+3);}
             if(_shell!=null)_shell.Element=skill!=null?skill.Element:MapElement.Grass;

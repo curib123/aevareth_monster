@@ -22,8 +22,8 @@ namespace Aevareth.Editor
         public sealed class Report
         {
             public string Policy, Starter, Blocker;
-            public int Seed, StartingPrisms;
-            public bool Completed;
+            public int Seed, StartingPrisms, OpeningCoins, OpeningCrystals;
+            public bool Completed, ShopPurchasesAllowed;
             public WorldResult[] Worlds;
         }
 
@@ -32,6 +32,7 @@ namespace Aevareth.Editor
         {
             public string World;
             public int Coins, Crystals, BattleXp, QuestXp, CatchUpXp, Camps, Jobs, Investigations, Chests, PracticeWins;
+            public int CoinBalance, CrystalBalance, ShopCoinsSpent;
             public string[] Party, RemainingItems;
             public BattleResult[] Battles;
         }
@@ -64,7 +65,26 @@ namespace Aevareth.Editor
             Debug.Log($"Campaign strategy audit completed {reports.Count(report => report.Completed)}/{reports.Count} journeys.");
         }
 
-        public static Report Simulate(Strategy policy, string starter, int seed)
+        public static Report Simulate(Strategy policy, string starter, int seed) =>
+            Simulate(policy, starter, seed, allowShopPurchases: true);
+
+        public static Report Simulate(Strategy policy, string starter, int seed, bool allowShopPurchases) =>
+            WithJourney(policy, starter, seed, journey => journey.Play(), allowShopPurchases);
+
+        // The physical PlayMode fixture supplies an approach for every stop in its loaded course.
+        public static void ReachHiddenRefuge(string worldId,
+            Action<WorldSession, MapDefinition, MapNodeDefinition> approach)
+        {
+            WithJourney(Strategy.MainStory, "leafkit", 7, journey =>
+            {
+                var report = journey.Play(worldId, approach);
+                journey.ReachHiddenRefuge(worldId, report.Blocker);
+                return report;
+            });
+        }
+
+        private static T WithJourney<T>(Strategy policy, string starter, int seed, Func<Journey, T> play,
+            bool allowShopPurchases = true)
         {
             if (!JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a batch Editor with AEVARETH_TEST_SESSION.");
@@ -74,7 +94,7 @@ namespace Aevareth.Editor
             string path = Path.Combine(directory, "campaign-strategy-" + Guid.NewGuid().ToString("N") + ".json");
             try
             {
-                return new Journey(path, policy, starter, seed).Play();
+                return play(new Journey(path, policy, starter, seed, allowShopPurchases));
             }
             finally { File.Delete(path); }
         }
@@ -85,6 +105,7 @@ namespace Aevareth.Editor
             private readonly Strategy _policy;
             private readonly string _starter;
             private readonly int _seed;
+            private readonly bool _allowShopPurchases;
             private readonly RealmAdventureCatalog _catalog = RealmAdventureCatalog.Load();
             private readonly CommerceCatalog _commerce = CommerceCatalog.Load();
             private readonly MapDefinition[] _maps = RealmAdventureContent.WorldIds
@@ -96,11 +117,13 @@ namespace Aevareth.Editor
             private readonly List<BattleResult> _battles = new List<BattleResult>();
             private MapDefinition _map;
             private WorldResult _result;
+            private Action<WorldSession, MapDefinition, MapNodeDefinition> _approach;
             private int _coinsAtEntry, _crystalsAtEntry;
 
-            public Journey(string path, Strategy policy, string starter, int seed)
+            public Journey(string path, Strategy policy, string starter, int seed, bool allowShopPurchases)
             {
                 _policy = policy; _starter = starter; _seed = seed;
+                _allowShopPurchases = allowShopPurchases;
                 var fresh = new WorldSession(path, () => TrialTime);
                 if (!fresh.TryInitializeAdventure(_catalog, _commerce, starter, _monsters))
                     throw new InvalidOperationException(fresh.LastError);
@@ -114,7 +137,7 @@ namespace Aevareth.Editor
                 _session = new WorldSession(path, () => TrialTime);
             }
 
-            public Report Play()
+            public Report Play(string refugeWorldId = null, Action<WorldSession, MapDefinition, MapNodeDefinition> approach = null)
             {
                 Require(_session.TryInitializeAdventure(_catalog, _commerce, _starter, _monsters));
                 Require(_session.EnsureStarterLevel(_starter, _monsters));
@@ -122,18 +145,23 @@ namespace Aevareth.Editor
                 var report = new Report
                 {
                     Policy = _policy.ToString(), Starter = _starter, Seed = _seed,
+                    OpeningCoins = _session.Progress.Coins,
+                    OpeningCrystals = _session.Progress.Crystals,
+                    ShopPurchasesAllowed = _allowShopPurchases,
                     StartingPrisms = _commerce.Items.Where(item => item.IsPrism).Sum(item => _session.Progress.GetItemCount(item.Id))
                 };
                 for (int step = 0; step < 400 && !PostgameRules.MainAdventureComplete(_session.Progress); step++)
                 {
                     var map = _maps.Single(candidate => candidate.Id == _session.Progress.CurrentMapId);
                     if (_map != map) BeginWorld(map);
+                    _approach = map.Id == refugeWorldId ? approach : null;
                     var next = ExplorationGuidance.Destination(_session, map) ?? ExplorationGuidance.NextStep(_session, map);
                     if (next == null)
                     {
                         report.Blocker = map.Id + ": " + _session.GetQuestObjective();
                         break;
                     }
+                    if (_approach != null && next.Trigger == NodeTrigger.Boss) return report;
                     var stop = ChooseOptional(next) ?? next;
                     if (stop.Trigger == NodeTrigger.Portal)
                     {
@@ -167,6 +195,26 @@ namespace Aevareth.Editor
                 return report;
             }
 
+            public void ReachHiddenRefuge(string worldId, string blocker)
+            {
+                if (_map?.Id != worldId || _approach == null || blocker != null)
+                    throw new InvalidOperationException("Could not reach " + worldId + ": " + blocker);
+                var refuge = _map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
+                var gate = _map.Nodes.Single(node => node.Id == "wild-ruins");
+                for (int attempt = 0; attempt < 3 && !_session.Progress.HasCompleted(_map.Id, gate.Id); attempt++)
+                {
+                    RestBefore(gate);
+                    PrepareParty(gate);
+                    Reach(gate);
+                    Visit(gate, _session.GetAdventureActivity(_map, gate), false);
+                }
+                if (!_session.Progress.HasCompleted(_map.Id, gate.Id))
+                    throw new InvalidOperationException(worldId + "/" + gate.Id + " must be won to open the hidden refuge.");
+                if (!_session.IsNodeVisible(_map, refuge) || !_session.CanReachPlatformerLocation(_map, refuge, out _))
+                    throw new InvalidOperationException(worldId + "/" + refuge.Id + " did not open after the ruins battle.");
+                _approach(_session, _map, refuge);
+            }
+
             private void BeginWorld(MapDefinition map)
             {
                 _map = map;
@@ -175,13 +223,18 @@ namespace Aevareth.Editor
                 _crystalsAtEntry = _session.Progress.Crystals;
                 _battles.Clear();
                 _worlds.Add(_result);
+                var arrival = _session.GetCurrentNode(map);
+                if (arrival?.Trigger == NodeTrigger.None && !_session.Progress.HasCompleted(map.Id, arrival.Id))
+                    Require(_session.CompleteNode(map, arrival));
             }
 
             private void FinishWorld()
             {
                 if (_result == null || _result.Battles != null) return;
-                _result.Coins = _session.Progress.Coins - _coinsAtEntry;
-                _result.Crystals = _session.Progress.Crystals - _crystalsAtEntry;
+                _result.CoinBalance = _session.Progress.Coins;
+                _result.CrystalBalance = _session.Progress.Crystals;
+                _result.Coins = _result.CoinBalance - _coinsAtEntry;
+                _result.Crystals = _result.CrystalBalance - _crystalsAtEntry;
                 _result.Jobs = _catalog.Quests.Count(quest => quest.MapId == _map.Id && _session.IsLocalJobFinished(quest));
                 _result.Investigations = OptionalInvestigations().Count(quest => quest.ActivityIds.All(_session.IsAdventureComplete));
                 _result.Party = _session.GetEquippedMonsters(_starter, _monsters)
@@ -313,18 +366,44 @@ namespace Aevareth.Editor
 
             private void EquipForEncounter(MonsterDefinition monster, TrainerTeamMember[] team)
             {
-                var known = _session.Progress.GetKnownSkillIds(monster).Select(BattleSkills.Find).ToArray();
-                var shield = known.Where(skill => skill.Kind == SkillKind.Shield)
+                var available = _session.Progress.GetKnownSkillIds(monster).Select(BattleSkills.Find).ToArray();
+                var shield = available.Where(skill => skill.Kind == SkillKind.Shield)
                     .OrderByDescending(skill => skill.ShieldHpPercent).FirstOrDefault();
-                var wanted = known.Where(skill => skill.DealsDamage).OrderByDescending(skill => DamageRank(skill, team))
+                var wanted = available.Where(skill => skill.DealsDamage).OrderByDescending(skill => DamageRank(skill, team))
                     .Take(shield == null ? 4 : 3).ToList();
                 if (shield != null) wanted.Add(shield);
+                foreach (var receipt in _session.GetPendingProgression(new[] { monster }))
+                {
+                    foreach (var evolution in receipt.Evolutions)
+                        Require(_session.TryCompleteEvolution(monster.Id, evolution.Stage));
+                    foreach (var skill in receipt.NewSkills)
+                    {
+                        bool needsChoice = _session.GetPendingSkillUnlockSlot(monster.Id, skill.Id) == WorldSession.PendingSkillChoice;
+                        Require(_session.TryRevealSkillUnlock(monster.Id, skill.Id));
+                        if (!needsChoice) continue;
+                        var equipped = _session.Progress.GetEquippedSkills(monster);
+                        int slot = wanted.Contains(skill)
+                            ? Enumerable.Range(0, equipped.Count).First(index => !wanted.Contains(equipped[index]))
+                            : WorldSession.PendingSkillChoice;
+                        Require(_session.TryResolveSkillUnlock(monster.Id, skill.Id, slot,
+                            slot >= 0 ? equipped[slot]?.Id : null, _starter, _monsters));
+                    }
+                }
                 foreach (var skill in wanted)
                 {
                     var equipped = _session.Progress.GetEquippedSkills(monster);
                     if (equipped.Contains(skill)) continue;
                     int slot = Enumerable.Range(0, equipped.Count).First(index => !wanted.Contains(equipped[index]));
-                    Require(_session.TryEquipSkill(monster.Id, skill.Id, slot, _starter, _monsters));
+                    if (_session.Progress.GetItemCount(ItemIds.LearnSkillItem) == 0)
+                    {
+                        if (!_allowShopPurchases) continue;
+                        var item = _commerce.FindItem(ItemIds.LearnSkillItem);
+                        if (_session.Progress.Coins < item.Price) continue;
+                        int before = _session.Progress.Coins;
+                        Require(_session.TryPurchaseItem(_commerce, item.Id, 1, Token()));
+                        _result.ShopCoinsSpent += before - _session.Progress.Coins;
+                    }
+                    Require(_session.TryLearnSkill(monster.Id, skill.Id, slot, equipped[slot]?.Id, _starter, _monsters, Token()));
                 }
             }
 
@@ -333,6 +412,7 @@ namespace Aevareth.Editor
 
             private void Reach(MapNodeDefinition node)
             {
+                _approach?.Invoke(_session, _map, node);
                 if (_session.GetCurrentNode(_map) == node) return;
                 Require(_session.TryBeginPlatformerTravel(_map, node.Id));
                 Require(_session.ArriveAtNode());

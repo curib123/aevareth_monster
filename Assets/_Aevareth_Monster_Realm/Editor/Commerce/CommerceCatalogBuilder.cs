@@ -10,6 +10,27 @@ namespace Aevareth.Editor
     {
         public static void Build() { RealmRulesResourceBuilder.Build(); }
 
+        [MenuItem("Tools/Aevareth/Commerce/Author Learn Skill Item")]
+        public static void AuthorLearnSkillItemBatch()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            var catalog = CommerceCatalog.Load();
+            if (catalog == null || !catalog.IsValid) throw new InvalidOperationException("The saved commerce catalog is unavailable.");
+            var defaults = CommerceCatalog.CreateDefaults();
+            try
+            {
+                catalog.AddMissingItem(defaults.FindItem(ItemIds.LearnSkillItem));
+                var item = catalog.FindItem(ItemIds.LearnSkillItem);
+                if (item.Icon == null)
+                    item.Icon = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_codex.png");
+                if (item.Icon == null) throw new InvalidOperationException("The Learn Skill Item artwork is unavailable.");
+                EditorUtility.SetDirty(catalog);
+                AssetDatabase.SaveAssets();
+            }
+            finally { UnityEngine.Object.DestroyImmediate(defaults); }
+        }
+
         [MenuItem("Tools/Aevareth/Append Expanded Consumables (Validation Only)")]
         public static void AppendExpandedConsumables()
         {

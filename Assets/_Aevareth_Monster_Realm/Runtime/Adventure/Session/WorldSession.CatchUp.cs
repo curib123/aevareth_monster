@@ -35,7 +35,7 @@ namespace Aevareth.Adventure
             WorldProgress updated = Progress.Copy();
             int previousMaximum = updated.GetMonsterStats(starter).MaxHp;
             bool healthy = updated.GetMonsterHp(starter) >= previousMaximum;
-            updated.AddMonsterExperience(starter.Id, floor - updated.GetMonsterExperience(starter.Id));
+            updated.AddMonsterExperience(starter, floor - updated.GetMonsterExperience(starter.Id), presentGrowth: false);
             updated.MaterializeSkills(starter);
             // A healthy first bond stays at full health; an injured one keeps its HP and recovers normally.
             if (healthy)
@@ -53,7 +53,7 @@ namespace Aevareth.Adventure
             {
                 int existing=updated.GetMonsterExperience(monster.Id);
                 if(existing>=floor)continue;
-                updated.AddMonsterExperience(monster.Id,floor-existing);updated.MaterializeSkills(monster);
+                updated.AddMonsterExperience(monster,floor-existing);
             }
         }
     }

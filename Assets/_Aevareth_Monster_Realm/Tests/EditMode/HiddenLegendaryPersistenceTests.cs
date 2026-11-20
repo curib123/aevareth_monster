@@ -12,7 +12,7 @@ namespace Aevareth.Tests.EditMode
     {
         private string _folder, _path;
         private MonsterDefinition _hero, _legendary;
-        private MapDefinition _map;
+        private MapDefinition _map, _otherMap;
         private MapNodeDefinition Secret => _map.Nodes[0];
         private MonsterDefinition[] Monsters => new[] { _hero, _legendary };
 
@@ -37,12 +37,16 @@ namespace Aevareth.Tests.EditMode
                     HideUntilUnlocked = true, RewardCoins = 23 },
                 new MapNodeDefinition { Id = "path", Trigger = NodeTrigger.None }
             };
+            _otherMap = ScriptableObject.CreateInstance<MapDefinition>();
+            _otherMap.Id = "other-realm";
+            _otherMap.Nodes = new[] { new MapNodeDefinition { Id = "arrival", Trigger = NodeTrigger.None } };
         }
 
         [TearDown]
         public void TearDown()
         {
             Object.DestroyImmediate(_hero); Object.DestroyImmediate(_legendary); Object.DestroyImmediate(_map);
+            Object.DestroyImmediate(_otherMap);
             Assert.That(Path.GetFullPath(_folder).StartsWith(Path.GetFullPath(Path.Combine(Path.GetTempPath(),
                 "AevarethHiddenLegendary")) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase), Is.True);
             if (Directory.Exists(_folder)) Directory.Delete(_folder, true);
@@ -63,7 +67,7 @@ namespace Aevareth.Tests.EditMode
             return world.CreateBattle("hero", Monsters, seed);
         }
 
-        private void LeaveAndReturn(WorldSession world)
+        private void WalkAwayAndBack(WorldSession world)
         {
             Assert.That(world.TryBeginPlatformerTravel(_map, "path"), Is.True, world.LastError);
             Assert.That(world.ArriveAtNode(), Is.True, world.LastError);
@@ -95,8 +99,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.HasStoryFlag("legendary-discovered:hidden-legend"), Is.False);
         }
 
-        [Test]
-        public void DefeatingHiddenLegendaryPermanentlyClosesEncounterAndPreventsRewardFarming()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DefeatingHiddenLegendaryClosesOnlyThisVisitAndPreventsRewardFarming(bool leaveThroughAtlas)
         {
             var world = Load(); var battle = Battle(world);
             Assert.That(world.TryBattleAttack(battle), Is.True, world.LastError);
@@ -104,31 +109,66 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.HasStoryFlag("legendary-defeated:hidden-legend"), Is.True);
             Assert.That(world.Progress.HasStoryFlag("legendary-captured:hidden-legend"), Is.False);
             int coins = world.Progress.Coins, experience = world.Progress.GetMonsterExperience(_hero.Id);
-            LeaveAndReturn(world);
+            WalkAwayAndBack(world);
             Assert.That(world.HasNodeEvent(_map, Secret), Is.False);
             Assert.That(world.GetWildPreview(_map, Secret, 1), Is.Null);
             Assert.That(world.IsNodeVisible(_map, Secret), Is.False);
             Assert.That(world.VisitNode(_map, Secret.Id, 1), Is.EqualTo(NodeVisitResult.Empty));
             Assert.That(world.Progress.Coins, Is.EqualTo(coins));
             Assert.That(world.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(experience));
-            Assert.That(new WorldSession(_path).HasNodeEvent(_map, Secret), Is.False);
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.TryEnterWorld(_map), Is.True, reopened.LastError);
+            Assert.That(reopened.HasNodeEvent(_map, Secret), Is.False);
+            if (leaveThroughAtlas)
+                Assert.That(reopened.TryLeaveWorld(_map), Is.True, reopened.LastError);
+            else
+                Assert.That(reopened.TryEnterWorld(_otherMap), Is.True, reopened.LastError);
+            reopened = new WorldSession(_path);
+            Assert.That(reopened.TryEnterWorld(_map), Is.True, reopened.LastError);
+            Assert.That(reopened.GetCurrentNode(_map), Is.SameAs(Secret));
+            Assert.That(reopened.Progress.HasSeenMonster(_legendary.Id), Is.True);
+            Assert.That(reopened.Progress.HasStoryFlag("legendary-discovered:hidden-legend"), Is.True);
+            Assert.That(reopened.GetWildPreview(_map, Secret, 2), Is.SameAs(_legendary));
+            var retry = Battle(reopened, 2);
+            Assert.That(reopened.TryBattleAttack(retry), Is.True, reopened.LastError);
+            Assert.That(retry.Victory, Is.True);
+            Assert.That(reopened.HasNodeEvent(_map, Secret), Is.False);
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(reopened.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(experience));
         }
 
-        [Test]
-        public void CapturingHiddenLegendaryAtOneHpPersistsLevelOneAndCannotRepeatAfterRelease()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CapturingHiddenLegendaryPersistsLevelOneAndCannotRepeatAfterRelease(bool defeatedOnEarlierVisit)
         {
             var prism = CommerceCatalog.Load().PrismFor(MapElement.Grass);
             for (int seed = 0; seed < 100; seed++)
             {
-                var world = Load(); var battle = Battle(world, seed);
+                var world = Load();
+                if (defeatedOnEarlierVisit)
+                {
+                    Assert.That(world.TryBattleAttack(Battle(world)), Is.True, world.LastError);
+                    Assert.That(world.TryEnterWorld(_otherMap), Is.True, world.LastError);
+                    Assert.That(world.TryEnterWorld(_map), Is.True, world.LastError);
+                }
+                int coins = world.Progress.Coins, experience = world.Progress.GetMonsterExperience(_hero.Id);
+                var battle = Battle(world, seed);
                 Assert.That(battle.EnemyHp, Is.EqualTo(1));
                 Assert.That(world.TryCapturePrism(battle, prism.Id, "hidden-capture-" + seed, battle.TurnNumber), Is.True, world.LastError);
                 if (!battle.Captured) continue;
                 Assert.That(world.Progress.HasStoryFlag("legendary-captured:hidden-legend"), Is.True);
-                Assert.That(world.Progress.HasStoryFlag("legendary-defeated:hidden-legend"), Is.False);
+                Assert.That(world.Progress.HasStoryFlag("legendary-defeated:hidden-legend"), Is.EqualTo(defeatedOnEarlierVisit));
+                if (defeatedOnEarlierVisit)
+                {
+                    Assert.That(world.Progress.Coins, Is.EqualTo(coins));
+                    Assert.That(world.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(experience));
+                }
                 Assert.That(world.Progress.GetMonsterLevel(_legendary.Id), Is.EqualTo(1));
                 Assert.That(world.TryRemoveMonster(_legendary.Id, _hero.Id, Monsters), Is.True, world.LastError);
-                var reopened = new WorldSession(_path); reopened.SelectMap(_map); LeaveAndReturn(reopened);
+                var reopened = new WorldSession(_path);
+                Assert.That(reopened.TryLeaveWorld(_map), Is.True, reopened.LastError);
+                Assert.That(reopened.TryEnterWorld(_otherMap), Is.True, reopened.LastError);
+                Assert.That(reopened.TryEnterWorld(_map), Is.True, reopened.LastError);
                 Assert.That(reopened.Progress.CapturedMonsterIds, Does.Not.Contain(_legendary.Id));
                 Assert.That(reopened.Progress.HasStoryFlag("legendary-captured:hidden-legend"), Is.True);
                 Assert.That(reopened.HasNodeEvent(_map, Secret), Is.False);
@@ -157,37 +197,46 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void FailedDepartureSaveDoesNotReopenDefeatedEncounter()
+        {
+            var world = Load();
+            Assert.That(world.TryBattleAttack(Battle(world)), Is.True, world.LastError);
+            File.Delete(_path); Directory.CreateDirectory(_path);
+            Assert.That(world.TryLeaveWorld(_map), Is.False);
+            Assert.That(world.HasNodeEvent(_map, Secret), Is.False);
+            Directory.Delete(_path);
+            Assert.That(world.TryLeaveWorld(_map), Is.True, world.LastError);
+            Assert.That(new WorldSession(_path).HasNodeEvent(_map, Secret), Is.True);
+        }
+
+        [Test]
         public void LegacyRepeatCheckpointCanFinishWithoutReacquiringReleasedLegendaryOrAwardingRewards()
         {
             var prism = CommerceCatalog.Load().PrismFor(MapElement.Grass);
-            for (int seed = 0; seed < 100; seed++)
-            {
-                // Reproduce an accepted pre-upgrade replay checkpoint using its former unrestricted acquisition rules.
-                _legendary.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
-                var world = Load(",\"monsterExperience\":[{\"monsterId\":\"hidden-legend\",\"experience\":0}]");
-                Battle(world, seed);
-                _legendary.AcquisitionMethods = MonsterAcquisitionMethods.SecretEncounter;
-                var reopened = new WorldSession(_path);
-                Assert.That(reopened.TryResumeItemBattle(new[] { _map }, Monsters, _hero.Id), Is.True, reopened.LastError);
-                var battle = reopened.CreateBattle(_hero.Id, Monsters, 999);
-                int coins = reopened.Progress.Coins, experience = reopened.Progress.GetMonsterExperience(_hero.Id);
-                Assert.That(reopened.TryCapturePrism(battle, prism.Id, "legacy-hidden-capture-" + seed, battle.TurnNumber), Is.True, reopened.LastError);
-                if (!battle.Captured) continue;
-                Assert.That(reopened.HasPendingBattle, Is.False);
-                Assert.That(reopened.Encounter, Is.Null);
-                Assert.That(reopened.Progress.CapturedMonsterIds, Does.Not.Contain(_legendary.Id));
-                Assert.That(reopened.Progress.Coins, Is.EqualTo(coins));
-                Assert.That(reopened.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(experience));
-                Assert.That(new WorldSession(_path).HasNodeEvent(_map, Secret), Is.False);
-                return;
-            }
-            Assert.Fail("Expected a successful legacy battle result in the deterministic seed range.");
+            // Reproduce an accepted pre-upgrade replay checkpoint using its former unrestricted acquisition rules.
+            _legendary.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
+            var world = Load(",\"monsterExperience\":[{\"monsterId\":\"hidden-legend\",\"experience\":0}]");
+            Battle(world);
+            _legendary.AcquisitionMethods = MonsterAcquisitionMethods.SecretEncounter;
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.TryResumeItemBattle(new[] { _map }, Monsters, _hero.Id), Is.True, reopened.LastError);
+            var battle = reopened.CreateBattle(_hero.Id, Monsters, 999);
+            int coins = reopened.Progress.Coins, experience = reopened.Progress.GetMonsterExperience(_hero.Id);
+            Assert.That(reopened.PrismCaptureChance(battle, prism), Is.Zero);
+            Assert.That(reopened.TryCapturePrism(battle, prism.Id, "legacy-hidden-capture", battle.TurnNumber), Is.False);
+            Assert.That(reopened.LastError, Does.Contain("already been claimed"));
+            Assert.That(reopened.Progress.GetItemCount(prism.Id), Is.EqualTo(1));
+            Assert.That(reopened.TryBattleAttack(battle), Is.True, reopened.LastError);
+            Assert.That(reopened.HasPendingBattle, Is.False);
+            Assert.That(reopened.Encounter, Is.Null);
+            Assert.That(reopened.Progress.CapturedMonsterIds, Does.Not.Contain(_legendary.Id));
+            Assert.That(reopened.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(reopened.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(experience));
+            Assert.That(new WorldSession(_path).HasNodeEvent(_map, Secret), Is.False);
         }
 
         [TestCase(",\"capturedMonsterIds\":[\"hidden-legend\"]")]
         [TestCase(",\"monsterExperience\":[{\"monsterId\":\"hidden-legend\",\"experience\":0}]")]
-        [TestCase(",\"completedNodes\":[\"hidden-realm/secret-refuge\"]")]
-        [TestCase(",\"storyFlags\":[\"legendary-defeated:hidden-legend\"]")]
         [TestCase(",\"storyFlags\":[\"legendary-captured:hidden-legend\"]")]
         public void ExistingTerminalEvidencePreventsHiddenEncounterWithoutRewritingOlderSaves(string extra)
         {
@@ -197,6 +246,20 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.IsNodeVisible(_map, Secret), Is.False);
             Assert.That(world.Encounter, Is.Null);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+        }
+
+        [TestCase(",\"storyFlags\":[\"legendary-defeated:hidden-legend\"]")]
+        [TestCase(",\"completedNodes\":[\"hidden-realm/secret-refuge\"],\"depletedWildNodes\":[\"hidden-realm/secret-refuge\"]")]
+        public void LegacyDefeatReopensWithoutAwardingVictoryRewardsAgain(string extra)
+        {
+            var world = Load(extra); string before = File.ReadAllText(_path);
+            int coins = world.Progress.Coins, experience = world.Progress.GetMonsterExperience(_hero.Id);
+            Assert.That(world.HasNodeEvent(_map, Secret), Is.True);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+            Assert.That(world.TryBattleAttack(Battle(world)), Is.True, world.LastError);
+            Assert.That(world.Progress.Coins, Is.EqualTo(coins));
+            Assert.That(world.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(experience));
+            Assert.That(world.HasNodeEvent(_map, Secret), Is.False);
         }
 
         [TestCase(false)]
@@ -236,7 +299,7 @@ namespace Aevareth.Tests.EditMode
             var world = Load();
             Assert.That(world.VisitNode(_map, Secret.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(world.ResolveEncounter(true, false), Is.True, world.LastError);
-            LeaveAndReturn(world);
+            WalkAwayAndBack(world);
             Assert.That(world.HasNodeEvent(_map, Secret), Is.True);
             Assert.That(world.VisitNode(_map, Secret.Id, 2), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(world.Progress.HasStoryFlag("legendary-defeated:hidden-legend"), Is.False);

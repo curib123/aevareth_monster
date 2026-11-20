@@ -2673,7 +2673,11 @@ MonoBehaviour:
     RewardCoins: 90
     RewardExperience: 23706
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: spirit-fruit
+      Count: 1
+    - ItemId: draw-ticket
+      Count: 1
     Postgame: 0
   - Id: stormforge-reach-star-3
     MapId: stormforge-reach
@@ -2899,7 +2903,11 @@ MonoBehaviour:
     RewardCoins: 37
     RewardExperience: 160
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: training-reset-seed
+      Count: 1
     Postgame: 0
   - Id: stormforge-reach-inquiry-tram-current
     MapId: stormforge-reach

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.TreasureRewardTable
   MinimumCoins: 65
   MaximumCoins: 101
+  MinimumCrystals: 1
+  MaximumCrystals: 3
   ItemRolls: 2
   Entries:
   - ItemId: vital-draught
@@ -29,5 +31,30 @@ MonoBehaviour:
   - ItemId: 
     UseWorldPrism: 1
     Weight: 4
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: growth-berry
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: draw-ticket
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: spirit-fruit
+    UseWorldPrism: 0
+    Weight: 3
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: elder-nectar
+    UseWorldPrism: 0
+    Weight: 2
+    MinimumCount: 1
+    MaximumCount: 1
+  - ItemId: training-reset-seed
+    UseWorldPrism: 0
+    Weight: 1
     MinimumCount: 1
     MaximumCount: 1

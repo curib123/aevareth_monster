@@ -97,7 +97,7 @@ namespace Aevareth.Editor
             s.CaptureIntroduction = new[]
             {
                 "A wild {enemy}! Wild monsters can join your team when you capture them with a Prism.",
-                "Monsters that belong to trainers and Ancient Guardians can never be captured, and a Legendary monster must first be brought down to exactly 1 HP."
+                "Trainers' monsters and Ancient Guardians cannot be captured. Legendaries need a matching Prism and must still be alive at 1% maximum HP or less, rounded up to at least 1 HP."
             };
             s.CaptureOpenBag = new[] { "Your Prisms are in the item bag. Tap the bag to open it." };
             s.CaptureNoPrism = new[] { "You have no Prisms right now. Pick some up in the Shop, then capture a wild monster on your next adventure." };

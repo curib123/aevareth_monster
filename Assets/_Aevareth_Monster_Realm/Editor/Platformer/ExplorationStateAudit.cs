@@ -241,8 +241,9 @@ namespace Aevareth.Editor
                 if (node.PracticeReserve && (signShown != completed || signShown && shown))
                     result.Add(world, "reserve-presentation", Here(node.Id + " must show the original creature until resolved, then its practice sign"));
                 bool canReach = session.CanReachPlatformerLocation(map, node, out _);
-                rig.Owner.TryGetPlatformerActorState(world, node.Id, out bool stateVisible, out bool triggerNeeded);
-                bool wouldInteract = canReach && (node.Trigger == NodeTrigger.Portal || activity?.Kind == AdventureKind.Camp || wildEvent || unfinished);
+                rig.Owner.TryGetPlatformerActorState(world, node.Id, out bool stateVisible, out _);
+                // A locked passage still responds to a tap with its lock message.
+                bool wouldInteract = node.Trigger == NodeTrigger.Portal || canReach && (activity?.Kind == AdventureKind.Camp || wildEvent || unfinished);
                 bool stays = !string.IsNullOrEmpty(row.Stays) && session.IsAdventureComplete(row.Stays) && stateVisible == false;
                 string who = row.Visual.name + " (" + node.Trigger + " " + node.Id + ")";
 

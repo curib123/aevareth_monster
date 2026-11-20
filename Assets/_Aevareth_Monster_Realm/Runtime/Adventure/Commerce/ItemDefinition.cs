@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
-    public enum ItemEffect { Heal, Capture, Empower, Weaken, Revive, RestoreSkills, Cleanse, Shield }
+    public enum ItemEffect { Heal, Capture, Empower, Weaken, Revive, RestoreSkills, Cleanse, Shield, LearnSkill, MonsterExperience, ResetTraining, DrawTicket }
 
     public static class ItemIds
     {
@@ -34,6 +34,9 @@ namespace Aevareth.Adventure
         public const string PurifyingDraught = "purifying-draught";
         public const string AegisTonic = "aegis-tonic";
         public const string AegisElixir = "aegis-elixir";
+        public const string LearnSkillItem = "learn-skill-item";
+        public const string GrowthBerry = "growth-berry", SpiritFruit = "spirit-fruit", ElderNectar = "elder-nectar",
+            AstralFeast = "astral-feast", TrainingResetSeed = "training-reset-seed";
     }
 
     [Serializable]
@@ -53,8 +56,15 @@ namespace Aevareth.Adventure
         public bool TargetsCompanion => Effect == ItemEffect.Heal || Effect == ItemEffect.Empower ||
             Effect == ItemEffect.Revive || Effect == ItemEffect.RestoreSkills || Effect == ItemEffect.Cleanse || Effect == ItemEffect.Shield;
 
+        public bool IsFieldOnly => Effect == ItemEffect.LearnSkill || Effect == ItemEffect.MonsterExperience ||
+            Effect == ItemEffect.ResetTraining || Effect == ItemEffect.DrawTicket;
+
+        public string UsageDescription => Effect == ItemEffect.MonsterExperience
+            ? $"Grants {Percent}% of this companion's current level EXP span, up to level 100." : Description;
+
         public bool IsValid => !string.IsNullOrWhiteSpace(Id) && !string.IsNullOrWhiteSpace(DisplayName) && Price > 0 &&
-            Percent > 0 && Percent <= 100 && Enum.IsDefined(typeof(ItemEffect), Effect) &&
+            Percent > 0 && Percent <= (Effect == ItemEffect.MonsterExperience ? 200 : 100) &&
+            Enum.IsDefined(typeof(ItemEffect), Effect) &&
             (!IsPrism || Effect==ItemEffect.Capture && Elements.IsValid(PrismElement) &&
                 Id==ItemIds.Prism(PrismElement)) &&
             (Effect != ItemEffect.Empower || Percent == 30) && (Effect != ItemEffect.Weaken || Percent == 25) &&
@@ -63,7 +73,15 @@ namespace Aevareth.Adventure
             ((Effect != ItemEffect.Revive && Effect != ItemEffect.RestoreSkills && Effect != ItemEffect.Cleanse) || DurationTurns == 0) &&
             (Effect != ItemEffect.Cleanse || Percent == 100) &&
             // A shield is a share of maximum HP that lasts a few turns, like the other timed battle items.
-            (Effect != ItemEffect.Shield || DurationTurns > 0 && DurationTurns <= 5);
+            (Effect != ItemEffect.Shield || DurationTurns > 0 && DurationTurns <= 5) &&
+            ((Id == ItemIds.LearnSkillItem) == (Effect == ItemEffect.LearnSkill)) &&
+            (Effect != ItemEffect.LearnSkill || Percent == 1 && DurationTurns == 0) &&
+            ((Id == ItemIds.TrainingResetSeed) == (Effect == ItemEffect.ResetTraining)) &&
+            ((Id == WayfarerDrawCatalog.DrawTicketId) == (Effect == ItemEffect.DrawTicket)) &&
+            ((Id == ItemIds.GrowthBerry || Id == ItemIds.SpiritFruit || Id == ItemIds.ElderNectar || Id == ItemIds.AstralFeast) ==
+                (Effect == ItemEffect.MonsterExperience)) &&
+            (!IsFieldOnly || DurationTurns == 0) &&
+            ((Effect != ItemEffect.ResetTraining && Effect != ItemEffect.DrawTicket) || Percent == 1);
 
         /// <summary>How many uses one skill regains from a skill-renewal item (always at least one, never more than its maximum).</summary>
         public int SkillUsesRestored(BattleSkill skill) =>

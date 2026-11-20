@@ -30,6 +30,7 @@ namespace Aevareth.Adventure
             public AllocationData[] statAllocations;
             public SkillData[] learnedSkills;
             public SkillData[] equippedSkills;
+            public PendingMonsterProgression[] pendingProgression;
             public SkillUseData[] skillUses;
             public int skillSeed;
             public SkillSeedData[] monsterSkillSeeds;
@@ -153,7 +154,7 @@ namespace Aevareth.Adventure
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
-                    (data.version >= 15 && data.crystals < 0))
+                    (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -188,7 +189,9 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? data.commerceClaims : null,
                     data.version >= 12 ? ReadPendingItemBattle(data) : null,
                     data.version >= 14 ? data.equippedMonsterIds : null,
-                    data.version >= 15 ? data.crystals : 0);
+                    data.version >= 15 ? data.crystals : 0,
+                    data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
+                    data.version >= 15 ? data.pendingProgression : null);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
@@ -348,7 +351,7 @@ namespace Aevareth.Adventure
             if (updated.CurrentMapId != map.Id && !string.IsNullOrEmpty(updated.CurrentMapId))
                 updated.ClearWildDepletion(updated.CurrentMapId);
             if (freshVisit) updated.ClearWildDepletion(map.Id);
-            updated.CurrentMapId = map.Id;
+            updated.SetCurrentMap(map.Id);
             MapNodeDefinition current = GetCurrentNode(map);
             if (current != null)
                 updated.SetCurrentNode(map.Id, current.Id);
@@ -374,7 +377,7 @@ namespace Aevareth.Adventure
             { LastError = "Finish the current encounter before changing worlds."; return false; }
             WorldProgress updated = Progress.Copy();
             updated.ClearWildDepletion(updated.CurrentMapId);
-            updated.CurrentMapId = activeMaps[0].Id;
+            updated.SetCurrentMap(activeMaps[0].Id);
             MapNodeDefinition current = GetCurrentNode(activeMaps[0]);
             if (current != null) updated.SetCurrentNode(activeMaps[0].Id, current.Id);
             if (!TrySave(updated)) return false;
@@ -448,7 +451,8 @@ namespace Aevareth.Adventure
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
-            if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
+            bool hiddenLegendary = HiddenLegendary(node) != null;
+            if (hiddenLegendary && !IsHiddenLegendaryAvailable(map, node)) return false;
             if (node.IsFiniteWild && (Progress.HasCompleted(map.Id, node.Id) ||
                 !string.IsNullOrEmpty(node.RequiredStoryFlag) && !Progress.HasStoryFlag(node.RequiredStoryFlag))) return false;
             // A retired side quest leaves its stretch of road in place, with nothing to do on it.
@@ -466,8 +470,8 @@ namespace Aevareth.Adventure
                 !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) &&
                 !Progress.HasStoryFlag(node.GrantedStoryFlag)) return true;
             if (node.PracticeReserve && node.Trigger == NodeTrigger.Wild && node.AllowReplay) return true;
-            if (node.Trigger == NodeTrigger.Wild) return !Progress.IsWildDepleted(map.Id, node.Id) &&
-                (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay);
+            if (node.Trigger == NodeTrigger.Wild) return hiddenLegendary || (!Progress.IsWildDepleted(map.Id, node.Id) &&
+                (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay));
             if (node.StoryPhases != null && node.StoryPhases.Length > 0) return GetActiveStoryPhase(map, node) != null;
             return !Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay;
         }
@@ -556,7 +560,7 @@ namespace Aevareth.Adventure
                 if (previous != node) updated.SetFacing(source.Id, FacingBetween(source, previous, node));
             }
             updated.ClearWildDepletion(source.Id);
-            updated.CurrentMapId = destination.Id;
+            updated.SetCurrentMap(destination.Id);
             updated.SetCurrentNode(destination.Id, arrival.Id);
             if (!TrySave(updated)) return false;
             Progress = updated;
@@ -721,7 +725,7 @@ namespace Aevareth.Adventure
             }
             WorldProgress updated = Progress.Copy();
             if (GetCurrentNode(_travelMap) != TravelTarget) updated.ClearWildDepletion(_travelMap.Id);
-            updated.CurrentMapId = _travelMap.Id;
+            updated.SetCurrentMap(_travelMap.Id);
             updated.SetCurrentNode(_travelMap.Id, TravelTarget.Id);
             updated.SetFacing(_travelMap.Id, _travelFacing);
             // A failed arrival must release the reservation so the view can restore the saved position.
@@ -826,7 +830,7 @@ namespace Aevareth.Adventure
             }
 
             WorldProgress updated = Progress.Copy();
-            updated.CurrentMapId = map.Id;
+            updated.SetCurrentMap(map.Id);
             NodeStoryPhase phase = GetActiveStoryPhase(map, node);
             bool newChestReward = node.Trigger == NodeTrigger.Treasure && !Progress.HasCompleted(map.Id, node.Id);
             CompleteConfiguredNode(updated, map, node);
@@ -864,10 +868,11 @@ namespace Aevareth.Adventure
                 return false;
             }
             if (captured && Encounter.Enemy.Type == MonsterType.Legendary &&
-                (battle == null || !battle.Captured || !battle.Victory || battle.EnemyHp != 1 ||
+                (prepared == null || battle == null || !battle.Captured || !battle.Victory ||
+                 !PrismRules.IsLegendaryCaptureHp(battle.EnemyHp, battle.EnemyMaxHp) ||
                  battle.EnemyMonster == null || battle.EnemyMonster.Id != Encounter.Enemy.Id))
             {
-                LastError = "A Legendary capture requires an authoritative battle at exactly 1 HP.";
+                LastError = "A Legendary capture requires a matching Prism used within its HP limit in the current battle.";
                 return false;
             }
             // An older save may already contain a repeat battle for a now-unique secret.
@@ -875,6 +880,9 @@ namespace Aevareth.Adventure
             var hiddenLegendary = HiddenLegendary(Encounter.Node);
             bool previouslyResolvedLegendary = hiddenLegendary != null && !IsHiddenLegendaryAvailable(Encounter.Map, Encounter.Node);
             if (previouslyResolvedLegendary) { victory = false; captured = false; }
+            bool firstVictory = !Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id);
+            bool legendaryRewardEarned = hiddenLegendary != null &&
+                (!firstVictory || Progress.HasStoryFlag(LegendaryDefeatedFlag(hiddenLegendary.Id)));
             // An older replay checkpoint can outlive the conversion of this individual to a finite encounter.
             if (Encounter.Node.IsFiniteWild && Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id))
             { victory = false; captured = false; }
@@ -885,25 +893,30 @@ namespace Aevareth.Adventure
             }
 
             WorldProgress updated = prepared ?? Progress.Copy();
-            updated.CurrentMapId = Encounter.Map.Id;
+            updated.SetCurrentMap(Encounter.Map.Id);
             updated.PendingItemBattle = null;
             updated.SetCurrentNode(Encounter.Map.Id, Encounter.Node.Id);
             updated.SeeMonster(Encounter.Enemy.Id);
             if (hiddenLegendary != null)
             {
                 updated.GrantStoryFlag(LegendaryDiscoveredFlag(hiddenLegendary.Id));
-                if (victory) updated.GrantStoryFlag(captured ? LegendaryCapturedFlag(hiddenLegendary.Id) : LegendaryDefeatedFlag(hiddenLegendary.Id));
+                if (victory)
+                {
+                    updated.GrantStoryFlag(captured ? LegendaryCapturedFlag(hiddenLegendary.Id) : LegendaryDefeatedFlag(hiddenLegendary.Id));
+                    if (!captured) updated.DepleteLegendary(Encounter.Map.Id, Encounter.Node.Id);
+                }
             }
             string completedBeat = null;
             if (victory)
             {
-                if (Encounter.Node.Trigger == NodeTrigger.Wild) updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
-                bool firstVictory=!Progress.HasCompleted(Encounter.Map.Id,Encounter.Node.Id);
+                if (Encounter.Node.Trigger == NodeTrigger.Wild && hiddenLegendary == null)
+                    updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
                 if (firstVictory && (Encounter.Node.IsFiniteWild || Encounter.Node.PracticeReserve))
                     updated.RecordWildOutcome(Encounter.Map.Id, Encounter.Node.Id, captured);
-                if(!firstVictory && !Encounter.Node.IsFiniteWild)updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer,Encounter.Node.Trigger==NodeTrigger.Boss));
+                if (!firstVictory && hiddenLegendary == null && !Encounter.Node.IsFiniteWild)
+                    updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer, Encounter.Node.Trigger == NodeTrigger.Boss));
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
-                updated.Complete(Encounter.Map, Encounter.Node);
+                updated.Complete(Encounter.Map, Encounter.Node, rewardCoins: legendaryRewardEarned ? 0 : (int?)null);
                 // A battle step of the main story finishes with this same save, before the world is judged complete.
                 completedBeat = GrantChallengeBeat(updated, Encounter.Map, Encounter.Node);
                 if(firstVictory && Encounter.Node.Trigger==NodeTrigger.Boss)
@@ -913,17 +926,17 @@ namespace Aevareth.Adventure
                     ClaimWorldCompletion(updated,Encounter.Map);
                 }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
-                if (!string.IsNullOrEmpty(Encounter.CompanionId))
+                if (!legendaryRewardEarned && !string.IsNullOrEmpty(Encounter.CompanionId))
                 {
                     int leadLevel = battle != null ? battle.GetPartyMember(0).Level : Progress.GetMonsterLevel(Encounter.CompanionId);
                     int reward = MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
                         Encounter.Node.Trigger == NodeTrigger.Boss, leadLevel);
-                    if (battle == null) updated.AddMonsterExperience(Encounter.CompanionId, reward);
+                    if (battle == null) updated.AddMonsterExperience(Encounter.CompanionDefinition, reward);
                     else
                     {
                         int[] shares = BattleExperienceDistribution.Calculate(reward, battle, Progress);
                         for (int i = 0; i < shares.Length; i++)
-                            if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Id, shares[i]);
+                            if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Definition, shares[i]);
                     }
                 }
             }
@@ -963,8 +976,7 @@ namespace Aevareth.Adventure
             {
                 updated.SetSkillSeed(Encounter.Enemy.Id, battle != null ? battle.EnemySkillSeed : SkillLearning.Seed(updated.GetSkillSeed(Encounter.Enemy.Id), Encounter.Node.Id));
                 updated.MaterializeSkills(Encounter.Enemy);
-                if(battle!=null)
-                    for(int slot=0;slot<battle.EnemySkills.Count;slot++)updated.SetEquippedSkill(Encounter.Enemy,battle.EnemySkills[slot].Id,slot);
+                if (battle != null) updated.SetCapturedSkillLoadout(Encounter.Enemy, battle.EnemySkills);
             }
             if (battle != null)
                 for (int i = 0; i < battle.PlayerPartyCount; i++)
@@ -984,10 +996,11 @@ namespace Aevareth.Adventure
                         progression.Add(MonsterProgressionRecord.Create(member.Definition, Progress, updated));
                 }
             }
-            else if (victory && Encounter.CompanionDefinition != null)
+            else if (victory && !legendaryRewardEarned && Encounter.CompanionDefinition != null)
                 progression.Add(MonsterProgressionRecord.Create(Encounter.CompanionDefinition, Progress, updated));
             if(!ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
-            if (victory && !captured) AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
+            if (victory && !captured && !legendaryRewardEarned)
+                AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
             if (!TrySave(updated, battleCheckpoint: battle != null))
                 return false;
 
@@ -1136,6 +1149,7 @@ namespace Aevareth.Adventure
                     farmSlots = progress.CopyFarmSlots(),
                     statAllocations = ToAllocations(progress),
                     learnedSkills = ToLearnedSkills(progress),
+                    pendingProgression = new List<PendingMonsterProgression>(progress.PendingProgression.Values).ToArray(),
                     skillUses = ToSkillUses(progress),
                     equippedSkills = ToEquippedSkills(progress),
                     skillSeed = progress.SkillSeed,

@@ -32,8 +32,11 @@ namespace Aevareth.Adventure
         public float CaptureResistance { get; private set; }
         public bool Legendary { get; private set; }
         private bool IsAncientGuardian => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.AncientGuardian;
-        private bool LegendaryNeedsOneHp => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.Legendary && EnemyHp != 1;
-        public double PrismChance(MapElement prism)=>_isTrainer||IsOver||IsAncientGuardian||LegendaryNeedsOneHp?0:PrismRules.Evaluate(prism,EnemyElement,EnemyHp,EnemyMaxHp,EnemyRarity,CaptureResistance,Legendary||(_enemyDefinition!=null&&_enemyDefinition.Type==MonsterType.Legendary),_rules);
+        public bool IsLegendaryOpponent => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.Legendary;
+        public bool IsWildLegendary => !_isTrainer && IsLegendaryOpponent;
+        public int LegendaryCaptureHpThreshold => PrismRules.LegendaryHpThreshold(EnemyMaxHp);
+        public double PrismChance(MapElement prism) => IsOver || NeedsPlayerReplacement || _isTrainer || IsAncientGuardian ? 0 :
+            PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, EnemyRarity, CaptureResistance, IsLegendaryOpponent, _rules, Legendary);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => Offence(_player);
         public int EnemyAttack => Offence(_enemy);
@@ -57,7 +60,8 @@ namespace Aevareth.Adventure
         public string PlayerStatusSummary => StatusSummary(_player);
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
-        public double CaptureChance => _isTrainer || IsOver || IsAncientGuardian || LegendaryNeedsOneHp ? 0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
+        public double CaptureChance => _isTrainer || IsOver || IsAncientGuardian || IsLegendaryOpponent || EnemyHp <= 0 ?
+            0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
         public bool Captured { get; private set; }
@@ -216,9 +220,14 @@ namespace Aevareth.Adventure
                 LastMessage = "Ancient guardians cannot be captured with a Prism.";
                 return false;
             }
-            if (LegendaryNeedsOneHp)
+            if (IsLegendaryOpponent)
             {
-                LastMessage = "Reduce this Legendary monster to exactly 1 HP before capture.";
+                LastMessage = LegendaryPrismError;
+                return false;
+            }
+            if (EnemyHp <= 0)
+            {
+                LastMessage = "Only a living monster can be captured.";
                 return false;
             }
             double chance = CaptureChance;

@@ -80,11 +80,29 @@ namespace Aevareth.Adventure
                 updated.ClaimCommerce(dayClaim);
             }
             else if (kind == (int)AdOpportunity.BattleVictory || kind == (int)AdOpportunity.ExplorationChest)
+            {
                 updated.AddCoins(Math.Min(kind == 0 ? 100 : 25, value));
+                GrantVerifiedAdSupplement(updated, (AdOpportunity)kind);
+            }
             else return false;
             updated.ClaimCommerce(offerId); updated.ClaimCommerce(proofId);
             if (!CommitCommerce(updated)) return false;
             RecoveryRevision++; return true;
+        }
+
+        private void GrantVerifiedAdSupplement(WorldProgress updated, AdOpportunity kind)
+        {
+            bool chest = kind == AdOpportunity.ExplorationChest;
+            string itemId = chest ? WayfarerDrawCatalog.DrawTicketId : ItemIds.GrowthBerry;
+            if (CommerceCatalog.Load()?.FindItem(itemId) == null) return;
+            var table = PeriodicRewardTable.Load();
+            DateTime now = TrustedClock.Evaluate(updated.Periodic.Clock, RewardTimeSource, out bool changed);
+            if (changed) return;
+            long day = PeriodicRewardRules.DayNumber(now, table.ResetHourUtc);
+            string claim = chest ? "ads-wayfarer-ticket:" + PeriodicRewardRules.WeekNumber(day) : "ads-wayfarer-food:" + day;
+            if (updated.HasCommerceClaim(claim)) return;
+            updated.GrantRewardItem(itemId, 1);
+            updated.ClaimCommerce(claim);
         }
     }
 }

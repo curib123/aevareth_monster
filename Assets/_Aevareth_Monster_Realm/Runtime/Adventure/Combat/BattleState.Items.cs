@@ -221,10 +221,29 @@ namespace Aevareth.Adventure
         public const string NotFaintedError="This companion has not fainted.";
         public const string SkillsFullError="This companion's skills already have full uses.";
         public const string NoHarmfulEffectError="This companion has no harmful effect to remove.";
+        private string LegendaryPrismError => "Use a " + Elements.DisplayName(EnemyElement) + " Prism to capture this Legendary.";
+
+        private string PrismUseError(ItemDefinition item)
+        {
+            if (!item.IsPrism) return "Choose an elemental Prism.";
+            if (_isTrainer) return "A trainer's companion cannot be captured.";
+            if (IsAncientGuardian) return "Ancient guardians cannot be captured with a Prism.";
+            if (EnemyHp <= 0) return "Only a living monster can be captured.";
+            if (IsLegendaryOpponent)
+            {
+                if (item.PrismElement != EnemyElement) return LegendaryPrismError;
+                if (!PrismRules.IsLegendaryCaptureHp(EnemyHp, EnemyMaxHp))
+                    return "Weaken this Legendary to " + LegendaryCaptureHpThreshold + " HP or less and keep it alive.";
+            }
+            return string.Empty;
+        }
+
         public string ItemUseError(ItemDefinition item) => ItemUseError(item,ActivePlayerIndex);
         public string ItemUseError(ItemDefinition item,int targetPartyIndex)
         {
             if(item==null||!item.IsValid) return "This item is unavailable.";
+            if(item.Effect==ItemEffect.LearnSkill) return "Use this item from the companion's Skills tab.";
+            if(item.IsFieldOnly) return "Use this item outside battle.";
             if(IsOver) return "This battle has ended.";
             if(NeedsPlayerReplacement) return "Choose another companion first.";
             Fighter target=null;
@@ -242,7 +261,7 @@ namespace Aevareth.Adventure
                 case ItemEffect.Cleanse:return HasHarmfulStatus(target)?string.Empty:NoHarmfulEffectError;
                 case ItemEffect.Shield:return target.Shield>0?"A shield is already active.":string.Empty;
                 case ItemEffect.Heal:return target.Hp>=target.Stats.MaxHp?"Your companion already has full HP.":string.Empty;
-                case ItemEffect.Capture:return !item.IsPrism?"Choose an elemental Prism.":_isTrainer?"A trainer's companion cannot be captured.":IsAncientGuardian?"Ancient guardians cannot be captured with a Prism.":LegendaryNeedsOneHp?"Reduce this Legendary monster to exactly 1 HP before capture.":string.Empty;
+                case ItemEffect.Capture:return PrismUseError(item);
                 case ItemEffect.Empower:return target.StatusTurns[(int)StatusKind.Empower]>0?"Empower is already active.":string.Empty;
                 case ItemEffect.Weaken:return _enemy.Shield>0?"The opponent's shield would block Weaken.":
                     _enemy.StatusTurns[(int)StatusKind.Weaken]>0?"Weaken is already active.":string.Empty;
@@ -485,13 +504,19 @@ namespace Aevareth.Adventure
         private static IReadOnlyList<BattleSkill> SavedSkills(BattleMoveSnapshot[] saved,MonsterDefinition monster,int level,MonsterStats stats)
         {
             var skills=new List<BattleSkill>();
+            int slotCount = Math.Min(4, saved.Length);
             foreach(var move in saved)
             {
+                if (skills.Count == slotCount) break;
                 var skill=BattleSkills.Find(BattleSkills.MigrateRetiredId(move.id));
-                if(SkillLearning.Eligible(skill,monster,level,stats)&&skills.Count<4&&!skills.Contains(skill))skills.Add(skill);
+                if(SkillLearning.Eligible(skill,monster,level,stats)&&!skills.Contains(skill))skills.Add(skill);
             }
-            foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
-                if(skills.Count<4&&!skills.Contains(skill))skills.Add(skill);
+            if (skills.Count < slotCount)
+                foreach(var skill in SkillLearning.Generate(monster,level,stats,0))
+                {
+                    if (skills.Count == slotCount) break;
+                    if (!skills.Contains(skill)) skills.Add(skill);
+                }
             return skills.AsReadOnly();
         }
         internal void ReconcileRestoredSkillUses(WorldProgress progress,BattleSnapshot snapshot)

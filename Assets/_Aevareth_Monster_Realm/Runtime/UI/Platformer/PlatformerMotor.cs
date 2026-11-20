@@ -29,6 +29,7 @@ namespace Aevareth.UI
         [SerializeField] private LayerMask _groundLayers = ~0;
 
         private readonly RaycastHit2D[] _groundHits = new RaycastHit2D[8];
+        private readonly ContactPoint2D[] _groundContacts = new ContactPoint2D[8];
         private readonly RaycastHit2D[] _forwardHits = new RaycastHit2D[8];
         private readonly Collider2D[] _clearanceHits = new Collider2D[8];
         private readonly HashSet<Collider2D> _ladders = new HashSet<Collider2D>();
@@ -43,7 +44,23 @@ namespace Aevareth.UI
         private float _slideUntil, _slideDirection;
         private bool _inputEnabled = true;
 
-        public bool Grounded => _body != null && _body.linearVelocity.y <= 0.05f && IsGrounded();
+        public bool Grounded
+        {
+            get
+            {
+                if (_body == null) return false;
+                var filter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
+                int count = _body.GetContacts(filter, _groundContacts);
+                Vector2 velocity = _body.linearVelocity;
+                for (int i = 0; i < count; i++)
+                {
+                    var contact = _groundContacts[i];
+                    if (contact.enabled && contact.normal.y > .5f && Vector2.Dot(velocity, contact.normal) <= .05f)
+                        return true;
+                }
+                return false;
+            }
+        }
         public float MoveSpeed => _moveSpeed;
         public bool NearLadder => _ladders.Count > 0;
         public bool IsClimbing => _climbing;
@@ -65,7 +82,7 @@ namespace Aevareth.UI
         public void SetVertical(float direction) => _vertical = _inputEnabled ? Mathf.Clamp(direction, -1f, 1f) : 0f;
         public void RequestSlide(float direction)
         {
-            if (!_inputEnabled || !Grounded || Mathf.Abs(direction) < .01f) return;
+            if (!_inputEnabled || !HasGroundWithinJumpReach() || Mathf.Abs(direction) < .01f) return;
             _slideDirection = Mathf.Sign(direction);
             _slideUntil = Time.time + _slideSeconds;
         }
@@ -114,8 +131,10 @@ namespace Aevareth.UI
             float target = _move * _moveSpeed * (_running ? _runMultiplier : 1f);
             float rate = Mathf.Approximately(target, 0f) || Mathf.Sign(target) != Mathf.Sign(velocity.x) ? _braking : _acceleration;
             velocity.x = IsSliding ? _slideDirection * _slideSpeed : Mathf.MoveTowards(velocity.x, target, rate * Time.fixedDeltaTime);
-            if (velocity.y <= .05f && IsGrounded()) _lastGroundedAt = Time.time;
-            if (_inputEnabled && _move > .01f && velocity.y <= .05f && IsGrounded())
+            // Jump forgiveness can look ahead, while grounded presentation needs actual support.
+            bool nearGround = HasGroundWithinJumpReach();
+            if (nearGround) _lastGroundedAt = Time.time;
+            if (_inputEnabled && _move > .01f && nearGround)
                 TryRequestAutoJump();
             if (_inputEnabled && Time.time <= _jumpExpiresAt && Time.time - _lastGroundedAt <= _coyoteSeconds)
             {
@@ -126,8 +145,9 @@ namespace Aevareth.UI
             _body.linearVelocity = velocity;
         }
 
-        private bool IsGrounded()
+        private bool HasGroundWithinJumpReach()
         {
+            if (_body == null || _body.linearVelocity.y > .05f) return false;
             var filter = new ContactFilter2D { useLayerMask = true, layerMask = _groundLayers, useTriggers = false };
             int count = _body.Cast(Vector2.down, filter, _groundHits, _groundDistance);
             for (int i = 0; i < count; i++)

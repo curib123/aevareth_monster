@@ -15,6 +15,31 @@ namespace Aevareth.Tests.EditMode
         private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
         private static readonly string[] WorldIds = RealmAdventureContent.WorldIds;
 
+        [TestCase("Tideglass Coast", 116, 169)]
+        [TestCase("Stormforge Reach", 120, 201)]
+        public void PaintedTreadTopsMeetTheSupportingColliders(string world, int treadPixels, int spritePixels)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Platformer/" + world + ".unity");
+            try
+            {
+                var treads = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<SpriteRenderer>(true))
+                    .Where(art => art.enabled && art.sprite != null && art.sprite.name == "Platform" &&
+                        (art.name == "Elemental Surface Artwork" || art.name == "Elemental Terrain Artwork" || art.name == "Platform Artwork")).ToArray();
+                Assert.That(treads.Select(tread => tread.name), Does.Contain("Elemental Surface Artwork").And.Contain("Platform Artwork"));
+                foreach (var art in treads)
+                {
+                    var support = art.transform.parent.GetComponent<BoxCollider2D>();
+                    Assert.That(support, Is.Not.Null);
+                    Assert.That(support.isTrigger, Is.False);
+                    float top = support.transform.TransformPoint(support.offset + Vector2.up * (support.size.y * .5f)).y;
+                    var bounds = art.sprite.bounds;
+                    float deck = art.transform.TransformPoint(0f, bounds.min.y + bounds.size.y * (treadPixels / (float)spritePixels), 0f).y;
+                    Assert.That(deck, Is.EqualTo(top).Within(.006f), art.transform.parent.name);
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [TestCaseSource(nameof(WorldIds))]
         public void EveryWorldHasACompleteAuthoredPlatformerSceneAndRestorableCheckpoints(string worldId)
         {

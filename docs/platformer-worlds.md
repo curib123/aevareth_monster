@@ -225,7 +225,7 @@ the checkpoint; completing that battle leaves the canonical reward available.
 Each hidden Legendary is optional and requires the existing `wild-ruins`
 milestone. Successor refuges require elevated exploration; Verdant's Kodorei
 refuge is found by walking the ground road. Legendary encounter and acquisition levels remain one.
-Prism capture requires exactly 1 HP; Ancient Guardians cannot be Prism-captured.
+The matching elemental Prism can capture a living Legendary at 1% maximum HP or less, rounded up to at least 1 HP. Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 
 Every canonical refuge owns an elemental hiding object with intermittent
@@ -468,3 +468,46 @@ The allocation probe measures the planner alone.
 The local verification report in `Logs/AdventureCompletion/verification-report.html`
 lists each requirement, world and test receipt. It distinguishes authored
 content and Unity checks from human pacing and physical Android measurements.
+
+## Ground contact audit (2026-11-19)
+
+A read-only Unity inspection of the ten saved course scenes recorded 2,730
+terrain and platform boxes and 1,488 actor renderer entries. The audit compared
+the painted walking surfaces with their colliders and inspected camera views
+at the affected crossings and elevations.
+
+- Verdant Reach seats five waymarkers on decorative shelves and aligns all
+  20 walkable discovery treads with their colliders. Four more waymarkers sit
+  on those raised treads.
+- Tideglass Coast aligns the planks below the coral. Stormforge Reach aligns
+  the stone below the railings. The existing artwork manifest records both
+  calibrations for future authoring.
+- Frostveil Expanse seats 17 snow altars on the road. The Verdant witness and
+  Tideglass's Rowan now use their existing ground anchors after the sprite
+  replacements. Resident sprite swaps preserve their ground contact.
+- The chibi's grounded animation and footstep effects now require a real
+  supporting contact. The motor still uses its existing ground lookahead for
+  jump buffering, coyote time, automatic jumps and slides.
+
+The saved scene and prefab comparison verified vertical artwork offsets in
+four authored assets. It also verified the original serialized objects,
+colliders, triggers and checkpoints. The scoped Unity PlayMode runs reached
+all 1,476 location IDs through 766 jumps and 241,435 physics ticks, including
+40 treasure stops and ten Legendary refuges. Ten additional first-clear cases
+checked mandatory roads and returns from optional elevations.
+
+| Check | Passed | Local receipt |
+| --- | ---: | --- |
+| Saved scene, binding, support and framing checks | 99 | `saved-bindings-final.xml` |
+| Chibi movement, terrain, ladders and story gates | 18 | `movement-final.xml` |
+| Saved course traversal with rendered contact evidence | 20 | `traversal-grounded.xml` |
+
+The receipts are under `Logs/ExplorationGrounding-20261119-185042/`.
+`PlayModeGrounded/` contains 100 native PNGs at 540×960 and 540×1200. Each
+world has standing, walking and running poses at arrival and settled frames
+near its Guardian and Legendary refuge. `ContactSheets/` includes close-ups
+and `grounding-poses.tsv`, which records the sprite, speed and supporting
+collider for each frame. `Residents/` and `Scenery/` hold the affected
+locations' before-and-after camera previews. The portrait renders use the
+Unity desktop Editor at Android aspect ratios. Physical Android hardware was
+outside this audit.

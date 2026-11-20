@@ -78,7 +78,8 @@
           "generator": "image_gen",
           "source": "exec-5d7e376c-adff-47e6-bf00-ffff884804c2.png"
         }
-      ]
+      ],
+      "platform_surface_offset": 0.09
     },
     {
       "id": "emberfall-peaks",
@@ -181,7 +182,8 @@
           "generator": "image_gen",
           "source": "exec-33612d05-9097-4b55-bbb2-13e662bd4c89.png"
         }
-      ]
+      ],
+      "platform_surface_offset": 0.142
     },
     {
       "id": "frostveil-expanse",

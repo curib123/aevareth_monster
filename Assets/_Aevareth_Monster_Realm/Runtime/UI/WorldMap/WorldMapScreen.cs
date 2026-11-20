@@ -19,6 +19,7 @@ namespace Aevareth.UI
         [SerializeField] private Sprite _wandererSprite;
         [SerializeField] private Sprite _wayfarerSprite;
         [SerializeField] private StoryDialogueView _storyDialogue;
+        [SerializeField] private ProgressionSequenceController _progression;
         [SerializeField] private string _battleScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/Battle/Battle.unity";
         [SerializeField] private string _homeScenePath =
@@ -53,7 +54,7 @@ namespace Aevareth.UI
         public MapDefinition CurrentMap => _currentMap;
         public string PlatformerObjective => _session?.GetQuestObjective();
         public MapNodeDefinition PendingNode => _pendingNode;
-        public bool IsModalOpen => IsPlatformerDiscoveryPlaying || (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
+        public bool IsModalOpen => (_progression != null && _progression.IsPlaying) || IsPlatformerDiscoveryPlaying || (_platformerView != null && _platformerView.IsPauseOpen) || (_storyDialogue != null && _storyDialogue.CoversInput) || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput) || IsFirstJourneyBlocking || IsGildedModalOpen || IsWorldUnlockOpen || Time.frameCount==_unlockReturnFrame ||
             (_collectionView != null && _collectionView.IsOpen);
         public bool IsWorldSelectionOpen => _worldSelection != null && _worldSelection.IsOpen;
         public bool IsSelectingWorld => _worldTravelRoutine != null;
@@ -203,6 +204,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            _progression?.Hide();
             _platformerDiscoveryOwner = null;
             _deferringPlatformerEncounter = false;
             FinishCourseSetup();
@@ -225,6 +227,27 @@ namespace Aevareth.UI
         }
 
         private void OnDestroy() { FinishCourseSetup(); ClosePlatformerCourse(); }
+
+        private void LateUpdate()
+        {
+            if (_progression == null || _progression.IsPlaying) return;
+            if (_progression.gameObject.activeSelf)
+            {
+                _progression.Hide();
+                SetTravelControls(true);
+                RestoreMapFocus();
+                RefreshPresentation();
+                if (!IsPlatformerOpen) TryPresentPendingWorldUnlock();
+                _gildedReturnFrame = Time.frameCount;
+                return;
+            }
+            if (_session == null || !_session.HasPendingProgression || _session.HasPendingBattle || _session.Encounter != null ||
+                _isLoading || IsTravelling || GildedLoadingScreen.IsVisible || IsModalOpen) return;
+            _progression.transform.SetAsLastSibling();
+            _progression.Present(_session.GetPendingProgression(_monsterCatalog), true, _session,
+                AppRoot.Instance?.Profile.StarterId, _monsterCatalog);
+            if (_progression.IsPlaying) SetTravelControls(false);
+        }
 
         public bool IsNodeUnlocked(MapNodeDefinition node) => node != null && IsUnlocked(node);
 
@@ -360,6 +383,11 @@ namespace Aevareth.UI
         public void OpenWorldSelection()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
+            if (IsPlatformerOpen && !_session.TryLeaveWorld(_currentMap))
+            {
+                ShowFeedback(_session.LastError);
+                return;
+            }
             ClosePlatformerCourse();
             _guidedDestinationId=null;_guidedMap=null;
             MapDefinition inspected = _mapIndex >= 0 && _mapIndex < _maps.Length ? _maps[_mapIndex] : _currentMap;
@@ -598,12 +626,17 @@ namespace Aevareth.UI
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
+            if (IsPlatformerOpen && !_session.TryLeaveWorld(_currentMap))
+            {
+                ShowFeedback(_session.LastError);
+                return;
+            }
             Navigate(_homeScenePath);
         }
 
         private void Navigate(string path)
         {
-            if(IsFirstJourneyBlocking)return;
+            if (IsFirstJourneyBlocking || (_progression != null && _progression.IsPlaying)) return;
             if (string.IsNullOrWhiteSpace(path) || !Application.CanStreamedLevelBeLoaded(path))
             {
                 ShowModalError("This screen is unavailable. Please try again.");
@@ -697,7 +730,7 @@ namespace Aevareth.UI
                 bool hiddenLegendary = WorldSession.HiddenLegendary(encounter.Node) != null;
                 string introduction = hiddenLegendary
                     ? (string.IsNullOrWhiteSpace(encounter.Node.Dialogue) ? encounter.Enemy.DisplayName + " emerges from its hidden refuge." : encounter.Node.Dialogue) +
-                        "\nLower it to exactly 1 HP, then use a " + Elements.DisplayName(encounter.Enemy.Element) + " Prism to attempt capture. Defeat or capture ends this discovery."
+                        "\nUse a " + Elements.DisplayName(encounter.Enemy.Element) + " Prism at 1% of its maximum HP or less (round up). If it faints, leave and revisit this world to try again."
                     : "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,

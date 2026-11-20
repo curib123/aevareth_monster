@@ -230,7 +230,7 @@ namespace Aevareth.Adventure
                 updated.AddCoins(activity.RewardCoins);
                 updated.AddCrystals(activity.RewardCrystals);
                 var active=GetActiveMonster(starterId,monsters);if(active==null)return AdventureFail(activityId,"Choose an owned companion.");
-                updated.AddMonsterExperience(active.Id,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
+                updated.AddMonsterExperience(active,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
                 if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
                 {
                     if(grant==null||grant.Count<0||_adventureCommerce?.FindItem(grant.ItemId)==null)return AdventureFail(activityId,"This activity has an invalid configured reward.");
@@ -282,7 +282,7 @@ namespace Aevareth.Adventure
             else if(node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)
             {if(!node.TryGetTrainerTeam(out var trainerTeam,out string trainerError))return CommerceFail(trainerError);enemy=trainerTeam[0].Monster;enemyLevel=trainerTeam[0].Level;}
             if(enemy==null||(node.Trigger!=NodeTrigger.Wild&&node.Trigger!=NodeTrigger.Trainer&&node.Trigger!=NodeTrigger.Boss))return CommerceFail("This challenge needs a configured encounter.");
-            var updated=Progress.Copy();updated.CurrentMapId=map.Id;updated.SetCurrentNode(map.Id,node.Id);
+            var updated=Progress.Copy();updated.SetCurrentMap(map.Id);updated.SetCurrentNode(map.Id,node.Id);
             if(!CommitCommerce(updated))return false;
             _adventureCatalog=catalog;_adventureMaps[map.Id]=map;Encounter=new EncounterContext(map,node,enemy,enemyLevel);Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
         }

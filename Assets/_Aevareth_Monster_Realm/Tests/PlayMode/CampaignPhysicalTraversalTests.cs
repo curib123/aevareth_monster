@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
@@ -33,11 +34,27 @@ namespace Aevareth.Tests.PlayMode
         private int _steps, _jumps;
         private string _world, _objective;
 
+        [UnityTearDown]
+        public IEnumerator UnloadCourseScenes()
+        {
+            CloseCourse();
+            if (_scene.IsValid() && _scene.isLoaded) yield return SceneManager.UnloadSceneAsync(_scene);
+            if (_sourceScene.IsValid() && _sourceScene.isLoaded) yield return SceneManager.UnloadSceneAsync(_sourceScene);
+            _scene = _sourceScene = default;
+        }
+
         [UnityTest, Timeout(300000)]
         public IEnumerator AllSavedWorldsReachEveryStoryTreasureAndLegendaryCheckpointWithoutTeleporting(
             [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string worldId)
         {
             yield return RunSavedCourse(worldId, false);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator FirstVisitWinsTheRuinsBattleAndWalksToTheHiddenLegendary(
+            [ValueSource(typeof(RealmAdventureContent), nameof(RealmAdventureContent.WorldIds))] string worldId)
+        {
+            yield return RunSavedCourse(worldId, false, discoverLegendary: true);
         }
 
         [UnityTest, Timeout(300000)]
@@ -50,7 +67,7 @@ namespace Aevareth.Tests.PlayMode
             yield return RunSavedCourse(worldId, true);
         }
 
-        private IEnumerator RunSavedCourse(string worldId, bool firstClear, bool direct = false)
+        private IEnumerator RunSavedCourse(string worldId, bool firstClear, bool direct = false, bool discoverLegendary = false)
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a fresh AEVARETH_TEST_SESSION in the closed batch Editor.");
             float previousStep = Time.fixedDeltaTime;
@@ -68,15 +85,17 @@ namespace Aevareth.Tests.PlayMode
                 yield return loading;
                 _sourceScene = SceneManager.GetSceneByPath(scenePath);
                 Assert.That(_sourceScene.IsValid() && _sourceScene.isLoaded, Is.True, scenePath);
-                OpenCourse(map, _sourceScene);
+                OpenCourse(map, _sourceScene, restored: !discoverLegendary);
                 yield return SceneManager.UnloadSceneAsync(_sourceScene);
                 _sourceScene = default;
                 try
                 {
                     var points = _course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                    if (firstClear) MeasureFirstClear(map, points, direct);
+                    if (discoverLegendary) yield return DiscoverHiddenRefuge(map, points);
+                    else if (firstClear) MeasureFirstClear(map, points, direct);
                     else
                     {
+                        string evidence = GroundingEvidenceDirectory();
                         var objectives = map.Nodes.Select(node => new {
                             Node = node, Point = points.Single(point => point.Matches(map.Id, node.Id))
                         }).OrderBy(entry => entry.Node.Id == "arrival" ? 0 : 1)
@@ -89,10 +108,20 @@ namespace Aevareth.Tests.PlayMode
                             WalkTo(objective.Point);
                             visited++;
                             if (objective.Node.Trigger == NodeTrigger.Treasure) treasures++;
-                            if (objective.Node.Legendary && (objective.Node.WildPool ?? Array.Empty<MonsterDefinition>())
-                                .Any(monster => monster != null && monster.Type == MonsterType.Legendary)) legendaries++;
+                            bool legendary = objective.Node.Legendary && (objective.Node.WildPool ?? Array.Empty<MonsterDefinition>())
+                                .Any(monster => monster != null && monster.Type == MonsterType.Legendary);
+                            if (legendary) legendaries++;
                             // Yield only between destinations: motor movement uses the real authored physics at .02 second steps.
                             yield return null;
+                            if (evidence != null)
+                            {
+                                if (_objective == "arrival") yield return CaptureArrivalMotion(evidence);
+                                else if (_objective == "guardian" || legendary)
+                                {
+                                    yield return PlatformerAvatarTests.WaitForState(_motor.GetComponentInChildren<Animator>(), "Idle", 2f);
+                                    CaptureGroundedPose(evidence, legendary ? "legendary" : "guardian");
+                                }
+                            }
                         }
                         Assert.That(visited, Is.EqualTo(map.Nodes.Length));
                         Assert.That(treasures, Is.GreaterThan(0), worldId);
@@ -105,14 +134,78 @@ namespace Aevareth.Tests.PlayMode
                     }
                 }
                 finally { CloseCourse(); }
-                if (_scene.IsValid() && _scene.isLoaded) yield return SceneManager.UnloadSceneAsync(_scene);
+                yield return UnloadCourseScenes();
             }
             finally
             {
                 CloseCourse();
-                if (_scene.IsValid() && _scene.isLoaded) SceneManager.UnloadSceneAsync(_scene);
-                if (_sourceScene.IsValid() && _sourceScene.isLoaded) SceneManager.UnloadSceneAsync(_sourceScene);
                 Time.fixedDeltaTime = previousStep;
+            }
+        }
+
+        private static string GroundingEvidenceDirectory()
+        {
+            string requested = Environment.GetEnvironmentVariable("AEVARETH_PLATFORMER_CAPTURE_DIR");
+            if (string.IsNullOrWhiteSpace(requested)) return null;
+            string directory = Path.GetFullPath(requested);
+            string logs = Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs")) + Path.DirectorySeparatorChar;
+            Assert.That(directory.StartsWith(logs, StringComparison.OrdinalIgnoreCase), Is.True,
+                "Grounding evidence belongs in a new directory under Logs.");
+            Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(UnityEngine.Rendering.GraphicsDeviceType.Null),
+                "Grounding evidence requires a graphics-enabled batch Editor.");
+            return directory;
+        }
+
+        private IEnumerator CaptureArrivalMotion(string directory)
+        {
+            var avatar = _motor.GetComponentInChildren<Animator>();
+            var sprite = avatar.GetComponent<SpriteRenderer>();
+            yield return PlatformerAvatarTests.WaitForState(avatar, "Idle", 2f);
+            CaptureGroundedPose(directory, "arrival-standing");
+            foreach (bool run in new[] { false, true })
+            {
+                _motor.ClearInput();
+                _motor.SetRunning(run);
+                // Reverse across the tread already walked so a narrow arrival stays grounded.
+                _motor.SetMove(run ? -1f : 1f);
+                for (int tick = 0; tick < 10; tick++)
+                {
+                    Step();
+                    yield return new WaitForFixedUpdate();
+                    if (run && Mathf.Abs(_body.linearVelocity.x) > _motor.MoveSpeed) break;
+                }
+                yield return PlatformerAvatarTests.WaitForState(avatar, "Walk", 2f);
+                yield return null;
+                Assert.That(Mathf.Abs(_body.linearVelocity.x), Is.GreaterThan(run ? _motor.MoveSpeed : .05f),
+                    Context(run ? "run input must exceed walking speed" : "walk input must move the player"));
+                StringAssert.StartsWith("Platformer_WalkCycle", sprite.sprite.name, Context("capture the moving sprite"));
+                CaptureGroundedPose(directory, run ? "arrival-running" : "arrival-walking");
+            }
+            _motor.ClearInput();
+        }
+
+        private void CaptureGroundedPose(string directory, string pose)
+        {
+            var support = _surfaces.FirstOrDefault(SupportedBy);
+            Assert.That(support != null && _motor.Grounded, Is.True, Context(pose + " must have actual terrain contact"));
+            var avatar = _motor.GetComponentInChildren<Animator>();
+            Assert.That(avatar.GetBool("Grounded"), Is.True, Context(pose + " must use the grounded animation"));
+            var sprite = avatar.GetComponent<SpriteRenderer>();
+            var camera = _course.GetComponent<PlatformerAdventureView>().CourseCamera;
+            camera.scene = _scene;
+            var parallax = _course.GetComponentsInChildren<PlatformerParallax>();
+            var move = typeof(PlatformerParallax).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+            void UpdateScenery()
+            {
+                foreach (var layer in parallax) move.Invoke(layer, null);
+            }
+
+            foreach (int height in new[] { 960, 1200 })
+            {
+                string shot = $"{_world}-{pose}-540x{height}";
+                PlatformerAvatarTests.RenderCamera(camera, directory, shot, _body.transform, 540, height, UpdateScenery);
+                TestContext.WriteLine(FormattableString.Invariant(
+                    $"GROUNDING_SHOT {shot} position={_body.position:F3} speed={_body.linearVelocity.x:F3} sprite={sprite.sprite.name} feet={_shape.bounds.min.y:F3} support={support.name}"));
             }
         }
 
@@ -141,6 +234,71 @@ namespace Aevareth.Tests.PlayMode
                 .OrderBy(surface => Mathf.Abs(TopAt(surface, checkpoint.position.x) - checkpointFeet)).FirstOrDefault();
             Assert.That(support, Is.Not.Null, Context("checkpoint has no saved support"));
             ReachTrigger(point, support);
+        }
+
+        private IEnumerator DiscoverHiddenRefuge(MapDefinition map, PlatformerStoryPoint[] points)
+        {
+            var refuge = map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
+            var legendary = WorldSession.HiddenLegendary(refuge);
+            var owner = _ownerObject.GetComponent<WorldMapScreen>();
+            const BindingFlags fields = BindingFlags.NonPublic | BindingFlags.Instance;
+            var sessionField = typeof(WorldMapScreen).GetField("_session", fields);
+            var commandFrame = typeof(WorldMapScreen).GetField("_lastNodeCommandFrame", fields);
+            typeof(WorldMapScreen).GetField("_currentMap", fields).SetValue(owner, map);
+            var cast = _course.GetComponent<PlatformerStoryPresentation>();
+            _refreshActors = (Action)Delegate.CreateDelegate(typeof(Action), cast,
+                typeof(PlatformerStoryPresentation).GetMethod("LateUpdate", fields));
+            var props = _course.GetComponentsInChildren<PlatformerStoryProp>(true);
+            var colliders = _course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => !collider.isTrigger).ToArray();
+            var visited = new List<string>();
+            float startDistance = _distance;
+
+            void Approach(WorldSession session, MapDefinition actual, MapNodeDefinition node)
+            {
+                Assert.That(actual, Is.SameAs(map));
+                sessionField.SetValue(owner, session);
+                // Let the battle policy resolve reached story or camp stops, while keeping real eligibility and terrain.
+                commandFrame.SetValue(owner, Time.frameCount);
+                _refreshActors();
+                foreach (var prop in props) prop.PreviewStage(prop.SavedStage());
+                Physics2D.SyncTransforms();
+                _surfaces = colliders.Where(collider => collider.isActiveAndEnabled).ToArray();
+                if (visited.Count == 0)
+                {
+                    Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo("arrival"), map.Id);
+                    Assert.That(session.IsNodeVisible(map, refuge), Is.False, map.Id + " the refuge is hidden before the ruins battle.");
+                }
+                _objective = node.Id;
+                var point = points.Single(candidate => candidate.Matches(map.Id, node.Id));
+                WalkTo(point);
+                visited.Add(node.Id);
+                if (node != refuge) return;
+
+                Assert.That(session.Progress.HasCompleted(map.Id, "wild-ruins"), Is.True, map.Id);
+                Assert.That(session.Encounter, Is.Null, map.Id + " approaching the refuge leaves it undisturbed.");
+                commandFrame.SetValue(owner, -1);
+                Assert.That(point.TryTap(), Is.True, Context("physically reached hiding object must respond to a tap"));
+                Assert.That(owner.IsPlatformerDiscoveryPlaying, Is.True, map.Id);
+                Assert.That(session.Encounter?.Enemy, Is.SameAs(legendary), map.Id);
+                Assert.That(session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(legendary.Id)), Is.True, map.Id);
+            }
+
+            var audit = Type.GetType("Aevareth.Editor.RealmCampaignStrategyAudit, Aevareth.Editor", true);
+            var reach = audit.GetMethod("ReachHiddenRefuge");
+            Action<WorldSession, MapDefinition, MapNodeDefinition> approach = Approach;
+            try { reach.Invoke(null, new object[] { map.Id, approach }); }
+            catch (TargetInvocationException exception) when (exception.InnerException != null)
+            {
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exception.InnerException).Throw();
+            }
+            float deadline = Time.realtimeSinceStartup + 4f;
+            while (owner.IsPlatformerDiscoveryPlaying && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(owner.IsPlatformerDiscoveryPlaying, Is.False, map.Id + " the reveal should release its interaction lock.");
+            Assert.That(visited, Does.Contain("wild-ruins"), map.Id);
+            Assert.That(visited.Last(), Is.EqualTo(refuge.Id), map.Id);
+            Assert.That(_distance - startDistance, Is.GreaterThan(1f), map.Id + " the player must move from arrival to the refuge.");
+            TestContext.WriteLine(FormattableString.Invariant(
+                $"HIDDEN_REFUGE_MOTOR {map.Id}/{refuge.Id} distance={_distance:F2} jumps={_jumps} stops={string.Join(",", visited)}"));
         }
 
         private void MeasureFirstClear(MapDefinition map, PlatformerStoryPoint[] points, bool direct)
@@ -318,7 +476,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(longest, Is.LessThanOrEqualTo(gapBudget + .05f), widest);
         }
 
-        private void OpenCourse(MapDefinition map, Scene sourceScene)
+        private void OpenCourse(MapDefinition map, Scene sourceScene, bool restored)
         {
             _world = map.Id; _objective = "authored spawn"; _distance = 0f; _steps = _jumps = 0;
             var roots = sourceScene.GetRootGameObjects();
@@ -346,10 +504,9 @@ namespace Aevareth.Tests.PlayMode
             SceneManager.MoveGameObjectToScene(_ownerObject, _scene);
             view.Bind(_ownerObject.AddComponent<WorldMapScreen>());
             _course.SetActive(true);
-            // This walk includes postgame stops. Use their restored terrain with the same colliders used when revisiting a cleared world.
             foreach (var prop in _course.GetComponentsInChildren<PlatformerStoryProp>(true))
             {
-                prop.PreviewStage(prop.StageCount - 1);
+                prop.PreviewStage(restored ? prop.StageCount - 1 : 0);
                 prop.enabled = false;
             }
             // Disable Unity's scheduled tick so this local physics scene has exactly one motor update per simulation step.

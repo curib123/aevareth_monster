@@ -1,0 +1,40 @@
+{
+  "method": "Built-in ImageGen",
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/vital-draught.png",
+  "sourcePixels": [
+    1254,
+    1254
+  ],
+  "unityMaxTextureSize": 256,
+  "androidTextureFormat": "ASTC 5x5",
+  "items": [
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/growth-berry.png",
+      "prompt": "A single original fantasy anime RPG inventory icon for Aevareth Monster Realm in a compact square canvas. The attached Vital Draught is style reference only for crisp outlines, hand-painted specular highlights, dark perimeter defining bold silhouettes and consistent art quality. Isolated full item, centered with uniform clear 8% perimeter, hand-painted colors and clean native transparency. True RGBA transparent background with zero alpha beyond the item. Show no coin, backdrop, cast shadow, glows outside the item, stray particles, marks or written text. Subject: a single plump cluster of three forest-red fantasy berries at the end of one short bent branch, two fresh emerald leaves, crisp dewdrop highlights, compact round silhouette, simple early-game item with no metal."
+    },
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/spirit-fruit.png",
+      "prompt": "A single original fantasy anime RPG inventory icon for Aevareth Monster Realm in a compact square canvas. The attached Vital Draught is style reference only for crisp outlines, hand-painted specular highlights, dark perimeter defining bold silhouettes and consistent art quality. Isolated full item, centered with uniform clear 8% perimeter, hand-painted colors and clean native transparency. True RGBA transparent background with zero alpha beyond the item. Show no coin, backdrop, cast shadow, glows outside the item, stray particles, marks or written text. Subject: one blue-to-turquoise fantasy pear with a gently twisted stem and two pale aqua leaves, a single bold ivory spiral naturally on its skin, glassy moonlight-style reflections contained inside the silhouette, midsize mid-tier fruit."
+    },
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/elder-nectar.png",
+      "prompt": "A single original fantasy anime RPG inventory icon for Aevareth Monster Realm in a compact square canvas. The attached Vital Draught is style reference only for crisp outlines, hand-painted specular highlights, dark perimeter defining bold silhouettes and consistent art quality. Isolated full item, centered with uniform clear 8% perimeter, hand-painted colors and clean native transparency. True RGBA transparent background with zero alpha beyond the item. Show no coin, backdrop, cast shadow, glows outside the item, stray particles, marks or written text. Subject: a squat elegant honey-amber nectar vial formed as a faceted drop, pale gold rim and one leaf-metal clasp, shaped stopper like a flower bud, small leaf on the neck, distinct amber rather than red."
+    },
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/astral-feast.png",
+      "prompt": "One original fantasy anime RPG inventory icon for Aevareth Monster Realm. The attached potion is style reference only for hand-painted dimensional forms, thin dark outlines and polished fantasy gold materials. Isolated full object centered on a square true RGBA transparent canvas, clear 8% margin, sharp silhouette, no scenery, glow outside item, cast shadow, borders of the canvas, text or brand markings. Subject: an original small round royal fantasy pastry on a navy ceramic serving saucer, a single gold star-shaped tart filled with deep violet jam and three tiny constellations painted into the filling, elegant gold rim, a small cream flourish, bold readable star silhouette."
+    },
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/draw-ticket.png",
+      "prompt": "One original fantasy anime RPG inventory icon for Aevareth Monster Realm. The attached potion is style reference only for hand-painted dimensional forms, thin dark outlines and polished fantasy gold materials. Isolated full object centered on a square true RGBA transparent canvas, clear 8% margin, sharp silhouette, no scenery, glow outside item, cast shadow, borders of the canvas, text or brand markings. Subject: a single diagonal rectangular teal and navy parchment ticket with open scalloped notches and thin antique gold trim, a stylized four-point compass star embossed in the center, curved ticket silhouette, no writing and no tiny imitation characters, readability at 64 pixels."
+    },
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/training-reset-seed.png",
+      "prompt": "One original fantasy anime RPG inventory icon for Aevareth Monster Realm. The attached potion is style reference only for hand-painted dimensional forms, thin dark outlines and polished fantasy gold materials. Isolated full object centered on a square true RGBA transparent canvas, clear 8% margin, sharp silhouette, no scenery, glow outside item, cast shadow, borders of the canvas, text or brand markings. Subject: one smooth oval enchanted jade-green seed with visible crisp woodgrain shade, a split golden shell cradling one simple green sprout, small curled pale root, dark thin contour, seed silhouette centered and unobscured."
+    },
+    {
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/skill-memory-tome.png",
+      "prompt": "One original fantasy anime RPG inventory icon for Aevareth Monster Realm. The attached potion is style reference only for hand-painted dimensional forms, thin dark outlines and polished fantasy gold materials. Isolated full object centered on a square true RGBA transparent canvas, clear 8% margin, sharp silhouette, no scenery, glow outside item, cast shadow, borders of the canvas, text or brand markings. Subject: one closed small plum-leather spellbook in an angled three-quarter view, cream visible page block, three tiny brass corner guards, pale green engraved memory-flame emblem in center, teal ribbon bookmark, no title or written markings, distinct square readable silhouette."
+    }
+  ]
+}

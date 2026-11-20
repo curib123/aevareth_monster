@@ -433,7 +433,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator PointerAttackAndSkillDefeatTrainerAndSaveCompletionWithoutAllowingCapture()
+        public IEnumerator PointerSkillsDefeatTrainerAndSaveCompletionWithoutAllowingCapture()
         {
             // Train a legal veteran so this interaction test exercises two turns and a saved victory.
             File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
@@ -468,7 +468,7 @@ namespace Aevareth.Tests.PlayMode
 
             yield return Click(FindButton("BattleMoveButton0"));
             yield return WaitForBattleAction();
-            Assert.That(state.EnemyHp, Is.LessThan(initialEnemyHp));
+            Assert.That(state.LastPlayerSkill?.Id, Is.EqualTo("fire-cinder-brand"));
             var enemyHealth = FindObject("Enemy Health Panel").GetComponent<MonsterHealthPanel>();
             var playerHealth = FindObject("Player Health Panel").GetComponent<MonsterHealthPanel>();
             yield return WaitFor(() => Mathf.Abs(enemyHealth.HealthFill.fillAmount - state.EnemyHp / (float)state.EnemyMaxHp) < .001f &&
@@ -476,25 +476,17 @@ namespace Aevareth.Tests.PlayMode
                 "Both shared health panels must show the resolved trainer turn.");
             Assert.That(enemyHealth.HealthLabel.text, Is.EqualTo($"{state.EnemyHp}/{state.EnemyMaxHp} HP"));
             Assert.That(playerHealth.HealthLabel.text, Is.EqualTo($"{state.PlayerHp}/{state.PlayerMaxHp} HP"));
-            Assert.That(state.IsOver, Is.False, "The sample trainer should survive one basic strike.");
-            int afterBasic = state.EnemyHp;
+            Assert.That(state.IsOver, Is.False, "The sample trainer should survive one attack.");
+            int afterAttack = state.EnemyHp;
             Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
-            Assert.That(state.EnemyHp, Is.EqualTo(afterBasic), "Browsing skills must not consume a turn.");
+            Assert.That(state.EnemyHp, Is.EqualTo(afterAttack), "Browsing skills must not consume a turn.");
+            int supportUses = state.GetSkillUses(1);
             yield return Click(FindButton("BattleMoveButton1"));
             yield return WaitForBattleAction();
-            Assert.That(state.EnemyHp, Is.LessThan(afterBasic));
+            Assert.That(state.LastPlayerSkill?.Id, Is.EqualTo("fire-kiln-heart"));
+            Assert.That(state.GetSkillUses(1), Is.EqualTo(supportUses - 1));
 
-            for (int turn = 0; turn < 12 && !state.IsOver; turn++)
-            {
-                if (state.CanUseSkill(1))
-                {
-                    Assert.That(SceneComponent<BattleSkillPanel>().IsOpen,Is.True);
-                    yield return Click(FindButton("BattleMoveButton1"));
-                }
-                else yield return Click(FindButton("BattleMoveButton0"));
-
-                yield return WaitForBattleAction();
-            }
+            yield return WinCurrentBattle(state);
             Assert.That(state.IsOver, Is.True);
             Assert.That(state.Victory, Is.True, "The sample trainer must be beatable by the saved starter.");
             Assert.That(state.Captured, Is.False);
@@ -529,7 +521,13 @@ namespace Aevareth.Tests.PlayMode
             CommerceUi.Reveal(drawer.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Battle Item Products"),ActiveCommerceButton("BattleItem_"+prism.Id).gameObject);yield return null;
             yield return Click(ActiveCommerceButton("BattleItem_"+prism.Id));
             Assert.That(SceneComponent<BattleItemView>().GetComponentsInChildren<Text>().Any(t=>t.text.Contains("% capture chance")),Is.True);
-            yield return Click(ActiveCommerceButton("Use Battle Item"));yield return WaitForBattleAction();
+            yield return Click(ActiveCommerceButton("Use Battle Item"));
+            yield return WaitFor(() => world.Progress.GetItemCount(prism.Id) == quantity - 1,
+                "A Prism click must commit exactly one item use. " + world.LastError);
+            var screen = CurrentBattleScreen();
+            yield return WaitFor(() => state.Captured ? screen.CaptureResultVisible :
+                    state.IsOver ? screen.ResultPanelVisible : screen.AwaitingPlayerChoice,
+                "The Prism presentation must reach the capture card, battle result or next choice.", 45f);
             Assert.That(state.TurnNumber,Is.EqualTo(turn+1));Assert.That(world.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             Assert.That(FindText("BattleMessage").text,Is.EqualTo(state.LastMessage));Assert.That(state.LastMessage,Is.Not.Empty);
@@ -556,8 +554,6 @@ namespace Aevareth.Tests.PlayMode
             }
             if(captured)
             {
-                var progression=SceneComponent<ProgressionSequenceController>();
-                if(progression.IsPlaying)progression.SkipAnimation();
                 yield return WaitForScene(MapPath);yield return DestroyAppRoots();yield return LoadScene(HomePath);
                 yield return AssertCapturedCompanionInHome(enemyId);
                 Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
@@ -1530,7 +1526,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator EvolutionTransitionsTheResultPortraitOverFourSeconds()
+        public IEnumerator EvolutionBlendsTheResultPortraitBeforeRevealingTheNewForm()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(40) - 1;
             File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
@@ -1546,12 +1542,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True);
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(before));
             Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"));
-            yield return new WaitForSecondsRealtime(2f);
+            yield return WaitFor(() => progression.CelebrationProgress >= progression.EvolutionRevealMoment,
+                "The evolution should reach its synchronized reveal beat.");
             var incoming = FindImage("Result Evolution Art");
             Assert.That(incoming.sprite, Is.SameAs(after));
             Assert.That(incoming.color.a, Is.GreaterThan(0f).And.LessThan(1f), "Both stages blend in the same portrait socket.");
             yield return WaitFor(() => progression.Phase == ProgressionPhase.EvolutionComplete, "The evolved form should finish automatically.");
-            Assert.That(Time.realtimeSinceStartup - began, Is.InRange(3f, 5f));
+            Assert.That(Time.realtimeSinceStartup - began, Is.InRange(2f, 5f));
             yield return WaitFor(() => !progression.IsPlaying, "Evolution should finish without a second Continue action.");
             Assert.That(FindImage("Result Monster Art").sprite, Is.SameAs(after));
             Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
@@ -1673,8 +1670,16 @@ namespace Aevareth.Tests.PlayMode
         {
             var progression = SceneComponent<ProgressionSequenceController>();
             if (progression.IsPlaying) progression.SkipAnimation();
-            yield return WaitFor(() => FindObject("Battle Result Card").activeInHierarchy,
-                "The authored result modal must open after progression.");
+            yield return WaitFor(() =>
+            {
+                if (progression.Phase == ProgressionPhase.SkillChoice)
+                {
+                    var skip = FindButton("Progression Skip Skill", false);
+                    if (skip.isActiveAndEnabled && skip.IsInteractable()) skip.onClick.Invoke();
+                }
+                return !progression.IsPlaying && FindObject("Battle Result Card").activeInHierarchy;
+            }, "The authored result modal must open after progression.");
+            yield return null;
         }
 
         private IEnumerator WinCurrentBattle(BattleState preparedBattle = null)

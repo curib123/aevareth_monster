@@ -2884,7 +2884,9 @@ MonoBehaviour:
     RewardCoins: 100
     RewardExperience: 29089
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: spirit-fruit
+      Count: 1
     Postgame: 0
   - Id: frostveil-expanse-star-3
     MapId: frostveil-expanse
@@ -3065,7 +3067,11 @@ MonoBehaviour:
     RewardCoins: 60
     RewardExperience: 175
     RewardCrystals: 0
-    Rewards: []
+    Rewards:
+    - ItemId: draw-ticket
+      Count: 1
+    - ItemId: training-reset-seed
+      Count: 1
     Postgame: 0
   - Id: frostveil-expanse-local-windbreak-offer
     MapId: frostveil-expanse
