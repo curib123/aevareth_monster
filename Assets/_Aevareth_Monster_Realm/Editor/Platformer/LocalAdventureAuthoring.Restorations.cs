@@ -16,6 +16,41 @@ namespace Aevareth.Editor
         private static readonly string[] DetailNames = { "open-gate", "open-refuge", "reading-alcove", "daisies",
             "brazier", "reeds", "hare", "frog", "sail", "organ", "smoke", "aurora", "pointer", "star", "beam", "roses" };
 
+        [MenuItem("Tools/Aevareth/Story/Fit Verdant Groundskeeper Artwork")]
+        public static void FitVerdantGroundskeeperArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Run this explicit tool in an isolated batch Editor.");
+            ApplyCourse(FallingStarStory.Find("verdant-reach"), null, null, (course, world, damaged, restored) =>
+            {
+                var job = LocalAdventure.Jobs(world.Index).Single(task => task.Key == "boardwalk");
+                var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
+                var giver = (GameObject)Actor(actors, job.GiverNode).FindPropertyRelative("Visual").objectReferenceValue;
+                FitGroundskeeperArtwork(giver);
+            });
+        }
+
+        private static void FitGroundskeeperArtwork(GameObject visual)
+        {
+            const float height = 1.8f;
+            var artwork = visual.transform.Find("Artwork");
+            var body = artwork.Find("Sprite").GetComponent<SpriteRenderer>();
+            var bounds = body.sprite.bounds;
+            float scale = height / bounds.size.y;
+
+            // The idle clip keys the Sprite's local scale, so the parent owns the standing size.
+            body.transform.localScale = Vector3.one;
+            artwork.localScale = Vector3.one * scale;
+            artwork.localPosition = new Vector3(-bounds.center.x * scale, -bounds.min.y * scale, 0f);
+
+            var label = visual.transform.Find("Location Label");
+            var shadow = visual.transform.Find("Location Label Shadow");
+            var shadowOffset = shadow.localPosition - label.localPosition;
+            label.localPosition = new Vector3(0f, height + .25f, label.localPosition.z);
+            shadow.localPosition = label.localPosition + shadowOffset;
+        }
+
         [MenuItem("Tools/Aevareth/Story/Apply Authored Restoration Scenes")]
         public static void ApplyRestorationScenes()
         {

@@ -175,6 +175,7 @@ namespace Aevareth.Editor
                     var visual = BindActor(giver, task.Speaker, task.Speaker);
                     resident = Resident(world, task, actors);
                     AssignSprite(visual, resident);
+                    if (world.Index == 0 && task.Key == "boardwalk") FitGroundskeeperArtwork(visual);
                     giver.FindPropertyRelative("StaysAfterStepId").stringValue = task.Id(world.Id);
                 }
                 var site = Actor(actors, task.SiteNode);

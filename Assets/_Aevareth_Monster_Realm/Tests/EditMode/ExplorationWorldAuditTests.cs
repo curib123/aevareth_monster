@@ -75,6 +75,30 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void VerdantGroundskeeperRetainsReadableGroundedArtworkDuringIdle()
+        {
+            using (var course = ExplorationWorldAudit.OpenCourse.Open("verdant-reach"))
+            {
+                var job = LocalAdventure.Jobs(0).Single(task => task.Key == "boardwalk");
+                var actor = course.Root.transform.Find("Course Visual - " + job.GiverNode);
+                Assert.That(actor, Is.Not.Null, "The boardwalk job giver has an authored visual.");
+                var label = actor.Find("Location Label").GetComponent<TextMesh>();
+                Assert.That(label.text, Is.EqualTo(job.Speaker));
+                var body = actor.GetComponentInChildren<SpriteRenderer>(true);
+                Assert.That(body.sprite, Is.Not.Null);
+                var idle = body.GetComponent<Animator>().runtimeAnimatorController.animationClips.Single(clip => clip.name.Contains("Idle"));
+
+                foreach (float time in new[] { 0f, idle.length * .5f })
+                {
+                    idle.SampleAnimation(body.gameObject, time);
+                    Assert.That(body.bounds.size.y, Is.InRange(1.75f, 1.9f), "Idle preserves the saved character's height.");
+                    Assert.That(body.bounds.min.y, Is.EqualTo(actor.position.y).Within(.05f), "The sprite stands at the resident's ground anchor.");
+                    Assert.That(label.transform.position.y - body.bounds.max.y, Is.InRange(.1f, .4f), "The name sits just above the head.");
+                }
+            }
+        }
+
         [TestCase("stormforge-reach", "station-lamp", "Waiting passenger", "trail-path-brook-wild-meadow-1", 3)]
         [TestCase("frostveil-expanse", "supply-sled", "Shelter cook receiving the sled", "trail-path-brook-wild-meadow-1", 3)]
         [TestCase("venomfen-marsh", "medicine-landing", "Ferrier receiving medicine", "adv-research-station-resolution", 4)]
