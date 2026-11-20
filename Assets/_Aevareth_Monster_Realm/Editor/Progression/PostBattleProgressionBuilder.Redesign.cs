@@ -167,11 +167,10 @@ namespace Aevareth.Editor
             return true;
         }
 
-        /// <summary>Adds the fighter strip and moves Skip onto the Victory card so evolution plays in the card itself.</summary>
+        /// <summary>Moves Skip onto the Victory card so evolution plays in the card itself.</summary>
         internal static bool AuthorVictoryProgression(BattleScreen screen, ProgressionSequenceController controller)
         {
             var data = new SerializedObject(screen);
-            if (data.FindProperty("_resultFighterStrip").objectReferenceValue != null) return false;
             var theme = CommerceUiTheme.Load();
             var card = (data.FindProperty("_resultCard").objectReferenceValue as GameObject)?.transform as RectTransform;
             var viewport = data.FindProperty("_resultArtViewport").objectReferenceValue as RectTransform;
@@ -183,6 +182,7 @@ namespace Aevareth.Editor
             if (theme == null || card == null || viewport == null || name == null || cue == null || experience == null ||
                 stats == null || advance == null)
                 throw new InvalidOperationException("The saved Victory card bindings are incomplete.");
+            if (advance.transform.parent == card) return false;
             var gold = CommerceUi.Gold;
             CommerceUi.Region(viewport, .06f, .655f, .94f, .865f);
             CommerceUi.Region(name.rectTransform, .07f, .605f, .93f, .655f);
@@ -196,54 +196,36 @@ namespace Aevareth.Editor
             CommerceUi.Region((RectTransform)advance.transform, .785f, .908f, .955f, .952f);
             StyleAction(advance, theme, gold, 28);
             advance.gameObject.SetActive(false);
-
-            var strip = CommerceUi.Rect("Result Fighter Strip", card, .05f, .482f, .95f, .55f);
-            var row = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            row.childAlignment = TextAnchor.MiddleCenter; row.spacing = 12f;
-            row.childControlWidth = row.childControlHeight = true; row.childForceExpandWidth = row.childForceExpandHeight = false;
-            var chips = data.FindProperty("_resultFighterChips");
-            chips.arraySize = Adventure.WorldSession.PartyCapacity;
-            for (int i = 0; i < chips.arraySize; i++)
-            {
-                var chip = Chip(strip, theme, gold, i + 1);
-                chips.GetArrayElementAtIndex(i).objectReferenceValue = chip;
-                chip.gameObject.SetActive(false);
-            }
-            strip.gameObject.SetActive(false);
-            data.FindProperty("_resultFighterStrip").objectReferenceValue = strip.gameObject;
-            data.ApplyModifiedPropertiesWithoutUndo();
             return true;
         }
 
-        private static ProgressionFighterChip Chip(Transform strip, CommerceUiTheme theme, Color gold, int number)
+        /// <summary>Deletes the retired Victory fighter strip; the card's own artwork, name and EXP bar show each fighter.</summary>
+        [MenuItem("Tools/Aevareth/Project/Remove Victory Fighter Strip")]
+        public static void RemoveVictoryFighterStripBatch()
         {
-            var root = CommerceUi.Rect("Result Fighter " + number, strip);
-            var layout = root.gameObject.AddComponent<LayoutElement>();
-            layout.preferredWidth = 196f; layout.preferredHeight = 98f;
-            var group = root.gameObject.AddComponent<CanvasGroup>();
-            group.interactable = false; group.blocksRaycasts = false;
-            var face = root.gameObject.AddComponent<Image>();
-            face.sprite = theme.Paper; face.type = Image.Type.Simple; face.color = new Color(.93f, .89f, .79f); face.raycastTarget = false;
-            var highlight = CommerceUi.Rect("Fighter Highlight", root);
-            ResultOutline(highlight, gold);
-            var highlightGraphic = highlight.gameObject.AddComponent<Image>();
-            highlightGraphic.color = new Color(gold.r, gold.g, gold.b, .16f); highlightGraphic.raycastTarget = false;
-            highlight.gameObject.SetActive(false);
-            var portrait = CommerceUi.Art("Fighter Portrait", root, null, .03f, .08f, .40f, .92f);
-            var level = CommerceUi.Text("Fighter Level", root, "Lv. 1", theme, .42f, .50f, .97f, .92f, 28, true);
-            ResultText(level, theme.Heading, 28, TextAnchor.MiddleLeft);
-            var share = CommerceUi.Text("Fighter Experience", root, "+0 EXP", theme, .42f, .20f, .97f, .52f, 22);
-            ResultText(share, theme.Body, 22, TextAnchor.MiddleLeft); share.color = VictoryBrown;
-            var track = CommerceUi.Rect("Fighter Experience Track", root, .42f, .09f, .95f, .17f).gameObject.AddComponent<Image>();
-            track.color = new Color(.82f, .78f, .65f, .65f); track.raycastTarget = false;
-            var fill = CommerceUi.Rect("Fighter Experience Fill", track.transform).gameObject.AddComponent<Image>();
-            fill.color = new Color(.15f, .65f, .62f); fill.raycastTarget = false;
-            var chip = root.gameObject.AddComponent<ProgressionFighterChip>();
-            var fields = new SerializedObject(chip);
-            Set(fields, "_portrait", portrait); Set(fields, "_experience", share); Set(fields, "_level", level);
-            Set(fields, "_fill", fill.rectTransform); Set(fields, "_highlight", highlightGraphic); Set(fields, "_group", group);
-            fields.ApplyModifiedPropertiesWithoutUndo();
-            return chip;
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            const string scenePath = AdventureUiBuilder.Root + "/Scenes/Battle/Battle.unity";
+            var previous = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var card = (new SerializedObject(screen).FindProperty("_resultCard").objectReferenceValue as GameObject)?.transform;
+                var strip = card != null ? card.Find("Result Fighter Strip") : null;
+                if (strip == null) throw new InvalidOperationException("The Victory fighter strip is already removed.");
+                UnityEngine.Object.DestroyImmediate(strip.gameObject);
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("The Battle scene could not be saved.");
+            }
+            finally
+            {
+                if (previous.Any(item => item.isLoaded && item.isActive && !string.IsNullOrEmpty(item.path)))
+                    EditorSceneManager.RestoreSceneManagerSetup(previous);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+            Debug.Log("PROGRESSION_PRESENTATION removed the Victory fighter strip.");
         }
 
         private static SkillCardPanel Panel(GameObject template, Transform parent, string name, float left, float bottom, float right, float top, bool slot)

@@ -128,7 +128,7 @@ namespace Aevareth.Tests.EditMode
             AssetDatabase.LoadAssetAtPath<GameObject>(AssetsRoot + "Prefabs/UI/Skills/AevarethElementalSkillCard.prefab");
 
         [Test]
-        public void TheBattleVictoryCardOwnsTheFighterStripAndInCardSkip()
+        public void TheBattleVictoryCardOwnsInCardSkipWithoutAFighterStrip()
         {
             var scene = EditorSceneManager.OpenPreviewScene(AssetsRoot + "Scenes/Battle/Battle.unity");
             try
@@ -136,19 +136,7 @@ namespace Aevareth.Tests.EditMode
                 var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
                 var data = new SerializedObject(screen);
                 var card = (GameObject)data.FindProperty("_resultCard").objectReferenceValue;
-                var strip = (GameObject)data.FindProperty("_resultFighterStrip").objectReferenceValue;
-                Assert.That(strip, Is.Not.Null);
-                Assert.That(strip.transform.IsChildOf(card.transform), Is.True);
-                Assert.That(strip.activeSelf, Is.False, "The strip appears only for a victory with EXP.");
-                var chips = data.FindProperty("_resultFighterChips");
-                Assert.That(chips.arraySize, Is.EqualTo(WorldSession.PartyCapacity), "One chip per possible battle participant.");
-                for (int i = 0; i < chips.arraySize; i++)
-                {
-                    var chip = (ProgressionFighterChip)chips.GetArrayElementAtIndex(i).objectReferenceValue;
-                    Assert.That(chip, Is.Not.Null);
-                    Assert.That(chip.transform.parent, Is.SameAs(strip.transform));
-                    Assert.That(chip.Portrait, Is.Not.Null); Assert.That(chip.Experience, Is.Not.Null); Assert.That(chip.Level, Is.Not.Null);
-                }
+                Assert.That(card.transform.Find("Result Fighter Strip"), Is.Null, "The card's own art, name and EXP bar show each fighter.");
                 var controller = screen.GetComponentInChildren<ProgressionSequenceController>(true);
                 var advance = (Button)new SerializedObject(controller).FindProperty("_advance").objectReferenceValue;
                 Assert.That(advance.name, Is.EqualTo("ProgressionAdvance"));
