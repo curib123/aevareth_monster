@@ -1,5 +1,7 @@
 # Working in Aevareth
 
+- Follow `docs/DEVELOPMENT_STANDARDS.md` for every task: Ponytail minimal-code checks, minimal-text game UI matching the Victory card, restrained VFX/SFX, evidence-based Android work, and the Understand, Inspect, Simplify, Implement, Validate, Report workflow. This file wins on architecture and safety conflicts.
+
 - Always commit each small, coherent change with a descriptive commit message after its relevant checks pass.
 - Keep every game screen editor-first. Saved Unity scenes and prefabs own fixed UI hierarchies, controls, artwork sockets, overlays and reusable row/card templates. Expose presentation references and tuning in the Inspector.
 - Runtime presenters bind gameplay state and callbacks, animate, apply responsive/safe-area layouts, and instantiate or pool authored templates for variable content. Do not build fixed screen trees at runtime or overwrite designer styling during refresh. State-dependent mesh graphics remain supported.

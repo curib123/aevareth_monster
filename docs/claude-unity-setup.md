@@ -19,6 +19,19 @@ No game assets, scenes, prefabs, scripts, gameplay or visuals were changed; the 
 
 Not exercised: a physical device install, and any tool that changes a scene, prefab or asset (MCP verification was read-only).
 
+## Status check 2026-11-20 (read-only, no Editor open)
+
+The table above is the 2026-11-11 result and has drifted. Observed today, without launching an Editor:
+
+- Claude Code: the local-scope `unity-mcp` and `playwright` registrations are gone, and `uvx.exe` is not at the path above.
+  The committed project `.mcp.json` (`c4ce20dc`) registers `unity-mcp` through Unity's own relay
+  (`%USERPROFILE%\.unity\relay\relay_win.exe --mcp`, present). It connects but lists no tools while no Editor is running.
+- Codex: `~/.codex/config.toml` has `unityMCP` at `http://127.0.0.1:8080/mcp`, which is the Coplay HTTP transport. Nothing listens on
+  8080 or 6400, and the `codex` CLI is not on PATH. Codex has no Unity connection today.
+- Two Unity MCP stacks are installed: `com.coplaydev.unity-mcp` (this document) and `com.unity.ai.assistant` (the relay). Pick one
+  and remove the other's registration; do not run both. Nothing was removed or changed.
+- Not verified today: tool listing, scene inspection, console reads, screenshots and test runs through either server.
+
 ## What is installed and where
 
 - **Unity package** `com.coplaydev.unity-mcp`, pinned to tag `v10.3.0` in `Packages/manifest.json` (not `#main`).
