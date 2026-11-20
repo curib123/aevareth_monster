@@ -247,7 +247,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(prop.ShownStage, Is.EqualTo(2));
             Assert.That(prop.transform.Find("Restored/Crossing").GetComponent<BoxCollider2D>().isActiveAndEnabled, Is.True);
             Assert.That(prop.transform.Find("Working resident").gameObject.activeInHierarchy, Is.False);
-            Assert.That(ActorAt(ActiveCampaignCourse(), task.GiverNode).Visual.activeInHierarchy, Is.True);
+            Assert.That(ActorAt(ActiveCampaignCourse(), task.GiverNode).Visual.activeInHierarchy, Is.False);
+            var crossingResident = prop.transform.Find("Restored/Groundskeeper crossing/Artwork").GetComponent<SpriteRenderer>();
+            Assert.That(crossingResident.gameObject.activeInHierarchy && crossingResident.enabled, Is.True,
+                "The Groundskeeper returns at the repaired crossing.");
             Assert.That(prop.IsTransitioning, Is.False, "Revisiting a restored crossing does not replay its reward or animation.");
         }
 
