@@ -9,11 +9,11 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
 {
     /// <summary>
-    /// The first-capture lesson guarantees exactly one legal wild Prism capture per journey. It never changes the capture
-    /// formula, never bypasses trainer, Legendary or Ancient Guardian rules, and commits its claim with the capture itself.
-    /// Seed 0's first roll fails against this fixture's full-health chance; see ValidFailedCaptureUsesOnePrismAndOneTurn.
+    /// The first-capture lesson's wild target opens wounded so every Prism's real chance is above 50%; the throw then follows
+    /// that chance with no forced success. Owned monsters (starter or captured) always have a 0% chance and reject Prisms.
+    /// Seed 0's first roll (about .73) fails and seed 1's (about .25) succeeds against the opened target's chance.
     /// </summary>
-    public sealed class TutorialCaptureGuaranteeTests
+    public sealed class TutorialCaptureChanceTests
     {
         private string _folder, _path;
         private CommerceCatalog _catalog;
@@ -60,66 +60,105 @@ namespace Aevareth.Tests.EditMode
             return _session.CreateBattle("hero", Monsters, seed);
         }
 
-        [Test] public void WithoutTheOwedLessonTheSameRollStillFails()
+        private static void AssertEveryPrismAboveTutorialChance(BattleState battle)
         {
-            BuyPrisms(1);
-            var battle = Battle("start", 0);
-            Assert.That(_session.TutorialCaptureOffered, Is.False);
-            Assert.That(_session.IsTutorialCaptureGuaranteed(battle, Prism), Is.False);
-            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.True, _session.LastError);
-            Assert.That(battle.Captured, Is.False, "The normal capture formula and seeded roll are unchanged.");
-            Assert.That(_session.HasUsedTutorialCapture, Is.False);
+            foreach (var element in Elements.All)
+                Assert.That(battle.PrismChance(element), Is.GreaterThan(WorldSession.TutorialCaptureChance), element + " Prism");
         }
 
-        [Test] public void AnOwedLessonGuaranteesOneLegalWildCaptureAndSavesItsClaimWithTheCapture()
+        [Test] public void WithoutTheOwedLessonTheWildOpensAtFullHealthAndTheSameRollFails()
         {
             BuyPrisms(1);
-            _map.CommonWildBaseHpCap = 13;
-            _map.CommonWildOffencePercent = 55;
+            var battle = Battle("start", 1);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
+            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
+            Assert.That(battle.PrismChance(MapElement.Grass), Is.LessThan(.5));
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.True, _session.LastError);
+            Assert.That(battle.Captured, Is.True, "Seed 1's roll beats even the full-health chance.");
+        }
+
+        [Test] public void AnOwedLessonOpensItsTargetAboveHalfChanceAndSavesThatHealth()
+        {
+            BuyPrisms(1);
             _session.TutorialCaptureOffered = true;
             var battle = Battle("start", 0);
-            double chance = battle.PrismChance(MapElement.Grass);
-            Assert.That(chance, Is.GreaterThan(0).And.LessThan(1), "The real formula still applies to the displayed chance.");
-            Assert.That(_session.IsTutorialCaptureGuaranteed(battle, Prism), Is.True);
-            Assert.That(_session.PrismCaptureChance(battle, Prism), Is.EqualTo(chance), "The lesson does not rewrite the shown chance.");
-            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.True, _session.LastError);
-            Assert.That(battle.Captured && battle.Victory && battle.IsOver, Is.True);
-            Assert.That(battle.TurnNumber, Is.EqualTo(1));
-            Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.Zero, "Exactly one Prism is used.");
-            Assert.That(_session.Progress.CapturedMonsterIds, Does.Contain("enemy"));
-            Assert.That(_session.HasUsedTutorialCapture, Is.True);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.True);
+            Assert.That(battle.EnemyHp, Is.LessThan(battle.EnemyMaxHp).And.GreaterThan(0));
+            AssertEveryPrismAboveTutorialChance(battle);
+            Assert.That(_session.PrismCaptureChance(battle, Prism), Is.EqualTo(battle.PrismChance(MapElement.Grass)), "The shown chance is the real chance.");
             var reloaded = new WorldSession(_path);
-            Assert.That(reloaded.HasUsedTutorialCapture, Is.True, "The claim is saved in the same document as the capture.");
-            Assert.That(reloaded.Progress.CapturedMonsterIds, Does.Contain("enemy"));
-            Assert.That(reloaded.Progress.GetMonsterStats(_enemy).MaxHp, Is.EqualTo(MonsterStats.For(_enemy, battle.EnemyLevel).MaxHp));
-            Assert.That(reloaded.Progress.GetMonsterHp(_enemy), Is.GreaterThan(battle.EnemyMaxHp));
-            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.False, "A finished encounter accepts no further capture.");
-            Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.Zero, "A repeated command never spends a second Prism.");
-            Assert.That(_session.Progress.CapturedMonsterIds.Count(id => id == "enemy"), Is.EqualTo(1), "The capture is recorded once.");
+            Assert.That(reloaded.TryResumeItemBattle(new[] { _map }, Monsters, "hero"), Is.True, reloaded.LastError);
+            reloaded.TutorialCaptureOffered = true;
+            var restored = reloaded.CreateBattle("hero", Monsters, 99);
+            Assert.That(restored.EnemyHp, Is.EqualTo(battle.EnemyHp), "The opened health is saved with the battle checkpoint.");
         }
 
-        [Test] public void TheGuaranteeIsSpentByItsCaptureEvenIfTheLessonIsStillMarkedOwed()
+        [Test] public void TheTutorialThrowFollowsTheRealRollAndCanFail()
         {
             BuyPrisms(2);
             _session.TutorialCaptureOffered = true;
-            var first = Battle("start", 0);
-            Assert.That(_session.TryUseBattleItem(first, Prism, "first"), Is.True, _session.LastError);
-            Assert.That(first.Captured, Is.True);
-            // A lost profile write leaves the lesson owed; the saved claim still prevents a second guarantee.
-            _session.TutorialCaptureOffered = true;
-            Assert.That(_session.TryEnterWorld(_map), Is.True, _session.LastError);
-            var second = Battle("start", 0);
-            Assert.That(_session.IsTutorialCaptureGuaranteed(second, Prism), Is.False);
-            Assert.That(_session.TryUseBattleItem(second, Prism, "second"), Is.True, _session.LastError);
-            Assert.That(second.Captured, Is.False, "Later captures use the normal chance.");
+            var battle = Battle("start", 0);
+            double chance = battle.PrismChance(MapElement.Grass);
+            Assert.That(chance, Is.GreaterThan(.5).And.LessThan(new System.Random(0).NextDouble()));
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.True, _session.LastError);
+            Assert.That(battle.Captured || battle.IsOver, Is.False, "No success is forced for the tutorial.");
+            Assert.That(battle.TurnNumber, Is.EqualTo(1));
+            Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.EqualTo(1), "Exactly one Prism is used.");
+            Assert.That(_session.HasUsedTutorialCapture, Is.False);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.True, "The lesson continues in the same battle.");
         }
 
-        [Test] public void ANaturalFirstCaptureAlsoSpendsTheGuarantee()
+        [Test] public void ASuccessfulTutorialThrowSavesItsClaimAndTheMonsterBecomesUncapturable()
+        {
+            BuyPrisms(2);
+            _session.TutorialCaptureOffered = true;
+            var battle = Battle("start", 1);
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.True, _session.LastError);
+            Assert.That(battle.Captured && battle.Victory && battle.IsOver, Is.True);
+            Assert.That(_session.Progress.CapturedMonsterIds.Count(id => id == "enemy"), Is.EqualTo(1));
+            var reloaded = new WorldSession(_path);
+            Assert.That(reloaded.HasUsedTutorialCapture, Is.True, "The claim is saved in the same document as the capture.");
+            Assert.That(reloaded.Progress.CapturedMonsterIds, Does.Contain("enemy"));
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "attempt"), Is.False, "A finished encounter accepts no further capture.");
+
+            // A lost profile write leaves the lesson owed; the saved claim still ends the target.
+            _session.TutorialCaptureOffered = true;
+            Assert.That(_session.TryEnterWorld(_map), Is.True, _session.LastError);
+            var second = Battle("start", 1);
+            Assert.That(_session.IsTutorialCaptureTarget(second), Is.False);
+            Assert.That(second.EnemyHp, Is.EqualTo(second.EnemyMaxHp));
+            AssertOwnedOpponentRejectsPrisms(second);
+        }
+
+        [Test] public void TheStarterSpeciesIsNeverCapturable()
+        {
+            _map.Nodes[0].WildPool = new[] { _hero }; _map.EncounterPool = new[] { _hero };
+            BuyPrisms(1);
+            _session.TutorialCaptureOffered = true;
+            var battle = Battle("start", 1);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
+            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp), "An owned species is not the lesson's target.");
+            AssertOwnedOpponentRejectsPrisms(battle);
+        }
+
+        private void AssertOwnedOpponentRejectsPrisms(BattleState battle)
+        {
+            int prisms = _session.Progress.GetItemCount(Prism.Id);
+            Assert.That(prisms, Is.GreaterThan(0));
+            Assert.That(_session.PrismCaptureChance(battle, Prism), Is.Zero, "An owned monster has a strict 0% chance.");
+            Assert.That(_session.BattleItemUseError(battle, Prism), Is.EqualTo(WorldSession.AlreadyOwnedError));
+            Assert.That(_session.TryUseBattleItem(battle, Prism, "owned"), Is.False);
+            Assert.That(battle.TurnNumber, Is.Zero);
+            Assert.That(battle.Captured, Is.False);
+            Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.EqualTo(prisms), "No Prism is spent.");
+        }
+
+        [Test] public void ANaturalFirstCaptureAlsoEndsTheTarget()
         {
             BuyPrisms(1);
             var battle = Battle("start", 1);
             Assert.That(_session.TryUseBattleItem(battle, Prism, "lucky"), Is.True, _session.LastError);
-            Assert.That(battle.Captured, Is.True, "Seed 1's first roll succeeds on its own.");
+            Assert.That(battle.Captured, Is.True);
             _session.TutorialCaptureOffered = true;
             Assert.That(_session.HasUsedTutorialCapture, Is.True);
         }
@@ -130,7 +169,8 @@ namespace Aevareth.Tests.EditMode
             _session.TutorialCaptureOffered = true;
             var battle = Battle("start", 0, trainer: true);
             string before = File.ReadAllText(_path);
-            Assert.That(_session.IsTutorialCaptureGuaranteed(battle, Prism), Is.False);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
+            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
             Assert.That(_session.TryUseBattleItem(battle, Prism, "no"), Is.False);
             Assert.That(battle.TurnNumber, Is.Zero);
             Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.EqualTo(1));
@@ -145,7 +185,8 @@ namespace Aevareth.Tests.EditMode
             BuyPrisms(1);
             _session.TutorialCaptureOffered = true;
             var battle = Battle("start", 0);
-            Assert.That(_session.IsTutorialCaptureGuaranteed(battle, Prism), Is.False);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
+            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
             Assert.That(_session.TryUseBattleItem(battle, Prism, "no"), Is.False, "A full-health " + type + " cannot be captured at all.");
             Assert.That(battle.Captured, Is.False);
             Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.EqualTo(1));
@@ -157,7 +198,7 @@ namespace Aevareth.Tests.EditMode
             BuyPrisms(1);
             _session.TutorialCaptureOffered = true;
             var battle = Battle("start", 0);
-            Assert.That(_session.IsTutorialCaptureGuaranteed(battle, Prism), Is.False);
+            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
         }
     }
 }

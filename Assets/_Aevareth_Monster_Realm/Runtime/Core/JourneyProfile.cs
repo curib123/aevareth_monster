@@ -32,7 +32,7 @@ namespace Aevareth.Core
         /// <summary>The first-battle lesson (skills, effectiveness, stats, winning, rewards).</summary>
         public HomeTutorialStatus BattleTutorial { get; }
         public int BattleTutorialStep { get; }
-        /// <summary>The first-capture lesson; while it is owed, the journey's first legal wild capture is guaranteed.</summary>
+        /// <summary>The first-capture lesson; while it is owed, its wild target opens above a 50% real capture chance.</summary>
         public HomeTutorialStatus CaptureTutorial { get; }
         public int CaptureTutorialStep { get; }
         /// <summary>The first captured-team lesson; offered once the journey owns a second monster.</summary>

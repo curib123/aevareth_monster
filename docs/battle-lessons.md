@@ -38,19 +38,25 @@ Offered in the next eligible wild battle once the battle lesson is finished or s
 
 With no Prism, the guide explains where to get one and the lesson stays owed.
 
-### The guaranteed first capture
+### The first capture's odds
 
-While the saved journey still owes the capture lesson, `AppRoot.World` sets `WorldSession.TutorialCaptureOffered`.
-`WorldSession.IsTutorialCaptureGuaranteed` then allows exactly one guaranteed Prism capture when **all** of these hold:
+While the saved journey still owes the capture lesson and has finished the battle lesson, `AppRoot.World` sets
+`WorldSession.TutorialCaptureOffered`. `WorldSession.IsTutorialCaptureTarget` marks the lesson's target when **all** of these hold:
 
 * the claim `tutorial:first-capture:v1` is not yet in the world save;
 * the battle is the active, unfinished, wild (`NodeTrigger.Wild`) encounter outside Legendary and hidden-Legendary nodes;
-* the opponent is Common or Rare;
-* the attempt is already legal under the normal rules (positive chance).
+* the opponent is Common or Rare and not already owned.
 
-The command still draws the same random value and changes nothing else: one Prism, one turn, the existing transaction receipt.
-Any successful capture writes the claim in the same atomic save as the capture, so a lost profile write can never grant a second
-guarantee. The shown chance is always the real formula. Skipping the lesson removes the guarantee; legacy saves never receive it.
+When such a battle is created and the player holds any Prism, the opponent opens at the highest HP where every Prism's real
+chance exceeds `WorldSession.TutorialCaptureChance` (50%), or a matching Prism's if no HP gets a non-matching one there. That
+HP is saved in the battle checkpoint. The throw then uses the normal formula and roll: it can fail, costs one Prism and one turn,
+and the lesson continues. Any successful capture writes the claim in the same atomic save as the capture.
+
+### Owned monsters
+
+A monster already in the collection (the starter or any captured species) has a strict 0% Prism chance in every battle, saved or
+resumed: `WorldSession.PrismCaptureChance` returns 0 and `BattleItemUseError` returns "Already owned.", so no Prism is spent.
+The battle bag shows the 0% chance with that reason in place of the Use button.
 
 ## Item lessons
 
@@ -99,7 +105,7 @@ Runtime owners: `BattleTutorialController` (the state machine), `BattleTutorialS
 ## Verification
 
 See the Phase 3-5 entries in the overhaul checkpoint for the exact runs. EditMode: `BattleLessonPersistenceTests`,
-`TutorialCaptureGuaranteeTests`, `BattleTutorialAuthoringTests`, plus the overlay-layer and render checks in
+`TutorialCaptureChanceTests`, `BattleTutorialAuthoringTests`, plus the overlay-layer and render checks in
 `BattleCapturePrismVisibilityTests`. PlayMode (`AdventureFlowTests.BattleLessons`): the first battle through a real victory,
-the guaranteed first capture through the real bag, row and Use button, and the healing lesson without consuming the item.
+the first capture above 50% through the real bag, row and Use button, and the healing lesson without consuming the item.
 Not verified: a physical Android device, notched screens, touch latency and screen readers.

@@ -66,6 +66,7 @@ namespace Aevareth.Adventure
                 }
                 pending.ConfigureTrainerTeam(enemies);
             }
+            OpenTutorialCaptureTarget(pending);
             assigned.PendingItemBattle=MakeBattleCheckpoint(pending);
             if(!assigned.PendingItemBattle.IsValid)throw new InvalidOperationException("This encounter cannot be checkpointed safely.");
             if(!TrySave(assigned,battleCheckpoint:true))throw new InvalidOperationException(LastError);
