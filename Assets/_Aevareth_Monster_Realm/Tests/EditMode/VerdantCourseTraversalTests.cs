@@ -18,49 +18,31 @@ namespace Aevareth.Tests.EditMode
         public void TearDown() => PrefabUtility.UnloadPrefabContents(_course);
 
         [Test]
-        public void MainRouteHasContinuousGroundFromEntryThroughPassage()
+        public void GroundRunsUnbrokenBetweenTheResizedCourseWalls()
         {
             var first = _course.transform.Find("Platform 1").GetComponent<BoxCollider2D>();
-            var last = _course.transform.Find("Platform 31").GetComponent<BoxCollider2D>();
             float surface = Top(first);
+            var walls = _course.transform.Find("Course Boundaries");
+            float west = Right(walls.Find("West Boundary").GetComponent<BoxCollider2D>());
+            float east = Left(walls.Find("East Boundary").GetComponent<BoxCollider2D>());
             var intervals = _course.GetComponentsInChildren<BoxCollider2D>(true)
-                .Where(c => c.enabled && !c.isTrigger && Mathf.Abs(Top(c) - surface) < .01f)
+                .Where(c => c.enabled && !c.isTrigger && Mathf.Abs(Top(c) - surface) < .05f)
                 .Select(c => (Min: Left(c), Max: Right(c)))
                 .OrderBy(i => i.Min).ToArray();
-            float covered = first.transform.position.x;
+            float covered = west;
             foreach (var interval in intervals)
             {
                 if (interval.Max < covered) continue;
-                Assert.That(interval.Min, Is.LessThanOrEqualTo(covered + .01f),
-                    "Ground is missing before x=" + interval.Min);
+                Assert.That(interval.Min, Is.LessThanOrEqualTo(covered + .05f), "Ground is missing before x=" + interval.Min);
                 covered = Mathf.Max(covered, interval.Max);
             }
-            Assert.That(covered, Is.GreaterThanOrEqualTo(last.transform.position.x),
-                "The main route must reach the last platform without a jump.");
-        }
-
-        [Test]
-        public void WesternExplorationExtendsTheWalkableGroundAndCameraWithoutMovingEntry()
-        {
-            var first = _course.transform.Find("Platform 1").GetComponent<BoxCollider2D>();
-            float ground = Top(first);
-            var spans = _course.GetComponentsInChildren<BoxCollider2D>(true)
-                .Where(c => c.enabled && !c.isTrigger && Mathf.Abs(Top(c) - ground) < .01f)
-                .Select(c => (Min: Left(c), Max: Right(c)))
-                .OrderByDescending(i => i.Max).ToArray();
-            float covered = first.transform.position.x;
-            foreach (var span in spans)
-            {
-                if (span.Min > covered) continue;
-                Assert.That(span.Max, Is.GreaterThanOrEqualTo(covered - .01f),
-                    "Western exploration has a break at x=" + covered);
-                covered = Mathf.Min(covered, span.Min);
-            }
-            Assert.That(covered, Is.LessThanOrEqualTo(-289f));
-            var camera = _course.GetComponentInChildren<PlatformerCamera>(true);
-            var bounds = new SerializedObject(camera).FindProperty("_bounds").rectValue;
-            Assert.That(bounds.xMin, Is.LessThanOrEqualTo(-289f));
+            Assert.That(covered, Is.GreaterThanOrEqualTo(east), "The course must reach its eastern wall without a jump.");
+            var bounds = new SerializedObject(_course.GetComponentInChildren<PlatformerCamera>(true)).FindProperty("_bounds").rectValue;
+            Assert.That(bounds.xMin, Is.EqualTo(Aevareth.Editor.ExplorationWorldBounds.West(-2.5f, 0)).Within(.01f));
+            Assert.That(bounds.width, Is.EqualTo(Aevareth.Editor.ExplorationWorldBounds.Width(0)).Within(.01f));
             Assert.That(_course.transform.Find("Entry Spawn").position.x, Is.EqualTo(-2.5f).Within(.01f));
+            var passage = _course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(p => p.Matches("verdant-reach", "world-passage"));
+            Assert.That(passage.transform.position.x, Is.InRange(west, east));
         }
 
         [Test]

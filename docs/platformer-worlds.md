@@ -23,9 +23,11 @@ or revisiting a notice cannot grant them again.
 
 The [generated exploration inventory](exploration-inventory.md) lists the
 campaign's saved location and encounter counts. A district is a named stretch of
-an existing continuous course. The common default camera width in Unity units is
-`360 + 132*i - 4*i*i`, where `i` runs from 0 to 9 in campaign order. The route
-budget is `180 + 20i`. Authors can tune either value on the saved
+an existing continuous course. Since 2026-11-20 each course spans
+`160 + 24i` Unity units, where `i` runs from 0 to 9 in campaign order. It has tall
+walls and a cliff at each edge (see [exploration world sizes](exploration-world-sizes.md)).
+The widths, travel distances and counts below describe the earlier, wider
+courses (`360 + 132*i - 4*i*i`). The route budget is `180 + 20i`. Authors can tune either value on the saved
 `PlatformerAdventureView`. Optional branches use the remaining space.
 Checkpoint travel sums the horizontal distance between required checkpoints,
 including the shrine and passage. Motor travel measures the two-dimensional

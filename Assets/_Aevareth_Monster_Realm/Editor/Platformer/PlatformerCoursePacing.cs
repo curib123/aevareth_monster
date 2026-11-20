@@ -29,7 +29,7 @@ namespace Aevareth.Editor
             new[] { "Memory Landing", "Quiet Rooms", "Star Dial", "Orrery", "Star Bridge", "Astral Crown" }
         };
 
-        public static float DefaultWidth(int world) => 360f + 132f * world - 4f * world * world;
+        public static float DefaultWidth(int world) => ExplorationWorldBounds.Width(world);
         public static float DefaultWalk(int world) => 180f + 20f * world;
 
         [MenuItem("Tools/Aevareth/Platformer/Author First Clear Encounter Gates")]

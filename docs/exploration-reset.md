@@ -41,6 +41,11 @@ Lira's four tutorial pages no longer play. The Home tutorial still runs.
 
 Because every world is open, systems that read `IsWorldUnlocked` (shop stock and Wayfarer draw pools) now see all ten worlds.
 
+## World sizes
+
+The emptied courses were then cut to `160 + 24i` units, from Verdant (160) to Astral (376), with walls and a natural cliff at each
+edge. See [exploration world sizes](exploration-world-sizes.md).
+
 ## Building new content
 
 Author new characters, encounters and quests in the saved courses and data as before, then set `ExplorationContent` back to true

@@ -43,7 +43,7 @@ namespace Aevareth.Tests.EditMode
             {
                 var markers = course.Root.transform.Find("Exploration Adventure").Cast<Transform>()
                     .Select(branch => branch.Find("Discovery Detail")).Where(marker => marker != null).ToArray();
-                Assert.That(markers.Length, Is.EqualTo(9));
+                Assert.That(markers.Length, Is.EqualTo(5)); // The rest lay beyond the resized course.
                 string[] walkable = { "Discovery - roaming-wild-5", "Discovery - roaming-wild-6",
                     "Discovery - roaming-wild-7", "Discovery - roaming-wild-8" };
                 foreach (var marker in markers)
@@ -66,7 +66,7 @@ namespace Aevareth.Tests.EditMode
                 var treads = course.Root.transform.Find("Exploration Adventure")
                     .GetComponentsInChildren<BoxCollider2D>(true)
                     .Where(platform => platform.enabled && platform.usedByEffector && platform.transform.Find("Platform Artwork") != null).ToArray();
-                Assert.That(treads.Length, Is.EqualTo(20));
+                Assert.That(treads.Length, Is.EqualTo(16)); // The rest lay beyond the resized course.
                 foreach (var tread in treads)
                 {
                     var art = tread.transform.Find("Platform Artwork").GetComponent<SpriteRenderer>();
@@ -89,7 +89,7 @@ namespace Aevareth.Tests.EditMode
                 float roadTop = road.transform.TransformPoint(road.offset + Vector2.up * road.size.y * .5f).y;
                 var altars = course.transform.Find("Elemental Presentation/World Landmarks and Terrain Details").Cast<Transform>()
                     .Where(landmark => landmark.name.StartsWith("Landmark - ", System.StringComparison.Ordinal)).ToArray();
-                Assert.That(altars.Length, Is.EqualTo(17));
+                Assert.That(altars.Length, Is.EqualTo(8)); // The rest lay beyond the resized course.
                 foreach (var altar in altars)
                 {
                     var renderer = altar.GetComponent<SpriteRenderer>();
