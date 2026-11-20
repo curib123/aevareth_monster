@@ -31,9 +31,6 @@ namespace Aevareth.UI
         [SerializeField] private Text[] _resultStatValues = Array.Empty<Text>();
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
         [Header("Victory progression")]
-        [SerializeField, Tooltip("Row of fighter chips showing each participant's own EXP share.")] private GameObject _resultFighterStrip;
-        [SerializeField, Tooltip("Authored chips in party order; one per possible participant.")]
-        private ProgressionFighterChip[] _resultFighterChips = Array.Empty<ProgressionFighterChip>();
         [SerializeField, Range(.5f, 1f), Tooltip("Scale the switching fighter's artwork grows from.")] private float _resultSwitchScale = .9f;
         private MonsterDefinition _resultDisplayedMonster;
         private int _resultAnimatedStatsLevel;
@@ -110,7 +107,7 @@ namespace Aevareth.UI
                 }
                 RefreshResultStats();
             }
-            RefreshResultFighters(victory);
+            RestoreResultName(victory);
             if (resultMonster == null || _world == null)
             {
                 SetText(_resultMonsterName, string.Empty);
@@ -340,7 +337,7 @@ namespace Aevareth.UI
                 _resultEvolutionArt.rectTransform.localScale = _resultEvolutionScale * _progressionController.TransitionScale;
             }
             ApplyFighterSwitch(_progressionController.FighterSwitchProgress);
-            RefreshResultFighters(true);
+            RestoreResultName(true);
         }
 
         private static string StageCaption(int stage) => stage == 5 ? "Stage 5 · Essence" : "Stage " + stage;
@@ -361,59 +358,17 @@ namespace Aevareth.UI
             { Color color = _resultNameColor; color.a *= ease; _resultMonsterName.color = color; }
         }
 
-        /// <summary>
-        /// One chip per participant with its own EXP share. While the queue plays, finished fighters show their final
-        /// level, the current one follows the animated bar and later ones wait at their starting level.
-        /// </summary>
-        private void RefreshResultFighters(bool victory)
+        /// <summary>Once the next fighter has switched in, its name keeps its full colour.</summary>
+        private void RestoreResultName(bool victory)
         {
             var records = _world != null && _resolved && victory && _battle != null && _battle.Victory
                 ? _world.LastBattleProgression : null;
 #if UNITY_EDITOR
             if (_world == null && !Application.isPlaying) records = _previewResultRecords;
 #endif
-            int count = records?.Count ?? 0;
-            if (_resultFighterStrip != null && _resultFighterStrip.activeSelf != count > 0) _resultFighterStrip.SetActive(count > 0);
-            if (count > 0 && _resultMonsterName != null && _resultMotionCaptured && _progressionController != null &&
+            if ((records?.Count ?? 0) > 0 && _resultMonsterName != null && _resultMotionCaptured && _progressionController != null &&
                 _progressionController.FighterSwitchProgress >= 1f)
                 _resultMonsterName.color = _resultNameColor;
-            bool playing = _progressionController != null && _progressionController.IsPlaying;
-            int index = playing ? _progressionController.CurrentIndex : -1;
-#if UNITY_EDITOR
-            if (_world == null && !Application.isPlaying && _previewResultRecords != null) index = _previewResultIndex;
-#endif
-            for (int i = 0; i < _resultFighterChips.Length; i++)
-            {
-                var chip = _resultFighterChips[i];
-                if (chip == null) continue;
-                bool used = i < count;
-                if (chip.gameObject.activeSelf != used) chip.gameObject.SetActive(used);
-                if (!used) { chip.Clear(); continue; }
-                var record = records[i];
-                ProgressionFighterState state; Sprite portrait; int experience; float emphasis = 1f;
-                if (i == index)
-                {
-                    state = ProgressionFighterState.Active;
-                    portrait = _progressionController.TransitionPortrait != null && _progressionController.TransitionTint.a > .5f
-                        ? _progressionController.TransitionPortrait : _progressionController.DisplayedPortrait;
-                    experience = _progressionController.DisplayedExperience;
-                    emphasis = _progressionController.FighterSwitchProgress;
-                }
-                else if (playing && i > index)
-                { state = ProgressionFighterState.Waiting; portrait = record.BeforePortrait; experience = record.BeforeExperience; }
-                else
-                {
-                    bool shown = !playing && _resultDisplayedMonster != null && _resultDisplayedMonster.Id == record.MonsterId;
-                    state = shown ? ProgressionFighterState.Active : ProgressionFighterState.Done;
-                    portrait = record.AfterPortrait; experience = record.AfterExperience;
-                }
-                int level = MonsterGrowth.LevelFromExperience(experience);
-                bool cap = level >= MonsterGrowth.MaxLevel;
-                int start = MonsterGrowth.ExperienceForLevel(level);
-                int span = cap ? 1 : Math.Max(1, MonsterGrowth.ExperienceForLevel(level + 1) - start);
-                chip.Present(portrait != null ? portrait : record.AfterPortrait, record.EarnedExperience, level,
-                    cap ? 1f : (experience - start) / (float)span, state, emphasis);
-            }
         }
 
         private void FitResultMonsterArt() { FitResultMonsterArt(_resultMonsterArt); FitResultMonsterArt(_resultEvolutionArt); }
@@ -453,7 +408,6 @@ namespace Aevareth.UI
 
 #if UNITY_EDITOR
         private System.Collections.Generic.IReadOnlyList<MonsterProgressionRecord> _previewResultRecords;
-        private int _previewResultIndex;
 
         /// <summary>
         /// Editor sample of the Victory card while the receipt controller shows one phase of fighter
@@ -463,7 +417,7 @@ namespace Aevareth.UI
             float levelElapsed = 0f)
         {
             if (Application.isPlaying || _progressionController == null) return;
-            _previewResultRecords = records; _previewResultIndex = index;
+            _previewResultRecords = records;
             var group = _resultProgressionGroup;
             if (group != null) { bool modal = _progressionController.IsModalVisible; group.alpha = modal ? 1f : 0f; group.blocksRaycasts = modal; }
             if (!_resultMotionCaptured) CaptureResultMotion();

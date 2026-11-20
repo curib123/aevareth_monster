@@ -67,22 +67,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(result.GetSiblingIndex(), Is.EqualTo(result.parent.childCount - 1),
                 "The battle result must appear above the other battle controls.");
             AssertMinimalResultOutcome("VICTORY");
-            var chips=FindObject("Result Fighter Strip").GetComponentsInChildren<ProgressionFighterChip>();
-            Assert.That(FindObject("Result Fighter Strip").activeInHierarchy,Is.True,"Each fighter's EXP share is shown on the Victory card.");
-            Assert.That(chips.Length,Is.EqualTo(2));
-            Assert.That(chips[0].State,Is.EqualTo(ProgressionFighterState.Active));
-            Assert.That(chips[1].State,Is.EqualTo(ProgressionFighterState.Waiting));
-            Assert.That(chips[0].Experience.text,Is.EqualTo("+"+records[0].EarnedExperience+" EXP"));
-            Assert.That(chips[1].Experience.text,Is.EqualTo("+"+records[1].EarnedExperience+" EXP"));
             Assert.That(FindButton("BattleReturnButton",false).interactable,Is.False,"Continue waits for the whole queue.");
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
             Assert.That(session.Progress.GetAllocation("leafkit").Offence,Is.EqualTo(second));
             yield return WaitFor(()=>progression.CurrentIndex==1&&FindText("Result Monster Name").text==leafkit.DisplayName,
                 "The second record must show Leafkit.");
-            Assert.That(chips[0].State,Is.EqualTo(ProgressionFighterState.Done),"The first fighter's share is finished.");
-            Assert.That(chips[1].State,Is.EqualTo(ProgressionFighterState.Active),"The EXP display switches to the second fighter.");
-            Assert.That(chips[0].Level.text,Is.EqualTo("Lv. "+records[0].FinalLevel));
             AssertMinimalResultOutcome("VICTORY");
             yield return Click(FindButton("Result Add Offence"));
             Assert.That(session.Progress.GetAllocation("flampio").Offence,Is.EqualTo(first+1));
