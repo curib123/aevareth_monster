@@ -19,18 +19,45 @@ No game assets, scenes, prefabs, scripts, gameplay or visuals were changed; the 
 
 Not exercised: a physical device install, and any tool that changes a scene, prefab or asset (MCP verification was read-only).
 
-## Status check 2026-11-20 (read-only, no Editor open)
+## Current setup (verified 2026-11-20)
 
-The table above is the 2026-11-11 result and has drifted. Observed today, without launching an Editor:
+The table above is the 2026-11-11 result. Today both assistants use one Unity MCP server, CoplayDev `mcpforunityserver==10.3.0`
+over stdio, and both load Ponytail 5.3.3.
 
-- Claude Code: the local-scope `unity-mcp` and `playwright` registrations are gone, and `uvx.exe` is not at the path above.
-  The committed project `.mcp.json` (`c4ce20dc`) registers `unity-mcp` through Unity's own relay
-  (`%USERPROFILE%\.unity\relay\relay_win.exe --mcp`, present). It connects but lists no tools while no Editor is running.
-- Codex: `~/.codex/config.toml` has `unityMCP` at `http://127.0.0.1:8080/mcp`, which is the Coplay HTTP transport. Nothing listens on
-  8080 or 6400, and the `codex` CLI is not on PATH. Codex has no Unity connection today.
-- Two Unity MCP stacks are installed: `com.coplaydev.unity-mcp` (this document) and `com.unity.ai.assistant` (the relay). Pick one
-  and remove the other's registration; do not run both. Nothing was removed or changed.
-- Not verified today: tool listing, scene inspection, console reads, screenshots and test runs through either server.
+- **Claude Code:** `unity-mcp` and `playwright` at local scope (the commands below). The project `.mcp.json`, which registered Unity's
+  AI Assistant relay under the same name, was removed so only one Unity server exists. `com.unity.ai.assistant` stays in the manifest.
+- **Codex:** `~/.codex/config.toml` pointed `unityMCP` at `http://127.0.0.1:8080/mcp`, which nothing serves. It now runs the same
+  stdio command (backup: `~/.codex/config.toml.bak-before-unity-stdio`):
+  ```toml
+  [mcp_servers.unityMCP]
+  command = 'C:\Users\<you>\AppData\Roaming\Python\Python312\Scripts\uvx.exe'
+  args = ["--from", "mcpforunityserver==10.3.0", "python", "-c", "import sys; from main import main; sys.exit(main())", "--transport", "stdio"]
+  startup_timeout_sec = 60
+  ```
+  The CLI ships with the VS Code extension: `%USERPROFILE%\.vscode\extensions\openai.chatgpt-*\bin\windows-x86_64\codex.exe`.
+- **Ponytail:** Claude Code loads the project plugin from `.claude/settings.json` (marketplace `DietrichGebert/ponytail` pinned to
+  `v5.3.3`); re-add with `claude plugin marketplace add "DietrichGebert/ponytail#v5.3.3" --scope project` and
+  `claude plugin install ponytail@ponytail --scope project`. Codex has the user plugin `ponytail@ponytail` 5.3.3 with trusted hooks.
+
+| Check | Result |
+| --- | --- |
+| Claude Code, fresh headless session in the repo | Ponytail rules present ("You are a lazy senior developer."); `CLAUDE.md` leads to the shared policy |
+| Claude Code MCP on a disposable project | Instance listing, hierarchy, console, GameObject create, camera screenshot, scene save, EditMode `run_tests` 1/1 passed |
+| Codex's configured command, driven by a plain MCP client | 48 tools, pilot instance found, hierarchy (3 roots), console read; shared the bridge with Claude at the same time |
+| Codex model session | Ponytail SessionStart and UserPromptSubmit hooks ran; the reply stopped at the account usage limit, so no tool call by Codex itself |
+| Production project over MCP | Not run: the user's Editor was open without the bridge, and a second Editor cannot open the project |
+
+Traps found in the pilot:
+
+- `run_tests` saves every modified scene that has a path before it runs (`TestRunnerService.SaveDirtyScenesIfNeeded`). A modified
+  untitled scene instead blocks the run on a save dialog until `init_timeout` (15 s by default) fails the job.
+- `manage_camera screenshot` writes a PNG and `.meta` into `Assets/Screenshots` unless `output_folder` is given;
+  `output_folder: "Logs/McpCaptures"` saved outside `Assets` with no asset created.
+- Codex warns that `features.rmcp_client` in the user config is ignored; it is a stale setting and harmless.
+
+Disposable pilot project (38 s to create, no network): `Unity.exe -batchmode -nographics -quit -createProject <scratch>/AevarethMcpPilot`,
+copy `Library/PackageCache/com.coplaydev.unity-mcp@*` into its `Packages/`, start it with the bridge command below (leave out
+`-nographics` for screenshots), call `set_active_instance` with its id, and stop it by matching its command line.
 
 ## What is installed and where
 
@@ -73,8 +100,8 @@ for inspection, and ask before using `execute_code`, `manage_gameobject`, `manag
 ## Unity-native checks (no Playwright, no MCP needed)
 
 ```bash
-# On this machine the complete install is 6000.5.6f1-x86_64 (the 6000.5.6f1 folder lacks UnityPackageManager.exe and exits).
-U="/c/Program Files/Unity/Hub/Editor/6000.5.6f1-x86_64/Editor/Unity.exe"; P=C:/Users/<you>/aevareth_monster
+# 6000.5.6f1 is the only install on this machine (2026-11-20).
+U="/c/Program Files/Unity/Hub/Editor/6000.5.6f1/Editor/Unity.exe"; P=C:/Users/<you>/aevareth_monster
 # EditMode (add -nographics); for PlayMode use -testPlatform PlayMode
 AEVARETH_TEST_SESSION=<token> "$U" -batchmode -nographics -projectPath $P -runTests -testPlatform EditMode -testFilter "Class;Class.Method" -testResults <xml> -logFile <log>
 python -I tools/unity/summarize_test_results.py <xml>     # counts and every non-passing test; exit 1 on failures
@@ -114,6 +141,7 @@ still use compare links.
 
 ## Overlaps, deliberately left alone
 
-- `com.unity.ai.assistant` (already in the manifest) has Unity's own agent and MCP tool-approval layer. It is separate from CoplayDev's server; neither was changed.
+- `com.unity.ai.assistant` (already in the manifest) has Unity's own agent and MCP relay. Its relay is no longer registered as an MCP server
+  (2026-11-20); the package itself was not changed.
 - The official Unity plugin prefers its own `unity` CLI with the `com.unity.pipeline` package when a shell is available, and positions MCP for clients without one.
   That CLI is not installed here; installing it too would duplicate the Editor control that Unity MCP already provides.
