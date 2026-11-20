@@ -216,6 +216,8 @@ namespace Aevareth.UI
 
         private void ExitClimb()
         {
+            // Only climbing zeroes gravity; restoring otherwise could run before Awake and write a zero scale.
+            if (!_climbing) return;
             _climbing = false;
             if (_body != null) _body.gravityScale = _normalGravityScale;
         }
