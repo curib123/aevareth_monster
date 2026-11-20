@@ -20,28 +20,30 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase(int.MinValue, 1, 0)]
         [TestCase(1, 1, 0)]
-        [TestCase(2, 2, 40)]
-        [TestCase(3, 3, 100)]
-        [TestCase(10, 10, 1080)]
-        [TestCase(20, 20, 4180)]
-        [TestCase(100, 100, 100980)]
-        [TestCase(int.MaxValue, 100, 100980)]
+        [TestCase(2, 2, 34)]
+        [TestCase(3, 3, 82)]
+        [TestCase(10, 10, 817)]
+        [TestCase(20, 20, 3115)]
+        [TestCase(50, 50, 19488)]
+        [TestCase(90, 90, 66101)]
+        [TestCase(100, 100, 82656)]
+        [TestCase(int.MaxValue, 100, 82656)]
         public void LevelThresholdsClampToTheSupportedRange(int level, int expectedLevel, int expectedExperience)
         {
             Assert.That(MonsterGrowth.ClampLevel(level), Is.EqualTo(expectedLevel));
             Assert.That(MonsterGrowth.ExperienceForLevel(level), Is.EqualTo(expectedExperience));
         }
 
-        [TestCase(int.MinValue, 1, 0, 40)]
-        [TestCase(0, 1, 0, 40)]
-        [TestCase(39, 1, 39, 40)]
-        [TestCase(40, 2, 0, 60)]
-        [TestCase(99, 2, 59, 60)]
-        [TestCase(100, 3, 0, 80)]
-        [TestCase(3780, 19, 0, 400)]
-        [TestCase(4179, 19, 399, 400)]
-        [TestCase(4180, 20, 0, 420)]
-        [TestCase(100980, 100, 0, 0)]
+        [TestCase(int.MinValue, 1, 0, 34)]
+        [TestCase(0, 1, 0, 34)]
+        [TestCase(33, 1, 33, 34)]
+        [TestCase(34, 2, 0, 48)]
+        [TestCase(81, 2, 47, 48)]
+        [TestCase(82, 3, 0, 62)]
+        [TestCase(2817, 19, 0, 298)]
+        [TestCase(3114, 19, 297, 298)]
+        [TestCase(3115, 20, 0, 313)]
+        [TestCase(82656, 100, 0, 0)]
         [TestCase(int.MaxValue, 100, 0, 0)]
         public void ExperienceTracksProgressWithinEachLevelAndStopsAtTheCap(int experience, int expectedLevel,
             int expectedIntoLevel, int expectedSpan)
@@ -49,6 +51,24 @@ namespace Aevareth.Tests.EditMode
             Assert.That(MonsterGrowth.LevelFromExperience(experience), Is.EqualTo(expectedLevel));
             Assert.That(MonsterGrowth.ExperienceIntoLevel(experience), Is.EqualTo(expectedIntoLevel));
             Assert.That(MonsterGrowth.ExperienceToNextLevel(experience), Is.EqualTo(expectedSpan));
+        }
+
+        [Test]
+        public void EveryLevelThresholdIncreasesSmoothlyAndConvertsInBothDirections()
+        {
+            int previousSpan = 0;
+            for (int level = 1; level < MonsterGrowth.MaxLevel; level++)
+            {
+                int floor = MonsterGrowth.ExperienceForLevel(level);
+                int next = MonsterGrowth.ExperienceForLevel(level + 1);
+                int span = MonsterGrowth.ExperienceToNextLevel(floor);
+                Assert.That(span, Is.EqualTo(next - floor).And.GreaterThan(previousSpan), $"Level {level}");
+                if (level > 1) Assert.That(span - previousSpan, Is.InRange(13, 22), $"Level {level}");
+                Assert.That(MonsterGrowth.LevelFromExperience(floor), Is.EqualTo(level));
+                Assert.That(MonsterGrowth.LevelFromExperience(next - 1), Is.EqualTo(level));
+                Assert.That(MonsterGrowth.ExperienceIntoLevel(next - 1), Is.EqualTo(span - 1));
+                previousSpan = span;
+            }
         }
 
         [TestCase(60, 12, 1, 60, 12)]
@@ -65,16 +85,52 @@ namespace Aevareth.Tests.EditMode
             Assert.That(MonsterGrowth.ScaleAttack(baseAttack, level), Is.EqualTo(expectedAttack));
         }
 
-        [TestCase(5, false, false, 60)]
-        [TestCase(5, true, false, 90)]
-        [TestCase(5, true, true, 150)]
-        [TestCase(5, false, true, 150)]
-        [TestCase(int.MinValue, false, false, 20)]
-        [TestCase(int.MaxValue, true, true, 2525)]
+        [TestCase(5, false, false, 50)]
+        [TestCase(5, true, false, 74)]
+        [TestCase(5, true, true, 124)]
+        [TestCase(5, false, true, 124)]
+        [TestCase(int.MinValue, false, false, 19)]
+        [TestCase(int.MaxValue, true, true, 1777)]
         public void ExperienceRewardsIncludeOnlyTheApplicableEncounterBonus(int level, bool trainer,
             bool boss, int expectedReward)
         {
             Assert.That(MonsterGrowth.RewardExperience(level, trainer, boss), Is.EqualTo(expectedReward));
+        }
+
+        [TestCase(3, 2)]
+        [TestCase(40, 3)]
+        [TestCase(75, 3)]
+        [TestCase(99, 3)]
+        public void SimulatedPeerWildWinsHaveABoundedLevelingPace(int level, int expectedWins)
+        {
+            int experience = MonsterGrowth.ExperienceForLevel(level);
+            int wins = 0;
+            while (MonsterGrowth.LevelFromExperience(experience) == level && wins < 8)
+            {
+                experience += MonsterGrowth.RewardExperience(level, false, false, level);
+                wins++;
+            }
+
+            Assert.That(wins, Is.EqualTo(expectedWins));
+            Assert.That(MonsterGrowth.LevelFromExperience(experience), Is.EqualTo(level + 1));
+        }
+
+        [TestCase(3)]
+        [TestCase(40)]
+        [TestCase(75)]
+        [TestCase(99)]
+        public void StrongerOpponentsAndTrainerTypesGrantMoreExperience(int level)
+        {
+            int wild = MonsterGrowth.RewardExperience(level, false, false, level);
+            int trainer = MonsterGrowth.RewardExperience(level, true, false, level);
+            int boss = MonsterGrowth.RewardExperience(level, true, true, level);
+            Assert.That(trainer, Is.GreaterThan(wild));
+            Assert.That(boss, Is.GreaterThan(trainer));
+            Assert.That(MonsterGrowth.RewardExperience(level + 1, false, false, level), Is.GreaterThan(wild));
+            Assert.That(MonsterGrowth.RewardExperience(level, false, false, level + 1), Is.LessThanOrEqualTo(wild));
+            for (int tier = 1; tier <= 5; tier++)
+                Assert.That(MonsterGrowth.RewardExperience(level, true, false, level, tier),
+                    Is.GreaterThan(MonsterGrowth.RewardExperience(level, true, false, level, tier - 1)));
         }
 
         [Test]

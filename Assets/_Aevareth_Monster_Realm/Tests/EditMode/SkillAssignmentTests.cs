@@ -71,7 +71,7 @@ namespace Aevareth.Tests.EditMode
             int[] levels = { 1, 5, 10, 15, 20, 40, 80, 100 };
             for (int i = 0; i < levels.Length; i++)
             {
-                File.WriteAllText(_path, "{\"version\":10,\"skillSeed\":12345,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+                File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":12345,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                     MonsterGrowth.ExperienceForLevel(levels[i]) + "}]}" );
                 var session = new WorldSession(_path);
                 Assert.That(session.LastError, Is.Empty);
@@ -125,8 +125,7 @@ namespace Aevareth.Tests.EditMode
         {
             var known = SkillLearning.Progression(_monster);
             string legacy = BattleSkills.All.First(s => !known.Contains(s)).Id;
-            File.WriteAllText(_path, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(5) + "}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"" + legacy + "\",\"\",\"" + known[1].Id + "\",\"" + known[0].Id + "\"]}]}");
+            File.WriteAllText(_path, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":280}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"" + legacy + "\",\"\",\"" + known[1].Id + "\",\"" + known[0].Id + "\"]}]}");
             var session = new WorldSession(_path);
             Assert.That(session.LastError, Is.Empty);
             var slots = session.Progress.GetEquippedSkills(_monster);
@@ -172,7 +171,7 @@ namespace Aevareth.Tests.EditMode
         {
             string learned = string.Join(",", BattleSkills.All.Where(s => s.UnlockLevel == 1)
                 .Select(s => "\"" + s.Id + "\""));
-            File.WriteAllText(_path, "{\"version\":13,\"skillSeed\":12345,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"skillSeed\":12345,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(level) + "}],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[" + learned + "]}]}" );
             var session = new WorldSession(_path);
             Assert.That(session.InitializeCompanionSkills(_monster.Id, new[] { _monster }), Is.True, session.LastError);

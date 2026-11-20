@@ -36,6 +36,24 @@ namespace Aevareth.Editor
             BalanceCourses(new[] { world });
         }
 
+        [MenuItem("Tools/Aevareth/Story/Clear Legacy Activity EXP")]
+        public static void ClearLegacyActivityExperience()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Run in a closed batch Unity Editor with an isolated AEVARETH_TEST_SESSION.");
+            foreach (string id in RealmAdventureContent.WorldIds)
+            {
+                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(StoryFolder + id + ".asset");
+                if (story == null) throw new InvalidOperationException("Missing world story " + id);
+                var activities = story.Activities.Where(activity => activity != null && activity.RewardExperience != 0).ToArray();
+                if (activities.Length == 0) continue;
+                foreach (var activity in activities) activity.RewardExperience = 0;
+                EditorUtility.SetDirty(story);
+                AssetDatabase.SaveAssetIfDirty(story);
+            }
+        }
+
         private static void BalanceCourses(IEnumerable<StoryWorld> worlds)
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
@@ -49,9 +67,6 @@ namespace Aevareth.Editor
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapFolder + world.Id + ".asset");
             var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(StoryFolder + world.Id + ".asset");
             if (map == null || story == null) throw new InvalidOperationException("Missing map or story for " + world.Id);
-            var milestones = world.Beats.Where(beat => beat.Number == 1 || beat.Number == 2 || beat.Number == 4 || beat.Number == 5 ||
-                    world.Index == RealmAdventureContent.WorldIds.Length - 1 && beat.Number == FallingStarStory.BeatsPerWorld)
-                .Select(beat => (activity: story.Activities.Single(a => a.Id == beat.Id), experience: beat.Experience)).ToArray();
             var challenges = (map.ChallengeBudgets ?? Array.Empty<EncounterStatBudget>()).ToList();
             bool SetChallenge(string nodeId, int hp, int offence, int defence = 100)
             {
@@ -99,9 +114,8 @@ namespace Aevareth.Editor
             var celebration = story.Activities.Single(a => a.Id == world.Last.Id);
             var savedPrisms = celebration.Rewards.Single(item => item.ItemId == prismId);
             int supply = world.Last.Rewards.Single(item => item.ItemId == prismId).Count;
-            if (milestones.Any(m => m.activity.RewardExperience != m.experience) || savedPrisms.Count != supply)
+            if (savedPrisms.Count != supply)
             {
-                foreach (var milestone in milestones) milestone.activity.RewardExperience = milestone.experience;
                 savedPrisms.Count = supply;
                 EditorUtility.SetDirty(story);
                 AssetDatabase.SaveAssetIfDirty(story);

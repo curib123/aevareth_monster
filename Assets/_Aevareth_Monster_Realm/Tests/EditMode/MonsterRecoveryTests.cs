@@ -45,9 +45,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(method, Is.Not.Null, "The world session must advance automatic recovery.");
             return (bool)method.Invoke(session, new object[] { "leafkit", catalog });
         }
-        private void Legacy(int hp, int level = 1,int? experienceOverride=null)
+        private void Legacy(int hp, int level = 1,int? experienceOverride=null, int saveVersion = WorldSession.CurrentSaveVersion)
         {
-            File.WriteAllText(_path, "{\"version\":10,\"capturedMonsterIds\":[\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":" + hp + "}]," +
+            File.WriteAllText(_path, "{\"version\":" + saveVersion + ",\"capturedMonsterIds\":[\"aquafin\"],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":" + hp + "}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}]}");
         }
         public static IEnumerable<int> Levels { get { for (int i = 1; i <= 100; i++) yield return i; } }
@@ -280,7 +280,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void LegacyFullHpSleeperWakesAndStaysAwake()
         {
-            Legacy(1000); var monster = Monster();
+            Legacy(1000, saveVersion: 10); var monster = Monster();
             File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"version\":10",
                 "\"version\":11,\"monsterRecovery\":[{\"monsterId\":\"leafkit\",\"utcTicks\":" + _now.Ticks + ",\"fraction\":0,\"inBattle\":false}]"));
             var session = Session();
@@ -336,7 +336,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void AutomaticHomeVisitSettlesTheLegacyHomecomingWithoutManualHealing()
         {
-            Legacy(12); File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"version\":10", "\"version\":10,\"storyFlags\":[\"lanterns-homecoming\"]"));
+            Legacy(12, saveVersion: 10); File.WriteAllText(_path, File.ReadAllText(_path).Replace("\"version\":10", "\"version\":10,\"storyFlags\":[\"lanterns-homecoming\"]"));
             var session = Session(); var monster = Monster();
             var method = typeof(WorldSession).GetMethod("TryRecordHomeRest");
             Assert.That(method, Is.Not.Null, "The removed manual Farm milestone must settle automatically at Home.");

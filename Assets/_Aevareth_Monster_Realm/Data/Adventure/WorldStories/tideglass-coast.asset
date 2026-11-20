@@ -48,8 +48,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 260
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-2
@@ -81,8 +81,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 310
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-3
@@ -129,8 +129,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 410
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-route-a
@@ -153,8 +153,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 335
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-route-b
@@ -178,8 +178,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 335
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-4
@@ -215,8 +215,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-main-5
@@ -262,8 +262,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-water
       Count: 2
@@ -291,8 +291,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-wild-canopy
@@ -314,8 +314,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-wild-ruins
@@ -337,8 +337,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-sentinel
@@ -360,8 +360,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-guardian
@@ -383,8 +383,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-sparring
@@ -406,8 +406,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-camp-rival
@@ -429,8 +429,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-camp-rival-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-diver-salvage-evidence
@@ -455,8 +455,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-diver-salvage-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 150
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-diver-salvage-mechanism
@@ -507,8 +507,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-diver-salvage-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 215
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-diver-salvage-resolution
@@ -551,8 +551,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-diver-salvage-resolution-custodians
       Correct: 1
     RewardCoins: 55
-    RewardExperience: 280
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -579,8 +579,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-lens-keeper-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 150
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-lens-keeper-mechanism
@@ -631,8 +631,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 215
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-lens-keeper-resolution
@@ -676,8 +676,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-lens-keeper-resolution-custodians
       Correct: 1
     RewardCoins: 55
-    RewardExperience: 280
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -704,8 +704,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-convoy-current-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 150
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-convoy-current-mechanism
@@ -756,8 +756,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-convoy-current-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 215
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-convoy-current-resolution
@@ -800,8 +800,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-convoy-current-resolution-custodians
       Correct: 1
     RewardCoins: 55
-    RewardExperience: 280
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -851,8 +851,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 340
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-legendary-invitation
@@ -906,8 +906,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-legendary-resolution
@@ -935,8 +935,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 510
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -961,8 +961,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-elite-camp
@@ -985,8 +985,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-legendary-camp
@@ -1009,8 +1009,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-02-camp
@@ -1033,8 +1033,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-02-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-12-camp
@@ -1057,8 +1057,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-12-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: tideglass-coast-act-harbor-ledger-witness
@@ -1082,8 +1082,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 165
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-record
@@ -1107,8 +1107,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-approach
@@ -1139,8 +1139,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 215
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-mechanism
@@ -1187,8 +1187,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 240
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-dispute
@@ -1236,8 +1236,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 265
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-action
@@ -1269,8 +1269,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-balance
@@ -1316,8 +1316,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 315
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-extension-1
@@ -1342,8 +1342,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 175
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-conclusion
@@ -1373,8 +1373,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-conclusion-paired
       Correct: 1
     RewardCoins: 82
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-trial-a-camp
@@ -1397,8 +1397,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-harbor-ledger-trial-b-camp
@@ -1421,8 +1421,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-harbor-ledger-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-witness
@@ -1446,8 +1446,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 165
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-record
@@ -1471,8 +1471,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-approach
@@ -1503,8 +1503,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 215
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-mechanism
@@ -1550,8 +1550,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 240
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-dispute
@@ -1599,8 +1599,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 265
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-action
@@ -1632,8 +1632,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-balance
@@ -1679,8 +1679,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 315
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-extension-1
@@ -1704,8 +1704,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 175
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-conclusion
@@ -1735,8 +1735,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-conclusion-paired
       Correct: 1
     RewardCoins: 82
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-trial-a-camp
@@ -1759,8 +1759,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-reef-air-trial-b-camp
@@ -1783,8 +1783,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-reef-air-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-witness
@@ -1808,8 +1808,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 165
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-record
@@ -1832,8 +1832,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-approach
@@ -1864,8 +1864,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 215
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-mechanism
@@ -1911,8 +1911,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 240
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-dispute
@@ -1961,8 +1961,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 265
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-action
@@ -1994,8 +1994,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-balance
@@ -2041,8 +2041,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 315
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-extension-1
@@ -2066,8 +2066,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 175
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-conclusion
@@ -2098,8 +2098,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-conclusion-paired
       Correct: 1
     RewardCoins: 82
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-trial-a-camp
@@ -2122,8 +2122,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-act-wreck-voices-trial-b-camp
@@ -2146,8 +2146,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-act-wreck-voices-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-star-1
@@ -2171,8 +2171,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-1-continue
       Correct: 1
     RewardCoins: 40
-    RewardExperience: 4660
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-star-2
@@ -2197,8 +2197,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-2-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 6291
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: growth-berry
       Count: 1
@@ -2224,8 +2224,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-3-victory
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-star-4
@@ -2250,8 +2250,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-4-continue
       Correct: 1
     RewardCoins: 50
-    RewardExperience: 5359
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -2278,8 +2278,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-5-continue
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 6990
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-star-6
@@ -2302,8 +2302,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-star-7
@@ -2329,8 +2329,8 @@ MonoBehaviour:
       - adventure-choice-tideglass-coast-star-7-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 300
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-water
       Count: 2
@@ -2359,8 +2359,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: tideglass-coast-local-dive-bell
@@ -2382,8 +2382,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 42
-    RewardExperience: 115
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1
@@ -2410,8 +2410,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   Quests:

@@ -28,7 +28,8 @@ namespace Aevareth.Tests.EditMode
             _directory = Path.Combine(Path.GetTempPath(), "AevarethMonsterItems", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory);
             _path = Path.Combine(_directory, "world.json");
-            _items = CommerceCatalog.CreateDefaults();
+            _items = AssetDatabase.LoadAssetAtPath<CommerceCatalog>(
+                "Assets/_Aevareth_Monster_Realm/Resources/Aevareth/Commerce/CommerceCatalog.asset");
             _hero = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             _other = ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -38,7 +39,6 @@ namespace Aevareth.Tests.EditMode
         [TearDown]
         public void TearDown()
         {
-            Object.DestroyImmediate(_items);
             Object.DestroyImmediate(_other);
             if (Directory.Exists(_path)) Directory.Delete(_path);
             foreach (string file in Directory.GetFiles(_directory)) File.Delete(file);
@@ -105,6 +105,33 @@ namespace Aevareth.Tests.EditMode
             Assert.That(receipt.Evolutions.Select(evolution => evolution.Stage), Is.EqualTo(new[] { 2 }));
         }
 
+        [Test]
+        public void FeastCrossesTwoLevelsAndPendingProgressTracksASecondFeedingAfterReload()
+        {
+            int start = MonsterGrowth.ExperienceForLevel(10) - 10;
+            var session = Load(Feast, start, additionalItem: Berry);
+            Assert.That(Use(session, Feast, "first-feast"), Is.True, session.LastError);
+            var reopened = new WorldSession(_path);
+            int afterFeast = start + 2 * MonsterGrowth.ExperienceToNextLevel(start);
+            Assert.That(reopened.Progress.GetMonsterExperience(HeroId), Is.EqualTo(afterFeast));
+            Assert.That(reopened.Progress.GetMonsterLevel(HeroId), Is.EqualTo(11));
+            var firstReceipt = reopened.GetPendingProgression(Monsters).Single();
+            Assert.That(firstReceipt.Levels.Select(step => step.Level), Is.EqualTo(new[] { 10, 11 }));
+            Assert.That(firstReceipt.AfterStats.MaxHp, Is.EqualTo(reopened.Progress.GetMonsterStats(_hero).MaxHp));
+            Assert.That(firstReceipt.Evolutions.Select(evolution => evolution.Stage), Is.EqualTo(new[] { 2 }));
+
+            int berryExperience = reopened.GetMonsterItemExperience(_items.FindItem(Berry), _hero);
+            Assert.That(Use(reopened, Berry, "follow-up-berry"), Is.True, reopened.LastError);
+            var final = new WorldSession(_path);
+            Assert.That(final.LastError, Is.Empty);
+            Assert.That(final.Progress.GetMonsterLevel(HeroId), Is.EqualTo(11));
+            var finalReceipt = final.GetPendingProgression(Monsters).Single();
+            Assert.That(finalReceipt.BeforeExperience, Is.EqualTo(start));
+            Assert.That(finalReceipt.AfterExperience, Is.EqualTo(afterFeast + berryExperience));
+            Assert.That(finalReceipt.AfterExperience, Is.EqualTo(final.Progress.GetMonsterExperience(HeroId)));
+            Assert.That(finalReceipt.Levels.Select(step => step.Level), Is.EqualTo(new[] { 10, 11 }));
+        }
+
         [TestCase(0)]
         [TestCase(1)]
         [TestCase(40)]
@@ -153,9 +180,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_path).Progress.GetItemCount(Berry), Is.EqualTo(1));
         }
 
-        private WorldSession Load(string itemId, int experience, int hp = 7, string extra = "")
+        private WorldSession Load(string itemId, int experience, int hp = 7, string extra = "", string additionalItem = null)
         {
-            File.WriteAllText(_path, "{\"version\":15,\"inventory\":[{\"itemId\":\"" + itemId + "\",\"count\":2}]," +
+            string inventory = "{\"itemId\":\"" + itemId + "\",\"count\":2}";
+            if (additionalItem != null) inventory += ",{\"itemId\":\"" + additionalItem + "\",\"count\":1}";
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"inventory\":[" + inventory + "]," +
                 "\"activeMonsterId\":\"leafkit\",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + experience +
                 "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":" + hp + "}]" + extra + "}");
             return new WorldSession(_path);

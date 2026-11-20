@@ -97,7 +97,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void CurrentSaveSchemaProtectsAnUnsupportedFutureVersion()
         {
             Assert.That(_world.Save(), Is.True);
-            Assert.That(new WorldSession(_path).LoadedSaveVersion, Is.EqualTo(15));
+            Assert.That(new WorldSession(_path).LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion));
             const string future = "{\"version\":2147483647}";
             File.WriteAllText(_path, future);
             var reloaded = new WorldSession(_path);

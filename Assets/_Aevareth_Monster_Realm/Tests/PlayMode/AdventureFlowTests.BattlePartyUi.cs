@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator ResultQueueDisplaysAndAllocatesToEachParticipatingMonster()
         {
-            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"flampio\","+
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"flampio\","+
                 "\"capturedMonsterIds\":[\"leafkit\"],\"equippedMonsterIds\":[\"flampio\",\"leafkit\"],"+
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(80)+"},"+
                 "{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(40)+"}],"+
@@ -90,7 +90,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator VerdantTrainerSendsNextCompanionBeforeCommittingVictory()
         {
-            File.WriteAllText(WorldPath,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
                 MonsterGrowth.ExperienceForLevel(80)+"}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":40,\"defence\":15}]}");
             yield return LoadScene(MapPath);
             int trainerDeployments = 0;

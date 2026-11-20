@@ -48,8 +48,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 180
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-2
@@ -81,8 +81,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-3
@@ -129,8 +129,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-main-3-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 300
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-route-a
@@ -153,8 +153,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-route-b
@@ -178,8 +178,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-4
@@ -215,8 +215,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-main-5
@@ -263,8 +263,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-land
       Count: 2
@@ -292,8 +292,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-wild-canopy
@@ -315,8 +315,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-wild-ruins
@@ -338,8 +338,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-sentinel
@@ -361,8 +361,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-guardian
@@ -384,8 +384,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-sparring
@@ -407,8 +407,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-rival
@@ -430,8 +430,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-rival-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-camp-root-warden
@@ -453,8 +453,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-camp-root-warden-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-lost-cartographer-evidence
@@ -479,8 +479,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-lost-cartographer-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 100
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-lost-cartographer-mechanism
@@ -531,8 +531,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 150
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-lost-cartographer-resolution
@@ -575,8 +575,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-lost-cartographer-resolution-custodians
       Correct: 1
     RewardCoins: 45
-    RewardExperience: 200
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -603,8 +603,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-grove-boundary-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 100
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-grove-boundary-mechanism
@@ -655,8 +655,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 150
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-grove-boundary-resolution
@@ -700,8 +700,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-grove-boundary-resolution-custodians
       Correct: 1
     RewardCoins: 45
-    RewardExperience: 200
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -751,8 +751,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-legendary-invitation
@@ -807,8 +807,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-legendary-invitation-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 300
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-legendary-resolution
@@ -836,8 +836,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -862,8 +862,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-elite-camp
@@ -886,8 +886,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-legendary-camp
@@ -910,8 +910,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-epilogue
@@ -945,8 +945,8 @@ MonoBehaviour:
       - adventure-choice-concord-epilogue-neighbors
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: concord-tower-01-camp
@@ -969,8 +969,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-01-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-11-camp
@@ -993,8 +993,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-11-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: verdant-reach-act-ranger-network-witness
@@ -1018,8 +1018,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 120
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-record
@@ -1043,8 +1043,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 140
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-approach
@@ -1075,8 +1075,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 160
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-mechanism
@@ -1122,8 +1122,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 180
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-dispute
@@ -1171,8 +1171,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 200
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-action
@@ -1204,8 +1204,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-balance
@@ -1251,8 +1251,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 240
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-conclusion
@@ -1283,8 +1283,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-conclusion-paired
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 320
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-trial-a-camp
@@ -1307,8 +1307,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-ranger-network-trial-b-camp
@@ -1331,8 +1331,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-ranger-network-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-witness
@@ -1355,8 +1355,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 120
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-record
@@ -1380,8 +1380,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 140
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-approach
@@ -1412,8 +1412,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 160
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-mechanism
@@ -1460,8 +1460,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 180
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-dispute
@@ -1510,8 +1510,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 200
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-action
@@ -1544,8 +1544,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-balance
@@ -1591,8 +1591,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 240
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-conclusion
@@ -1623,8 +1623,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-conclusion-paired
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 320
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-trial-a-camp
@@ -1647,8 +1647,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-willow-refuge-trial-b-camp
@@ -1671,8 +1671,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-willow-refuge-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-witness
@@ -1696,8 +1696,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 120
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-record
@@ -1721,8 +1721,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 140
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-approach
@@ -1752,8 +1752,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 160
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-mechanism
@@ -1799,8 +1799,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 180
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-dispute
@@ -1848,8 +1848,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 200
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-action
@@ -1881,8 +1881,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-balance
@@ -1928,8 +1928,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 240
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-conclusion
@@ -1960,8 +1960,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-conclusion-paired
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 320
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-trial-a-camp
@@ -1984,8 +1984,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-act-hollow-witness-trial-b-camp
@@ -2008,8 +2008,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-act-hollow-witness-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-star-1
@@ -2032,8 +2032,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-1-continue
       Correct: 1
     RewardCoins: 30
-    RewardExperience: 1000
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-star-2
@@ -2058,8 +2058,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-2-continue
       Correct: 1
     RewardCoins: 50
-    RewardExperience: 1250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: growth-berry
       Count: 1
@@ -2086,8 +2086,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-3-victory
       Correct: 1
     RewardCoins: 50
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-star-4
@@ -2112,8 +2112,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-4-continue
       Correct: 1
     RewardCoins: 40
-    RewardExperience: 5000
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -2140,8 +2140,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-5-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 7000
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-star-6
@@ -2164,8 +2164,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-star-7
@@ -2191,8 +2191,8 @@ MonoBehaviour:
       - adventure-choice-verdant-reach-star-7-continue
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 260
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-land
       Count: 2
@@ -2220,8 +2220,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: verdant-reach-local-boardwalk
@@ -2243,8 +2243,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 25
-    RewardExperience: 100
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1

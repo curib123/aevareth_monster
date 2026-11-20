@@ -75,7 +75,7 @@ namespace Aevareth.Tests.EditMode
             var ordered=new[]{crossElement,progression[0],progression[2],progression[3]};
             string slots=string.Join(",",ordered.Select(skill=>"\""+skill.Id+"\""));
             int level=ordered.Max(skill=>SkillLearning.UnlockLevel(monster,skill));
-            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(level)+"}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\""+ordered[0].Id+"\",\"spent\":7}]}");
+            File.WriteAllText(_path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(level)+"}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":["+slots+"]}],\"skillUses\":[{\"monsterId\":\"leafkit\",\"skillId\":\""+ordered[0].Id+"\",\"spent\":7}]}");
             string saved=File.ReadAllText(_path);
             _view.Open(new WorldSession(_path),"leafkit",null);Open("leafkit");
             _view.SetTab(true);
@@ -217,7 +217,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(graphics.Length,Is.GreaterThan(0),field);
                     Assert.That(graphics.All(graphic=>!graphic.enabled&&!graphic.raycastTarget),Is.True,field);
                 }
-                File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+                File.WriteAllText(_path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
                 Assert.That(view.OpenDetail(new WorldSession(_path),"leafkit","leafkit",null,_=>{}),Is.True);
                 var switchTab=typeof(MonsterCodexView).GetMethod("ShowMonsterTab",BindingFlags.Instance|BindingFlags.NonPublic);
                 Assert.That(switchTab,Is.Not.Null);
@@ -487,7 +487,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void GrowthTabSpendsOnlyAvailablePointsThroughWorldSession()
         {
-            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            File.WriteAllText(_path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
             var session=new WorldSession(_path);var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             int points=session.Progress.GetFreeStatPoints(monster);Assert.That(points,Is.GreaterThan(0));
             _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});
@@ -560,7 +560,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void GrowthSaveFailureDoesNotSpendPoints()
         {
-            File.WriteAllText(_path,"{\"version\":10,\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            File.WriteAllText(_path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"capturedMonsterIds\":[\"leafkit\"],\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
             var session=new WorldSession(_path);
             _view.OpenDetail(session,"leafkit","leafkit",null,_=>{});InvokeLifecycle(_view,"OnEnable");
             Find("Monster Growth Tab").GetComponent<Button>().onClick.Invoke();
@@ -705,7 +705,7 @@ namespace Aevareth.Tests.EditMode
             target.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(target,null);
         private void SaveMonsterWithLearningItem(MonsterDefinition monster,int level)
         {
-            File.WriteAllText(_path,"{\"version\":12,\"capturedMonsterIds\":[\""+monster.Id+"\"],\"monsterExperience\":[{\"monsterId\":\""+monster.Id+"\",\"experience\":"+
+            File.WriteAllText(_path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"capturedMonsterIds\":[\""+monster.Id+"\"],\"monsterExperience\":[{\"monsterId\":\""+monster.Id+"\",\"experience\":"+
                 MonsterGrowth.ExperienceForLevel(level)+"}],\"inventory\":[{\"itemId\":\""+ItemIds.LearnSkillItem+"\",\"count\":1}]}");
         }
         private static SkillCardPanel SkillPanel(MonsterCodexView view,BattleSkill skill)

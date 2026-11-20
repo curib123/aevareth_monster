@@ -31,7 +31,9 @@ namespace Aevareth.UI
         public MonsterDefinition PresentedPlayerMonster => _battle != null && _battle.PlayerMonster != null ? _battle.PlayerMonster : _playerMonster;
         public int CoinsEarnedThisBattle => _world != null && _resolved ? Math.Max(0, _world.Progress.Coins - _coinsBeforeBattle) : 0;
         public int ExperienceEarnedThisBattle =>
-            _world != null && _resolved && _playerMonster != null ? Math.Max(0, _world.Progress.GetMonsterExperience(_playerMonster.Id) - _experienceBeforeBattle) : 0;
+            _resolved && _battle?.Victory == true && PresentedPlayerMonster != null
+                ? FindBattleProgression(PresentedPlayerMonster.Id)?.EarnedExperience ?? 0
+                : 0;
         public Button ItemLauncher => _itemButton;
         public Button ReturnButton => _returnButton;
         public BattleSkillPanel SkillPanel => _skillPanel;

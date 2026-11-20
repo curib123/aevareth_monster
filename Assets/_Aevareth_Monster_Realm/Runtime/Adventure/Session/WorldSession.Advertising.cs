@@ -6,7 +6,7 @@ namespace Aevareth.Adventure
 {
     public sealed partial class WorldSession
     {
-        // Uses the existing atomic world save, receipts and claims; version 15 remains unchanged.
+        // Uses the existing atomic world save, receipts and claims.
         private const string AdOfferPrefix = "ads-offer:";
         private const string RecoveryOfferPrefix = AdOfferPrefix + "recovery:";
         private const string RecoveryDayClaimPrefix = "ads-recovery-day:";

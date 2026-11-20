@@ -120,7 +120,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void GameplayChangesAutosaveAndSurviveClosingAndReopening()
         {
             var where = Loc("autosave");
-            File.WriteAllText(where.WorldPath, "{\"version\":7,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(10) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}");
+            File.WriteAllText(where.WorldPath, "{\"version\":7,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":1080}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]}");
             File.WriteAllText(where.ProfilePath, Profile);
             var authored = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
             var monster = Object.Instantiate(authored);
@@ -130,7 +130,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(session.TryAllocateStat("leafkit", MonsterStat.Offence, "leafkit", new[] { monster }), Is.True);
                 var reopened = new WorldSession(where.WorldPath); // "closing and reopening the game"
                 Assert.That(reopened.LastError, Is.Empty);
-                Assert.That(reopened.LoadedSaveVersion, Is.EqualTo(15));
+                Assert.That(reopened.LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion));
                 Assert.That(reopened.Progress.GetAllocation("leafkit").Total, Is.EqualTo(1));
                 Assert.That(PortableJourneySaves.GetAutosaveStatus(where).HasSave, Is.True);
             }
@@ -180,7 +180,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.CapturedMonsterIds, Is.EquivalentTo(new[] { "leafkit", "aquafin" }));
             Assert.That(world.Progress.HasStoryFlag("kept-story"), Is.True);
             Assert.That(world.Progress.EquippedMonsterIds, Is.EqualTo(new[] { "leafkit", "aquafin" }));
-            Assert.That(world.Progress.GetMonsterLevel("leafkit"), Is.EqualTo(MonsterGrowth.LevelFromExperience(900)));
+            Assert.That(world.Progress.GetMonsterLevel("leafkit"), Is.EqualTo(9));
             Assert.That(world.Progress.Inventory["prism-grass"], Is.EqualTo(6));
             Assert.That(world.Progress.GetFarmMonster(0), Is.EqualTo("aquafin"));
             var profile = new JourneyProfileStore(mine.ProfilePath).Load();

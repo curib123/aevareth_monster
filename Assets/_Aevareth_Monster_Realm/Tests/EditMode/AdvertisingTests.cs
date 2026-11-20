@@ -176,7 +176,7 @@ namespace Aevareth.Tests.EditMode
             var restartedJournal = new AdRewardJournal(_directory); world = new WorldSession(_worldPath);
             Assert.That(restartedJournal.Recover(world), Is.True); Assert.That(world.Progress.Coins, Is.EqualTo(25));
             Assert.That(Commit(world, "ads-offer:unit", "impression-a"), Is.True); Assert.That(world.Progress.Coins, Is.EqualTo(25));
-            Assert.That(new WorldSession(_worldPath).LoadedSaveVersion, Is.EqualTo(15));
+            Assert.That(new WorldSession(_worldPath).LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion));
         }
         [Test] public void OrdinaryChestCreatesOneOptionalOfferAfterItsNormalRewardIsSaved()
         {

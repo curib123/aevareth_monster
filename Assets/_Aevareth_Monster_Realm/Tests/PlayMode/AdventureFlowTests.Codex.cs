@@ -28,7 +28,7 @@ namespace Aevareth.Tests.PlayMode
             int[] firstRestoredStages = { 5, 4, 4, 4, 5, 4, 5, 4, 5, 5, 4, 4, 4, 5, 5, 4 };
             string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
             string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
-            File.WriteAllText(WorldPath, "{\"version\":10,\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");
             yield return LoadScene(HomePath);
             var coilfin = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(monster => monster.Id == "coilfin");
             Assert.That(FindComponent<Image>("Starter Portrait").sprite, Is.SameAs(coilfin.EvolutionFront[4]));

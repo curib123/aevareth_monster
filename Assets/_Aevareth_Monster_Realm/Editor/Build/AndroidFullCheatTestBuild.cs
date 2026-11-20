@@ -31,7 +31,7 @@ namespace Aevareth.Editor
         [Serializable] private sealed class InventoryRecord { public string itemId; public int count; }
         [Serializable] private sealed class ProgressFixture
         {
-            public int version = 14;
+            public int version = WorldSession.CurrentSaveVersion;
             public string currentMapId = "verdant-reach";
             public string activeMonsterId = "leafkit";
             public int coins = 9999999;

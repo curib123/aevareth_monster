@@ -51,7 +51,7 @@ namespace Aevareth.Editor
         [Serializable]
         private sealed class WorldFixture
         {
-            public int version = 14;
+            public int version = WorldSession.CurrentSaveVersion;
             public string currentMapId = "verdant-reach";
             public int coins = 100000;
             public string activeMonsterId = "leafkit";

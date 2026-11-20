@@ -228,7 +228,7 @@ namespace Aevareth.Tests.PlayMode
         {
             ValidationSession.RequireSafeStorage();
             // A trained legacy companion isolates the native course/battle return from campaign balance and unlock gates.
-            File.WriteAllText(WorldPath, "{\"version\":12,\"currentMapId\":\"tideglass-coast\",\"currentNodes\":[{\"mapId\":\"tideglass-coast\",\"nodeId\":\"arrival\",\"facing\":0}]," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"currentMapId\":\"tideglass-coast\",\"currentNodes\":[{\"mapId\":\"tideglass-coast\",\"nodeId\":\"arrival\",\"facing\":0}]," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return OpenMap();
             var map = CurrentMapScreen().CurrentMap;

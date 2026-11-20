@@ -33,7 +33,7 @@ namespace Aevareth.Tests.EditMode
         {
             string document = "{\"version\":" + version + ",\"currentMapId\":\"retired-future-world\"," +
                 "\"capturedMonsterIds\":[\"future-monster\"],\"storyFlags\":[\"kept-story\"]," +
-                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(20) + "}]," +
+                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":4180}]," +
                 "\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}],\"farmSlots\":[\"\",\"\",\"\"]}";
             File.WriteAllText(_path, document); var session = new WorldSession(_path);
             Assert.That(session.LastError, Is.Empty);
@@ -42,7 +42,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
             var loaded = new WorldSession(_path);
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_path)).version, Is.EqualTo(15));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_path)).version, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("retired-future-world"));
             Assert.That(loaded.Progress.CapturedMonsterIds, Does.Contain("future-monster"));
             Assert.That(loaded.Progress.HasStoryFlag("kept-story"), Is.True);
@@ -142,9 +142,11 @@ namespace Aevareth.Tests.EditMode
         {
             var progression = SkillLearning.Progression(_monster);
             var move = progression[4];
+            int unlockLevel = SkillLearning.UnlockLevel(_monster, move);
+            int legacyExperience = 10 * (unlockLevel - 1) * (unlockLevel + 2);
             int tomePrice = CommerceCatalog.Load().FindItem(ItemIds.LearnSkillItem).Price;
             File.WriteAllText(_path, "{\"version\":8,\"coins\":" + tomePrice + ",\"statAllocations\":[{\"monsterId\":\"future-monster\",\"offence\":7}]," +
-                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + MonsterGrowth.ExperienceForLevel(SkillLearning.UnlockLevel(_monster, move)) + "}]," +
+                "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + legacyExperience + "}]," +
                 "\"learnedSkills\":[{\"monsterId\":\"future-monster\",\"skillIds\":[\"" + progression[0].Id + "\"]},{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\"]}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-move\",\"" + progression[0].Id + "\",\"" + progression[1].Id + "\",\"" + progression[2].Id + "\"]}]}" );
             var session = new WorldSession(_path); Assert.That(session.LastError, Is.Empty);
@@ -199,19 +201,25 @@ namespace Aevareth.Tests.EditMode
         {
             var session = Session(9,MonsterGrowth.ExperienceForLevel(10)-1); var map = Map(); map.Nodes[0].Level = 10;
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
-            Assert.That(session.TryBindEncounterCompanion(_monster.Id, _monster.Id, new[] { _monster }), Is.True);
+            var battle = CreateWinningBattle(session);
             WorldProgress before = session.Progress; EncounterContext pending = session.Encounter;
             Assert.That(before.GetFreeStatPoints(_monster), Is.EqualTo(8));
             File.Delete(_path); Directory.CreateDirectory(_path);
-            Assert.That(session.ResolveEncounter(true, false), Is.False);
+            Assert.That(session.TryBattleAttack(battle), Is.False);
             Assert.That(session.Progress, Is.SameAs(before));
             Assert.That(session.Encounter, Is.SameAs(pending));
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(8));
+            Assert.That(session.LastBattleProgression, Is.Empty);
+            Assert.That(battle.TurnNumber, Is.Zero);
             Directory.Delete(_path);
-            Assert.That(session.ResolveEncounter(true, false), Is.True);
+            Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+            Assert.That(battle.Victory, Is.True);
             Assert.That(session.Progress.GetMonsterLevel(_monster.Id), Is.EqualTo(10));
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(14));
-            Assert.That(session.ResolveEncounter(true, false), Is.False);
+            Assert.That(session.LastBattleProgression, Has.Count.EqualTo(1));
+            int committedExperience = session.Progress.GetMonsterExperience(_monster.Id);
+            Assert.That(session.ResolveBattle(battle), Is.True);
+            Assert.That(session.Progress.GetMonsterExperience(_monster.Id), Is.EqualTo(committedExperience));
             Assert.That(new WorldSession(_path).Progress.GetFreeStatPoints(_monster), Is.EqualTo(14));
         }
         [Test]
@@ -330,17 +338,21 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SpringCatchUpPersistsEvolutionAndSkillEventsUntilEachIsHandled()
+        public void ConsumableExperiencePersistsEvolutionAndSkillEventsUntilEachIsHandled()
         {
             SetSimultaneousUnlocks();
+            for (int i = 1; i <= 5; i++) _monster.SkillUnlockLevels[i] = 10;
             var catalog = new[] { _monster };
-            File.WriteAllText(_path, "{\"version\":15,\"completedNodes\":[\"verdant-reach/guardian\"]}");
+            int startExperience = MonsterGrowth.ExperienceForLevel(10) - 1;
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" + startExperience + "}]," +
+                "\"inventory\":[{\"itemId\":\"growth-berry\",\"count\":1}]}");
             var session = new WorldSession(_path);
-            Assert.That(session.EarnedCatchUpLevel, Is.GreaterThanOrEqualTo(10));
-            Assert.That(session.TryRecoverCompanions(_monster.Id, catalog), Is.True, session.LastError);
+            Assert.That(session.TryUseMonsterItem(CommerceCatalog.Load(), ItemIds.GrowthBerry, _monster.Id,
+                _monster.Id, catalog, "earned-evolution"), Is.True, session.LastError);
             var reloaded = new WorldSession(_path);
             var record = reloaded.GetPendingProgression(catalog).Single();
-            Assert.That(record.FinalLevel, Is.EqualTo(session.EarnedCatchUpLevel));
+            Assert.That(record.FinalLevel, Is.EqualTo(10));
             Assert.That(record.NewSkills.Count, Is.EqualTo(5));
             Assert.That(record.Evolutions.Count, Is.Positive);
             foreach (var evolution in record.Evolutions)
@@ -390,7 +402,7 @@ namespace Aevareth.Tests.EditMode
         {
             SetSimultaneousUnlocks();
             var progression = SkillLearning.Progression(_monster);
-            File.WriteAllText(_path, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 (MonsterGrowth.ExperienceForLevel(5) - 1) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"" + progression[0].Id + "\",\"retired-b\",\"" +
                 progression[2].Id + "\",\"retired-d\"],\"fixedSlots\":true}]}");
@@ -399,8 +411,7 @@ namespace Aevareth.Tests.EditMode
                 "A saved move above the companion's level and retired moves are both unavailable before the level-up.");
             var map = Map(); map.Nodes[0].Level = 4;
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
-            Assert.That(session.TryBindEncounterCompanion(_monster.Id, _monster.Id, new[] { _monster }), Is.True);
-            Assert.That(session.ResolveEncounter(true, false), Is.True, session.LastError);
+            WinBattle(session);
 
             var reloaded = new WorldSession(_path);
             Assert.That(reloaded.Progress.GetEquippedSkills(_monster).Select(skill => skill?.Id),
@@ -456,9 +467,21 @@ namespace Aevareth.Tests.EditMode
             var session = Session(4, MonsterGrowth.ExperienceForLevel(5) - 1, learnItems);
             var map = Map(); map.Nodes[0].Level = 4;
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
-            Assert.That(session.TryBindEncounterCompanion(_monster.Id, _monster.Id, new[] { _monster }), Is.True);
-            Assert.That(session.ResolveEncounter(true, false), Is.True, session.LastError);
+            WinBattle(session);
             return session;
+        }
+
+        private BattleState CreateWinningBattle(WorldSession session)
+        {
+            _monster.Attack = 10000;
+            return session.CreateBattle(_monster.Id, new[] { _monster }, 42);
+        }
+
+        private void WinBattle(WorldSession session)
+        {
+            var battle = CreateWinningBattle(session);
+            Assert.That(session.TryBattleAttack(battle), Is.True, session.LastError);
+            Assert.That(battle.Victory, Is.True);
         }
 
         private void SetSimultaneousUnlocks()
@@ -469,7 +492,7 @@ namespace Aevareth.Tests.EditMode
 
         private WorldSession Session(int level,int? experienceOverride=null, int learnItems=0)
         {
-            File.WriteAllText(_path, "{\"version\":" + (learnItems > 0 ? 15 : 7) + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 (experienceOverride??MonsterGrowth.ExperienceForLevel(level)) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]" +
                 (learnItems > 0 ? ",\"inventory\":[{\"itemId\":\"learn-skill-item\",\"count\":" + learnItems + "}]" : string.Empty) + "}");
             return new WorldSession(_path);

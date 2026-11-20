@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
         {
             string companion=withCompanion?",\"flampio\"":string.Empty;
             string extraSkills=string.Join(",",Enumerable.Range(0,3).Select(i=>"\""+(additionalSkills!=null && i<additionalSkills.Length?additionalSkills[i]:string.Empty)+"\""));
-            File.WriteAllText(WorldPath, "{\"version\":14,\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"" + monsterId + "\"," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"" + monsterId + "\"," +
                 "\"capturedMonsterIds\":[\"" + monsterId + "\""+companion+"],\"equippedMonsterIds\":[\"" + monsterId + "\""+companion+"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"" + monsterId + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(level) + "}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"" + monsterId + "\",\"skillIds\":[\"" + skillId + "\","+extraSkills+"]}]," +

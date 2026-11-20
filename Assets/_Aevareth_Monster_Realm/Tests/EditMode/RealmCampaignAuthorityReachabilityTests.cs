@@ -35,7 +35,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test, Timeout(180000)]
-        public void EachMandatoryChapterPaysForItsFirstClearAndTheLastCelebrationFundsPostgame()
+        public void EachMandatoryChapterPaysSuppliesAndCoinsWithoutExperienceFromScriptedOutcomes()
         {
             const string lead = "leafkit";
             var starter = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
@@ -43,6 +43,10 @@ namespace Aevareth.Tests.EditMode
             var commerce = CommerceCatalog.Load();
             var entered = new System.Collections.Generic.Dictionary<string, WorldProgress>();
             var latest = new System.Collections.Generic.Dictionary<string, WorldProgress>();
+            // The walk plays each Guardian as a real battle and resolves every other step as a scripted outcome.
+            var scriptedXp = new System.Collections.Generic.Dictionary<string, int>();
+            var battleXp = new System.Collections.Generic.Dictionary<string, int>();
+            int observedXp = 0;
             var journey = GuidedCampaignWalk.Play("route-a", null, (session, map, node, phase) =>
             {
                 if (phase == "start")
@@ -50,12 +54,19 @@ namespace Aevareth.Tests.EditMode
                     if (map.Id == "verdant-reach")
                         Assert.That(session.EnsureStarterLevel(lead, new[] { starter }), Is.True, session.LastError);
                     entered.Add(map.Id, session.Progress);
+                    scriptedXp[map.Id] = battleXp[map.Id] = 0;
                 }
+                else
+                {
+                    var bucket = node.Trigger == NodeTrigger.Boss ? battleXp : scriptedXp;
+                    bucket[map.Id] += session.Progress.GetMonsterExperience(lead) - observedXp;
+                }
+                observedXp = session.Progress.GetMonsterExperience(lead);
                 // WorldSession publishes a new progress object for each successful save.
                 latest[map.Id] = session.Progress;
             });
 
-            int lastCoins = 0, lastExperience = 0;
+            int lastCoins = 0;
             foreach (var world in FallingStarStory.Worlds)
             {
                 var before = entered[world.Id];
@@ -89,12 +100,13 @@ namespace Aevareth.Tests.EditMode
                     $"XP still needed for the next level {remaining}, supplies {string.Join(", ", supplies.Select(kv => kv.Key + " x" + kv.Value))}, " +
                     $"coin-priced supply replacement cost {retailCoins}, wallet buys {coins / regionalPrism.Price} additional native prisms");
                 Assert.That(coins, Is.GreaterThan(lastCoins), world.Id + " first-clear wallet");
-                Assert.That(gained, Is.GreaterThan(lastExperience), world.Id + " first-clear solo XP");
+                Assert.That(scriptedXp[world.Id], Is.Zero, world.Id + " scripted outcomes grant no XP");
+                Assert.That(gained, Is.EqualTo(battleXp[world.Id]), world.Id + " XP comes only from the played Guardian battle");
                 Assert.That(supplies.Count, Is.Positive, world.Id + " supplies");
                 lastCoins = coins;
-                lastExperience = gained;
             }
-            Assert.That(journey.World.Progress.GetMonsterExperience(lead), Is.EqualTo(MonsterGrowth.MaxExperience));
+            Assert.That(journey.World.Progress.GetMonsterExperience(lead), Is.EqualTo(
+                MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel) + battleXp.Values.Sum()));
             var settled = journey.World.Progress;
             var finale = FallingStarStory.Worlds.Last().Last;
             Assert.That(journey.World.TryResolveAdventureActivity(journey.Catalog, finale.Id, FallingStarStory.ContinueChoice,

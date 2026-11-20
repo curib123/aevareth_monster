@@ -27,11 +27,14 @@ namespace Aevareth.Adventure
         public int CriticalPercent=150;
         public int DamageDefencePercent=50,MinimumDamage=1;
         public float TrainerExperienceMultiplier=1.5f,BossExperienceMultiplier=2.5f;
-        public float BattleExperienceScale=.5f,QuestExperienceScale=.08f;
-        public bool EarnedCatchUpEnabled=true;
-        public int CatchUpLevelOffset=2;
+        public float BattleExperienceScale=.5f;
         [Tooltip("Level the chosen first bond begins its journey at, below its first evolution. Higher saved progress is never lowered.")]
         public int StarterLevel=3;
+        [Header("First-clear campaign EXP")]
+        [Tooltip("Levels below a later world's Guardian that the first win of its chapter duel raises the lead to. Zero meets the Guardian at its own level. Emerald Falls keeps its one-level opening gap.")]
+        [Range(0, 5)] public int GuardianReadyGap=0;
+        [Tooltip("Levels above the next world's minimum that a Guardian's first win raises the lead to. Four meets the next chapter duel at its authored level.")]
+        [Range(0, 8)] public int NextWorldArrivalOffset=4;
         [Header("Opening common opponents")]
         [Tooltip("Balanced tier-zero Common opponents taper toward full stats over these first levels. Zero disables the allowance.")]
         [Range(0, 10)] public int OpeningEnemyGraceLevels=5;
@@ -73,8 +76,8 @@ namespace Aevareth.Adventure
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
             StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&
-            Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&Finite(QuestExperienceScale)&&QuestExperienceScale>=0&&QuestExperienceScale<=1&&
-            CatchUpLevelOffset>=-3&&CatchUpLevelOffset<=5&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&
+            Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&
+            GuardianReadyGap>=0&&GuardianReadyGap<=5&&NextWorldArrivalOffset>=0&&NextWorldArrivalOffset<=8&&
             OpeningEnemyGraceLevels>=0&&OpeningEnemyGraceLevels<=10&&OpeningEnemyHpPenaltyPerLevel>=0&&OpeningEnemyHpPenaltyPerLevel<=10&&
             OpeningEnemyOffencePenaltyPerLevel>=0&&OpeningEnemyOffencePenaltyPerLevel<=10&&OpeningEnemyDefencePenaltyPerLevel>=0&&OpeningEnemyDefencePenaltyPerLevel<=10&&
             RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
@@ -95,8 +98,10 @@ namespace Aevareth.Adventure
             EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100;
         public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
         public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];
-        public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : 3));
-        public int CatchUpLevel(int world)=>!EarnedCatchUpEnabled||world<=0?1:Math.Max(1,Math.Min(CampaignMaximum(world)-1,CampaignMinimum(world)+CatchUpLevelOffset));
+        public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : GuardianReadyGap));
+        /// <summary>The lead's level after the first Guardian win in <paramref name="world"/>, ready for the next world's chapter duel.</summary>
+        public int CampaignArrivalLevel(int world) => world + 1 < CampaignMinimumLevels.Length
+            ? Math.Min(MonsterGrowth.MaxLevel - 1, CampaignMinimum(world + 1) + NextWorldArrivalOffset) : MonsterGrowth.MaxLevel - 1;
         private bool ValidCampaignRanges()
         {
             if(CampaignMinimumLevels==null||CampaignMaximumLevels==null||CampaignMinimumLevels.Length!=10||CampaignMaximumLevels.Length!=10||CampaignMinimumLevels[0]!=1)return false;

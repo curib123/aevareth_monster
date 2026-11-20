@@ -209,7 +209,7 @@ namespace Aevareth.Tests.PlayMode
         {
             // This fixture proves native unlock/revisit behavior, not a level-one boss balance claim.
             const int veteranLevel = 40;
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
             yield return OpenMap(legacyRoute: true);
             MapDefinition grass = CurrentMapScreen().CurrentMap;
             MapDefinition water = WorldMaps().Single(map => map.Element == MapElement.Water);
@@ -264,7 +264,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator ReturningFromBattleRestoresTheExactLiveCoursePosition()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(40);
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
             MapNodeDefinition wild = map.Nodes.Single(node => node.Id == "wild-meadow");
@@ -436,7 +436,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator PointerSkillsDefeatTrainerAndSaveCompletionWithoutAllowingCapture()
         {
             // Train a legal veteran so this interaction test exercises two turns and a saved victory.
-            File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(15) + "}],\"statAllocations\":[{\"monsterId\":\"flampio\",\"defence\":14}]}");
             yield return OpenMap();
             MapDefinition map = CurrentMapScreen().CurrentMap;
@@ -988,7 +988,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator EvolvedRestCardLabelsKeepLevelAndHpInsideTheirCard()
         {
-            File.WriteAllText(WorldPath, "{\"version\":9,\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"capturedMonsterIds\":[\"bramblekin\"],\"farmSlots\":[\"bramblekin\",\"\",\"\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return LoadScene(HomePath);
             var card = Object.FindObjectsByType<MonsterRestCard>().Single(item => item.Monster.Id == "bramblekin");
             Text label = card.transform.Find("Monster Name").GetComponent<Text>();
@@ -1062,7 +1062,7 @@ namespace Aevareth.Tests.PlayMode
         {
             // The first bond never starts below the configured starter level (3: two free points).
             int initialExperience = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":1}],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterHealth\":[{\"monsterId\":\"flampio\",\"hp\":1}],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return Click(FindButton("BattleMoveButton0")); yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.PlayerHp, Is.Zero);
@@ -1221,7 +1221,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator EquippedBattleSkillsUseOneElementalFaceAndRemainClickable()
         {
             new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", "leafkit", "Aelia", 21, JourneyOnboardingStage.Complete));
-            File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(15) + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             var battle = CurrentBattleScreen().State;
@@ -1326,7 +1326,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator InlineBattleNavigationReachesAllTwoByTwoCardsAndVisibleActions()
         {
-            File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(15) + "}]}");
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return OpenWildBattle(MapElement.Grass);
             Assert.That(CurrentBattleScreen().State.Skills.Count,Is.EqualTo(4),"All four navigation targets must be unlocked.");
@@ -1429,7 +1429,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(startLevel,Is.GreaterThan(GameBalance.Current.StarterLevel));
             int initialExperience=MonsterGrowth.ExperienceForLevel(startLevel+1)-1;
             // Its free points are spent with the balance audit's split (35% offence, 25% defence, 10% critical, rest HP).
-            File.WriteAllText(WorldPath,"{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+initialExperience+"}]," +
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+initialExperience+"}]," +
                 "\"statAllocations\":[{\"monsterId\":\"flampio\",\"offence\":2,\"defence\":1,\"hp\":3}]}");
             Assert.That(MonsterGrowth.PointBudget(startLevel),Is.EqualTo(6));
             yield return OpenWildBattle(MapElement.Grass);
@@ -1441,7 +1441,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(firstBattle.EnemyLevel, Is.EqualTo(MonsterGrowth.ClampLevel(encounter.Level)));
             Assert.That(firstBattle.EnemyMaxHp,
                 Is.EqualTo(GameBalance.Current.EnemyStats(encounter.Map, encounter.Node, encounter.Enemy, encounter.Level).MaxHp));
-            int reward = MonsterGrowth.RewardExperience(encounter.Level, false, false,firstBattle.PlayerLevel);
+            int reward = MonsterGrowth.RewardExperience(firstBattle.EnemyLevel, false, false, firstBattle.PlayerLevel, firstBattle.DifficultyTier);
             int afterFirst=initialExperience+reward;
             int coinsBefore = AppRoot.Instance.World.Progress.Coins;
             string profileBefore = File.ReadAllText(ProfilePath);
@@ -1498,7 +1498,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(nextBattle.PlayerLevel, Is.EqualTo(newLevel));
             Assert.That(nextBattle.PlayerHp, Is.EqualTo(nextBattle.PlayerMaxHp));
             Assert.That(nextBattle.PlayerMaxHp, Is.GreaterThan(firstBattle.PlayerMaxHp));
-            int nextReward = MonsterGrowth.RewardExperience(nextBattle.EnemyLevel, false, false, nextBattle.PlayerLevel);
+            int nextReward = MonsterGrowth.RewardExperience(nextBattle.EnemyLevel, false, false, nextBattle.PlayerLevel, nextBattle.DifficultyTier);
             yield return WinCurrentBattle();
             saved = new WorldSession(WorldPath).Progress;
             Assert.That(saved.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst + nextReward));
@@ -1509,7 +1509,8 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator VictoryAnimatesExperienceAndLevelInsideResultModal()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(41) - 1;
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return WinCurrentBattle();
             var progression = SceneComponent<ProgressionSequenceController>();
@@ -1518,10 +1519,19 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("Result Monster Name").text, Is.EqualTo(ActiveDefinition().DisplayName));
             Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 40"));
             Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 41"));
+            var receipt = AppRoot.Instance.World.LastBattleProgression[0];
+            var resultFill = FindImage("Result Experience Fill").rectTransform;
+            Assert.That(FindText("Result Stat Value HP").text, Is.EqualTo(receipt.BeforeStats.MaxHp.ToString()));
             yield return WaitFor(() => FindText("Result Current Level").text == "Lv. 41", "The current level updates after the XP bar fills.");
             Assert.That(FindText("Result Next Level").text, Is.EqualTo("Lv. 42"));
+            Assert.That(progression.Phase, Is.EqualTo(ProgressionPhase.LevelUp));
+            Assert.That(FindText("BattleGrowthProgress").text, Is.EqualTo($"Lv. 41   XP 0 / {MonsterGrowth.ExperienceToNextLevel(progression.DisplayedExperience)}"));
+            Assert.That(resultFill.anchorMax.x, Is.Zero);
+            Assert.That(FindText("Result Stat Value HP").text, Is.EqualTo(receipt.AfterStats.MaxHp.ToString()));
             yield return FinishResultProgression();
             Assert.That(FindText("Result Current Level").text, Is.EqualTo("Lv. 41"));
+            Assert.That(resultFill.anchorMax.x, Is.EqualTo((float)MonsterGrowth.ExperienceIntoLevel(receipt.AfterExperience) /
+                MonsterGrowth.ExperienceToNextLevel(receipt.AfterExperience)).Within(.001f));
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
         }
 
@@ -1529,7 +1539,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator EvolutionBlendsTheResultPortraitBeforeRevealingTheNewForm()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(40) - 1;
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             var monster = ActiveDefinition();
             var before = monster.GetFrontForLevel(39);
@@ -1559,7 +1569,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator VictoryResultShowsFrontArtAndSavesAllocatedPoints()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(40);
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
@@ -1608,10 +1618,10 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator FailedBattleSaveHidesGrowthAndReturnRetriesTheSameRewardOnce()
         {
             int initialExperience = MonsterGrowth.ExperienceForLevel(40);
-            File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}]}");
             yield return OpenWildBattle(MapElement.Grass);
-            int reward = MonsterGrowth.RewardExperience(AppRoot.Instance.World.Encounter.Level, false, false,AppRoot.Instance.World.Progress.GetMonsterLevel("flampio"));
             BattleScreen screen=CurrentBattleScreen(); BattleState state=screen.State;
+            int reward = MonsterGrowth.RewardExperience(state.EnemyLevel, false, false, state.PlayerLevel, state.DifficultyTier);
             screen.enabled=false;
             // Prepare a terminal domain snapshot without the presenter committing it immediately.
             // Native per-cast writes are covered separately; this scenario isolates result retry.

@@ -122,8 +122,9 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator HomeHubShowsTheSavedActiveEvolutionAndCollectionPreservesProgress()
         {
+            // A version-10 save without sleep state; its legacy-curve EXP (10 x 39 x 42) migrates to level 40.
             File.WriteAllText(WorldPath, "{\"version\":10,\"coins\":137,\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(40) + "}],\"monsterHealth\":[{\"monsterId\":\"bramblekin\",\"hp\":5}]}");
+                10 * 39 * 42 + "}],\"monsterHealth\":[{\"monsterId\":\"bramblekin\",\"hp\":5}]}");
             yield return LoadScene(HomePath);
             var hub = Object.FindAnyObjectByType<HomeHubScreen>();
             Assert.That(hub.IsSanctuary, Is.False);
@@ -155,7 +156,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator TappingHomeMonsterOpensItsSharedCodexViewWithoutChangingProgress()
         {
-            File.WriteAllText(WorldPath,"{\"version\":10,\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(40)+"}]}");
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"bramblekin\",\"capturedMonsterIds\":[\"bramblekin\"],\"monsterExperience\":[{\"monsterId\":\"bramblekin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(40)+"}]}");
             yield return LoadScene(HomePath);
             var home=SceneComponent<HomeScreen>();var codex=SceneComponent<MonsterCodexView>();
             var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item=>item.Id=="bramblekin");

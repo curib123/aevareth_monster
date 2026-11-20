@@ -18,11 +18,11 @@ The runtime authorities are `GameBalance`, `MonsterGrowth`, `MonsterStats`, `Bat
 
 ### Experience
 
-The base battle reward is:
+Companions earn EXP only from battle victories (including captures) and from growth items. Quests, discoveries, camps and rest grant none. A level's span starts at 34 EXP and grows by about `14 × (level − 1) + (level − 1)² ÷ 28`; level 100 needs 82,656 EXP in total. Save version 16 converts older saves onto this curve, keeping each companion's level and progress toward the next level.
 
-`round(20 × (encounter level + 1) × BattleExperienceScale × encounter multiplier)`
+One encounter pool is `span(enemy level) × BattleExperienceScale × pace × type × difficulty × level ratio`. Pace falls from 1.1 at level 1 by 0.003 per level. Type is 1, the trainer multiplier `1.5` or the boss multiplier `2.5`. Difficulty adds 10% per tier, up to five tiers. The level ratio `(enemy + 10) / (lead + 10)` is clamped to 0.30–1.50. Each additional trainer opponent adds 65% of its own award. The pool is split among the companions that actually fought, weighted by damage, defence, healing and support.
 
-The current values are `BattleExperienceScale = 0.5`, trainer multiplier `1.5`, boss multiplier `2.5`, and quest scale `0.08`. Participant-level reward applies the configured ratio clamp of 0.30–1.50. Four one-time discoveries per world fund the main route. After Verdant, their combined XP comes from the threshold difference between successive Guardian readiness targets, less the previous Guardian, celebration and current duel rewards. The keeper, first restoration, neighbor and fragment receive 20%, 27%, 23% and 30% of that budget. The active companion receives the quest reward. A free rest can train the owned roster to the current world's readiness target once the fragment has been found.
+The first win of each chapter's duel raises the lead to its Guardian's level (`Guardian Ready Gap` 0; Verdant keeps a one-level opening gap). The Guardian's first win raises it to the next world's minimum plus `Next World Arrival Offset` (4), the next duel's level. A first-win award covers the remaining gap to its target, never less than the ordinary pool and never more than the chapter budget.
 
 ### Capture and economy
 
@@ -49,9 +49,9 @@ The configured campaign ranges are monotonic and remain unchanged:
 | Venomfen Marsh | 82 | 92 | 92 |
 | Astral Reverie | 92 | 99 | 99 |
 
-For the current story, the target solo levels before each Guardian are **11, 19, 29, 39, 49, 59, 69, 79, 89 and 96**. The seeded audit starts with the configured first bond. The opening's moves, earned experience and encounter-only tuning are documented in [Starter balance](docs/starter-balance.md).
+For the current story, the target solo levels before each Guardian are **11, 22, 32, 42, 52, 62, 72, 82, 92 and 99**. The seeded audit starts with the configured first bond. The opening's moves, earned experience and encounter-only tuning are documented in [Starter balance](docs/starter-balance.md).
 
-The saved ten-world stories reach those levels in the mandatory-reward projection without repeats, purchases, camp training or optional quest XP. In native EditMode battles at each successor's second roaming habitat, an on-level native Common using neutral Basic Strikes won all 16 seeds per world. Median turns from Tideglass through Astral were **2, 2, 2, 3, 4, 3, 4, 4 and 4**. This samples one ordinary habitat per successor and includes enemy moves, passives and criticals.
+The saved ten-world stories reach those levels from the two mandatory first wins per world, without repeats or purchases. A solo lead at those levels still loses some multi-opponent duels; benched companions must be trained in battle (see [Starter balance](docs/starter-balance.md)). In native EditMode battles at each successor's second roaming habitat, an on-level native Common using neutral Basic Strikes won all 16 seeds per world. Median turns from Tideglass through Astral were **2, 2, 2, 3, 4, 3, 4, 4 and 4**. This samples one ordinary habitat per successor and includes enemy moves, passives and criticals.
 
 ### Earlier campaign audit
 

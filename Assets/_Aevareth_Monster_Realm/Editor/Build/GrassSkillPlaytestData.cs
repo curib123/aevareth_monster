@@ -77,7 +77,7 @@ namespace Aevareth.Editor
 
         [Serializable] private sealed class DeviceProgress
         {
-            public int version = 14;
+            public int version = WorldSession.CurrentSaveVersion;
             public string currentMapId = "verdant-reach", activeMonsterId = "leafkit";
             public string[] capturedMonsterIds = Monsters, equippedMonsterIds = Monsters;
             public int coins = 1000000;

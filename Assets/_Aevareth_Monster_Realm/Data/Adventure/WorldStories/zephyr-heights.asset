@@ -48,8 +48,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-2
@@ -81,8 +81,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-3
@@ -129,8 +129,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 630
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-route-a
@@ -154,8 +154,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 505
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-route-b
@@ -179,8 +179,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 505
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-4
@@ -215,8 +215,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 710
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-main-5
@@ -262,8 +262,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 870
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-air
       Count: 2
@@ -291,8 +291,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-wild-canopy
@@ -314,8 +314,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-wild-ruins
@@ -337,8 +337,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-sentinel
@@ -360,8 +360,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-guardian
@@ -383,8 +383,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-camp-sparring
@@ -406,8 +406,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-courier-testimony-evidence
@@ -432,8 +432,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-courier-testimony-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-courier-testimony-mechanism
@@ -484,8 +484,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-courier-testimony-resolution
@@ -529,8 +529,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-courier-testimony-resolution-custodians
       Correct: 1
     RewardCoins: 75
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -557,8 +557,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-bell-history-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-bell-history-mechanism
@@ -608,8 +608,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-bell-history-resolution
@@ -652,8 +652,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-bell-history-resolution-custodians
       Correct: 1
     RewardCoins: 75
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -680,8 +680,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-lower-gardens-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-lower-gardens-mechanism
@@ -732,8 +732,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-lower-gardens-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-lower-gardens-resolution
@@ -776,8 +776,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-lower-gardens-resolution-custodians
       Correct: 1
     RewardCoins: 75
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -804,8 +804,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-wind-sails-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 250
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-wind-sails-mechanism
@@ -856,8 +856,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-wind-sails-resolution
@@ -901,8 +901,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-wind-sails-resolution-custodians
       Correct: 1
     RewardCoins: 75
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -951,8 +951,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 520
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-legendary-invitation
@@ -1007,8 +1007,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-legendary-resolution
@@ -1036,8 +1036,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 730
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1062,8 +1062,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-elite-camp
@@ -1086,8 +1086,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-legendary-camp
@@ -1110,8 +1110,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-04-camp
@@ -1134,8 +1134,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-04-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-14-camp
@@ -1158,8 +1158,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-14-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: zephyr-heights-act-anchor-rights-witness
@@ -1183,8 +1183,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 255
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-record
@@ -1208,8 +1208,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-approach
@@ -1240,8 +1240,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 325
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-mechanism
@@ -1287,8 +1287,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 360
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-dispute
@@ -1337,8 +1337,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 395
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-action
@@ -1371,8 +1371,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 430
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-balance
@@ -1418,8 +1418,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 465
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-extension-1
@@ -1443,8 +1443,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 245
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-extension-2
@@ -1490,8 +1490,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 300
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-extension-3
@@ -1521,8 +1521,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-conclusion
@@ -1552,8 +1552,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-conclusion-paired
       Correct: 1
     RewardCoins: 106
-    RewardExperience: 560
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-trial-a-camp
@@ -1576,8 +1576,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-anchor-rights-trial-b-camp
@@ -1600,8 +1600,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-anchor-rights-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-witness
@@ -1625,8 +1625,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 255
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-record
@@ -1650,8 +1650,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-approach
@@ -1681,8 +1681,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 325
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-mechanism
@@ -1728,8 +1728,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 360
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-dispute
@@ -1778,8 +1778,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 395
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-action
@@ -1811,8 +1811,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 430
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-balance
@@ -1858,8 +1858,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 465
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-extension-1
@@ -1883,8 +1883,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 245
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-extension-2
@@ -1930,8 +1930,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-extension-2-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 300
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-extension-3
@@ -1961,8 +1961,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-conclusion
@@ -1992,8 +1992,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-conclusion-paired
       Correct: 1
     RewardCoins: 106
-    RewardExperience: 560
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-trial-a-camp
@@ -2016,8 +2016,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-weather-record-trial-b-camp
@@ -2040,8 +2040,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-weather-record-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-witness
@@ -2065,8 +2065,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 255
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-record
@@ -2090,8 +2090,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-approach
@@ -2122,8 +2122,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 325
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-mechanism
@@ -2169,8 +2169,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 360
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-dispute
@@ -2219,8 +2219,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 395
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-action
@@ -2252,8 +2252,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 430
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-balance
@@ -2299,8 +2299,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 465
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-extension-1
@@ -2324,8 +2324,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 245
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-extension-2
@@ -2371,8 +2371,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 300
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-extension-3
@@ -2402,8 +2402,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-conclusion
@@ -2433,8 +2433,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-conclusion-paired
       Correct: 1
     RewardCoins: 106
-    RewardExperience: 560
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-trial-a-camp
@@ -2457,8 +2457,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-act-garden-access-trial-b-camp
@@ -2481,8 +2481,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-act-garden-access-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-star-1
@@ -2506,8 +2506,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-1-continue
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 13575
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-star-2
@@ -2532,8 +2532,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-2-continue
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 18326
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: spirit-fruit
       Count: 1
@@ -2558,8 +2558,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-3-victory
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-star-4
@@ -2584,8 +2584,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-4-continue
       Correct: 1
     RewardCoins: 70
-    RewardExperience: 15611
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -2612,8 +2612,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-5-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 20363
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-star-6
@@ -2636,8 +2636,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-star-7
@@ -2662,8 +2662,8 @@ MonoBehaviour:
       - adventure-choice-zephyr-heights-star-7-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-air
       Count: 3
@@ -2692,8 +2692,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-local-windsock
@@ -2715,8 +2715,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 34
-    RewardExperience: 145
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-local-garden-span-offer
@@ -2738,8 +2738,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: zephyr-heights-local-garden-span
@@ -2761,8 +2761,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 51
-    RewardExperience: 145
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1

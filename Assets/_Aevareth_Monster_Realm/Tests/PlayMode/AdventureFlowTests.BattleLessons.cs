@@ -27,9 +27,9 @@ namespace Aevareth.Tests.PlayMode
                 HomeTutorialStatus.Completed, 0, battle, 0, capture, 0, items, 0);
 
         private static string MeadowWorld(string experience, string extra) =>
-            "{\"version\":12,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}]," +
+            "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"wild-meadow\"}]," +
             "\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/keeper\",\"verdant-reach/path-brook\"]," +
-            "\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]" +
+            "\"storyFlags\":[\"realm-expansion-legacy-cohort\",\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]" +
             (experience != null ? ",\"monsterExperience\":[" + experience + "]" : string.Empty) + extra + "}";
 
         private static IEnumerator ReadDialogue(StoryDialogueView dialogue, List<string> transcript)

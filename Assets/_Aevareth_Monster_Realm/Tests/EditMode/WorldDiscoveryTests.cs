@@ -254,7 +254,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.HasSeenMonster("aquafin"), Is.True);
             Assert.That(File.ReadAllText(_savePath), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
-            Assert.That(File.ReadAllText(_savePath), Does.Contain("\"version\": 15"));
+            Assert.That(File.ReadAllText(_savePath), Does.Contain("\"version\": " + WorldSession.CurrentSaveVersion));
             Assert.That(new WorldSession(_savePath).Progress.HasSeenMonster("future-species"), Is.True);
         }
 
@@ -402,7 +402,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(progress.Coins, Is.EqualTo(47));
             Assert.That(progress.GetCurrentNodeId("old-world"), Is.EqualTo("guardian"));
             Assert.That(progress.ActiveMonsterId, Is.EqualTo("aquafin"));
-            Assert.That(progress.GetMonsterExperience("aquafin"), Is.EqualTo(321));
+            Assert.That(progress.GetMonsterExperience("aquafin"), Is.EqualTo(251));
         }
 
         [Test]

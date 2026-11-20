@@ -82,7 +82,7 @@ namespace Aevareth.Tests.PlayMode
                 .Concat(new[]{story.Id+"-shrine"});
             flags = flags.Concat(new[]{"adventure-system-initialized", "adventure-expanded-journey", FallingStarStory.MigratedFlag});
             string completed = beforeGuardian ? story.Id+"/arrival\",\""+story.Id+"/shrine" : story.Id+"/arrival";
-            File.WriteAllText(WorldPath, "{\"version\":15,\"currentMapId\":\""+story.Id+"\",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.MaxExperience+"}],\"currentNodes\":[{\"mapId\":\""+
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\""+story.Id+"\",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.MaxExperience+"}],\"currentNodes\":[{\"mapId\":\""+
                 story.Id+"\",\"nodeId\":\"arrival\"}],\"completedNodes\":[\""+completed+
                 "\"],\"storyFlags\":[\""+string.Join("\",\"", flags)+"\"]}");
         }

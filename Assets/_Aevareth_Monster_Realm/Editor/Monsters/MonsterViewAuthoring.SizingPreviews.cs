@@ -176,7 +176,7 @@ namespace Aevareth.Editor
             string progress = string.Join(",", new[] { "leafkit", "aquafin", "flampio" }.Select(id =>
                 "{\"monsterId\":\"" + id + "\",\"experience\":" + experience + "}"));
             string path = Path.Combine(output, name + "-fixture.json");
-            File.WriteAllText(path, "{\"version\":14,\"coins\":100000,\"activeMonsterId\":\"leafkit\",\"capturedMonsterIds\":[" + ids +
+            File.WriteAllText(path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"coins\":100000,\"activeMonsterId\":\"leafkit\",\"capturedMonsterIds\":[" + ids +
                 "],\"equippedMonsterIds\":[" + ids + "],\"seenMonsterIds\":[\"aquafin\"],\"completedNodes\":[\"verdant-reach/guardian\"],\"monsterExperience\":[" + progress + "]}");
             return path;
         }

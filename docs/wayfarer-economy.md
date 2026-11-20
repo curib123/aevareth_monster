@@ -4,7 +4,7 @@ The shared Shop includes the Wayfarer Draw Hub and the Inventory can use compani
 
 ## Shop and companion items
 
-| Item | Coins | Coins per level | Effect |
+| Item | Coins | Coins per full span | Effect |
 | --- | ---: | ---: | --- |
 | Growth Berry | 60 | 240 | 25% of the current level's full EXP span |
 | Spirit Fruit | 130 | 260 | 50% of the current level's full EXP span |
@@ -14,7 +14,7 @@ The shared Shop includes the Wayfarer Draw Hub and the Inventory can use compani
 | Training Reset Seed | 100 | | Refund every spent stat point to the companion's existing earned budget |
 | Draw Ticket | 180 | | Pay for one Item, Monster, or Mixed Draw |
 
-A level's EXP span is `20 × (level + 1)`, so a food costs the same Coins per level at every level. Larger foods carry a small per-level premium so the premium Feast stays an earned reward rather than a bulk shortcut.
+A level's EXP span starts at 34 and grows by about `14 × (level − 1) + (level − 1)² ÷ 28` (48 at level 2, 193 at level 12, 805 at level 50), so a food costs the same Coins per full span at every level. Larger foods carry a small per-level premium so the premium Feast stays an earned reward rather than a bulk shortcut.
 
 Food calculates the EXP span once using the recipient's level at confirmation. Whole EXP rounds up and the grant stops at level 100. Existing progression receipts drive level-ups, evolutions and skill unlocks. The confirmation previews the exact grant or refund for the selected companion. Equipment and finite skill uses survive a reset. The Tome uses the existing `learn-skill-item` save key and the existing paid learning rules.
 
@@ -59,7 +59,7 @@ The prices above were set from `WayfarerEconomyAudit.Run` (12 fresh offline camp
 
 The Tome is a deliberate decision at about 15% of a world's Coin income, and a Seed is an occasional respec at about 10%. Paid draws stay slightly below the value of buying their contents directly, so draws never undercut the Shop. Crystal draw costs are unchanged: Crystals are earned only (there are no real-money purchases), and draws are their main sink.
 
-Rewards grant EXP as a share of a level span, so the levels they provide do not depend on prices. A player who claims every daily gift, Daily Spin and Weekly Special receives about three levels of food per week, including the Tickets those rewards contain. That rewards regular play without replacing the campaign's ten levels per world.
+Rewards grant EXP as a share of a level span, so the levels they provide do not depend on prices. A player who claims every daily gift, Daily Spin and Weekly Special receives about three current level spans of food per week, including the Tickets those rewards contain. That rewards regular play without replacing the campaign's ten levels per world.
 
 ## Authoring
 

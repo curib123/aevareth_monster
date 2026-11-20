@@ -50,8 +50,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 820
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-2
@@ -83,8 +83,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 940
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-3
@@ -131,8 +131,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1180
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-route-a
@@ -156,8 +156,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 930
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-route-b
@@ -181,8 +181,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 930
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-4
@@ -217,8 +217,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1310
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-main-5
@@ -266,8 +266,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-main-5-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1570
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-poison
       Count: 2
@@ -295,8 +295,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-canopy
@@ -318,8 +318,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-wild-ruins
@@ -341,8 +341,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-sentinel
@@ -364,8 +364,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-guardian
@@ -387,8 +387,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-camp-sparring
@@ -410,8 +410,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-evidence
@@ -436,8 +436,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-apothecary-case-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-mechanism
@@ -487,8 +487,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apothecary-case-resolution
@@ -531,8 +531,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-apothecary-case-resolution-custodians
       Correct: 1
     RewardCoins: 125
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -559,8 +559,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-medicine-caravan-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-medicine-caravan-mechanism
@@ -610,8 +610,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-medicine-caravan-resolution
@@ -654,8 +654,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-medicine-caravan-resolution-custodians
       Correct: 1
     RewardCoins: 125
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -682,8 +682,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-fungal-partners-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-fungal-partners-mechanism
@@ -734,8 +734,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-fungal-partners-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-fungal-partners-resolution
@@ -776,8 +776,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-fungal-partners-resolution-custodians
       Correct: 1
     RewardCoins: 125
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -804,8 +804,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-research-station-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-research-station-mechanism
@@ -857,8 +857,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-research-station-resolution
@@ -899,8 +899,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-research-station-resolution-custodians
       Correct: 1
     RewardCoins: 125
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -927,8 +927,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-apex-evidence-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apex-evidence-mechanism
@@ -979,8 +979,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-apex-evidence-resolution
@@ -1022,8 +1022,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-apex-evidence-resolution-custodians
       Correct: 1
     RewardCoins: 125
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1051,8 +1051,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-reed-village-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-reed-village-mechanism
@@ -1103,8 +1103,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-reed-village-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-reed-village-resolution
@@ -1147,8 +1147,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-reed-village-resolution-custodians
       Correct: 1
     RewardCoins: 125
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1198,8 +1198,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 970
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-invitation
@@ -1254,8 +1254,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1100
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-resolution
@@ -1283,8 +1283,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 1280
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1309,8 +1309,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-elite-camp
@@ -1333,8 +1333,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-legendary-camp
@@ -1357,8 +1357,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-09-camp
@@ -1381,8 +1381,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-09-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-19-camp
@@ -1405,8 +1405,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-19-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: venomfen-marsh-act-clinic-samples-witness
@@ -1430,8 +1430,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 480
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-record
@@ -1455,8 +1455,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-approach
@@ -1486,8 +1486,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-mechanism
@@ -1533,8 +1533,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 660
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-dispute
@@ -1582,8 +1582,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-action
@@ -1615,8 +1615,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 780
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-balance
@@ -1662,8 +1662,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-1
@@ -1687,8 +1687,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-2
@@ -1734,8 +1734,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-3
@@ -1765,8 +1765,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-4
@@ -1812,8 +1812,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 560
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-5
@@ -1843,8 +1843,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-6
@@ -1890,8 +1890,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-7
@@ -1921,8 +1921,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 510
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-extension-8
@@ -1969,8 +1969,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-conclusion
@@ -2000,8 +2000,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-conclusion-paired
       Correct: 1
     RewardCoins: 166
-    RewardExperience: 960
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-trial-a-camp
@@ -2024,8 +2024,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-clinic-samples-trial-b-camp
@@ -2047,8 +2047,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-clinic-samples-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-witness
@@ -2072,8 +2072,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 480
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-record
@@ -2097,8 +2097,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-approach
@@ -2128,8 +2128,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-mechanism
@@ -2175,8 +2175,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 660
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-dispute
@@ -2225,8 +2225,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-action
@@ -2258,8 +2258,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 780
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-balance
@@ -2305,8 +2305,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-1
@@ -2330,8 +2330,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-2
@@ -2377,8 +2377,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-3
@@ -2408,8 +2408,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-4
@@ -2455,8 +2455,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 560
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-5
@@ -2486,8 +2486,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-6
@@ -2533,8 +2533,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-7
@@ -2564,8 +2564,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 510
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-extension-8
@@ -2611,8 +2611,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-conclusion
@@ -2642,8 +2642,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-conclusion-paired
       Correct: 1
     RewardCoins: 166
-    RewardExperience: 960
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-trial-a-camp
@@ -2666,8 +2666,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-research-drain-trial-b-camp
@@ -2689,8 +2689,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-research-drain-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-witness
@@ -2713,8 +2713,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 480
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-record
@@ -2737,8 +2737,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-approach
@@ -2768,8 +2768,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-mechanism
@@ -2815,8 +2815,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 660
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-dispute
@@ -2864,8 +2864,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-action
@@ -2897,8 +2897,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 780
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-balance
@@ -2944,8 +2944,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 840
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-1
@@ -2969,8 +2969,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-2
@@ -3016,8 +3016,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-2-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-3
@@ -3047,8 +3047,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-4
@@ -3094,8 +3094,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 560
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-5
@@ -3125,8 +3125,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-6
@@ -3172,8 +3172,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-6-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-7
@@ -3203,8 +3203,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 510
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-extension-8
@@ -3250,8 +3250,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-conclusion
@@ -3281,8 +3281,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-conclusion-paired
       Correct: 1
     RewardCoins: 166
-    RewardExperience: 960
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-trial-a-camp
@@ -3305,8 +3305,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-act-spore-foundation-trial-b-camp
@@ -3329,8 +3329,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-act-spore-foundation-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-star-1
@@ -3354,8 +3354,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-1-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 33518
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-star-2
@@ -3380,8 +3380,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-2-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 45249
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: elder-nectar
       Count: 1
@@ -3408,8 +3408,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-3-victory
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-star-4
@@ -3434,8 +3434,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-4-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 38545
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -3462,8 +3462,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-5-continue
       Correct: 1
     RewardCoins: 140
-    RewardExperience: 50276
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-star-6
@@ -3486,8 +3486,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-star-7
@@ -3512,8 +3512,8 @@ MonoBehaviour:
       - adventure-choice-venomfen-marsh-star-7-continue
       Correct: 1
     RewardCoins: 160
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-poison
       Count: 4
@@ -3542,8 +3542,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-local-clinic-tap
@@ -3565,8 +3565,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 49
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1
@@ -3593,8 +3593,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-local-medicine-landing
@@ -3618,8 +3618,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 98
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-local-nesting-mat-offer
@@ -3642,8 +3642,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-local-nesting-mat
@@ -3665,8 +3665,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 49
-    RewardExperience: 220
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-inquiry-water-trail
@@ -3696,8 +3696,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: venomfen-marsh-inquiry-two-outflows
@@ -3726,8 +3726,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   Quests:

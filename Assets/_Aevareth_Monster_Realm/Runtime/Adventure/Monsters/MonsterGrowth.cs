@@ -26,17 +26,24 @@ namespace Aevareth.Adventure
 
         public static int ExperienceForLevel(int level)
         {
-            int clamped = ClampLevel(level);
-            return 10 * (clamped - 1) * (clamped + 2);
+            int steps = ClampLevel(level) - 1;
+            // Sum the level spans, each starting from 34 EXP with a linear and quadratic increase.
+            return 34 * steps + 7 * steps * (steps - 1) + steps * (steps - 1) * (2 * steps - 1) / 168;
         }
 
-        public static int LevelFromExperience(int experience)
+        public static int LevelFromExperience(int experience) => LevelFromExperience(experience, false);
+
+        private static int LevelFromExperience(int experience, bool legacy)
         {
-            int clamped = ClampExperience(experience);
-            int level = 1;
-            while (level < MaxLevel && clamped >= ExperienceForLevel(level + 1))
-                level++;
-            return level;
+            int first = 1, last = MaxLevel;
+            while (first < last)
+            {
+                int middle = (first + last + 1) / 2;
+                int threshold = legacy ? LegacyExperienceForLevel(middle) : ExperienceForLevel(middle);
+                if (experience >= threshold) first = middle;
+                else last = middle - 1;
+            }
+            return first;
         }
 
         public static int ExperienceIntoLevel(int experience)
@@ -46,10 +53,28 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>The full experience span of the current level, or zero at the level cap.</summary>
-        public static int ExperienceToNextLevel(int experience)
+        public static int ExperienceToNextLevel(int experience) => ExperienceSpanForLevel(LevelFromExperience(experience));
+
+        internal static int ExperienceSpanForLevel(int level)
         {
-            int level = LevelFromExperience(experience);
-            return level == MaxLevel ? 0 : ExperienceForLevel(level + 1) - ExperienceForLevel(level);
+            int clamped = ClampLevel(level);
+            return clamped == MaxLevel ? 0 : ExperienceForLevel(clamped + 1) - ExperienceForLevel(clamped);
+        }
+
+        private static int LegacyExperienceForLevel(int level) => 10 * (level - 1) * (level + 2);
+        internal static int LegacyMaxExperience => LegacyExperienceForLevel(MaxLevel);
+
+        internal static int MigrateLegacyExperience(int experience)
+        {
+            int level = LevelFromExperience(experience, true);
+            if (level == MaxLevel) return MaxExperience;
+
+            int floor = LegacyExperienceForLevel(level);
+            int oldSpan = LegacyExperienceForLevel(level + 1) - floor;
+            int newSpan = ExperienceSpanForLevel(level);
+            int withinLevel = ((experience - floor) * newSpan + oldSpan / 2) / oldSpan;
+            // Rounding the last point in the old span must preserve the earned level.
+            return ExperienceForLevel(level) + Math.Min(newSpan - 1, withinLevel);
         }
 
         public static int ScaleMaxHp(int baseHp, int level)
@@ -64,23 +89,26 @@ namespace Aevareth.Adventure
 
         public static int RewardExperience(int encounterLevel, bool isTrainer, bool isBoss)
         {
-            // One peer wild encounter fills roughly one level. Story opponents grant a larger step,
-            // allowing the complete realm circuit to reach the final evolution without a grind wall.
-            int span = 20 * (ClampLevel(encounterLevel) + 1);
-            return (int)Math.Round(span*GameBalance.Current.BattleExperienceScale*(isBoss?GameBalance.Current.BossExperienceMultiplier:isTrainer?GameBalance.Current.TrainerExperienceMultiplier:1),MidpointRounding.AwayFromZero);
+            return RewardExperience(encounterLevel, isTrainer, isBoss, encounterLevel);
         }
 
-        public static int RewardQuestExperience(int configured)
+        public static int RewardExperience(int encounterLevel, bool isTrainer, bool isBoss, int participantLevel, int difficultyTier = 0)
         {
-            if(configured<=0||GameBalance.Current.QuestExperienceScale<=0)return 0;
-            return Math.Max(1,(int)Math.Min(int.MaxValue,Math.Round(configured*(double)GameBalance.Current.QuestExperienceScale,MidpointRounding.AwayFromZero)));
-        }
+            var rules = GameBalance.Current;
+            int enemyLevel = ClampLevel(encounterLevel);
+            int spanLevel = Math.Min(MaxLevel - 1, enemyLevel);
+            int span = ExperienceSpanForLevel(spanLevel);
+            if (enemyLevel == MaxLevel)
+                span += span - ExperienceSpanForLevel(spanLevel - 1);
 
-        public static int RewardExperience(int encounterLevel,bool isTrainer,bool isBoss,int participantLevel)
-        {
-            var rules=GameBalance.Current;
-            double ratio=Math.Max(rules.MinimumExperienceRatio,Math.Min(rules.MaximumExperienceRatio,(ClampLevel(encounterLevel)+10.0)/(ClampLevel(participantLevel)+10.0)));
-            return Math.Max(1,(int)Math.Round(RewardExperience(encounterLevel,isTrainer,isBoss)*ratio,MidpointRounding.AwayFromZero));
+            // A peer wild win fills about half an early level and two-fifths of a late level.
+            double pace = 1.1 - 0.003 * (enemyLevel - 1);
+            double type = isBoss ? rules.BossExperienceMultiplier : isTrainer ? rules.TrainerExperienceMultiplier : 1;
+            double difficulty = 1 + 0.10 * Math.Max(0, Math.Min(5, difficultyTier));
+            double ratio = Math.Max(rules.MinimumExperienceRatio,
+                Math.Min(rules.MaximumExperienceRatio, (enemyLevel + 10.0) / (ClampLevel(participantLevel) + 10.0)));
+            return Math.Max(1, (int)Math.Round(span * rules.BattleExperienceScale * pace * type * difficulty * ratio,
+                MidpointRounding.AwayFromZero));
         }
 
         private static int ClampExperience(int experience)

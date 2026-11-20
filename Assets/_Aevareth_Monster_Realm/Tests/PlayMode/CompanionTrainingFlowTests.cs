@@ -45,10 +45,11 @@ namespace Aevareth.Tests.PlayMode
                 _profileFiles = new JourneyProfileFileScope(ProfilePath);
                 _worldFiles = new JourneyProfileFileScope(WorldPath);
                 new JourneyProfileStore(ProfilePath).Save(new JourneyProfile("wanderer", StarterId, "Train Aelia", 21, JourneyOnboardingStage.Complete));
+                // A version-14 save keeps its unsaved recovery and skill fields; its EXP uses the legacy curve and migrates to level 45.
                 File.WriteAllText(WorldPath, "{\"version\":14,\"activeMonsterId\":\"" + StarterId + "\"," +
                     "\"equippedMonsterIds\":[\"" + StarterId + "\",\"" + TraineeId + "\"]," +
                     "\"capturedMonsterIds\":[\"" + TraineeId + "\"],\"monsterExperience\":[{\"monsterId\":\"" + TraineeId +
-                    "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(45) + "}]," +
+                    "\",\"experience\":" + 10 * 44 * 47 + "}]," +
                     "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]," +
                     "\"monsterHealth\":[{\"monsterId\":\"" + TraineeId + "\",\"hp\":7}]}" );
                 _backgroundInput = new BackgroundInputScope();

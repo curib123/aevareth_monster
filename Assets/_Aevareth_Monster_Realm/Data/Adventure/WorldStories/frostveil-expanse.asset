@@ -49,8 +49,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-2
@@ -82,8 +82,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 670
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-3
@@ -129,8 +129,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 850
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-route-a
@@ -154,8 +154,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 675
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-route-b
@@ -179,8 +179,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 675
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-4
@@ -216,8 +216,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 950
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-main-5
@@ -263,8 +263,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1150
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-ice
       Count: 2
@@ -292,8 +292,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-canopy
@@ -315,8 +315,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-wild-ruins
@@ -338,8 +338,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-sentinel
@@ -361,8 +361,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-guardian
@@ -384,8 +384,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-camp-sparring
@@ -407,8 +407,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-evidence
@@ -434,8 +434,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-lost-expedition-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-mechanism
@@ -486,8 +486,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-lost-expedition-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 475
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-lost-expedition-resolution
@@ -531,8 +531,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-lost-expedition-resolution-custodians
       Correct: 1
     RewardCoins: 95
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -559,8 +559,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-food-route-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-food-route-mechanism
@@ -610,8 +610,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 475
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-food-route-resolution
@@ -654,8 +654,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-food-route-resolution-custodians
       Correct: 1
     RewardCoins: 95
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -682,8 +682,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-aurora-cipher-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-aurora-cipher-mechanism
@@ -733,8 +733,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 475
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-aurora-cipher-resolution
@@ -777,8 +777,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-aurora-cipher-resolution-custodians
       Correct: 1
     RewardCoins: 95
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -805,8 +805,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-migration-refuge-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-migration-refuge-mechanism
@@ -856,8 +856,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 475
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-migration-refuge-resolution
@@ -900,8 +900,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-migration-refuge-resolution-custodians
       Correct: 1
     RewardCoins: 95
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -928,8 +928,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-frozen-song-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-frozen-song-mechanism
@@ -979,8 +979,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-frozen-song-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 475
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-frozen-song-resolution
@@ -1023,8 +1023,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-frozen-song-resolution-custodians
       Correct: 1
     RewardCoins: 95
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1073,8 +1073,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 700
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-invitation
@@ -1129,8 +1129,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 800
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-resolution
@@ -1158,8 +1158,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 950
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1184,8 +1184,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-elite-camp
@@ -1208,8 +1208,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-legendary-camp
@@ -1232,8 +1232,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-06-camp
@@ -1256,8 +1256,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-06-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-16-camp
@@ -1280,8 +1280,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-16-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: frostveil-expanse-act-shelter-line-witness
@@ -1305,8 +1305,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-record
@@ -1330,8 +1330,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-approach
@@ -1361,8 +1361,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 435
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-mechanism
@@ -1408,8 +1408,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 480
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-dispute
@@ -1458,8 +1458,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 525
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-action
@@ -1491,8 +1491,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 570
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-balance
@@ -1538,8 +1538,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 615
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-1
@@ -1563,8 +1563,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 315
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-2
@@ -1610,8 +1610,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-3
@@ -1641,8 +1641,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 370
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-4
@@ -1688,8 +1688,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-4-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 425
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-extension-5
@@ -1719,8 +1719,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-conclusion
@@ -1750,8 +1750,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-conclusion-paired
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-trial-a-camp
@@ -1774,8 +1774,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-shelter-line-trial-b-camp
@@ -1798,8 +1798,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-shelter-line-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-witness
@@ -1822,8 +1822,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-record
@@ -1847,8 +1847,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-approach
@@ -1878,8 +1878,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 435
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-mechanism
@@ -1925,8 +1925,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 480
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-dispute
@@ -1975,8 +1975,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 525
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-action
@@ -2008,8 +2008,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 570
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-balance
@@ -2055,8 +2055,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 615
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-1
@@ -2080,8 +2080,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 315
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-2
@@ -2127,8 +2127,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-2-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-3
@@ -2158,8 +2158,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 370
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-4
@@ -2205,8 +2205,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 425
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-extension-5
@@ -2236,8 +2236,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-conclusion
@@ -2267,8 +2267,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-conclusion-paired
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-trial-a-camp
@@ -2291,8 +2291,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-fjord-crossing-trial-b-camp
@@ -2315,8 +2315,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-fjord-crossing-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-witness
@@ -2340,8 +2340,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 345
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-record
@@ -2365,8 +2365,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-approach
@@ -2396,8 +2396,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 435
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-mechanism
@@ -2443,8 +2443,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 480
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-dispute
@@ -2493,8 +2493,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 525
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-action
@@ -2526,8 +2526,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 570
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-balance
@@ -2573,8 +2573,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 615
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-1
@@ -2598,8 +2598,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 315
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-2
@@ -2644,8 +2644,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-3
@@ -2675,8 +2675,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 370
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-4
@@ -2722,8 +2722,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-4-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 425
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-extension-5
@@ -2753,8 +2753,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 380
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-conclusion
@@ -2784,8 +2784,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-conclusion-paired
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-trial-a-camp
@@ -2808,8 +2808,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-act-glacier-exit-trial-b-camp
@@ -2832,8 +2832,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-act-glacier-exit-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-star-1
@@ -2856,8 +2856,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-1-continue
       Correct: 1
     RewardCoins: 80
-    RewardExperience: 21548
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-star-2
@@ -2882,8 +2882,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-2-continue
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 29089
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: spirit-fruit
       Count: 1
@@ -2908,8 +2908,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-3-victory
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-star-4
@@ -2934,8 +2934,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-4-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 24780
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -2962,8 +2962,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-5-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 32321
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-star-6
@@ -2986,8 +2986,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-star-7
@@ -3012,8 +3012,8 @@ MonoBehaviour:
       - adventure-choice-frostveil-expanse-star-7-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-ice
       Count: 3
@@ -3042,8 +3042,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-local-supply-sled
@@ -3065,8 +3065,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 60
-    RewardExperience: 175
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1
@@ -3092,8 +3092,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-local-windbreak
@@ -3115,8 +3115,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 40
-    RewardExperience: 175
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: frostveil-expanse-inquiry-rescue-line
@@ -3145,8 +3145,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   Quests:

@@ -241,26 +241,26 @@ namespace Aevareth.Adventure
                 chapters.Add(new RealmChapter{MapId=map,Title=s.Title,Index=world,MinHours=MinimumHours[world],MaxHours=MaximumHours[world],MainActivityIds=main});
                 quests.Add(new RealmQuest{Id=quest,MapId=map,Title=s.Title,Summary="Every realm keeps a promise that was nearly forgotten. Here is what you have uncovered so far.",ActivityIds=main});
                 activities.Add(Activity(main[0],map,"adv-main-1",s.Title+": The Evidence",Keepers[world],s.Evidence,quest,AdventureKind.Discovery,
-                    new[]{Answer("record","Record the evidence",s.EvidenceResult)},experience:180+world*80));
+                    new[]{Answer("record","Record the evidence",s.EvidenceResult)}));
                 activities.Add(Activity(main[1],map,"adv-main-2",s.Title+": The First Road",Keepers[world],s.RoutePrompt,quest,AdventureKind.Choice,
-                    new[]{Answer("route-a",s.RouteA,s.RouteResultA),Answer("route-b",s.RouteB,s.RouteResultB)},new[]{AdventureFlags.Done(main[0])},experience:220+world*90));
+                    new[]{Answer("route-a",s.RouteA,s.RouteResultA),Answer("route-b",s.RouteB,s.RouteResultB)},new[]{AdventureFlags.Done(main[0])}));
                 activities.Add(Puzzle(main[2],map,"adv-main-3",s.Title+": The Mechanism",s.Puzzle,s.Answer,s.HintA,s.HintB,s.Solved,quest,
-                    new[]{AdventureFlags.Done(main[1])},300+world*110));
+                    new[]{AdventureFlags.Done(main[1])}));
                 var a=Answer("route-a","Use the help from: "+s.RouteA,s.RouteResultA+" The second community now receives the same care.");
                 a.RequiredFlags=new[]{AdventureFlags.Choice(main[1],"route-a"),AdventureFlags.Done(map+"-route-a")};
                 var b=Answer("route-b","Use the help from: "+s.RouteB,s.RouteResultB+" The first community now shares its aid with its neighbor.");
                 b.RequiredFlags=new[]{AdventureFlags.Choice(main[1],"route-b"),AdventureFlags.Done(map+"-route-b")};
                 activities.Add(Activity(map+"-route-a",map,"adv-route-a",s.RouteA,Keepers[world],
                     s.RouteResultA+" Investigate the route's evidence here before returning to resolve the shared mechanism.",quest,AdventureKind.Quest,
-                    new[]{Answer("witness","Work with this route's witnesses",s.RouteResultA)},new[]{AdventureFlags.Choice(main[1],"route-a")},experience:250+world*85));
+                    new[]{Answer("witness","Work with this route's witnesses",s.RouteResultA)},new[]{AdventureFlags.Choice(main[1],"route-a")}));
                 activities.Add(Activity(map+"-route-b",map,"adv-route-b",s.RouteB,Keepers[world],
                     s.RouteResultB+" Investigate the route's evidence here before returning to resolve the shared mechanism.",quest,AdventureKind.Quest,
-                    new[]{Answer("witness","Work with this route's witnesses",s.RouteResultB)},new[]{AdventureFlags.Choice(main[1],"route-b")},experience:250+world*85));
+                    new[]{Answer("witness","Work with this route's witnesses",s.RouteResultB)},new[]{AdventureFlags.Choice(main[1],"route-b")}));
                 activities.Add(Activity(main[3],map,"adv-main-4",s.Title+": The Shared Resolution",Keepers[world],s.Resolution,quest,AdventureKind.Quest,
-                    new[]{a,b},new[]{AdventureFlags.Done(main[2])},experience:350+world*120));
+                    new[]{a,b},new[]{AdventureFlags.Done(main[2])}));
                 activities.Add(Puzzle(main[4],map,"adv-main-5",s.Title+": The Last Promise",s.FinishPuzzle,s.FinishAnswer,s.FinishHint,
                     "The evidence remains in your journal. Review the first promise and try another arrangement; nothing has been spent.",s.FinishResult,quest,
-                    new[]{AdventureFlags.Done(main[3])},450+world*140));
+                    new[]{AdventureFlags.Done(main[3])}));
                 foreach(string target in BattleCampTargets)
                     activities.Add(Camp(map+"-camp-"+target,map,"adv-camp-"+target,"Shelter before "+target.Replace('-',' '),false));
                 foreach(string target in ExtraCampTargets(world))
@@ -271,7 +271,7 @@ namespace Aevareth.Adventure
             activities.Add(Activity("concord-epilogue",WorldIds[0],"adv-concord-epilogue",FallingStarStory.EpilogueTitle,"Lira and the Ten Keepers",
                 FallingStarStory.EpiloguePrompt.Replace("\n"," "),
                 "concord-homecoming",AdventureKind.Epilogue,FallingStarStory.EpilogueChoices.Select(c=>Answer(c.id,c.caption,c.response)).ToArray(),
-                new[]{FallingStarStory.RestoredFlag},experience:0));
+                new[]{FallingStarStory.RestoredFlag}));
             for(int floor=1;floor<=20;floor++)
             {
                 int world=(floor-1)%10;string id="concord-tower-"+floor.ToString("00");
@@ -323,14 +323,14 @@ namespace Aevareth.Adventure
             string map=WorldIds[branch.World],prefix=map+"-"+branch.Id;string[] ids={prefix+"-evidence",prefix+"-mechanism",prefix+"-resolution"};
             quests.Add(new RealmQuest{Id=prefix,MapId=map,Title=branch.Title,Summary=branch.Evidence,ActivityIds=ids,Optional=true});
             activities.Add(Activity(ids[0],map,"adv-"+branch.Id+"-evidence",branch.Title+": Evidence",Keepers[branch.World],branch.Evidence,prefix,AdventureKind.Discovery,
-                new[]{Answer("preserve","Preserve this evidence",branch.Evidence+" This observation is now recorded for the investigation.")},experience:100+branch.World*50));
+                new[]{Answer("preserve","Preserve this evidence",branch.Evidence+" This observation is now recorded for the investigation.")}));
             activities.Add(Puzzle(ids[1],map,"adv-"+branch.Id+"-mechanism",branch.Title+": Test the Evidence",branch.Puzzle,branch.Answer,branch.Hint,
                 "Compare the recorded observation with the claim. You may review the evidence and try again without losing an item or reward.",
-                branch.Answer+". The evidence supports this route; the investigation can reach a resolution.",prefix,new[]{AdventureFlags.Done(ids[0])},150+branch.World*65));
+                branch.Answer+". The evidence supports this route; the investigation can reach a resolution.",prefix,new[]{AdventureFlags.Done(ids[0])}));
             activities.Add(Activity(ids[2],map,"adv-"+branch.Id+"-resolution",branch.Title+": Your Resolution",Keepers[branch.World],
                 "The investigation has established what happened. Choose how the people involved will preserve its result.\n\n"+branch.ConclusionA+"\n\n"+branch.ConclusionB,prefix,AdventureKind.Choice,
                 new[]{Answer("community",branch.ConclusionA,branch.ConclusionA),Answer("custodians",branch.ConclusionB,branch.ConclusionB)},
-                new[]{AdventureFlags.Done(ids[1])},experience:200+branch.World*80,coins:45+branch.World*10));
+                new[]{AdventureFlags.Done(ids[1])},coins:45+branch.World*10));
         }
 
         private static void AddPostgame(int world,List<AdventureActivity> activities,List<RealmQuest> quests,List<RealmChallenge> challenges)
@@ -349,16 +349,16 @@ namespace Aevareth.Adventure
             activities.Add(Activity(trace,map,"adv-legendary-trace","A New Trace in "+WorldNames[world],Keepers[world],
                 "After the Concord Homecoming, unfamiliar tracks appear beside the evidence of "+Scripts[world].Title+". Trace the promise your journey restored, or inspect the keeper's surviving records if this road predates your new journal.",legend+"-investigation",AdventureKind.Discovery,
                 new[]{witnessA,witnessB,Answer("records","Compare the keeper's surviving records",Scripts[world].EvidenceResult+" The keeper identifies the hidden guardian's refuge without inventing choices you never made.")},
-                new[]{AdventureFlags.EpilogueDone},experience:250+world*90,postgame:true));
+                new[]{AdventureFlags.EpilogueDone},postgame:true));
             activities.Add(Puzzle(call,map,"adv-legendary-invitation","An Invitation, Not a Claim",Scripts[world].FinishPuzzle,Scripts[world].FinishAnswer,
                 Scripts[world].FinishHint,"The guardian responds to the realm's promise, not possession of a rare object. Review the trace and try another invitation.",
-                "The hidden guardian accepts the invitation. Its refuge is now discoverable. Any Prism can succeed; lowering HP and choosing an effective element improve the visible chance.",legend+"-investigation",new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(trace)},300+world*100,true));
+                "The hidden guardian accepts the invitation. Its refuge is now discoverable. Any Prism can succeed; lowering HP and choosing an effective element improve the visible chance.",legend+"-investigation",new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(trace)},true));
             challenges.Add(new RealmChallenge{Id=legend,MapId=map,NodeId="adv-legendary",Title="The Hidden Guardian of "+WorldNames[world],Legendary=true,
                 Description="A revered member of an existing native species answers the restored promise. It uses its canonical produced form and artwork. Capture is the goal; if this species is already owned, a successful capture still completes the investigation without replacing its training.",RequiredFlags=new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(trace),AdventureFlags.Done(call)}});
             activities.Add(Activity(resolution,map,"adv-legendary-resolution","A Place for the Hidden Guardian",Keepers[world],
                 "The hidden guardian has accepted a bond. Record what its investigation taught the realm; its existing species identity and every previously trained companion remain intact.",legend+"-investigation",AdventureKind.Quest,
                 new[]{Answer("record","Record the guardian's place in the concord",WorldNames[world]+" adds a living witness to its restored promise. The guardian's refuge remains part of the realm, not a prize removed from its history.")},
-                new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(legend)},experience:400+world*110,coins:180,postgame:true));
+                new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(legend)},coins:180,postgame:true));
             activities.Add(Camp(champion+"-camp",map,"adv-champion-camp","Champion's Rest",true));
             activities.Add(Camp(elite+"-camp",map,"adv-elite-camp","Hidden Trial Shelter",true));
             activities.Add(Camp(legend+"-camp",map,"adv-legendary-camp","Guardian Investigation Camp",true));
@@ -371,17 +371,17 @@ namespace Aevareth.Adventure
         public static RealmAdventureCatalog Build() => CreateDefaults();
         public static string[] ExtraCampTargets(int world) => world==0?new[]{"sparring","rival","root-warden"}:world==1?new[]{"sparring","rival"}:new[]{"sparring"};
 
-        private static AdventureActivity Puzzle(string id,string map,string node,string title,string prompt,string answer,string hintA,string hintB,string solved,string quest,string[] required,int experience,bool postgame=false)
+        private static AdventureActivity Puzzle(string id,string map,string node,string title,string prompt,string answer,string hintA,string hintB,string solved,string quest,string[] required,bool postgame=false)
         {
             var alternatives=MechanismDistractors(answer);
             return Activity(id,map,node,title,Keepers[Array.IndexOf(WorldIds,map)],prompt+"\n\nA wrong arrangement is safe to reset. Review the recorded clues or use the hint, then try again.",quest,AdventureKind.Puzzle,
                 new[]{Answer("solve",answer,solved),Wrong("reverse",alternatives==null?"Keep the current public arrangement":alternatives[0],hintA),
-                    Wrong("force",alternatives==null?"Use the most recent claim without its independent record":alternatives[1],hintB),Wrong("hint","Review the clue",hintA+" "+hintB)},required,experience:experience,postgame:postgame);
+                    Wrong("force",alternatives==null?"Use the most recent claim without its independent record":alternatives[1],hintB),Wrong("hint","Review the clue",hintA+" "+hintB)},required,postgame:postgame);
         }
 
         private static AdventureChoice Answer(string id,string caption,string response)=>new AdventureChoice{Id=id,Caption=caption,Response=response};
         private static AdventureChoice Wrong(string id,string caption,string response)=>new AdventureChoice{Id=id,Caption=caption,Response=response,Correct=false};
-        private static AdventureActivity Activity(string id,string map,string node,string title,string speaker,string prompt,string quest,AdventureKind kind,AdventureChoice[] choices,string[] required=null,int experience=0,int coins=0,bool postgame=false)
+        private static AdventureActivity Activity(string id,string map,string node,string title,string speaker,string prompt,string quest,AdventureKind kind,AdventureChoice[] choices,string[] required=null,int coins=0,bool postgame=false)
         {
             foreach(AdventureChoice choice in choices)if(choice.Correct)choice.GrantedFlags=new[]{AdventureFlags.Choice(id,choice.Id)};
             if(kind==AdventureKind.Puzzle)
@@ -391,7 +391,7 @@ namespace Aevareth.Adventure
                 choices=choices.Skip(offset).Concat(choices.Take(offset)).ToArray();
             }
             return new AdventureActivity{Id=id,MapId=map,NodeId=node,Title=title,Speaker=speaker,Prompt=prompt,QuestId=quest,Kind=kind,Choices=choices,
-                RequiredFlags=required??Array.Empty<string>(),RewardCoins=coins,RewardExperience=experience,Postgame=postgame};
+                RequiredFlags=required??Array.Empty<string>(),RewardCoins=coins,Postgame=postgame};
         }
     }
 }

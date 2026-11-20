@@ -218,7 +218,7 @@ namespace Aevareth.Tests.EditMode
 
         private WorldSession SessionAtLevel(int level)
         {
-            File.WriteAllText(_path, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(level) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]," +
                 "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             return new WorldSession(_path);

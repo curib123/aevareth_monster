@@ -214,11 +214,10 @@ namespace Aevareth.Adventure
             if(choice==null)return AdventureFail(activityId,"Choose one of this activity's available actions.");
             if(!PostgameRules.HasFlags(Progress,choice.RequiredFlags))return AdventureFail(activityId,"Find the evidence for this approach first.");
             if(!choice.Correct)return AdventureFail(activityId,string.IsNullOrWhiteSpace(choice.Response)?"The mechanism stays still. Review the clues and try another approach.":choice.Response);
-            if(activity.RewardCoins<0||activity.RewardExperience<0||activity.RewardCrystals<0)return AdventureFail(activityId,"This activity's rewards need configuration.");
+            if(activity.RewardCoins<0||activity.RewardCrystals<0)return AdventureFail(activityId,"This activity's rewards need configuration.");
             var updated=Progress.Copy();
             if(activity.Kind==AdventureKind.Camp)
             {
-                ApplyEarnedCatchUp(updated,starterId,monsters);
                 foreach(var monster in GetOwnedMonsters(starterId,monsters))
                 {updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp);updated.RestoreSkillUses(monster.Id);updated.ReconcileRecovery(monster,RecoveryNow);}
                 MapElement element=_adventureMaps.TryGetValue(activity.MapId,out var campMap)?campMap.Element:MapElement.Grass;
@@ -230,7 +229,6 @@ namespace Aevareth.Adventure
                 updated.AddCoins(activity.RewardCoins);
                 updated.AddCrystals(activity.RewardCrystals);
                 var active=GetActiveMonster(starterId,monsters);if(active==null)return AdventureFail(activityId,"Choose an owned companion.");
-                updated.AddMonsterExperience(active,MonsterGrowth.RewardQuestExperience(activity.RewardExperience));
                 if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
                 {
                     if(grant==null||grant.Count<0||_adventureCommerce?.FindItem(grant.ItemId)==null)return AdventureFail(activityId,"This activity has an invalid configured reward.");

@@ -94,7 +94,6 @@ namespace Aevareth.UI
         private bool _saveFailed;
         private bool _loading;
         private int _coinsBeforeBattle;
-        private int _experienceBeforeBattle;
         private bool _growthPresented;
         private bool _resultRequiresProgression;
         private Coroutine _resultSequence;
@@ -266,7 +265,6 @@ namespace Aevareth.UI
                 return;
             }
             _playerMonster = player;
-            _experienceBeforeBattle = _world.Progress.GetMonsterExperience(player.Id);
 
             try
             {
@@ -944,13 +942,11 @@ namespace Aevareth.UI
                     description += "\n+" + (_world.Progress.Coins - _coinsBeforeBattle) + " coins earned.";
                 SetText(_resultDescription, description);
                 ApplyCommittedResultFeedback();
-                if (_resolved && _battle.Victory && _playerMonster != null && _encounter != null &&
-                    _encounter.CompanionId == _playerMonster.Id)
+                if (_resolved && _battle.Victory && _playerMonster != null)
                 {
-                    int experience = _world.Progress.GetMonsterExperience(_playerMonster.Id);
-                    ShowGrowth(_playerMonster, _experienceBeforeBattle, experience,
-                        Math.Max(0, experience - _experienceBeforeBattle));
-
+                    var record = FindBattleProgression(_playerMonster.Id);
+                    if (record != null)
+                        ShowGrowth(_playerMonster, record.BeforeExperience, record.AfterExperience, record.EarnedExperience);
                 }
             }
             ShowResultPanel();
@@ -1041,6 +1037,14 @@ namespace Aevareth.UI
             if (_battle.Captured) { if (!_captureSuccessCuePlayed) AevarethUiRuntime.PlayCue(PrismCues.CaptureSuccess); }
             else if (_battle.Victory) AevarethUiRuntime.PlayCue("ui_victory");
             else if (_battle.PlayerHp <= 0) AevarethUiRuntime.PlayCue("ui_defeat");
+        }
+
+        private MonsterProgressionRecord FindBattleProgression(string monsterId)
+        {
+            if (_world != null)
+                foreach (var record in _world.LastBattleProgression)
+                    if (record.MonsterId == monsterId) return record;
+            return null;
         }
 
         private IEnumerator RevealResult(bool victory)

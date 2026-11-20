@@ -15,7 +15,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, NUnit.Framework.Timeout(600000)]
         public IEnumerator SharedMonsterTabsAllocateAndEquipTheSelectedCompanion()
         {
-            File.WriteAllText(WorldPath, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(45) + "}],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             yield return LoadScene(HomePath);
             yield return Click(FindButton("Companion Nameplate"));

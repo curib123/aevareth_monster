@@ -53,7 +53,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void LegacySavedLevelRevealsOnlyItsEarnedEvolutionStages()
         {
-            File.WriteAllText(_path,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            File.WriteAllText(_path,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":1080}]}");
             var index=new MonsterCodexIndex(new[]{_land},new[]{_map},new WorldSession(_path).Progress,"leafkit");
             Assert.That(index.Entries[0].Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,true,false,false,false}));
         }

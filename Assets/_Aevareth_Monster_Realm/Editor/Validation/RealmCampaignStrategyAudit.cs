@@ -33,6 +33,8 @@ namespace Aevareth.Editor
             public string World;
             public int Coins, Crystals, BattleXp, QuestXp, CatchUpXp, Camps, Jobs, Investigations, Chests, PracticeWins;
             public int CoinBalance, CrystalBalance, ShopCoinsSpent;
+            // Wild battles fought in earlier worlds to level benched companions after a lost required fight.
+            public int TrainingBattles, TrainingWins, TrainingXp;
             public string[] Party, RemainingItems;
             public BattleResult[] Battles;
         }
@@ -183,7 +185,12 @@ namespace Aevareth.Editor
                     if (!Visit(stop, activity, stop != next))
                     {
                         string outcome = _battles.Last().Outcome;
-                        if (outcome != "stalled" && (stop != next && !IsJobEncounter(stop) || Attempts(stop) < 3)) continue;
+                        if (outcome != "stalled" && (stop != next && !IsJobEncounter(stop) || Attempts(stop) < (stop == next ? RequiredFightAttempts : 3)))
+                        {
+                            // Battle EXP goes only to companions who fight, so a lost story fight sends the bench to train.
+                            if (stop == next && outcome == "defeat") TrainBench(stop);
+                            continue;
+                        }
                         report.Blocker = map.Id + "/" + stop.Id + ": " + outcome;
                         break;
                     }
@@ -502,7 +509,84 @@ namespace Aevareth.Editor
                 return battle.Victory || battle.Captured;
             }
 
-            private void Turn(BattleState battle, BattleResult result, bool capture)
+            private const int TrainingBattleLimit = 2000;
+            // A required story fight is retried after each bench-training detour, as a determined player would.
+            private const int RequiredFightAttempts = 5;
+            private int _trainingBattles;
+
+            /// <summary>
+            /// The grinding detour a player takes after losing a required fight: the strongest benched companions lead
+            /// replayable wild battles in the highest unlocked world they can handle until they reach the failed team's support level.
+            /// </summary>
+            private void TrainBench(MapNodeDefinition failed)
+            {
+                if (!failed.TryGetTrainerTeam(out var team, out string error)) throw new InvalidOperationException(error);
+                var home = _map;
+                int attempts = Attempts(failed);
+                var party = _session.GetEquippedMonsters(_starter, _monsters);
+                var lead = party.OrderByDescending(member => _session.Progress.GetMonsterLevel(member.Id)).First();
+                int support = team.Length > 1 ? team.Skip(1).Max(member => member.Level) + 2 : team[0].Level - 8;
+                int target = Math.Min(MonsterGrowth.MaxLevel, support + 6 * (attempts - 1));
+                // The lost fight usually leaves the bench fainted; each training fight rests at a camp first.
+                var trainees = party.Where(member => member != lead)
+                    .OrderByDescending(member => _session.Progress.GetMonsterLevel(member.Id)).Take(attempts).ToList();
+                int experience = TotalXp();
+                foreach (var trainee in trainees) Grind(trainee, target, home);
+                if (_map != home) EnterForTraining(home);
+                _result.TrainingXp += TotalXp() - experience;
+                Require(_session.TrySetActiveMonster(lead.Id, _starter, _monsters));
+            }
+
+            private void Grind(MonsterDefinition trainee, int target, MapDefinition home)
+            {
+                int homeIndex = Array.IndexOf(_maps, home);
+                while (_session.Progress.GetMonsterLevel(trainee.Id) < target && _trainingBattles < TrainingBattleLimit)
+                {
+                    int level = _session.Progress.GetMonsterLevel(trainee.Id);
+                    // Each world's one replayable habitat is its practice reserve. Train in the highest unlocked world
+                    // whose reserve is at most three levels above the trainee, else in the first world.
+                    var world = _maps.Take(homeIndex + 1).Where(_session.IsWorldUnlocked)
+                        .LastOrDefault(map => Reserve(map).Level <= level + 3) ?? _maps[0];
+                    EnterForTraining(world);
+                    var reserve = Reserve(world);
+                    var node = _session.IsUnlocked(world, reserve) ? reserve : world.Nodes.FirstOrDefault(candidate =>
+                        reserve.PrerequisiteNodeIds.Contains(candidate.Id) && !_session.Progress.HasCompleted(world.Id, candidate.Id));
+                    if (node == null || !_session.HasNodeEvent(world, node) || !CanVisit(node))
+                        throw new InvalidOperationException(world.Id + " has no practice habitat for training " + trainee.Id + ".");
+                    TrainingFight(trainee, world, node);
+                }
+            }
+
+            private static MapNodeDefinition Reserve(MapDefinition map) => map.Nodes.Single(node => node.PracticeReserve);
+
+            private void EnterForTraining(MapDefinition map)
+            {
+                Require(_session.TryEnterWorld(map));
+                _map = map;
+            }
+
+            private void TrainingFight(MonsterDefinition trainee, MapDefinition world, MapNodeDefinition node)
+            {
+                RestBefore(node);
+                Require(_session.TrySetActiveMonster(trainee.Id, _starter, _monsters));
+                PrepareParty(node);
+                // Evolve, learn and equip the trainee's new moves against this habitat, as a player would between fights.
+                var foe = node.WildPool?.FirstOrDefault(monster => monster != null) ?? world.EncounterPool?.FirstOrDefault(monster => monster != null);
+                if (foe != null) EquipForEncounter(trainee, new[] { new TrainerTeamMember { Monster = foe, Level = node.Level } });
+                Reach(node);
+                int seed = SkillLearning.Seed(_seed, "training/" + world.Id + "/" + node.Id + "/" + _trainingBattles);
+                if (_session.VisitNode(world, node.Id, seed) != NodeVisitResult.Battle)
+                    throw new InvalidOperationException(world.Id + "/" + node.Id + ": " + _session.LastError);
+                var battle = _session.CreateBattle(_starter, _monsters, seed);
+                var receipt = new BattleResult();
+                for (int commands = 0; commands < 180 && !battle.IsOver; commands++) Turn(battle, receipt, false, useItems: false);
+                if (!battle.IsOver) throw new InvalidOperationException(world.Id + "/" + node.Id + ": a training battle stalled.");
+                _trainingBattles++;
+                _result.TrainingBattles++;
+                if (battle.Victory || battle.Captured) _result.TrainingWins++;
+            }
+
+            private void Turn(BattleState battle, BattleResult result, bool capture, bool useItems = true)
             {
                 if (battle.NeedsPlayerReplacement)
                 {
@@ -526,7 +610,7 @@ namespace Aevareth.Editor
                         return;
                     }
                 }
-                if (battle.PlayerHp * 4 < battle.PlayerMaxHp)
+                if (useItems && battle.PlayerHp * 4 < battle.PlayerMaxHp)
                 {
                     var medicine = _commerce.Items.Where(item => item.Effect == ItemEffect.Heal)
                         .OrderBy(item => item.Percent).FirstOrDefault(item =>

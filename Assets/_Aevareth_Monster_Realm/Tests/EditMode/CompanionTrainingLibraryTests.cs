@@ -26,7 +26,7 @@ namespace Aevareth.Tests.EditMode
             _changes = 0;
             _directory = Path.Combine(Path.GetTempPath(), "aevareth-training-library-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory); _path = Path.Combine(_directory, "world.json");
-            File.WriteAllText(_path, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(20) + "}],\"monsterHealth\":[{\"monsterId\":\"leafkit\",\"hp\":7}]," +
                 "\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}]}");
             _session = new WorldSession(_path);

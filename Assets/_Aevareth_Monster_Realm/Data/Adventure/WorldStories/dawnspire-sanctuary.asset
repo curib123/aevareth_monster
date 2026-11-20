@@ -49,8 +49,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 660
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-2
@@ -82,8 +82,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-3
@@ -130,8 +130,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 960
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-route-a
@@ -155,8 +155,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-route-b
@@ -180,8 +180,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-4
@@ -216,8 +216,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1070
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-main-5
@@ -264,8 +264,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-main-5-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-light
       Count: 2
@@ -293,8 +293,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-wild-canopy
@@ -316,8 +316,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-wild-ruins
@@ -339,8 +339,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-sentinel
@@ -362,8 +362,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-guardian
@@ -385,8 +385,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-camp-sparring
@@ -408,8 +408,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-travelers-petition-evidence
@@ -434,8 +434,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-travelers-petition-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-travelers-petition-mechanism
@@ -485,8 +485,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-travelers-petition-resolution
@@ -529,8 +529,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-travelers-petition-resolution-custodians
       Correct: 1
     RewardCoins: 105
-    RewardExperience: 680
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -557,8 +557,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-mural-forgery-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-mural-forgery-mechanism
@@ -609,8 +609,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-mural-forgery-resolution
@@ -653,8 +653,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-mural-forgery-resolution-custodians
       Correct: 1
     RewardCoins: 105
-    RewardExperience: 680
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -681,8 +681,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-aqueduct-garden-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-aqueduct-garden-mechanism
@@ -733,8 +733,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-aqueduct-garden-resolution
@@ -777,8 +777,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-aqueduct-garden-resolution-custodians
       Correct: 1
     RewardCoins: 105
-    RewardExperience: 680
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -805,8 +805,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-shadow-archive-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-shadow-archive-mechanism
@@ -858,8 +858,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-shadow-archive-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-shadow-archive-resolution
@@ -902,8 +902,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-shadow-archive-resolution-custodians
       Correct: 1
     RewardCoins: 105
-    RewardExperience: 680
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -930,8 +930,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-hearing-keeper-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 400
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-hearing-keeper-mechanism
@@ -982,8 +982,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-hearing-keeper-resolution
@@ -1026,8 +1026,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-hearing-keeper-resolution-custodians
       Correct: 1
     RewardCoins: 105
-    RewardExperience: 680
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1077,8 +1077,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 790
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-legendary-invitation
@@ -1133,8 +1133,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 900
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-legendary-resolution
@@ -1162,8 +1162,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 1060
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1188,8 +1188,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-elite-camp
@@ -1212,8 +1212,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-legendary-camp
@@ -1236,8 +1236,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-07-camp
@@ -1260,8 +1260,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-07-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-17-camp
@@ -1284,8 +1284,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-17-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: dawnspire-sanctuary-act-founders-gate-witness
@@ -1309,8 +1309,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-record
@@ -1334,8 +1334,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-approach
@@ -1365,8 +1365,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-mechanism
@@ -1412,8 +1412,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-dispute
@@ -1462,8 +1462,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-action
@@ -1495,8 +1495,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 640
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-balance
@@ -1542,8 +1542,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 690
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-1
@@ -1567,8 +1567,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-2
@@ -1613,8 +1613,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-3
@@ -1644,8 +1644,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 410
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-4
@@ -1691,8 +1691,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-5
@@ -1722,8 +1722,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-extension-6
@@ -1769,8 +1769,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-conclusion
@@ -1800,8 +1800,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-conclusion-paired
       Correct: 1
     RewardCoins: 142
-    RewardExperience: 800
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-trial-a-camp
@@ -1824,8 +1824,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-founders-gate-trial-b-camp
@@ -1848,8 +1848,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-founders-gate-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-witness
@@ -1873,8 +1873,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-record
@@ -1897,8 +1897,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-approach
@@ -1928,8 +1928,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-mechanism
@@ -1975,8 +1975,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-dispute
@@ -2025,8 +2025,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-action
@@ -2059,8 +2059,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 640
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-balance
@@ -2106,8 +2106,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 690
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-1
@@ -2131,8 +2131,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-2
@@ -2178,8 +2178,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-2-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-3
@@ -2209,8 +2209,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 410
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-4
@@ -2256,8 +2256,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-5
@@ -2287,8 +2287,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-extension-6
@@ -2334,8 +2334,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-extension-6-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-conclusion
@@ -2365,8 +2365,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-conclusion-paired
       Correct: 1
     RewardCoins: 142
-    RewardExperience: 800
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-trial-a-camp
@@ -2389,8 +2389,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-public-water-trial-b-camp
@@ -2413,8 +2413,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-public-water-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-witness
@@ -2438,8 +2438,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-record
@@ -2463,8 +2463,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 440
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-approach
@@ -2494,8 +2494,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-mechanism
@@ -2541,8 +2541,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-dispute
@@ -2590,8 +2590,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-action
@@ -2623,8 +2623,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 640
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-balance
@@ -2670,8 +2670,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 690
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-1
@@ -2695,8 +2695,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 350
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-2
@@ -2742,8 +2742,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-3
@@ -2773,8 +2773,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 410
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-4
@@ -2820,8 +2820,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-5
@@ -2851,8 +2851,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 420
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-extension-6
@@ -2898,8 +2898,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-conclusion
@@ -2929,8 +2929,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-conclusion-paired
       Correct: 1
     RewardCoins: 142
-    RewardExperience: 800
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-trial-a-camp
@@ -2953,8 +2953,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-act-open-council-trial-b-camp
@@ -2977,8 +2977,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-act-open-council-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-star-1
@@ -3002,8 +3002,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-1-continue
       Correct: 1
     RewardCoins: 90
-    RewardExperience: 25538
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-star-2
@@ -3028,8 +3028,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-2-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 34476
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: elder-nectar
       Count: 1
@@ -3056,8 +3056,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-3-victory
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-star-4
@@ -3082,8 +3082,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-4-continue
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 29368
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -3110,8 +3110,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-5-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 38306
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-star-6
@@ -3134,8 +3134,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-star-7
@@ -3160,8 +3160,8 @@ MonoBehaviour:
       - adventure-choice-dawnspire-sanctuary-star-7-continue
       Correct: 1
     RewardCoins: 140
-    RewardExperience: 500
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-light
       Count: 4
@@ -3189,8 +3189,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-local-garden-rill
@@ -3212,8 +3212,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 43
-    RewardExperience: 190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1
@@ -3240,8 +3240,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-local-gate-latch
@@ -3263,8 +3263,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 43
-    RewardExperience: 190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-local-sundial-offer
@@ -3286,8 +3286,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-local-sundial
@@ -3310,8 +3310,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 43
-    RewardExperience: 190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: dawnspire-sanctuary-inquiry-reflector
@@ -3341,8 +3341,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   Quests:

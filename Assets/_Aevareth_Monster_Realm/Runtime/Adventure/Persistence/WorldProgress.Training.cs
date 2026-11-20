@@ -52,11 +52,13 @@ namespace Aevareth.Adventure
             return MonsterStats.For(monster, GetMonsterLevel(monster.Id), GetAllocation(monster.Id));
         }
 
-        public int GetFreeStatPoints(MonsterDefinition monster)
+        public int GetFreeStatPoints(MonsterDefinition monster) =>
+            monster == null ? 0 : GetFreeStatPoints(monster, GetMonsterLevel(monster.Id));
+
+        internal int GetFreeStatPoints(MonsterDefinition monster, int level)
         {
-            if (monster == null) return 0;
             int stages = Math.Max(1, monster.EvolutionFront?.Length ?? 1);
-            return Math.Max(0, MonsterGrowth.PointBudget(GetMonsterLevel(monster.Id), stages) - GetAllocation(monster.Id).Total);
+            return Math.Max(0, MonsterGrowth.PointBudget(level, stages) - GetAllocation(monster.Id).Total);
         }
 
         /// <summary>Previously unlocked skills stay in the library after any loadout change.</summary>

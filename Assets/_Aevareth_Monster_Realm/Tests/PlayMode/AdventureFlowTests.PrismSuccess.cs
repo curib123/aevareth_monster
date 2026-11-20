@@ -79,7 +79,7 @@ namespace Aevareth.Tests.PlayMode
         private IEnumerator LoadLegendaryCaptureFixture(int hp, int seed)
         {
             // Controlled combat fixture for the saved Battle screen. Exploration reachability is tested separately.
-            File.WriteAllText(WorldPath,"{\"version\":15,\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"secret-kodorei-canopy\"}]," +
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"verdant-reach\",\"currentNodes\":[{\"mapId\":\"verdant-reach\",\"nodeId\":\"secret-kodorei-canopy\"}]," +
                 "\"completedNodes\":[\"verdant-reach/arrival\",\"verdant-reach/wild-ruins\"],\"storyFlags\":[\"verdant-reach-welcomed\",\"lanterns-heart-failing\"]," +
                 "\"activeMonsterId\":\"flampio\",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(30) + "}]," +
                 "\"inventory\":[{\"itemId\":\"prism-land\",\"count\":3},{\"itemId\":\"prism-fire\",\"count\":1}]}");

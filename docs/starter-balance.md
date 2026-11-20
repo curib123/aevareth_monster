@@ -10,7 +10,7 @@ initialization. The first journey, Atlas entry and Home refresh call it. It
 only ever raises the starter's saved experience to that level's threshold:
 - Higher progress, other companions and pending encounters are untouched.
 - A healthy starter stays at full HP; an injured one keeps its HP.
-- Repeating it does not rewrite the save, and the save format is unchanged.
+- Repeating it does not rewrite the save.
 
 Existing journeys whose starter is below level 3 are raised the next time
 they reach Home or the Atlas.
@@ -21,11 +21,11 @@ The three starters enter Verdant at level 3. A neutral Basic Strike gives each s
 
 The saved map's `CommonWildBaseHpCap` and `CommonWildOffencePercent` set the pace for ordinary Balanced, tier-zero Common wilds. The HP cap grows along the attack curve. An encounter snapshot freezes the opponent's actual stats when the battle starts. Captured companions use their normal species stats, and the saved map's named challenge budgets apply to the members of that particular trainer or Guardian team.
 
-The keeper, spring, Neri and fragment grant **80, 100, 400 and 560 applied XP** respectively. A solo level-3 starter on this route reaches level 5 for the meadow and level 11 at Oakwarden. The Guardian remains level 12. A companion that received only part of the earned experience can catch up at a free rest once the fragment is found. This also serves older saves whose owner already collected the earlier milestone rewards.
+A solo starter enters Emerald Falls at level 3. Its first win prepares it for level-12 Oakwarden with the first-clear battle EXP budget. Shops, optional battles and growth items provide additional ways to prepare. Story activities and camps leave EXP unchanged.
 
 In seeded EditMode battles across ordinary Verdant habitats, Leafkit finished **880 of 896** neutral encounters in two actions. Aquafin and Flampio each finished **434 of 448** in two neutral Basic Strikes. The resisted openers took two actions for Aquafin and two to three for Flampio. The test covers the saved species pools and levels, critical hits, enemy turns, status and recovery.
 
-On 18 November 2026 the seeded first-clear simulation tested all three starters over 32 seeds with and without stat training. It carries HP forward from the meadow, uses the existing tactical move policy and declines purchases, items, repeat battles and optional quests. All **192 first-clear attempts** defeated the level-12 Oakwarden.
+Before the battle-only EXP update, the 18 November 2026 seeded first-clear simulation tested all three starters over 32 seeds with and without stat training. It carries HP forward from the meadow, uses the existing tactical move policy and declines purchases, items, repeat battles and optional quests. All **192 first-clear attempts** defeated the level-12 Oakwarden.
 
 | Starter | Median turns with unspent points | Median turns with balanced training |
 | --- | ---: | ---: |
@@ -55,6 +55,18 @@ strategy can equip earned Guardians when it has an open party slot.
 | Optional quests | Completes local jobs and available regional investigations, including the two Medicine Landing encounters. |
 | Practice | Clears the prerequisite for each practice reserve and attempts three encounters at the signed reserve. |
 
+Battle EXP goes only to companions that fight, so captured companions do not level on the bench. When any strategy
+loses a required duel or Guardian, the journey trains its strongest benched companions before retrying, up to five
+attempts. They lead the replayable practice reserve in the highest unlocked world they can handle, after winning that
+world's `wild-ruins` if needed. Each retry adds a trainee and raises the target by six levels, starting two levels
+above the failed team's strongest support monster. Training uses no items. Receipts record training battles, wins and
+EXP separately from the per-world battle list.
+
+On 20 November 2026 the four seeded runs (Main story Leafkit 7, Balanced Aquafin 43, Optional quests Flampio 109 and
+Practice Leafkit 43) all finished the campaign. They needed 133, 226, 75 and 429 training battles. These were
+concentrated in Emberfall, Stormforge, Dawnspire, Venomfen and Astral, whose chapter duels field two to four
+opponents. This is a grinding requirement for a solo lead, not an optional bonus.
+
 Run the focused `RealmBalanceSimulationTests` in a closed batch Editor with a
 fresh `AEVARETH_TEST_SESSION`. Its JSON receipts are recorded in the native
 test XML. The larger matched starter and seed
@@ -63,7 +75,7 @@ It writes `realm-campaign-strategies.json` to `AEVARETH_REALM_OUTPUT` or
 `Logs/RealmBalance`.
 
 Each receipt records party and opponent levels, attempts, outcomes, turns,
-move uses, consumed Prisms and healing, XP from battles, quests and catch-up,
+move uses, consumed Prisms and healing, battle XP (quest and catch-up XP stay recorded and must be zero),
 coins, crystals and the remaining inventory. The seeded trials exercise
 combat and campaign transactions. The course physics, touch interactions and
 camera evidence are documented separately in

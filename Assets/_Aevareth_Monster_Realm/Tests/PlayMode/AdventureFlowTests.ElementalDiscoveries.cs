@@ -30,7 +30,7 @@ namespace Aevareth.Tests.PlayMode
                 "{\"mapId\":\"" + id + "\",\"nodeId\":\"arrival\",\"facing\":0}"));
             string completed = string.Join(",", RealmAdventureContent.WorldIds.SelectMany(id =>
                 new[] { "\"" + id + "/arrival\"", "\"" + id + "/wild-ruins\"" }));
-            File.WriteAllText(WorldPath, "{\"version\":15,\"activeMonsterId\":\"flampio\",\"equippedMonsterIds\":[\"flampio\"]," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"flampio\",\"equippedMonsterIds\":[\"flampio\"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(30) + "}]," +
                 "\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"currentMapId\":\"verdant-reach\",\"currentNodes\":[" + positions +
                 "],\"completedNodes\":[" + completed + "]}");
@@ -100,7 +100,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator LegendaryDefeatReturnsToTheCourseAndAtlasDepartureReopensItsRefuge()
         {
-            File.WriteAllText(WorldPath, "{\"version\":15,\"activeMonsterId\":\"flampio\"," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"flampio\"," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(30) + "}]}");
             yield return LoadScene(MapPath);
             var map = CurrentMapScreen().CurrentMap;

@@ -10,6 +10,9 @@ namespace Aevareth.Adventure
     /// <summary>Owns progress and the pending encounter across the reusable adventure scenes.</summary>
     public sealed partial class WorldSession
     {
+        private const int ExperienceCurveSaveVersion = 16;
+        public const int CurrentSaveVersion = ExperienceCurveSaveVersion;
+
         [Serializable]
         private sealed class ProgressData
         {
@@ -137,13 +140,15 @@ namespace Aevareth.Adventure
             try
             {
                 ProgressData data = JsonUtility.FromJson<ProgressData>(File.ReadAllText(_savePath, Encoding.UTF8));
-                if (data == null || data.version < 1 || data.version > 15 ||
+                bool legacyExperience = data != null && data.version < ExperienceCurveSaveVersion;
+                int maximumExperience = legacyExperience ? MonsterGrowth.LegacyMaxExperience : MonsterGrowth.MaxExperience;
+                if (data == null || data.version < 1 || data.version > CurrentSaveVersion ||
                     !ValidValues(data.completedNodes, true) || !ValidValues(data.storyFlags, false) ||
                     !ValidValues(data.capturedMonsterIds, false) ||
                     (data.version >= 2 && (data.coins < 0 || !ValidPositions(data.currentNodes))) ||
                     (data.version >= 3 && !string.IsNullOrEmpty(data.activeMonsterId) &&
                      !ValidMonsterId(data.activeMonsterId)) ||
-                    (data.version >= 4 && !ValidExperience(data.monsterExperience)) ||
+                    (data.version >= 4 && !ValidExperience(data.monsterExperience, maximumExperience)) ||
                     (data.version >= 5 && !ValidSeenMonsters(data.seenMonsterIds)) ||
                     (data.version >= 6 && (!ValidFacings(data.currentNodes) || !ValidDepleted(data.depletedWildNodes))) ||
                     (data.version >= 7 && (!ValidHealth(data.monsterHealth) || !ValidFarm(data.farmSlots))) ||
@@ -154,7 +159,7 @@ namespace Aevareth.Adventure
                     (data.version >= 11 && !ValidRecovery(data.monsterRecovery)) ||
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
-                    (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience))))
+                    (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience, maximumExperience))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -169,7 +174,8 @@ namespace Aevareth.Adventure
                 var experience = new List<KeyValuePair<string, int>>();
                 if (data.version >= 4 && data.monsterExperience != null)
                     foreach (ExperienceData record in data.monsterExperience)
-                        experience.Add(new KeyValuePair<string, int>(record.monsterId, record.experience));
+                        experience.Add(new KeyValuePair<string, int>(record.monsterId,
+                            legacyExperience ? MonsterGrowth.MigrateLegacyExperience(record.experience) : record.experience));
                 Progress = new WorldProgress(data.currentMapId,
                     data.completedNodes ?? Array.Empty<string>(), data.storyFlags ?? Array.Empty<string>(),
                     data.capturedMonsterIds ?? Array.Empty<string>(), data.version >= 2 ? data.coins : 0, positions,
@@ -191,7 +197,7 @@ namespace Aevareth.Adventure
                     data.version >= 14 ? data.equippedMonsterIds : null,
                     data.version >= 15 ? data.crystals : 0,
                     data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
-                    data.version >= 15 ? data.pendingProgression : null);
+                    ReadPendingProgression(data, legacyExperience));
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
             }
@@ -926,18 +932,15 @@ namespace Aevareth.Adventure
                     ClaimWorldCompletion(updated,Encounter.Map);
                 }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
-                if (!legendaryRewardEarned && !string.IsNullOrEmpty(Encounter.CompanionId))
+                if (!legendaryRewardEarned && battle != null && battle.Victory)
                 {
-                    int leadLevel = battle != null ? battle.GetPartyMember(0).Level : Progress.GetMonsterLevel(Encounter.CompanionId);
-                    int reward = MonsterGrowth.RewardExperience(Encounter.Level, Encounter.IsTrainer,
-                        Encounter.Node.Trigger == NodeTrigger.Boss, leadLevel);
-                    if (battle == null) updated.AddMonsterExperience(Encounter.CompanionDefinition, reward);
-                    else
-                    {
-                        int[] shares = BattleExperienceDistribution.Calculate(reward, battle, Progress);
-                        for (int i = 0; i < shares.Length; i++)
-                            if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Definition, shares[i]);
-                    }
+                    int reward = BattleExperienceDistribution.EncounterReward(battle, Encounter.Node.Trigger);
+                    if (reward > 0 && firstVictory && completedBeat != null)
+                        reward = CampaignBattleExperience.ForFirstVictory(Encounter.Map, Encounter.Node,
+                            Progress.GetMonsterExperience(battle.GetPartyMember(0).Id), reward);
+                    int[] shares = BattleExperienceDistribution.Calculate(reward, battle, Progress);
+                    for (int i = 0; i < shares.Length; i++)
+                        if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Definition, shares[i]);
                 }
             }
             if (victory && battle != null && battle.Victory && IsGuardianReward(Encounter.Node, Encounter.Enemy))
@@ -996,8 +999,6 @@ namespace Aevareth.Adventure
                         progression.Add(MonsterProgressionRecord.Create(member.Definition, Progress, updated));
                 }
             }
-            else if (victory && !legendaryRewardEarned && Encounter.CompanionDefinition != null)
-                progression.Add(MonsterProgressionRecord.Create(Encounter.CompanionDefinition, Progress, updated));
             if(!ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
             if (victory && !captured && !legendaryRewardEarned)
                 AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
@@ -1133,7 +1134,7 @@ namespace Aevareth.Adventure
                     Directory.CreateDirectory(directory);
                 var data = new ProgressData
                 {
-                    version = 15,
+                    version = CurrentSaveVersion,
                     currentMapId = progress.CurrentMapId,
                     completedNodes = ToArray(progress.CompletedNodes),
                     storyFlags = ToArray(progress.StoryFlags),
@@ -1261,13 +1262,13 @@ namespace Aevareth.Adventure
             return true;
         }
 
-        private static bool ValidExperience(ExperienceData[] records)
+        private static bool ValidExperience(ExperienceData[] records, int maximumExperience)
         {
             if (records == null) return true;
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (ExperienceData record in records)
                 if (record == null || !ValidMonsterId(record.monsterId) ||
-                    record.experience < 0 || record.experience > MonsterGrowth.MaxExperience ||
+                    record.experience < 0 || record.experience > maximumExperience ||
                     !ids.Add(record.monsterId))
                     return false;
             return true;

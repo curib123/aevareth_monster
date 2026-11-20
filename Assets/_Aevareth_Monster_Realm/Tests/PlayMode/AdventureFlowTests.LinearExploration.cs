@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(1200000)]
         public IEnumerator VerdantStoryWithATrainedCompanionReachesItsGuardianAndUnlocksTideglass()
         {
-            System.IO.File.WriteAllText(WorldPath, "{\"version\":13,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return OpenMap();
             var catalog = RealmAdventureCatalog.Load();
             var chapter = catalog.Chapters.Single(c => c.MapId == "verdant-reach");
@@ -272,7 +272,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator GuardianUnlockRevealReturnsToTheVerdantCourse()
         {
             const int veteranLevel = 40;
-            System.IO.File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(veteranLevel) + "}]}");
             yield return OpenMap(legacyRoute: true);
             var map = CurrentMapScreen().CurrentMap;
             var guardian = map.Nodes.Single(node => node.Id == "guardian");
@@ -307,7 +307,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, Timeout(240000)]
         public IEnumerator LegacyCompletedGuardianRematchUsesAuthoredCourseAndClaimsOnce()
         {
-            System.IO.File.WriteAllText(WorldPath, "{\"version\":12,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();

@@ -85,7 +85,7 @@ namespace Aevareth.UI
             }
             if(_rest!=null||_home!=null)return;
             var root=CommerceUi.Rect("Camp Rest and Prism Resupply",transform);_rest=root.gameObject.AddComponent<RealmPanel>();_rest.Author(theme);var body=_rest.Body;
-            CommerceUi.Text("Rest Guidance",body,"Rest restores every bonded companion's HP and learned move uses for free. Rest also trains earlier companions for your unlocked realms. Choose one Prism for the shared emergency supply. No coins or waiting.",theme,.02f,.79f,.98f,.98f,30);
+            CommerceUi.Text("Rest Guidance",body,"Rest restores every bonded companion's HP and learned move uses for free. Choose one Prism for the shared emergency supply.",theme,.02f,.79f,.98f,.98f,30);
             _restAll=CommerceUi.Button("Rest All Companions",body,"Rest all companions",theme,.035f,.68f,.965f,.79f,null,true,33);
             _restScroll=CommerceUi.Scroll("Free Prism Resupply",body,.02f,.16f,.98f,.66f,out var items);
             var buttons=new System.Collections.Generic.List<Button>();var definitions=new System.Collections.Generic.List<ItemDefinition>();
@@ -106,7 +106,7 @@ namespace Aevareth.UI
         private void RestAll()
         {
             if(_lastCommandFrame==Time.frameCount)return;_lastCommandFrame=Time.frameCount;
-            bool saved=Session.TryRecoverCompanions(Starter,_monsters);_restStatus.text=saved?"HP and all learned skill uses restored. Any earned training is saved. Your companions are ready.":Session.LastError;if(saved){AevarethUiRuntime.PlayCue("sfx_rest_camp");Changed();}
+            bool saved=Session.TryRecoverCompanions(Starter,_monsters);_restStatus.text=saved?"HP and all learned skill uses restored. Your companions are ready.":Session.LastError;if(saved){AevarethUiRuntime.PlayCue("sfx_rest_camp");Changed();}
         }
         private void Resupply(ItemDefinition item)
         {

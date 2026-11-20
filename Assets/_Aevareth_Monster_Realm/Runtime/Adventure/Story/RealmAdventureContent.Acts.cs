@@ -492,21 +492,21 @@ namespace Aevareth.Adventure
             string map=WorldIds[s.World],id=map+"-act-"+s.Key;var steps=new List<AdventureActivity>();
             string witness=id+"-witness",record=id+"-record",approach=id+"-approach",mechanism=id+"-mechanism",dispute=id+"-dispute",action=id+"-action",balance=id+"-balance",conclusion=id+"-conclusion";
             steps.Add(Activity(witness,map,"adv-"+witness,s.Title+": Hear the Witness",Keepers[s.World],s.Witness,id,AdventureKind.Discovery,
-                new[]{Answer("listen","Hear the witness and preserve the account",s.Witness+" The testimony is recorded with its source; compare it with the independent record before deciding the case.")},new[]{AdventureFlags.Done(prior)},experience:120+s.World*45));
+                new[]{Answer("listen","Hear the witness and preserve the account",s.Witness+" The testimony is recorded with its source; compare it with the independent record before deciding the case.")},new[]{AdventureFlags.Done(prior)}));
             steps.Add(Activity(record,map,"adv-"+record,s.Title+": Inspect the Independent Record",Keepers[s.World],s.Record,id,AdventureKind.Discovery,
-                new[]{Answer("inspect","Inspect and record the original evidence",s.Record+" Its symbols and conditions remain available in your journal for the mechanisms ahead.")},new[]{AdventureFlags.Done(witness)},experience:140+s.World*50));
+                new[]{Answer("inspect","Inspect and record the original evidence",s.Record+" Its symbols and conditions remain available in your journal for the mechanisms ahead.")},new[]{AdventureFlags.Done(witness)}));
             steps.Add(Activity(approach,map,"adv-"+approach,s.Title+": Choose Your Investigation",Keepers[s.World],s.Witness+"\n\nTwo approaches can establish what happened. Choose whom to work beside first; their evidence determines the assistance you can later use.",id,AdventureKind.Choice,
-                new[]{Answer("route-a",s.RouteA,s.ResultA),Answer("route-b",s.RouteB,s.ResultB)},new[]{AdventureFlags.Done(record)},experience:160+s.World*55));
+                new[]{Answer("route-a",s.RouteA,s.ResultA),Answer("route-b",s.RouteB,s.ResultB)},new[]{AdventureFlags.Done(record)}));
             steps.Add(Puzzle(mechanism,map,"adv-"+mechanism,s.Title+": Restore the Working Mechanism",s.Mechanism,s.Answer,s.Hint,
-                "The independent record remains available. Its rule must fit the witness's actual conditions; forcing the mechanism cannot supply missing evidence.",s.Answer+". The mechanism now follows the recorded condition; a keeper's practical trial can test that it remains safe under pressure.",id,new[]{AdventureFlags.Done(approach)},180+s.World*60));
+                "The independent record remains available. Its rule must fit the witness's actual conditions; forcing the mechanism cannot supply missing evidence.",s.Answer+". The mechanism now follows the recorded condition; a keeper's practical trial can test that it remains safe under pressure.",id,new[]{AdventureFlags.Done(approach)}));
             steps.Add(Puzzle(dispute,map,"adv-"+dispute,s.Title+": Test the Contradiction",s.Dispute,s.Finding,s.FindingHint,
-                "Compare the original witness with the independent record, not merely the most confident accusation. Both are preserved in the act's earlier journal entries.",s.Finding+". The hearing must now respond to what the evidence establishes instead of repeating the original accusation.",id,new[]{AdventureFlags.Done(mechanism),AdventureFlags.Done(id+"-trial-a")},200+s.World*65));
+                "Compare the original witness with the independent record, not merely the most confident accusation. Both are preserved in the act's earlier journal entries.",s.Finding+". The hearing must now respond to what the evidence establishes instead of repeating the original accusation.",id,new[]{AdventureFlags.Done(mechanism),AdventureFlags.Done(id+"-trial-a")}));
             var a=Answer("route-a","Apply the assistance from: "+s.RouteA,s.ResultA+" You put that evidence to work while preserving the other community's right to be heard.");a.RequiredFlags=new[]{AdventureFlags.Choice(approach,"route-a")};
             var b=Answer("route-b","Apply the assistance from: "+s.RouteB,s.ResultB+" You put that evidence to work while preserving the other community's right to be heard.");b.RequiredFlags=new[]{AdventureFlags.Choice(approach,"route-b")};
             steps.Add(Activity(action,map,"adv-"+action,s.Title+": Act on the Finding",Keepers[s.World],
-                s.Dispute+"\n\nThe finding is recorded: "+s.Finding+". Use the assistance established on your chosen investigation route; an unrelated title or a stronger companion cannot replace that evidence.",id,AdventureKind.Quest,new[]{a,b},new[]{AdventureFlags.Done(dispute)},experience:220+s.World*70));
+                s.Dispute+"\n\nThe finding is recorded: "+s.Finding+". Use the assistance established on your chosen investigation route; an unrelated title or a stronger companion cannot replace that evidence.",id,AdventureKind.Quest,new[]{a,b},new[]{AdventureFlags.Done(dispute)}));
             steps.Add(Puzzle(balance,map,"adv-"+balance,s.Title+": Protect the Next Traveler",s.Balance,s.Balanced,s.BalanceHint,
-                "Return to the independent record's full conditions. A repaired opening is incomplete if its protection disappears for the next person who uses it.",s.Balanced+". The practical protection remains in place after the first success; a second keeper can now test your response to a changed tactical pattern.",id,new[]{AdventureFlags.Done(action)},240+s.World*75));
+                "Return to the independent record's full conditions. A repaired opening is incomplete if its protection disappears for the next person who uses it.",s.Balanced+". The practical protection remains in place after the first success; a second keeper can now test your response to a changed tactical pattern.",id,new[]{AdventureFlags.Done(action)}));
             string previous=balance;
             for(int extra=0;extra<s.World;extra++)
             {
@@ -516,38 +516,38 @@ namespace Aevareth.Adventure
                 {
                     case 0:
                         activity=Activity(extension,map,"adv-"+extension,s.Title+": The Overlooked Margin",Keepers[s.World],s.Extension+" This independent margin changes how the act's first conclusion must be preserved; inspect it before the final hearing.",id,AdventureKind.Discovery,
-                            new[]{Answer("inspect","Compare the overlooked margin",s.Extension+" Its practical requirement is recorded: "+s.ExtensionAnswer+".")},required,experience:140+s.World*35);break;
+                            new[]{Answer("inspect","Compare the overlooked margin",s.Extension+" Its practical requirement is recorded: "+s.ExtensionAnswer+".")},required);break;
                     case 1:
                         activity=Puzzle(extension,map,"adv-"+extension,s.Title+": Read the Margin's Requirement",s.Extension+" Which requirement follows from the margin you inspected at the previous location?",s.ExtensionAnswer,
-                            "The margin concerns a condition missing from the public account. Compare its exact subject with the act's first witness.",s.Hint,s.ExtensionAnswer+". The overlooked evidence now has a working place in the plan, rather than a decorative mention.",id,required,180+s.World*40);break;
+                            "The margin concerns a condition missing from the public account. Compare its exact subject with the act's first witness.",s.Hint,s.ExtensionAnswer+". The overlooked evidence now has a working place in the plan, rather than a decorative mention.",id,required);break;
                     case 2:
                         activity=Activity(extension,map,"adv-"+extension,s.Title+": Who Can Verify the Correction?",Keepers[s.World],
                             SupplementFor(s.World,act,3).Observation+" Choose whether the affected witnesses or paired independent keepers should present this new inspection; preserve its specific result for the next mechanism.",id,AdventureKind.Choice,
-                            new[]{Answer("witnesses","Let the affected witnesses present their evidence",s.Finding+". The original witnesses present the correction with the margin preserved beside their account."),Answer("independent","Ask paired independent keepers to present the comparison",s.ExtensionAnswer+". Independent keepers compare the old claim, witness and repaired condition without erasing their differences.")},required,experience:170+s.World*40);break;
+                            new[]{Answer("witnesses","Let the affected witnesses present their evidence",s.Finding+". The original witnesses present the correction with the margin preserved beside their account."),Answer("independent","Ask paired independent keepers to present the comparison",s.ExtensionAnswer+". Independent keepers compare the old claim, witness and repaired condition without erasing their differences.")},required);break;
                     case 3:
-                        activity=SupplementPuzzle(SupplementFor(s.World,act,3),extension,map,id,required,200+s.World*45);break;
+                        activity=SupplementPuzzle(SupplementFor(s.World,act,3),extension,map,id,required);break;
                     case 4:
                         activity=Activity(extension,map,"adv-"+extension,s.Title+": Care During the Repair",Keepers[s.World],
                             SupplementFor(s.World,act,5).Observation+" People still need care while this newly observed condition is corrected. Choose a temporary supervised arrangement or a clearly marked alternate refuge, preserving the inspection result for the next test.",id,AdventureKind.Choice,
-                            new[]{Answer("supervised","Keep the repaired route under shared supervision",s.Balanced+". Shared witnesses keep this condition available while the hearing is completed."),Answer("alternate","Open a clearly marked alternate refuge during the hearing",s.ExtensionAnswer+". The alternate refuge keeps the affected people safe while independent keepers verify the final record.")},required,experience:180+s.World*40);break;
+                            new[]{Answer("supervised","Keep the repaired route under shared supervision",s.Balanced+". Shared witnesses keep this condition available while the hearing is completed."),Answer("alternate","Open a clearly marked alternate refuge during the hearing",s.ExtensionAnswer+". The alternate refuge keeps the affected people safe while independent keepers verify the final record.")},required);break;
                     case 5:
-                        activity=SupplementPuzzle(SupplementFor(s.World,act,5),extension,map,id,required,220+s.World*45);break;
+                        activity=SupplementPuzzle(SupplementFor(s.World,act,5),extension,map,id,required);break;
                     case 6:
                         activity=Activity(extension,map,"adv-"+extension,s.Title+": Preserve an Honest Disagreement",Keepers[s.World],
                             SupplementFor(s.World,act,7).Observation+" The corrected hearing must preserve this additional evidence without hiding the earlier disagreement. Choose a paired account or an annotated original and keep the new inspection result available for independent review.",id,AdventureKind.Choice,
-                            new[]{Answer("paired","Keep the objection beside its independent answer",s.Finding+". Both positions remain visible, with the evidence that distinguishes them."),Answer("annotated","Annotate the original claim with its sources and correction",s.ExtensionAnswer+". The original survives with a traceable explanation of what its evidence did and did not establish.")},required,experience:190+s.World*40);break;
+                            new[]{Answer("paired","Keep the objection beside its independent answer",s.Finding+". Both positions remain visible, with the evidence that distinguishes them."),Answer("annotated","Annotate the original claim with its sources and correction",s.ExtensionAnswer+". The original survives with a traceable explanation of what its evidence did and did not establish.")},required);break;
                     case 7:
-                        activity=SupplementPuzzle(SupplementFor(s.World,act,7),extension,map,id,required,240+s.World*45);break;
+                        activity=SupplementPuzzle(SupplementFor(s.World,act,7),extension,map,id,required);break;
                     default:
                         activity=Activity(extension,map,"adv-"+extension,s.Title+": Return to the Affected Neighbor",Keepers[s.World],
                             s.Extension+" Before the final assembly, return the tested finding to the people it affects. Decide whether their reply belongs in a public addendum or an independently held copy; neither may be mistaken for automatic agreement.",id,AdventureKind.Quest,
-                            new[]{Answer("addendum","Preserve the neighbor's reply as a public addendum",s.Finding+". The public addendum records what changed and what the neighbor still questions."),Answer("copy","Let the neighbor retain an independently held reply",s.ExtensionAnswer+". The neighbor keeps a reply that can be compared with the assembly's copy rather than overwritten by it.")},required,experience:220+s.World*40);break;
+                            new[]{Answer("addendum","Preserve the neighbor's reply as a public addendum",s.Finding+". The public addendum records what changed and what the neighbor still questions."),Answer("copy","Let the neighbor retain an independently held reply",s.ExtensionAnswer+". The neighbor keeps a reply that can be compared with the assembly's copy rather than overwritten by it.")},required);break;
                 }
                 steps.Add(activity);previous=extension;
             }
             string[] finalRequired=s.World==0?new[]{AdventureFlags.Done(previous),AdventureFlags.Done(id+"-trial-b")}:new[]{AdventureFlags.Done(previous)};
             steps.Add(Activity(conclusion,map,"adv-"+conclusion,s.Title+": The Lasting Resolution",Keepers[s.World],s.Conclusion+" The mechanism, witness, contradiction and ongoing protection are all recorded; choose who will carry that work after your party leaves.",id,AdventureKind.Choice,
-                new[]{Answer("public","Preserve the work as a shared public promise",s.Finding+". "+s.Balanced+". The community preserves the complete evidence and its chosen public resolution."),Answer("paired","Entrust paired keepers with independent copies",s.ExtensionAnswer+". Two independently held records preserve both the repair and the right to question how it is maintained.")},finalRequired,experience:320+s.World*80,coins:70+s.World*12));
+                new[]{Answer("public","Preserve the work as a shared public promise",s.Finding+". "+s.Balanced+". The community preserves the complete evidence and its chosen public resolution."),Answer("paired","Entrust paired keepers with independent copies",s.ExtensionAnswer+". Two independently held records preserve both the repair and the right to question how it is maintained.")},finalRequired,coins:70+s.World*12));
             activities.AddRange(steps);
             foreach(string trial in new[]{"a","b"})
             {
@@ -607,11 +607,11 @@ namespace Aevareth.Adventure
             new[]{"Count the paw-mark invitation as permanent consent","Offer two doors that both impose the same heroic role"},
             new[]{"Replace the plain seat with the perfect single throne","Count the unheard travelers' silence as agreement"}
         };
-        private static AdventureActivity SupplementPuzzle(Supplement s,string id,string map,string quest,string[] required,int experience)
+        private static AdventureActivity SupplementPuzzle(Supplement s,string id,string map,string quest,string[] required)
         {
             var puzzle=Puzzle(id,map,"adv-"+id,"Independent Inspection: "+quest.Substring(quest.IndexOf("-act-",StringComparison.Ordinal)+5).Replace('-',' '),
                 s.Question,s.Answer,s.Hint,"The specific inspection was recorded at the previous location. Compare its symbols, measurements and conditions before choosing another arrangement.",
-                s.Answer+". The new inspection now has a tested consequence in the repair, and its result remains available for independent checking.",quest,required,experience);
+                s.Answer+". The new inspection now has a tested consequence in the repair, and its result remains available for independent checking.",quest,required);
             puzzle.Choices.Single(c=>c.Id=="reverse").Caption=s.WrongA;
             puzzle.Choices.Single(c=>c.Id=="force").Caption=s.WrongB;
             return puzzle;

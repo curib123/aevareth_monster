@@ -147,7 +147,7 @@ namespace Aevareth.Tests.EditMode
         }
         private WorldProgress Progress(int experience)
         {
-            File.WriteAllText(_path, "{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"" + _monster.Id + "\",\"experience\":" + experience + "}]}");
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"" + _monster.Id + "\",\"experience\":" + experience + "}]}");
             return new WorldSession(_path).Progress;
         }
         private object Create(int before, int after) => Create(Progress(before), Progress(after));

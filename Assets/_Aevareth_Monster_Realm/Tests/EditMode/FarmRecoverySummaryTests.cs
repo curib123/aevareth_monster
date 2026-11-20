@@ -71,7 +71,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void IncludesUnequippedLearnedMovesButSkipsUnknownFutureRecords()
         {
             string cross = BattleSkills.ForElement(MapElement.Water)[0].Id;
-            File.WriteAllText(_path, "{\"version\":9,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + MonsterGrowth.ExperienceForLevel(20) + "}],\"learnedSkills\":[{\"monsterId\":\"flampio\",\"skillIds\":[\"" + cross + "\",\"future-move\"]}],\"skillUses\":[" +
+            File.WriteAllText(_path, "{\"version\":9,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":4180}],\"learnedSkills\":[{\"monsterId\":\"flampio\",\"skillIds\":[\"" + cross + "\",\"future-move\"]}],\"skillUses\":[" +
                 Use("flampio", BattleSkills.ForElement(MapElement.Water)[0], 7) + ",{\"monsterId\":\"flampio\",\"skillId\":\"future-move\",\"spent\":42}]}" );
             var session = new WorldSession(_path); Assert.That(session.LastError, Is.Empty);
             Assert.That(Value(Summary(session), "MissingUses"), Is.EqualTo(7));

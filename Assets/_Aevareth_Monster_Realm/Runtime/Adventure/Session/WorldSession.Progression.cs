@@ -118,7 +118,24 @@ namespace Aevareth.Adventure
             return CommitTraining(progress);
         }
 
-        private static bool ValidPendingProgression(PendingMonsterProgression[] records, ExperienceData[] experience)
+        private static IEnumerable<PendingMonsterProgression> ReadPendingProgression(ProgressData data, bool legacyExperience)
+        {
+            if (data.version < 15 || data.pendingProgression == null) yield break;
+            foreach (var record in data.pendingProgression)
+            {
+                if (legacyExperience)
+                {
+                    record.beforeExperience = MonsterGrowth.MigrateLegacyExperience(record.beforeExperience);
+                    record.afterExperience = MonsterGrowth.MigrateLegacyExperience(record.afterExperience);
+                    // Shipped receipts cross a level boundary. A legacy receipt confined to one level
+                    // can shrink to zero width when its endpoints are rounded onto the new curve.
+                    if (record.beforeExperience == record.afterExperience) continue;
+                }
+                yield return record;
+            }
+        }
+
+        private static bool ValidPendingProgression(PendingMonsterProgression[] records, ExperienceData[] experience, int maximumExperience)
         {
             if (records == null || records.Length == 0) return true;
             if (experience == null) return false;
@@ -127,7 +144,7 @@ namespace Aevareth.Adventure
             {
                 if (record == null || !ValidMonsterId(record.monsterId) || !ids.Add(record.monsterId) ||
                     record.beforeExperience < 0 || record.afterExperience <= record.beforeExperience ||
-                    record.afterExperience > MonsterGrowth.MaxExperience ||
+                    record.afterExperience > maximumExperience ||
                     !Array.Exists(experience, saved => saved.monsterId == record.monsterId && saved.experience >= record.afterExperience) ||
                     record.evolutionStages == null || record.skillUnlocks == null || record.IsEmpty) return false;
                 var stages = new HashSet<int>();

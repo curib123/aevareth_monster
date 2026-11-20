@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void LevelOneHundredExtendsExistingExperienceThresholds()
         {
             Assert.That(MonsterGrowth.MaxLevel,Is.EqualTo(100));
-            Assert.That(MonsterGrowth.ExperienceForLevel(20),Is.EqualTo(4180));
+            Assert.That(MonsterGrowth.ExperienceForLevel(20),Is.EqualTo(3115));
             Assert.That(MonsterGrowth.ExperienceForLevel(80),Is.GreaterThan(MonsterGrowth.ExperienceForLevel(40)));
             Assert.That(MonsterGrowth.LevelFromExperience(MonsterGrowth.MaxExperience),Is.EqualTo(100));
         }

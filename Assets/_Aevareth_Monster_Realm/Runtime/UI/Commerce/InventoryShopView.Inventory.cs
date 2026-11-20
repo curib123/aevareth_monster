@@ -100,8 +100,11 @@ namespace Aevareth.UI
         private string MonsterItemPreview(MonsterDefinition companion)
         {
             int gain = _session.GetMonsterItemExperience(_item, companion);
-            return gain > 0 ? "+" + gain + " EXP" :
-                _session.Progress.GetAllocation(companion.Id).Total + " stat points returned";
+            if (gain == 0) return _session.Progress.GetAllocation(companion.Id).Total + " stat points returned";
+            int before = _session.Progress.GetMonsterExperience(companion.Id);
+            int level = MonsterGrowth.LevelFromExperience(before);
+            int next = MonsterGrowth.LevelFromExperience(before + gain);
+            return next > level ? $"+{gain} EXP · Lv. {level} → {next}" : $"+{gain} EXP";
         }
 
         private void ConfirmMonsterItemUse()

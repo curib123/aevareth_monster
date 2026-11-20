@@ -90,7 +90,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void ReequippingAndASecondBattleNeverRefillTheSpentMove()
         {
-            File.WriteAllText(_path,"{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}],\"inventory\":[{\"itemId\":\"learn-skill-item\",\"count\":2}]}");
+            File.WriteAllText(_path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}],\"inventory\":[{\"itemId\":\"learn-skill-item\",\"count\":2}]}");
             var session=new WorldSession(_path); var battle=Enter(session); var skill=battle.Skills[0];
             Assert.That(Call<bool>(session,"TryUseBattleSkill",battle,0),Is.True); battle.Retreat(); Assert.That(session.ResolveBattle(battle),Is.True);
             string other=BattleSkills.ForElement(MapElement.Water)[0].Id;
@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
         public void FixedVacanciesSurviveBattleCheckpointsWithoutFillingWithOtherUnlockedSkills()
         {
             string id = _player.SkillProgression[0];
-            File.WriteAllText(_path, "{\"version\":15,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(20) + "}],\"equippedSkills\":[{\"monsterId\":\"leafkit\",\"fixedSlots\":true,\"skillIds\":[\"\",\"\",\"" +
                 id + "\",\"\"]}]}");
             var session = new WorldSession(_path);

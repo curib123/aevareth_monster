@@ -25,7 +25,7 @@ namespace Aevareth.Tests.PlayMode
 
         // A modern (not legacy) Verdant save with a strong companion so the story's own fights are about the story, not about balance.
         private static void SeedModernVerdant(int level = 40) =>
-            File.WriteAllText(WorldPath, "{\"version\":15,\"currentMapId\":\"verdant-reach\",\"storyFlags\":[\"adventure-system-initialized\"," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"verdant-reach\",\"storyFlags\":[\"adventure-system-initialized\"," +
                 "\"adventure-expanded-journey\",\"falling-star-story-migrated\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(level) + "}]}");
 

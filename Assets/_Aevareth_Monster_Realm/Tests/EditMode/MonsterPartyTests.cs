@@ -98,7 +98,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.GetEquippedMonsters("m0", _catalog).Select(m => m.Id), Is.EqualTo(new[] { "m0" }));
             Assert.That(loaded.Progress.GetFarmMonster(0), Is.Empty);
             Assert.That(loaded.Progress.HasSeenMonster("m1"), Is.True);
-            Assert.That(loaded.Progress.GetMonsterExperience("m1"), Is.EqualTo(100));
+            Assert.That(loaded.Progress.GetMonsterExperience("m1"), Is.EqualTo(MonsterGrowth.ExperienceForLevel(3)));
         }
 
         [Test]
@@ -582,12 +582,12 @@ namespace Aevareth.Tests.EditMode
             for(int i=1;i<playerCount;i++)
                 Assert.That(session.TryEquipMonster("m"+i,"m0",_catalog),Is.True,session.LastError);
             for(int i=0;i<playerCount;i++)_catalog[i].Attack=1000;
-            var node=_map.Nodes[0];node.Trigger=NodeTrigger.Trainer;node.RewardCoins=19;
+            var node=_map.Nodes[0];node.Trigger=NodeTrigger.Trainer;node.RewardCoins=19;node.DifficultyTier=2;
             node.TrainerMonster=null;node.TrainerTeam=new TrainerTeamMember[enemyCount];
             for(int i=0;i<enemyCount;i++)
             {
                 var enemy=_catalog[5+i];enemy.MaxHp=1;enemy.Attack=1;
-                node.TrainerTeam[i]=new TrainerTeamMember{Monster=enemy,Level=1};
+                node.TrainerTeam[i]=new TrainerTeamMember{Monster=enemy,Level=i+1};
             }
             int initialCoins=session.Progress.Coins;
             session.SelectMap(_map);
@@ -595,7 +595,10 @@ namespace Aevareth.Tests.EditMode
             var battle=session.CreateBattle("m0",_catalog,72);
             Assert.That(battle.PlayerPartyCount,Is.EqualTo(playerCount));
             Assert.That(battle.EnemyTeamCount,Is.EqualTo(enemyCount));
-            int expectedReward=MonsterGrowth.RewardExperience(session.Encounter.Level,true,false,battle.GetPartyMember(0).Level);
+            int[] enemyRewards = node.TrainerTeam.Select(member => MonsterGrowth.RewardExperience(
+                member.Level, true, false, battle.GetPartyMember(0).Level, node.DifficultyTier)).ToArray();
+            int highestReward = enemyRewards.Max();
+            int expectedReward = highestReward + Mathf.RoundToInt((enemyRewards.Sum() - highestReward) * 0.65f);
             for(int opponent=0;opponent<enemyCount;opponent++)
             {
                 if(opponent>0&&opponent<playerCount)
@@ -620,7 +623,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.HasCompleted(_map.Id,node.Id),Is.True);
             Assert.That(session.Progress.Coins,Is.EqualTo(initialCoins+node.RewardCoins));
             int awarded=Enumerable.Range(0,playerCount).Sum(i=>session.Progress.GetMonsterExperience("m"+i));
-            Assert.That(awarded,Is.EqualTo(expectedReward),"The original encounter reward must be shared, never multiplied.");
+            Assert.That(awarded, Is.EqualTo(expectedReward), "All opponents contribute to one shared encounter reward.");
             int meaningful=Math.Min(playerCount,enemyCount);
             for(int i=0;i<meaningful;i++)
                 Assert.That(session.Progress.GetMonsterExperience("m"+i),Is.GreaterThan(0),"Each fighter who defeated an opponent should earn a share.");

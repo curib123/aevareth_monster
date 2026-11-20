@@ -31,6 +31,7 @@ namespace Aevareth.UI
         [SerializeField] private Text[] _resultStatValues = Array.Empty<Text>();
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
         private MonsterDefinition _resultDisplayedMonster;
+        private int _resultAnimatedStatsLevel;
         private MonsterArtworkSlot _legacyEvolutionBeforeSlot, _legacyEvolutionAfterSlot;
 
         private void ShowResultPanel()
@@ -78,7 +79,8 @@ namespace Aevareth.UI
                 return;
             }
             SetResultNotice(LegendaryRetryNotice);
-            RefreshResultStats();
+            RefreshResultStats(_progressionController != null && _progressionController.IsPlaying
+                ? _progressionController.DisplayedLevel : (int?)null);
         }
 
         private void RefreshResultModal()
@@ -202,12 +204,14 @@ namespace Aevareth.UI
             _resultDescription.gameObject.SetActive(!string.IsNullOrEmpty(message));
         }
 
-        private void RefreshResultStats()
+        private void RefreshResultStats(int? animatedLevel = null)
         {
             var monster = _resultDisplayedMonster != null ? _resultDisplayedMonster : _playerMonster;
             if (_world == null || monster == null) return;
-            MonsterStats stats = _world.Progress.GetMonsterStats(monster);
-            int points = _world.Progress.GetFreeStatPoints(monster);
+            var progress = _world.Progress;
+            int level = animatedLevel ?? progress.GetMonsterLevel(monster.Id);
+            MonsterStats stats = MonsterStats.For(monster, level, progress.GetAllocation(monster.Id));
+            int points = progress.GetFreeStatPoints(monster, level);
             string[] values = { stats.Offence.ToString(), stats.Defence.ToString(), stats.MaxHp.ToString(),
                 (stats.CriticalChance * 100f).ToString("0.#") + "%" };
             SetText(_resultPoints, points.ToString());
@@ -215,7 +219,7 @@ namespace Aevareth.UI
             {
                 if (i < _resultStatValues.Length) SetText(_resultStatValues[i], values[i]);
                 if (i < _resultStatButtons.Length && _resultStatButtons[i] != null)
-                    _resultStatButtons[i].interactable = _resolved && !_saveFailed && !_loading && points > 0 &&
+                    _resultStatButtons[i].interactable = _resolved && !_saveFailed && !_loading && !_resultRequiresProgression && points > 0 &&
                         (i != (int)MonsterStat.Critical || stats.CriticalChance < .5f);
             }
         }
@@ -233,6 +237,7 @@ namespace Aevareth.UI
 
         private void CaptureResultMotion()
         {
+            _resultAnimatedStatsLevel = 0;
             if (_resultMonsterArt != null) { _resultPortraitColor = _resultMonsterArt.color; _resultPortraitScale = _resultMonsterArt.rectTransform.localScale; }
             if (_resultEvolutionArt != null) { _resultEvolutionColor = _resultEvolutionArt.color; _resultEvolutionScale = _resultEvolutionArt.rectTransform.localScale; }
             if (_resultCurrentLevel != null) _resultLevelScale = _resultCurrentLevel.rectTransform.localScale;
@@ -263,20 +268,27 @@ namespace Aevareth.UI
                 _resultProgressionGroup.blocksRaycasts = visible;
             }
             int index = _progressionController.CurrentIndex;
+            int level = _progressionController.DisplayedLevel;
             if (_world != null && index >= 0 && index < _world.LastBattleProgression.Count)
             {
                 string id = _world.LastBattleProgression[index].MonsterId;
+                bool changed = false;
                 if (_resultDisplayedMonster == null || _resultDisplayedMonster.Id != id)
                     foreach (var monster in _monsters)
                         if (monster != null && monster.Id == id)
                         {
                             _resultDisplayedMonster = monster;
                             SetText(_resultMonsterName, monster.DisplayName);
-                            RefreshResultStats();
+                            changed = true;
                             break;
                         }
+                if (_resultDisplayedMonster != null && _resultDisplayedMonster.Id == id && (changed || _resultAnimatedStatsLevel != level))
+                {
+                    RefreshResultStats(level);
+                    _resultAnimatedStatsLevel = level;
+                }
             }
-            SetResultExperience(_progressionController.DisplayedExperience, _progressionController.DisplayedLevel);
+            SetResultExperience(_progressionController.DisplayedExperience, level);
             var phase = _progressionController.Phase;
             SetText(_resultProgressionCue, phase == ProgressionPhase.LevelUp ? "LEVEL UP!" :
                 phase == ProgressionPhase.Evolution ? "EVOLVING" :

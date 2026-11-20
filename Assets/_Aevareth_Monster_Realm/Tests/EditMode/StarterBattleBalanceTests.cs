@@ -10,7 +10,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class StarterBattleBalanceTests
     {
         [Test]
-        public void FindingTheFragmentUnlocksCampReadinessWithoutPayingPastQuestsAgain()
+        public void LoadingTheDiscoveredFragmentDoesNotGrantExperience()
         {
             string path = Path.Combine(Path.GetTempPath(), "aevareth-camp-" + Guid.NewGuid().ToString("N") + ".json");
             try
@@ -19,9 +19,8 @@ namespace Aevareth.Tests.EditMode
                     "\"storyFlags\":[\"adventure-complete-verdant-reach-star-5\"]}";
                 File.WriteAllText(path, save);
                 var oldJourney = new WorldSession(path);
-                Assert.That(oldJourney.EarnedCatchUpLevel, Is.EqualTo(11));
                 Assert.That(oldJourney.Progress.GetMonsterExperience("leafkit"), Is.Zero);
-                Assert.That(File.ReadAllText(path), Is.EqualTo(save), "The recovery floor is applied only when a player rests.");
+                Assert.That(File.ReadAllText(path), Is.EqualTo(save), "Loading preserves the saved discovery.");
             }
             finally { if (File.Exists(path)) File.Delete(path); }
         }

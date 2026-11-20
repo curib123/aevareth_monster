@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
         {
             const string berry = "growth-berry", reset = "training-reset-seed", recipient = "flampio";
             int initialExperience = MonsterGrowth.ExperienceForLevel(10) - 1;
-            File.WriteAllText(WorldPath, "{\"version\":15,\"inventory\":[{\"itemId\":\"" + berry + "\",\"count\":2}," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"inventory\":[{\"itemId\":\"" + berry + "\",\"count\":2}," +
                 "{\"itemId\":\"" + reset + "\",\"count\":1}],\"capturedMonsterIds\":[\"aquafin\"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" + initialExperience + "}," +
                 "{\"monsterId\":\"aquafin\",\"experience\":" + MonsterGrowth.MaxExperience + "}]," +
@@ -55,7 +55,8 @@ namespace Aevareth.Tests.PlayMode
             int gain = session.GetMonsterItemExperience(CommerceCatalog.Load().FindItem(berry), monster);
             Assert.That(gain, Is.Positive);
             yield return Click(ActiveCommerceButton("Inventory Item Target " + recipient));
-            Assert.That(FindText("Inventory Companion Item Summary").text, Does.Contain("+" + gain + " EXP"));
+            int resultLevel = MonsterGrowth.LevelFromExperience(initialExperience + gain);
+            Assert.That(FindText("Inventory Companion Item Summary").text, Does.Contain($"+{gain} EXP · Lv. 9 → {resultLevel}"));
             Assert.That(session.Progress.GetItemCount(berry), Is.EqualTo(2));
             yield return Click(ActiveCommerceButton("Confirm Companion Item Use"));
 
@@ -63,6 +64,7 @@ namespace Aevareth.Tests.PlayMode
             var reopened = new WorldSession(WorldPath);
             Assert.That(reopened.Progress.GetItemCount(berry), Is.EqualTo(1));
             Assert.That(reopened.Progress.GetMonsterExperience(recipient), Is.EqualTo(initialExperience + gain));
+            Assert.That(reopened.Progress.GetMonsterLevel(recipient), Is.EqualTo(resultLevel));
             Assert.That(reopened.Progress.GetMonsterExperience("aquafin"), Is.EqualTo(MonsterGrowth.MaxExperience));
             Assert.That(reopened.HasPendingProgressionFor(recipient), Is.True, "The presentation receipt must already be in the same save as the item debit.");
 

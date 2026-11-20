@@ -165,7 +165,7 @@ namespace Aevareth.Tests.EditMode
         {
             ValidationSession.RequireSafeStorage();
             string path=Path.Combine(Path.GetTempPath(),"result-stats-"+Guid.NewGuid().ToString("N")+".json");
-            File.WriteAllText(path,"{\"version\":14,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
+            File.WriteAllText(path,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+MonsterGrowth.ExperienceForLevel(20)+"}]}");
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             var previous=AppRoot.Instance;var appObject=new GameObject("In-memory result allocation app");appObject.SetActive(false);
             var setter=typeof(AppRoot).GetProperty("Instance").GetSetMethod(true);

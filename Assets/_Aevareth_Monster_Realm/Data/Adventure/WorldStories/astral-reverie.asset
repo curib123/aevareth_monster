@@ -50,8 +50,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 900
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-2
@@ -83,8 +83,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1030
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-3
@@ -131,8 +131,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-main-3-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1290
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-route-a
@@ -156,8 +156,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1015
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-route-b
@@ -181,8 +181,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1015
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-4
@@ -218,8 +218,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1430
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-main-5
@@ -266,8 +266,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1710
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-psychic
       Count: 2
@@ -295,8 +295,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-wild-canopy
@@ -318,8 +318,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-wild-ruins
@@ -341,8 +341,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-sentinel
@@ -364,8 +364,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-guardian
@@ -387,8 +387,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-camp-sparring
@@ -410,8 +410,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-keepers-history-evidence
@@ -436,8 +436,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-keepers-history-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-keepers-history-mechanism
@@ -488,8 +488,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-keepers-history-resolution
@@ -530,8 +530,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-keepers-history-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -558,8 +558,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-companion-memory-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-companion-memory-mechanism
@@ -611,8 +611,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-companion-memory-resolution
@@ -655,8 +655,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-companion-memory-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -684,8 +684,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-contradictory-archive-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-contradictory-archive-mechanism
@@ -737,8 +737,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-contradictory-archive-resolution
@@ -781,8 +781,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-contradictory-archive-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -810,8 +810,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-dream-sequence-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-dream-sequence-mechanism
@@ -861,8 +861,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-dream-sequence-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-dream-sequence-resolution
@@ -905,8 +905,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-dream-sequence-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -933,8 +933,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-unwritten-letter-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-unwritten-letter-mechanism
@@ -985,8 +985,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-unwritten-letter-resolution
@@ -1027,8 +1027,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-unwritten-letter-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1055,8 +1055,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-cartographer-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-cartographer-mechanism
@@ -1107,8 +1107,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-cartographer-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-cartographer-resolution
@@ -1151,8 +1151,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-cartographer-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1180,8 +1180,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-assembly-seat-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-assembly-seat-mechanism
@@ -1232,8 +1232,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 735
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-assembly-seat-resolution
@@ -1274,8 +1274,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-assembly-seat-resolution-custodians
       Correct: 1
     RewardCoins: 135
-    RewardExperience: 920
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1326,8 +1326,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1060
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-legendary-invitation
@@ -1382,8 +1382,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-legendary-invitation-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1200
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-legendary-resolution
@@ -1411,8 +1411,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 1390
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1437,8 +1437,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-elite-camp
@@ -1461,8 +1461,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-legendary-camp
@@ -1485,8 +1485,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-10-camp
@@ -1509,8 +1509,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-10-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-20-camp
@@ -1533,8 +1533,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-20-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-superboss-camp
@@ -1557,8 +1557,8 @@ MonoBehaviour:
       - adventure-choice-concord-superboss-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: astral-reverie-act-vow-provenance-witness
@@ -1582,8 +1582,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 525
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-record
@@ -1607,8 +1607,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-approach
@@ -1638,8 +1638,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 655
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-mechanism
@@ -1685,8 +1685,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-dispute
@@ -1734,8 +1734,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 785
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-action
@@ -1768,8 +1768,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 850
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-balance
@@ -1815,8 +1815,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 915
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-1
@@ -1840,8 +1840,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 455
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-2
@@ -1887,8 +1887,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-3
@@ -1918,8 +1918,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 530
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-4
@@ -1965,8 +1965,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-5
@@ -1996,8 +1996,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-6
@@ -2044,8 +2044,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 625
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-7
@@ -2075,8 +2075,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-8
@@ -2122,8 +2122,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 645
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-extension-9
@@ -2153,8 +2153,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-extension-9-copy
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-conclusion
@@ -2184,8 +2184,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-conclusion-paired
       Correct: 1
     RewardCoins: 178
-    RewardExperience: 1040
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-trial-a-camp
@@ -2208,8 +2208,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-vow-provenance-trial-b-camp
@@ -2232,8 +2232,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-vow-provenance-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-witness
@@ -2257,8 +2257,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 525
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-record
@@ -2282,8 +2282,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-approach
@@ -2313,8 +2313,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 655
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-mechanism
@@ -2360,8 +2360,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-dispute
@@ -2410,8 +2410,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 785
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-action
@@ -2443,8 +2443,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 850
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-balance
@@ -2490,8 +2490,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 915
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-1
@@ -2515,8 +2515,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 455
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-2
@@ -2562,8 +2562,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-3
@@ -2593,8 +2593,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 530
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-4
@@ -2640,8 +2640,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-5
@@ -2671,8 +2671,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-6
@@ -2718,8 +2718,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 625
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-7
@@ -2749,8 +2749,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-8
@@ -2796,8 +2796,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 645
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-extension-9
@@ -2827,8 +2827,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-extension-9-copy
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-conclusion
@@ -2858,8 +2858,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-conclusion-paired
       Correct: 1
     RewardCoins: 178
-    RewardExperience: 1040
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-trial-a-camp
@@ -2882,8 +2882,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-memory-refuge-trial-b-camp
@@ -2906,8 +2906,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-memory-refuge-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-witness
@@ -2931,8 +2931,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 525
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-record
@@ -2955,8 +2955,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 590
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-approach
@@ -2986,8 +2986,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 655
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-mechanism
@@ -3033,8 +3033,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 720
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-dispute
@@ -3083,8 +3083,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 785
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-action
@@ -3116,8 +3116,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 850
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-balance
@@ -3163,8 +3163,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 915
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-1
@@ -3188,8 +3188,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 455
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-2
@@ -3235,8 +3235,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-3
@@ -3266,8 +3266,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 530
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-4
@@ -3313,8 +3313,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-4-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-5
@@ -3344,8 +3344,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-6
@@ -3391,8 +3391,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 625
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-7
@@ -3422,8 +3422,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 550
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-8
@@ -3469,8 +3469,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-8-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 645
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-extension-9
@@ -3500,8 +3500,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-extension-9-copy
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 580
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-conclusion
@@ -3533,8 +3533,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-conclusion-paired
       Correct: 1
     RewardCoins: 178
-    RewardExperience: 1040
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-trial-a-camp
@@ -3557,8 +3557,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-act-assembly-neighbor-trial-b-camp
@@ -3581,8 +3581,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-act-assembly-neighbor-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-1
@@ -3606,8 +3606,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-1-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 22848
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-2
@@ -3632,8 +3632,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-2-continue
       Correct: 1
     RewardCoins: 140
-    RewardExperience: 30844
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: astral-feast
       Count: 1
@@ -3658,8 +3658,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-3-victory
       Correct: 1
     RewardCoins: 140
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-4
@@ -3684,8 +3684,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-4-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 26275
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -3712,8 +3712,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-5-continue
       Correct: 1
     RewardCoins: 150
-    RewardExperience: 34271
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-6
@@ -3736,8 +3736,8 @@ MonoBehaviour:
       - adventure-choice-astral-reverie-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-star-7
@@ -3763,8 +3763,8 @@ MonoBehaviour:
       - falling-star-restored
       Correct: 1
     RewardCoins: 170
-    RewardExperience: 66363
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-psychic
       Count: 5
@@ -3792,8 +3792,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-quiet-lamp
@@ -3815,8 +3815,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 52
-    RewardExperience: 235
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-star-dial-offer
@@ -3838,8 +3838,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-star-dial
@@ -3861,8 +3861,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 52
-    RewardExperience: 235
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-sky-walk-offer
@@ -3885,8 +3885,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-sky-walk
@@ -3908,8 +3908,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 78
-    RewardExperience: 235
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-memory-alcove-offer
@@ -3932,8 +3932,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-local-memory-alcove
@@ -3955,8 +3955,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 52
-    RewardExperience: 235
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1
@@ -3989,8 +3989,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: astral-reverie-inquiry-second-bearing
@@ -4019,8 +4019,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   Quests:

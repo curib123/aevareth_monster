@@ -63,8 +63,7 @@ restored artwork. Reaccepting an abandoned job keeps any individual creatures al
 
 Verdant's standard job pays 25 coins. Each subsequent world adds three coins to that base. A longer delivery or crossing
 pays one and a half times its world's base, rounded up. Calming the two medicine-landing creatures pays twice the base.
-Each optional completion also awards 100 experience in Verdant, increasing by 15 per world. Linked investigations carry the
-story forward and pay no additional coins or experience.
+Local jobs and linked investigations leave companion EXP unchanged. Any actual battle during a job grants the usual battle EXP.
 
 At the eight linked investigation sites, the player's choice must fit the clue. Fern's two water samples, for
 example, identify the old drain as the source of the black grit. Choosing the clean intake explains the risk and
@@ -109,11 +108,11 @@ conversation leaves no question mark.
 * The earlier realm builder (`RealmContentBuilder.Configure`) refuses to run: it would rebind the retired acts and the Lantern
   gates. Change the story through `FallingStarAuthoring` instead.
 
-## Initial Falling Star balance projection
+## Historical Falling Star balance projection
 
 The earlier main story made the player win about 17 mandatory fights per world (51 original fights, 60 act trials) and that is
 where most of the experience for each Guardian came from. The Falling Star has two mandatory fights per world (a friendly duel and
-the Guardian). Progression rules, Guardian levels and experience formulas were **not** changed. The audit
+the Guardian). Progression rules, Guardian levels and experience formulas were **not** changed. The audit at the time
 (`RealmBalanceAudit.CampaignAudit`, run by `RealmBalanceSimulationTests.MandatoryFallingStarFights...`) projects the party level
 before each Guardian from the mandatory steps alone, for one companion and without earned catch-up:
 
@@ -130,9 +129,9 @@ before each Guardian from the mandatory steps alone, for one companion and witho
 | Venomfen Marsh | 92 | 49 |
 | Astral Reverie | 99 | 55 |
 
-The original projection identified a shortfall on the guided route. The present campaign addresses it through the keeper,
-restoration, neighbor and fragment rewards. Finding a fragment also earns training at a free rest while its Guardian still needs
-help. The current targets and historical data are recorded in [the balance audit](../BALANCE.md).
+The original projection identified a shortfall on the guided route. Story steps and rests no longer grant EXP. The first wins
+of each chapter's duel and Guardian now carry a bounded EXP budget (see [reward tuning](reward-tuning.md)), and benched
+companions level only by fighting. The current targets and historical data are recorded in [the balance audit](../BALANCE.md).
 
 ## Saves and migration
 

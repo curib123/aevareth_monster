@@ -218,17 +218,24 @@ namespace Aevareth.Adventure
             string id = monster.Id;
             int before = GetMonsterExperience(id);
             int after = (int)Math.Min(MonsterGrowth.MaxExperience, (long)before + experience);
+            if (after == before) return;
+            PendingProgression.TryGetValue(id, out var pending);
             int beforeLevel = MonsterGrowth.LevelFromExperience(before), afterLevel = MonsterGrowth.LevelFromExperience(after);
-            if (afterLevel == beforeLevel) { _monsterExperience[id] = after; return; }
+            if (afterLevel == beforeLevel)
+            {
+                _monsterExperience[id] = after;
+                if (pending != null) pending.afterExperience = after;
+                return;
+            }
 
             MonsterStats beforeStats = GetMonsterStats(monster);
             MaterializeSkills(monster);
             string[] equipped = _equippedSkills[id];
             _monsterExperience[id] = after;
-            if (!PendingProgression.TryGetValue(id, out var pending))
-                pending = new PendingMonsterProgression { monsterId = id, beforeExperience = before };
+            pending ??= new PendingMonsterProgression { monsterId = id, beforeExperience = before };
+            pending.afterExperience = after;
             // New growth must be presented again, even when an earlier part of this receipt was already shown.
-            pending.growthPresented = false;
+            if (presentGrowth) pending.growthPresented = false;
             foreach (BattleSkill skill in FindSkillUnlocks(monster, beforeLevel, beforeStats)
                 .OrderBy(skill => SkillLearning.UnlockLevel(monster, skill)))
             {
@@ -250,7 +257,6 @@ namespace Aevareth.Adventure
                 if (stage > monster.GetEvolutionStage(level - 1)) pending.evolutionStages.Add(stage);
             }
             if (pending.IsEmpty) return;
-            pending.afterExperience = after;
             PendingProgression[id] = pending;
         }
 

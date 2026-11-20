@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
         private const string LevelFortySkillId = "fire-smoke-screen-hex";
 
         private void SeedEvolutionBattle() => File.WriteAllText(WorldPath,
-            "{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
+            "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
             (MonsterGrowth.ExperienceForLevel(40)-1)+"}]}");
 
         [UnityTest]
@@ -30,7 +30,8 @@ namespace Aevareth.Tests.PlayMode
             yield return OpenWildBattle(MapElement.Grass);
             WorldSession session=AppRoot.Instance.World;
             int before=session.Progress.GetMonsterExperience("flampio");
-            int reward=MonsterGrowth.RewardExperience(session.Encounter.Level,false,false,session.Progress.GetMonsterLevel("flampio"));
+            var battle = CurrentBattleScreen().State;
+            int reward = MonsterGrowth.RewardExperience(battle.EnemyLevel, false, false, battle.PlayerLevel, battle.DifficultyTier);
             yield return WinCurrentBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             Assert.That(session.LastBattleProgression,Has.Count.EqualTo(1));
@@ -208,7 +209,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private void SeedFullSkillChoiceBattle() =>
-            File.WriteAllText(WorldPath, "{\"version\":15,\"activeMonsterId\":\"" + SkillChoiceCompanionId +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"" + SkillChoiceCompanionId +
                 "\",\"capturedMonsterIds\":[\"" + SkillChoiceCompanionId + "\"],\"equippedMonsterIds\":[\"" + SkillChoiceCompanionId +
                 "\"],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}],\"monsterExperience\":[{\"monsterId\":\"" +
                 SkillChoiceCompanionId + "\",\"experience\":" + (MonsterGrowth.ExperienceForLevel(40) - 1) + "}]}");
@@ -313,7 +314,9 @@ namespace Aevareth.Tests.PlayMode
             view.transform.parent.gameObject.SetActive(true);
             var first=ActiveDefinition();
             var second=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(monster=>monster.Id=="aquafin");
-            var records=new[]{MonsterProgressionRecord.Preview(first,0,MonsterGrowth.ExperienceForLevel(21)+17),MonsterProgressionRecord.Preview(second,880,1080)};
+            int evolutionThreshold = MonsterGrowth.ExperienceForLevel(GameBalance.Current.EvolutionTwo);
+            var records = new[] { MonsterProgressionRecord.Preview(first, 0, MonsterGrowth.ExperienceForLevel(21) + 17),
+                MonsterProgressionRecord.Preview(second, evolutionThreshold - 20, evolutionThreshold + 20) };
             string saved=File.ReadAllText(WorldPath);
             view.Present(records,true);
             for(int i=0;i<2;i++)

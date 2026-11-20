@@ -70,8 +70,8 @@ namespace Aevareth.Tests.EditMode
         [Test] public void LegacyJourneyKeepsUnknownMoveRecordsButUsesAuthoredUnlocks()
         {
             string path = Path.Combine(_directory, "legacy.json");
-            string document = "{\"version\":9,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":" +
-                MonsterGrowth.ExperienceForLevel(80) + "}],\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-skill\"]}]}";
+            string document = "{\"version\":9,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":64780}]," +
+                "\"learnedSkills\":[{\"monsterId\":\"leafkit\",\"skillIds\":[\"future-skill\"]}]}";
             File.WriteAllText(path, document);
             var session = new WorldSession(path);
             Assert.That(session.LastError, Is.Empty);

@@ -17,7 +17,7 @@ namespace Aevareth.Adventure
         /// <summary>Conversation turns as "Speaker: text". The player speaks as {player}.</summary>
         public string[] Prompt = Array.Empty<string>();
         public string[] Response = Array.Empty<string>();
-        public int Coins, Experience;
+        public int Coins;
         public ItemGrant[] Rewards = Array.Empty<ItemGrant>();
         public string PreviousId => Number > 1 ? FallingStarStory.BeatId(WorldId, Number - 1) : null;
     }

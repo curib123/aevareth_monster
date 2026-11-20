@@ -45,15 +45,11 @@ namespace Aevareth.Adventure
                     return s.speaker + ": " + s.text;
                 }).ToArray();
                 int coins = number switch { 1 => 30, 2 => 50, 3 => 50, 4 => 40, 5 => 60, 6 => 0, _ => 80 };
-                int experience = number switch { 1 => 120, 2 => 160, 4 => 140, 5 => 180, 7 => 260, _ => 0 };
-                // The four pre-Guardian discoveries fund levels 3â€“10, reaching 11 with the meadow's solo battle reward.
-                experience = CampaignExperience(_index, number, experience > 0 ? experience + _index * 40 : 0);
                 var beat = new StoryBeat
                 {
                     Id = BeatId(id, number), Number = number, WorldId = id, NodeId = node, Kind = kind, Speaker = _who[speaker], Title = heading, Objective = objective,
                     Prompt = Turns(prompt), Response = Turns(response),
                     Coins = coins > 0 ? coins + _index * 10 : 0,
-                    Experience = experience,
                 };
                 if (number == 4) beat.Rewards = new[] { Item(ItemIds.VitalDraught, 1) };
                 if (number == BeatsPerWorld) beat.Rewards = new[] { Item("prism-" + Prisms[_index], 2 + _index / 3), Item(ItemIds.EmpowerElixir, 1), Item(ItemIds.WeakeningFlask, 1) };
@@ -66,35 +62,6 @@ namespace Aevareth.Adventure
                 Id = RealmAdventureContent.WorldIds[_index], Name = RealmAdventureContent.WorldNames[_index], Index = _index,
                 Title = title, Summary = summary, Keeper = _who["K"], Beats = _beats.ToArray(),
             };
-        }
-
-        private static int CampaignExperience(int world, int step, int original)
-        {
-            if (world == 0)
-                return step switch { 1 => 1000, 2 => 1250, 4 => 5000, 5 => 7000, _ => original };
-            int percent = step switch { 1 => 20, 2 => 27, 4 => 23, 5 => 30, _ => 0 };
-            var rules = GameBalance.Current;
-            if (rules.QuestExperienceScale <= 0) return original;
-            if (world == RealmAdventureContent.WorldIds.Length - 1 && step == BeatsPerWorld)
-            {
-                // The last level band is shorter. Put the remaining solo progression after the final
-                // Guardian, so the fight retains its authored difficulty and the celebration funds postgame.
-                int ready = rules.GuardianReadyLevel(world);
-                int afterGuardian = MonsterGrowth.ExperienceForLevel(ready) +
-                    MonsterGrowth.RewardExperience(rules.CampaignMaximum(world), true, true, ready);
-                int remaining = Math.Max(0, MonsterGrowth.MaxExperience - afterGuardian);
-                return Math.Max(original, (int)Math.Min(int.MaxValue, Math.Ceiling(remaining / (double)rules.QuestExperienceScale)));
-            }
-            if (percent == 0) return original;
-            int lastGuardian = rules.CampaignMaximum(world - 1), guardian = rules.CampaignMaximum(world);
-            int previousTarget = rules.GuardianReadyLevel(world - 1);
-            int duel = Math.Max(1, Math.Min(rules.CampaignMinimum(world) + 4, guardian - 4));
-            int budget = MonsterGrowth.ExperienceForLevel(rules.GuardianReadyLevel(world)) - MonsterGrowth.ExperienceForLevel(previousTarget);
-            budget -= MonsterGrowth.RewardExperience(lastGuardian, true, true, previousTarget);
-            budget -= MonsterGrowth.RewardQuestExperience(260 + (world - 1) * 40);
-            budget -= MonsterGrowth.RewardExperience(duel, true, false, duel);
-            // Store ordinary configured quest XP. The existing activity transaction converts it once when earned.
-            return Math.Max(original, (int)Math.Min(int.MaxValue, Math.Round(budget * (percent / 100d) / rules.QuestExperienceScale)));
         }
 
         private static StoryWorld Verdant() => new WorldScript(0, "Lira, Grove Keeper", "The Practical Keeper", "Neri, Local Villager", "The Crown Guardian")

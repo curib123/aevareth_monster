@@ -1,6 +1,6 @@
 # Skill learning and evolution presentation
 
-Companions unlock skills at their authored learnset levels and evolve at their existing stage levels. This page describes how those events reach the player, how loadout changes are paid for, and what survives a reload. Evolution requirements, stats, skill rules, IDs and the save version (15) are unchanged.
+Companions unlock skills at their authored learnset levels and evolve at their existing stage levels. This page describes how those events reach the player, how loadout changes are paid for, and what survives a reload. Save version 16 converts existing EXP to the current curve while preserving each companion's level and progress toward the next level.
 
 ## Skill states
 
@@ -14,7 +14,7 @@ A skill becomes unlocked when the companion reaches its level. Unlocking is deri
 
 ## The first unlock opportunity is free
 
-When EXP crosses an unlock level (battle, quest, rest catch-up or an EXP food), `WorldProgress.AddMonsterExperience` records the unlock in the same save as the EXP:
+When a battle victory or an EXP consumable takes a companion across an unlock level, `WorldProgress.AddMonsterExperience` records the unlock in the same save as the EXP.
 
 - A free slot receives the skill immediately. A saved slot whose move was retired by an update also counts as free.
 - With four equipped skills, nothing is overwritten. The player is offered one free choice: replace a chosen slot, or Skip and keep the loadout.

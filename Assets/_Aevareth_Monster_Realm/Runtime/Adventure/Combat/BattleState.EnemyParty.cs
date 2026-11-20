@@ -24,10 +24,11 @@ namespace Aevareth.Adventure
         public int Level { get; }
         public int Hp { get; }
         public int MaxHp { get; }
+        public int DifficultyTier { get; }
         public bool IsActive { get; }
         public bool IsDefeated => Hp <= 0;
-        internal BattleEnemyMemberView(MonsterDefinition definition, int level, int hp, int maxHp, bool active)
-        { Definition = definition; Level = level; Hp = hp; MaxHp = maxHp; IsActive = active; }
+        internal BattleEnemyMemberView(MonsterDefinition definition, int level, int hp, int maxHp, int difficultyTier, bool active)
+        { Definition = definition; Level = level; Hp = hp; MaxHp = maxHp; DifficultyTier = difficultyTier; IsActive = active; }
     }
 
     public sealed partial class BattleState
@@ -58,8 +59,9 @@ namespace Aevareth.Adventure
         public BattleEnemyMemberView GetEnemyTeamMember(int index)
         {
             if(index<0||index>=EnemyTeamCount)throw new ArgumentOutOfRangeException(nameof(index));
-            if(_enemyTeam==null)return new BattleEnemyMemberView(_enemyDefinition,EnemyLevel,EnemyHp,EnemyMaxHp,true);
-            var slot=_enemyTeam[index];return new BattleEnemyMemberView(slot.Definition,slot.Level,slot.Fighter.Hp,slot.Fighter.Stats.MaxHp,index==ActiveEnemyIndex);
+            if (_enemyTeam == null) return new BattleEnemyMemberView(_enemyDefinition, EnemyLevel, EnemyHp, EnemyMaxHp, DifficultyTier, true);
+            var slot = _enemyTeam[index];
+            return new BattleEnemyMemberView(slot.Definition, slot.Level, slot.Fighter.Hp, slot.Fighter.Stats.MaxHp, slot.DifficultyTier, index == ActiveEnemyIndex);
         }
 
         /// <summary>Configures a fixed trainer team before any turns; the first opponent is the existing enemy.</summary>

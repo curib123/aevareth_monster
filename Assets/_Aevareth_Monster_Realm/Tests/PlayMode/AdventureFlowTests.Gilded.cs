@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator GildedHomeArtworkTrainsNonActiveMonsterAndReopeningDoesNotDuplicateSpending()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
-            File.WriteAllText(WorldPath,"{\"version\":11,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}],\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":7}]}");
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}],\"monsterHealth\":[{\"monsterId\":\"aquafin\",\"hp\":7}]}");
             yield return LoadScene(HomePath);
             var home=SceneComponent<HomeScreen>();var session=AppRoot.Instance.World;
             var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster!=null&&c.Monster.Id=="aquafin");
@@ -54,7 +54,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest]
         public IEnumerator GildedHomeCardBodySelectsSavedEvolutionWithoutOpeningTraining()
         {
-            File.WriteAllText(WorldPath,"{\"version\":11,\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
+            File.WriteAllText(WorldPath,"{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"flampio\",\"capturedMonsterIds\":[\"aquafin\"],\"monsterExperience\":[{\"monsterId\":\"aquafin\",\"experience\":"+MonsterGrowth.ExperienceForLevel(10)+"}]}");
             yield return LoadScene(HomePath);
             var home=SceneComponent<HomeScreen>();var card=Object.FindObjectsByType<MonsterRestCard>().Single(c=>c.Monster!=null&&c.Monster.Id=="aquafin");
             yield return ClickGildedAt((RectTransform)card.transform,new Vector2(.24f,.48f));

@@ -49,8 +49,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-main-1-record
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 740
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-2
@@ -82,8 +82,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-main-2-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 850
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-3
@@ -130,8 +130,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1070
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-route-a
@@ -155,8 +155,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-route-a-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 845
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-route-b
@@ -180,8 +180,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-route-b-witness
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 845
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-4
@@ -216,8 +216,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-main-4-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 1190
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-main-5
@@ -263,8 +263,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1430
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-dark
       Count: 2
@@ -292,8 +292,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-camp-wild-meadow-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-wild-canopy
@@ -315,8 +315,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-camp-wild-canopy-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-wild-ruins
@@ -338,8 +338,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-camp-wild-ruins-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-sentinel
@@ -361,8 +361,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-camp-sentinel-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-guardian
@@ -384,8 +384,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-camp-guardian-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-camp-sparring
@@ -407,8 +407,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-camp-sparring-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-watchkeepers-name-evidence
@@ -433,8 +433,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-watchkeepers-name-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-watchkeepers-name-mechanism
@@ -484,8 +484,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-watchkeepers-name-mechanism-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-watchkeepers-name-resolution
@@ -528,8 +528,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-watchkeepers-name-resolution-custodians
       Correct: 1
     RewardCoins: 115
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -556,8 +556,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-village-fear-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-village-fear-mechanism
@@ -608,8 +608,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-village-fear-resolution
@@ -652,8 +652,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-village-fear-resolution-custodians
       Correct: 1
     RewardCoins: 115
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -680,8 +680,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-lost-choir-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-lost-choir-mechanism
@@ -731,8 +731,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-lost-choir-resolution
@@ -775,8 +775,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-lost-choir-resolution-custodians
       Correct: 1
     RewardCoins: 115
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -803,8 +803,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-buried-refuge-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-buried-refuge-mechanism
@@ -855,8 +855,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-buried-refuge-resolution
@@ -899,8 +899,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-buried-refuge-resolution-custodians
       Correct: 1
     RewardCoins: 115
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -927,8 +927,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-patient-relic-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-patient-relic-mechanism
@@ -978,8 +978,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-patient-relic-resolution
@@ -1022,8 +1022,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-patient-relic-resolution-custodians
       Correct: 1
     RewardCoins: 115
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1050,8 +1050,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-false-register-evidence-preserve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-false-register-mechanism
@@ -1101,8 +1101,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 605
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-false-register-resolution
@@ -1143,8 +1143,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-false-register-resolution-custodians
       Correct: 1
     RewardCoins: 115
-    RewardExperience: 760
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1194,8 +1194,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-legendary-trace-records
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 880
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-legendary-invitation
@@ -1249,8 +1249,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 1000
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-legendary-resolution
@@ -1278,8 +1278,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-legendary-resolution-record
       Correct: 1
     RewardCoins: 180
-    RewardExperience: 1170
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -1304,8 +1304,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-champion-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-elite-camp
@@ -1328,8 +1328,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-elite-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-legendary-camp
@@ -1352,8 +1352,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-legendary-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-08-camp
@@ -1376,8 +1376,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-08-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: concord-tower-18-camp
@@ -1400,8 +1400,8 @@ MonoBehaviour:
       - adventure-choice-concord-tower-18-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 1
   - Id: umbral-hollow-act-civilian-names-witness
@@ -1425,8 +1425,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 435
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-record
@@ -1450,8 +1450,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-approach
@@ -1481,8 +1481,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 545
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-mechanism
@@ -1528,8 +1528,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-dispute
@@ -1577,8 +1577,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 655
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-action
@@ -1610,8 +1610,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 710
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-balance
@@ -1657,8 +1657,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 765
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-1
@@ -1682,8 +1682,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 385
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-2
@@ -1729,8 +1729,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-2-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-3
@@ -1760,8 +1760,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-4
@@ -1807,8 +1807,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 515
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-5
@@ -1838,8 +1838,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-6
@@ -1885,8 +1885,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-6-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 535
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-extension-7
@@ -1916,8 +1916,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-conclusion
@@ -1947,8 +1947,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-conclusion-paired
       Correct: 1
     RewardCoins: 154
-    RewardExperience: 880
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-trial-a-camp
@@ -1971,8 +1971,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-civilian-names-trial-b-camp
@@ -1995,8 +1995,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-civilian-names-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-witness
@@ -2020,8 +2020,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 435
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-record
@@ -2045,8 +2045,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-approach
@@ -2076,8 +2076,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 545
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-mechanism
@@ -2123,8 +2123,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-dispute
@@ -2173,8 +2173,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-dispute-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 655
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-action
@@ -2206,8 +2206,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 710
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-balance
@@ -2254,8 +2254,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-balance-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 765
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-1
@@ -2279,8 +2279,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 385
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-2
@@ -2326,8 +2326,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-2-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-3
@@ -2357,8 +2357,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-4
@@ -2404,8 +2404,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 515
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-5
@@ -2435,8 +2435,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-6
@@ -2482,8 +2482,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-6-solve
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 535
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-extension-7
@@ -2513,8 +2513,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-conclusion
@@ -2544,8 +2544,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-conclusion-paired
       Correct: 1
     RewardCoins: 154
-    RewardExperience: 880
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-trial-a-camp
@@ -2568,8 +2568,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-answering-choir-trial-b-camp
@@ -2592,8 +2592,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-answering-choir-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-witness
@@ -2616,8 +2616,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-witness-listen
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 435
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-record
@@ -2641,8 +2641,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-record-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 490
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-approach
@@ -2672,8 +2672,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-approach-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 545
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-mechanism
@@ -2719,8 +2719,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 600
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-dispute
@@ -2769,8 +2769,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 655
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-action
@@ -2802,8 +2802,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-action-route-b
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 710
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-balance
@@ -2849,8 +2849,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 765
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-1
@@ -2874,8 +2874,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-1-inspect
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 385
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-2
@@ -2921,8 +2921,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-3
@@ -2952,8 +2952,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-3-independent
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 450
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-4
@@ -2999,8 +2999,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 515
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-5
@@ -3030,8 +3030,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-5-alternate
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 460
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-6
@@ -3077,8 +3077,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 535
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-extension-7
@@ -3108,8 +3108,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-extension-7-annotated
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 470
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-conclusion
@@ -3139,8 +3139,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-conclusion-paired
       Correct: 1
     RewardCoins: 154
-    RewardExperience: 880
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-trial-a-camp
@@ -3163,8 +3163,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-trial-a-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-act-refuge-exit-trial-b-camp
@@ -3187,8 +3187,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-act-refuge-exit-trial-b-camp-rest
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-star-1
@@ -3212,8 +3212,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-1-continue
       Correct: 1
     RewardCoins: 100
-    RewardExperience: 29528
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-star-2
@@ -3238,8 +3238,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-2-continue
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 39862
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: elder-nectar
       Count: 1
@@ -3264,8 +3264,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-3-victory
       Correct: 1
     RewardCoins: 120
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-star-4
@@ -3290,8 +3290,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-4-continue
       Correct: 1
     RewardCoins: 110
-    RewardExperience: 33957
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: vital-draught
       Count: 1
@@ -3318,8 +3318,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-5-continue
       Correct: 1
     RewardCoins: 130
-    RewardExperience: 44291
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-star-6
@@ -3342,8 +3342,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-6-victory
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-star-7
@@ -3368,8 +3368,8 @@ MonoBehaviour:
       - adventure-choice-umbral-hollow-star-7-continue
       Correct: 1
     RewardCoins: 150
-    RewardExperience: 540
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: prism-dark
       Count: 4
@@ -3398,8 +3398,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-local-watch-lamp
@@ -3421,8 +3421,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 46
-    RewardExperience: 205
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-local-choir-bell-offer
@@ -3445,8 +3445,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-local-choir-bell
@@ -3468,8 +3468,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 46
-    RewardExperience: 205
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards:
     - ItemId: draw-ticket
       Count: 1
@@ -3496,8 +3496,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-local-refuge-door
@@ -3519,8 +3519,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 1
     RewardCoins: 69
-    RewardExperience: 205
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   - Id: umbral-hollow-inquiry-safe-lights
@@ -3549,8 +3549,8 @@ MonoBehaviour:
       GrantedFlags: []
       Correct: 0
     RewardCoins: 0
-    RewardExperience: 0
     RewardCrystals: 0
+    RewardExperience: 0
     Rewards: []
     Postgame: 0
   Quests:

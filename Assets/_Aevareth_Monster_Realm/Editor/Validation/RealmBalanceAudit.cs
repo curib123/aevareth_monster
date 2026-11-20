@@ -46,7 +46,7 @@ namespace Aevareth.Editor
         [Serializable] public sealed class CampaignWorld
         {
             public string World;public int GuardianLevel,ActiveBeforeGuardian,MainActivities,RequiredWitnessActivities,TrialVictories,OriginalVictories;
-            public int QuestExperience,RawQuestExperience,BattleExperience,AppliedExperience,DiscardedAtCap,CatchUpExperience;public int[] PartyLevels,PartyExperience;
+            public int BattleExperience,AppliedExperience,DiscardedAtCap;public int[] PartyLevels,PartyExperience;
         }
         [Serializable] public sealed class Campaign
         {
@@ -91,7 +91,7 @@ namespace Aevareth.Editor
             }
             finally{UnityEngine.Object.DestroyImmediate(expected);}
             ValidateFirstClearBattles(catalog,maps);
-            var campaigns=new[]{CampaignAudit(catalog,maps,"expanded-solo",1,true),CampaignAudit(catalog,maps,"expanded-party3-round-robin",3,true),CampaignAuditWithCatchUp(catalog,maps,"expanded-party3-free-earned-rest",3,true,true),CampaignAudit(catalog,maps,"original-51-only",1,false)};
+            var campaigns=new[]{CampaignAudit(catalog,maps,"expanded-solo",1,true),CampaignAudit(catalog,maps,"expanded-party3-round-robin",3,true),CampaignAudit(catalog,maps,"original-51-only",1,false)};
             var trials=new List<Trial>();
             foreach(var monster in species)
             {
@@ -118,7 +118,7 @@ namespace Aevareth.Editor
             var findings=new List<string>();
             foreach(var campaign in campaigns.Where(c=>c.Policy!="original-51-only"))
             {
-                if(campaign.FirstCapWorld>=0&&campaign.FirstCapWorld<9)findings.Add(campaign.Policy+" reaches level100 by realm "+(campaign.FirstCapWorld+1)+"; flat quest EXP and battle density need a regional EXP budget before final tuning.");
+                if(campaign.FirstCapWorld>=0&&campaign.FirstCapWorld<9)findings.Add(campaign.Policy+" reaches level 100 by realm "+(campaign.FirstCapWorld+1)+". Review battle rewards and encounter density together.");
                 foreach(var w in campaign.Worlds.Where(w=>w.ActiveBeforeGuardian-w.GuardianLevel>8))findings.Add(campaign.Policy+" reaches "+w.World+" guardian at active level"+w.ActiveBeforeGuardian+" versus guardian"+w.GuardianLevel+". Compare main reward budgets and original encounter levels together.");
             }
             if(trials.Any(t=>t.IllegalActions>0)||bounds.Any(b=>!b.Bounded))findings.Add("Invariant failure: inspect illegal bot actions or effective-stat bounds before using outcome comparisons.");
@@ -127,7 +127,7 @@ namespace Aevareth.Editor
             var report=new Report{Unity=Application.unityVersion,Identity=PlayerSettings.companyName+"/"+PlayerSettings.productName,TimestampUtc=DateTime.UtcNow.ToString("O"),
                 Species=species.Length,Worlds=maps.Length,MaximumRounds=120,UniqueCapturePairs=100,ProbabilityObservations=captures.Length*3,Levels=Levels,Seeds=Seeds,Builds=Builds,
                 RulesResource=GameBalance.ResourcePath,BotPolicy="Native seeded generated learnset; enemy equips four actual moves; visible enemy intent power/status/passives inform survival estimates; four slots chosen for high damage, a sustainable direct move and shield/debuff; legal finite uses; finishing hit, survival shield/cleanse, drain and status estimates; neutral basic strike after useful moves deplete. Enemy uses actual deterministic authored strategy and bounded training. Full HP/uses reset only between independent trials; no items or cross-element manual training.",
-                CampaignOrder="The current campaign follows the saved MainActivityIds and their prerequisite activity/choice closure. The original 51-fight row is a historical comparison. The three-companion projection rotates active recipients and applies the configured entry and Guardian camp floors in its earned-rest variant. This projection assumes every scheduled battle is won and excludes shared EXP, capture and loot.",
+                CampaignOrder="The current campaign follows the saved MainActivityIds and their prerequisite activity/choice closure. The original 51-fight row is a historical comparison. The three-companion projection rotates active recipients. Wins assume one opponent at the authored node level and exclude shared EXP, capture and loot.",
                 Limitations="Seeded bot observations are reproducible comparisons, not optimal-play or statistical win-rate certification. Solo path is optimistic successful-first-attempt completion with free rest and no optional/postgame/repeat encounters. World travel feasibility is owned by content graph validation. Fixed-HP capture attempt estimates assume independent rolls and exclude changing HP, stock and enemy responses. Several level1builds coincide because their point budget is zero. No human hours, mobile performance, audio or subjective difficulty claim.",
                 Findings=findings.ToArray(),UsedPlayerSkillIds=trials.SelectMany(t=>t.Moves).Where(m=>m.Spent>0).Select(m=>m.Id).Distinct(StringComparer.Ordinal).OrderBy(id=>id,StringComparer.Ordinal).ToArray(),
                 UnusedPlayerSkillIds=BattleSkills.All.Select(s=>s.Id).Except(trials.SelectMany(t=>t.Moves).Where(m=>m.Spent>0).Select(m=>m.Id),StringComparer.Ordinal).OrderBy(id=>id,StringComparer.Ordinal).ToArray(),
@@ -203,7 +203,7 @@ namespace Aevareth.Editor
             row.Moves=skills.Select((skill,index)=>new MoveUse{Id=skill.Id,Kind=skill.Kind.ToString(),Behavior=skill.Behavior.ToString(),Started=skill.MaxUses,Remaining=battle.GetSkillUses(index),Spent=skill.MaxUses-battle.GetSkillUses(index)}).ToArray();
             if(row.EnemyUsesSpent>battle.EnemySkills.Sum(skill=>skill.MaxUses))row.IllegalActions++;
             row.UsesSpent=initial-remaining;row.Turns=battle.TurnNumber;row.Victory=battle.Victory;row.Stalled=!battle.IsOver;row.PlayerHp=battle.PlayerHp;row.EnemyHp=battle.EnemyHp;
-            row.Experience=row.Victory?MonsterGrowth.RewardExperience(enemyLevel,boss,boss,playerLevel):0;return row;
+            row.Experience=row.Victory?MonsterGrowth.RewardExperience(enemyLevel,boss,boss,playerLevel,tier):0;return row;
         }
 
         private static StatAllocation Allocation(MonsterDefinition monster,int level,string build)
@@ -313,26 +313,20 @@ namespace Aevareth.Editor
         private static bool IsMainTrial(MapNodeDefinition node)=>node.Id.StartsWith("adv-",StringComparison.Ordinal)&&node.Id.Contains("-act-")&&(node.Id.EndsWith("-trial-a",StringComparison.Ordinal)||node.Id.EndsWith("-trial-b",StringComparison.Ordinal));
         private sealed class CampaignSimulator
         {
-            internal RealmAdventureCatalog Catalog;internal MapDefinition[] Maps;internal int[] Xp;internal bool Expanded,CatchUp;
+            internal RealmAdventureCatalog Catalog;internal MapDefinition[] Maps;internal int[] Xp;internal bool Expanded;
             internal int Events;internal HashSet<string> Completed=new HashSet<string>(StringComparer.Ordinal),Flags=new HashSet<string>(StringComparer.Ordinal),Visiting=new HashSet<string>(StringComparer.Ordinal);
             internal CampaignWorld World;internal Campaign Result;
-            internal void ApplyFloor(int level)
-            {
-                int floor=MonsterGrowth.ExperienceForLevel(level);
-                for(int i=0;i<Xp.Length;i++)
-                {
-                    int add=Math.Max(0,floor-Xp[i]);Xp[i]+=add;World.CatchUpExperience+=add;
-                }
-            }
-            internal void Award(int amount,bool quest)
-            {int index=Events%Xp.Length,before=Xp[index];Xp[index]=(int)Math.Min(MonsterGrowth.MaxExperience,(long)Xp[index]+Math.Max(0,amount));World.AppliedExperience+=Xp[index]-before;World.DiscardedAtCap+=amount-(Xp[index]-before);if(quest)World.QuestExperience+=amount;else World.BattleExperience+=amount;Events++;}
+            internal void Award(int amount)
+            {int index=Events%Xp.Length,before=Xp[index];Xp[index]=(int)Math.Min(MonsterGrowth.MaxExperience,(long)Xp[index]+Math.Max(0,amount));World.AppliedExperience+=Xp[index]-before;World.DiscardedAtCap+=amount-(Xp[index]-before);World.BattleExperience+=amount;Events++;}
             internal void Battle(MapDefinition map,MapNodeDefinition node)
             {
                 string key=map.Id+"/"+node.Id;if(!Completed.Add(key))return;
                 if(Expanded)foreach(string flag in node.AdventureRequiredFlags)Require(flag);
-                int level=MonsterGrowth.LevelFromExperience(Xp[Events%Xp.Length]);bool trainer=node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss;
+                int leadExperience=Xp[Events%Xp.Length];
+                int level=MonsterGrowth.LevelFromExperience(leadExperience);bool trainer=node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss;
                 if(node.Id=="guardian")World.ActiveBeforeGuardian=level;
-                Award(MonsterGrowth.RewardExperience(node.Level,trainer,node.Trigger==NodeTrigger.Boss,level),false);
+                int reward=MonsterGrowth.RewardExperience(node.Level,trainer,node.Trigger==NodeTrigger.Boss,level,node.DifficultyTier);
+                Award(Expanded ? CampaignBattleExperience.ForFirstVictory(map,node,leadExperience,reward) : reward);
                 // In the Falling Star every mandatory fight is counted once as a campaign victory, even where it stands on a retired act's trial node.
                 if(!Expanded&&IsMainTrial(node)){World.TrialVictories++;Result.TrialVictories++;}else{World.OriginalVictories++;Result.OriginalVictories++;}
                 if(!string.IsNullOrEmpty(node.GrantedStoryFlag))Flags.Add(node.GrantedStoryFlag);
@@ -365,21 +359,18 @@ namespace Aevareth.Editor
                 }
                 if(selected==null)throw new InvalidOperationException("No valid canonical choice for "+activity.Id);
                 Completed.Add(activity.Id);Flags.Add(AdventureFlags.Done(activity.Id));Flags.Add(AdventureFlags.Choice(activity.Id,selected.Id));foreach(string flag in selected.GrantedFlags)Flags.Add(flag);
-                World.RawQuestExperience+=activity.RewardExperience;if(activity.RewardExperience>0)Award(MonsterGrowth.RewardQuestExperience(activity.RewardExperience),true);Result.Activities++;
+                Result.Activities++;
                 if(canonical)World.MainActivities++;else World.RequiredWitnessActivities++;Visiting.Remove(activity.Id);
             }
         }
         public static Campaign CampaignAudit(RealmAdventureCatalog catalog,MapDefinition[] maps,string policy,int partySize,bool expanded)
-            =>CampaignAuditWithCatchUp(catalog,maps,policy,partySize,expanded,false);
-        private static Campaign CampaignAuditWithCatchUp(RealmAdventureCatalog catalog,MapDefinition[] maps,string policy,int partySize,bool expanded,bool catchUp)
         {
             if(catalog==null||maps==null||maps.Length!=10||partySize<1||partySize>3)throw new ArgumentException("Canonical campaign audit requires ten maps and one to three active recipients.");
-            var sim=new CampaignSimulator{Catalog=catalog,Maps=maps,Xp=new int[partySize],Expanded=expanded,CatchUp=catchUp,Result=new Campaign{Policy=policy}};var worlds=new List<CampaignWorld>();
+            var sim=new CampaignSimulator{Catalog=catalog,Maps=maps,Xp=new int[partySize],Expanded=expanded,Result=new Campaign{Policy=policy}};var worlds=new List<CampaignWorld>();
             sim.Xp[0] = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
             for(int world=0;world<maps.Length;world++)
             {
                 var map=maps[world];sim.World=new CampaignWorld{World=map.Id,GuardianLevel=map.Nodes.Single(n=>n.Id=="guardian").Level};
-                if(sim.CatchUp&&GameBalance.Current.EarnedCatchUpEnabled)sim.ApplyFloor(GameBalance.Current.CatchUpLevel(world));
                 if(expanded)
                 {
                     // The Falling Star: seven steps per world. The fought ones (a friendly duel and the Guardian) are battles; the rest are quest steps.
@@ -388,8 +379,6 @@ namespace Aevareth.Editor
                         var step=catalog.FindActivity(id);
                         if(step.Kind==AdventureKind.Challenge)
                         {
-                            if(step.NodeId=="guardian"&&sim.CatchUp&&GameBalance.Current.EarnedCatchUpEnabled)
-                                sim.ApplyFloor(GameBalance.Current.GuardianReadyLevel(world));
                             sim.Battle(map,map.Nodes.Single(n=>n.Id==step.NodeId));
                             sim.Completed.Add(step.Id);sim.Flags.Add(AdventureFlags.Done(step.Id));sim.World.MainActivities++;
                         }

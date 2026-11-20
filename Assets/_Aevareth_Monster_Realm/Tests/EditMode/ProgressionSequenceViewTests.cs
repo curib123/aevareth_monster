@@ -105,19 +105,20 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void SkipShowsTheExactFinalExpLevelStageAndSprite()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,880,1097);
+            int finalExperience = MonsterGrowth.ExperienceForLevel(10) + 17;
+            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),finalExperience);
             Preview(receipt,"Experience",0f);
             Call("SkipAnimation");
             Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));
-            Assert.That(Value("DisplayedExperience"),Is.EqualTo(1097));
+            Assert.That(Value("DisplayedExperience"),Is.EqualTo(finalExperience));
             Assert.That(Value("DisplayedLevel"),Is.EqualTo(10));
             Assert.That(Value("DisplayedStage"),Is.EqualTo(2));
             Assert.That(_portrait.sprite,Is.SameAs(_second));
-            Assert.That(receipt.AfterExperience,Is.EqualTo(1097));
+            Assert.That(receipt.AfterExperience,Is.EqualTo(finalExperience));
         }
         [Test] public void EvolutionPreviewKeepsTheProducedOldFormUntilItsTransformation()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
             Preview(receipt,"Evolution",.1f);
             Assert.That(_portrait.sprite,Is.SameAs(_first));
             Assert.That(Value("Phase").ToString(),Is.EqualTo("Evolution"));
@@ -126,7 +127,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void LevelAndEvolutionMotionSettleAndSkipRestoresEveryTransient()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
             Preview(receipt,"LevelUp",0f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
             Preview(receipt,"LevelUp",.5f); Assert.That(_portrait.rectTransform.localScale.x,Is.GreaterThan(1f));
             Preview(receipt,"LevelUp",1f); Assert.That(_portrait.rectTransform.localScale.x,Is.EqualTo(1f).Within(.001f));
@@ -151,7 +152,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void EvolutionRevealMomentCrossfadesTheTwoAuthoredFormsAndSettlesAtFullSize()
         {
-            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1080);
+            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
             const float reveal = .55f;
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_evolutionRevealMoment").floatValue = reveal;
@@ -177,7 +178,7 @@ namespace Aevareth.Tests.EditMode
             var serialized=new SerializedObject(_controller);
             serialized.FindProperty("_skills").objectReferenceValue=skills;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
             Preview(receipt,"SkillUnlocked",0f);
             Assert.That(skills.rectTransform.localScale.x,Is.LessThan(.95f),"The skill name starts small and pops in.");
             Preview(receipt,"SkillUnlocked",.5f);
@@ -198,7 +199,7 @@ namespace Aevareth.Tests.EditMode
             var serialized = new SerializedObject(_controller);
             serialized.FindProperty("_advance").objectReferenceValue = advance;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1080);
+            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
             Preview(receipt, "SkillUnlocked", .5f);
             Assert.That(advance.gameObject.activeSelf, Is.False, "The skill reveal has no skip control at all.");
             Preview(receipt, "LevelUp", .5f);
@@ -214,7 +215,7 @@ namespace Aevareth.Tests.EditMode
             serialized.FindProperty("_skillArt").objectReferenceValue = skillArt;
             serialized.FindProperty("_skillElementType").objectReferenceValue = elementType;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            var receipt = MonsterProgressionRecord.Preview(_monster, 880, 1080);
+            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
             Assert.That(receipt.NewSkills.Count, Is.GreaterThan(0), "This XP range must cross a skill-learning milestone for the test to mean anything.");
             BattleSkill skill = receipt.NewSkills[0];
             Preview(receipt, "SkillUnlocked", 0f);
@@ -223,7 +224,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void ReducedMotionAndReducedFlashKeepTheEvolutionReadableAndStill()
         {
-            var receipt=MonsterProgressionRecord.Preview(_monster,880,1080);
+            var receipt=MonsterProgressionRecord.Preview(_monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
             AevarethUiPreferences.ReducedMotion=true;
             Preview(receipt,"Evolution",.55f);
             Assert.That(_portrait.rectTransform.localScale,Is.EqualTo(Vector3.one));
@@ -238,7 +239,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void BatchSummaryHandlesMultipleMonstersAndDeduplicatesRepeatedParticipants()
         {
             var first=MonsterProgressionRecord.Preview(_monster,0,100);
-            var second=MonsterProgressionRecord.Preview(_other,880,1080);
+            var second=MonsterProgressionRecord.Preview(_other,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10));
             ((ProgressionSequenceController)_controller).Present(new[] { first, second, first }, false);
             Assert.That(Value("ParticipantCount"),Is.EqualTo(2));
             Assert.That(Value("Phase").ToString(),Is.EqualTo("Summary"));

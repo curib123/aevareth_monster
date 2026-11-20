@@ -5,6 +5,27 @@ namespace Aevareth.Adventure
     /// <summary>Splits one existing encounter reward among companions with meaningful battle outcomes.</summary>
     public static class BattleExperienceDistribution
     {
+        internal static int EncounterReward(BattleState battle, NodeTrigger trigger)
+        {
+            if (!battle.Victory || (trigger != NodeTrigger.Wild && trigger != NodeTrigger.Trainer && trigger != NodeTrigger.Boss))
+                return 0;
+
+            int leadLevel = battle.GetPartyMember(0).Level;
+            bool isTrainer = trigger == NodeTrigger.Trainer || trigger == NodeTrigger.Boss;
+            bool isBoss = trigger == NodeTrigger.Boss;
+            int total = 0, highest = 0;
+            for (int i = 0; i < battle.EnemyTeamCount; i++)
+            {
+                var enemy = battle.GetEnemyTeamMember(i);
+                int reward = MonsterGrowth.RewardExperience(enemy.Level, isTrainer, isBoss, leadLevel, enemy.DifficultyTier);
+                total += reward;
+                highest = Math.Max(highest, reward);
+            }
+
+            // Share one pool. Extra opponents increase it at a reduced rate, regardless of roster order.
+            return highest + (int)Math.Round((total - highest) * 0.65, MidpointRounding.AwayFromZero);
+        }
+
         public static int[] Calculate(int reward, BattleState battle, WorldProgress progress)
         {
             if (battle == null) throw new ArgumentNullException(nameof(battle));

@@ -203,8 +203,7 @@ namespace Aevareth.UI
                     if (end != boundary || stepIndex >= record.Levels.Count) continue;
                     if (fanfare) yield return null; // The completed bar is visible before the next level resets it.
                     ProgressionLevelStep step = record.Levels[stepIndex++];
-                    DisplayedLevel = step.Level;
-                    StageLabel();
+                    SetExp(cursor, step.Level, false);
                     Set(_growthSummary, LevelText(record, step));
                     SetPhase(ProgressionPhase.LevelUp, "LEVEL UP!  Lv. " + step.BeforeLevel + " → " + step.Level);
                     Set(_skills, "+" + step.PointsEarned + " manual stat point" + (step.PointsEarned == 1 ? "" : "s"));
@@ -353,7 +352,7 @@ namespace Aevareth.UI
         {
             MonsterStats a = record.BeforeStats, b = record.AfterStats;
             string growth = record.FinalStage > record.InitialStage ? "EVOLVED TO STAGE " + record.FinalStage
-                : record.Levels.Count > 0 ? "LEVEL UP!" : "JOURNEY GROWTH";
+                : record.Levels.Count > 0 ? "LEVEL UP!" : "EXPERIENCE GAINED";
             // The old XP summary remains a useful accessible text equivalent to the animated panel.
             return record.DisplayName + " +" + record.EarnedExperience + " XP · Lv. " + record.BeforeLevel + " → " + record.FinalLevel +
                 "\n" + growth + " · HP " + b.MaxHp + " (+" + (b.MaxHp-a.MaxHp) + ") · OFF " + b.Offence + " (+" + (b.Offence-a.Offence) + ")" +

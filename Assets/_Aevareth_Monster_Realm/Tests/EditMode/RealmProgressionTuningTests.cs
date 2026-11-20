@@ -35,9 +35,6 @@ namespace Aevareth.Tests.EditMode
             var enemy=typeof(BattleState).GetField("_enemy",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(battle);
             enemy.GetType().GetField("Hp",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(enemy,hp);
         }
-        [Test] public void DefaultBattleExperienceScalePreservesThresholdsAndHalfPeerReward()
-        {Assert.That(MonsterGrowth.ExperienceForLevel(40),Is.EqualTo(16380));Assert.That(MonsterGrowth.RewardExperience(40,false,false,40),Is.EqualTo(410));Assert.That(MonsterGrowth.RewardExperience(40,true,false,40),Is.EqualTo(615));Assert.That(MonsterGrowth.RewardExperience(40,true,true,40),Is.EqualTo(1025));}
-
         [Test]
         public void SuccessorOrdinaryHabitatsStayWithinFiveTypicalStrikes()
         {
@@ -94,43 +91,34 @@ namespace Aevareth.Tests.EditMode
                 foreach (string id in story.Chapters.Single(c => c.MapId == world.Id).MainActivityIds)
                 {
                     var step = story.Activities.Single(a => a.Id == id);
-                    if (step.Kind != AdventureKind.Challenge)
-                    {
-                        xp += MonsterGrowth.RewardQuestExperience(step.RewardExperience);
-                        continue;
-                    }
+                    if (step.Kind != AdventureKind.Challenge) continue;
                     var node = map.Nodes.Single(n => n.Id == step.NodeId);
                     int level = MonsterGrowth.LevelFromExperience(xp);
                     bool guardian = node.Trigger == NodeTrigger.Boss;
                     if (guardian)
                     {
                         int target = GameBalance.Current.GuardianReadyLevel(world.Index);
-                        Assert.That(level, Is.InRange(target - 1, target + 1), world.Id + " without optional fights or camp catch-up");
+                        Assert.That(level, Is.InRange(target - 1, target + 1), world.Id + " with only mandatory battle EXP");
                     }
-                    else Assert.That(level, Is.InRange(node.Level - 3, node.Level + 2), world.Id + " at the first required fight");
-                    xp += MonsterGrowth.RewardExperience(node.Level, guardian || node.Trigger == NodeTrigger.Trainer, guardian, level);
+                    else Assert.That(level, Is.InRange(node.Level - 4, node.Level + 2), world.Id + " at the first required fight");
+                    int reward = MonsterGrowth.RewardExperience(node.Level, guardian || node.Trigger == NodeTrigger.Trainer, guardian, level, node.DifficultyTier);
+                    xp = Math.Min(MonsterGrowth.MaxExperience, xp + CampaignBattleExperience.ForFirstVictory(map, node, xp, reward));
                 }
             }
         }
-        [Test] public void DefaultQuestRewardIsScaledOnceAndZeroRewardStaysZero()
-        {
-            var m=typeof(MonsterGrowth).GetMethod("RewardQuestExperience",BindingFlags.Public|BindingFlags.Static);Assert.That(m,Is.Not.Null);
-            Assert.That(m.Invoke(null,new object[]{1000}),Is.EqualTo(80));Assert.That(m.Invoke(null,new object[]{0}),Is.EqualTo(0));Assert.That(m.Invoke(null,new object[]{120}),Is.EqualTo(10));
-        }
-        [Test] public void ExplicitFreeRestCatchesUpOwnedCompanionsWithoutChangingAllocationsSeedsOrOwnership()
+        [Test] public void ExplicitFreeRestPreservesExperienceAllocationsSeedsAndOwnership()
         {
             var world=Load(",\"capturedMonsterIds\":[\"reserve\"],\"completedNodes\":[\"tideglass-coast/guardian\"],\"monsterExperience\":[{\"monsterId\":\"hero\",\"experience\":4180}],\"statAllocations\":[{\"monsterId\":\"hero\",\"offence\":10}],\"monsterSkillSeeds\":[{\"monsterId\":\"reserve\",\"seed\":123}]");
             Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(1));Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True,world.LastError);
-            int floor = GameBalance.Current.CatchUpLevel(2);
-            Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(floor));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(floor));Assert.That(world.Progress.GetAllocation("hero").Offence,Is.EqualTo(10));Assert.That(world.Progress.CapturedMonsterIds.Count,Is.EqualTo(1));
+            Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(20));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(1));Assert.That(world.Progress.GetAllocation("hero").Offence,Is.EqualTo(10));Assert.That(world.Progress.CapturedMonsterIds.Count,Is.EqualTo(1));
             Assert.That(File.ReadAllText(_path),Does.Contain("\"seed\": 123"));Assert.That(world.Progress.GetMonsterHp(_hero),Is.EqualTo(world.Progress.GetMonsterStats(_hero).MaxHp));
             int exp=world.Progress.GetMonsterExperience("hero");Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True);Assert.That(world.Progress.GetMonsterExperience("hero"),Is.EqualTo(exp));
         }
-        [Test] public void CatchUpNeverLowersTrainedExperienceAndSaveFailurePublishesNothing()
+        [Test] public void RestNeverChangesTrainedExperienceAndSaveFailurePublishesNothing()
         {
             var world=Load(",\"capturedMonsterIds\":[\"reserve\"],\"completedNodes\":[\"tideglass-coast/guardian\"],\"monsterExperience\":[{\"monsterId\":\"hero\",\"experience\":64780}]");
             File.Delete(_path);Directory.CreateDirectory(_path);Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.False);Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(1));Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(80));
-            Directory.Delete(_path);Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True);Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(80));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(GameBalance.Current.CatchUpLevel(2)));
+            Directory.Delete(_path);Assert.That(world.TryRecoverCompanions("hero",Monsters),Is.True);Assert.That(world.Progress.GetMonsterLevel("hero"),Is.EqualTo(80));Assert.That(world.Progress.GetMonsterLevel("reserve"),Is.EqualTo(1));
         }
         [TestCase(1)] [TestCase(12)] public void RenewalCannotHealMoreThanThirtyPercentOfActualDamage(int offence)
         {
@@ -158,7 +146,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(reopened.TryResumeItemBattle(new[]{_map},Monsters,"hero"),Is.True,reopened.LastError);Assert.That(reopened.Encounter.Level,Is.EqualTo(1));
             var restored=reopened.CreateBattle("hero",Monsters,999);Assert.That(restored.EnemyLevel,Is.EqualTo(1));
             var catalog=CommerceCatalog.CreateDefaults();try{Assert.That(reopened.TryCapturePrism(restored,"prism-land","capture",0),Is.True,reopened.LastError);}finally{Object.DestroyImmediate(catalog);}
-            Assert.That(restored.Captured,Is.True);Assert.That(reopened.Progress.GetMonsterLevel("enemy"),Is.EqualTo(1));Assert.That(reopened.Progress.GetMonsterExperience("hero"),Is.EqualTo(20));
+            Assert.That(restored.Captured,Is.True);Assert.That(reopened.Progress.GetMonsterLevel("enemy"),Is.EqualTo(1));Assert.That(reopened.Progress.GetMonsterExperience("hero"),Is.EqualTo(MonsterGrowth.RewardExperience(1,false,false,1)));
         }
 
         [Test] public void EncounterLevelOverrideAppliesToNewWildBattlesAndPreservesCheckpointLevel()

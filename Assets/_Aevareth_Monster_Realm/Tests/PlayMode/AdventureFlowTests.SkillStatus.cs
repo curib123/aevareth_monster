@@ -160,7 +160,7 @@ namespace Aevareth.Tests.PlayMode
         {
             // The starter now begins with a single level-1 move. Give this fixture an
             // owned, legitimately levelled companion with the two support types it tests.
-            File.WriteAllText(WorldPath, "{\"version\":14,\"activeMonsterId\":\"snowlet\"," +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"snowlet\"," +
                 "\"capturedMonsterIds\":[\"snowlet\"],\"equippedMonsterIds\":[\"snowlet\"]," +
                 "\"monsterExperience\":[{\"monsterId\":\"snowlet\",\"experience\":" + MonsterGrowth.ExperienceForLevel(35) + "}]," +
                 "\"equippedSkills\":[{\"monsterId\":\"snowlet\",\"skillIds\":[\"ice-rime-guard\",\"ice-ice-shield\",\"ice-crystal-focus\",\"ice-glacier-fang\"]}]}");

@@ -62,7 +62,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Assert.That(session.Save(), Is.True);
             var reloaded = new WorldSession(_path);
-            Assert.That(reloaded.LoadedSaveVersion, Is.EqualTo(15));
+            Assert.That(reloaded.LoadedSaveVersion, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(reloaded.Progress.HasSeenMonster("unknown-species"), Is.True);
         }
 
@@ -199,7 +199,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(saved.GetFacing("emberfall-peaks"), Is.EqualTo(NodeFacing.Left));
             Assert.That(saved.HasCompleted("emberfall-peaks", "guardian"), Is.True);
             Assert.That(saved.HasStoryFlag("old-fire-story"), Is.True);
-            Assert.That(saved.GetMonsterExperience("pyrekit"), Is.EqualTo(321));
+            Assert.That(saved.GetMonsterExperience("pyrekit"), Is.EqualTo(251));
             Assert.That(saved.HasSeenMonster("future-species"), Is.True);
             Assert.That(saved.Coins, Is.EqualTo(87));
         }

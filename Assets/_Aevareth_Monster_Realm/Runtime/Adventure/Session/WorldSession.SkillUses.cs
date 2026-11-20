@@ -20,7 +20,6 @@ namespace Aevareth.Adventure
             var owned=GetOwnedMonsters(starterId,catalog);
             if(owned.Count==0) return FarmError("Choose your first companion before visiting the spring.");
             WorldProgress updated=Progress.Copy();
-            ApplyEarnedCatchUp(updated,starterId,catalog);
             foreach(var monster in owned)
             { updated.SetMonsterHp(monster.Id,updated.GetMonsterStats(monster).MaxHp); updated.RestoreSkillUses(monster.Id); updated.ReconcileRecovery(monster,RecoveryNow); }
             updated.GrantStoryFlag("sanctuary-first-rest");

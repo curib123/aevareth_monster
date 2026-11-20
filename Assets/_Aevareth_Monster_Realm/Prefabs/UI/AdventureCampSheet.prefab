@@ -6783,8 +6783,7 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Rest restores every bonded companion's HP and learned move uses for free.
-    Rest also trains earlier companions for your unlocked realms. Choose one Prism
-    for the shared emergency supply. No coins or waiting.
+    Choose one Prism for the shared emergency supply.
 --- !u!1 &7411503001784800527
 GameObject:
   m_ObjectHideFlags: 0

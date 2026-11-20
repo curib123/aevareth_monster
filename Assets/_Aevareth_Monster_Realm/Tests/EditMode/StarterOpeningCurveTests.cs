@@ -112,11 +112,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (string beatId in story.Chapters.Single(c => c.MapId == map.Id).MainActivityIds)
                 {
                     var activity = story.Activities.Single(a => a.Id == beatId);
-                    if (activity.Kind != AdventureKind.Challenge)
-                    {
-                        xp += MonsterGrowth.RewardQuestExperience(activity.RewardExperience);
-                        continue;
-                    }
+                    if (activity.Kind != AdventureKind.Challenge) continue;
                     var node = map.Nodes.Single(n => n.Id == activity.NodeId);
                     int level = MonsterGrowth.LevelFromExperience(xp);
                     bool guardian = node.Trigger == NodeTrigger.Boss;
@@ -145,7 +141,8 @@ namespace Aevareth.Tests.EditMode
                     }
                     Assert.That(battle.Victory, Is.True, "The starter can pass Emerald Falls.");
                     remainingHp = battle.PlayerHp;
-                    xp += MonsterGrowth.RewardExperience(node.Level, false, false, level);
+                    int reward = MonsterGrowth.RewardExperience(battle.EnemyLevel, false, false, level, node.DifficultyTier);
+                    xp += CampaignBattleExperience.ForFirstVictory(map, node, xp, reward);
                 }
             }
             TestContext.WriteLine(id + " trained=" + spendPoints + " solo guardian wins " + wins.Count + "/" + Seeds + ", turns " + Distribution(wins) +

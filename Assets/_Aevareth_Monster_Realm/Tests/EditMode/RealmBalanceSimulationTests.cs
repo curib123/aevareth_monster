@@ -109,6 +109,8 @@ namespace Aevareth.Tests.EditMode
             foreach (var world in report.Worlds)
             {
                 Assert.That(world.Camps, Is.Positive, world.World);
+                Assert.That(world.QuestXp, Is.Zero, world.World + " activity EXP");
+                Assert.That(world.CatchUpXp, Is.Zero, world.World + " rest EXP");
                 var guardian = world.Battles.Last(battle => battle.Location == "guardian");
                 Assert.That(guardian.Outcome, Is.EqualTo("victory"), world.World);
                 Assert.That(guardian.Turns, Is.Positive, world.World);
@@ -118,7 +120,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(world.Battles.Any(battle => battle.Outcome == "stalled"), Is.False, world.World);
                 TestContext.WriteLine($"{world.World}: {string.Join(", ", world.Party)}, Guardian {guardian.LeadLevel}/{guardian.EnemyLevel}" +
                     $" in {guardian.AttemptsAtLocation} attempt(s), {guardian.Turns} turns, {world.Coins} coins, " +
-                    $"{world.BattleXp}/{world.QuestXp}/{world.CatchUpXp} battle/quest/catch-up XP, {world.Camps} camps.");
+                    $"{world.BattleXp}/{world.QuestXp}/{world.CatchUpXp} battle/quest/catch-up XP, {world.Camps} camps, " +
+                    $"{world.TrainingWins}/{world.TrainingBattles} bench training wins ({world.TrainingXp} XP).");
                 switch (strategy)
                 {
                     case RealmCampaignStrategyAudit.Strategy.MainStory:
@@ -139,8 +142,6 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void MandatoryFallingStarFightsAndStepsProjectThePartyLevelAtEachGuardian()
         {
-            // Reported for the record, not a pass mark: only the story's mandatory steps earn experience here. Optional wild battles,
-            // trainers and the earned catch-up (in the second row) are what the player adds on top.
             var catalog=RealmAdventureCatalog.Load();
             var maps=RealmAdventureContent.WorldIds.Select(id=>UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/"+id+".asset")).ToArray();
             var method=AuditType().GetMethod("CampaignAudit",BindingFlags.Public|BindingFlags.Static);Assert.That(method,Is.Not.Null);
@@ -152,27 +153,11 @@ namespace Aevareth.Tests.EditMode
                 var type=world.GetType();
                 lines.Add(type.GetField("World").GetValue(world)+": guardian level "+type.GetField("GuardianLevel").GetValue(world)+
                     ", active level before guardian "+type.GetField("ActiveBeforeGuardian").GetValue(world)+
-                    ", quest xp "+type.GetField("QuestExperience").GetValue(world)+", battle xp "+type.GetField("BattleExperience").GetValue(world));
+                    ", battle xp "+type.GetField("BattleExperience").GetValue(world));
             }
             TestContext.WriteLine("FALLING_STAR_LEVEL_REPORT"+System.Environment.NewLine+string.Join(System.Environment.NewLine,lines));
             Assert.That(lines.Count,Is.EqualTo(10));
-        }
-        [Test] public void EarnedCatchUpProjectsTheAuthoredGuardianCampFloor()
-        {
-            Assert.That(GameBalance.Current.EarnedCatchUpEnabled, Is.True);
-            Assert.That(GameBalance.Current.CatchUpLevelOffset, Is.EqualTo(5));
-            var catalog=RealmAdventureCatalog.Load();
-            var maps=RealmAdventureContent.WorldIds.Select(id=>UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/"+id+".asset")).ToArray();
-            var method=AuditType().GetMethod("CampaignAuditWithCatchUp",BindingFlags.NonPublic|BindingFlags.Static);Assert.That(method,Is.Not.Null);
-            object curve=method.Invoke(null,new object[]{catalog,maps,"earned-catch-up-policy",3,true,true});
-            var worlds=((System.Collections.IEnumerable)curve.GetType().GetField("Worlds").GetValue(curve)).Cast<object>().ToArray();
-            Assert.That(worlds.Length,Is.EqualTo(10));
-            for(int i=0;i<worlds.Length;i++)
-            {
-                var type=worlds[i].GetType();int guardian=(int)type.GetField("GuardianLevel").GetValue(worlds[i]);int active=(int)type.GetField("ActiveBeforeGuardian").GetValue(worlds[i]);
-                Assert.That(active,Is.InRange(GameBalance.Current.GuardianReadyLevel(i),guardian),
-                    "World "+i+" uses the earned preparation floor at its authored Guardian camp.");
-            }
+            Assert.That(Field<int>(curve, "FirstCapWorld"), Is.EqualTo(-1).Or.EqualTo(9));
         }
         [Test] public void CanonicalCampaignAccountsForEveryMandatoryFallingStarFightOnce()
         {

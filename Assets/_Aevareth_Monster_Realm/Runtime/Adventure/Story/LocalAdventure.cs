@@ -182,7 +182,6 @@ namespace Aevareth.Adventure
                     RequiredFlags = flags,
                     Kind = task.Required ? AdventureKind.Puzzle : AdventureKind.Quest,
                     RewardCoins = task.CoinBudget(world.Index),
-                    RewardExperience = task.Required ? 0 : 100 + 15 * world.Index,
                     Choices = task.Actions()
                 });
                 if (task.Required) previous = id;

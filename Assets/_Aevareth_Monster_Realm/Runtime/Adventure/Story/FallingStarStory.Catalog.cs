@@ -42,7 +42,7 @@ namespace Aevareth.Adventure
                         Response = SpokenText(beat.Response), GrantedFlags = flags.ToArray()
                     }
                 },
-                RewardCoins = beat.Coins, RewardExperience = beat.Experience, Rewards = beat.Rewards ?? Array.Empty<ItemGrant>(),
+                RewardCoins = beat.Coins, Rewards = beat.Rewards ?? Array.Empty<ItemGrant>(),
             };
         }
 

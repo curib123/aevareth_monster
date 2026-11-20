@@ -141,7 +141,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.TrySetActiveMonster(capture.Id, starter.Id, new[] { starter, capture }), Is.True);
 
             var loaded = new WorldSession(_savePath);
-            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(15));
+            Assert.That(JsonUtility.FromJson<SaveHeader>(File.ReadAllText(_savePath)).version, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(loaded.Progress.CurrentMapId, Is.EqualTo("meadow"));
             Assert.That(loaded.Progress.HasCompleted("meadow", "guide"), Is.True);
             Assert.That(loaded.Progress.HasStoryFlag("guide-met"), Is.True);
