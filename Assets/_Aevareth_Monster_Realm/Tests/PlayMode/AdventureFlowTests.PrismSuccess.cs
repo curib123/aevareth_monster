@@ -182,8 +182,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
             Assert.That(battle.Captured && battle.Victory && battle.IsOver, Is.True);
             Assert.That(battle.EnemyHp, Is.EqualTo(2));
-            var progression = SceneComponent<ProgressionSequenceController>();
-            if (progression.IsPlaying) progression.SkipAnimation();
+            yield return SettleProgression();
             yield return WaitFor(() => FindObject("Battle Capture Result Card").activeInHierarchy, "The matching Prism result presents the Legendary capture card.");
             Assert.That(FindImage("Capture Result Monster Art").sprite, Is.SameAs(encounter.Enemy.GetFrontForLevel(1)));
             Assert.That(FindImage("Capture Result Prism").sprite, Is.SameAs(prism.Icon));
@@ -232,7 +231,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 Assert.That(FindObject("Battle Capture Result Card").activeInHierarchy,Is.False);
                 Assert.That(FindButton("BattleReturnButton",false).gameObject.activeInHierarchy,Is.False);
-                yield return WaitFor(()=>!progression.IsPlaying,"Companion progression must finish before capture confirmation.");
+                yield return SettleProgression();
             }
             yield return WaitFor(()=>FindObject("Battle Capture Result Card").activeInHierarchy,"Reopening must finish in the capture confirmation.");
             Assert.That(FindImage("Capture Result Prism").sprite,Is.SameAs(prism.Icon),"The selected Prism survives an interrupted presentation.");
@@ -244,7 +243,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("BattleReturnButton").interactable,Is.True);
             Assert.That(new WorldSession(WorldPath).Progress.CapturedMonsterIds,Does.Contain(enemyId));
             mapPath.SetValue(screen,MapPath);
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
         }
 
@@ -384,7 +383,7 @@ namespace Aevareth.Tests.PlayMode
             if(progression.IsPlaying)
             {
                 Assert.That(FindObject("Battle Capture Result Card").activeInHierarchy,Is.False,"Capture confirmation follows the companion's progression.");
-                progression.SkipAnimation();
+                yield return SettleProgression();
             }
             yield return WaitFor(()=>FindObject("Battle Capture Result Card").activeInHierarchy,"A captured monster should open its own confirmation.");
             var capture=FindObject("Battle Capture Result Card");

@@ -23,7 +23,7 @@ namespace Aevareth.Tests.EditMode
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
-        [Test] public void ReceiptEvolutionPreviewsDoNotAlsoShowTheLegacyEvolutionLayer()
+        [Test] public void BattleEvolutionPreviewsStayInTheVictoryCardWithoutAnEvolutionModal()
         {
             var scene=EditorSceneManager.OpenPreviewScene(Root+"Scenes/Battle/Battle.unity");
             try
@@ -32,8 +32,10 @@ namespace Aevareth.Tests.EditMode
                 var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"Data/Adventure/Monsters/flampio.asset");
                 screen.PreviewBattleGrowth(monster,MonsterGrowth.ExperienceForLevel(9),MonsterGrowth.ExperienceForLevel(10),200);
                 Assert.That(screen.GetComponentInChildren<ProgressionSequenceController>().Phase,Is.EqualTo(ProgressionPhase.EvolutionComplete));
-                var legacy=(GameObject)new SerializedObject(screen).FindProperty("_evolutionCelebration").objectReferenceValue;
-                Assert.That(legacy.activeSelf,Is.False,"The receipt presenter owns evolution; the legacy preview must remain hidden.");
+                var controller=screen.GetComponentInChildren<ProgressionSequenceController>();
+                Assert.That(new SerializedObject(screen).FindProperty("_evolutionCelebration"),Is.Null,"The legacy battle evolution layer is retired.");
+                var overlay=(GameObject)new SerializedObject(controller).FindProperty("_modalRoot").objectReferenceValue;
+                Assert.That(overlay.activeSelf,Is.False,"Battle evolution never opens a separate modal.");
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
         }

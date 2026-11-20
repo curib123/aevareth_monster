@@ -84,18 +84,39 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(overlay.GetComponent<Image>().raycastTarget, Is.True);
                 Assert.That(overlay.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null);
                 foreach (string field in new[] { "_portrait", "_afterPortrait", "_effects", "_skillArt", "_skillEffects",
-                    "_travelingSkill", "_saveNotice", "_advance", "_skipSkill", "_evolutionChargeSound", "_skillSound", "_slotSound" })
+                    "_travelingSkill", "_saveNotice", "_advance", "_skipSkill", "_evolutionChargeSound", "_skillSound", "_slotSound",
+                    "_skillCard", "_skillContinue" })
                     Assert.That(data.FindProperty(field).objectReferenceValue, Is.Not.Null, field);
+                var skillCard = (SkillCardPanel)data.FindProperty("_skillCard").objectReferenceValue;
+                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(skillCard.gameObject), Is.SameAs(ElementalCard()),
+                    "The unlocked skill uses the shared Battle World elemental panel.");
+                Assert.That(data.FindProperty("_skillRevealRoot").objectReferenceValue, Is.SameAs(skillCard.gameObject));
+                Assert.That(((SkillArtworkView)data.FindProperty("_skillArt").objectReferenceValue).transform.IsChildOf(skillCard.transform), Is.True);
+                var proceed = (Button)data.FindProperty("_skillContinue").objectReferenceValue;
+                Assert.That(proceed.name, Is.EqualTo("Progression Skill Continue"));
+                Assert.That(proceed.transform.IsChildOf(overlay.transform), Is.True);
+                Assert.That(proceed.gameObject.activeSelf, Is.False);
+                var region = (RectTransform)proceed.transform;
+                Assert.That(region.anchorMin.y, Is.LessThan(.05f), "Continue is fixed at the bottom of the unlock card.");
+                var advance = (Button)data.FindProperty("_advance").objectReferenceValue;
+                Assert.That(advance.transform.IsChildOf(overlay.transform), Is.EqualTo(standalone),
+                    "Battle authors Skip on the Victory card; Home and the World Map keep it on their overlay.");
                 var slots = data.FindProperty("_loadoutSlots");
                 var labels = data.FindProperty("_loadoutSlotLabels");
+                var cards = data.FindProperty("_loadoutSlotCards");
                 Assert.That(slots.arraySize, Is.EqualTo(4));
                 Assert.That(labels.arraySize, Is.EqualTo(4));
+                Assert.That(cards.arraySize, Is.EqualTo(4));
                 for (int i = 0; i < 4; i++)
                 {
                     var button = (Button)slots.GetArrayElementAtIndex(i).objectReferenceValue;
+                    var card = (SkillCardPanel)cards.GetArrayElementAtIndex(i).objectReferenceValue;
                     Assert.That(button.gameObject.name, Is.EqualTo("Progression Skill Slot " + (i + 1)));
                     Assert.That(button.transform.IsChildOf(overlay.transform), Is.True);
-                    Assert.That(labels.GetArrayElementAtIndex(i).objectReferenceValue, Is.EqualTo(button.GetComponentInChildren<Text>(true)));
+                    Assert.That(card.gameObject, Is.SameAs(button.gameObject));
+                    Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(card.gameObject), Is.SameAs(ElementalCard()));
+                    Assert.That(button.colors.disabledColor, Is.EqualTo(Color.white), "Slots must not look disabled while a skill lands.");
+                    Assert.That(labels.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
                 }
                 var sounds = data.FindProperty("_evolutionSounds");
                 Assert.That(sounds.arraySize, Is.EqualTo(10));
@@ -103,6 +124,84 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(sounds.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null, ((MapElement)i).ToString());
             }
         }
+        private static GameObject ElementalCard() =>
+            AssetDatabase.LoadAssetAtPath<GameObject>(AssetsRoot + "Prefabs/UI/Skills/AevarethElementalSkillCard.prefab");
+
+        [Test]
+        public void TheBattleVictoryCardOwnsTheFighterStripAndInCardSkip()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(AssetsRoot + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var data = new SerializedObject(screen);
+                var card = (GameObject)data.FindProperty("_resultCard").objectReferenceValue;
+                var strip = (GameObject)data.FindProperty("_resultFighterStrip").objectReferenceValue;
+                Assert.That(strip, Is.Not.Null);
+                Assert.That(strip.transform.IsChildOf(card.transform), Is.True);
+                Assert.That(strip.activeSelf, Is.False, "The strip appears only for a victory with EXP.");
+                var chips = data.FindProperty("_resultFighterChips");
+                Assert.That(chips.arraySize, Is.EqualTo(WorldSession.PartyCapacity), "One chip per possible battle participant.");
+                for (int i = 0; i < chips.arraySize; i++)
+                {
+                    var chip = (ProgressionFighterChip)chips.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.That(chip, Is.Not.Null);
+                    Assert.That(chip.transform.parent, Is.SameAs(strip.transform));
+                    Assert.That(chip.Portrait, Is.Not.Null); Assert.That(chip.Experience, Is.Not.Null); Assert.That(chip.Level, Is.Not.Null);
+                }
+                var controller = screen.GetComponentInChildren<ProgressionSequenceController>(true);
+                var advance = (Button)new SerializedObject(controller).FindProperty("_advance").objectReferenceValue;
+                Assert.That(advance.name, Is.EqualTo("ProgressionAdvance"));
+                Assert.That(advance.transform.IsChildOf(card.transform), Is.True, "Evolution plays in the Victory card, with its Skip control.");
+                Assert.That(advance.gameObject.activeSelf, Is.False);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test] public void BattleEvolutionIsInlineWhileSkillPhasesOpenTheUnlockModal()
+        {
+            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
+            var view = (ProgressionSequenceController)_controller;
+            foreach (string phase in new[] { "Experience", "LevelUp", "Evolution", "EvolutionComplete" })
+            {
+                Preview(receipt, phase, .5f);
+                Assert.That(view.IsModalVisible, Is.False, phase + " plays inside the Victory card.");
+            }
+            foreach (string phase in new[] { "SkillUnlocked", "SkillChoice", "SkillLearned" })
+            {
+                Preview(receipt, phase, .5f);
+                Assert.That(view.IsModalVisible, Is.True, phase + " opens the Skill Unlock modal.");
+            }
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_standalone").boolValue = true;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            Preview(receipt, "Evolution", .5f);
+            Assert.That(view.IsModalVisible, Is.True, "Home and the World Map keep their own overlay for evolution.");
+        }
+
+        [Test] public void TheSettledUnlockCardWaitsForContinueAndSkipNeverDismissesIt()
+        {
+            var proceed = new GameObject("Continue", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Button>();
+            proceed.transform.SetParent(_root.transform, false);
+            var serialized = new SerializedObject(_controller);
+            serialized.FindProperty("_skillContinue").objectReferenceValue = proceed;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var view = (ProgressionSequenceController)_controller;
+            var receipt = MonsterProgressionRecord.Preview(_monster, MonsterGrowth.ExperienceForLevel(9), MonsterGrowth.ExperienceForLevel(10));
+            Preview(receipt, "SkillUnlocked", .4f);
+            Assert.That(proceed.gameObject.activeSelf, Is.True, "Continue is visible while the card reveals.");
+            Assert.That(proceed.interactable, Is.False, "A revealing card cannot be confirmed yet.");
+            Preview(receipt, "SkillChoice", 1f);
+            Assert.That(proceed.interactable, Is.False, "An open slot choice cannot be skipped by Continue.");
+            Preview(receipt, "SkillLearned", 1f);
+            Assert.That(proceed.interactable, Is.True);
+            Assert.That(view.IsAwaitingSkillContinue, Is.True);
+            Call("SkipAnimation");
+            Assert.That(Value("Phase").ToString(), Is.EqualTo("SkillLearned"), "Skip never dismisses a settled unlock card.");
+            Preview(receipt, "LevelUp", .5f);
+            Assert.That(proceed.gameObject.activeSelf, Is.False, "Continue belongs to the unlock card only.");
+        }
+
         [Test] public void SkipShowsTheExactFinalExpLevelStageAndSprite()
         {
             int finalExperience = MonsterGrowth.ExperienceForLevel(10) + 17;
@@ -267,7 +366,7 @@ namespace Aevareth.Tests.EditMode
         private void Preview(MonsterProgressionRecord record,string phase,float age)
         {
             Type type=_controller.GetType().Assembly.GetType("Aevareth.UI.ProgressionPhase");
-            Call("Preview",record,Enum.Parse(type,phase),age);
+            Call("Preview",record,Enum.Parse(type,phase),age,null);
         }
         private object Value(string name)=>_controller.GetType().GetProperty(name).GetValue(_controller);
         private void Call(string name,params object[] args)=>_controller.GetType().GetMethod(name).Invoke(_controller,args);

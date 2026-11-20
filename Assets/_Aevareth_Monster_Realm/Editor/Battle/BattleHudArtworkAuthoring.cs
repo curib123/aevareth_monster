@@ -437,14 +437,14 @@ namespace Aevareth.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void ResultText(Text text, Font font, int size, TextAnchor alignment)
+        internal static void ResultText(Text text, Font font, int size, TextAnchor alignment)
         {
             text.font = font;text.fontSize = size;text.fontStyle = FontStyle.Bold;text.color = CommerceUi.Ink;
             text.alignment = alignment;text.resizeTextForBestFit = true;text.resizeTextMinSize = Mathf.RoundToInt(size * .8f);
             text.resizeTextMaxSize = size;text.raycastTarget = false;
         }
 
-        private static RectTransform ResultRule(string name, Transform parent, float left, float y, float right, Color color, float thickness)
+        internal static RectTransform ResultRule(string name, Transform parent, float left, float y, float right, Color color, float thickness)
         {
             var rect = parent.Find(name) as RectTransform ?? CommerceUi.Rect(name, parent);
             CommerceUi.Region(rect, left, y, right, y);rect.sizeDelta = new Vector2(0f, thickness);
@@ -452,7 +452,7 @@ namespace Aevareth.Editor
             return rect;
         }
 
-        private static void ResultOutline(Transform parent, Color color)
+        internal static void ResultOutline(Transform parent, Color color)
         {
             foreach (var edge in new[] { ("Top", new Vector2(0, 1), Vector2.one), ("Bottom", Vector2.zero, new Vector2(1, 0)),
                 ("Left", Vector2.zero, new Vector2(0, 1)), ("Right", new Vector2(1, 0), Vector2.one) })

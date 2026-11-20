@@ -53,6 +53,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(controller.IsModalVisible && home.IsCollectionOpen, Is.True);
             Assert.That(FindObject("Progression Skill Card").activeInHierarchy, Is.True);
             Assert.That(session.Progress.GetEquippedSkills(monster).Select(move => move?.Id), Is.EqualTo(slots));
+            for (int i = 0; i < unlocks.Length; i++)
+            {
+                yield return WaitFor(() => controller.IsAwaitingSkillContinue, "Each unlock card settles and waits for Continue.");
+                Assert.That(FindButton("Progression Skill Continue").interactable, Is.True);
+                yield return Click(FindButton("Progression Skill Continue"));
+            }
             yield return WaitFor(() => !controller.gameObject.activeSelf, "Home controls must return after the cinematic.");
             Assert.That(home.IsCollectionOpen, Is.False);
             Assert.That(new WorldSession(WorldPath).HasPendingProgression, Is.False);

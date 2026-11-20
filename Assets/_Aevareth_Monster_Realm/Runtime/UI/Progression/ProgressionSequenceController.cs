@@ -10,9 +10,15 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    public enum ProgressionPhase { Hidden, Experience, LevelUp, SkillUnlocked, Evolution, EvolutionComplete, Summary, SkillChoice }
+    /// <summary>SkillLearned is the settled unlock card waiting for the player's Continue.</summary>
+    public enum ProgressionPhase { Hidden, Experience, LevelUp, SkillUnlocked, Evolution, EvolutionComplete, Summary, SkillChoice, SkillLearned }
 
-    /// <summary>Plays committed progression receipts and passes loadout choices to WorldSession.</summary>
+    /// <summary>
+    /// Plays committed progression receipts and passes loadout choices to WorldSession. Each participant plays in a
+    /// strict order: its EXP share and level-ups, then every earned evolution, then each unlocked skill. In Battle the
+    /// growth and evolution play inside the Victory card; only skill unlocks open this controller's modal, which
+    /// always waits for Continue.
+    /// </summary>
     public sealed partial class ProgressionSequenceController : MonoBehaviour
     {
         [SerializeField] private Text _participantRibbon, _monsterName, _stageLabel, _phaseLabel, _floatingExp;
@@ -38,6 +44,8 @@ namespace Aevareth.UI
         private float _evolutionRevealMoment = ProgressionCelebrationGraphic.DefaultEvolutionRevealMoment;
         [SerializeField, Min(.1f), Tooltip("Seconds each newly unlocked skill is revealed.")] private float _skillUnlockSeconds = .85f;
         [SerializeField, Min(.05f), Tooltip("Seconds the phase banner takes to pop in when the phase changes.")] private float _phasePopSeconds = .45f;
+        [SerializeField, Min(.1f), Tooltip("Seconds the Victory card takes to switch to the next fighter's EXP share.")]
+        private float _fighterSwitchSeconds = .45f;
         private readonly List<MonsterProgressionRecord> _records = new List<MonsterProgressionRecord>();
         private bool _advanceRequested;
         private Vector2 _floatOrigin;
@@ -54,8 +62,12 @@ namespace Aevareth.UI
         public int CurrentIndex { get; private set; }
         public int ParticipantCount => _records.Count;
         public float CelebrationProgress { get; private set; }
+        /// <summary>0 when the current fighter's share starts to switch in; 1 once it is settled.</summary>
+        public float FighterSwitchProgress { get; private set; } = 1f;
+        /// <summary>Battle plays growth and evolution inside the Victory card instead of this controller's overlay.</summary>
+        public bool PresentsInline => !_standalone;
         /// <summary>Banner scale factor for the current phase: eases in with a small overshoot, then rests at 1.</summary>
-        public float CuePop => ReducedMotion || !IsPlaying ? 1f :
+        public float CuePop => ReducedMotion || !IsPlaying || !Application.isPlaying ? 1f :
             Mathf.LerpUnclamped(.55f, 1f, EaseOutBack(Mathf.Clamp01((Time.unscaledTime - _phaseStart) / Mathf.Max(.05f, _phasePopSeconds))));
         public MapElement DisplayedElement => Current != null ? Current.Element : default;
         public string DisplayedSkills => _skills != null ? _skills.text : string.Empty;
@@ -69,20 +81,23 @@ namespace Aevareth.UI
         public float EvolutionRevealMoment => Mathf.Clamp(_evolutionRevealMoment, .4f, .6f);
         public Selectable CompletionFocus { private get; set; }
         public bool IsPlaying => Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.Summary;
-        public bool IsModalVisible => IsPlaying && (_standalone || Phase == ProgressionPhase.SkillUnlocked ||
-            Phase == ProgressionPhase.SkillChoice || Phase == ProgressionPhase.Evolution || Phase == ProgressionPhase.EvolutionComplete);
+        public bool IsModalVisible => IsPlaying && (_standalone || IsSkillPhase(Phase));
+        public static bool IsSkillPhase(ProgressionPhase phase) => phase == ProgressionPhase.SkillUnlocked ||
+            phase == ProgressionPhase.SkillChoice || phase == ProgressionPhase.SkillLearned;
         public bool ReducedMotion => AevarethUiPreferences.ReducedMotion;
         private MonsterProgressionRecord Current => _records.Count > 0 ? _records[Mathf.Clamp(CurrentIndex, 0, _records.Count - 1)] : null;
 
         private void OnEnable()
         {
             if (_advance != null) _advance.onClick.AddListener(Advance);
+            if (_skillContinue != null) _skillContinue.onClick.AddListener(ContinueSkill);
             BindSkillLoadout();
             RememberFloatOrigin();
         }
         private void OnDisable()
         {
             if (_advance != null) _advance.onClick.RemoveListener(Advance);
+            if (_skillContinue != null) _skillContinue.onClick.RemoveListener(ContinueSkill);
             StopAllCoroutines();
             ResetTransient();
             if (_records.Count > 0) ShowSummary();
@@ -106,18 +121,21 @@ namespace Aevareth.UI
             if (_portrait != null && Phase != ProgressionPhase.Hidden && Phase != ProgressionPhase.LevelUp &&
                 Phase != ProgressionPhase.SkillUnlocked && Phase != ProgressionPhase.Evolution)
                 _portrait.rectTransform.localScale = Vector3.one * MonsterIdleMotion.SampleScale(Time.unscaledTime, 1.6f / (2f * Mathf.PI), .008f, 0f, ReducedMotion).y;
+            AnimateChoiceSlots();
             if (!IsPlaying || Phase == ProgressionPhase.SkillUnlocked || EventSystem.current == null) return;
             var input = EventSystem.current.currentInputModule as InputSystemUIInputModule;
             if (input != null && input.cancel?.action != null && input.cancel.action.WasPerformedThisFrame())
             {
-                if (Phase != ProgressionPhase.SkillChoice) SkipAnimation();
+                // Back is a manual confirmation of a settled unlock card; it never dismisses an open slot choice.
+                if (Phase == ProgressionPhase.SkillLearned) ContinueSkill();
+                else if (Phase != ProgressionPhase.SkillChoice) SkipAnimation();
             }
         }
 
         public void Present(IReadOnlyList<MonsterProgressionRecord> records, bool animate = true,
             WorldSession session = null, string starterId = null, MonsterDefinition[] catalog = null)
         {
-            StopAllCoroutines(); ResetTransient(); _records.Clear(); _fastForward = false;
+            StopAllCoroutines(); ResetTransient(); _records.Clear(); _fastForward = false; FighterSwitchProgress = 1f;
             ConfigureSkillLearning(session, starterId, catalog);
             var included = new HashSet<string>(StringComparer.Ordinal);
             if (records != null)
@@ -133,15 +151,20 @@ namespace Aevareth.UI
         public void Hide()
         {
             StopAllCoroutines(); _records.Clear(); ResetTransient(); Phase = ProgressionPhase.Hidden; _fastForward = false;
+            FighterSwitchProgress = 1f;
             ConfigureSkillLearning(null, null, null);
             if (_modalRoot != null) _modalRoot.SetActive(false);
+            // Battle authors the Skip control on the Victory card, outside this object.
+            if (_advance != null) _advance.gameObject.SetActive(false);
+            if (_skillContinue != null) _skillContinue.gameObject.SetActive(false);
             gameObject.SetActive(false);
         }
         /// <summary>True after Skip while saved evolutions or unlocks are still being acknowledged at full speed.</summary>
         public bool IsFastForwarding => _fastForward && IsPlaying;
         public void SkipAnimation()
         {
-            if (Phase == ProgressionPhase.SkillChoice) return;
+            // An open choice and a settled unlock card both wait for the player's own decision.
+            if (Phase == ProgressionPhase.SkillChoice || Phase == ProgressionPhase.SkillLearned) return;
             if (_learningSession != null && IsPlaying &&
                 _records.Exists(record => record.Evolutions.Count > 0 || record.NewSkills.Count > 0))
             {
@@ -170,8 +193,6 @@ namespace Aevareth.UI
             for (CurrentIndex = 0; CurrentIndex < _records.Count; CurrentIndex++)
             {
                 MonsterProgressionRecord record = Current;
-                MonsterDefinition definition = _learningCatalog == null ? null :
-                    Array.Find(_learningCatalog, monster => monster != null && monster.Id == record.MonsterId);
                 ResetTransient();
                 // A resumed receipt already showed its EXP and level growth; go straight to what is still unacknowledged.
                 bool fanfare = !_standalone && !record.GrowthPresented;
@@ -182,6 +203,10 @@ namespace Aevareth.UI
                 SetExp(record.BeforeExperience, record.BeforeLevel, false);
                 SetPhase(ProgressionPhase.Experience, "+" + record.EarnedExperience + " EXP");
                 Set(_floatingExp, "+" + record.EarnedExperience + " EXP");
+                // Each fighter's own EXP share switches in before its bar moves.
+                FighterSwitchProgress = 0f;
+                if (fanfare) yield return Wait(Mathf.Max(.1f, _fighterSwitchSeconds), t => FighterSwitchProgress = t);
+                FighterSwitchProgress = 1f;
                 if (fanfare) yield return Wait(.4f, t =>
                 {
                     if (_floatingExp == null) return;
@@ -215,24 +240,21 @@ namespace Aevareth.UI
                             t => CelebrateLevel(record.Element, t));
                     }
                     ResetTransient();
-                    bool hasEvolution = false;
-                    foreach (ProgressionEvolutionStep evolution in record.Evolutions)
-                        if (evolution.Level == step.Level)
-                        {
-                            hasEvolution = true;
-                            yield return PresentEvolution(record, evolution);
-                        }
-                    // A restored receipt may start before a form that was already presented.
-                    if (!hasEvolution && definition != null && definition.GetEvolutionStage(step.Level) > DisplayedStage)
-                    {
-                        DisplayedStage = definition.GetEvolutionStage(step.Level);
-                        StageLabel();
-                        Art(_portrait, definition.GetFrontForLevel(step.Level));
-                    }
-                    foreach (BattleSkill unlocked in step.NewSkills) yield return PlaySkillUnlock(record, unlocked);
                 }
                 SetExp(record.AfterExperience, record.FinalLevel, true);
                 Set(_growthSummary, SummaryText(record));
+                // Every earned form evolves in order, and finishes before any skill unlock opens.
+                foreach (ProgressionEvolutionStep evolution in record.Evolutions)
+                    yield return PresentEvolution(record, evolution);
+                // A restored receipt may start before a form that was already presented.
+                if (record.FinalStage > DisplayedStage)
+                {
+                    DisplayedStage = record.FinalStage; StageLabel();
+                    Art(_portrait, record.AfterPortrait);
+                }
+                foreach (ProgressionLevelStep step in record.Levels)
+                    foreach (BattleSkill unlocked in step.NewSkills) yield return PlaySkillUnlock(record, unlocked, step.Level);
+                SetExp(record.AfterExperience, record.FinalLevel, true);
                 Set(_skills, record.NewSkills.Count > 0 ? "Unlocked: " + SkillNames(record.NewSkills) : string.Empty);
                 if (CurrentIndex + 1 < _records.Count) yield return Wait(.45f);
             }
@@ -287,16 +309,23 @@ namespace Aevareth.UI
             _phaseStart = Time.unscaledTime;
             Phase = phase; Set(_phaseLabel, text);
             RefreshModal();
-            bool skill = phase == ProgressionPhase.SkillUnlocked || phase == ProgressionPhase.SkillChoice;
+            bool skill = IsSkillPhase(phase);
             if (_portraitViewport != null) _portraitViewport.SetActive(!skill);
             if (IsModalVisible && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            if (_skillContinue != null)
+            {
+                // Always visible on the unlock card, but only a settled card can be confirmed.
+                _skillContinue.gameObject.SetActive(skill && IsModalVisible);
+                _skillContinue.interactable = phase == ProgressionPhase.SkillLearned;
+            }
             if (_advance == null) return;
             // Skip is offered once the sequence begins (including the evolution itself); unlock reveals and slot
             // choices stay explicit, and a skipped sequence finishes its saved acknowledgements without a button.
             bool skippable = !_fastForward && (phase == ProgressionPhase.EvolutionComplete || (IsPlaying && !skill));
             _advance.gameObject.SetActive(skippable);
             _advance.interactable = skippable;
-            Set(_advance.GetComponentInChildren<Text>(), phase == ProgressionPhase.EvolutionComplete ? "CONTINUE" : "SKIP ANIMATION");
+            Set(_advance.GetComponentInChildren<Text>(), phase == ProgressionPhase.EvolutionComplete
+                ? (_standalone ? "CONTINUE" : "NEXT") : (_standalone ? "SKIP ANIMATION" : "SKIP"));
         }
         private void EnableCharts()
         {
@@ -385,10 +414,17 @@ namespace Aevareth.UI
             _scalesReady = true;
         }
 
-        /// <summary>Icon, element and type for the skill currently revealing, mirroring SkillCardPanel's own composition.</summary>
-        private void ShowUnlockedSkillDetail(BattleSkill skill)
+        /// <summary>
+        /// Icon, name, element, type and effect of the skill currently revealing. The authored card is the shared Battle
+        /// World elemental panel; the separate element/role fields remain supported for older saved layouts.
+        /// </summary>
+        private void ShowUnlockedSkillDetail(BattleSkill skill, int unlockLevel = 0)
         {
             if (_skillRevealRoot != null) _skillRevealRoot.SetActive(skill != null);
+            if (_skillCard != null && skill != null)
+                _skillCard.Show(skill, SkillArtworkView.Resolve(skill), skill.MaxUses,
+                    unlockLevel > 0 ? "Unlocked at Lv. " + unlockLevel : "Unlocked", false);
+            if (_skillCard != null && skill != null) _skillCard.LayoutInset(false);
             if (_skillArt != null) _skillArt.Show(skill);
             if (_skillElementType != null) _skillElementType.text = skill != null ? Elements.DisplayName(skill.Element) + " · " + skill.Type : string.Empty;
             if (_skillRoleIcon != null) { _skillRoleIcon.gameObject.SetActive(skill != null); if (skill != null) _skillRoleIcon.SetRole(skill.Role); }
@@ -535,7 +571,10 @@ namespace Aevareth.UI
             FitPortrait(_afterPortrait);
         }
 
-        public void Preview(MonsterProgressionRecord record, ProgressionPhase phase, float progress)
+        /// <summary>Editor/test sample of one phase. It never touches a session, so it cannot award or acknowledge anything.</summary>
+        /// <param name="loadout">Optional equipped skills shown in the four slots of an unlock card.</param>
+        public void Preview(MonsterProgressionRecord record, ProgressionPhase phase, float progress,
+            IReadOnlyList<BattleSkill> loadout = null)
         {
             Present(new[] {record}, false);
             if (phase == ProgressionPhase.Summary) return;
@@ -544,23 +583,31 @@ namespace Aevareth.UI
             int experience=Mathf.RoundToInt(Mathf.Lerp(record.BeforeExperience, record.AfterExperience, progress));
             SetExp(experience,MonsterGrowth.LevelFromExperience(experience),false);
             Art(_portrait, record.BeforePortrait);
-            SetPhase(phase, phase == ProgressionPhase.EvolutionComplete ? "Evolution Complete!" : phase == ProgressionPhase.Evolution ? "Your monster is evolving!" : phase == ProgressionPhase.LevelUp ? "LEVEL UP!" : phase == ProgressionPhase.SkillUnlocked ? "NEW SKILL UNLOCKED!" : "EXPERIENCE GAINED");
+            SetPhase(phase, phase == ProgressionPhase.EvolutionComplete ? "Evolution Complete!" : phase == ProgressionPhase.Evolution ? "Your monster is evolving!" :
+                phase == ProgressionPhase.LevelUp ? "LEVEL UP!" : phase == ProgressionPhase.SkillChoice ? "CHOOSE A SKILL SLOT" :
+                IsSkillPhase(phase) ? "NEW SKILL UNLOCKED!" : "EXPERIENCE GAINED");
             if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.DisplayName+" · "+StageName(record.FinalStage)+"\nForm bonus included in "+record.FreeStatPoints+" available points"); }
             else if (phase == ProgressionPhase.Evolution) { Art(_afterPortrait,record.AfterPortrait); if(_afterPortrait!=null)_afterPortrait.gameObject.SetActive(true); EvolutionFrame(record.Element,progress); }
             else if (phase == ProgressionPhase.LevelUp) CelebrateLevel(record.Element, progress);
-            else if (phase == ProgressionPhase.SkillUnlocked)
+            else if (IsSkillPhase(phase))
             {
                 if (record.NewSkills.Count > 0)
                 {
                     _unlockSkill = record.NewSkills[0];
                     Set(_skills, _unlockSkill.DisplayName);
                     Set(_incomingSkillName, _unlockSkill.DisplayName);
-                    ShowUnlockedSkillDetail(_unlockSkill);
-                    ShowSkillLoadout(false);
-                    Set(_loadoutPrompt, progress < .72f ? "Learning " + _unlockSkill.DisplayName + "…" : "Equipped in slot 3");
-                    if (progress >= .72f && _loadoutSlotLabels.Length > 2) SetSlotLabel(2, _unlockSkill);
+                    ShowUnlockedSkillDetail(_unlockSkill, record.FinalLevel);
+                    ShowSkillLoadout(phase == ProgressionPhase.SkillChoice);
+                    for (int i = 0; loadout != null && i < loadout.Count && i < _visibleLoadout.Length; i++)
+                    { _visibleLoadout[i] = loadout[i]; SetSlotLabel(i, loadout[i]); }
+                    bool full = loadout != null && loadout.Count >= 4 && loadout[3] != null;
+                    int free = full ? -1 : loadout == null ? 0 : Math.Max(0, Math.Min(3, loadout.Count));
+                    Set(_loadoutPrompt, phase == ProgressionPhase.SkillChoice ? "Tap a skill to replace it for free, or Skip to keep this loadout." :
+                        full ? (phase == ProgressionPhase.SkillLearned ? "Kept your loadout. Learn it later with a Skill Memory Tome." : "All four skill slots are equipped.") :
+                        progress < _slotLandingMoment && phase == ProgressionPhase.SkillUnlocked ? "Learning " + _unlockSkill.DisplayName + "…" : "Equipped in slot " + (free + 1));
+                    if (!full && (phase == ProgressionPhase.SkillLearned || progress >= _slotLandingMoment)) SetSlotLabel(free, _unlockSkill);
                 }
-                SkillUnlockFrame(_unlockSkill?.Element ?? record.Element,progress);
+                if (phase == ProgressionPhase.SkillUnlocked) SkillUnlockFrame(_unlockSkill?.Element ?? record.Element,progress);
             }
         }
     }

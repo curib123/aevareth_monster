@@ -179,7 +179,10 @@ namespace Aevareth.Tests.PlayMode
             while (!(dialogue.IsOpen && screen.CaptureResultVisible) && Time.realtimeSinceStartup < until)
             {
                 var progression = Object.FindFirstObjectByType<ProgressionSequenceController>();
-                if (progression != null && progression.IsPlaying) progression.SkipAnimation();
+                if (progression != null && progression.IsAwaitingSkillContinue) progression.ContinueSkill();
+                else if (progression != null && progression.Phase == ProgressionPhase.SkillChoice)
+                    FindButton("Progression Skip Skill", false).onClick.Invoke();
+                else if (progression != null && progression.IsPlaying) progression.SkipAnimation();
                 yield return null;
             }
             Assert.That(dialogue.IsOpen && screen.CaptureResultVisible, Is.True, "The guide celebrates on the real capture card.");

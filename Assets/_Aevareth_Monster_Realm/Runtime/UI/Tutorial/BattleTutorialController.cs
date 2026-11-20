@@ -586,7 +586,8 @@ namespace Aevareth.UI
                    (!_battle.ResultPanelVisible || _battle.ProgressionPlaying || _battle.IsPresentingAction || !_dialogue.IsAvailable))
             {
                 if (_battle.IsLoadingScene) { _aborted = true; yield break; }
-                waited += Time.unscaledDeltaTime;
+                // Skill unlock cards wait for the player's Continue, so the lesson waits for them without a deadline.
+                if (!_battle.ProgressionPlaying) waited += Time.unscaledDeltaTime;
                 yield return null;
             }
         }

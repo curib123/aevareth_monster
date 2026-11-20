@@ -17,9 +17,6 @@ namespace Aevareth.Tests.EditMode
         private BattleScreen _screen;
         private Text _summary;
         private Text _progress;
-        private GameObject _celebration;
-        private Image _before;
-        private Image _after;
 
         [SetUp]
         public void SetUp()
@@ -31,21 +28,10 @@ namespace Aevareth.Tests.EditMode
             var track = Child("XP track");
             var fill = new GameObject("XP fill", typeof(RectTransform)).GetComponent<RectTransform>();
             fill.SetParent(track.transform, false);
-            _celebration = Child("Evolution");
-            _before = new GameObject("Before", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            _before.transform.SetParent(_celebration.transform, false);
-            _after = new GameObject("After", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            _after.transform.SetParent(_celebration.transform, false);
-            Text caption = new GameObject("Caption", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
-            caption.transform.SetParent(_celebration.transform, false);
             var serialized = new SerializedObject(_screen);
             Set(serialized, "_growthSummary", _summary);
             Set(serialized, "_growthProgress", _progress);
             Set(serialized, "_growthFill", fill);
-            Set(serialized, "_evolutionCelebration", _celebration);
-            Set(serialized, "_evolutionBeforeArt", _before);
-            Set(serialized, "_evolutionAfterArt", _after);
-            Set(serialized, "_evolutionCaption", caption);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             _texture = new Texture2D(8, 8);
             _first = Sprite.Create(_texture, new Rect(0, 0, 4, 8), Vector2.one * 0.5f);
@@ -68,14 +54,13 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EvolutionPreviewUsesProducedBeforeAndAfterArtAndIncludesLevelAndEvolutionPoints()
+        public void EvolutionPreviewSummaryIncludesLevelAndEvolutionPoints()
         {
             int before = MonsterGrowth.ExperienceForLevel(9);
             int after = MonsterGrowth.ExperienceForLevel(10);
             _screen.PreviewBattleGrowth(_monster, before, after, after - before);
-            Assert.That(_celebration.activeSelf, Is.True);
-            Assert.That(_before.sprite, Is.SameAs(_first));
-            Assert.That(_after.sprite, Is.SameAs(_second));
+            Assert.That(new SerializedObject(_screen).FindProperty("_evolutionCelebration"), Is.Null,
+                "The retired battle evolution layer is replaced by the Victory card's own evolution.");
             Assert.That(_summary.text, Does.Contain("EVOLVED TO STAGE 2"));
             Assert.That(_summary.text, Does.Contain("+6 stat points earned"));
         }
@@ -84,7 +69,7 @@ namespace Aevareth.Tests.EditMode
         public void AFamilyAtItsLastProducedFormDoesNotShowAnotherEvolution()
         {
             _screen.PreviewBattleGrowth(_monster, MonsterGrowth.ExperienceForLevel(39), MonsterGrowth.ExperienceForLevel(40), 100);
-            Assert.That(_celebration.activeSelf, Is.False);
+            Assert.That(_summary.text, Does.Not.Contain("EVOLVED"));
             Assert.That(_summary.text, Does.Contain("+1 stat point earned"));
         }
 

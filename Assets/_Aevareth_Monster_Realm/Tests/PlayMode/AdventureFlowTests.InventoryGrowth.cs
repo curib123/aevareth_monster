@@ -70,7 +70,15 @@ namespace Aevareth.Tests.PlayMode
 
             var progression = SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(() => progression.Phase == ProgressionPhase.Evolution, "Home presents the form earned from inventory food.");
-            yield return WaitFor(() => !progression.IsPlaying, "The committed evolution and new skill must finish automatically.");
+            yield return WaitFor(() => progression.Phase == ProgressionPhase.SkillUnlocked || !progression.IsPlaying,
+                "The committed evolution must finish before its new skill opens.");
+            if (progression.IsPlaying)
+            {
+                yield return WaitFor(() => progression.IsAwaitingSkillContinue, "The unlock card settles and waits.");
+                yield return new UnityEngine.WaitForSecondsRealtime(.5f);
+                Assert.That(progression.IsAwaitingSkillContinue, Is.True, "The skill card never closes on its own.");
+            }
+            yield return SettleProgression();
             Assert.That(new WorldSession(WorldPath).Progress.GetItemCount(berry), Is.EqualTo(1));
         }
     }

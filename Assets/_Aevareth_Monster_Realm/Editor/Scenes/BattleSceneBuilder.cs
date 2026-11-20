@@ -268,9 +268,6 @@ namespace Aevareth.Editor
                 Text growthSummary = progression.transform.Find("BattleGrowthSummary").GetComponent<Text>();
                 Text growthProgress = progression.transform.Find("BattleGrowthProgress").GetComponent<Text>();
                 RectTransform growthFill = progression.transform.Find("Battle XP Track/Battle XP Fill") as RectTransform;
-                Image evolutionBefore = progression.transform.Find("ProgressionPortrait").GetComponent<Image>();
-                Image evolutionAfter = progression.transform.Find("ProgressionAfterPortrait").GetComponent<Image>();
-                Text evolutionCaption = progression.transform.Find("ProgressionStage").GetComponent<Text>();
                 Button returnButton = ActionButton("BattleReturnButton", resultRoot, "RETURN TO MAP", 540, 222, 800, 104);
                 resultOverlay.SetActive(false);
 
@@ -316,10 +313,6 @@ namespace Aevareth.Editor
                 Set(serialized, "_growthFill", growthFill);
                 Set(serialized, "_returnButton", returnButton);
                 Set(serialized, "_progressionController", progression);
-                Set(serialized, "_evolutionCelebration", evolutionAfter.gameObject);
-                Set(serialized, "_evolutionBeforeArt", evolutionBefore);
-                Set(serialized, "_evolutionAfterArt", evolutionAfter);
-                Set(serialized, "_evolutionCaption", evolutionCaption);
                 serialized.ApplyModifiedPropertiesWithoutUndo();
                 EventSystem events = UnityEngine.Object.FindAnyObjectByType<EventSystem>();
                 if (events != null) events.firstSelectedGameObject = skillPanel.GetComponentsInChildren<Button>(true)[0].gameObject;

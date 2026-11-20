@@ -250,7 +250,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(AppRoot.Instance.World.Encounter, Is.Not.Null);
             yield return FinishStorySection();yield return WaitForScene(BattlePath);
             yield return WinCurrentBattle();yield return FinishResultProgression();
-            yield return Click(FindButton("BattleReturnButton"));yield return WaitForScene(MapPath);
+            yield return ReturnFromBattle();yield return WaitForScene(MapPath);
             yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "Victory must reopen the saved Tideglass course.");
             yield return new WaitForSecondsRealtime(.8f);
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(MapPath), "Returning inside the wild trigger must not reopen battle.");

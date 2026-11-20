@@ -30,9 +30,14 @@ namespace Aevareth.UI
         [SerializeField] private Text _resultMonsterName, _resultPoints;
         [SerializeField] private Text[] _resultStatValues = Array.Empty<Text>();
         [SerializeField] private Button[] _resultStatButtons = Array.Empty<Button>();
+        [Header("Victory progression")]
+        [SerializeField, Tooltip("Row of fighter chips showing each participant's own EXP share.")] private GameObject _resultFighterStrip;
+        [SerializeField, Tooltip("Authored chips in party order; one per possible participant.")]
+        private ProgressionFighterChip[] _resultFighterChips = Array.Empty<ProgressionFighterChip>();
+        [SerializeField, Range(.5f, 1f), Tooltip("Scale the switching fighter's artwork grows from.")] private float _resultSwitchScale = .9f;
         private MonsterDefinition _resultDisplayedMonster;
         private int _resultAnimatedStatsLevel;
-        private MonsterArtworkSlot _legacyEvolutionBeforeSlot, _legacyEvolutionAfterSlot;
+        private Color _resultNameColor = Color.white;
 
         private void ShowResultPanel()
         {
@@ -105,7 +110,8 @@ namespace Aevareth.UI
                 }
                 RefreshResultStats();
             }
-            else
+            RefreshResultFighters(victory);
+            if (resultMonster == null || _world == null)
             {
                 SetText(_resultMonsterName, string.Empty);
                 SetText(_resultCurrentLevel, string.Empty);
@@ -242,6 +248,7 @@ namespace Aevareth.UI
             if (_resultEvolutionArt != null) { _resultEvolutionColor = _resultEvolutionArt.color; _resultEvolutionScale = _resultEvolutionArt.rectTransform.localScale; }
             if (_resultCurrentLevel != null) _resultLevelScale = _resultCurrentLevel.rectTransform.localScale;
             if (_resultProgressionCue != null) _resultCueScale = _resultProgressionCue.rectTransform.localScale;
+            if (_resultMonsterName != null) _resultNameColor = _resultMonsterName.color;
             _resultMotionCaptured = true;
         }
 
@@ -253,6 +260,7 @@ namespace Aevareth.UI
             if (_resultCurrentLevel != null) _resultCurrentLevel.rectTransform.localScale = _resultLevelScale;
             SetText(_resultProgressionCue, string.Empty);
             if (_resultProgressionCue != null) _resultProgressionCue.rectTransform.localScale = _resultCueScale;
+            if (_resultMonsterName != null) _resultMonsterName.color = _resultNameColor;
             if (_resultCelebration != null) _resultCelebration.gameObject.SetActive(false);
             _resultMotionCaptured = false;
         }
@@ -290,10 +298,13 @@ namespace Aevareth.UI
             }
             SetResultExperience(_progressionController.DisplayedExperience, level);
             var phase = _progressionController.Phase;
-            SetText(_resultProgressionCue, phase == ProgressionPhase.LevelUp ? "LEVEL UP!" :
-                phase == ProgressionPhase.Evolution ? "EVOLVING" :
-                phase == ProgressionPhase.EvolutionComplete ? "EVOLUTION COMPLETE!" :
-                phase == ProgressionPhase.SkillUnlocked ? "NEW SKILL: " + _progressionController.DisplayedSkills : string.Empty);
+            MonsterProgressionRecord current = _world != null && index >= 0 && index < _world.LastBattleProgression.Count
+                ? _world.LastBattleProgression[index] : null;
+            SetText(_resultProgressionCue, phase == ProgressionPhase.LevelUp ? "LEVEL UP!  Lv. " + level :
+                phase == ProgressionPhase.Evolution ? "EVOLVING…" :
+                phase == ProgressionPhase.EvolutionComplete ? "EVOLVED!  " + StageCaption(_progressionController.DisplayedStage) :
+                ProgressionSequenceController.IsSkillPhase(phase) ? "NEW SKILL: " + _progressionController.DisplayedSkills :
+                phase == ProgressionPhase.Experience && current != null ? "+" + current.EarnedExperience + " EXP" : string.Empty);
             if (_resultProgressionCue != null)
                 _resultProgressionCue.rectTransform.localScale = _resultCueScale *
                     (string.IsNullOrEmpty(_resultProgressionCue.text) ? 1f : _progressionController.CuePop);
@@ -328,16 +339,84 @@ namespace Aevareth.UI
                 _resultEvolutionArt.color = _resultEvolutionColor * _progressionController.TransitionTint;
                 _resultEvolutionArt.rectTransform.localScale = _resultEvolutionScale * _progressionController.TransitionScale;
             }
+            ApplyFighterSwitch(_progressionController.FighterSwitchProgress);
+            RefreshResultFighters(true);
+        }
+
+        private static string StageCaption(int stage) => stage == 5 ? "Stage 5 · Essence" : "Stage " + stage;
+
+        /// <summary>The next fighter's share eases in: its artwork grows into place and its name fades up.</summary>
+        private void ApplyFighterSwitch(float progress)
+        {
+            if (AevarethUiPreferences.ReducedMotion) progress = 1f;
+            float ease = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(progress));
+            if (ease >= 1f) return;
+            float scale = Mathf.Lerp(_resultSwitchScale, 1f, ease);
+            if (_resultMonsterArt != null)
+            {
+                Color color = _resultMonsterArt.color; color.a *= ease; _resultMonsterArt.color = color;
+                _resultMonsterArt.rectTransform.localScale *= scale;
+            }
+            if (_resultMonsterName != null)
+            { Color color = _resultNameColor; color.a *= ease; _resultMonsterName.color = color; }
+        }
+
+        /// <summary>
+        /// One chip per participant with its own EXP share. While the queue plays, finished fighters show their final
+        /// level, the current one follows the animated bar and later ones wait at their starting level.
+        /// </summary>
+        private void RefreshResultFighters(bool victory)
+        {
+            var records = _world != null && _resolved && victory && _battle != null && _battle.Victory
+                ? _world.LastBattleProgression : null;
+#if UNITY_EDITOR
+            if (_world == null && !Application.isPlaying) records = _previewResultRecords;
+#endif
+            int count = records?.Count ?? 0;
+            if (_resultFighterStrip != null && _resultFighterStrip.activeSelf != count > 0) _resultFighterStrip.SetActive(count > 0);
+            if (count > 0 && _resultMonsterName != null && _resultMotionCaptured && _progressionController != null &&
+                _progressionController.FighterSwitchProgress >= 1f)
+                _resultMonsterName.color = _resultNameColor;
+            bool playing = _progressionController != null && _progressionController.IsPlaying;
+            int index = playing ? _progressionController.CurrentIndex : -1;
+#if UNITY_EDITOR
+            if (_world == null && !Application.isPlaying && _previewResultRecords != null) index = _previewResultIndex;
+#endif
+            for (int i = 0; i < _resultFighterChips.Length; i++)
+            {
+                var chip = _resultFighterChips[i];
+                if (chip == null) continue;
+                bool used = i < count;
+                if (chip.gameObject.activeSelf != used) chip.gameObject.SetActive(used);
+                if (!used) { chip.Clear(); continue; }
+                var record = records[i];
+                ProgressionFighterState state; Sprite portrait; int experience; float emphasis = 1f;
+                if (i == index)
+                {
+                    state = ProgressionFighterState.Active;
+                    portrait = _progressionController.TransitionPortrait != null && _progressionController.TransitionTint.a > .5f
+                        ? _progressionController.TransitionPortrait : _progressionController.DisplayedPortrait;
+                    experience = _progressionController.DisplayedExperience;
+                    emphasis = _progressionController.FighterSwitchProgress;
+                }
+                else if (playing && i > index)
+                { state = ProgressionFighterState.Waiting; portrait = record.BeforePortrait; experience = record.BeforeExperience; }
+                else
+                {
+                    bool shown = !playing && _resultDisplayedMonster != null && _resultDisplayedMonster.Id == record.MonsterId;
+                    state = shown ? ProgressionFighterState.Active : ProgressionFighterState.Done;
+                    portrait = record.AfterPortrait; experience = record.AfterExperience;
+                }
+                int level = MonsterGrowth.LevelFromExperience(experience);
+                bool cap = level >= MonsterGrowth.MaxLevel;
+                int start = MonsterGrowth.ExperienceForLevel(level);
+                int span = cap ? 1 : Math.Max(1, MonsterGrowth.ExperienceForLevel(level + 1) - start);
+                chip.Present(portrait != null ? portrait : record.AfterPortrait, record.EarnedExperience, level,
+                    cap ? 1f : (experience - start) / (float)span, state, emphasis);
+            }
         }
 
         private void FitResultMonsterArt() { FitResultMonsterArt(_resultMonsterArt); FitResultMonsterArt(_resultEvolutionArt); }
-
-        private void FitEvolutionPreviewArt(Image art)
-        {
-            if (art == null || art.sprite == null) return;
-            Rect slot = art == _evolutionAfterArt ? _legacyEvolutionAfterSlot.Resolve(art.rectTransform) : _legacyEvolutionBeforeSlot.Resolve(art.rectTransform);
-            MonsterSilhouetteLayout.FitInRect(art, art.sprite, new Rect(0, 0, 1, 1), slot, MonsterSizeContext.Progression);
-        }
 
         private void FitResultMonsterArt(Image art) => FitMonsterArt(art, _resultArtViewport, _resultMonsterFit);
 
@@ -373,6 +452,28 @@ namespace Aevareth.UI
         }
 
 #if UNITY_EDITOR
+        private System.Collections.Generic.IReadOnlyList<MonsterProgressionRecord> _previewResultRecords;
+        private int _previewResultIndex;
+
+        /// <summary>
+        /// Editor sample of the Victory card while the receipt controller shows one phase of fighter
+        /// <paramref name="index"/>. Call after <see cref="PreviewResultModal"/> and the controller's Preview.
+        /// </summary>
+        public void PreviewResultProgression(System.Collections.Generic.IReadOnlyList<MonsterProgressionRecord> records, int index,
+            float levelElapsed = 0f)
+        {
+            if (Application.isPlaying || _progressionController == null) return;
+            _previewResultRecords = records; _previewResultIndex = index;
+            var group = _resultProgressionGroup;
+            if (group != null) { bool modal = _progressionController.IsModalVisible; group.alpha = modal ? 1f : 0f; group.blocksRaycasts = modal; }
+            if (!_resultMotionCaptured) CaptureResultMotion();
+            UpdateResultProgression(levelElapsed);
+            if (records != null && index >= 0 && index < records.Count)
+                SetText(_resultProgressionCue, _progressionController.Phase == ProgressionPhase.Experience
+                    ? "+" + records[index].EarnedExperience + " EXP" : _resultProgressionCue != null ? _resultProgressionCue.text : string.Empty);
+            if (_returnButton != null) _returnButton.interactable = !_progressionController.IsPlaying;
+        }
+
         public void PreviewCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism)
         {
             if (Application.isPlaying || monster == null || _resultPanel == null || _captureResultCard == null) return;

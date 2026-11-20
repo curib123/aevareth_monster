@@ -49,9 +49,14 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(()=>view.Phase==ProgressionPhase.Evolution,"Produced-form evolution must follow the level notice.");
             var beforeArt = FindImage("Result Monster Art");
             var afterArt = FindImage("Result Evolution Art");
-            yield return WaitFor(() => view.CelebrationProgress >= view.EvolutionRevealMoment &&
+            // Any frame of the cross-fade around the reveal shows both forms; a slow batch frame must not miss it.
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Evolution &&
+                view.CelebrationProgress >= view.EvolutionRevealMoment - .15f &&
                 beforeArt.color.a > 0f && afterArt.color.a > 0f, "The live result card must show both forms at the reveal.");
             Assert.That(view.Phase, Is.EqualTo(ProgressionPhase.Evolution));
+            Assert.That(view.IsModalVisible, Is.False, "Battle evolution plays inside the Victory card, not a separate modal.");
+            Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True, "The Victory card stays open throughout.");
+            Assert.That(FindButton("BattleReturnButton", false).interactable, Is.False, "Continue waits for every progression event.");
             Assert.That(beforeArt.sprite, Is.SameAs(record.Evolutions[0].BeforePortrait));
             Assert.That(afterArt.sprite, Is.SameAs(record.Evolutions[0].AfterPortrait));
             Assert.That(FindObject("Result Progression Effect").activeInHierarchy, Is.True);
@@ -63,7 +68,15 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.GetAllocation("flampio").Total,Is.Zero);
             string saved = File.ReadAllText(WorldPath);
             yield return CaptureProgression("progression-evolved-native.png");
-            yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"The result card must finish the evolution automatically.");
+            yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary||view.IsAwaitingSkillContinue,
+                "The result card must finish the evolution automatically before any unlock card.");
+            if (view.IsAwaitingSkillContinue)
+            {
+                Assert.That(FindButton("BattleReturnButton", false).interactable, Is.False);
+                yield return Click(FindButton("Progression Skill Continue"));
+            }
+            yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"Confirming the last event finishes the queue.");
+            Assert.That(FindButton("BattleReturnButton").interactable, Is.True, "Continue is offered once every event finished.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(new WorldSession(WorldPath).HasPendingProgression, Is.False);
             Assert.That(view.DisplayedExperience,Is.EqualTo(before+reward));
@@ -73,7 +86,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.Coins,Is.EqualTo(committedCoins),"Replayed acknowledgement must not grant coins again.");
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"),Is.EqualTo(committedExperience));
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"),Is.EqualTo(before+reward));
         }
@@ -96,7 +109,12 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(EquippedSkillIds(skipped, companion), Is.EqualTo(equipped));
             Assert.That(skipped.Progress.GetItemCount(ItemIds.LearnSkillItem), Is.EqualTo(1));
             Assert.That(skipped.TryResolveSkillUnlock(companion.Id, LevelFortySkillId, 0, equipped[0], "flampio", new[] { companion }), Is.False);
-            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "Skipping a skill must finish the committed progression.");
+            yield return WaitFor(() => view.IsAwaitingSkillContinue, "Skipping a slot settles the card, which waits for Continue.");
+            Assert.That(FindText("Progression Choice Status").text, Does.Contain("Skill Memory Tome"));
+            yield return new WaitForSecondsRealtime(.5f);
+            Assert.That(view.IsAwaitingSkillContinue, Is.True, "The unlock card is never dismissed automatically.");
+            yield return Click(FindButton("Progression Skill Continue"));
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "Continue must finish the committed progression.");
             Assert.That(view.DisplayedStage, Is.EqualTo(4));
 
             yield return LoadScene(HomePath);
@@ -133,6 +151,10 @@ namespace Aevareth.Tests.PlayMode
             expected[2] = LevelFortySkillId;
             int experience = session.Progress.GetMonsterExperience(companion.Id), coins = session.Progress.Coins;
             yield return Click(FindButton("Progression Skill Slot 3"));
+            yield return WaitFor(() => view.IsAwaitingSkillContinue, "The chosen slot is equipped and the card waits.");
+            Assert.That(FindText("Progression Choice Status").text, Does.Contain("slot 3"));
+            Assert.That(session.Progress.GetEquippedSkills(companion)[2].Id, Is.EqualTo(LevelFortySkillId));
+            yield return Click(FindButton("Progression Skill Continue"));
             yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The evolved form must reach the result summary.");
             Assert.That(view.DisplayedStage, Is.EqualTo(4));
 
@@ -169,6 +191,8 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(saved.HasRevealedSkillUnlock(companion.Id, LevelFortySkillId), Is.True);
             Assert.That(EquippedSkillIds(saved, companion), Is.EqualTo(original), "Skip never chooses a slot for the player.");
             yield return Click(FindButton("Progression Skip Skill"));
+            yield return WaitFor(() => view.IsAwaitingSkillContinue, "Skip never dismisses the unlock card.");
+            yield return Click(FindButton("Progression Skill Continue"));
             yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The skipped sequence must reach the result summary.");
             var settled = new WorldSession(WorldPath);
             Assert.That(settled.HasPendingProgression, Is.False);
@@ -198,6 +222,8 @@ namespace Aevareth.Tests.PlayMode
             }, "Only the open choice should resume at Home.");
             Assert.That(controller.DisplayedStage, Is.EqualTo(4));
             yield return Click(FindButton("Progression Skip Skill"));
+            yield return WaitFor(() => controller.IsAwaitingSkillContinue, "The settled choice waits for Continue.");
+            yield return Click(FindButton("Progression Skill Continue"));
             yield return WaitFor(() => !controller.gameObject.activeSelf, "Home should reopen after settling the saved choice.");
 
             var restored = new WorldSession(WorldPath);
@@ -299,14 +325,19 @@ namespace Aevareth.Tests.PlayMode
             var advance = FindButton("ProgressionAdvance");
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(advance.gameObject));
             string saved=File.ReadAllText(WorldPath);
+            Assert.That(advance.transform.IsChildOf(FindObject("Battle Result Card").transform), Is.True,
+                "Battle's Skip/Next control belongs to the Victory card.");
             yield return Click(advance);
+            yield return WaitFor(() => view.Phase == ProgressionPhase.Summary || view.IsAwaitingSkillContinue,
+                "The evolution confirmation continues the queue.");
+            if (view.IsAwaitingSkillContinue) yield return Click(FindButton("Progression Skill Continue"));
             yield return WaitFor(() => view.Phase == ProgressionPhase.Summary && FindButton("BattleReturnButton", false).interactable,
                 "The evolution confirmation should return control to the victory result.");
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(FindButton("BattleReturnButton").gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
 
-        [UnityTest]
+        [UnityTest, NUnit.Framework.Timeout(600000)]
         public IEnumerator AProgressionQueueProcessesTwoEvolutionsSequentiallyWithoutAwardingPreviewExp()
         {
             yield return OpenWildBattle(MapElement.Grass);
@@ -318,18 +349,52 @@ namespace Aevareth.Tests.PlayMode
             var records = new[] { MonsterProgressionRecord.Preview(first, 0, MonsterGrowth.ExperienceForLevel(21) + 17),
                 MonsterProgressionRecord.Preview(second, evolutionThreshold - 20, evolutionThreshold + 20) };
             string saved=File.ReadAllText(WorldPath);
+            Assert.That(records[0].Evolutions.Count, Is.GreaterThanOrEqualTo(2), "The first fighter evolves twice in a row.");
             view.Present(records,true);
-            for(int i=0;i<2;i++)
+            // Record every phase per fighter, confirming each finished evolution and each settled unlock card.
+            var seen = new[] { new System.Collections.Generic.List<ProgressionPhase>(), new System.Collections.Generic.List<ProgressionPhase>() };
+            var stages = new System.Collections.Generic.List<int>();
+            var previous = view.Phase;
+            int skillCards = 0;
+            float deadline = Time.realtimeSinceStartup + 90f;
+            string Trace() => "fighter 1: " + string.Join(",", seen[0]) + " | fighter 2: " + string.Join(",", seen[1]) +
+                " | stages " + string.Join(",", stages) + " | cards " + skillCards + " | now " + view.Phase + "@" + view.CurrentIndex;
+            while (view.Phase != ProgressionPhase.Summary && Time.realtimeSinceStartup < deadline)
             {
-                foreach (ProgressionEvolutionStep evolution in records[i].Evolutions)
+                var phase = view.Phase;
+                var list = seen[Mathf.Clamp(view.CurrentIndex, 0, 1)];
+                if (list.Count == 0 || list[list.Count - 1] != phase) list.Add(phase);
+                Assert.That(view.ParticipantCount, Is.EqualTo(2));
+                if (phase == ProgressionPhase.Evolution) Assert.That(view.IsModalVisible, Is.False, "Evolution plays in the Victory card.");
+                if (phase == ProgressionPhase.EvolutionComplete && previous != ProgressionPhase.EvolutionComplete) stages.Add(view.DisplayedStage);
+                previous = phase;
+                var advance = FindButton("ProgressionAdvance", false);
+                if (phase == ProgressionPhase.EvolutionComplete && advance.isActiveAndEnabled && advance.IsInteractable())
+                    yield return Click(advance);
+                else if (view.IsAwaitingSkillContinue)
                 {
-                    int index=i,stage=evolution.Stage;
-                    yield return WaitFor(()=>view.CurrentIndex==index&&view.Phase==ProgressionPhase.EvolutionComplete&&view.DisplayedStage==stage,"Every earned produced form must evolve in participant order.");
-                    Assert.That(view.ParticipantCount,Is.EqualTo(2));
-                    yield return Click(FindButton("ProgressionAdvance"));
+                    skillCards++;
+                    yield return Click(FindButton("Progression Skill Continue"));
+                    yield return WaitFor(() => !view.IsAwaitingSkillContinue || view.Phase != ProgressionPhase.SkillLearned ||
+                        Time.realtimeSinceStartup >= deadline, "A Continue click confirms the settled card. " + Trace(), 5f);
                 }
+                else yield return null;
             }
-            yield return WaitFor(()=>view.Phase==ProgressionPhase.Summary,"The complete participant queue should finish.");
+            Assert.That(view.Phase, Is.EqualTo(ProgressionPhase.Summary), "The complete participant queue should finish. " + Trace());
+            Assert.That(stages, Is.EqualTo(records.SelectMany(record => record.Evolutions.Select(step => step.Stage)).ToArray()),
+                "Every earned produced form evolves once, in participant order.");
+            Assert.That(skillCards, Is.EqualTo(records.Sum(record => record.NewSkills.Count)), "Every unlock opens exactly one card.");
+            for (int i = 0; i < 2; i++)
+            {
+                var phases = seen[i];
+                string trace = string.Join(",", phases);
+                int lastGrowth = phases.FindLastIndex(phase => phase == ProgressionPhase.Experience || phase == ProgressionPhase.LevelUp);
+                int firstEvolution = phases.FindIndex(phase => phase == ProgressionPhase.Evolution);
+                int lastEvolution = phases.FindLastIndex(phase => phase == ProgressionPhase.Evolution || phase == ProgressionPhase.EvolutionComplete);
+                int firstSkill = phases.FindIndex(ProgressionSequenceController.IsSkillPhase);
+                if (firstEvolution >= 0) Assert.That(lastGrowth, Is.LessThan(firstEvolution), "EXP and level-ups finish before evolution: " + trace);
+                if (firstSkill >= 0) Assert.That(lastEvolution, Is.LessThan(firstSkill), "Evolution finishes before any unlock: " + trace);
+            }
             Assert.That(view.CurrentIndex,Is.EqualTo(1));
             Assert.That(FindText("ProgressionParticipants").text,Does.Contain(first.DisplayName));
             Assert.That(FindText("ProgressionParticipants").text,Does.Contain(second.DisplayName));

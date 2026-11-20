@@ -110,8 +110,9 @@ namespace Aevareth.UI
             _showLibraryLock=visible;_archiveValid=false;
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(visible&&_skillLocked&&_skill!=null);
         }
+        /// <param name="emptyState">Optional caption for an empty slot; other surfaces keep the default prompt.</param>
         public void Show(BattleSkill skill,Sprite icon,int uses,string state,bool locked,bool compact=false,bool authoredBattleLayout=false,
-            bool preserveStateWhenDepleted=false)
+            bool preserveStateWhenDepleted=false,string emptyState=null)
         {
             EnsureVisuals();
             if(_archiveValid){_role.gameObject.SetActive(true);SetFont(_effect,24);}
@@ -131,7 +132,7 @@ namespace Aevareth.UI
             if(_libraryLockIcon!=null)_libraryLockIcon.gameObject.SetActive(_showLibraryLock&&locked&&skill!=null);
             _effect.text=skill?.Description??string.Empty;
             _uses.text=skill==null?"—":uses<0?skill.MaxUses+" uses · reference":Mathf.Clamp(uses,0,skill.MaxUses)+" / "+skill.MaxUses+" uses";
-            _state.text=skill==null?"Choose a learned move":
+            _state.text=skill==null?(emptyState??"Choose a learned move"):
                 (depleted&&!preserveStateWhenDepleted?"Depleted · Rest to refill":state??(locked?"Unlearned":"Learned"));
             _state.gameObject.SetActive(!string.IsNullOrEmpty(_state.text));
             if(locked&&!compact){int separator=_state.text.IndexOf(" · ",System.StringComparison.Ordinal);if(separator>=0)_state.text=_state.text.Substring(0,separator)+"\n"+_state.text.Substring(separator+3);}
@@ -150,6 +151,21 @@ namespace Aevareth.UI
             CommerceUi.Region(_state.rectTransform,compact?.275f:.26f,compact?.10f:0,.98f,.30f);
             foreach(var label in new[]{_title,_role,_effect,_uses,_state}){label.alignment=TextAnchor.MiddleLeft;label.raycastTarget=false;foreach(var shadow in label.GetComponents<Shadow>())shadow.enabled=false;}
             SetFont(_title,compact?31:34);SetFont(_role,compact?23:25);SetFont(_uses,compact?26:27);SetFont(_state,compact?22:23);
+        }
+        /// <summary>
+        /// The progression unlock card and its four slots: the regular regions, kept inside the parchment frame.
+        /// Other skill surfaces keep their existing layouts.
+        /// </summary>
+        public void LayoutInset(bool compact)
+        {
+            Layout(compact);
+            float bottom=compact?.13f:.11f,top=compact?.87f:.89f;
+            foreach(var label in new Graphic[]{_title,_role,_effect,_uses,_state,_roleIcon})
+            {
+                if(label==null)continue;var rect=label.rectTransform;
+                rect.anchorMin=new Vector2(rect.anchorMin.x,bottom+rect.anchorMin.y*(top-bottom));
+                rect.anchorMax=new Vector2(rect.anchorMax.x,bottom+rect.anchorMax.y*(top-bottom));
+            }
         }
         /// <summary>
         /// Battle's authored four-skill layout shares Monster View's compact fields.

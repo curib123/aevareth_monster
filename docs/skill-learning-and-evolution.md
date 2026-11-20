@@ -43,15 +43,30 @@ Receipt parts that a later catalog can no longer present are dropped, so they ca
 
 ## Presentation
 
-`ProgressionSequenceController` plays the battle result card (Battle) and the standalone overlay (Home and World Map, prefab `AevarethProgressionSequence`). Home and the World Map present pending receipts automatically when no journey action is in progress. Battle blocks Return to Map until the receipts it shows are acknowledged.
+`ProgressionSequenceController` presents receipts in Battle, on the Victory card, and on the standalone overlay used by Home and the World Map (prefab `AevarethProgressionSequence`). Home and the World Map present pending receipts automatically when no journey action is in progress.
 
-- **Evolution:** the current form charges with an elemental tint and particles from `ProgressionCelebrationGraphic`. It cross-fades into the new form at the authored reveal moment, where the charge cue ends and the element's reveal cue plays. The evolved form and its stage are then shown.
-- **Skill unlock:** the skill card, element and role are revealed with sparkles and a cue. With a free slot, the skill's rune travels into that slot with a landing cue. With a full loadout, the four equipped skills and Skip are offered.
-- **Skip:** offered once the sequence begins, including during the evolution. With saved receipts it fast-forwards silently and still records every acknowledgement, so the result is identical to watching. Full-loadout choices still wait for the player. Reduced Motion and Reduced Flash are respected throughout.
+Each participating companion plays its events in a fixed order. Nothing is skipped, duplicated or overlapped:
 
-Timing, cue and layout references are Inspector fields on the controller. The overlay is authored by `PostBattleProgressionBuilder` and the Skills tab confirmations by `MonsterViewAuthoring.SkillLearning`, both as explicit batch Editor tools.
+1. **EXP share.** The Victory card switches to the fighter. Its artwork grows in and its name fades up, and its chip on the **fighter strip** is highlighted. The strip has one chip per participant, showing that companion's own `+EXP` share, level and progress. Finished fighters show their final level and waiting fighters their starting level.
+2. **Level-ups.** The bar fills through every level gained, with a level-up beat each time. The stat rows follow the animated level.
+3. **Evolution.** Each earned form evolves in order, including consecutive stages, inside the Victory card's artwork. The current form charges with an elemental tint and particles from `ProgressionCelebrationGraphic`. It cross-fades into the new form at the authored reveal moment, where the charge cue ends and the element's reveal cue plays. The card then shows `EVOLVED!` with the new stage, sprite, level and stats. Battle no longer opens a separate evolution modal.
+4. **Skill unlocks.** Only after every evolution has finished, each unlocked skill opens the **Skill Unlock modal**, in level order. The modal uses the Victory card's paper, gold rule and typography. The unlocked skill is shown on the shared Battle World elemental panel (`AevarethElementalSkillCard`): icon, name, element, type, effect and uses. The four equipment slots are compact elemental panels in slot order.
+   - With a free slot, the skill's rune travels into that slot, which pops as it is equipped.
+   - With a full loadout, the slots breathe gently while the player taps one to replace it for free, or chooses **Skip** to keep the loadout.
+   - **Continue** is fixed at the bottom of the card. It stays visible but disabled while the card reveals or a slot is being chosen. Once the card has settled (`SkillLearned`), Continue becomes available; the card never closes on its own. Android Back confirms only a settled card.
+
+Battle keeps the Victory card open for the whole queue. Its **Continue** (Return to Map) is disabled until every fighter's events have finished. The battle lesson waits for the queue without a deadline.
+
+**Skip.** In Battle it sits on the Victory card beside the title and reads `NEXT` after an evolution. On the overlay it is labelled `SKIP ANIMATION`. Skip removes motion only. With saved receipts it fast-forwards silently and still records every acknowledgement, so the result is identical to watching. Full-loadout choices and each settled unlock card still wait for the player. Reduced Motion and Reduced Flash are respected throughout.
+
+Timing, cue, layout and fighter-switch references are Inspector fields on the controller, `BattleScreen` and `ProgressionFighterChip`. The overlay is authored by `PostBattleProgressionBuilder`. Two explicit batch Editor tools author the presentation:
+
+- `PostBattleProgressionBuilder.AuthorPresentationRedesignBatch` restyles the existing Battle and overlay unlock modals and adds the Victory fighter strip. It refuses to run on already-authored screens.
+- `MonsterViewAuthoring.SkillLearning` authors the Skills tab confirmations.
+
+`PostBattleProgressionSceneBuilder.RenderPreviews` renders camera previews of every phase on the saved Victory card from read-only sample receipts.
 
 ## Tests
 
-- EditMode: `CompanionTrainingPersistenceTests` covers receipts, free choices, skipping, paid learning, failed saves, reloads, retired slots and unpresentable receipts. `ProgressionSequenceViewTests` and `CodexCelestialTests` cover the authored bindings.
-- PlayMode (`AdventureFlowTests.Progression`, `.JourneyProgression`, `CompanionTrainingFlowTests`) covers the battle evolution and choice, Skip during evolution, Home resume without replay, rest-earned unlocks, and paid learning from the Home Codex.
+- EditMode: `CompanionTrainingPersistenceTests` covers receipts, free choices, skipping, paid learning, failed saves, reloads, retired slots and unpresentable receipts. `ProgressionSequenceViewTests` covers the authored bindings (elemental panels, fixed Continue, Victory fighter strip and in-card Skip), inline battle evolution, and that Skip never dismisses a settled unlock card. `CodexCelestialTests` also covers the authored bindings.
+- PlayMode (`AdventureFlowTests.Progression`, `.JourneyProgression`, `.BattlePartyUi`, `CompanionTrainingFlowTests`) covers the in-card battle evolution, the Continue-only unlock card and choice, Skip during evolution, strict EXP → level-up → evolution → unlock ordering across consecutive evolutions and two participants, the fighter strip switching between fighters, the Victory Continue waiting for the queue, Home resume without replay, food-earned unlocks, and paid learning from the Home Codex.

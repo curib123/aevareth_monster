@@ -11,7 +11,7 @@ using static Aevareth.Editor.StartupSceneBuilder;
 
 namespace Aevareth.Editor
 {
-    internal static class PostBattleProgressionBuilder
+    internal static partial class PostBattleProgressionBuilder
     {
         internal const string StandalonePath = AdventureUiBuilder.Root + "/Prefabs/UI/Components/AevarethProgressionSequence.prefab";
 
@@ -216,6 +216,7 @@ namespace Aevareth.Editor
             fields.FindProperty("_skillUnlockSeconds").floatValue = 1.14f;
             fields.ApplyModifiedPropertiesWithoutUndo();
             modal.gameObject.SetActive(false);
+            RedesignSkillUnlock(controller, standalone);
 
             RectTransform Move(string field, Transform parent, float left, float bottom, float right, float top)
             {

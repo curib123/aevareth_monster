@@ -77,7 +77,8 @@ namespace Aevareth.Tests.PlayMode
                 typeof(ProgressionSequenceController).GetField("_afterPortrait",flags).SetValue(view,evolved);
                 typeof(ProgressionSequenceController).GetField("_levelCelebrationSeconds",flags).SetValue(view,.2f);
                 typeof(ProgressionSequenceController).GetField("_evolutionTransitionSeconds",flags).SetValue(view,.6f);
-                var record=MonsterProgressionRecord.Preview(monster,880,1080);
+                // Cross the level-10 evolution on the current EXP curve.
+                var record=MonsterProgressionRecord.Preview(monster,MonsterGrowth.ExperienceForLevel(10)-60,MonsterGrowth.ExperienceForLevel(10)+40);
                 Time.timeScale=0;
                 view.Present(new[]{record},true);
                 bool sawLevel=false,sawEvolution=false,sawBlend=false;
@@ -93,6 +94,14 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.EvolutionComplete));
                 Assert.That(portrait.sprite,Is.SameAs(after));
                 view.Continue();yield return null;
+                // The sample receipt also unlocks a skill: its card opens only after the evolution and waits for Continue.
+                deadline=Time.realtimeSinceStartup+8f;
+                while(view.Phase!=ProgressionPhase.Summary && Time.realtimeSinceStartup<deadline)
+                {
+                    Assert.That(view.Phase,Is.Not.EqualTo(ProgressionPhase.Evolution),"Evolution finished before any unlock.");
+                    if(view.IsAwaitingSkillContinue)view.ContinueSkill();
+                    yield return null;
+                }
                 Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Summary));
                 Assert.That(view.DisplayedExperience,Is.EqualTo(record.AfterExperience));
             }

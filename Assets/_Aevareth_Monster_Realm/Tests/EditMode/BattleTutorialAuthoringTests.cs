@@ -59,16 +59,14 @@ namespace Aevareth.Tests.EditMode
                 var fields = new SerializedObject(controller);
                 var panel = fields.FindProperty("_skillRevealRoot").objectReferenceValue as GameObject;
                 var artwork = fields.FindProperty("_skillArt").objectReferenceValue as SkillArtworkView;
-                var elementType = fields.FindProperty("_skillElementType").objectReferenceValue as Text;
-                var role = fields.FindProperty("_skillRoleIcon").objectReferenceValue as SkillRoleIcon;
+                var card = fields.FindProperty("_skillCard").objectReferenceValue as SkillCardPanel;
                 Assert.That(panel, Is.Not.Null, "The skill reveal owns a saved panel root.");
                 Assert.That(panel.activeSelf, Is.False, "The reveal is hidden until the SkillUnlocked phase.");
                 Assert.That(artwork, Is.Not.Null);
                 Assert.That(artwork.Icon, Is.Not.Null);
                 Assert.That(artwork.transform.IsChildOf(panel.transform), Is.True);
-                Assert.That(elementType, Is.Not.Null);
-                Assert.That(role, Is.Not.Null);
-                Assert.That(role.transform.IsChildOf(panel.transform), Is.True);
+                Assert.That(card, Is.Not.Null, "The elemental panel shows the skill's element, type and effect.");
+                Assert.That(card.gameObject, Is.SameAs(panel));
                 Assert.That(fields.FindProperty("_skillSound").objectReferenceValue, Is.Not.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

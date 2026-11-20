@@ -21,6 +21,14 @@ namespace Aevareth.UI
         [SerializeField] private Button _skipSkill;
         [SerializeField, Range(.45f, .85f)] private float _slotLandingMoment = .72f;
         [SerializeField, Min(.1f)] private float _slotSettleSeconds = .65f;
+        [Header("Skill unlock card (shared Battle World elemental panels)")]
+        [SerializeField, Tooltip("The unlocked skill: icon, name, element, type and effect.")] private SkillCardPanel _skillCard;
+        [SerializeField, Tooltip("The four equipment slots, in slot order, shown as compact elemental panels.")]
+        private SkillCardPanel[] _loadoutSlotCards = Array.Empty<SkillCardPanel>();
+        [SerializeField, Tooltip("Fixed at the bottom of the unlock card. The card never closes without it.")]
+        private Button _skillContinue;
+        [SerializeField, Range(0f, .05f), Tooltip("Gentle breathing of the slots while the player chooses one.")]
+        private float _choiceSlotPulse = .018f;
 
         private readonly BattleSkill[] _visibleLoadout = new BattleSkill[4];
         private WorldSession _learningSession;
@@ -29,9 +37,14 @@ namespace Aevareth.UI
         private MonsterDefinition _unlockMonster;
         private BattleSkill _unlockSkill;
         private GameObject _previousFocus;
-        private bool _loadoutBound, _choiceAccepted, _retryPending, _retryRequested, _fastForward;
+        private bool _loadoutBound, _choiceAccepted, _retryPending, _retryRequested, _fastForward, _skillContinueRequested;
         private int _destinationSlot;
         private float _modalOpenedAt;
+
+        /// <summary>The settled unlock card is waiting for the player's Continue.</summary>
+        public bool IsAwaitingSkillContinue => Phase == ProgressionPhase.SkillLearned;
+        /// <summary>Confirms the settled unlock card. Ignored while the card is still revealing or a slot is being chosen.</summary>
+        public void ContinueSkill() { if (Phase == ProgressionPhase.SkillLearned) _skillContinueRequested = true; }
 
         private void RefreshModal()
         {
@@ -67,7 +80,11 @@ namespace Aevareth.UI
             _loadoutBound = true;
         }
 
-        private IEnumerator PlaySkillUnlock(MonsterProgressionRecord record, BattleSkill skill)
+        /// <summary>
+        /// One unlocked skill, as its own modal: the card reveals, a free slot receives it (or a full loadout offers
+        /// a free choice), and the settled card waits for Continue. Skip only removes the motion.
+        /// </summary>
+        private IEnumerator PlaySkillUnlock(MonsterProgressionRecord record, BattleSkill skill, int unlockLevel)
         {
             int equippedSlot = _learningSession != null
                 ? _learningSession.GetPendingSkillUnlockSlot(record.MonsterId, skill.Id) : -1;
@@ -75,17 +92,20 @@ namespace Aevareth.UI
             _unlockMonster = _learningSession == null || _learningCatalog == null ? null :
                 Array.Find(_learningCatalog, candidate => candidate != null && candidate.Id == record.MonsterId);
             _unlockSkill = skill;
+            _destinationSlot = equippedSlot;
             bool choice = _learningSession != null && equippedSlot == WorldSession.PendingSkillChoice;
             bool revealed = choice && _learningSession.HasRevealedSkillUnlock(record.MonsterId, skill.Id);
+            Set(_monsterName, record.DisplayName);
             Set(_skills, skill.DisplayName);
-            ShowUnlockedSkillDetail(skill);
+            ShowUnlockedSkillDetail(skill, unlockLevel);
             Set(_incomingSkillName, skill.DisplayName);
             if (!revealed)
             {
                 SetPhase(ProgressionPhase.SkillUnlocked, "NEW SKILL UNLOCKED!");
                 ShowSkillLoadout(false);
                 if (equippedSlot >= 0) SetSlotLabel(equippedSlot, null);
-                Set(_loadoutPrompt, equippedSlot >= 0 ? "Learning " + skill.DisplayName + "…" : "Unlocked");
+                Set(_loadoutPrompt, equippedSlot >= 0 ? "Learning " + skill.DisplayName + "…" :
+                    choice ? "All four skill slots are equipped." : "Unlocked");
                 Play(_skillSound != null ? _skillSound : _levelSound, .26f);
                 bool landed = false;
                 yield return Wait(Mathf.Max(.1f, _skillUnlockSeconds), t =>
@@ -110,18 +130,21 @@ namespace Aevareth.UI
                 while (!_choiceAccepted) yield return null;
                 SetPhase(ProgressionPhase.SkillUnlocked, "NEW SKILL UNLOCKED!");
                 ShowSkillLoadout(false, refreshLabels: false);
-                if (_destinationSlot < 0)
-                {
-                    Set(_loadoutPrompt, "Unlocked and unequipped. Learn it later with a Skill Memory Tome.");
-                    yield return Wait(_slotSettleSeconds);
-                }
-                else
+                if (_destinationSlot >= 0)
                 {
                     bool landed = false;
                     yield return Wait(_slotSettleSeconds, t => SlotInsert(_destinationSlot, t, ref landed));
                 }
             }
-            else yield return Wait(.35f);
+            // Settled: the card stays open until the player confirms it.
+            SetPhase(ProgressionPhase.SkillLearned, "NEW SKILL UNLOCKED!");
+            ShowSkillLoadout(false, refreshLabels: false);
+            if (_destinationSlot >= 0) SetSlotLabel(_destinationSlot, skill);
+            Set(_loadoutPrompt, _destinationSlot >= 0 ? "Equipped in slot " + (_destinationSlot + 1) :
+                choice ? "Kept your loadout. Learn it later with a Skill Memory Tome." : "Unlocked");
+            _skillContinueRequested = false;
+            CommerceUi.Focus(_skillContinue);
+            while (!_skillContinueRequested) yield return null;
             ResetTransient();
         }
 
@@ -140,15 +163,26 @@ namespace Aevareth.UI
                     SetSlotLabel(i, skill);
                 }
                 _loadoutSlots[i].interactable = choose;
+                if (!choose) _loadoutSlots[i].transform.localScale = Vector3.one;
             }
             _skipSkill.gameObject.SetActive(choose);
             _skillLoadout.SetActive(true);
             if (choose) CommerceUi.Navigate(_skillLoadout.transform);
         }
 
+        /// <summary>Shows one equipment slot: an elemental panel for its skill, or an open slot.</summary>
         private void SetSlotLabel(int slot, BattleSkill skill)
         {
-            if (slot < _loadoutSlotLabels.Length)
+            if (slot >= 0 && slot < _loadoutSlotCards.Length && _loadoutSlotCards[slot] != null)
+            {
+                int uses = skill == null ? 0 : _unlockMonster != null && _learningSession != null
+                    ? _learningSession.Progress.GetSkillUses(_unlockMonster.Id, skill) : skill.MaxUses;
+                _loadoutSlotCards[slot].Show(skill, SkillArtworkView.Resolve(skill), uses, "Slot " + (slot + 1), false,
+                    compact: true, emptyState: "Slot " + (slot + 1) + " · Open");
+                _loadoutSlotCards[slot].LayoutInset(true);
+                return;
+            }
+            if (slot >= 0 && slot < _loadoutSlotLabels.Length)
                 Set(_loadoutSlotLabels[slot], $"Slot {slot + 1} · {skill?.DisplayName ?? "Empty"}");
         }
 
@@ -186,6 +220,7 @@ namespace Aevareth.UI
             Set(_saveNotice, string.Empty);
         }
 
+        /// <summary>The skill's rune travels from the card into its slot, which then pops as the skill is equipped.</summary>
         private void SlotInsert(int slot, float t, ref bool landed)
         {
             if (slot < 0 || slot >= _loadoutSlots.Length) return;
@@ -220,6 +255,15 @@ namespace Aevareth.UI
                 float pop = Mathf.Sin(Mathf.InverseLerp(landing, 1f, t) * Mathf.PI);
                 _loadoutSlots[slot].transform.localScale = Vector3.one * (1f + .1f * pop);
             }
+        }
+
+        /// <summary>While a full loadout waits for a choice, every replaceable slot breathes slightly.</summary>
+        private void AnimateChoiceSlots()
+        {
+            if (Phase != ProgressionPhase.SkillChoice || ReducedMotion || _choiceSlotPulse <= 0f) return;
+            float pulse = 1f + _choiceSlotPulse * (.5f + .5f * Mathf.Sin(Time.unscaledTime * 3.4f));
+            foreach (Button slot in _loadoutSlots)
+                if (slot != null) slot.transform.localScale = new Vector3(pulse, pulse, 1f);
         }
 
         private void HideSkillLoadout()

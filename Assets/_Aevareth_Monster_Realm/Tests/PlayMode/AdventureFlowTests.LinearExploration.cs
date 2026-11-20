@@ -71,7 +71,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForBattleAction();
                 yield return WinCurrentBattle();
                 yield return FinishResultProgression();
-                yield return Click(FindButton("BattleReturnButton"));
+                yield return ReturnFromBattle();
                 yield return WaitForScene(MapPath);
                 yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must reopen after " + node.Id);
             }
@@ -207,7 +207,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must resume after retreat.");
             yield return new WaitForSecondsRealtime(.8f);
@@ -248,7 +248,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             var overlay=UnityEngine.Object.FindAnyObjectByType<GildedLoadingScreen>();
             Assert.That(overlay,Is.Not.Null);
             var returnIris=overlay.GetComponentInChildren<BattleIrisGraphic>(true);
@@ -293,7 +293,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForScene(BattlePath);
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             var screen = CurrentMapScreen();
             Assert.That(screen.IsWorldUnlockOpen, Is.True);
@@ -335,7 +335,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle();
             Assert.That(new WorldSession(WorldPath).Progress.CapturedMonsterIds, Does.Contain("oakwarden"));
             yield return FinishResultProgression();
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             screen = CurrentMapScreen();
             Assert.That(screen.TryGetPlatformerActorState(map.Id, guardian.Id, out visible, out needed), Is.True);

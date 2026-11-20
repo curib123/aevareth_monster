@@ -229,7 +229,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldCompleted(grass), Is.True);
             Assert.That(AppRoot.Instance.World.IsWorldUnlocked(water), Is.True);
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -280,7 +280,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForScene(BattlePath);
             yield return WinCurrentBattle();
             yield return FinishResultProgression();
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen, "The course must reopen after battle.");
             var returned = SceneComponent<PlatformerMotor>().GetComponent<Rigidbody2D>();
@@ -319,7 +319,7 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitForBattleAction();
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True,
                 "The native retreat must commit before Return becomes available. " + AppRoot.Instance.World.LastError);
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -418,7 +418,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(CurrentBattleScreen().State.IsOver, Is.True);
             Assert.That(CurrentBattleScreen().State.Victory, Is.False);
             Assert.That(root.World.Encounter, Is.Null);
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -496,7 +496,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(saved.HasCompleted(map.Id, trainer.Id), Is.True);
             Assert.That(saved.CapturedMonsterIds, Is.Empty);
             Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -560,7 +560,7 @@ namespace Aevareth.Tests.PlayMode
             }
             else
             {
-                yield return Click(FindButton("BattleReturnButton"));
+                yield return ReturnFromBattle();
                 yield return WaitForScene(state.PlayerHp<=0?HomePath:MapPath);
                 Assert.That(AppRoot.Instance.World.Encounter,Is.Null);Assert.That(AppRoot.Instance.World.Progress.GetItemCount(prism.Id),Is.EqualTo(quantity-1));
             }
@@ -575,7 +575,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindText("BattleMessage").text, Does.Contain("No encounter"));
             Assert.That(AppRoot.Instance.World.Encounter, Is.Null);
 
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -860,7 +860,7 @@ namespace Aevareth.Tests.PlayMode
             AssertAtmosphereStopped(motion, layers);
             Assert.That(MaximumUvChange(finished, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
 
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -922,7 +922,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(state.Captured, Is.False);
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -1083,7 +1083,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(FindButton("BattleReturnButton").interactable, Is.True);
             Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text, Is.EqualTo("BACK TO HOME"));
             int coins = AppRoot.Instance.World.Progress.Coins;
-            yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
+            yield return ReturnFromBattle(); yield return WaitForScene(HomePath);
             var world = AppRoot.Instance.World;
             var card = Object.FindAnyObjectByType<MonsterRestCard>();
             var monster = card.Monster;
@@ -1382,7 +1382,7 @@ namespace Aevareth.Tests.PlayMode
             }
             yield return Click(FindButton("BattleMoveButton0",false),false); Assert.That(state.TurnNumber,Is.Zero);
             yield return ConfirmBattleRetreat(); yield return WaitForBattleAction();
-            yield return Click(FindButton("BattleReturnButton")); yield return WaitForScene(HomePath);
+            yield return ReturnFromBattle(); yield return WaitForScene(HomePath);
             foreach (var skill in BattleSkills.ForElement(MapElement.Water))
                 Assert.That(new WorldSession(WorldPath).Progress.GetSkillUses("aquafin", skill), Is.Zero);
             Assert.That(AppRoot.Instance.World.Encounter,Is.Null);
@@ -1464,7 +1464,7 @@ namespace Aevareth.Tests.PlayMode
             screen.enabled = true;
             yield return null;
             Assert.That(new WorldSession(WorldPath).Progress.GetMonsterExperience("flampio"), Is.EqualTo(afterFirst));
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -1610,7 +1610,7 @@ namespace Aevareth.Tests.PlayMode
             typeof(BattleScreen).GetMethod("ShowResult", flags).Invoke(CurrentBattleScreen(), null);
             Assert.That(FindButton("BattleReturnButton").GetComponentInChildren<Text>().text, Is.EqualTo("CONTINUE"),
                 "A victory continues to the course even when every move is exhausted.");
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
         }
 
@@ -1648,7 +1648,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(FindText("BattleGrowthSummary").gameObject.activeInHierarchy, Is.False);
                 Assert.That(FindText("ResultDescription").text, Does.Contain("could not be saved"));
                 Assert.That(FindButton("Result Add Offence", false).interactable, Is.False, "A pending result cannot spend points.");
-                yield return Click(FindButton("BattleReturnButton"));
+                yield return ReturnFromBattle();
                 Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(BattlePath));
                 Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.EqualTo(initialExperience));
                 Assert.That(FindText("BattleGrowthSummary").gameObject.activeInHierarchy, Is.False);
@@ -1660,12 +1660,12 @@ namespace Aevareth.Tests.PlayMode
             var mapPath = typeof(BattleScreen).GetField("_mapScenePath", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             mapPath.SetValue(screen, "Assets/missing-result-return.unity");
             LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex("Adventure world map scene is not enabled"));
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             Assert.That(FindObject("Battle Result Card").activeInHierarchy, Is.True);
             Assert.That(FindText("ResultDescription").text, Does.Contain("unavailable"));
             Assert.That(AppRoot.Instance.World.Progress.GetMonsterExperience("flampio"), Is.EqualTo(initialExperience + reward));
             mapPath.SetValue(screen, MapPath);
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             if (CurrentMapScreen().IsWorldUnlockOpen)
             {
@@ -1678,18 +1678,39 @@ namespace Aevareth.Tests.PlayMode
 
         private static IEnumerator FinishResultProgression()
         {
-            var progression = SceneComponent<ProgressionSequenceController>();
-            if (progression.IsPlaying) progression.SkipAnimation();
-            yield return WaitFor(() =>
+            yield return SettleProgression();
+            yield return WaitFor(() => FindObject("Battle Result Card").activeInHierarchy,
+                "The authored result modal must open after progression.");
+            yield return null;
+        }
+
+        /// <summary>
+        /// Skips the remaining motion, keeps any full loadout unchanged and confirms each settled skill card, exactly
+        /// as a player who taps Skip, Skip and Continue would. Skill cards never close on their own.
+        /// </summary>
+        private static IEnumerator SettleProgression()
+        {
+            var progression = Object.FindFirstObjectByType<ProgressionSequenceController>();
+            float deadline = Time.realtimeSinceStartup + SceneLoadTimeoutSeconds;
+            while (progression != null && progression.IsPlaying && Time.realtimeSinceStartup < deadline)
             {
                 if (progression.Phase == ProgressionPhase.SkillChoice)
                 {
                     var skip = FindButton("Progression Skip Skill", false);
                     if (skip.isActiveAndEnabled && skip.IsInteractable()) skip.onClick.Invoke();
                 }
-                return !progression.IsPlaying && FindObject("Battle Result Card").activeInHierarchy;
-            }, "The authored result modal must open after progression.");
-            yield return null;
+                else if (progression.IsAwaitingSkillContinue) progression.ContinueSkill();
+                else progression.SkipAnimation();
+                yield return null;
+            }
+            Assert.That(progression == null || !progression.IsPlaying, Is.True, "The progression queue must settle.");
+        }
+
+        /// <summary>The Victory card's Continue is offered only after the whole progression queue has finished.</summary>
+        private IEnumerator ReturnFromBattle()
+        {
+            yield return SettleProgression();
+            yield return Click(FindButton("BattleReturnButton"));
         }
 
         private IEnumerator WinCurrentBattle(BattleState preparedBattle = null)

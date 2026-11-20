@@ -131,7 +131,9 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 var cards = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<SkillCardPanel>(true)).ToArray();
-                Assert.That(cards.Length, Is.EqualTo(4));
+                // Four battle moves, plus the Skill Unlock modal's unlocked skill and its four slots (shared elemental panels).
+                Assert.That(cards.Count(card => card.GetComponentInParent<ProgressionSequenceController>(true) == null), Is.EqualTo(4));
+                Assert.That(cards.Count(card => card.GetComponentInParent<ProgressionSequenceController>(true) != null), Is.EqualTo(5));
                 foreach (var card in cards)
                 {
                     AssertDirectIcon(card, path);
@@ -203,7 +205,8 @@ namespace Aevareth.Tests.EditMode
                 try
                 {
                     var cards = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<SkillCardPanel>(true)).ToArray();
-                    if (path.Contains("Battle/")) Assert.That(cards.Length, Is.EqualTo(4), path);
+                    if (path.Contains("Battle/"))
+                        Assert.That(cards.Count(card => card.GetComponentInParent<ProgressionSequenceController>(true) == null), Is.EqualTo(4), path);
                     else Assert.That(cards.Length, Is.GreaterThan(0), path);
                     foreach (var card in cards) AssertCard(card, sprite, path);
                 }

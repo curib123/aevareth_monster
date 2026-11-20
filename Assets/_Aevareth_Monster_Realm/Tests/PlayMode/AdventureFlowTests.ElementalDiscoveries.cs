@@ -80,7 +80,7 @@ namespace Aevareth.Tests.PlayMode
                 yield return WaitForBattleAction();
                 yield return ConfirmBattleRetreat();
                 yield return WaitForBattleAction();
-                yield return Click(FindButton("BattleReturnButton"));
+                yield return ReturnFromBattle();
                 yield return WaitForScene(MapPath);
                 yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CanProcessPlatformerStory,
                     worldId + " battle return reopens the actual authored course.");
@@ -121,11 +121,10 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(notice.text, Does.Contain("return to its refuge"));
             var world = AppRoot.Instance.World;
             Assert.That(new WorldSession(WorldPath).IsHiddenLegendaryAvailable(map, secret), Is.False);
-            yield return WaitFor(() => !SceneComponent<ProgressionSequenceController>().IsPlaying,
-                "The authored progress presentation must finish before leaving the result.");
+            yield return SettleProgression();
             CapturePrismPreview("legendary-defeat-revisit-notice");
             yield return null;
-            yield return Click(FindButton("BattleReturnButton"));
+            yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
             yield return WaitFor(() => CurrentMapScreen().CanProcessPlatformerStory, "The original visit resumes after battle.");
             Assert.That(world.HasNodeEvent(map, secret), Is.False);

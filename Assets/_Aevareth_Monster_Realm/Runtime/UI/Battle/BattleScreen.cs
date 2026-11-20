@@ -72,10 +72,6 @@ namespace Aevareth.UI
         [SerializeField] private Text _growthProgress;
         [SerializeField] private RectTransform _growthFill;
         [SerializeField] private Button _returnButton;
-        [SerializeField] private GameObject _evolutionCelebration;
-        [SerializeField] private Image _evolutionBeforeArt;
-        [SerializeField] private Image _evolutionAfterArt;
-        [SerializeField] private Text _evolutionCaption;
         [SerializeField] private string _mapScenePath =
             "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
 
@@ -163,12 +159,6 @@ namespace Aevareth.UI
             if (_cinematicPlayer != null) _cinematicPlayer.ResetPresentation();
             if (_statusPresentation != null) _statusPresentation.Clear();
             _playerItemEnergy?.Stop(); _enemyItemEnergy?.Stop();
-            if (_evolutionCelebration != null) _evolutionCelebration.SetActive(false);
-            if (_evolutionAfterArt != null)
-            {
-                _evolutionAfterArt.rectTransform.localScale = Vector3.one;
-                _evolutionAfterArt.color = Color.white;
-            }
             StopAllCoroutines();
             _resultSequence = null;
             _captureReturnSequence = null;
@@ -987,7 +977,8 @@ namespace Aevareth.UI
                 _growthPresented = true;
                 if (_progressionController.IsPlaying && Application.isPlaying && isActiveAndEnabled)
                 {
-                    if (_resultRequiresProgression && _returnButton != null) _returnButton.interactable = false;
+                    // The Victory card stays open for the whole queue; Continue is offered only once every event finished.
+                    if (_returnButton != null) _returnButton.interactable = false;
                     CaptureResultMotion();
                     UpdateResultProgression(0f);
                     _resultSequence = StartCoroutine(ShowResultProgression());
@@ -1083,7 +1074,8 @@ namespace Aevareth.UI
 
         public void ReturnToMap()
         {
-            if (!isActiveAndEnabled || _loading || _busy || _resultRequiresProgression || (_battle != null && !_battle.IsOver)) return;
+            if (!isActiveAndEnabled || _loading || _busy || _resultRequiresProgression || ProgressionPlaying ||
+                (_battle != null && !_battle.IsOver)) return;
             if (_saveFailed)
             {
                 _resolved = _world.ResolveBattle(_battle);
@@ -1094,7 +1086,7 @@ namespace Aevareth.UI
                     return;
                 }
                 ShowResult();
-                if (_resultRequiresProgression) return;
+                if (_resultRequiresProgression || ProgressionPlaying) return;
             }
             if (_battle == null && _encounter != null) _world.CancelEncounter();
             string destination = _battle != null && !_battle.Victory && NeedsFarmRecovery()
@@ -1359,7 +1351,6 @@ namespace Aevareth.UI
             SetControls(false);
             SetText(_resultDescription, "The path ahead is now open.\n+20 coins earned.");
             ShowGrowth(player, previousExperience, newExperience, awarded);
-            ShowEvolution(player, previousExperience, newExperience);
             ShowResultPanel();
             if (_progressionController != null)
             {
@@ -1401,30 +1392,8 @@ namespace Aevareth.UI
             SetGrowthVisible(true);
         }
 
-        private bool ShowEvolution(MonsterDefinition player, int previousExperience, int newExperience)
-        {
-            int oldLevel = MonsterGrowth.LevelFromExperience(previousExperience);
-            int newLevel = MonsterGrowth.LevelFromExperience(newExperience);
-            bool evolved = player.GetEvolutionStage(newLevel) > player.GetEvolutionStage(oldLevel);
-            if (_evolutionCelebration != null) _evolutionCelebration.SetActive(evolved);
-            if (!evolved) return false;
-            SetArt(_evolutionBeforeArt, player.GetFrontForLevel(oldLevel));
-            SetArt(_evolutionAfterArt, player.GetFrontForLevel(newLevel));
-            FitEvolutionPreviewArt(_evolutionBeforeArt);
-            FitEvolutionPreviewArt(_evolutionAfterArt);
-            if (_evolutionAfterArt != null)
-            {
-                _evolutionAfterArt.color = Color.white;
-                _evolutionAfterArt.rectTransform.localScale = Vector3.one;
-            }
-            SetText(_evolutionCaption, $"Stage {player.GetEvolutionStage(oldLevel)} → {player.GetEvolutionStage(newLevel)}\n" +
-                player.DisplayName + " has evolved! +5 points for each new form.");
-            return true;
-        }
-
         private void SetGrowthVisible(bool visible)
         {
-            if (!visible && _evolutionCelebration != null) _evolutionCelebration.SetActive(false);
             if (_growthSummary != null) _growthSummary.gameObject.SetActive(visible);
             if (_growthProgress != null) _growthProgress.gameObject.SetActive(visible);
             if (_growthFill != null)
