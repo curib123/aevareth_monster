@@ -196,6 +196,13 @@ namespace Aevareth.Core
             int page=TutorialPage+1;
             return At(page==TutorialPageCount?JourneyOnboardingStage.Complete:JourneyOnboardingStage.Tutorial,page);
         }
+        /// <summary>Exploration has no introduction or tutorial yet: a confirmed journey starts straight in the first world.</summary>
+        public JourneyProfile SkipFirstJourney()
+        {
+            if(OnboardingStage==JourneyOnboardingStage.Complete)return this;
+            if(OnboardingStage<JourneyOnboardingStage.Introduction)throw new InvalidOperationException("Save both choices before the journey begins.");
+            return At(JourneyOnboardingStage.Complete,TutorialPageCount);
+        }
         private JourneyProfile At(JourneyOnboardingStage stage,int page=0)=>new JourneyProfile(CharacterId,StarterId,CharacterName,CharacterAge,stage,page,HomeTutorial,HomeTutorialStep,
                 BattleTutorial,BattleTutorialStep,CaptureTutorial,CaptureTutorialStep,ItemTutorialsOffered,ItemTutorialsSeen,
                 MonsterManagementTutorial,MonsterManagementTutorialStep,LevelUpTutorial,LevelUpTutorialStep);

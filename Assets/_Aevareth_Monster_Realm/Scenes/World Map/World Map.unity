@@ -210184,17 +210184,7 @@ MonoBehaviour:
   - Map: {fileID: 11400000, guid: 2e4be58827207d14c869e82e99593f9c, type: 2}
     Template: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Verdant Reach.unity
-    SceneOnlyLocations:
-    - exploration-cache-3
-    - exploration-cache-4
-    - roaming-wild-1
-    - roaming-wild-2
-    - roaming-wild-3
-    - roaming-wild-4
-    - roaming-wild-5
-    - roaming-wild-6
-    - roaming-wild-7
-    - roaming-wild-8
+    SceneOnlyLocations: []
   - Map: {fileID: 11400000, guid: eb8504cc185cfd447abb4587342d589e, type: 2}
     Template: {fileID: 5571109002682810660, guid: 620be9ee46893634498fc61046be2b7b, type: 3}
     ScenePath: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Tideglass Coast.unity

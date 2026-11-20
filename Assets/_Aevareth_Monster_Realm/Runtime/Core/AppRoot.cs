@@ -22,7 +22,7 @@ namespace Aevareth.Core
         {
             get
             {
-                var world = _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath));
+                var world = _world ?? (_world = new WorldSession(JourneySavePaths.WorldPath) { ExplorationContent = false });
                 // The capture lesson's target exists only while that lesson is owed and can run (after the battle lesson).
                 world.TutorialCaptureOffered = _savedProfile.ShouldOfferLesson(TutorialLesson.Capture) &&
                     !_savedProfile.ShouldOfferLesson(TutorialLesson.Battle);
@@ -96,8 +96,7 @@ namespace Aevareth.Core
             if(_savedProfile.OnboardingStage<JourneyOnboardingStage.StarterSelection||!_savedProfile.HasCharacterDetails)return false;
             return TrySaveProfile(_profile.ConfirmStarter());
         }
-        public bool CompleteIntroduction()=>TrySaveProfile(_profile.CompleteIntroduction());
-        public bool AdvanceTutorial(int expectedPage)=>TrySaveProfile(_profile.AdvanceTutorial(expectedPage));
+        public bool SkipFirstJourney()=>TrySaveProfile(_profile.SkipFirstJourney());
         /// <summary>Home tutorial progress commits through the same journey profile transaction as onboarding.</summary>
         public bool AdvanceHomeTutorial(int expectedStep)=>TrySaveProfile(_profile.AdvanceHomeTutorial(expectedStep));
         public bool CompleteHomeTutorial(int finalStep)=>TrySaveProfile(_profile.CompleteHomeTutorial(finalStep));
@@ -140,7 +139,7 @@ namespace Aevareth.Core
             _profile = _profileStore.Load();
             _savedProfile = _profile;
             ProfileLoadError = _profileStore.LastLoadError;
-            _world = new WorldSession(JourneySavePaths.WorldPath);
+            _world = new WorldSession(JourneySavePaths.WorldPath) { ExplorationContent = false };
             _nextRecoveryTick = Time.unscaledTime + 1f;
         }
 

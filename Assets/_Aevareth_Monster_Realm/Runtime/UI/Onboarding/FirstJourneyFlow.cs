@@ -64,42 +64,26 @@ namespace Aevareth.UI
             if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete){StartCoroutine(ReleaseNextFrame());return;}
             if(!_owner.TryInitializeFirstJourneyWorld())
             {_introduction.ShowRecovery("Your world could not be prepared. Retry after checking storage. If the saved world could not be read, restart to retry; the original file is preserved.",ResumeSavedStage);return;}
-            if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Introduction)_introduction.Play(FinishIntroduction,CanPlay);
-            else if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Tutorial)ShowTutorial();
+            EnterFirstWorld();
         }
         private bool CanPlay()=>_root!=null&&_owner!=null&&_owner.isActiveAndEnabled&&!GildedLoadingScreen.IsVisible;
         private void Update()
         {
             if(!IsBlocking||_root==null||!CanPlay()||_begin!=null)return;
             // External view disable is an interruption, never an acknowledgement.
-            if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Introduction&&!_introduction.gameObject.activeSelf)ResumeSavedStage();
-            else if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Tutorial&&!_tutorial.IsDialogueVisible&&!_introduction.gameObject.activeSelf)ShowTutorial();
+            if(_root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Complete&&!_introduction.gameObject.activeSelf)ResumeSavedStage();
         }
-        private void FinishIntroduction()
-        {
-            if(!CanPlay()||!_introduction.HasFinished)return;
-            if(!_root.CompleteIntroduction())
-            {_introduction.ShowSaveError("Your introduction could not be saved. Your choices are safe. Retry to continue.");return;}
-            _introduction.gameObject.SetActive(false);ShowTutorial();
-        }
-        private void ShowTutorial()
+        // Exploration has no story yet, so a new journey skips the introduction and tutorial and starts walking in the first world.
+        private void EnterFirstWorld()
         {
             if(!CanPlay())return;
             if(!_fieldPrepared&&!_owner.TryOpenFirstJourneyField())
-            {_introduction.ShowRecovery("Your world could not be opened or saved. Retry to continue your journey.",ShowTutorial);return;}
+            {_introduction.ShowRecovery("Your world could not be opened or saved. Retry to continue your journey.",EnterFirstWorld);return;}
             _fieldPrepared=true;
+            if(!_root.SkipFirstJourney())
+            {_introduction.ShowRecovery("Your journey could not be saved. Your choices are safe. Retry to continue.",EnterFirstWorld);return;}
             _introduction.gameObject.SetActive(false);
-            var profile=_root.SavedProfile;
-            string player=string.IsNullOrEmpty(profile.CharacterName)?"Adventurer":profile.CharacterName;
-            _tutorial.Present(profile.TutorialPage,player,_owner.FirstJourneyStarterName,_owner.FirstJourneyGuidePortrait,AdvanceTutorial);
-        }
-        private void AdvanceTutorial(int expectedPage)
-        {
-            if(!CanPlay()||_root.SavedProfile.OnboardingStage!=JourneyOnboardingStage.Tutorial||expectedPage!=_root.SavedProfile.TutorialPage)return;
-            if(!_root.AdvanceTutorial(expectedPage)){_tutorial.ShowSaveError("This step could not be saved. Please retry.");return;}
-            if(_root.SavedProfile.OnboardingStage==JourneyOnboardingStage.Complete)
-            {_tutorial.gameObject.SetActive(false);StartCoroutine(ReleaseNextFrame());}
-            else ShowTutorial();
+            _begin=StartCoroutine(ReleaseNextFrame());
         }
         private IEnumerator ReleaseNextFrame()
         {

@@ -437,7 +437,7 @@ namespace Aevareth.Adventure
         public NodeStoryPhase GetActiveStoryPhase(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
-            if (node.StoryPhases == null) return null;
+            if (!ExplorationContent || node.StoryPhases == null) return null;
             foreach (NodeStoryPhase phase in node.StoryPhases)
             {
                 if (phase == null || string.IsNullOrWhiteSpace(phase.GrantedStoryFlag) || Progress.HasStoryFlag(phase.GrantedStoryFlag)) continue;
@@ -452,11 +452,12 @@ namespace Aevareth.Adventure
         public string GetNodeDialogue(MapDefinition map, MapNodeDefinition node) =>
             GetActiveStoryPhase(map, node)?.Dialogue ?? node.Dialogue;
 
-        public string GetQuestObjective() => AdventureObjective();
+        public string GetQuestObjective() => ExplorationContent ? AdventureObjective() : string.Empty;
 
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (!ExplorationContent) return false;
             bool hiddenLegendary = HiddenLegendary(node) != null;
             if (hiddenLegendary && !IsHiddenLegendaryAvailable(map, node)) return false;
             if (node.IsFiniteWild && (Progress.HasCompleted(map.Id, node.Id) ||
@@ -557,7 +558,7 @@ namespace Aevareth.Adventure
 
             WorldProgress updated = Progress.Copy();
             var phase = GetActiveStoryPhase(source, node);
-            CompleteConfiguredNode(updated, source, node);
+            if (ExplorationContent) CompleteConfiguredNode(updated, source, node);
             if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
             if (fromPlatformer)
             {
@@ -581,7 +582,7 @@ namespace Aevareth.Adventure
         public string GetWorldLockedReason(MapDefinition map)
         {
             ValidateMap(map);
-            if (string.IsNullOrWhiteSpace(map.RequiredWorldId) || Progress.CurrentMapId == map.Id ||
+            if (!ExplorationContent || string.IsNullOrWhiteSpace(map.RequiredWorldId) || Progress.CurrentMapId == map.Id ||
                 !string.IsNullOrEmpty(Progress.GetCurrentNodeId(map.Id)))
                 return string.Empty;
             string prefix = WorldProgress.NodeKey(map.Id, string.Empty);
@@ -612,6 +613,7 @@ namespace Aevareth.Adventure
         public string GetLockedReason(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (!ExplorationContent) return string.Empty;
             string adventureReason=AdventureNodeLockedReason(map,node);if(adventureReason.Length>0)return adventureReason;
             string worldReason = GetWorldLockedReason(map);
             if (!string.IsNullOrEmpty(worldReason)) return worldReason;

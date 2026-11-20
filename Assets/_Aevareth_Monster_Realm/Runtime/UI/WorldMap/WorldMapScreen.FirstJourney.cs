@@ -33,10 +33,6 @@ namespace Aevareth.UI
             for(int i=0;i<_maps.Length;i++)if(_maps[i]!=null&&_maps[i].Id==_session.Progress.CurrentMapId){_mapIndex=i;_currentMap=_maps[i];break;}
             if(_currentMap==null)return false;RefreshPresentation();OpenExploration();return IsPlatformerOpen;
         }
-        internal string FirstJourneyStarterName
-        {get{foreach(var monster in _monsterCatalog)if(monster!=null&&monster.Id==AppRoot.Instance.SavedProfile.StarterId)return monster.DisplayName;return "your first monster";}}
-        internal Sprite FirstJourneyGuidePortrait
-        {get{if(_maps!=null&&_maps.Length>0&&_maps[0]!=null)foreach(var node in _maps[0].Nodes)if(node!=null&&node.Id=="keeper")return node.Portrait;return null;}}
         internal void FinishFirstJourneyPresentation(){SetTravelControls(true);_platformerView?.RestoreFocus();}
     }
 }

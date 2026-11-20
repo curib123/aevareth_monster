@@ -9,7 +9,16 @@ namespace Aevareth.Adventure
         private CommerceCatalog _adventureCommerce;
         private readonly Dictionary<string,MapDefinition> _adventureMaps=new Dictionary<string,MapDefinition>(StringComparer.Ordinal);
         private string _adventureResponseId,_adventureResponse;
-        internal RealmAdventureCatalog AdventureCatalog=>_adventureCatalog!=null?_adventureCatalog:RealmAdventureCatalog.Load();
+        /// <summary>
+        /// False while exploration has no authored content: no stops, encounters, trainers, quests or story, every world and location
+        /// is open, and a loaded save forgets its old exploration story once. The app sets it; the authored systems stay intact.
+        /// </summary>
+        public bool ExplorationContent{get;set;}=true;
+        public const string ExplorationResetFlag="exploration-content-reset-v1";
+        private static RealmAdventureCatalog _noAdventure;
+        internal RealmAdventureCatalog AdventureCatalog=>!ExplorationContent
+            ?(_noAdventure!=null?_noAdventure:_noAdventure=UnityEngine.ScriptableObject.CreateInstance<RealmAdventureCatalog>())
+            :_adventureCatalog!=null?_adventureCatalog:RealmAdventureCatalog.Load();
         internal AdventureActivity FirstUnfinishedMainActivity(string mapId)
         {
             foreach(var chapter in AdventureCatalog?.Chapters??Array.Empty<RealmChapter>())
@@ -125,8 +134,9 @@ namespace Aevareth.Adventure
             if(!TryInitializePrisms(commerce,active.Element))return false;
             const string marker="adventure-system-initialized";
             const string investigations = "local-investigations-introduced";
+            bool reset=!ExplorationContent&&!Progress.HasStoryFlag(ExplorationResetFlag);
             if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag)&&Progress.HasStoryFlag(investigations)
-                && !NeedsResolvedMeadowCredit(Progress))return true;
+                && !NeedsResolvedMeadowCredit(Progress)&&!reset)return true;
             var updated=Progress.Copy();
             if(!updated.HasStoryFlag(marker))
             {
@@ -138,6 +148,15 @@ namespace Aevareth.Adventure
             LocalAdventure.CreditEarlierInvestigations(updated);
             CreditResolvedMeadow(updated);
             updated.GrantStoryFlag(investigations);
+            if(reset)
+            {
+                // Once per save: forget every stop, position, encounter and story flag so new exploration content starts clean, and
+                // each world resumes at its entry. Monsters, items, coins, levels, claims and the current world stay; the markers keep
+                // the migrations above from rerunning.
+                updated.ClearExplorationProgress(new[]{marker,AdventureFlags.Initialized,FallingStarStory.MigratedFlag,investigations,
+                    "realm-expansion-legacy-cohort","sanctuary-first-rest"});
+                updated.GrantStoryFlag(ExplorationResetFlag);
+            }
             return CommitCommerce(updated);
         }
 

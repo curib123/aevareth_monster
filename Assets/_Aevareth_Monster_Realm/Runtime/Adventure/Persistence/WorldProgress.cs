@@ -283,6 +283,16 @@ namespace Aevareth.Adventure
                 GrantStoryFlag(node.GrantedStoryFlag);
         }
 
+        /// <summary>Forgets completed stops, positions, depleted wildlife and every story flag except <paramref name="keptFlags"/>.</summary>
+        internal void ClearExplorationProgress(string[] keptFlags)
+        {
+            _completedNodes.Clear();
+            _currentNodes.Clear();
+            _facings.Clear();
+            _depletedWildNodes.Clear();
+            _storyFlags.RemoveAll(flag => Array.IndexOf(keptFlags, flag) < 0);
+        }
+
         internal bool Capture(string monsterId)
         {
             SeeMonster(monsterId);
