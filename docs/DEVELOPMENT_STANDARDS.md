@@ -21,8 +21,8 @@ Understand, Inspect, Simplify, Implement, Validate, Report.
 
 ## Minimal code (Ponytail)
 
-Adapted from Ponytail 5.3.3 (MIT, github.com/DietrichGebert/ponytail), vendored here as text. Its plugin and hooks are
-not installed; see Tooling. Before coding, ask:
+Adapted from Ponytail 5.3.3 (MIT, github.com/DietrichGebert/ponytail), whose plugin both assistants load (see
+Tooling). These checks are the project's version of its rules and hold even when the plugin is off. Before coding, ask:
 
 1. Does it already exist? Reuse the helper, component, prefab or pattern the surrounding code uses.
 2. Can an existing component, ScriptableObject or authored prefab carry it?
@@ -81,23 +81,34 @@ Use only what the task needs. No new repository, package or MCP server without a
 
 | Tool | Use |
 | --- | --- |
-| This file and Ponytail rules | Implementation simplicity |
+| Ponytail plugin and the rules above | Implementation simplicity |
 | Claude Code or Codex | Read and edit source |
-| Unity MCP | Live Editor inspection: hierarchy, prefabs, console, screenshots, targeted tests. Read-only first |
+| Unity MCP (CoplayDev 10.3.0, the only one) | Live Editor inspection: hierarchy, prefabs, console, screenshots. Read-only first |
 | Unity Test Framework (batch) | Gameplay and regression validation |
 | Unity Profiler | Performance evidence |
-| Gameplay MCP | Not adopted; revisit only if automated play-through of battle or UI flows would catch bugs the tests miss |
+| Gameplay MCP | Not adopted (below) |
 
-One Unity MCP server only. Commands, safeguards and current status are in `docs/claude-unity-setup.md`. Structural scene
-and prefab changes still go through explicit Editor tools, never MCP writes done ad hoc. The Ponytail plugin (hooks that
-run on session start and every prompt, a local task ledger, a statusline) is optional and user-installed:
-`/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail` as a separate prompt in
-Claude Code; `codex plugin marketplace add DietrichGebert/ponytail` and `codex plugin add ponytail@ponytail`, then trust
-its hooks in `/hooks`, for Codex. Needs `node` on PATH. Its install tracks `main`, so review updates.
+**Ponytail 5.3.3** loads in Claude Code from the project plugin in `.claude/settings.json` (marketplace pinned to tag
+`v5.3.3`) and in Codex from its user plugin. Its hooks add the rules at session start; `/ponytail lite|full|ultra|off`
+switches level, `full` is the default. Review a release before moving the pin. Keep its task-board webhook empty.
+
+**Unity MCP** (setup and evidence in `docs/claude-unity-setup.md`):
+
+- One server, `mcpforunityserver==10.3.0`, matching the package tag. Do not add Unity's AI Assistant relay or another.
+- In the user's open Editor, only read: hierarchy, find, prefab info, console, screenshots. Never `run_tests` there: it
+  saves every modified scene first, and that Editor has no `AEVARETH_TEST_SESSION` token to keep tests off real saves.
+  Ask before play mode, `execute_code` or any write.
+- Screenshots default to `Assets/Screenshots`, which creates assets. Pass `output_folder: "Logs/McpCaptures"`.
+- Scene and prefab structure still changes through the explicit Editor tools. Try MCP writes in a disposable project.
+
+**Gameplay MCP** (nowsprinting) runs inside player builds as an HTTP server and needs two scoped registries, NuGet
+`ModelContextProtocol` and DI, two test-helper packages, uGUI-only operators and no tagged release. The PlayMode suite and
+Editor screenshots cover today's needs. Revisit only if on-device Android play-throughs would catch bugs the suite misses.
 
 ## Validation
 
 Use the batch Editor commands in `docs/claude-unity-setup.md`. Run the narrowest relevant EditMode or PlayMode filter,
-`tools/unity/check_unity_log.py` for compile errors, and broader runs only for high-risk changes. Compare failures by
-name against the known baseline in that document. Distinguish source inspection, EditMode, PlayMode, camera or Game View
-capture and device evidence. Report failures and unavailable tools plainly.
+`tools/unity/check_unity_log.py` for compile errors, and broader runs only for high-risk changes. Each C# change costs
+the open Editor a 15 to 30 second domain reload, so finish related script edits before Unity compiles them. Compare
+failures by name against the known baseline in that document. Distinguish source inspection, EditMode, PlayMode, camera
+or Game View capture and device evidence. Report failures and unavailable tools plainly.
