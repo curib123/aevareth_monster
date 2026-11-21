@@ -170,5 +170,13 @@ Packages/packages-lock.json linguist-generated
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
 
-# One small generated Home action is self-contained in Git; all other artwork retains LFS.
+# Generated Home action icons are self-contained in Git; other artwork retains LFS.
 Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-draw.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-rewards.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_inventory.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_shop.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_home.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_adventure.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_codex.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_settings.png -filter -diff -merge -text
+Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_sleep.png -filter -diff -merge -text
