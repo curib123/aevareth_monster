@@ -27,14 +27,14 @@ the `SimpleStory` scripts, the cast and chest artwork and `FirstWorldTutorialVie
 ## Runtime switch
 
 `WorldSession.ExplorationContent` (true by default, so the authored systems and their unit tests still work) is set to false by
-`AppRoot` for the real game. While it is false:
+`AppRoot` for the real game. While it is false and `RealmAdventureCatalog.ScenariosEnabled` is false:
 
 - no location has an event, activity, story phase, objective or lock (`HasNodeEvent`, `AdventureCatalog` is empty,
   `GetActiveStoryPhase`, `GetQuestObjective`, `GetLockedReason`);
 - every world is open on the Atlas and through passages (`GetWorldLockedReason`), and using a passage records no story;
-- a loaded save forgets its exploration story once (`ExplorationResetFlag`, in `TryInitializeAdventure`): completed stops, saved
-  positions and facings, wildlife depletion and every story flag except the migration markers and `sanctuary-first-rest`. Each world
-  then resumes at its entry. Monsters, levels, skills, items, coins, crystals, commerce claims and the current world stay. A save with a battle in progress is reset after that battle.
+- loaded progress, positions, flags, depleted encounters, inventory and reward claims are preserved. Disabling content no longer
+  triggers a destructive save reset. `ExplorationResetFlag` remains recognizable for compatibility with documents already reset
+  by the earlier version; missing historical story facts are not reconstructed.
 
 A new journey goes straight from starter selection into Verdant (`JourneyProfile.SkipFirstJourney`): the story introduction and
 Lira's four tutorial pages no longer play. The Home tutorial still runs.
@@ -43,6 +43,7 @@ Because every world is open, systems that read `IsWorldUnlocked` (shop stock and
 
 ## Building new content
 
-Author new characters, encounters and quests in the saved courses and data as before, then set `ExplorationContent` back to true
-(or remove the switch) once the new story replaces the old catalog. Choose new story flag ids so nothing collides with the reset.
-`ExplorationContentResetTests` checks the empty courses, the open worlds, the save reset and the onboarding skip.
+Use the configuration and existing presentation bindings documented in `docs/scenario-architecture.md`. New scenario content has
+its own catalog opt-in; do not re-enable the retained legacy adventure to activate it. Author and validate the new definitions and
+course actors before enabling scenarios. Preview visits do not become campaign unlocks. Keep stable new IDs separate from retained
+legacy content. `ExplorationContentResetTests` checks the empty courses, open worlds, save preservation and onboarding skip.

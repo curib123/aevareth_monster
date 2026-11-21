@@ -16,7 +16,7 @@ storage permissions.
 | Settings UI | `SharedSettingsView` → `SaveDataSection` + authored `SaveDialog` in `CommerceShell.prefab` |
 
 There is no second persistence system. Portable saves copy the two canonical
-documents byte-for-byte; the automatic-save formats are unchanged.
+documents byte-for-byte; the world document's schema is versioned by `WorldSession.CurrentSaveVersion`.
 
 ## Autosave
 
@@ -51,7 +51,7 @@ documents. New optional fields may be added without changing `format`; a higher
 Validation order (nothing live is touched until all pass): file exists, size
 <= 8 MB, is JSON, supported format, matching environment, base64, checksum,
 `JourneyProfileStore` accepts the profile (all legacy versions), `WorldSession`
-accepts the world document (versions 1-14). Failures are classified
+accepts the world document (versions 1-17). Failures are classified
 (`SaveProblem`) with path-free messages.
 
 ## Transactions and recovery
@@ -70,6 +70,32 @@ If the process dies in the middle, `AppRoot.Awake` calls
 already equal the intended result the journal is dropped, otherwise the backup is
 restored. Backups are never deleted automatically.
 `PortableJourneySaves.ListBackups/RestoreBackup` expose them (no UI yet).
+
+## Scenario progress and EXP curve (world schema 17)
+
+`world-progress.json` now includes the scenario quest cursors/statuses, exact completed steps,
+choices, counters, player EXP, explicit world milestones, encounter outcomes, achievements,
+capture opportunities and exclusive ending selections. Permanent reward source claims continue
+to use the existing commerce claim collection. The same transaction commits effects, rewards,
+claims and quest progression; failed writes do not publish the candidate state.
+
+The saved `experienceCurve` identifies the coefficients used to interpret cumulative monster
+EXP. Existing versions retain their legacy migration path; later curve changes preserve earned
+level and fractional progress, including pending growth receipts. Finish a pending battle under
+its saved curve before switching profiles. Opening an old document does not overwrite it.
+For compatibility with existing fixture writers, an omitted schema-17 `experienceCurve` means
+the pinned version-1 coefficients (`34, 7, 1, 168`), regardless of the active balance profile.
+The reader migrates from that source if needed; every new write includes the current snapshot.
+Explicitly supplied invalid profiles remain rejected.
+
+Disabling exploration content never clears progress. The reader derives permanent reward claims
+from surviving pre-17 completion evidence and recognizes the earlier exploration-reset cohort
+without inventing erased story choices or paying retired rewards again. See
+`docs/scenario-architecture.md` for activation, migration limits and validation requirements.
+
+If atomic replacement is unsupported, the world session now refuses the write and retains the
+previous document rather than overwriting it with a non-atomic copy. Profile and portable-save
+fallback paths retain their earlier behavior and require their existing native regression checks.
 
 ## Home tutorial progress
 
