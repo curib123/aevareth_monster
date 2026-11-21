@@ -54,7 +54,7 @@ namespace Aevareth.Editor
             const string art = "Assets/_Aevareth_Monster_Realm/Art/UI/";
             var theme = CommerceUiTheme.Load();
             var sprites = new[] {
-                AssetDatabase.LoadAssetAtPath<Sprite>(art + "Generated/Icons/Navigation/nav_bag.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(art + "Generated/Icons/Navigation/header_inventory.png"),
                 AssetDatabase.LoadAssetAtPath<Sprite>(art + "Battle/battle_action_retreat_icon.png"),
                 AssetDatabase.LoadAssetAtPath<Sprite>(art + "Battle/battle_action_switch_icon.png") };
             if (theme == null || theme.Circle == null || sprites.Any(sprite => sprite == null))

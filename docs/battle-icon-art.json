@@ -1,0 +1,117 @@
+{
+  "project": "Aevareth: Monster Realm",
+  "generated_on": "2026-11-21",
+  "generator": "image_gen__imagegen",
+  "mode": "built-in",
+  "transparent_background": true,
+  "reference_assets": [
+    "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-draw.png",
+    "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_inventory.png"
+  ],
+  "reference_role": "Style only; reference subjects were replaced.",
+  "assets": [
+    {
+      "action": "Retreat",
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Battle/battle_action_retreat_icon.png",
+      "source_output": "exec-c6cbafc1-ceee-4e3b-815c-31e16234c144.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 858053,
+      "sha256": "7a2000f61714b7be510c8cec166b888952c0632ee09c380a5fe4b3451713eb42",
+      "git_blob_sha": "25d47bb58cdb9ad980333cf2099bd6f84c4b5a57",
+      "existing_meta_sha256": "312902f024de2fb50bf2b6ebdfa2620fa9ef454bc7969a5c79540d3820e84c95",
+      "existing_metadata_unchanged": true,
+      "generated_bytes_copied_unchanged": true,
+      "alpha": {
+        "range": [
+          0,
+          255
+        ],
+        "nonzero_bounds": [
+          0,
+          20,
+          1250,
+          1254
+        ],
+        "bounds_at_alpha_8": [
+          100,
+          196,
+          1141,
+          1008
+        ],
+        "bounds_at_alpha_128": [
+          101,
+          197,
+          1140,
+          1007
+        ],
+        "opaque_pixel_count": 1077,
+        "zero_pixel_count": 1144146,
+        "low_alpha_1_to_7_pixel_count": 11860,
+        "outer_border_max_alpha": 1,
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "prompt": "Use case: style-transfer. Asset type: one production transparent Battle action icon for Aevareth: Monster Realm. Input images: both are STYLE REFERENCES ONLY for the existing Home icon family; replace their subject entirely. Match their chunky hand-painted, softly faceted fantasy materials, substantial warm beveled antique-gold trim, deep teal and navy faces, crisp dark brown perimeter, subtle painted texture, upper-left warm lighting, and restrained highlights. Subject: ONE compact teal/navy leather adventurer boot in a dynamic stepping/running pose toward the LEFT, with the toe unmistakably pointing left and warm gold trim along cuff and sole. Add only TWO short restrained trailing gold motion strokes on its right, visually subordinate to the boot. Strong instantly readable silhouette at 64px; no tiny decorative clutter. Composition: a square approximately 1254 by 1254 pixel RGBA canvas, subject centered, occupying about 75–80% of the canvas with at least 10% transparent safety padding on every side. Genuine transparent alpha behind and around the artwork; preserve clean edge alpha. No text, letters, numbers, watermark, wings, additional boots, feet or character, pedestal, ground, stand, plate, circular medallion, backdrop, shadow on a floor, particles, glow, floating currency, ticket or bag. Keep the image an isolated painted game object, matching the reference family."
+    },
+    {
+      "action": "Switch",
+      "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Battle/battle_action_switch_icon.png",
+      "source_output": "exec-8b6e26a4-d3fa-425d-b4a5-2289aa72ff42.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "bytes": 928527,
+      "sha256": "33363a09ccf2bf246e7e75e4b64c01b50fcc36dd33f0d74aa7fa67bd1ad35782",
+      "git_blob_sha": "693eaa9d13463a81e73c45faa9f8fbadb0e56937",
+      "existing_meta_sha256": "f322a478834d2d157af0e313faa8086526019f1fcc661e242ceb29f649458b57",
+      "existing_metadata_unchanged": true,
+      "generated_bytes_copied_unchanged": true,
+      "alpha": {
+        "range": [
+          0,
+          255
+        ],
+        "nonzero_bounds": [
+          41,
+          19,
+          1210,
+          1236
+        ],
+        "bounds_at_alpha_8": [
+          191,
+          146,
+          1067,
+          1133
+        ],
+        "bounds_at_alpha_128": [
+          192,
+          147,
+          1066,
+          1132
+        ],
+        "opaque_pixel_count": 1138,
+        "zero_pixel_count": 1124603,
+        "low_alpha_1_to_7_pixel_count": 8761,
+        "outer_border_max_alpha": 0,
+        "corner_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "prompt": "Use case: style-transfer. Asset type: one production transparent Battle Switch action icon for Aevareth: Monster Realm. Input images: both are STYLE REFERENCES ONLY for the existing Home icon family; replace their subject entirely. Match their chunky hand-painted, softly faceted fantasy materials, substantial warm beveled antique-gold trim, deep teal and navy faces, crisp dark brown perimeter, subtle painted texture, upper-left warm lighting, and restrained highlights. Subject: exactly TWO chunky opposing curved arrows forming a simple exchange loop, one arrow across the upper half pointing RIGHT and the other across the lower half pointing LEFT, with gently curving tails around the open central space. Both arrows have deep-teal/navy painted faces and warm beveled gold edges. Preserve obvious arrowheads, two distinct directional silhouettes, generous open negative space, and readability at 64px. Arrow-only design, no paw or creature, no extra emblem. Composition: a square approximately 1254 by 1254 pixel RGBA canvas, subject centered, occupying about 75–80% of the canvas with at least 10% transparent safety padding on every side. Genuine transparent alpha behind, around, and between the arrows; preserve clean edge alpha. No text, letters, numbers, watermark, plate, circular medallion backing, badge, pedestal, backdrop, floor shadow, particles, glow, floating currency, ticket or bag. Keep the image an isolated substantial painted game icon, matching the reference family."
+    }
+  ],
+  "reused_inventory_asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_inventory.png",
+  "native_validation": "Unity import, saved Battle bindings, rendered preview and Android checks not executed in this environment.",
+  "reused_inventory_sha256": "77039187f214a5d6141afb4cf65c9655d41e27bb3aed0ead693457ee8095c129"
+}
