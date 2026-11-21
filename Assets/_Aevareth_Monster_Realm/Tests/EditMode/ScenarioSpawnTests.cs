@@ -136,7 +136,7 @@ namespace Aevareth.Tests.EditMode
             var records = (System.Collections.IDictionary)typeof(WorldProgress)
                 .GetField("_scenarioEncounters", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(progress);
             Assert.That(records.Count, Is.Zero, "Repeat training must not add one saved receipt row per completed fight.");
-            var restored = RestoreScenarioProgress(progress.Copy());
+            var restored = RestoreScenarioProgress((WorldProgress)InvokeProgress(progress, "Copy"));
             Assert.That(restored.GetScenarioCounter("encounter-resolved:practice"), Is.EqualTo(1000));
             Assert.That(restored.HasScenarioEncounterResolved("practice", "practice:training:1"), Is.True);
             Assert.That(restored.HasScenarioEncounterResolved("practice", "practice:training:1000"), Is.True);
@@ -149,7 +149,7 @@ namespace Aevareth.Tests.EditMode
         {
             var progress = new WorldProgress();
             RecordEncounter(progress, "legendary", "legendary", true, false);
-            var updated = progress.Copy();
+            var updated = (WorldProgress)InvokeProgress(progress, "Copy");
             RecordEncounter(updated, "legendary", "legendary", true, true);
             Assert.That(progress.HasScenarioEncounterCaptured("legendary"), Is.False,
                 "Preparing a capture must not mutate the published progress before commit.");
@@ -380,7 +380,7 @@ namespace Aevareth.Tests.EditMode
                         "The existing trigger must query the same spawn as its presentation.");
 
                     fixture.SetStatus(fixture.Main.Id, ScenarioQuestStatus.Active, "next");
-                    typeof(WorldSession).GetProperty("Progress").SetValue(fixture.Session, fixture.Session.Progress.Copy());
+                    typeof(WorldSession).GetProperty("Progress").SetValue(fixture.Session, (WorldProgress)InvokeProgress(fixture.Session.Progress, "Copy"));
                     Refresh(presentation);
                     for (int i = 0; i < 3; i++)
                     {

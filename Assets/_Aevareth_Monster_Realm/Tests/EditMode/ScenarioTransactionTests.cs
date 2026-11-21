@@ -10,7 +10,6 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
 {
     /// <summary>Exercises real session commands and save documents using synthetic, non-asset content.</summary>
-    [NonParallelizable]
     public sealed class ScenarioTransactionTests
     {
         private const string WorldId = "verdant-reach", HeroId = "fixture-hero", MainId = "fixture-main";
@@ -38,6 +37,7 @@ namespace Aevareth.Tests.EditMode
             _hero.DisplayName = "Fixture companion";
             _hero.Element = MapElement.Grass;
             _hero.EvolutionFront = new Sprite[5];
+            _hero.SkillProgression = new[] { BattleSkills.ForElement(MapElement.Grass)[0].Id };
             _commerce = CommerceCatalog.CreateDefaults();
             _map = ScriptableObject.CreateInstance<MapDefinition>();
             _map.Id = WorldId;
@@ -383,6 +383,7 @@ namespace Aevareth.Tests.EditMode
                 enemy.Id = "fixture-location-enemy";
                 enemy.MaxHp = 1;
                 enemy.Attack = 1;
+                enemy.SkillProgression = new[] { BattleSkills.ForElement(MapElement.Grass)[0].Id };
                 enemy.Defence = 0;
                 _hero.Attack = 500;
                 var location = _map.Nodes[0];
@@ -489,6 +490,7 @@ namespace Aevareth.Tests.EditMode
                 enemy.Id = "fixture-training-enemy";
                 enemy.MaxHp = 1;
                 enemy.Attack = 1;
+                enemy.SkillProgression = new[] { BattleSkills.ForElement(MapElement.Grass)[0].Id };
                 enemy.Defence = 0;
                 _hero.Attack = 500;
                 _rules.RepeatBattleExperienceMultiplier = .25;

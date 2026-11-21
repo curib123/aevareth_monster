@@ -9,7 +9,6 @@ using Object = UnityEngine.Object;
 
 namespace Aevareth.Tests.EditMode
 {
-    [NonParallelizable]
     public sealed class ConfigurableProgressionTests
     {
         private GameBalance _rules, _previous;
