@@ -26,11 +26,22 @@ namespace Aevareth.Adventure
         [HideInInspector] public int StrongPercent=125,WeakPercent=75,NeutralPercent=100;
         public int CriticalPercent=150;
         public int DamageDefencePercent=50,MinimumDamage=1;
-        public float TrainerExperienceMultiplier=1.5f,BossExperienceMultiplier=2.5f;
+        [Header("Experience")]
+        [Tooltip("Version 1 preserves existing EXP. Change the version before tuning coefficients; saves retain their source curve.")]
+        public ExperienceCurveProfile ExperienceCurve=ExperienceCurveProfile.Default;
+        public float WildExperienceMultiplier=1f,TrainerExperienceMultiplier=1.5f,BossExperienceMultiplier=2.5f;
         public float BattleExperienceScale=.5f;
+        public double BattleExperiencePaceBase=1.1,BattleExperiencePaceDecay=.003,BattleExperienceDifficultyStep=.10;
+        public double AdditionalEnemyExperienceMultiplier=.65,RepeatBattleExperienceMultiplier=1;
+        [Header("Special monster level defaults")]
+        [Range(1,100)] public int LegendaryEncounterLevel=1,LegendaryAcquiredLevel=1,GuardianAcquiredLevel=1;
         [Tooltip("Level the chosen first bond begins its journey at, below its first evolution. Higher saved progress is never lowered.")]
         public int StarterLevel=3;
         [Header("First-clear campaign EXP")]
+        [Tooltip("Explicit first-clear budgets take precedence over retained campaign pacing.")]
+        public CampaignExperienceMilestone[] FirstClearExperienceMilestones=Array.Empty<CampaignExperienceMilestone>();
+        [Tooltip("Compatibility for existing chapter battles. Disable when their budgets have been authored above.")]
+        public bool UseLegacyCampaignExperience=true;
         [Tooltip("Levels below a later world's Guardian that the first win of its chapter duel raises the lead to. Zero meets the Guardian at its own level. Emerald Falls keeps its one-level opening gap.")]
         [Range(0, 5)] public int GuardianReadyGap=0;
         [Tooltip("Levels above the next world's minimum that a Guardian's first win raises the lead to. Four meets the next chapter duel at its authored level.")]
@@ -76,11 +87,21 @@ namespace Aevareth.Adventure
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
             StrongPercent>=100&&StrongPercent<=200&&WeakPercent>0&&WeakPercent<=100&&NeutralPercent==100&&CriticalPercent>=100&&CriticalPercent<=200&&DamageDefencePercent>=0&&DamageDefencePercent<=100&&MinimumDamage>=1&&MinimumDamage<=100&&
+            ExperienceCurve!=null&&ExperienceCurve.IsValid&&
             Finite(BattleExperienceScale)&&BattleExperienceScale>0&&BattleExperienceScale<=2&&StarterLevel>=1&&StarterLevel<EvolutionTwo&&ValidCampaignRanges()&&
+            Finite(BattleExperiencePaceBase)&&BattleExperiencePaceBase>0&&BattleExperiencePaceBase<=5&&
+            Finite(BattleExperiencePaceDecay)&&BattleExperiencePaceDecay>=0&&BattleExperiencePaceDecay<=.1&&
+            BattleExperiencePaceBase-BattleExperiencePaceDecay*(MonsterGrowth.MaxLevel-1)>0&&
+            Finite(BattleExperienceDifficultyStep)&&BattleExperienceDifficultyStep>=0&&BattleExperienceDifficultyStep<=1&&
+            Finite(AdditionalEnemyExperienceMultiplier)&&AdditionalEnemyExperienceMultiplier>=0&&AdditionalEnemyExperienceMultiplier<=1&&
+            Finite(RepeatBattleExperienceMultiplier)&&RepeatBattleExperienceMultiplier>=0&&RepeatBattleExperienceMultiplier<=1&&
+            LegendaryEncounterLevel>=1&&LegendaryEncounterLevel<=100&&LegendaryAcquiredLevel>=1&&LegendaryAcquiredLevel<=100&&
+            GuardianAcquiredLevel>=1&&GuardianAcquiredLevel<=100&&ValidExperienceMilestones()&&
             GuardianReadyGap>=0&&GuardianReadyGap<=5&&NextWorldArrivalOffset>=0&&NextWorldArrivalOffset<=8&&
             OpeningEnemyGraceLevels>=0&&OpeningEnemyGraceLevels<=10&&OpeningEnemyHpPenaltyPerLevel>=0&&OpeningEnemyHpPenaltyPerLevel<=10&&
             OpeningEnemyOffencePenaltyPerLevel>=0&&OpeningEnemyOffencePenaltyPerLevel<=10&&OpeningEnemyDefencePenaltyPerLevel>=0&&OpeningEnemyDefencePenaltyPerLevel<=10&&
             RenewalMaxHpPercent>=0&&RenewalMaxHpPercent<=100&&RenewalMaximumHeal>=0&&RenewalMaximumHeal<=1000&&RenewalDamagePercent>=0&&RenewalDamagePercent<=50&&
+            Finite(WildExperienceMultiplier)&&WildExperienceMultiplier>0&&WildExperienceMultiplier<=5&&
             Finite(TrainerExperienceMultiplier)&&TrainerExperienceMultiplier>=1&&TrainerExperienceMultiplier<=5&&Finite(BossExperienceMultiplier)&&BossExperienceMultiplier>=1&&BossExperienceMultiplier<=10&&
             Finite(MinimumExperienceRatio)&&Finite(MaximumExperienceRatio)&&MinimumExperienceRatio>0&&MaximumExperienceRatio>=MinimumExperienceRatio&&MaximumExperienceRatio<=3&&
             Finite(CaptureBase)&&CaptureBase>=0&&CaptureBase<=1&&Finite(CaptureHpBonus)&&CaptureHpBonus>=0&&CaptureHpBonus<=1&&
@@ -106,6 +127,18 @@ namespace Aevareth.Adventure
         {
             if(CampaignMinimumLevels==null||CampaignMaximumLevels==null||CampaignMinimumLevels.Length!=10||CampaignMaximumLevels.Length!=10||CampaignMinimumLevels[0]!=1)return false;
             for(int i=0;i<10;i++)if(CampaignMinimumLevels[i]<1||CampaignMaximumLevels[i]<CampaignMinimumLevels[i]||CampaignMaximumLevels[i]>100||i>0&&(CampaignMinimumLevels[i]<CampaignMinimumLevels[i-1]||CampaignMaximumLevels[i]<CampaignMaximumLevels[i-1]))return false;
+            return true;
+        }
+        private bool ValidExperienceMilestones()
+        {
+            if(FirstClearExperienceMilestones==null)return false;
+            for(int i=0;i<FirstClearExperienceMilestones.Length;i++)
+            {
+                var milestone=FirstClearExperienceMilestones[i];
+                if(milestone==null||!milestone.IsValid)return false;
+                for(int j=0;j<i;j++)
+                    if(FirstClearExperienceMilestones[j].MapId==milestone.MapId&&FirstClearExperienceMilestones[j].NodeId==milestone.NodeId)return false;
+            }
             return true;
         }
         private static bool ValidCodexRewards(int[] rewards,int maximum)

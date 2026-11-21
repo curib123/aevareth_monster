@@ -2,6 +2,10 @@ namespace Aevareth.Adventure
 {
     public sealed partial class WorldSession
     {
+        private static MonsterDefinition EncounterHiddenLegendary(EncounterContext encounter) =>
+            !string.IsNullOrEmpty(encounter?.Node?.ScenarioEncounterId)
+                ? encounter.Enemy != null && encounter.Enemy.Type == MonsterType.Legendary ? encounter.Enemy : null
+                : HiddenLegendary(encounter?.Node);
         /// <summary>Recognizes the authored unique species, not older native-species postgame challenges.</summary>
         public static MonsterDefinition HiddenLegendary(MapNodeDefinition node)
         {

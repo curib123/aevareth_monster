@@ -14,7 +14,7 @@ namespace Aevareth.Adventure
 
         public static bool ShouldReturnHome(WorldSession session, MapDefinition map)
         {
-            if (session == null || map == null || session.FirstUnfinishedMainActivity(map.Id) != null) return false;
+            if (session == null || map == null || session.ScenariosEnabled || session.FirstUnfinishedMainActivity(map.Id) != null) return false;
             return CampaignJournal.TryGetDestination(session.Progress, out string world, out _) && world == "home";
         }
 
@@ -22,6 +22,13 @@ namespace Aevareth.Adventure
             out MapNodeDefinition step)
         {
             step = null;
+            if (session.ScenariosEnabled)
+            {
+                var scenarioRoute = new StoryRoute(session, map);
+                var scenarioDestination = scenarioRoute.Destination();
+                step = scenarioDestination != null ? scenarioRoute.FirstStep(scenarioDestination) : null;
+                return true;
+            }
             // Arrival events and earned legacy milestone repairs still require explicit acceptance.
             // An optional encounter at the current location never replaces the main objective.
             if (FreshEvent(session, map, current) && session.GetAdventureActivity(map, current) == null &&
@@ -55,12 +62,15 @@ namespace Aevareth.Adventure
 
             public MapNodeDefinition Destination()
             {
-                var job = _session.TrackedLocalJob(_map.Id);
-                if (job != null) return ResolveNode(Find(_session.NextLocalJobNode(job)));
-                var main = _session.FirstUnfinishedMainActivity(_map.Id);
-                if (main != null) return ResolveNode(Find(main.NodeId));
+                if (!_session.ScenariosEnabled)
+                {
+                    var job = _session.TrackedLocalJob(_map.Id);
+                    if (job != null) return ResolveNode(Find(_session.NextLocalJobNode(job)));
+                    var main = _session.FirstUnfinishedMainActivity(_map.Id);
+                    if (main != null) return ResolveNode(Find(main.NodeId));
+                }
                 if (Array.IndexOf(PostgameRules.WorldIds, _map.Id) < 0) return null;
-                if (!CampaignJournal.TryGetDestination(_session.Progress, out string world, out string nodeId) || world == "home") return null;
+                if (!CampaignJournal.TryGetDestinationFor(_session, out string world, out string nodeId) || world == "home") return null;
                 if (world == _map.Id) return ResolveNode(Find(nodeId));
                 int targetIndex = Array.IndexOf(PostgameRules.WorldIds, world);
                 int currentIndex = Array.IndexOf(PostgameRules.WorldIds, _map.Id);
@@ -79,6 +89,8 @@ namespace Aevareth.Adventure
 
             private MapNodeDefinition ResolveNode(MapNodeDefinition node)
             {
+                // New scenarios own their conditions; retired chapter flags cannot become prerequisites for them.
+                if (_session.ScenariosEnabled) return node;
                 if (node == null || !_resolving.Add("node:" + node.Id)) return null;
                 try
                 {
@@ -172,6 +184,7 @@ namespace Aevareth.Adventure
             private List<MapNodeDefinition> Path(MapNodeDefinition destination, bool inspectLocks)
             {
                 var current = _session.GetCurrentNode(_map);
+                if (current == null) return null;
                 if (current == destination) return new List<MapNodeDefinition>();
                 var queue = new Queue<MapNodeDefinition>();
                 var previous = new Dictionary<string, MapNodeDefinition>(StringComparer.Ordinal) { [current.Id] = null };

@@ -6,6 +6,8 @@ namespace Aevareth.Adventure
     public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9 }
     public enum MonsterType { Common = 0, Rare = 1, Legendary = 2, AncientGuardian = 3 }
     public enum MonsterFacing { Left = 0, Right = 1 }
+    public enum EncounterLevelPolicy { Legacy = 0, Authored = 1, Fixed = 2 }
+    public enum AcquisitionLevelPolicy { Legacy = 0, Encounter = 1, Fixed = 2 }
 
     /// <summary>Authored attachments in canonical sprite coordinates, before horizontal facing.</summary>
     [Serializable]
@@ -85,15 +87,46 @@ namespace Aevareth.Adventure
         [Range(0, 100)] public int EncounterLevelOverride;
         [Tooltip("Zero uses the default for the acquisition method.")]
         [Range(0, 100)] public int AcquiredLevelOverride;
+        [Tooltip("Legacy preserves existing species rules. Authored follows the encounter; Fixed uses EncounterLevelOverride.")]
+        public EncounterLevelPolicy EncounterLevelRule;
+        [Tooltip("Legacy preserves existing acquisition rules. Encounter keeps the battle level; Fixed uses AcquiredLevelOverride.")]
+        public AcquisitionLevelPolicy AcquiredLevelRule;
         [Tooltip("Zero follows level-based forms. Guardians always use stage five.")]
         [Range(0, 5)] public int LockedEvolutionStage;
 
         public int ResolveEncounterLevel(int authoredLevel)
         {
-            if (Type == MonsterType.Legendary) return 1;
+            if(EncounterLevelRule==EncounterLevelPolicy.Authored)return MonsterGrowth.ClampLevel(authoredLevel);
+            if(EncounterLevelRule==EncounterLevelPolicy.Fixed)
+                return FixedLevel(EncounterLevelOverride,"encounter");
+            if(EncounterLevelRule!=EncounterLevelPolicy.Legacy)throw new InvalidOperationException("Unknown encounter level policy.");
+            if (Type == MonsterType.Legendary) return GameBalance.Current.LegendaryEncounterLevel;
             if (Type != MonsterType.AncientGuardian && EncounterLevelOverride > 0 && EncounterLevelOverride <= MonsterGrowth.MaxLevel)
                 return EncounterLevelOverride;
             return MonsterGrowth.ClampLevel(authoredLevel);
+        }
+
+        public int ResolveAcquiredLevel(int encounterLevel)
+        {
+            if(AcquiredLevelRule==AcquisitionLevelPolicy.Encounter)return MonsterGrowth.ClampLevel(encounterLevel);
+            if(AcquiredLevelRule==AcquisitionLevelPolicy.Fixed)return FixedLevel(AcquiredLevelOverride,"acquisition");
+            if(AcquiredLevelRule!=AcquisitionLevelPolicy.Legacy)throw new InvalidOperationException("Unknown acquisition level policy.");
+            if(Type==MonsterType.Legendary)return GameBalance.Current.LegendaryAcquiredLevel;
+            if(Type==MonsterType.AncientGuardian)return GameBalance.Current.GuardianAcquiredLevel;
+            return AcquiredLevelOverride>0?MonsterGrowth.ClampLevel(AcquiredLevelOverride):MonsterGrowth.ClampLevel(encounterLevel);
+        }
+
+        public bool HasValidLevelPolicy => EncounterLevelRule>=EncounterLevelPolicy.Legacy&&EncounterLevelRule<=EncounterLevelPolicy.Fixed&&
+            AcquiredLevelRule>=AcquisitionLevelPolicy.Legacy&&AcquiredLevelRule<=AcquisitionLevelPolicy.Fixed&&
+            EncounterLevelOverride>=0&&EncounterLevelOverride<=MonsterGrowth.MaxLevel&&
+            AcquiredLevelOverride>=0&&AcquiredLevelOverride<=MonsterGrowth.MaxLevel&&
+            (EncounterLevelRule!=EncounterLevelPolicy.Fixed||EncounterLevelOverride>0)&&
+            (AcquiredLevelRule!=AcquisitionLevelPolicy.Fixed||AcquiredLevelOverride>0);
+
+        private static int FixedLevel(int level,string kind)
+        {
+            if(level<1||level>MonsterGrowth.MaxLevel)throw new InvalidOperationException("The fixed "+kind+" level must be between 1 and 100.");
+            return level;
         }
 
         public int GetEvolutionStage(int level)

@@ -10,13 +10,13 @@ namespace Aevareth.Adventure
         private readonly Dictionary<string,MapDefinition> _adventureMaps=new Dictionary<string,MapDefinition>(StringComparer.Ordinal);
         private string _adventureResponseId,_adventureResponse;
         /// <summary>
-        /// False while exploration has no authored content: no stops, encounters, trainers, quests or story, every world and location
-        /// is open, and a loaded save forgets its old exploration story once. The app sets it; the authored systems stay intact.
+        /// Enables the retained legacy adventure. Disabling presentation never erases progression.
+        /// New scenarios have a separate, catalog-authored opt-in.
         /// </summary>
         public bool ExplorationContent{get;set;}=true;
         public const string ExplorationResetFlag="exploration-content-reset-v1";
         private static RealmAdventureCatalog _noAdventure;
-        internal RealmAdventureCatalog AdventureCatalog=>!ExplorationContent
+        internal RealmAdventureCatalog AdventureCatalog=>!ExplorationContent || ScenariosEnabled
             ?(_noAdventure!=null?_noAdventure:_noAdventure=UnityEngine.ScriptableObject.CreateInstance<RealmAdventureCatalog>())
             :_adventureCatalog!=null?_adventureCatalog:RealmAdventureCatalog.Load();
         internal AdventureActivity FirstUnfinishedMainActivity(string mapId)
@@ -76,7 +76,8 @@ namespace Aevareth.Adventure
             }
         }
         public bool PostgameUnlocked=>MainStoryComplete&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
-        public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&Progress.HasStoryFlag(AdventureFlags.Done(id));
+        public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&
+            (id.StartsWith("scenario:",StringComparison.Ordinal)?IsScenarioActivityComplete(id):Progress.HasStoryFlag(AdventureFlags.Done(id)));
 
         // Main-story steps finished during this app session whose visible change (a cleared obstacle, a lit lamp) has not been
         // shown yet. Never saved: after a restart the course simply loads in its saved state.
@@ -97,10 +98,13 @@ namespace Aevareth.Adventure
             if(activity==null||activity.Kind!=AdventureKind.Challenge||activity.MapId!=map.Id||activity.NodeId!=node.Id||catalog.IsRetired(activity))return null;
             string done=AdventureFlags.Done(activity.Id);
             if(updated.HasStoryFlag(done)||!PostgameRules.HasFlags(Progress,activity.RequiredFlags)||MainActivityOrderReason(activity).Length>0)return null;
-            updated.AddCoins(Math.Max(0,activity.RewardCoins));
-            updated.AddCrystals(Math.Max(0,activity.RewardCrystals));
-            if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
-                if(grant!=null&&grant.Count>0&&_adventureCommerce?.FindItem(grant.ItemId)!=null)updated.GrantRewardItem(grant.ItemId,grant.Count);
+            if(ClaimLegacyActivityReward(updated,activity.Id))
+            {
+                updated.AddCoins(Math.Max(0,activity.RewardCoins));
+                updated.AddCrystals(Math.Max(0,activity.RewardCrystals));
+                if(activity.Rewards!=null)foreach(var grant in activity.Rewards)
+                    if(grant!=null&&grant.Count>0&&_adventureCommerce?.FindItem(grant.ItemId)!=null)updated.GrantRewardItem(grant.ItemId,grant.Count);
+            }
             foreach(var choice in activity.Choices??Array.Empty<AdventureChoice>())
                 if(choice!=null&&choice.Correct&&choice.GrantedFlags!=null)
                     foreach(string flag in choice.GrantedFlags)if(!string.IsNullOrWhiteSpace(flag))updated.GrantStoryFlag(flag);
@@ -125,18 +129,26 @@ namespace Aevareth.Adventure
         public string LastAdventureResponse(string id)=>id==_adventureResponseId?_adventureResponse??string.Empty:string.Empty;
         private bool AdventureFail(string id,string text){_adventureResponseId=id;_adventureResponse=text;return CommerceFail(text);}
 
-        public bool TryInitializeAdventure(RealmAdventureCatalog catalog,CommerceCatalog commerce,string starterId,MonsterDefinition[] monsters)
+        public bool TryInitializeAdventure(RealmAdventureCatalog catalog,CommerceCatalog commerce,string starterId,MonsterDefinition[] monsters,MapDefinition[] maps=null)
         {
             if(catalog==null||catalog.Activities==null||catalog.Chapters==null||commerce==null||!commerce.IsValid)return CommerceFail("The adventure catalog is unavailable. Your save is preserved.");
             _adventureCatalog=catalog;_adventureCommerce=commerce;_recoveryStarter=starterId;_recoveryCatalog=monsters;
+            if(maps!=null)
+            {
+                _scenarioMaps=maps;
+                _validatedScenarioCatalog=null;
+                foreach(var map in maps)if(map!=null)_adventureMaps[map.Id]=map;
+            }
             if(HasPendingBattle||Encounter!=null||IsTravelling)return true;
             var active=GetActiveMonster(starterId,monsters);if(active==null)return CommerceFail("Your saved first bond needs its original monster definition.");
             if(!TryInitializePrisms(commerce,active.Element))return false;
+            if(ScenariosEnabled)return TryInitializeScenarios();
+            // Empty exploration is a presentation mode, not a destructive save migration.
+            if(!ExplorationContent)return true;
             const string marker="adventure-system-initialized";
             const string investigations = "local-investigations-introduced";
-            bool reset=!ExplorationContent&&!Progress.HasStoryFlag(ExplorationResetFlag);
             if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag)&&Progress.HasStoryFlag(investigations)
-                && !NeedsResolvedMeadowCredit(Progress)&&!reset)return true;
+                && !NeedsResolvedMeadowCredit(Progress))return true;
             var updated=Progress.Copy();
             if(!updated.HasStoryFlag(marker))
             {
@@ -148,15 +160,6 @@ namespace Aevareth.Adventure
             LocalAdventure.CreditEarlierInvestigations(updated);
             CreditResolvedMeadow(updated);
             updated.GrantStoryFlag(investigations);
-            if(reset)
-            {
-                // Once per save: forget every stop, position, encounter and story flag so new exploration content starts clean, and
-                // each world resumes at its entry. Monsters, items, coins, levels, claims and the current world stay; the markers keep
-                // the migrations above from rerunning.
-                updated.ClearExplorationProgress(new[]{marker,AdventureFlags.Initialized,FallingStarStory.MigratedFlag,investigations,
-                    "realm-expansion-legacy-cohort","sanctuary-first-rest"});
-                updated.GrantStoryFlag(ExplorationResetFlag);
-            }
             return CommitCommerce(updated);
         }
 
@@ -176,6 +179,7 @@ namespace Aevareth.Adventure
         public AdventureActivity GetAdventureActivity(MapDefinition map,MapNodeDefinition node)
         {
             if(map==null||node==null)return null;_adventureMaps[map.Id]=map;
+            if(ScenariosEnabled)return GetScenarioActivity(map,node);
             var catalog=AdventureCatalog;var activity=catalog!=null?(!string.IsNullOrWhiteSpace(node.AdventureId)?catalog.FindActivity(node.AdventureId):catalog.FindAt(map.Id,node.Id)):null;
             if(activity==null||activity.MapId!=map.Id||activity.NodeId!=node.Id||catalog.IsRetired(activity))return null;
             return activity.Kind==AdventureKind.Camp||!IsAdventureComplete(activity.Id)?activity:null;
@@ -183,6 +187,14 @@ namespace Aevareth.Adventure
         public string AdventureActivityError(AdventureActivity activity)
         {
             if(activity==null)return "This discovery is unavailable.";
+            if(activity.Id!=null&&activity.Id.StartsWith("scenario:",StringComparison.Ordinal))
+            {
+                if(!ScenarioCommandReady())return LastError;
+                var active=GetActiveScenarioNode(activity.QuestId);
+                if(active==null||activity.Id!="scenario:"+activity.QuestId+"/"+active.Id)return "This quest step has already changed.";
+                return Progress.CurrentMapId==activity.MapId&&Progress.GetCurrentNodeId(activity.MapId)==activity.NodeId
+                    ?string.Empty:"Reach this quest's location first.";
+            }
             if(!IsLocalJobActionAvailable(activity))return "This job is not ready here.";
             if(HasPendingBattle||Encounter!=null||IsTravelling)return "Finish your current journey action first.";
             // A battle step is finished by winning its battle, never by choosing a dialogue response.
@@ -204,6 +216,8 @@ namespace Aevareth.Adventure
         public bool TryResolveAdventureActivity(RealmAdventureCatalog catalog,string activityId,string choiceId,string starterId,MonsterDefinition[] monsters,string transactionId)
         {
             _adventureResponseId=activityId;_adventureResponse=string.Empty;
+            if(activityId!=null&&activityId.StartsWith("scenario:",StringComparison.Ordinal))
+                return TryResolveScenarioActivity(activityId,choiceId,transactionId);
             if(catalog==null||catalog!=AdventureCatalog)return AdventureFail(activityId,"Use the current authored adventure catalog.");
             var activity=catalog.FindActivity(activityId);if(activity==null||catalog.IsRetired(activity))return AdventureFail(activityId,"This activity is unavailable.");
             string operation="adventure:"+activityId+":"+choiceId;
@@ -243,7 +257,7 @@ namespace Aevareth.Adventure
                 long total=PrismTotal(updated);int supply=(int)Math.Max(0,GameBalance.Current.FreePrismFloor-total);
                 if(supply>0&&!updated.ChangeItem(ItemIds.Prism(element),supply))return AdventureFail(activityId,"The camp supply could not be stored.");
             }
-            else
+            else if(ClaimLegacyActivityReward(updated,activity.Id))
             {
                 updated.AddCoins(activity.RewardCoins);
                 updated.AddCrystals(activity.RewardCrystals);

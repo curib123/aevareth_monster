@@ -80,6 +80,10 @@ namespace Aevareth.Adventure
         [Tooltip("Optional ordered team for a trainer or guardian. Empty uses the existing trainer monster and level.")]
         public TrainerTeamMember[] TrainerTeam = Array.Empty<TrainerTeamMember>();
         public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
+        [Tooltip("Optional fixed wild species. Empty preserves legacy pool selection.")]
+        public MonsterDefinition FixedMonster;
+        [Tooltip("Optional scenario encounter id. A missing or invalid referenced definition must not fall back to a random pool.")]
+        public string ScenarioEncounterId;
         public int Level = 5;
         public string AdventureId;
         public string[] AdventureRequiredFlags = Array.Empty<string>();
@@ -125,7 +129,8 @@ namespace Aevareth.Adventure
 
         private static bool ValidTrainerMonster(MonsterDefinition monster)
         {
-            if (monster == null || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0) return false;
+            if (monster == null || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0 ||
+                !monster.HasValidLevelPolicy) return false;
             foreach (char character in monster.Id)
                 if (char.IsControl(character)) return false;
             return true;

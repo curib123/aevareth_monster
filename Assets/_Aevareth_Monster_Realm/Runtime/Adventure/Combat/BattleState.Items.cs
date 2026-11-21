@@ -7,10 +7,11 @@ namespace Aevareth.Adventure
     public sealed class ItemBattleCheckpoint
     {
         public string mapId,nodeId,enemyId,companionId,starterId,encounterId;
+        public string scenarioOccurrenceId;
         public BattleSnapshot state;
-        public bool IsValid => Token(mapId)&&Token(nodeId)&&Token(enemyId)&&Token(companionId)&&Token(starterId)&&state!=null&&state.IsValid&&(state.version==1||Token(encounterId));
+        public bool IsValid => Token(mapId)&&Token(nodeId)&&Token(enemyId)&&Token(companionId)&&Token(starterId)&&state!=null&&state.IsValid&&(state.version==1||Token(encounterId))&&WorldProgress.ValidScenarioId(scenarioOccurrenceId,true);
         private static bool Token(string value) => !string.IsNullOrEmpty(value)&&value.Length<=128;
-        public ItemBattleCheckpoint Copy() => new ItemBattleCheckpoint{mapId=mapId,nodeId=nodeId,enemyId=enemyId,companionId=companionId,starterId=starterId,encounterId=encounterId,state=state?.Copy()};
+        public ItemBattleCheckpoint Copy() => new ItemBattleCheckpoint{mapId=mapId,nodeId=nodeId,enemyId=enemyId,companionId=companionId,starterId=starterId,encounterId=encounterId,scenarioOccurrenceId=scenarioOccurrenceId,state=state?.Copy()};
     }
     [Serializable]
     public sealed class BattleFighterSnapshot

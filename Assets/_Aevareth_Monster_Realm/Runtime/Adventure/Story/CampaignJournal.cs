@@ -1,9 +1,24 @@
 namespace Aevareth.Adventure
 {
-    /// <summary>Derives the next story step from the saved, migration-safe main-story milestones of the Falling Star.</summary>
+    /// <summary>Read-only main-story directions. Scenario sessions use their single saved quest cursor.</summary>
     public static class CampaignJournal
     {
         public static string Title => FallingStarStory.Name;
+
+        public static string ObjectiveFor(WorldSession session) => session == null ? string.Empty :
+            session.ScenariosEnabled ? session.GetMainScenarioObjective() : Objective(session.Progress);
+
+        public static bool TryGetDestinationFor(WorldSession session, out string mapId, out string nodeId)
+        {
+            mapId = null; nodeId = null;
+            if (session == null) return false;
+            if (!session.ScenariosEnabled) return TryGetDestination(session.Progress, out mapId, out nodeId);
+            var quest = session.ScenarioCatalog.FindScenario(session.Progress.MainScenarioId);
+            var node = quest != null ? session.GetActiveScenarioNode(quest.Id) : null;
+            if (quest == null || node == null || string.IsNullOrWhiteSpace(node.LocationId)) return false;
+            mapId = quest.WorldId; nodeId = node.LocationId;
+            return true;
+        }
 
         /// <summary>The one primary HUD objective for a chapter's next main stop: its short instruction when authored.</summary>
         public static string StopObjective(RealmChapter chapter, AdventureActivity activity) =>

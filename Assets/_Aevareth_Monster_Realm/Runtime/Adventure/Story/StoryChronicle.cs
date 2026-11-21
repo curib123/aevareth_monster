@@ -21,10 +21,45 @@ namespace Aevareth.Adventure
         public static string EmptyText =>
             "Your tale has not begun yet. Meet Lira in Verdant Reach, and the first page will write itself.";
 
+        public static string EmptyTextFor(WorldSession session) => session != null && session.ScenariosEnabled
+            ? "Your quest outcomes and the endings you reach will be recorded here." : EmptyText;
+
+        public static string RecapFor(WorldSession session)
+        {
+            if (session == null || !session.ScenariosEnabled) return DescribePages(EntriesFor(session));
+            int count = EntriesFor(session).Count;
+            return count == 0 ? "Your tale is waiting for its first page." : count == 1
+                ? "1 page of your tale is written." : count + " pages of your tale are written.";
+        }
+
+        /// <summary>Concluded scenario definitions and earned endings only; inactive hidden quests never leak into the recap.</summary>
+        public static IReadOnlyList<ChronicleEntry> EntriesFor(WorldSession session)
+        {
+            if (session == null) return new List<ChronicleEntry>();
+            if (!session.ScenariosEnabled) return Entries(session.Progress);
+            var pages = new List<ChronicleEntry>();
+            foreach (var quest in session.ScenarioCatalog.Scenarios)
+            {
+                if (quest == null) continue;
+                var status = session.Progress.GetScenarioStatus(quest.Id);
+                if (status == ScenarioQuestStatus.Completed || status == ScenarioQuestStatus.Failed)
+                    pages.Add(new ChronicleEntry(quest.Title, status == ScenarioQuestStatus.Failed
+                        ? "This quest ended without completion." : quest.Summary));
+            }
+            foreach (var ending in session.ScenarioCatalog.ScenarioEndings)
+                if (ending != null && session.Progress.GetScenarioEnding(ending.GroupId) == ending.Id)
+                    pages.Add(new ChronicleEntry(ending.Title, "An ending you reached."));
+            return pages;
+        }
+
         /// <summary>One calm line for the Journal header: how far the tale has been written, never what to do next.</summary>
         public static string Recap(WorldProgress p)
         {
-            var pages = Entries(p);
+            return DescribePages(Entries(p));
+        }
+
+        private static string DescribePages(IReadOnlyList<ChronicleEntry> pages)
+        {
             if (pages.Count == 0) return "Your tale is waiting for its first page.";
             string written = pages.Count == 1 ? "1 page of your tale is written." : pages.Count + " pages of your tale are written.";
             return written + " The latest: " + pages[pages.Count - 1].Title + ".";

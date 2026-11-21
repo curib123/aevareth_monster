@@ -118,7 +118,7 @@ namespace Aevareth.Adventure
             return CommitTraining(progress);
         }
 
-        private static IEnumerable<PendingMonsterProgression> ReadPendingProgression(ProgressData data, bool legacyExperience)
+        private static IEnumerable<PendingMonsterProgression> ReadPendingProgression(ProgressData data, bool legacyExperience, ExperienceCurveProfile sourceCurve)
         {
             if (data.version < 15 || data.pendingProgression == null) yield break;
             foreach (var record in data.pendingProgression)
@@ -129,6 +129,12 @@ namespace Aevareth.Adventure
                     record.afterExperience = MonsterGrowth.MigrateLegacyExperience(record.afterExperience);
                     // Shipped receipts cross a level boundary. A legacy receipt confined to one level
                     // can shrink to zero width when its endpoints are rounded onto the new curve.
+                    if (record.beforeExperience == record.afterExperience) continue;
+                }
+                else if (!sourceCurve.SameCurve(GameBalance.Current.ExperienceCurve))
+                {
+                    record.beforeExperience = MonsterGrowth.MigrateExperience(record.beforeExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
+                    record.afterExperience = MonsterGrowth.MigrateExperience(record.afterExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
                     if (record.beforeExperience == record.afterExperience) continue;
                 }
                 yield return record;

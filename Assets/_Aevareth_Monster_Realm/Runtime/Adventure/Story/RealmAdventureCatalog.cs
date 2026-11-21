@@ -9,6 +9,9 @@ namespace Aevareth.Adventure
     public sealed class RealmAdventureCatalog : ScriptableObject
     {
         public const string ResourcePath = "Aevareth/Adventure/RealmAdventureCatalog";
+        [Tooltip("Explicit opt-in for the new scenario definitions. Existing empty exploration stays empty until enabled.")]
+        public bool ScenariosEnabled;
+        public int Revision { get; private set; }
         [SerializeField, FormerlySerializedAs("Chapters")] private RealmChapter[] _chapters = Array.Empty<RealmChapter>();
         [SerializeField, FormerlySerializedAs("Activities")] private AdventureActivity[] _activities = Array.Empty<AdventureActivity>();
         [SerializeField, FormerlySerializedAs("Quests")] private RealmQuest[] _quests = Array.Empty<RealmQuest>();
@@ -26,12 +29,27 @@ namespace Aevareth.Adventure
         private int _cachedRevision = -1;
         private int _validatedRevision = -1;
         private bool _validWorldStories;
+        private ScenarioQuestDefinition[] _scenarios;
+        private ScenarioSpawnDefinition[] _scenarioSpawns;
+        private ScenarioEncounterDefinition[] _scenarioEncounters;
+        private ScenarioReward[] _scenarioRewards;
+        private ScenarioEndingDefinition[] _scenarioEndings;
+        private Dictionary<string, ScenarioQuestDefinition> _scenarioIndex;
+        private Dictionary<string, ScenarioSpawnDefinition> _spawnIndex;
+        private Dictionary<string, ScenarioEncounterDefinition> _encounterIndex;
+        private Dictionary<string, ScenarioReward> _rewardIndex;
+        private Dictionary<string, ScenarioEndingDefinition> _endingIndex;
 
         public RealmChapter[] Chapters { get { EnsureMerged(); return _allChapters; } set { _chapters = value; Invalidate(); } }
         public AdventureActivity[] Activities { get { EnsureMerged(); return _allActivities; } set { _activities = value; Invalidate(); } }
         public RealmQuest[] Quests { get { EnsureMerged(); return _allQuests; } set { _quests = value; Invalidate(); } }
         public RealmChallenge[] Challenges { get { EnsureMerged(); return _allChallenges; } set { _challenges = value; Invalidate(); } }
         public IReadOnlyList<RealmWorldStory> WorldStories => _worldStories ?? Array.Empty<RealmWorldStory>();
+        public ScenarioQuestDefinition[] Scenarios { get { EnsureMerged(); return _scenarios; } }
+        public ScenarioSpawnDefinition[] ScenarioSpawns { get { EnsureMerged(); return _scenarioSpawns; } }
+        public ScenarioEncounterDefinition[] ScenarioEncounters { get { EnsureMerged(); return _scenarioEncounters; } }
+        public ScenarioReward[] ScenarioRewards { get { EnsureMerged(); return _scenarioRewards; } }
+        public ScenarioEndingDefinition[] ScenarioEndings { get { EnsureMerged(); return _scenarioEndings; } }
 
         public bool HasValidWorldStories()
         {
@@ -130,7 +148,11 @@ namespace Aevareth.Adventure
 
         private void OnEnable() => Invalidate();
         private void OnValidate() => Invalidate();
-        private void Invalidate() { _allChapters = null; _cachedRevision = -1; _validatedRevision = -1; }
+        private void Invalidate()
+        {
+            _allChapters = null; _cachedRevision = -1; _validatedRevision = -1;
+            unchecked { Revision++; }
+        }
 
         private void EnsureMerged()
         {
@@ -140,8 +162,52 @@ namespace Aevareth.Adventure
             _allActivities = Merge(_activities, _usableStories, story => story.Activities, _activityOrder, item => item?.Id);
             _allQuests = Merge(_quests, _usableStories, story => story.Quests, _questOrder, item => item?.Id);
             _allChallenges = Merge(_challenges, _usableStories, story => story.Challenges, _challengeOrder, item => item?.Id);
+            // Keep invalid draft rows visible to the explicit validator. Ambiguous IDs never resolve at runtime.
+            _scenarios = Collect(_worldStories, story => story.Scenarios);
+            _scenarioSpawns = Collect(_worldStories, story => story.ScenarioSpawns);
+            _scenarioEncounters = Collect(_worldStories, story => story.ScenarioEncounters);
+            _scenarioRewards = Collect(_worldStories, story => story.ScenarioRewards);
+            _scenarioEndings = Collect(_worldStories, story => story.ScenarioEndings);
+            _scenarioIndex = Index(_scenarios, row => row?.Id);
+            _spawnIndex = Index(_scenarioSpawns, row => row?.Id);
+            _encounterIndex = Index(_scenarioEncounters, row => row?.Id);
+            _rewardIndex = Index(_scenarioRewards, row => row?.Id);
+            _endingIndex = Index(_scenarioEndings, row => row?.Id);
             _cachedRevision = RealmWorldStory.Revision;
         }
+
+        private static T[] Collect<T>(RealmWorldStory[] worlds, Func<RealmWorldStory, T[]> select)
+        {
+            var result = new List<T>();
+            foreach (var story in worlds ?? Array.Empty<RealmWorldStory>())
+                if (story != null) result.AddRange(select(story) ?? Array.Empty<T>());
+            return result.ToArray();
+        }
+
+        private static Dictionary<string, T> Index<T>(T[] rows, Func<T, string> key)
+        {
+            var result = new Dictionary<string, T>(StringComparer.Ordinal);
+            var duplicates = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var row in rows)
+            {
+                string id = key(row);
+                if (string.IsNullOrWhiteSpace(id) || duplicates.Contains(id)) continue;
+                if (result.ContainsKey(id)) { result.Remove(id); duplicates.Add(id); }
+                else result.Add(id, row);
+            }
+            return result;
+        }
+
+        public ScenarioQuestDefinition FindScenario(string id)
+        { EnsureMerged(); return id != null && _scenarioIndex.TryGetValue(id, out var row) ? row : null; }
+        public ScenarioSpawnDefinition FindScenarioSpawn(string id)
+        { EnsureMerged(); return id != null && _spawnIndex.TryGetValue(id, out var row) ? row : null; }
+        public ScenarioEncounterDefinition FindScenarioEncounter(string id)
+        { EnsureMerged(); return id != null && _encounterIndex.TryGetValue(id, out var row) ? row : null; }
+        public ScenarioReward FindScenarioReward(string id)
+        { EnsureMerged(); return id != null && _rewardIndex.TryGetValue(id, out var row) ? row : null; }
+        public ScenarioEndingDefinition FindScenarioEnding(string id)
+        { EnsureMerged(); return id != null && _endingIndex.TryGetValue(id, out var row) ? row : null; }
 
         private static T[] Merge<T>(T[] shared, RealmWorldStory[] worlds, Func<RealmWorldStory, T[]> select,
             string[] savedOrder, Func<T, string> key) where T : class

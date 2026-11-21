@@ -203,6 +203,7 @@ namespace Aevareth.Adventure
                 _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds,Crystals,
                 _fixedSkillSlots,PendingProgression.Values);
             copy.Periodic = Periodic.Clone();
+            copy.InitializeScenarios(ExportScenarios());
             return copy;
         }
 
@@ -272,7 +273,7 @@ namespace Aevareth.Adventure
             if (!_completedNodes.Contains(key))
             {
                 _completedNodes.Add(key);
-                if(node.Trigger!=NodeTrigger.None)
+                if(node.Trigger!=NodeTrigger.None && ClaimCommerce("node-reward:" + key))
                 {
                     Coins = (int)Math.Min(int.MaxValue, (long)Coins + Math.Max(0, rewardCoins ?? node.RewardCoins));
                     if(rewardCrystals.HasValue) Crystals = (int)Math.Min(int.MaxValue, (long)Crystals + Math.Max(0, rewardCrystals.Value));

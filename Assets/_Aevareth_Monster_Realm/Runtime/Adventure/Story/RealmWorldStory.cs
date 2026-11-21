@@ -12,6 +12,11 @@ namespace Aevareth.Adventure
         public AdventureActivity[] Activities = Array.Empty<AdventureActivity>();
         public RealmQuest[] Quests = Array.Empty<RealmQuest>();
         public RealmChallenge[] Challenges = Array.Empty<RealmChallenge>();
+        public ScenarioQuestDefinition[] Scenarios = Array.Empty<ScenarioQuestDefinition>();
+        public ScenarioSpawnDefinition[] ScenarioSpawns = Array.Empty<ScenarioSpawnDefinition>();
+        public ScenarioEncounterDefinition[] ScenarioEncounters = Array.Empty<ScenarioEncounterDefinition>();
+        public ScenarioReward[] ScenarioRewards = Array.Empty<ScenarioReward>();
+        public ScenarioEndingDefinition[] ScenarioEndings = Array.Empty<ScenarioEndingDefinition>();
 
         internal static int Revision { get; private set; }
         private void OnValidate() => Revision++;

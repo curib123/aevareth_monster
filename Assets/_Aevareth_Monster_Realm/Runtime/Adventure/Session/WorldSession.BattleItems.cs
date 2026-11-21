@@ -13,7 +13,7 @@ namespace Aevareth.Adventure
             if(battle.HasPendingHitPlayback)return "The current battle turn is still being presented.";
             var canonical=item==null?null:CanonicalItem(item.Id);
             if(canonical==null||!canonical.IsValid)return "This item is unavailable.";
-            if(canonical.Effect==ItemEffect.Capture && HasClaimedHiddenLegendary(HiddenLegendary(Encounter.Node)))
+            if(canonical.Effect==ItemEffect.Capture && HasClaimedHiddenLegendary(EncounterHiddenLegendary(Encounter)))
                 return "This Legendary has already been claimed.";
             if(canonical.Effect==ItemEffect.Capture && OwnsOpponent(battle))return AlreadyOwnedError;
             if(Progress.GetItemCount(canonical.Id)<=0)return "No items remaining.";
@@ -91,7 +91,7 @@ namespace Aevareth.Adventure
         }
 
         private ItemBattleCheckpoint MakeBattleCheckpoint(BattleState battle)=>new ItemBattleCheckpoint{mapId=Encounter.Map.Id,nodeId=Encounter.Node.Id,enemyId=Encounter.Enemy.Id,
-            companionId=battle.PlayerMonster.Id,starterId=Encounter.StarterId,encounterId=Encounter.InstanceId,state=battle.CaptureSnapshot()};
+            companionId=battle.PlayerMonster.Id,starterId=Encounter.StarterId,encounterId=Encounter.InstanceId,scenarioOccurrenceId=Encounter.ScenarioOccurrenceId,state=battle.CaptureSnapshot()};
 
         private void PersistBattleParty(WorldProgress progress,BattleState battle,bool finished)
         {
@@ -151,7 +151,7 @@ namespace Aevareth.Adventure
                 }
             }
             _battleCollectionCatalog=monsters;
-            var encounter=new EncounterContext(map,node,enemy,encounterLevel);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
+            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
             if(!IsValidPendingEncounter()){Encounter=previous;return CommerceFail("The saved battle's encounter is unavailable. Your save is preserved.");}

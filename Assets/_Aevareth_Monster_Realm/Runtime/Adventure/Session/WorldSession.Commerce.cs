@@ -184,8 +184,17 @@ namespace Aevareth.Adventure
             if(transactions!=null) foreach(var row in transactions)
                 if(row==null||!ValidCommerceToken(row.id)||string.IsNullOrEmpty(row.operation)||row.operation.Length>512||!ids.Add(row.id)) return false;
             ids.Clear();
-            if(claims!=null) foreach(string claim in claims) if(!ValidCommerceToken(claim)||!ids.Add(claim)) return false;
+            if(claims!=null) foreach(string claim in claims) if(!ValidCommerceClaim(claim)||!ids.Add(claim)) return false;
             return pending==null||pending.IsValid;
+        }
+        private static bool ValidCommerceClaim(string value)
+        {
+            if (ValidCommerceToken(value)) return true;
+            if (string.IsNullOrEmpty(value) || value.Length > 512 ||
+                !(value.StartsWith("scenario-reward:", StringComparison.Ordinal) || value.StartsWith("activity-reward:", StringComparison.Ordinal) ||
+                  value.StartsWith("node-reward:", StringComparison.Ordinal))) return false;
+            foreach (char c in value) if (!char.IsLetterOrDigit(c) && c != '-' && c != '_' && c != '.' && c != ':' && c != '/' && c != '%') return false;
+            return true;
         }
         private static IEnumerable<KeyValuePair<string,int>> ReadInventory(ItemData[] rows)
         { if(rows!=null) foreach(var row in rows) yield return new KeyValuePair<string,int>(row.itemId,row.count); }

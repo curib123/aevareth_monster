@@ -87,7 +87,7 @@ namespace Aevareth.Adventure
         {
             var canonical=item==null?null:CanonicalItem(item.Id);
             return battle!=null&&ReferenceEquals(battle,_activeBattle)&&canonical!=null&&canonical.IsPrism&&!OwnsOpponent(battle)&&
-                !HasClaimedHiddenLegendary(HiddenLegendary(Encounter?.Node))?
+                !HasClaimedHiddenLegendary(EncounterHiddenLegendary(Encounter))?
                 battle.PrismChance(canonical.PrismElement):0;
         }
         public bool TryCapturePrism(BattleState battle,string prismId,string transactionId,int expectedTurn)
