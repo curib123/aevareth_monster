@@ -1,0 +1,204 @@
+{
+  "created": "2026-11-21",
+  "repository": "curib123/aevareth_monster",
+  "baseCommit": "b7c5e3ef9c1fa09283ffbf9eeeb81d0788490eab",
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-draw.png",
+  "referenceSha256": "49bbc8bf36be280aedd73577319dc78738d71aa840003e5d3d1c3f2d00635422",
+  "referenceRole": "Style reference only; original Draw artwork unchanged.",
+  "postprocessing": "None. Original generated PNG bytes copied unchanged.",
+  "assets": [
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_inventory.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1177609,
+      "sha256": "77039187f214a5d6141afb4cf65c9655d41e27bb3aed0ead693457ee8095c129",
+      "visibleBounds": [
+        191,
+        158,
+        1058,
+        1101
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production mobile fantasy game Home action icon for Aevareth: Monster Realm.\nInput image 1 is a STYLE REFERENCE ONLY: match its polished chunky painterly three-dimensional game art, rich teal and deep navy, antique gold trim, crisp dark contour, soft painted texture and restrained warm highlights. Create a different subject, never the Draw ticket or compass.\nComposition: one centered standalone object, square 1024 × 1024 image, fills approximately 75% of the canvas with even transparent padding. Bold simple silhouette and large readable details suitable at 64 pixels. Subtle three-quarter perspective matching the reference.\nBackground: genuinely transparent RGBA, clean cutout with no background surface, no shadow outside the object.\nNo text, letters, numbers, watermark, UI frame, button plate, backdrop, detached decoration, floating particles, coin, crystal or other currency. Do not include any ticket, compass or star medallion. One asset only.\nSubject: a rounded teal and navy leather adventurer bag or backpack, instantly readable as INVENTORY. One broad soft leather body, thick rounded flap, simple antique-gold clasp, a short integrated carrying handle and dark leather edges. Keep the bag as one cohesive chunky silhouette with broad readable surfaces and one main clasp. No objects protruding from it, no tools, no tiny pockets or ornamentation.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "882e40893505ca44fb3cd1ca65a23eb9",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "b2dce5d282d0c4bb04389936ad305207c02b1b4c"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/header_shop.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1260623,
+      "sha256": "a46714fbeb55f1547e89884184e94fd1e90bfb6ade05bf74dbfb0ac5b305b2b7",
+      "visibleBounds": [
+        160,
+        105,
+        1094,
+        1127
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production mobile fantasy game Home action icon for Aevareth: Monster Realm.\nInput image 1 is a STYLE REFERENCE ONLY: match its polished chunky painterly three-dimensional game art, rich teal and deep navy, antique gold trim, crisp dark contour, soft painted texture and restrained warm highlights. Create a different subject, never the Draw ticket or compass.\nComposition: one centered standalone object, square 1024 × 1024 image, fills approximately 75% of the canvas with even transparent padding. Bold simple silhouette and large readable details suitable at 64 pixels. Subtle three-quarter perspective matching the reference.\nBackground: genuinely transparent RGBA, clean cutout with no background surface, no shadow outside the object.\nNo text, letters, numbers, watermark, UI frame, button plate, backdrop, detached decoration, floating particles, coin, crystal or other currency. Do not include any ticket, compass or star medallion. One asset only.\nSubject: a compact fantasy merchant stall, instantly readable as SHOP. A broad teal and deep navy canopy awning with three large alternating fabric panels, antique-gold timber frame and gold-trimmed counter beneath. Clearly visible open stall interior and supporting posts, one cohesive chunky silhouette. Keep shop structure bold and minimal; no readable sign, no displayed merchandise, no street or floor, no landscape.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "018e8ebfb2803d64eb947ad4a06ca748",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "ea0964889e89daba0db980dc89d7ebfeae02f84c"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_home.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1171863,
+      "sha256": "bfab32c92b3a7bb0875bf67fee4f44bca7e547a287d9f3688d0714ce77eba672",
+      "visibleBounds": [
+        141,
+        165,
+        1113,
+        1111
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production mobile fantasy game Home action icon for Aevareth: Monster Realm.\nInput image 1 is a STYLE REFERENCE ONLY: match its polished chunky painterly three-dimensional game art, rich teal and deep navy, antique gold trim, crisp dark contour, soft painted texture and restrained warm highlights. Create a different subject, never the Draw ticket or compass.\nComposition: one centered standalone object, square 1024 × 1024 image, fills approximately 75% of the canvas with even transparent padding. Bold simple silhouette and large readable details suitable at 64 pixels. Subtle three-quarter perspective matching the reference.\nBackground: genuinely transparent RGBA, clean cutout with no background surface, no shadow outside the object.\nNo text, letters, numbers, watermark, UI frame, button plate, backdrop, detached decoration, floating particles, coin, crystal or other currency. Do not include any ticket, compass or star medallion. One asset only.\nSubject: a compact inviting fantasy cottage, instantly readable as HOME. Use a deep navy and teal peaked roof, thick antique-gold roof ridges, sturdy warm golden timber framing, a broad warm glowing arched doorway and one small warm window. One charming cohesive cottage silhouette with bold roof and doorway shapes. Keep details minimal, balanced and directly integrated into the building; no surrounding landscape or base plate.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "860129ea9f502214c88c70ffa6d721f5",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "db89638074858c9d84b3fd17915247ee1000fc85"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_adventure.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1374734,
+      "sha256": "006f0f56648c288e16e1fc75ce33f1978acfcc5d8e352ac3a205eb9373603e7b",
+      "visibleBounds": [
+        71,
+        221,
+        1158,
+        1065
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production-ready transparent Home navigation icon for the fantasy mobile game Aevareth: Monster Realm.\nStyle: match the inspected Draw icon's chunky, polished hand-painted fantasy 3D artwork: teal and deep navy with warm antique gold, a crisp dark brown contour, soft subtly textured painted surfaces, gently beveled dimensional edges, restrained warm highlights, readable broad planes. This is an icon asset, not a UI mockup. Preserve that visual family without copying the Draw ticket or compass-ticket subject.\nComposition: a single centered object on a square canvas, occupying about 75% of the canvas with generous transparent padding on all sides, no cropping. Recognizable at 64px. Balanced optical weight, no tiny decorative detail.\nBackground: genuinely transparent RGBA, including around the entire silhouette; preserve antialiased alpha edges.\nConstraints: no text, letters, numbers, watermark, logo, captions, button plate, rectangular tile, pedestal, background, scenery, ground plane, cast shadow outside the object, glow, rays, floating particles or unrelated decoration.\n\nSubject: ADVENTURE: one folded fantasy parchment map, viewed in a gentle three-quarter angle. It forms one bold cohesive silhouette, with sturdy warm cream parchment folds, deep teal and navy mountain forms and a simple teal route. A small antique-gold directional pointer or compass accent sits on the map as part of the object. Clearly a folded map, not a book, ticket, scroll or circular medallion. Keep the drawn map marks broad and simple, with no letters or numbers.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "50beacd1f35073244ad14b5abb9fd0ba",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "4fbef62e0ac6f00b4ede0f1e14e8db0162f57277"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_codex.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1645180,
+      "sha256": "460b7cc1aaaf007a53e424c13ef0e331a254a8bdedec871ab63cdb286f8db343",
+      "visibleBounds": [
+        84,
+        96,
+        1141,
+        1178
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production-ready transparent Home navigation icon for the fantasy mobile game Aevareth: Monster Realm.\nStyle: match the inspected Draw icon's chunky, polished hand-painted fantasy 3D artwork: teal and deep navy with warm antique gold, a crisp dark brown contour, soft subtly textured painted surfaces, gently beveled dimensional edges, restrained warm highlights, readable broad planes. This is an icon asset, not a UI mockup. Preserve that visual family without copying the Draw ticket or compass-ticket subject.\nComposition: a single centered object on a square canvas, occupying about 75% of the canvas with generous transparent padding on all sides, no cropping. Recognizable at 64px. Balanced optical weight, no tiny decorative detail.\nBackground: genuinely transparent RGBA, including around the entire silhouette; preserve antialiased alpha edges.\nConstraints: no text, letters, numbers, watermark, logo, captions, button plate, rectangular tile, pedestal, background, scenery, ground plane, cast shadow outside the object, glow, rays, floating particles or unrelated decoration.\n\nSubject: CODEX: one closed, thick monster encyclopedia book in a gentle three-quarter view, with visible cream page block, a deep navy spine, a teal cover, sturdy antique-gold corner fittings and one large, very simple antique-gold paw emblem embossed on the cover. The book is a bold compact silhouette. It must read as a closed bestiary book, distinct from a map, open journal, ticket or circular medallion.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "38e696133d6385c47a4c4cc3bdb6ebd7",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "c5ba855b6902a94a8025648829b0c43e23a18cf7"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_settings.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1453727,
+      "sha256": "bb540cdea2c193f816a89370c19af89b22e8c42d7fd576ec3f13ccf3d434307d",
+      "visibleBounds": [
+        83,
+        96,
+        1168,
+        1170
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production-ready transparent Home navigation icon for the fantasy mobile game Aevareth: Monster Realm.\nStyle: match the inspected Draw icon's chunky, polished hand-painted fantasy 3D artwork: teal and deep navy with warm antique gold, a crisp dark brown contour, soft subtly textured painted surfaces, gently beveled dimensional edges, restrained warm highlights, readable broad planes. This is an icon asset, not a UI mockup. Preserve that visual family without copying the Draw ticket or compass-ticket subject.\nComposition: a single centered object on a square canvas, occupying about 75% of the canvas with generous transparent padding on all sides, no cropping. Recognizable at 64px. Balanced optical weight, no tiny decorative detail.\nBackground: genuinely transparent RGBA, including around the entire silhouette; preserve antialiased alpha edges.\nConstraints: no text, letters, numbers, watermark, logo, captions, button plate, rectangular tile, pedestal, background, scenery, ground plane, cast shadow outside the object, glow, rays, floating particles or unrelated decoration.\n\nSubject: SETTINGS: one strong, simple antique-gold mechanical gear with exactly eight broad sculpted teeth and a deep teal central hub. A subtle three-quarter bevel gives readable thickness while the front is nearly facing the viewer. No extra rings, no orbital objects, no separate floating parts. Strong simple gear silhouette, spacious central hub, restrained facet detail.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "ba328b54b09a84141863dd6e2a846d39",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "1407133675194abac5ac4066f58759eaba45cfdf"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Navigation/nav_art_sleep.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 837966,
+      "sha256": "bf816ccd2111380e30bebe6f16b50de0669ebe0929518a2d5f66a88d211e0ea8",
+      "visibleBounds": [
+        189,
+        191,
+        1042,
+        1084
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production fantasy mobile game UI icon for the Home Sleep/Wake toggle in Aevareth: Monster Realm.\nInput image: the provided Draw icon is a STYLE REFERENCE ONLY. Match its chunky hand-painted fantasy object rendering, teal/deep navy/antique gold palette, crisp dark contours, soft painted texture and restrained highlights. Do not copy its ticket, compass, medallion, stars or composition.\nSubject: one warm antique-gold crescent moon nestled against one small rounded deep-teal night cloud. A compact unified object with a very clear crescent silhouette. The cloud sits low against the crescent rather than hiding the moon. One static Sleep icon.\nComposition: square canvas, single object centered, about 75 percent of canvas width and height, generous transparent padding on all sides, complete unclipped silhouette, readable at 64px.\nBackground: genuine transparent RGBA, clean alpha edges.\nKeep the design minimal and polished. No text, letters, numbers, Z symbols, watermark, plate, backdrop, scene, floating particles, coins, crystals or ticket. No extra objects.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "b7f21778f26c1f6488958c3daf8b31b5",
+      "existingMetadataPreserved": true,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "0e60613ea1d9f6497620321b13c373bb3e1dccfe"
+    },
+    {
+      "path": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-rewards.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 1121203,
+      "sha256": "c66a6a639eb4dee0050658dfcdb42f302c0456c91e1f3dbe85ec8dab1e4160c6",
+      "visibleBounds": [
+        175,
+        253,
+        1073,
+        1030
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production fantasy mobile game UI icon for Home Rewards in Aevareth: Monster Realm.\nInput image: the provided Draw icon is a STYLE REFERENCE ONLY. Match its chunky hand-painted fantasy object rendering, teal/deep navy/antique gold palette, crisp dark contours, soft painted texture and restrained highlights. Do not copy its ticket, compass, medallion, stars or composition.\nSubject: one compact closed treasure chest, deep-teal enamel or painted wood with warm antique-gold bands and a central clasp, shown in a slight three-quarter view. Strong recognizable closed chest silhouette, rounded chunky forms, simple metal bands and clear front clasp.\nComposition: square canvas, single object centered, about 75 percent of canvas width and height, generous transparent padding on all sides, complete unclipped silhouette, readable at 64px.\nBackground: genuine transparent RGBA, clean alpha edges.\nKeep the design minimal and polished. No spilling contents, currency, coins, crystals, text, letters, numbers, watermark, plate, backdrop, scene, particles or ticket. No extra objects.",
+      "generationTool": "Built-in image_gen",
+      "transparentBackground": true,
+      "guid": "bdc4e3dc35cd42139915d11f00160735",
+      "existingMetadataPreserved": false,
+      "androidMaxTextureSize": 256,
+      "androidTextureFormat": "ASTC 5x5",
+      "androidCompressionQuality": 70,
+      "confirmedGitBlobSha": "f2ee089cb7381c7376f90526f93cddf817150834"
+    }
+  ],
+  "auditedBaseCommit": "761b785f411b2b5b6f9a2b930af1424d0ccb96f7"
+}
