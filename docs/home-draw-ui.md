@@ -42,3 +42,7 @@ Capture Home, selection, details and result at 360x640, 1080x1920 and 1080x2400,
 ## Evidence status
 
 This change was prepared with source inspection, C# syntax parsing, serialized-field contract checks, diff checks and PNG/import-metadata inspection. These are not Unity compilation, executed EditMode/PlayMode tests, rendered UI verification or Android device evidence. Saved-layout migration and those native checks remain required before merge.
+
+The generated Draw icon passes the existing Android icon validator's `verify` function with max size 256, ASTC 5x5, compression quality 70 and crunch disabled. The repository-wide UI preflight still has a baseline mismatch: it expects 24 Commerce item icons, while the base revision already contains 31 (32 with Draw). Seven existing icon importers also use quality 50 against the checker’s quality-70 policy. The existing checker and those assets are unchanged here.
+
+The cinematic preflight also fails on the exact base revision with its outdated finished-skill list; the [baseline CI log](https://github.com/curib123/aevareth_monster/actions/runs/44867814754/job/136735341089) reports the same failure as this branch. Sprite reference audit and monster atlas preflight passed on the implementation commit. These checks inspect assets and metadata, not native gameplay or rendered UI.
