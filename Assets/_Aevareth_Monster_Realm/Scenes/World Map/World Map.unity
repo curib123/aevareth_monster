@@ -27329,6 +27329,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 115738558}
   m_CullTransparentMesh: 1
+--- !u!1 &116459769 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4041385731155860487, guid: b83d2b8da49cbe241b5f77a698376e78, type: 3}
+  m_PrefabInstance: {fileID: 951129229}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &117916412
 GameObject:
   m_ObjectHideFlags: 0
@@ -210542,6 +210547,8 @@ MonoBehaviour:
   _bag: {fileID: 951129238}
   _shop: {fileID: 2066228679}
   _gear: {fileID: 951129237}
+  _homeDrawButton: {fileID: 0}
+  _homeDrawBackdrop: {fileID: 116459769}
   _destinations:
   - {fileID: 951129235}
   - {fileID: 951129234}
