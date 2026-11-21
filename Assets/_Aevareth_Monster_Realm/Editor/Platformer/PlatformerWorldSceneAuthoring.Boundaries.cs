@@ -109,6 +109,9 @@ namespace Aevareth.Editor
             // Verdant's legacy base prefab predates passage bindings; its saved scene supplies them.
             if (end == null && id == "verdant-reach")
                 end = course.transform.Find("Verdant Passage Landmark")?.GetComponent<SpriteRenderer>();
+            // The campaign prefabs bind passage artwork only in their saved scenes; use that same prefab renderer.
+            if (end == null && id != "verdant-reach")
+                end = course.transform.Find("Course Visual - " + (id == "tideglass-coast" ? "sigil-passage" : "world-passage") + "/Artwork/Sprite")?.GetComponent<SpriteRenderer>();
             RequireBoundary(end != null && end.sprite != null && end.enabled && end.transform.IsChildOf(course.transform) &&
                 BoundaryPathActive(end.transform, course.transform), "Keep the existing forward passage artwork for " + id);
             var trigger = forward.GetComponent<BoxCollider2D>();
