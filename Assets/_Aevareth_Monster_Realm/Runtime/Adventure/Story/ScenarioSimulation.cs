@@ -102,9 +102,11 @@ namespace Aevareth.Adventure
                 var choices = new List<string>();
                 string previousChoice = state.Progress.GetScenarioChoice(ScenarioQuestDefinition.ChoiceKey(quest.Id, node.Id));
                 if (node.Kind == ScenarioNodeKind.Choice)
+                {
                     foreach (var edge in node.Transitions)
                         if ((string.IsNullOrEmpty(previousChoice) || previousChoice == edge.Id) &&
                             ScenarioConditions.Evaluate(edge.Conditions, state.Progress, starterId)) choices.Add(edge.Id);
+                }
                 else choices.Add(null);
                 if (choices.Count == 0) result.Issues.Add(Trace(state, "No choice is available."));
                 foreach (string choice in choices)
