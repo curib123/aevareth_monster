@@ -118,10 +118,9 @@ namespace Aevareth.Adventure
 
         public bool HasValidLevelPolicy => EncounterLevelRule>=EncounterLevelPolicy.Legacy&&EncounterLevelRule<=EncounterLevelPolicy.Fixed&&
             AcquiredLevelRule>=AcquisitionLevelPolicy.Legacy&&AcquiredLevelRule<=AcquisitionLevelPolicy.Fixed&&
-            EncounterLevelOverride>=0&&EncounterLevelOverride<=MonsterGrowth.MaxLevel&&
-            AcquiredLevelOverride>=0&&AcquiredLevelOverride<=MonsterGrowth.MaxLevel&&
-            (EncounterLevelRule!=EncounterLevelPolicy.Fixed||EncounterLevelOverride>0)&&
-            (AcquiredLevelRule!=AcquisitionLevelPolicy.Fixed||AcquiredLevelOverride>0);
+            // Legacy and follow-the-encounter rules already ignore or clamp an out-of-range override.
+            (EncounterLevelRule!=EncounterLevelPolicy.Fixed||EncounterLevelOverride>0&&EncounterLevelOverride<=MonsterGrowth.MaxLevel)&&
+            (AcquiredLevelRule!=AcquisitionLevelPolicy.Fixed||AcquiredLevelOverride>0&&AcquiredLevelOverride<=MonsterGrowth.MaxLevel);
 
         private static int FixedLevel(int level,string kind)
         {
