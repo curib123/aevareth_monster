@@ -54,15 +54,24 @@ namespace Aevareth.Tests.EditMode
         {
             var world = Session(PaidSeed(roll => roll < 50), crystals: 20);
             string initial = File.ReadAllText(_path);
+            var progress = world.Progress;
             var quote = Quote(world, DrawMode.Item, DrawPayment.Crystals);
             Assert.That(quote.Available, Is.True, quote.Error);
             Assert.That(quote.Cost, Is.EqualTo(8));
             Assert.That(quote.Odds.Sum(odds => odds.WeightPercent), Is.EqualTo(100));
+            Quote(world, DrawMode.Mixed, DrawPayment.Ticket);
+            Assert.That(world.Progress, Is.SameAs(progress));
+            Assert.That(progress.Crystals, Is.EqualTo(20));
+            Assert.That(progress.Coins, Is.Zero);
+            Assert.That(progress.GetItemCount(ItemIds.GrowthBerry), Is.Zero);
+            Assert.That(progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId), Is.Zero);
+            Assert.That(progress.CapturedMonsterIds, Is.Empty);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(initial));
 
             Assert.That(Draw(world, DrawMode.Item, DrawPayment.Crystals, "item-draw", out var reward), Is.True, world.LastError);
             Assert.That(reward.ItemId, Is.EqualTo("growth-berry"));
             Assert.That(reward.ItemCount, Is.EqualTo(2));
+            Assert.That(reward, Is.EqualTo(quote.Odds[0].Preview), "Quoting cannot advance the paid sequence.");
             var reopened = Reopen();
             Assert.That(Draw(reopened, DrawMode.Item, DrawPayment.Crystals, "item-draw", out var retry), Is.True, reopened.LastError);
             Assert.That(retry, Is.EqualTo(reward));
@@ -113,27 +122,92 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.GetMonsterHp(early), Is.EqualTo(world.Progress.GetMonsterStats(early).MaxHp));
             Assert.That(world.Progress.HasSeenMonster(early.Id), Is.True);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
-            Assert.That(quote.Odds.Single(row => row.WeightPercent == 20).Label, Does.Contain("160 Coins"));
+            var exhausted = quote.Odds.Single(row => row.Kind == DrawRewardKind.Rare);
+            Assert.That(exhausted.Label, Does.Contain("160 Coins"));
+            Assert.That(exhausted.EligibleMonsters, Is.Empty);
+            Assert.That(exhausted.Preview.Coins, Is.EqualTo(160));
+            Assert.That(exhausted.WeightPercent, Is.EqualTo(20));
             Assert.That(world.TryDraw(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster, "monster-two", out var second),
                 Is.True, world.LastError);
             Assert.That(second.MonsterId, Is.Empty);
             Assert.That(second.Coins, Is.EqualTo(160));
+            Assert.That(second, Is.EqualTo(exhausted.Preview));
             Assert.That(world.Progress.CapturedMonsterIds, Is.EqualTo(new[] { early.Id }));
         }
 
         [Test]
-        public void ItemOverflowUsesTheCanonicalCoinValueAndReportsTheActualGrant()
+        public void MonsterQuoteListsEligibleCandidatesWithoutAwardingOrPromisingFallbackCoins()
+        {
+            var world = Session(49, crystals: 24);
+            var rareB = Monster("rare-b", MonsterType.Rare);
+            var rareA = Monster("rare-a", MonsterType.Rare);
+            var common = Monster("common", MonsterType.Common);
+            var secret = Monster("secret", MonsterType.Rare, MonsterAcquisitionMethods.SecretEncounter);
+            var locked = Monster("locked", MonsterType.Rare);
+            var maps = new[] { Map("open-world", rareB, rareA, common, secret), Map("locked-world", locked) };
+            maps[1].RequiredWorldId = maps[0].Id;
+            var roster = new[] { rareB, common, locked, secret, rareA };
+            string initial = File.ReadAllText(_path);
+            var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
+            var rare = quote.Odds.Single(row => row.Kind == DrawRewardKind.Rare);
+
+            Assert.That(rare.EligibleMonsters.Select(monster => monster.Id), Is.EqualTo(new[] { rareA.Id, rareB.Id }));
+            Assert.That(rare.WeightPercent / rare.EligibleMonsters.Count, Is.EqualTo(10));
+            Assert.That(rare.Label, Does.Contain("2 available").And.Not.Contain("Coins"));
+            Assert.That(rare.Preview.Coins, Is.Zero);
+            Assert.That(rare.Preview.MonsterId, Is.Empty, "A preview never chooses a monster in advance.");
+            Assert.That(quote.Odds.Single(row => row.Kind == DrawRewardKind.Common).EligibleMonsters,
+                Is.EqualTo(new[] { common }));
+            Assert.That(world.Progress.CapturedMonsterIds, Is.Empty);
+            Assert.That(world.Progress.Crystals, Is.EqualTo(24));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(initial));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void ItemOverflowUsesTheCanonicalCoinValueAndReportsTheActualGrant(int room)
         {
             var item = CommerceCatalog.Load().FindItem("growth-berry");
             Assert.That(item, Is.Not.Null, "Growth Berry is in the shipped item catalogue.");
-            var world = Session(PaidSeed(roll => roll < 50), crystals: 8, berries: GameBalance.Current.MaxItemStack - 1);
+            var world = Session(PaidSeed(roll => roll < 50), crystals: 8, berries: GameBalance.Current.MaxItemStack - room);
             var quote = Quote(world, DrawMode.Item, DrawPayment.Crystals);
-            Assert.That(quote.Odds[0].Label, Does.Contain(item.Price + " Coins"));
+            Assert.That(quote.Odds[0].Label, Does.Contain((2 - room) * item.Price + " Coins"));
+            Assert.That(quote.Odds[0].Kind, Is.EqualTo(DrawRewardKind.Item));
+            Assert.That(quote.Odds[0].EligibleMonsters, Is.Empty);
+            Assert.That(quote.Odds[0].Preview.ItemCount, Is.EqualTo(room));
             Assert.That(Draw(world, DrawMode.Item, DrawPayment.Crystals, "overflow", out var reward), Is.True, world.LastError);
-            Assert.That(reward.ItemId, Is.EqualTo(item.Id));
-            Assert.That(reward.ItemCount, Is.EqualTo(1));
-            Assert.That(reward.Coins, Is.EqualTo(item.Price));
+            Assert.That(reward.ItemId, Is.EqualTo(room > 0 ? item.Id : string.Empty));
+            Assert.That(reward.ItemCount, Is.EqualTo(room));
+            Assert.That(reward.Coins, Is.EqualTo((2 - room) * item.Price));
+            Assert.That(reward, Is.EqualTo(quote.Odds[0].Preview));
             Assert.That(Reopen().Progress.GetItemCount(item.Id), Is.EqualTo(GameBalance.Current.MaxItemStack));
+        }
+
+        [TestCase(DrawPayment.Ticket)]
+        [TestCase(DrawPayment.Crystals)]
+        public void TicketPreviewAccountsForTheSelectedPaymentBeforeBagOverflow(DrawPayment payment)
+        {
+            var world = Session(PaidSeed(roll => roll >= 75 && roll < 90), crystals: 8, tickets: GameBalance.Current.MaxItemStack);
+            var quote = Quote(world, DrawMode.Item, payment);
+            var preview = quote.Odds.Single(row => row.Kind == DrawRewardKind.Tickets).Preview;
+            int price = CommerceCatalog.Load().FindItem(WayfarerDrawCatalog.DrawTicketId).Price;
+            Assert.That(preview.Tickets, Is.EqualTo(payment == DrawPayment.Ticket ? 1 : 0));
+            Assert.That(preview.Coins, Is.EqualTo(payment == DrawPayment.Ticket ? 0 : price));
+            Assert.That(world.Progress.GetItemCount(WayfarerDrawCatalog.DrawTicketId), Is.EqualTo(GameBalance.Current.MaxItemStack));
+            Assert.That(Draw(world, DrawMode.Item, payment, "ticket-preview", out var reward), Is.True, world.LastError);
+            Assert.That(reward, Is.EqualTo(preview));
+        }
+
+        [Test]
+        public void CompensationPreviewReportsOnlyTheCoinsThatFit()
+        {
+            var world = Session(PaidSeed(roll => roll < 80), crystals: 12, coins: int.MaxValue - 2);
+            var quote = Quote(world, DrawMode.Monster, DrawPayment.Crystals);
+            var preview = quote.Odds.Single(row => row.Kind == DrawRewardKind.Common).Preview;
+            Assert.That(preview.Coins, Is.EqualTo(2));
+            Assert.That(Draw(world, DrawMode.Monster, DrawPayment.Crystals, "coin-cap-preview", out var reward), Is.True, world.LastError);
+            Assert.That(reward, Is.EqualTo(preview));
+            Assert.That(world.Progress.Coins, Is.EqualTo(int.MaxValue));
         }
 
         [Test]
@@ -166,9 +240,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Quote(Reopen(), DrawMode.DailySpin, DrawPayment.Free).Available, Is.True);
         }
 
-        private WorldSession Session(int seed, int crystals = 0, int tickets = 0, int berries = 0)
+        private WorldSession Session(int seed, int crystals = 0, int tickets = 0, int berries = 0, int coins = 0)
         {
-            File.WriteAllText(_path, "{\"version\":15,\"skillSeed\":" + seed + ",\"crystals\":" + crystals +
+            File.WriteAllText(_path, "{\"version\":15,\"skillSeed\":" + seed + ",\"crystals\":" + crystals + ",\"coins\":" + coins +
                 ",\"inventory\":[{\"itemId\":\"draw-ticket\",\"count\":" + tickets + "},{\"itemId\":\"growth-berry\",\"count\":" + berries + "}]}");
             return Reopen();
         }
