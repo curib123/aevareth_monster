@@ -16,7 +16,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         // Pointer input uses window coordinates, so the preview target is attached only while rendering.
-        private static IEnumerator CaptureCamera(Camera camera, Vector2Int size, string directory, string name)
+        internal static IEnumerator CaptureCamera(Camera camera, Vector2Int size, string directory, string name)
         {
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
             var target = new RenderTexture(size.x, size.y, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
