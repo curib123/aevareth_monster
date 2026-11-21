@@ -8,6 +8,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -56,6 +57,16 @@ namespace Aevareth.UI
         [SerializeField] private Text[] _skillNames = Array.Empty<Text>();
         [SerializeField] private Text[] _skillLevels = Array.Empty<Text>();
         [SerializeField] private Text _elementSkill;
+        [Header("Starter details")]
+        [SerializeField] private GameObject _starterDetailsPanel;
+        [SerializeField] private Button _starterDetailsButton, _starterDetailsCloseButton;
+        [SerializeField] private Text _starterDetailsTitle, _starterDetailsLevel;
+        [SerializeField] private Image _starterDetailsPortrait;
+        [SerializeField] private GameObject[] _starterBrowseOnly = Array.Empty<GameObject>();
+        private Button _listeningStarterDetailsButton, _listeningStarterDetailsCloseButton;
+        private GameObject[] _starterBrowseObjects = Array.Empty<GameObject>();
+        private bool[] _starterBrowseActive = Array.Empty<bool>();
+        private bool _starterDetailsOpen;
         private SkillRuneLibrary _runes;
 
         private Button[] _listeningChoiceButtons = Array.Empty<Button>();
@@ -80,6 +91,7 @@ namespace Aevareth.UI
         public static int StartingLevel => GameBalance.Current != null ? GameBalance.Current.StarterLevel : 1;
         public int SelectedIndex => Array.IndexOf(_choiceIds, _selectedId);
         public bool IsLoading => _isLoading;
+        public bool StarterDetailsOpen => _starterDetailsOpen;
 
         /// <summary>Read-only scene preview; never creates a profile or changes a saved choice.</summary>
         public void PreviewChoice(int index)
@@ -90,11 +102,70 @@ namespace Aevareth.UI
             RefreshPresentation(true);
         }
 
+        /// <summary>Read-only authored details preview; never creates or saves a player profile.</summary>
+        public void PreviewStarterDetails(bool open)
+        {
+            if (Application.isPlaying) throw new InvalidOperationException("Use the native details action in Play Mode.");
+            SetStarterDetails(open, false);
+        }
+
+        public void OpenStarterDetails()
+        {
+            if (!isActiveAndEnabled || _starterDetailsButton == null || !_starterDetailsButton.IsInteractable()) return;
+            SetStarterDetails(true, true);
+        }
+
+        public void CloseStarterDetails() => SetStarterDetails(false, true);
+
+        private void SetStarterDetails(bool open, bool focus)
+        {
+            if (_isCharacterSelection) return;
+            if (open)
+            {
+                int index = SelectedIndex;
+                if (_isLoading || _starterDetailsOpen || _starterDetailsPanel == null || _starterDetailsButton == null ||
+                    _starterDetailsCloseButton == null || _starterBrowseOnly == null || _starterBrowseOnly.Length == 0 ||
+                    index < 0 || index >= _choiceMonsters.Length || _choiceMonsters[index] == null) return;
+                RefreshInsight(index);
+                _starterBrowseObjects = (GameObject[])_starterBrowseOnly.Clone();
+                _starterBrowseActive = new bool[_starterBrowseObjects.Length];
+                for (int i = 0; i < _starterBrowseObjects.Length; i++)
+                    _starterBrowseActive[i] = _starterBrowseObjects[i] != null && _starterBrowseObjects[i].activeSelf;
+                _starterDetailsOpen = true;
+                foreach (var item in _starterBrowseObjects) if (item != null) item.SetActive(false);
+                if (_confirmButton != null) _confirmButton.interactable = false;
+                _starterDetailsPanel.SetActive(true);
+                if (focus && EventSystem.current != null) _starterDetailsCloseButton.Select();
+                return;
+            }
+
+            bool wasOpen = _starterDetailsOpen;
+            _starterDetailsOpen = false;
+            var events = EventSystem.current;
+            if (_starterDetailsPanel != null)
+            {
+                var selected = events != null ? events.currentSelectedGameObject : null;
+                if (selected != null && selected.transform.IsChildOf(_starterDetailsPanel.transform)) events.SetSelectedGameObject(null);
+                _starterDetailsPanel.SetActive(false);
+            }
+            for (int i = 0; i < _starterBrowseObjects.Length; i++)
+                if (_starterBrowseObjects[i] != null) _starterBrowseObjects[i].SetActive(_starterBrowseActive[i]);
+            _starterBrowseObjects = Array.Empty<GameObject>();
+            _starterBrowseActive = Array.Empty<bool>();
+            if (!wasOpen) return;
+            if (_confirmButton != null) _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
+            if (_companionCarousel != null) _companionCarousel.FocusChoice(SelectedIndex, true);
+            if (focus && isActiveAndEnabled && !_isLoading && events != null && _starterDetailsButton != null &&
+                _starterDetailsButton.IsActive() && _starterDetailsButton.IsInteractable()) _starterDetailsButton.Select();
+        }
+
         private void OnEnable()
         {
+            SetStarterDetails(false, false);
             BindButtons();
             RestoreSelection();
             BindIdentityKeyboard();
+            if (!_isCharacterSelection && _starterDetailsPanel != null) FocusSelectedChoice();
         }
 
         private void Start()
@@ -115,6 +186,7 @@ namespace Aevareth.UI
 
         private void OnDisable()
         {
+            SetStarterDetails(false, false);
             if (_portraitAnimation != null) StopCoroutine(_portraitAnimation);
             _portraitAnimation = null;
             UnbindButtons();
@@ -124,6 +196,12 @@ namespace Aevareth.UI
 
         private void Update()
         {
+            if (!_isCharacterSelection && _starterDetailsOpen && !_isLoading)
+            {
+                var input = EventSystem.current != null ? EventSystem.current.currentInputModule as InputSystemUIInputModule : null;
+                if ((Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
+                    (input?.cancel?.action != null && input.cancel.action.WasPerformedThisFrame())) CloseStarterDetails();
+            }
             if (!_isCharacterSelection || _isLoading) return;
             BindIdentityKeyboard();
             var events = EventSystem.current;
@@ -262,7 +340,7 @@ namespace Aevareth.UI
 
         public void SelectChoice(int index)
         {
-            if (_isLoading || _choiceIds == null || index < 0 || index >= _choiceIds.Length)
+            if (_isLoading || _starterDetailsOpen || _choiceIds == null || index < 0 || index >= _choiceIds.Length)
                 return;
             if (!IsKnownChoice(_choiceIds[index]))
             {
@@ -289,7 +367,7 @@ namespace Aevareth.UI
 
         public void ConfirmSelection()
         {
-            if (_isLoading)
+            if (_isLoading || _starterDetailsOpen)
                 return;
             if(RedirectCompletedStage())return;
             if (!ValidateChoices() || !IsKnownChoice(_selectedId))
@@ -463,12 +541,35 @@ namespace Aevareth.UI
             if (_confirmLabel != null)
                 _confirmLabel.text = _gilded ? (_isCharacterSelection ? "Save & continue" : "Begin together") : _isCharacterSelection ? "SAVE & CONTINUE" : "BEGIN TOGETHER";
             if (_confirmButton != null)
-                _confirmButton.interactable = !_isLoading && IsKnownChoice(_selectedId);
+                _confirmButton.interactable = !_isLoading && !_starterDetailsOpen && IsKnownChoice(_selectedId);
             int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
             if (_companionCarousel != null) _companionCarousel.FocusChoice(selectedIndex, immediate);
             if (_companionCarousel != null) _companionCarousel.ApplyNavigationHints();
-            if(_carouselHint!=null)_carouselHint.text="Swipe or use ← → to choose · "+(selectedIndex+1)+" / "+_choiceIds.Length+"\n"+title+" selected";
-            if(!_isCharacterSelection&&_confirmButton!=null&&selectedIndex>=0){var n=_confirmButton.navigation;n.selectOnUp=_choiceButtons[selectedIndex];_confirmButton.navigation=n;}
+            if(_carouselHint!=null)_carouselHint.text=(selectedIndex+1)+" / "+_choiceIds.Length;
+            if (!_isCharacterSelection && selectedIndex >= 0)
+            {
+                var choice = _choiceButtons[selectedIndex];
+                if (_confirmButton != null)
+                {
+                    var navigation = _confirmButton.navigation;
+                    navigation.selectOnUp = choice;
+                    if (_starterDetailsButton != null) navigation.selectOnLeft = navigation.selectOnRight = _starterDetailsButton;
+                    _confirmButton.navigation = navigation;
+                }
+                if (_starterDetailsButton != null)
+                {
+                    var navigation = _starterDetailsButton.navigation;
+                    navigation.selectOnUp = choice;
+                    navigation.selectOnDown = _confirmButton;
+                    _starterDetailsButton.navigation = navigation;
+                    if (choice != null)
+                    {
+                        navigation = choice.navigation;
+                        navigation.selectOnUp = _starterDetailsButton;
+                        choice.navigation = navigation;
+                    }
+                }
+            }
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
         }
 
@@ -481,6 +582,14 @@ namespace Aevareth.UI
             if (monster == null) return;
             // The first bond begins at GameBalance.StarterLevel (WorldSession.EnsureStarterLevel), so show those stats.
             int level = StartingLevel;
+            if (_starterDetailsTitle != null) _starterDetailsTitle.text = monster.DisplayName + " · " + Elements.DisplayName(monster.Element);
+            if (_starterDetailsLevel != null) _starterDetailsLevel.text = "Lv " + level;
+            if (_starterDetailsPortrait != null)
+            {
+                var portrait = index < _choiceCards.Length && _choiceCards[index] != null ? _choiceCards[index].Portrait : null;
+                _starterDetailsPortrait.sprite = portrait != null && portrait.sprite != null ? portrait.sprite : monster.GetFrontForLevel(level);
+                _starterDetailsPortrait.enabled = _starterDetailsPortrait.sprite != null;
+            }
             MonsterStats stats = MonsterStats.For(monster, level);
             string[] values = { stats.MaxHp.ToString(CultureInfo.InvariantCulture), stats.Offence.ToString(CultureInfo.InvariantCulture),
                 stats.Defence.ToString(CultureInfo.InvariantCulture), (stats.CriticalChance * 100f).ToString("0.#", CultureInfo.InvariantCulture) + "%" };
@@ -505,8 +614,9 @@ namespace Aevareth.UI
             {
                 BattleSkill own = null;
                 foreach (BattleSkill skill in moves) if (skill.Element == monster.Element) { own = skill; break; }
-                _elementSkill.text = "Starts at Lv " + level + " · " + (own != null ? "First " + Elements.DisplayName(monster.Element) + " skill: " +
-                    own.DisplayName + " at Lv " + SkillLearning.UnlockLevel(monster, own) : "No " + Elements.DisplayName(monster.Element) + " skill yet");
+                string summary = own != null ? "First " + Elements.DisplayName(monster.Element) + " skill · " +
+                    own.DisplayName + " · Lv " + SkillLearning.UnlockLevel(monster, own) : "No " + Elements.DisplayName(monster.Element) + " skill yet";
+                _elementSkill.text = _starterDetailsLevel != null ? summary : "Starts at Lv " + level + " · " + summary;
             }
             if (_insightAdvice != null)
             {
@@ -519,7 +629,7 @@ namespace Aevareth.UI
                         : taken < 100 ? "Resists " + world + "'s " + native + " creatures."
                         : "Takes normal damage from " + world + "'s " + native + " creatures.";
                 }
-                _insightAdvice.text = (_choiceIds[index] == _recommendedId ? "★ Recommended · " : string.Empty) + advice;
+                _insightAdvice.text = advice;
             }
         }
 
@@ -695,7 +805,9 @@ namespace Aevareth.UI
                     if (_choiceButtons[i] != null)
                         _choiceButtons[i].interactable = interactable&&(!_isCharacterSelection||AppRoot.Instance==null||!AppRoot.Instance.SavedProfile.HasCharacter||_choiceIds[i]==AppRoot.Instance.SavedProfile.CharacterId);
             if (_confirmButton != null)
-                _confirmButton.interactable = interactable && IsKnownChoice(_selectedId);
+                _confirmButton.interactable = interactable && !_starterDetailsOpen && IsKnownChoice(_selectedId);
+            if (_starterDetailsButton != null) _starterDetailsButton.interactable = interactable && IsKnownChoice(_selectedId);
+            if (_starterDetailsCloseButton != null) _starterDetailsCloseButton.interactable = interactable;
             if (_backButton != null)
                 _backButton.interactable = interactable;
             if (_nameInput != null) _nameInput.interactable = interactable;
@@ -724,6 +836,13 @@ namespace Aevareth.UI
             _listeningBackButton = _backButton;
             if (_listeningBackButton != null)
                 _listeningBackButton.onClick.AddListener(GoBack);
+            if (!_isCharacterSelection)
+            {
+                _listeningStarterDetailsButton = _starterDetailsButton;
+                _listeningStarterDetailsCloseButton = _starterDetailsCloseButton;
+                if (_listeningStarterDetailsButton != null) _listeningStarterDetailsButton.onClick.AddListener(OpenStarterDetails);
+                if (_listeningStarterDetailsCloseButton != null) _listeningStarterDetailsCloseButton.onClick.AddListener(CloseStarterDetails);
+            }
             if (!_isCharacterSelection) return;
             _listeningNameInput = _nameInput;
             _listeningAgeInput = _ageInput;
@@ -754,6 +873,9 @@ namespace Aevareth.UI
                 _listeningBackButton.onClick.RemoveListener(GoBack);
             _listeningConfirmButton = null;
             _listeningBackButton = null;
+            if (_listeningStarterDetailsButton != null) _listeningStarterDetailsButton.onClick.RemoveListener(OpenStarterDetails);
+            if (_listeningStarterDetailsCloseButton != null) _listeningStarterDetailsCloseButton.onClick.RemoveListener(CloseStarterDetails);
+            _listeningStarterDetailsButton = _listeningStarterDetailsCloseButton = null;
             if (_listeningNameInput != null)
             {
                 _listeningNameInput.onSubmit.RemoveListener(SubmitName);

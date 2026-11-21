@@ -142,18 +142,32 @@ This is the element chart's intended Land advantage. The run is a solo
 domain simulation: real players also capture Grass companions, and the run
 is not a human or device playtest.
 
-## Starter selection: stats, opening moves and recommendation (2026-11-14)
+## Starter selection: optional details and recommendation (2026-11-21)
 
-The starter selection screen now shows, for the focused companion, its stats at the starting level (`GameBalance.StarterLevel`, currently 3: HP, offence, defence, critical), its
-four opening moves with their runes and learn levels, its first own-element skill, and how Verdant Reach's creatures match
-up against it. All values come from the live game data (`MonsterStats.For`, `SkillLearning`, the element effectiveness
-table), so they stay correct when monsters, skills or learnsets change.
+The compact selection presentation gives the existing monster artwork, name and element most of the screen.
+A small position counter and **Details** control replace the repeated selected-name and swipe instructions.
+**Begin together** remains the manual commitment, with a short notice that the first companion is permanent.
+
+**Details** opens a separate inspection state within the same screen. It shows the focused companion's current
+portrait, actual starting level (`GameBalance.StarterLevel`, currently 3), starting HP, offence, defence and critical
+chance, four skill runes/names/unlock levels, the first own-element skill, and the incoming first-world matchup.
+The skills heading identifies the numbers as unlock levels; listing a future skill does not equip it or mark it learned.
+All values still come from `MonsterStats.For`, `SkillLearning` and the element effectiveness table.
+
+The full carousel and commitment controls are unavailable while inspecting details. **Close details**, Escape or
+controller Cancel returns to the same choice and focuses Details. Inspecting does not write the save or change the
+draft. There is no extra modal stack or automatic dismissal.
 
 **Leafkit is recommended.** The three starters share the same stats, and Verdant Reach's native creatures are Land:
 Land attacks deal extra damage to Water and Fire but normal damage to Land, and Leafkit also learns five Land skills first.
 Leafkit is the first card, carries a "Recommended" tab, and is the default choice for a new journey; a saved or drafted
 choice still wins. `ChoiceSelectionScreen._recommendedId` holds the choice in the Inspector.
 
-The panel, ribbons and layout are authored by `Tools/Aevareth/Onboarding/Author Starter Stats, Skills and Recommendation`
-(`StarterInsightAuthoring`, additive and idempotent), previews by `Render Starter Selection Previews`, and checked by
-`StarterInsightTests`. The carousel area is 600 reference units tall (was 820) to make room for the panel.
+The existing `StarterInsightAuthoring` owns the explicit presentation migration and its data bindings. It reuses the
+Victory paper, typography, rules and existing starter artwork. A rerun validates the authored contract and preserves
+Inspector tuning instead of restoring the retired dense layout. The larger carousel replaces the always-visible
+298-unit information panel; the same panel is reused as the optional readable details view.
+
+Source changes alone do not migrate the saved scene. See [Starter selection UI](starter-selection-ui.md) for the
+audit, activation command, focused test gates and preview workflow. No game balance, skills, starter IDs,
+recommendation rules or save transactions change with this presentation work.
