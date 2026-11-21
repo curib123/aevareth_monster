@@ -198,7 +198,7 @@ namespace Aevareth.Tests.EditMode
             var atmosphere = course.GetComponent<PlatformerAdventureView>().CourseCamera.transform.Find("Elemental Atmosphere");
             Assert.That(atmosphere, Is.Not.Null);
             var particles = atmosphere.GetComponentsInChildren<ParticleSystem>(true);Assert.That(particles.Length, Is.EqualTo(3));
-            Assert.That(particles.Sum(system => system.main.maxParticles), Is.LessThanOrEqualTo(36));
+            Assert.That(particles.Sum(system => system.main.maxParticles), Is.LessThanOrEqualTo(108));
             foreach (var system in particles)
             {
                 Assert.That(system.main.simulationSpace, Is.EqualTo(ParticleSystemSimulationSpace.Local));

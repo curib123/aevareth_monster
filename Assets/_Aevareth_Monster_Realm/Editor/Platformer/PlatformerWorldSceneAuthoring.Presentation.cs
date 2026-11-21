@@ -508,13 +508,11 @@ namespace Aevareth.Editor
             {
                 var go = new GameObject(ExplorationMotifs[index] + " Atmosphere " + (i + 1));go.transform.SetParent(root, false);
                 var particles = go.AddComponent<ParticleSystem>();particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                var main = particles.main;main.loop = true;main.playOnAwake = true;main.maxParticles = 12;
+                var main = particles.main;main.loop = true;main.playOnAwake = true;
                 main.simulationSpace = ParticleSystemSimulationSpace.Local;main.scalingMode = ParticleSystemScalingMode.Hierarchy;
                 main.startLifetime = new ParticleSystem.MinMaxCurve(3f + i, 5f + i);main.startSpeed = 0f;
-                main.startSize = new ParticleSystem.MinMaxCurve(.045f + i * .035f, .10f + i * .06f);
-                main.startColor = new Color(map.Accent.r, map.Accent.g, map.Accent.b, .35f - i * .06f);
                 main.cullingMode = ParticleSystemCullingMode.Pause;
-                var emission = particles.emission;emission.rateOverTime = 2f;
+                ApplyAtmosphereLook(particles, map.Accent, i);
                 var shape = particles.shape;shape.shapeType = ParticleSystemShapeType.Box;shape.scale = new Vector3(7f, 12f, 0f);
                 var velocity = particles.velocityOverLifetime;velocity.enabled = true;velocity.space = ParticleSystemSimulationSpace.Local;
                 float fall = map.Element == MapElement.Water || map.Element == MapElement.Ice ? -.35f - i * .1f : .12f + i * .08f;
@@ -523,11 +521,22 @@ namespace Aevareth.Editor
                 sheet.animation = ParticleSystemAnimationType.SingleRow;sheet.rowIndex = (index + i) % 4;sheet.frameOverTime = 0f;
                 var fade = particles.colorOverLifetime;fade.enabled = true;
                 var gradient = new Gradient();gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                    new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(.7f, .25f), new GradientAlphaKey(0f, 1f) });fade.color = gradient;
+                    new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, .25f), new GradientAlphaKey(0f, 1f) });fade.color = gradient;
                 var renderer = go.GetComponent<ParticleSystemRenderer>();renderer.sharedMaterial = material;renderer.sortingOrder = 3;
                 renderer.shadowCastingMode = ShadowCastingMode.Off;renderer.receiveShadows = false;
                 renderer.lightProbeUsage = LightProbeUsage.Off;renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             }
+        }
+
+        // Size, count and opacity of the background motes: large and bright enough to read on a portrait phone screen.
+        internal static void ApplyAtmosphereLook(ParticleSystem particles, Color accent, int layer)
+        {
+            var main = particles.main;
+            main.maxParticles = 36;
+            main.startSize = new ParticleSystem.MinMaxCurve(.12f + layer * .06f, .24f + layer * .1f);
+            main.startColor = new Color(accent.r, accent.g, accent.b, .85f - layer * .1f);
+            var emission = particles.emission;
+            emission.rateOverTime = 5f;
         }
 
         private static void VerifyElementalPresentation(GameObject course, MapDefinition map)

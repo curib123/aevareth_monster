@@ -224,6 +224,34 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Aevareth/Project/Brighten Campaign Atmosphere")]
+        public static void BrightenCampaignAtmosphere()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string id in CampaignWorlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
+                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var atmosphere = course.GetComponent<PlatformerAdventureView>().CourseCamera.transform.Find("Elemental Atmosphere");
+                    var systems = atmosphere != null ? atmosphere.GetComponentsInChildren<ParticleSystem>(true) : null;
+                    if (systems == null || systems.Length != 3) throw new InvalidOperationException("Expected three atmosphere systems: " + id);
+                    for (int i = 0; i < 3; i++) ApplyAtmosphereLook(systems[i], map.Accent, i);
+                    var gradient = new Gradient();
+                    gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                        new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, .25f), new GradientAlphaKey(0f, 1f) });
+                    foreach (var system in systems) { var fade = system.colorOverLifetime; fade.color = gradient; }
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save the atmosphere: " + id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("Tools/Aevareth/Project/Polish Campaign Labels")]
         public static void PolishCampaignLabels()
         {

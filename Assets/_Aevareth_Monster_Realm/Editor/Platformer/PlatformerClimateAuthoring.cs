@@ -33,9 +33,9 @@ namespace Aevareth.Editor
             public float Grow = 1f, Spin, Sway, Stretch; public bool Pulse;
             // Large soft layers (clouds, haze, flashes, rays) stay translucent; small particles get more presence.
             public bool Broad => Size.y >= .45f;
-            public float Count => Rate * (Broad ? 1.4f : 1.6f);
-            public float SizeScale => Broad ? 1f : 1.7f;
-            public float AlphaScale => Broad ? 2.2f : 1.5f;
+            public float Count => Rate * (Broad ? 1.8f : 2.4f);
+            public float SizeScale => Broad ? 1.2f : 2.6f;
+            public float AlphaScale => Broad ? 3.6f : 2.4f;
             public int MaxParticles => Mathf.CeilToInt(Count * Life.y * 1.15f) + 1;
         }
 
@@ -147,7 +147,7 @@ namespace Aevareth.Editor
             },
         };
 
-        private static Color Lift(Color color, float scale) { color.a = Mathf.Min(.9f, color.a * scale); return color; }
+        private static Color Lift(Color color, float scale) { color.a = Mathf.Min(.95f, color.a * scale); return color; }
         private static Variant V(string name, float weight, params Layer[] layers) => new Variant { Name = name, Weight = weight, Layers = layers };
         private static Color C(int rgb, float alpha) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, alpha);
 

@@ -280,6 +280,70 @@ namespace Aevareth.Editor
             return fields.ApplyModifiedPropertiesWithoutUndo() || changed;
         }
 
+        // Flyers read clearly on a portrait screen: a swallow or gull is about 1.5 units wide, a smaller flyer about .8, and each world
+        // always has an unlocked third flyer, so something crosses the sky every few seconds before the story restores the rest.
+        [MenuItem("Tools/Aevareth/Platformer/Brighten Ambient Flights")]
+        public static void BrightenAmbientFlights()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Run in a closed clean batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (var world in FallingStarStory.Worlds)
+            {
+                string path = CampaignRoot + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[world.Index];
+                Scene scene = default;
+                GameObject course = null;
+                try
+                {
+                    if (world.Index == 0)
+                    {
+                        scene = EditorSceneManager.OpenScene(VerdantScene, OpenSceneMode.Additive);
+                        course = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single().gameObject;
+                    }
+                    else course = PrefabUtility.LoadPrefabContents(path);
+                    BrightenFlights(course);
+                    SaveExplorationCourse(course, path, scene, world.Index);
+                }
+                finally
+                {
+                    if (scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
+                    else if (course != null) PrefabUtility.UnloadPrefabContents(course);
+                }
+            }
+        }
+
+        private static void BrightenFlights(GameObject course)
+        {
+            var flights = course.GetComponentInChildren<PlatformerAmbientFlights>(true);
+            if (flights == null) throw new InvalidOperationException("The course has no ambient flights.");
+            var fields = new SerializedObject(flights);
+            var slots = fields.FindProperty("_flights");
+            if (slots.arraySize == 2)
+            {
+                var source = (SpriteRenderer)slots.GetArrayElementAtIndex(1).FindPropertyRelative("Body").objectReferenceValue;
+                var copy = UnityEngine.Object.Instantiate(source.gameObject, flights.transform);
+                copy.name = source.name.Substring(0, source.name.LastIndexOf(' ')) + " 3";
+                copy.GetComponent<SpriteRenderer>().enabled = false;
+                slots.arraySize = 3;
+                var added = slots.GetArrayElementAtIndex(2);
+                added.FindPropertyRelative("Body").objectReferenceValue = copy.GetComponent<SpriteRenderer>();
+                added.FindPropertyRelative("Height").floatValue = .3f;
+                added.FindPropertyRelative("Depth").floatValue = .6f;
+                added.FindPropertyRelative("Seconds").floatValue = 6.5f;
+                added.FindPropertyRelative("BeginsAfterStep").stringValue = "";
+            }
+            for (int i = 0; i < slots.arraySize; i++)
+            {
+                var slot = slots.GetArrayElementAtIndex(i);
+                var body = (SpriteRenderer)slot.FindPropertyRelative("Body").objectReferenceValue;
+                var first = (Sprite)slot.FindPropertyRelative("Frames").GetArrayElementAtIndex(0).objectReferenceValue;
+                bool large = first.name.StartsWith("Swallow", StringComparison.Ordinal) || first.name.StartsWith("Gull", StringComparison.Ordinal);
+                body.transform.localScale = Vector3.one * ((large ? 1.5f : .8f) / first.bounds.size.x);
+                slot.FindPropertyRelative("Interval").floatValue = 3.5f + i * 1.2f;
+            }
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static Color LoadElementalFlightColors(int index)
         {
             var colors = new[] { Color.white, Color.white, new Color(1,.58f,.36f), new Color(.76f,1,.84f), new Color(.8f,.82f,1),

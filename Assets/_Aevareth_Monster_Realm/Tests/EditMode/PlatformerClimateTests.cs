@@ -81,7 +81,7 @@ namespace Aevareth.Tests.EditMode
                     var renderer = system.GetComponent<ParticleSystemRenderer>();
                     Assert.That(system.main.playOnAwake, Is.False, system.name);
                     Assert.That(system.main.simulationSpace, Is.EqualTo(ParticleSystemSimulationSpace.Local), system.name);
-                    Assert.That(system.main.maxParticles, Is.LessThanOrEqualTo(48), system.name);
+                    Assert.That(system.main.maxParticles, Is.LessThanOrEqualTo(80), system.name);
                     Assert.That(system.lights.enabled, Is.False, system.name);
                     Assert.That(system.trails.enabled, Is.False, system.name);
                     Assert.That(system.collision.enabled, Is.False, system.name);

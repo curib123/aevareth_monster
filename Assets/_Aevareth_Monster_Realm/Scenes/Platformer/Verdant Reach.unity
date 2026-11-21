@@ -4178,7 +4178,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.25559103, y: 0.25559103, z: 0.25559103}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1212629426}
@@ -6120,7 +6120,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.30351436, y: 0.30351436, z: 0.30351436}
+  m_LocalScale: {x: 0.4792332, y: 0.4792332, z: 0.4792332}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1212629426}
@@ -7656,7 +7656,7 @@ MonoBehaviour:
     Height: 0.58
     Depth: 0.75
     Seconds: 5
-    Interval: 6
+    Interval: 3.5
     WingBeat: 5
     BeginsAfterStep: verdant-reach-star-6
     Motion: 0
@@ -7671,7 +7671,7 @@ MonoBehaviour:
     Height: -0.12
     Depth: 0.38
     Seconds: 6.6
-    Interval: 8.2
+    Interval: 4.7
     WingBeat: 10
     BeginsAfterStep: verdant-reach-star-2
     Motion: 0
@@ -7686,7 +7686,7 @@ MonoBehaviour:
     Height: -0.36
     Depth: 0.38
     Seconds: 8.2
-    Interval: 10.4
+    Interval: 5.9
     WingBeat: 10
     BeginsAfterStep: 
     Motion: 0
@@ -9223,7 +9223,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1341853, y: 0.1341853, z: 0.1341853}
+  m_LocalScale: {x: 0.25559103, y: 0.25559103, z: 0.25559103}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1212629426}
