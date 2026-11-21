@@ -41,6 +41,12 @@ Lira's four tutorial pages no longer play. The Home tutorial still runs.
 
 Because every world is open, systems that read `IsWorldUnlocked` (shop stock and Wayfarer draw pools) now see all ten worlds.
 
+## Visible boundaries
+
+The narrow boundary authoring described in [platformer-boundaries.md](platformer-boundaries.md) adds start-edge scenery and
+aligns each ending stop with its existing forward passage. It retains this cleared environment and all entry/landing points;
+it does not restore any of the removed story or encounter content.
+
 ## Building new content
 
 Use the configuration and existing presentation bindings documented in `docs/scenario-architecture.md`. New scenario content has
