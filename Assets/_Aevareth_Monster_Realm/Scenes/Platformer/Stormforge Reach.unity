@@ -213,21 +213,25 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 453869431075505842, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 211.26532
+      objectReference: {fileID: 0}
     - target: {fileID: 514135355860059260, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _passage
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 514135355860059260, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _tapArtwork
-      value:
+      value: 
       objectReference: {fileID: 1664418075}
     - target: {fileID: 514135355860059260, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _passageLabel
-      value:
+      value: 
       objectReference: {fileID: 1664418074}
     - target: {fileID: 514135355860059260, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _passageLabelShadow
-      value:
+      value: 
       objectReference: {fileID: 1664418073}
     - target: {fileID: 1163131762007075640, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalScale.x
@@ -307,15 +311,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2575423449015600540, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _tapArtwork
-      value:
+      value: 
       objectReference: {fileID: 1664418071}
     - target: {fileID: 2575423449015600540, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _passageLabel
-      value:
+      value: 
       objectReference: {fileID: 1664418070}
     - target: {fileID: 2575423449015600540, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: _passageLabelShadow
-      value:
+      value: 
       objectReference: {fileID: 1664418069}
     - target: {fileID: 2740680447579642317, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalScale.x
@@ -359,7 +363,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3869817885178889841, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_Sprite
-      value:
+      value: 
       objectReference: {fileID: -2690792559708188323, guid: c6e6f9e2492743c48881532917fff118, type: 3}
     - target: {fileID: 4435204961606518557, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalPosition.y
@@ -435,11 +439,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5970005450608265763, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: '_tapTargets.Array.data[6]'
-      value:
+      value: 
       objectReference: {fileID: 1664418068}
     - target: {fileID: 5970005450608265763, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: '_tapTargets.Array.data[7]'
-      value:
+      value: 
       objectReference: {fileID: 1664418072}
     - target: {fileID: 6047478505280973282, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalScale.x
@@ -468,6 +472,10 @@ PrefabInstance:
     - target: {fileID: 6395754311483334630, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.64825678
+      objectReference: {fileID: 0}
+    - target: {fileID: 6949434821770431708, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
+      propertyPath: _bounds.width
+      value: 634.7257
       objectReference: {fileID: 0}
     - target: {fileID: 6956083547653200266, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalScale.x
@@ -599,7 +607,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!102 &1664418069 stripped
 TextMesh:
@@ -625,7 +633,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!102 &1664418073 stripped
 TextMesh:

@@ -158,7 +158,12 @@ namespace Aevareth.Tests.EditMode
         {
             for (int i = 0; i < items.Length; i++)
                 for (int j = i + 1; j < items.Length; j++)
-                    Assert.That(Bounds(_safe, items[i]).Overlaps(Bounds(_safe, items[j])), Is.False, items[i].name + " overlaps " + items[j].name);
+                {
+                    // Abutting cells (the four stat values) share an edge; ignore float rounding at that edge.
+                    Rect a = Bounds(_safe, items[i]), b = Bounds(_safe, items[j]);
+                    float width = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin), height = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
+                    Assert.That(width > .5f && height > .5f, Is.False, $"{items[i].name} overlaps {items[j].name} by {width} x {height}");
+                }
         }
 
         private static T Read<T>(Object owner, string name) where T : Object =>

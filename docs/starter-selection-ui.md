@@ -70,7 +70,7 @@ Its batch/test-session guard also applies to menu invocation. The narrow batch e
 From the project root in the native Unity environment:
 
 ```powershell
-$aevarethEditor = 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1\Editor\Unity.exe'
+$aevarethEditor = 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1-x86_64\Editor\Unity.exe'
 $aevarethProject = (Get-Location).Path
 New-Item -ItemType Directory -Force Logs/StarterUi | Out-Null
 $env:AEVARETH_TEST_SESSION = 'starter-author-' + [guid]::NewGuid().ToString('N')

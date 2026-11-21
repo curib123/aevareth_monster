@@ -233,11 +233,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3027356221836161557, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: '_tapTargets.Array.data[6]'
-      value:
+      value: 
       objectReference: {fileID: 272788074}
     - target: {fileID: 3027356221836161557, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: '_tapTargets.Array.data[7]'
-      value:
+      value: 
       objectReference: {fileID: 272788078}
     - target: {fileID: 3783762874497125762, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalScale.x
@@ -269,15 +269,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4095116706397392535, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _tapArtwork
-      value:
+      value: 
       objectReference: {fileID: 272788077}
     - target: {fileID: 4095116706397392535, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _passageLabel
-      value:
+      value: 
       objectReference: {fileID: 272788076}
     - target: {fileID: 4095116706397392535, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _passageLabelShadow
-      value:
+      value: 
       objectReference: {fileID: 272788075}
     - target: {fileID: 4642405508880316550, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalScale.x
@@ -397,15 +397,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7108743868019750469, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _tapArtwork
-      value:
+      value: 
       objectReference: {fileID: 272788081}
     - target: {fileID: 7108743868019750469, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _passageLabel
-      value:
+      value: 
       objectReference: {fileID: 272788080}
     - target: {fileID: 7108743868019750469, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: _passageLabelShadow
-      value:
+      value: 
       objectReference: {fileID: 272788079}
     - target: {fileID: 7189351468912830187, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalScale.x
@@ -433,7 +433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7254525370751920271, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_Sprite
-      value:
+      value: 
       objectReference: {fileID: -143640507430623617, guid: 0dd7d251ac46bcd48a6e5a0d52600b5d, type: 3}
     - target: {fileID: 7758550182558982741, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalScale.x
@@ -458,6 +458,14 @@ PrefabInstance:
     - target: {fileID: 7758550182558982741, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8354109895546604186, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 195.25809
+      objectReference: {fileID: 0}
+    - target: {fileID: 8909911694306059698, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
+      propertyPath: _bounds.width
+      value: 565.4416
       objectReference: {fileID: 0}
     - target: {fileID: 8957035673173398324, guid: dfc285be8c973ea44b7ae08f92fad154, type: 3}
       propertyPath: m_LocalPosition.x
@@ -521,7 +529,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!102 &272788075 stripped
 TextMesh:
@@ -547,7 +555,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!102 &272788079 stripped
 TextMesh:
