@@ -1,6 +1,6 @@
 # Wayfarer economy
 
-The shared Shop includes the Wayfarer Draw Hub and the Inventory can use companion growth and training items. The prices, item effects, draw pools and future rewards are stored in the existing catalogs and world assets. Saves keep the existing currency, item, companion and quest IDs.
+The Wayfarer Draw Hub has a dedicated Home modal, activated through the explicit [Home Draw authoring migration](home-draw-ui.md); existing saved layouts retain their Shop entry until that migration runs. The Shop continues selling Draw Tickets, and the Inventory can use companion growth and training items. The prices, item effects, draw pools and future rewards are stored in the existing catalogs and world assets. Saves keep the existing currency, item, companion and quest IDs.
 
 ## Shop and companion items
 
@@ -30,7 +30,7 @@ One Ticket can pay for each regular draw. The Crystal prices are 8 for Item, 12 
 | Daily Spin | 55% twelve Coins, 30% Berry, 12% Fruit, 3% Ticket |
 | Weekly Special | 35% Nectar, 25% Feast, 20% two Tickets, 15% Rare, 5% two Tomes |
 
-Monster rolls select from unowned, eligible Common or Rare companions from unlocked worlds. If a rarity pool is exhausted or the collection cannot accept that companion, the draw grants 90 Coins for Common or 160 Coins for Rare. The Hub displays these outcomes and item overflow compensation before the player confirms. The reward, payment and receipt commit together, before the reveal. Skipping a reveal has no effect on the reward.
+Monster rolls select from unowned, eligible Common or Rare companions from unlocked worlds. If a rarity pool is exhausted or the collection cannot accept that companion, the draw grants 90 Coins for Common or 160 Coins for Rare. Structured quote previews show the actual item/currency quantities, including overflow compensation, and list eligible companions with their share of the category odds. The reward, payment and receipt commit together, before the reveal. Skipping a reveal has no effect on the reward.
 
 The reveal celebrates the committed reward by tier (`DrawReveal.TierOf`):
 

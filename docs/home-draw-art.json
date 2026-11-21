@@ -1,0 +1,16 @@
+{
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-draw.png",
+  "created": "2026-11-21",
+  "method": "Built-in Image Generation",
+  "sourcePixels": [
+    1254,
+    1254
+  ],
+  "sourceFormat": "RGBA PNG",
+  "unityMaxTextureSize": 256,
+  "androidTextureFormat": "ASTC 5x5",
+  "androidCompressionQuality": 70,
+  "androidCrunchedCompression": false,
+  "role": "Home Draw action icon",
+  "prompt": "Use case: stylized-concept. Asset type: one production UI action icon for the Android fantasy monster RPG Aevareth: Monster Realm, used as the tappable Draw control on Home. Create a single compact, polished hand-painted fantasy icon: one small teal-and-deep-navy parchment draw ticket with two scalloped side notches, gently curved and tilted slightly, held against a simple small antique-gold circular compass seal with one clear four-point pale-gold star at its centre. Ticket and seal form ONE bold cohesive silhouette; ticket is dominant. Crisp dark perimeter, restrained dimensional highlights, softly painted materials consistent with a clean parchment-and-gold fantasy game UI. Readable at 64 pixels. Square 1024x1024 canvas; entire icon centered occupying about 78 percent of canvas with a uniform clear transparent margin. Genuine fully transparent RGBA background, no backdrop, no square tile, no button plate, no text, no letters, no numbers, no watermark, no checkerboard, no characters, no coins or gems floating nearby, no extraneous sparkles, no outer glow, no cast shadow. Minimal elegant game asset, no ornate microdetail. Preserve clean alpha at the contour. This is an interactive draw icon, not a modal mockup."
+}

@@ -33,11 +33,20 @@ namespace Aevareth.Adventure
     {
         public string Label { get; }
         public double WeightPercent { get; }
+        public DrawRewardKind Kind { get; }
+        /// <summary>The grant for a non-monster outcome, including overflow compensation; no reward is awarded by a quote.</summary>
+        public DrawResult Preview { get; }
+        /// <summary>Each eligible companion shares this row's probability equally. Empty when the row grants Coins instead.</summary>
+        public IReadOnlyList<MonsterDefinition> EligibleMonsters { get; }
 
-        internal DrawOdds(string label, int weight)
+        internal DrawOdds(string label, int weight, DrawRewardKind kind, DrawResult preview,
+            IReadOnlyList<MonsterDefinition> eligibleMonsters)
         {
             Label = label;
             WeightPercent = weight;
+            Kind = kind;
+            Preview = preview;
+            EligibleMonsters = eligibleMonsters ?? Array.Empty<MonsterDefinition>();
         }
     }
 

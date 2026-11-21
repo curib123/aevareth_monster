@@ -115,15 +115,24 @@ namespace Aevareth.Adventure
             foreach (var entry in pool.Entries)
             {
                 string label = entry.Label;
+                var preview = new DrawResult(pool.Mode);
+                IReadOnlyList<MonsterDefinition> candidates = Array.Empty<MonsterDefinition>();
+                int coinRoom = int.MaxValue - state.Coins;
                 if (entry.Kind == DrawRewardKind.Common || entry.Kind == DrawRewardKind.Rare)
                 {
                     MonsterType type = entry.Kind == DrawRewardKind.Common ? MonsterType.Common : MonsterType.Rare;
-                    string compensation = entry.Amount + " Coins";
-                    label = eligible.Exists(monster => monster.Type == type) ? label + " or " + compensation : compensation + " (no eligible " + label + ")";
+                    candidates = eligible.FindAll(monster => monster.Type == type).AsReadOnly();
+                    if (candidates.Count > 0) label += " (" + candidates.Count + " available)";
+                    else
+                    {
+                        preview = new DrawResult(pool.Mode, coins: Math.Min(entry.Amount, coinRoom));
+                        label = preview.Coins + " Coins (no eligible " + label + ")";
+                    }
                 }
                 else if (entry.Kind == DrawRewardKind.Item || entry.Kind == DrawRewardKind.Tickets)
                 {
-                    string id = entry.Kind == DrawRewardKind.Tickets ? WayfarerDrawCatalog.DrawTicketId : entry.ItemId;
+                    bool ticket = entry.Kind == DrawRewardKind.Tickets;
+                    string id = ticket ? WayfarerDrawCatalog.DrawTicketId : entry.ItemId;
                     var item = commerce?.FindItem(id);
                     if (item == null || !item.IsValid)
                     {
@@ -132,16 +141,30 @@ namespace Aevareth.Adventure
                     else
                     {
                         int stock = state.GetItemCount(id);
-                        if (payment == DrawPayment.Ticket && entry.Kind == DrawRewardKind.Tickets) stock = Math.Max(0, stock - cost);
+                        if (payment == DrawPayment.Ticket && ticket) stock = Math.Max(0, stock - cost);
                         int room = Math.Max(0, GameBalance.Current.MaxItemStack - stock);
+                        int granted = Math.Min(entry.Amount, room);
+                        int compensation = (int)Math.Min(coinRoom, (long)(entry.Amount - granted) * item.Price);
+                        preview = new DrawResult(pool.Mode, itemId: !ticket && granted > 0 ? id : null,
+                            itemCount: ticket ? 0 : granted, coins: compensation, tickets: ticket ? granted : 0);
                         if (room < entry.Amount)
                         {
-                            long compensation = Math.Min(int.MaxValue, (long)(entry.Amount - room) * item.Price);
                             label = room == 0 ? compensation + " Coins (bag full)" : item.DisplayName + " ×" + room + " + " + compensation + " Coins";
                         }
                     }
                 }
-                odds.Add(new DrawOdds(label, entry.Weight));
+                else if (entry.Kind == DrawRewardKind.Coins)
+                {
+                    preview = new DrawResult(pool.Mode, coins: Math.Min(entry.Amount, coinRoom));
+                    label = preview.Coins + " Coins";
+                }
+                else if (entry.Kind == DrawRewardKind.Crystals)
+                {
+                    int balance = Math.Max(0, state.Crystals - (payment == DrawPayment.Crystals ? cost : 0));
+                    preview = new DrawResult(pool.Mode, crystals: Math.Min(entry.Amount, int.MaxValue - balance));
+                    label = preview.Crystals + " Crystals";
+                }
+                odds.Add(new DrawOdds(label, entry.Weight, entry.Kind, preview, candidates));
             }
             return new DrawQuote(error, cost, odds.AsReadOnly(), pool.MinimumReward, until, weekClaims, weekRequired);
         }

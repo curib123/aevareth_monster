@@ -26,6 +26,10 @@ namespace Aevareth.UI
         /// <summary>Optional: the Crystal Wallet is authored alongside the Coin wallet once art exists. Null is safe; the balance simply stays hidden until then.</summary>
         [SerializeField] private Text _crystals;
         [SerializeField] private Button _close,_avatar,_bag,_shop,_gear;
+        [SerializeField] private Button _homeDrawButton;
+        [SerializeField] private GameObject _homeDrawBackdrop;
+        private Image _commerceBackdrop;
+        private bool _commerceBackdropEnabled;
         [SerializeField] private Button[] _destinations=Array.Empty<Button>();
         [SerializeField] private RawImage _adventurerHead;
         private RectTransform _body;
@@ -61,11 +65,15 @@ namespace Aevareth.UI
         public void OpenShop() { if (!Prepare("Shop")) return; InventoryView.Open(_session,_starter,_monsters,_maps,_catalog,_theme,Changed); InventoryView.ShowShop(true); }
         public void OpenDrawHub()
         {
-            if (_drawHub == null || !Prepare(DrawPage)) return;
+            if (_drawHub == null || IsOpen && _page == DrawPage) return;
+            if (_drawHub.UsesHomeModal && (IsOpen || _home == null || !_home.CanOpenPresentationSettings)) return;
+            if (!Prepare(DrawPage)) return;
+            if (_drawHub.UsesHomeModal && _homeDrawButton != null) _returnFocus = _homeDrawButton.gameObject;
             _drawHub.Open(_session, _starter, _maps, _monsters, _catalog, _theme, ReturnFromDrawHub, Changed);
         }
         private void ReturnFromDrawHub()
         {
+            if (_drawHub.UsesHomeModal) { Close(); return; }
             OpenShop();
             CommerceUi.Focus(_drawHub.ShopEntry);
         }
@@ -123,8 +131,10 @@ namespace Aevareth.UI
             _body=(RectTransform)(page==DrawPage?_drawHub.transform:
                 (page=="Inventory"||page=="Shop")?InventoryView.transform:page=="Settings"?_settings.transform:_identityPanel);
             _close.gameObject.SetActive(page=="Inventory"&&!_inventory.UsesCleanInventory||page=="Shop"&&!InventoryView.UsesUnifiedShop);
-            bool showCommerceChrome = page == "Inventory" || page == "Shop" || page == DrawPage;
+            bool homeDraw = page == DrawPage && _drawHub.UsesHomeModal;
+            bool showCommerceChrome = page == "Inventory" || page == "Shop" || page == DrawPage && !homeDraw;
             _header.SetActive(showCommerceChrome);_dock.SetActive(showCommerceChrome);
+            SetHomeDrawBackdrop(homeDraw);
             _openedFrame=Time.frameCount;_lastCoins=int.MinValue;
             _revealedFocus=null;
             _home?.RefreshPresentationModalState();Fit();RefreshBalance();AevarethUiRuntime.PlayCue("sfx_ui_modal_open");return true;
@@ -141,7 +151,8 @@ namespace Aevareth.UI
             if(_chromeBound||!HasAuthoredShell())return;
             _avatar.onClick.AddListener(OpenIdentity);_bag.onClick.AddListener(OpenInventory);_gear.onClick.AddListener(OpenSettings);_close.onClick.AddListener(Close);
             if(_shop!=null)_shop.onClick.AddListener(OpenShop);
-            if (_drawHub != null && _drawHub.ShopEntry != null) _drawHub.ShopEntry.onClick.AddListener(OpenDrawHub);
+            if (_homeDrawButton != null) _homeDrawButton.onClick.AddListener(OpenDrawHub);
+            if (_drawHub != null && !_drawHub.UsesHomeModal && _drawHub.ShopEntry != null) _drawHub.ShopEntry.onClick.AddListener(OpenDrawHub);
             _identityClose.onClick.AddListener(Close);
             _destinations[0].onClick.AddListener(NavigateHome);_destinations[1].onClick.AddListener(NavigateAdventure);_destinations[2].onClick.AddListener(NavigateCodex);_chromeBound=true;
         }
@@ -151,6 +162,7 @@ namespace Aevareth.UI
             if(_identityClose!=null)_identityClose.onClick.RemoveListener(Close);
             if(_avatar!=null)_avatar.onClick.RemoveListener(OpenIdentity);if(_bag!=null)_bag.onClick.RemoveListener(OpenInventory);if(_gear!=null)_gear.onClick.RemoveListener(OpenSettings);if(_close!=null)_close.onClick.RemoveListener(Close);
             if(_shop!=null)_shop.onClick.RemoveListener(OpenShop);
+            if (_homeDrawButton != null) _homeDrawButton.onClick.RemoveListener(OpenDrawHub);
             if (_drawHub != null && _drawHub.ShopEntry != null) _drawHub.ShopEntry.onClick.RemoveListener(OpenDrawHub);
             if(_destinations[0]!=null)_destinations[0].onClick.RemoveListener(NavigateHome);if(_destinations[1]!=null)_destinations[1].onClick.RemoveListener(NavigateAdventure);if(_destinations[2]!=null)_destinations[2].onClick.RemoveListener(NavigateCodex);_chromeBound=false;
         }
@@ -194,8 +206,19 @@ namespace Aevareth.UI
         public void Close()
         {
             if(!IsOpen)return;InventoryView?.ClosePresentation();AevarethUiRuntime.PlayCue("sfx_ui_modal_close");_overlay.gameObject.SetActive(false);_cancelFrame=Time.frameCount;
+            SetHomeDrawBackdrop(false);
             _home?.RefreshPresentationModalState();_worldMap?.CommerceClosed();
             if(_returnFocus!=null&&_returnFocus.activeInHierarchy&&EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_returnFocus);
+        }
+        private void SetHomeDrawBackdrop(bool shown)
+        {
+            if (_commerceBackdrop == null && _overlay != null)
+            {
+                _commerceBackdrop = _overlay.GetComponent<Image>();
+                if (_commerceBackdrop != null) _commerceBackdropEnabled = _commerceBackdrop.enabled;
+            }
+            if (_commerceBackdrop != null) _commerceBackdrop.enabled = !shown && _commerceBackdropEnabled;
+            if (_homeDrawBackdrop != null) _homeDrawBackdrop.SetActive(shown);
         }
         private void Changed()
         { RefreshBalance();_home?.RefreshParty();foreach(var h in GetComponentsInChildren<CelestialHeader>(true))h.RefreshBalances(); }

@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void DrawHubUsesOneAuthoredPageAndResultOverlayInTheSharedShopShell()
+        public void DrawPresentationHasFiveModesAndOneBoundResultState()
         {
             var shell = AssetDatabase.LoadAssetAtPath<GameObject>(Aevareth.Editor.CommerceShellBuilder.PrefabPath);
             var hub = shell.GetComponentsInChildren<WayfarerDrawView>(true).Single();
@@ -62,10 +62,26 @@ namespace Aevareth.Tests.EditMode
                     "Draw Mode Free Daily Spin", "Draw Mode Weekly Special Draw"
                 }));
             var entry = (Button)fields.FindProperty("_shopEntry").objectReferenceValue;
-            Assert.That(entry.GetComponentInParent<InventoryShopView>(true).UsesUnifiedShop, Is.True);
             var result = (GameObject)fields.FindProperty("_result").objectReferenceValue;
             Assert.That(result.activeSelf, Is.False);
-            Assert.That(result.transform.parent, Is.SameAs(hub.transform.parent), "The result covers the entire commerce frame.");
+            if (hub.UsesHomeModal)
+            {
+                Assert.That(entry, Is.Null, "Draw no longer has a Shop entry.");
+                var selection = (GameObject)fields.FindProperty("_selection").objectReferenceValue;
+                var details = (GameObject)fields.FindProperty("_detailsPanel").objectReferenceValue;
+                Assert.That(result.transform.parent, Is.SameAs(selection.transform.parent), "Selection and reward use one card.");
+                Assert.That(details.transform.parent, Is.SameAs(selection.transform.parent));
+                Assert.That(result.GetComponent<Image>(), Is.Null, "The result does not add a second dimmed overlay.");
+                Assert.That(details.GetComponentInChildren<ScrollRect>(true), Is.Not.Null, "Exact monster odds can scroll without moving Back.");
+                Assert.That(fields.FindProperty("_previewIcons").arraySize, Is.EqualTo(6));
+                Assert.That(fields.FindProperty("_previewBonusIcons").arraySize, Is.EqualTo(6));
+                Assert.That(shell.GetComponentsInChildren<Button>(true).Any(button => button.name == "Open Draw Hub"), Is.False);
+            }
+            else
+            {
+                Assert.That(entry.GetComponentInParent<InventoryShopView>(true).UsesUnifiedShop, Is.True);
+                Assert.That(result.transform.parent, Is.SameAs(hub.transform.parent), "Legacy saves remain bound until the explicit migration runs.");
+            }
             foreach (string control in new[] { "_skip", "_done" })
                 Assert.That(((Button)fields.FindProperty(control).objectReferenceValue).transform.IsChildOf(result.transform), Is.True);
         }
@@ -97,6 +113,19 @@ namespace Aevareth.Tests.EditMode
                 }
                 Assert.That(shells[0].Find("Commerce Portrait/Shared Commerce Header").GetComponentsInChildren<Button>(true), Has.Length.EqualTo(4));
                 Assert.That(shells[0].Find("Commerce Portrait/Shared Three Destination Dock").GetComponentsInChildren<Button>(true), Has.Length.EqualTo(3));
+                var draw = hosts[0].GetComponentInChildren<WayfarerDrawView>(true);
+                if (draw.UsesHomeModal)
+                {
+                    var entry = serialized.FindProperty("_homeDrawButton").objectReferenceValue as Button;
+                    if (sceneName == "Home/Home")
+                    {
+                        Assert.That(entry, Is.Not.Null, "The Home icon is authored before play.");
+                        Assert.That(entry.name, Is.EqualTo(Aevareth.Editor.CommerceShellBuilder.HomeDrawButtonName));
+                        var hub = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeHubScreen>(true)).Single();
+                        Assert.That(hub.OwnsControl(entry), Is.True, "Tutorials and modal input gates also own Draw.");
+                    }
+                    else Assert.That(entry, Is.Null, "Draw is a Home destination.");
+                }
             }
             finally
             {
