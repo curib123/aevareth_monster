@@ -25,7 +25,8 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown(){Object.DestroyImmediate(_catalog);Object.DestroyImmediate(_commerce);Object.DestroyImmediate(_map);Object.DestroyImmediate(_monster);if(Directory.Exists(_folder))Directory.Delete(_folder,true);}
         private object Call(string name,params object[] args)
-        {var method=typeof(WorldSession).GetMethods(BindingFlags.Instance|BindingFlags.Public).SingleOrDefault(m=>m.Name==name&&m.GetParameters().Length==args.Length);Assert.That(method,Is.Not.Null,"Missing adventure authority "+name);return method.Invoke(_world,args);}
+        {var method=typeof(WorldSession).GetMethods(BindingFlags.Instance|BindingFlags.Public).SingleOrDefault(m=>m.Name==name&&m.GetParameters().Length>=args.Length&&m.GetParameters().Skip(args.Length).All(p=>p.IsOptional));Assert.That(method,Is.Not.Null,"Missing adventure authority "+name);
+            return method.Invoke(_world,args.Concat(method.GetParameters().Skip(args.Length).Select(p=>p.DefaultValue)).ToArray());}
         private bool Resolve(string choice,string id="resolve-one")=>(bool)Call("TryResolveAdventureActivity",_catalog,_activity.Id,choice,"leafkit",new[]{_monster},id);
         [Test] public void WrongPuzzleAnswerHasAuthoredHintAndDoesNotWriteOrComplete()
         {string saved=File.ReadAllText(_path);Assert.That(Resolve("shade"),Is.False);Assert.That((string)Call("LastAdventureResponse",_activity.Id),Does.Contain("opaque"));Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));Assert.That(_world.Progress.HasStoryFlag(AdventureFlags.Done(_activity.Id)),Is.False);}
