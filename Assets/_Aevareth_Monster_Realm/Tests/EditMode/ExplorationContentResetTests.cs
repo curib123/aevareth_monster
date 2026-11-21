@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>Exploration has no authored content yet: empty courses, open worlds, and each save forgets its old story once.</summary>
+    /// <summary>Empty exploration keeps its courses open while preserving each player's saved progress.</summary>
     public sealed class ExplorationContentResetTests
     {
         private const string Data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
@@ -43,7 +43,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ALoadedSaveForgetsItsExplorationStoryAndKeepsEverythingElse()
+        public void DisablingExplorationContentPreservesSavedStoryAndCheckpoints()
         {
             var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Data + "Monsters/leafkit.asset");
             var directory = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "aevareth-reset-" + Guid.NewGuid().ToString("N")));
@@ -54,11 +54,12 @@ namespace Aevareth.Tests.EditMode
                     "local-investigations-introduced", "sanctuary-first-rest" };
                 string[] story = { AdventureFlags.Done("verdant-reach-star-1"), "wild-captured/verdant-reach/wild-meadow",
                     "atlas-unlock-seen-tideglass-coast", FallingStarStory.RestoredFlag };
-                File.WriteAllText(path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"coins\":321,\"crystals\":7," +
+                File.WriteAllText(path, "{\"version\":16,\"coins\":321,\"crystals\":7," +
                     "\"currentMapId\":\"emberfall-peaks\",\"currentNodes\":[{\"mapId\":\"emberfall-peaks\",\"nodeId\":\"shrine\"}]," +
                     "\"capturedMonsterIds\":[\"leafkit\"],\"completedNodes\":[\"verdant-reach/guardian\",\"emberfall-peaks/keeper\"]," +
                     "\"depletedWildNodes\":[\"emberfall-peaks/roaming-wild-1\"]," +
                     "\"storyFlags\":[\"" + string.Join("\",\"", kept.Concat(story)) + "\"]}");
+                string original = File.ReadAllText(path);
                 WorldProgress Load()
                 {
                     var loaded = new WorldSession(path) { ExplorationContent = false };
@@ -67,15 +68,17 @@ namespace Aevareth.Tests.EditMode
                     return loaded.Progress;
                 }
                 var progress = Load();
-                Assert.That(progress.CompletedNodes, Is.Empty);
-                Assert.That(progress.DepletedWildNodes, Is.Empty);
-                Assert.That(progress.StoryFlags, Is.EquivalentTo(kept.Append(WorldSession.ExplorationResetFlag)));
+                Assert.That(progress.CompletedNodes, Is.EquivalentTo(new[] { "verdant-reach/guardian", "emberfall-peaks/keeper" }));
+                Assert.That(progress.DepletedWildNodes, Is.EquivalentTo(new[] { "emberfall-peaks/roaming-wild-1" }));
+                Assert.That(progress.StoryFlags, Is.EquivalentTo(kept.Concat(story)));
+                Assert.That(progress.HasStoryFlag(WorldSession.ExplorationResetFlag), Is.False);
                 Assert.That(progress.Coins, Is.EqualTo(321));
                 Assert.That(progress.Crystals, Is.EqualTo(7));
                 Assert.That(progress.CapturedMonsterIds, Does.Contain("leafkit"));
                 Assert.That(progress.CurrentMapId, Is.EqualTo("emberfall-peaks"));
-                Assert.That(progress.GetCurrentNodeId("emberfall-peaks"), Is.Null.Or.Empty, "The world resumes at its entry.");
-                Assert.That(Load().StoryFlags, Is.EquivalentTo(progress.StoryFlags), "Reloading the reset save changes nothing.");
+                Assert.That(progress.GetCurrentNodeId("emberfall-peaks"), Is.EqualTo("shrine"));
+                Assert.That(Load().StoryFlags, Is.EquivalentTo(progress.StoryFlags), "Reloading empty exploration preserves the same story state.");
+                Assert.That(File.ReadAllText(path), Is.EqualTo(original), "Disabling content must not rewrite a legacy save.");
             }
             finally { directory.Delete(true); }
         }

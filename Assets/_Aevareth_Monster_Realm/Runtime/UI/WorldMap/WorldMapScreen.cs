@@ -160,7 +160,7 @@ namespace Aevareth.UI
                 if(_firstJourney==null)ShowFeedback("The introduction is unavailable. Restart after restoring its presentation resource; your choices remain saved.");
                 return;
             }
-            if(adventureCatalog==null||commerceCatalog==null||!_session.TryInitializeAdventure(adventureCatalog,commerceCatalog,root.Profile.StarterId,_monsterCatalog))
+            if(adventureCatalog==null||commerceCatalog==null||!_session.TryInitializeAdventure(adventureCatalog,commerceCatalog,root.Profile.StarterId,_monsterCatalog,_maps))
             {
                 SetTravelControls(false);
                 ShowFeedback(!string.IsNullOrEmpty(_session.LastError)?_session.LastError:"The adventure catalog is unavailable. Your save is preserved.");
@@ -718,6 +718,11 @@ namespace Aevareth.UI
             if (_deferringPlatformerEncounter) return;
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
+            if (_session.ScenariosEnabled)
+            {
+                ShowScenarioEncounter(encounter);
+                return;
+            }
             if (encounter.Node.Trigger == NodeTrigger.Wild && !encounter.IsTrainer)
             {
                 if (_storyDialogue == null)
@@ -771,6 +776,36 @@ namespace Aevareth.UI
             string guardianPlayer = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(guardianPlayer)) guardianPlayer = "Traveler";
             _storyDialogue.Open(conversation.ToArray(), () => FinishEncounterDialogue(encounter), guardianPlayer,
+                cancelled: () => CancelEncounterDialogue(encounter));
+            _session.RecordEncounterSeen();
+        }
+
+        private void ShowScenarioEncounter(EncounterContext encounter)
+        {
+            if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
+            if (_storyDialogue.IsOpen) return;
+            _battleRecoveryRequired = false;
+            var definition = _session.ScenarioCatalog.FindScenarioEncounter(encounter.Node.ScenarioEncounterId);
+            var step = definition != null ? _session.GetActiveScenarioNode(definition.QuestId) : null;
+            if (step != null && (step.Kind != ScenarioNodeKind.Encounter || step.EncounterId != definition.Id)) step = null;
+            var conversation = new List<DialogueLine>();
+            string enemyName = string.IsNullOrWhiteSpace(encounter.Enemy.DisplayName) ? "A companion" : encounter.Enemy.DisplayName;
+            if (step != null && (!string.IsNullOrWhiteSpace(step.Prompt) || !string.IsNullOrWhiteSpace(step.DialogueKey)))
+                conversation.AddRange(_storyDialogue.Resolve(step.DialogueKey,
+                    string.IsNullOrWhiteSpace(step.Speaker) ? enemyName : step.Speaker, null,
+                    string.IsNullOrWhiteSpace(step.Prompt) ? step.Objective : step.Prompt));
+            string introduction = enemyName + "  /  LEVEL " + encounter.Level + "\n" +
+                (encounter.IsTrainer ? "Prepare for this challenge." : "Prepare for battle.");
+            if (!encounter.IsTrainer && encounter.Enemy.Type == MonsterType.Legendary)
+                introduction += "\nUse a " + Elements.DisplayName(encounter.Enemy.Element) +
+                    " Prism at 1% of its maximum HP or less (round up).";
+            if (!encounter.IsTrainer && definition?.RespawnPolicy == ScenarioEncounterRespawnPolicy.RetryUntilCaptured)
+                introduction += "\nIf it faints, return to this encounter to try again.";
+            conversation.Add(new DialogueLine { Speaker = enemyName, Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
+                Text = introduction });
+            string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
+            if (string.IsNullOrWhiteSpace(player)) player = "Traveler";
+            _storyDialogue.Open(conversation.ToArray(), () => FinishEncounterDialogue(encounter), player,
                 cancelled: () => CancelEncounterDialogue(encounter));
             _session.RecordEncounterSeen();
         }

@@ -18,6 +18,8 @@ namespace Aevareth.UI
             public string LocationId;
             public string AlternativeLocationId;
             public string Identity;
+            [Tooltip("Optional scenario spawn id. Empty retains the existing actor's visibility rules.")]
+            public string ScenarioSpawnId;
             [Tooltip("Optional main-story step id. Once it is finished the character stays in the world (idle, no trigger) instead of leaving.")]
             public string StaysAfterStepId;
             [Tooltip("Shown in place of the original individual after this reserve has been discovered.")]
@@ -28,7 +30,11 @@ namespace Aevareth.UI
         [SerializeField] private Transform _player;
         [SerializeField] private Actor[] _actors = Array.Empty<Actor>();
         private WorldProgress _progress;
+        private bool _scenarioMode;
+        private int _scenarioRevision = -1;
+        private int _scenarioCatalogRevision = -1;
         private bool[] _available, _needsTrigger;
+        private ScenarioSpawnDefinition[] _scenarioSpawns;
         private float _lastPlayerX, _reviewAt;
         private readonly Dictionary<GameObject, (SpriteRenderer[] Sprites, Renderer[] Labels)> _renderers =
             new Dictionary<GameObject, (SpriteRenderer[], Renderer[])>();
@@ -208,7 +214,11 @@ namespace Aevareth.UI
         {
             WorldProgress progress = _owner != null ? _owner.PlatformerProgress : null;
             if (progress == null || _actors == null) return;
-            bool stateChanged = !ReferenceEquals(progress, _progress) || _available == null || _available.Length != _actors.Length;
+            bool scenarioMode = _owner.PlatformerScenariosEnabled;
+            int catalogRevision = scenarioMode ? _owner.PlatformerScenarioCatalogRevision : -1;
+            bool stateChanged = !ReferenceEquals(progress, _progress) || _available == null || _available.Length != _actors.Length ||
+                _scenarioSpawns == null || _scenarioSpawns.Length != _actors.Length || _scenarioMode != scenarioMode ||
+                scenarioMode && (_scenarioRevision != RealmWorldStory.Revision || _scenarioCatalogRevision != catalogRevision);
             float x = _player != null ? _player.position.x : 0f;
             if (!stateChanged && Mathf.Abs(x - _lastPlayerX) < .12f && Time.unscaledTime < _reviewAt) return;
             _lastPlayerX = x;
@@ -216,15 +226,36 @@ namespace Aevareth.UI
             if (stateChanged)
             {
                 _progress = progress;
-                if (_available == null || _available.Length != _actors.Length)
+                _scenarioMode = scenarioMode;
+                _scenarioRevision = RealmWorldStory.Revision;
+                _scenarioCatalogRevision = catalogRevision;
+                if (_available == null || _available.Length != _actors.Length || _scenarioSpawns == null ||
+                    _scenarioSpawns.Length != _actors.Length)
                 {
                     _available = new bool[_actors.Length];
                     _needsTrigger = new bool[_actors.Length];
+                    _scenarioSpawns = new ScenarioSpawnDefinition[_actors.Length];
                 }
                 _owner.TryGetPlatformerGuideLocation(out _, out _objective);
                 for (int i = 0; i < _actors.Length; i++)
                 {
                     var actor = _actors[i];
+                    if (actor.Trigger != null && actor.Trigger.TryGetComponent<PlatformerStoryPoint>(out var point))
+                        point.BindScenarioSpawn(actor.ScenarioSpawnId);
+                    _scenarioSpawns[i] = null;
+                    if (!string.IsNullOrEmpty(actor.ScenarioSpawnId))
+                    {
+                        var spawn = _owner.GetPlatformerSpawnDefinition(actor.ScenarioSpawnId);
+                        _scenarioSpawns[i] = spawn;
+                        string location = spawn != null && spawn.LocationId == actor.AlternativeLocationId
+                            ? actor.AlternativeLocationId : actor.LocationId;
+                        bool foundSpawn = _owner.TryGetPlatformerActorState(actor.WorldId, location, actor.ScenarioSpawnId,
+                            out bool spawnVisible, out bool spawnTrigger);
+                        _available[i] = actor.Visual != null && foundSpawn && spawnVisible;
+                        _needsTrigger[i] = _available[i] && spawnTrigger;
+                        if (actor.PracticeSign != null) actor.PracticeSign.SetActive(false);
+                        continue;
+                    }
                     bool found = _owner.TryGetPlatformerActorState(actor.WorldId, actor.LocationId, out bool visible, out bool needed);
                     if (!string.IsNullOrWhiteSpace(actor.AlternativeLocationId) &&
                         _owner.TryGetPlatformerActorState(actor.WorldId, actor.AlternativeLocationId, out bool otherVisible, out bool otherNeeded))
@@ -234,13 +265,20 @@ namespace Aevareth.UI
                         needed |= otherNeeded;
                     }
                     // A finished step can leave a friendly character standing quietly.
-                    bool stays = found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId) &&
+                    bool stays = !scenarioMode && found && !string.IsNullOrEmpty(actor.StaysAfterStepId) && _owner.IsStoryStepComplete(actor.StaysAfterStepId) &&
                         !_owner.IsPlatformerCreatureLocation(actor.WorldId, actor.LocationId);
-                    bool reserve = actor.PracticeSign != null && found && progress.HasCompleted(actor.WorldId, actor.LocationId);
+                    bool reserve = !scenarioMode && actor.PracticeSign != null && found && progress.HasCompleted(actor.WorldId, actor.LocationId);
                     if (actor.PracticeSign != null) actor.PracticeSign.SetActive(reserve);
                     _available[i] = found && visible && !reserve || stays;
                     _needsTrigger[i] = found ? needed && (!stays || visible) : actor.Trigger != null && actor.Trigger.enabled;
                 }
+                // The session selects the main-story slot. Keep a second visual of that same spawn from duplicating it in a scene.
+                int primary = -1;
+                for (int i = 0; i < _actors.Length; i++)
+                    if (_available[i] && ScenarioSpawnSelector.IsPreferredPrimary(_scenarioSpawns[i],
+                        primary < 0 ? null : _scenarioSpawns[primary])) primary = i;
+                for (int i = 0; i < _actors.Length; i++)
+                    if (i != primary && IsScenarioPrimary(i)) _available[i] = _needsTrigger[i] = false;
             }
 
             _nearest.Clear();
@@ -248,7 +286,7 @@ namespace Aevareth.UI
             {
                 var actor = _actors[i];
                 if (!_available[i] || actor.Visual == null) continue;
-                string identity = CanonicalResidentIdentity(actor.Identity);
+                string identity = ActorIdentity(i);
                 if (identity.Length == 0) continue;
                 if (!_nearest.TryGetValue(identity, out int previous)) { _nearest.Add(identity, i); continue; }
                 var other = _actors[previous];
@@ -256,19 +294,35 @@ namespace Aevareth.UI
                 bool otherTarget = !string.IsNullOrEmpty(_objective) && (other.LocationId == _objective || other.AlternativeLocationId == _objective);
                 bool isCloser = _player != null && Mathf.Abs(actor.Visual.transform.position.x - x) <
                     Mathf.Abs(other.Visual.transform.position.x - x);
-                if (isTarget != otherTarget ? isTarget : isCloser) _nearest[identity] = i;
+                bool primary = IsScenarioPrimary(i), otherPrimary = IsScenarioPrimary(previous);
+                if (primary != otherPrimary ? primary : isTarget != otherTarget ? isTarget : isCloser) _nearest[identity] = i;
             }
             for (int i = 0; i < _actors.Length; i++)
             {
                 var actor = _actors[i];
-                if (actor.Visual == null) continue;
+                bool scenarioActor = !string.IsNullOrEmpty(actor.ScenarioSpawnId);
+                if (actor.Visual == null)
+                {
+                    if (scenarioActor && actor.Trigger != null) actor.Trigger.enabled = false;
+                    continue;
+                }
                 bool show = _available[i];
-                string identity = CanonicalResidentIdentity(actor.Identity);
+                string identity = ActorIdentity(i);
                 if (show && identity.Length > 0) show = _nearest[identity] == i;
                 if (actor.Visual.activeSelf != show) actor.Visual.SetActive(show);
-                bool enableTrigger = _needsTrigger[i] && (!_available[i] || show);
+                bool enableTrigger = _needsTrigger[i] && (scenarioActor ? show : !_available[i] || show);
                 if (actor.Trigger != null && actor.Trigger.enabled != enableTrigger) actor.Trigger.enabled = enableTrigger;
             }
+        }
+
+        private bool IsScenarioPrimary(int index) => _scenarioSpawns[index]?.Role == ScenarioSpawnRole.PrimaryNpc;
+
+        private string ActorIdentity(int index)
+        {
+            var actor = _actors[index];
+            var spawn = _scenarioSpawns[index];
+            return string.IsNullOrEmpty(actor.ScenarioSpawnId) ? CanonicalResidentIdentity(actor.Identity) :
+                spawn != null && !string.IsNullOrWhiteSpace(spawn.Identity) ? spawn.Identity : actor.ScenarioSpawnId;
         }
     }
 }

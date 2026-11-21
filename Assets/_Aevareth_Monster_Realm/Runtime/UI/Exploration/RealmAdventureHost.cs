@@ -25,7 +25,7 @@ namespace Aevareth.UI
         [SerializeField] private Button[] _resupplyButtons=Array.Empty<Button>();
         [SerializeField] private ItemDefinition[] _resupplyItems=Array.Empty<ItemDefinition>();
         private WorldSession _activityMusicSession;
-        public bool MusicEpiloguePresented => _activity != null && _activity.IsOpen && _catalog?.FindActivity(_activity.ActivityId)?.Kind == AdventureKind.Epilogue && _activityMusicSession != null && _activityMusicSession.IsAdventureComplete(_activity.ActivityId);
+        public bool MusicEpiloguePresented => _activity != null && _activity.IsOpen && _catalog?.FindActivity(_activity.ActivityId)?.Kind == AdventureKind.Epilogue && _activityMusicSession != null && !_activityMusicSession.ScenariosEnabled && _activityMusicSession.IsAdventureComplete(_activity.ActivityId);
         [SerializeField] private Text _restStatus;
         private int _closedFrame=-1,_restoreFrame=-1,_lastCommandFrame=-1;
         public bool IsOpen=>(_activity!=null&&_activity.IsOpen)||(_journal!=null&&_journal.IsOpen)||(_rest!=null&&_rest.IsOpen);
@@ -42,7 +42,7 @@ namespace Aevareth.UI
         {
             _catalog=RealmAdventureCatalog.Load();_commerce=CommerceCatalog.Load();
             if(_home!=null&&Session!=null&&!Session.HasPendingBattle&&_catalog!=null&&_commerce!=null)
-                if(!Session.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters))_home.ReportRecoveryError(Session.LastError);
+                if(!Session.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters,_maps))_home.ReportRecoveryError(Session.LastError);
         }
         private bool ResourcesReady()
         {if(_catalog==null)_catalog=RealmAdventureCatalog.Load();if(_commerce==null)_commerce=CommerceCatalog.Load();return _catalog!=null&&_commerce!=null;}
@@ -58,6 +58,7 @@ namespace Aevareth.UI
         public bool OpenActivity(AdventureActivity activity)
         {
             if(activity==null||!CanOpen||!ResourcesReady())return false;
+            if(Session.ScenariosEnabled&&(activity.Id==null||!activity.Id.StartsWith("scenario:",StringComparison.Ordinal)))return false;
             if(_activity==null)return false;
             _activityMusicSession=Session;
             _activity.Open(_activityMusicSession,_catalog,activity,Starter,_monsters,Changed,Closed,OpenRest);Opened();return true;
@@ -122,6 +123,7 @@ namespace Aevareth.UI
         }
         private void LaunchChallenge(RealmChallenge challenge)
         {
+            if(Session!=null&&Session.ScenariosEnabled){_journal?.ShowCommandError("Use this quest's encounter in its world.");return;}
             if(Session==null||Session.HasPendingBattle){_journal?.ShowCommandError("Resume your saved battle before starting a challenge.");return;}
             if(!Session.TryBeginAdventureChallenge(_catalog,challenge.Id,_maps,_monsters,Starter)){_journal?.ShowCommandError(Session.LastError);return;}
             _journal.Close();_closedFrame=-1;
@@ -130,7 +132,7 @@ namespace Aevareth.UI
         }
         private void OpenEpilogue()
         {
-            if(_home==null||!ResourcesReady())return;_closedFrame=-1;
+            if(_home==null||!ResourcesReady()||Session!=null&&Session.ScenariosEnabled)return;_closedFrame=-1;
             foreach(var activity in _catalog.Activities)if(activity!=null&&activity.Kind==AdventureKind.Epilogue){OpenActivity(activity);return;}
             _home.ReportRecoveryError("The Home epilogue is unavailable. Your progress is preserved.");
         }

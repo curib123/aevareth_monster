@@ -401,6 +401,8 @@ namespace Aevareth.UI
             !IsTravelling && !IsModalOpen && (!Application.isPlaying || _lastNodeCommandFrame != Time.frameCount);
 
         public WorldProgress PlatformerProgress => _session?.Progress;
+        internal bool PlatformerScenariosEnabled => _session != null && _session.ScenariosEnabled;
+        internal int PlatformerScenarioCatalogRevision => _session?.ScenarioCatalog?.Revision ?? -1;
 
         /// <summary>
         /// Read-only location of the active story objective; keeps existing quest and unlock authority. The arrow and the quest marker
@@ -447,12 +449,29 @@ namespace Aevareth.UI
         public bool HasCommittedPlatformerLegendaryEncounter(string worldId, string locationId)
         {
             var encounter = _session?.Encounter;
-            var legendary = WorldSession.HiddenLegendary(encounter?.Node);
+            var legendary = _session != null && _session.ScenariosEnabled && !string.IsNullOrEmpty(encounter?.Node?.ScenarioEncounterId)
+                ? encounter.Enemy != null && encounter.Enemy.Type == MonsterType.Legendary ? encounter.Enemy : null
+                : WorldSession.HiddenLegendary(encounter?.Node);
             return legendary != null && _currentMap != null && _currentMap.Id == worldId &&
                 ReferenceEquals(encounter.Map, _currentMap) && encounter.Node.Id == locationId &&
                 encounter.Enemy != null && encounter.Enemy.Id == legendary.Id &&
                 _session.Progress.HasSeenMonster(legendary.Id) &&
                 _session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(legendary.Id));
+        }
+
+        internal ScenarioSpawnDefinition GetPlatformerSpawnDefinition(string spawnId) =>
+            _session?.GetScenarioSpawnDefinition(spawnId);
+
+        public bool TryGetPlatformerActorState(string worldId, string locationId, string spawnId,
+            out bool visible, out bool triggerNeeded)
+        {
+            if (string.IsNullOrEmpty(spawnId))
+                return TryGetPlatformerActorState(worldId, locationId, out visible, out triggerNeeded);
+            visible = triggerNeeded = false;
+            var spawn = GetPlatformerSpawnDefinition(spawnId);
+            if (_session == null || _currentMap == null || _currentMap.Id != worldId || spawn == null ||
+                spawn.WorldId != worldId || spawn.LocationId != locationId) return false;
+            return _session.TryGetScenarioSpawnState(worldId, spawnId, out visible, out triggerNeeded);
         }
 
         public bool TryGetPlatformerActorState(string worldId, string locationId, out bool visible, out bool triggerNeeded)
@@ -466,6 +485,12 @@ namespace Aevareth.UI
             bool treasure = node.Trigger == NodeTrigger.Treasure;
             // A passage keeps its artwork and tap target across story locks and return visits.
             bool passage = node.Trigger == NodeTrigger.Portal;
+            if (_session.ScenariosEnabled)
+            {
+                // New scenario actors must bind an explicit role. Old unbound NPC and encounter triggers cannot stay invisible but active.
+                visible = triggerNeeded = passage;
+                return true;
+            }
             bool available = _session.Progress.HasCompleted(worldId, node.Id) || _session.IsUnlocked(_currentMap, node);
             bool unfinished = ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node);
             visible = passage || available && (treasure || camp || (node.Trigger == NodeTrigger.Wild
@@ -569,6 +594,7 @@ namespace Aevareth.UI
 
         internal bool TryPracticePlatformerReserve(string locationId)
         {
+            if (_session != null && _session.ScenariosEnabled) return false;
             var node = FindNode(locationId);
             if (node == null || !node.PracticeReserve || !CanProcessPlatformerStory || _session.Encounter != null ||
                 !_session.Progress.HasCompleted(_currentMap.Id, locationId)) return false;
@@ -583,7 +609,7 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null) { ShowFeedback("This location is unavailable."); return false; }
             if (node.Trigger == NodeTrigger.Portal) { closed = true; return false; }
-            if (node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id)) return true;
+            if (!_session.ScenariosEnabled && node.PracticeReserve && !practice && _session.Progress.HasCompleted(_currentMap.Id, node.Id)) return true;
             try
             {
                 var previous = _session.GetCurrentNode(_currentMap);
@@ -614,7 +640,7 @@ namespace Aevareth.UI
                     ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node))
                 {
                     DispatchNode(node, arrived && !wildEncounter);
-                    if (WorldSession.HiddenLegendary(node) != null &&
+                    if (!_session.ScenariosEnabled && WorldSession.HiddenLegendary(node) != null &&
                         !HasCommittedPlatformerLegendaryEncounter(_currentMap.Id, node.Id)) return false;
                     interaction = node.Trigger != NodeTrigger.None || activity != null;
                 }

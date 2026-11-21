@@ -200,6 +200,8 @@ namespace Aevareth.UI
             _investigate = choose;
             _investigationLabels[0].text = first;
             _investigationLabels[1].text = second;
+            _investigationActions[0].onClick.RemoveListener(ChooseFirst);
+            _investigationActions[1].onClick.RemoveListener(ChooseSecond);
             _investigationActions[0].onClick.AddListener(ChooseFirst);
             _investigationActions[1].onClick.AddListener(ChooseSecond);
             foreach (var button in _investigationActions) button.gameObject.SetActive(true);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
@@ -58,7 +59,9 @@ namespace Aevareth.UI
 #endif
             if(_panel==null)throw new InvalidOperationException("Journal requires its editor-authored hierarchy.");
             _panel.Open("Journey Journal",_theme,()=>{RememberNavigation();closed?.Invoke();});
-            _objective.text=StoryChronicle.Recap(_session.Progress);
+            _objective.text=StoryChronicle.RecapFor(_session);
+            _tabs[2].GetComponentInChildren<Text>().text=_session.ScenariosEnabled?"Milestones":"Postgame";
+            if(_session.ScenariosEnabled)_resumeEvidence=null;
             _tabs[0].onClick.RemoveAllListeners();_tabs[0].onClick.AddListener(ShowStory);
             _tabs[1].onClick.RemoveAllListeners();_tabs[1].onClick.AddListener(ShowSideQuests);
             _tabs[2].onClick.RemoveAllListeners();_tabs[2].onClick.AddListener(()=>SwitchTab(2));
@@ -137,7 +140,7 @@ namespace Aevareth.UI
         public void Show(bool challenges)
         {
             _building=true;_challenges=challenges;_evidenceQuestId=null;SetStatus(string.Empty);
-            _panel.SetMaximumLogicalHeight(challenges&&!_session.PostgameUnlocked?1300:0);
+            _panel.SetMaximumLogicalHeight(challenges&&!_session.ScenariosEnabled&&!_session.PostgameUnlocked?1300:0);
             CommerceUi.Clear(_list);Canvas.ForceUpdateCanvases();int index=0;_rowTop=0;
             for(int i=0;i<_tabs.Length;i++)
             {
@@ -153,7 +156,8 @@ namespace Aevareth.UI
                 var worlds=CloneButton("Journal World Map",navigation,"World Map",_theme,0,0,1,1,()=>{Close();_worlds?.Invoke();},false,38);
                 PlaceRow((RectTransform)worlds.transform,top,144);FinishRow(navigation,top+162);
             }
-            if(_challenges)BuildChallenges(ref index);else
+            if(_session.ScenariosEnabled)BuildScenarios(ref index);
+            else if(_challenges)BuildChallenges(ref index);else
             {
                 string worldId = _session.Progress.CurrentMapId;
                 // The Journal is a record, not a task list: it tells only what has already happened, as a short storybook.
@@ -223,6 +227,106 @@ namespace Aevareth.UI
             Canvas.ForceUpdateCanvases();_entries.StopMovement();_entries.verticalNormalizedPosition=_tabScroll[TabIndex];
             _building=false;_settlePasses=2;ReflowRows(true);
         }
+
+        private void BuildScenarios(ref int index)
+        {
+            if(_challenges){BuildScenarioMilestones(ref index);BuildCodexRewards(ref index);return;}
+            int initial=index;
+            foreach(var quest in _session.ScenarioCatalog.Scenarios)
+            {
+                if(quest==null||!quest.Enabled||(quest.Kind!=ScenarioQuestKind.Main)!=_sideQuests)continue;
+                var status=_session.Progress.GetScenarioStatus(quest.Id);
+                bool available=_sideQuests&&status==ScenarioQuestStatus.Inactive&&_session.CanStartScenario(quest.Id);
+                if(_sideQuests)
+                {
+                    if(status==ScenarioQuestStatus.Inactive&&!available)continue;
+                    if(status!=ScenarioQuestStatus.Active&&!available&&quest.WorldId!=_session.Progress.CurrentMapId)continue;
+                }
+                else if(quest.Id!=_session.Progress.MainScenarioId||status!=ScenarioQuestStatus.Active)continue;
+                BuildScenarioQuest(quest,status,available,ref index);
+            }
+            if(index==initial)
+            {
+                var empty=Row("Scenario Journal Empty",index++,1);float top=18;
+                RowText("Scenario Empty Text",empty,_sideQuests?"No optional quests are available here yet.":"No main quest is active.",ref top,38);
+                FinishRow(empty,top+18);
+            }
+            if(_sideQuests)return;
+            var pages=StoryChronicle.EntriesFor(_session);
+            var heading=Row("Journal Story Heading",index++,1);float headingTop=18;
+            RowText("Story Heading Text",heading,StoryChronicle.Heading,ref headingTop,46,true);
+            if(pages.Count==0)RowText("Story Empty Text",heading,StoryChronicle.EmptyTextFor(_session),ref headingTop,38);
+            FinishRow(heading,headingTop+10);
+            for(int page=0;page<pages.Count;page++)
+            {
+                var row=Row("JournalStory_"+page,index++,1);float top=18;
+                RowText("Story Page Title",row,pages[page].Title,ref top,42,true);
+                RowText("Story Page Text",row,pages[page].Text,ref top,38);
+                FinishRow(row,top+10);
+            }
+        }
+
+        private void BuildScenarioQuest(ScenarioQuestDefinition quest,ScenarioQuestStatus status,bool available,ref int index)
+        {
+            var row=Row("ScenarioQuest_"+quest.Id,index++,1);float top=18;
+            RowText("Quest Title",row,quest.Title,ref top,42,true);
+            if(!string.IsNullOrWhiteSpace(quest.Summary))RowText("Quest Summary",row,quest.Summary,ref top,38);
+            var node=status==ScenarioQuestStatus.Active?_session.GetActiveScenarioNode(quest.Id):null;
+            RowText("Quest Progress",row,available?"Available":status==ScenarioQuestStatus.Completed?"Completed":
+                status==ScenarioQuestStatus.Failed?"Failed":node?.Objective??"In progress",ref top,38);
+            if(available)
+            {
+                var accept=CloneButton("AcceptScenario_"+quest.Id,row,"Accept quest",_theme,0,0,1,1,
+                    ()=>RunScenarioCommand(transaction=>_session.TryStartScenario(quest.Id,transaction),"Quest accepted."),true,38);
+                PlaceRow((RectTransform)accept.transform,top,144);top+=162;
+            }
+            else if(node!=null&&_map!=null&&quest.WorldId==_map.Id&&_guide!=null&&!string.IsNullOrWhiteSpace(node.LocationId))
+            {
+                string location=node.LocationId;
+                var guide=CloneButton("VisitScenario_"+quest.Id,row,"Go to objective",_theme,0,0,1,1,()=>{Close();_guide(location);},false,38);
+                PlaceRow((RectTransform)guide.transform,top,144);top+=162;
+            }
+            FinishRow(row,top+18);
+        }
+
+        private void BuildScenarioMilestones(ref int index)
+        {
+            int initial=index;
+            var groups=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var definition in _session.ScenarioCatalog.ScenarioEndings)
+            {
+                if(definition==null||!groups.Add(definition.GroupId))continue;
+                string saved=_session.Progress.GetScenarioEnding(definition.GroupId);
+                var ending=!string.IsNullOrEmpty(saved)?_session.ScenarioCatalog.FindScenarioEnding(saved):
+                    ScenarioEndings.Select(_session.ScenarioCatalog,_session.Progress,definition.GroupId,out _,_starter);
+                if(ending==null)continue;
+                var row=Row("ScenarioEnding_"+definition.GroupId,index++,1);float top=18;
+                RowText("Ending Title",row,string.IsNullOrEmpty(saved)?"An ending is ready":ending.Title,ref top,42,true);
+                if(string.IsNullOrEmpty(saved))
+                {
+                    string group=definition.GroupId;
+                    var finish=CloneButton("FinishScenario_"+group,row,"Complete this journey",_theme,0,0,1,1,
+                        ()=>RunScenarioCommand(transaction=>_session.TrySelectScenarioEnding(group,transaction),"Ending recorded."),true,38);
+                    PlaceRow((RectTransform)finish.transform,top,144);top+=162;
+                }
+                else RowText("Ending Status",row,"Recorded in your story.",ref top,38);
+                FinishRow(row,top+18);
+            }
+            if(index==initial)
+            {
+                var empty=Row("Scenario Milestones Empty",index++,1);float top=18;
+                RowText("Milestones Empty Text",empty,"Your journey's endings will appear here when their requirements are met.",ref top,38);
+                FinishRow(empty,top+18);
+            }
+        }
+
+        private void RunScenarioCommand(Func<string,bool> command,string success)
+        {
+            if(_lastCommandFrame==Time.frameCount)return;_lastCommandFrame=Time.frameCount;
+            if(!command(Guid.NewGuid().ToString("N"))){SetStatus(_session.LastError);return;}
+            _objective.text=StoryChronicle.RecapFor(_session);
+            Show(_challenges);SetStatus(success);_changed?.Invoke();
+        }
         private void BuildJob(RealmQuest job, ref int index)
         {
             var row=Row("JournalJob_"+job.Id,index++,1);float top=18;
@@ -258,7 +362,7 @@ namespace Aevareth.UI
         /// <summary>Replays only earned dialogue choices from this save; browsing never resolves an activity.</summary>
         public void ShowEvidence(string questId)
         {
-            if(!IsOpen||string.IsNullOrEmpty(questId))return;
+            if(!IsOpen||string.IsNullOrEmpty(questId)||_session.ScenariosEnabled)return;
             RealmQuest quest=null;foreach(var candidate in _catalog.Quests)if(candidate!=null&&candidate.Id==questId){quest=candidate;break;}
             if(quest==null)return;
             _building=true;_panel.SetMaximumLogicalHeight(0);
@@ -345,6 +449,10 @@ namespace Aevareth.UI
                     PlaceRow((RectTransform)begin.transform,top,144);FinishRow(face,top+162);
                 }
             }
+            BuildCodexRewards(ref index);
+        }
+        private void BuildCodexRewards(ref int index)
+        {
             var reward=Row("Owned Codex Milestones",index++,1);float rewardTop=18;
             RowText("Codex Rewards Title",reward,"Bonded Codex milestones",ref rewardTop,42,true);
             int owned=_session.GetOwnedMonsters(_starter,_monsters).Count;
