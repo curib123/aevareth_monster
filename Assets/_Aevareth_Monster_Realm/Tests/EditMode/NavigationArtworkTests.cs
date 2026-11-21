@@ -72,6 +72,27 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void HomeRewardsIconIsDistinctFromCurrencyArtwork()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PeriodicRewardsView>(true)).Single();
+                var icon = view.Launcher.transform.Find("Rewards Icon").GetComponent<Image>();
+                var expected = AssetDatabase.LoadAssetAtPath<Sprite>(Aevareth.Editor.HomeIconOnlyControlsAuthoring.RewardsIconPath);
+                var theme = CommerceUiTheme.Load();
+                Assert.That(expected, Is.Not.Null);
+                Assert.That(icon.sprite, Is.SameAs(expected), "ApplyRewardsArtwork must be saved before shipping the complete icon set.");
+                Assert.That(icon.sprite, Is.Not.SameAs(theme.Coin));
+                Assert.That(icon.sprite, Is.Not.SameAs(theme.Crystal));
+                Assert.That(new SerializedObject(view).FindProperty("_coinSprite").objectReferenceValue, Is.SameAs(theme.Coin));
+                Assert.That(view.Launcher.targetGraphic, Is.SameAs(icon));
+                Assert.That(icon.raycastTarget, Is.True);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test]
         public void HomeSleepControlUsesIconAndKeepsItsStateLabel()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");

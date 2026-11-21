@@ -66,6 +66,8 @@ namespace Aevareth.Editor
                 var hubScreen = canvasObject.GetComponent<HomeHubScreen>();
                 var hub = canvasObject.transform.Find("Hub Safe Area/Home Hub") as RectTransform;
                 if (theme == null || home == null || hubScreen == null || hub == null) throw new InvalidOperationException("The Home scene is incomplete.");
+                var rewardsIcon = AssetDatabase.LoadAssetAtPath<Sprite>(HomeIconOnlyControlsAuthoring.RewardsIconPath);
+                if (rewardsIcon == null) throw new InvalidOperationException("The imported Home Rewards icon is required.");
 
                 // ---- the tile on Home, mirroring the Sleep tile
                 var tile = NewUi("Home Rewards Button", hub, typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -80,7 +82,7 @@ namespace Aevareth.Editor
                 var colors = launcher.colors;
                 colors.highlightedColor = colors.selectedColor = new Color(1f, .93f, .78f); colors.pressedColor = new Color(.82f, .75f, .6f);
                 launcher.colors = colors;
-                CommerceUi.Art("Rewards Icon", tile.transform, theme.Coin, .16f, .34f, .84f, .94f);
+                CommerceUi.Art("Rewards Icon", tile.transform, rewardsIcon, .16f, .34f, .84f, .94f);
                 CommerceUi.Text("Rewards Label", tile.transform, "Rewards", theme, .06f, .06f, .94f, .30f, 40, true);
                 var badge = CommerceUi.Art("Rewards Badge", tile.transform, theme.Circle, .68f, .70f, .98f, 1.0f);
                 badge.color = new Color(.86f, .62f, .16f);

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Aevareth.Core;
 using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -9,10 +10,11 @@ using UnityEngine.UI;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Strips the parchment panel and caption from the Home Sleep and Rewards controls so only the icon remains (additive, idempotent, bindings untouched).</summary>
+    /// <summary>Explicit presentation edits for the existing Home Sleep and Rewards controls.</summary>
     public static class HomeIconOnlyControlsAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
+        public const string RewardsIconPath = "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/home-rewards.png";
         /// <summary>20% smaller than the full-rect icon, centered in its button.</summary>
         private static readonly Vector2 IconInsetMin = new Vector2(.1f, .1f);
         private static readonly Vector2 IconInsetMax = new Vector2(.9f, .9f);
@@ -45,6 +47,32 @@ namespace Aevareth.Editor
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.HomeIconOnlyControlsAuthoring.ApplyBatch</summary>
         public static void ApplyBatch() => Apply();
+
+        /// <summary>Assigns only the dedicated Home reward icon; wallets, reward currency and control geometry stay authored.</summary>
+        [MenuItem("Tools/Aevareth/Project/Apply Home Rewards Artwork")]
+        public static void ApplyRewardsArtwork()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            CommerceShellBuilder.Guard(allowScopedSession: true);
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(RewardsIconPath);
+            if (sprite == null) throw new InvalidOperationException("The imported Home Rewards icon is required.");
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PeriodicRewardsView>(true)).Single();
+                var icon = view.Launcher != null ? view.Launcher.transform.Find("Rewards Icon")?.GetComponent<Image>() : null;
+                if (icon == null) throw new InvalidOperationException("The existing Home Rewards launcher icon is missing.");
+                if (icon.sprite == sprite) return;
+                icon.sprite = sprite;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save Home Rewards artwork.");
+            }
+            finally { if (opened && scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+        }
 
         /// <summary>Removes the leftover gilded border behind the icon-only Sleep and Rewards buttons, shrinks both
         /// icons by 20%, and stacks them (Rewards above Sleep) directly above the companion health panel
