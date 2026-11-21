@@ -163,7 +163,7 @@ namespace Aevareth.Editor
             string[] names = { "Far", "Middle", "Foreground" };
             float[] heights = { camera.orthographicSize * 2.2f, camera.orthographicSize * 1.2f, camera.orthographicSize * .8f };
             float[] centers = { camera.transform.localPosition.y, -1.3f + heights[1] * .5f, -2f + heights[2] * .5f };
-            float[] factors = { .86f, .58f, .25f };float[] vertical = { 1f, .45f, .65f };
+            float[] factors = { .86f, .58f, .25f };float[] vertical = { 1f, .45f, 0f };
             var data = new SerializedObject(parallax);var layers = data.FindProperty("_layers");
             for (int depth = 0; depth < names.Length; depth++)
             {

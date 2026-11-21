@@ -66,6 +66,7 @@ namespace Aevareth.Tests.EditMode
                     var saved = Enumerable.Range(0, layers.arraySize).Select(layers.GetArrayElementAtIndex)
                         .Single(item => item.FindPropertyRelative("Transform").objectReferenceValue == tile.transform);
                     Assert.That(saved.FindPropertyRelative("Factor").vector2Value.x, Is.EqualTo(factors[depth]).Within(.001f));
+                    if (depth == 2) Assert.That(saved.FindPropertyRelative("Factor").vector2Value.y, Is.Zero, id + " foreground stays on the ground when the camera rises.");
                 }
             }
         }

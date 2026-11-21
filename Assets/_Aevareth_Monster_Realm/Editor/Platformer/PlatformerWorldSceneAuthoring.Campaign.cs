@@ -189,6 +189,41 @@ namespace Aevareth.Editor
             Debug.Log("First respawn " + id + " x=" + x + " wall=" + inner);
         }
 
+        // The foreground band sits on the ground in front of the character. A vertical factor above zero lifts it off the ground
+        // whenever the camera rises with a jump, so it stays fixed vertically and only the distant depths follow the camera.
+        [MenuItem("Tools/Aevareth/Project/Lock Campaign Foreground To Ground")]
+        public static void LockCampaignForegroundToGround()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string id in CampaignWorlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
+                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var fields = new SerializedObject(course.GetComponent<PlatformerParallax>());
+                    var layers = fields.FindProperty("_layers");
+                    int locked = 0;
+                    for (int i = 0; i < layers.arraySize; i++)
+                    {
+                        var layer = layers.GetArrayElementAtIndex(i);
+                        if (!((Transform)layer.FindPropertyRelative("Transform").objectReferenceValue).name.StartsWith("Foreground Tile", StringComparison.Ordinal)) continue;
+                        var factor = layer.FindPropertyRelative("Factor");
+                        factor.vector2Value = new Vector2(factor.vector2Value.x, 0f);
+                        locked++;
+                    }
+                    if (locked != 3) throw new InvalidOperationException("Expected three foreground tiles: " + id);
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save the foreground depth: " + id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("Tools/Aevareth/Project/Polish Campaign Labels")]
         public static void PolishCampaignLabels()
         {

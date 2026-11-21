@@ -170299,11 +170299,11 @@ MonoBehaviour:
   - Transform: {fileID: 8143021835215935580}
     Factor: {x: 0.58, y: 0.45}
   - Transform: {fileID: 2864488730255240341}
-    Factor: {x: 0.25, y: 0.65}
+    Factor: {x: 0.25, y: 0}
   - Transform: {fileID: 1764176272296078686}
-    Factor: {x: 0.25, y: 0.65}
+    Factor: {x: 0.25, y: 0}
   - Transform: {fileID: 832037458413295158}
-    Factor: {x: 0.25, y: 0.65}
+    Factor: {x: 0.25, y: 0}
 --- !u!114 &2253104183469533076
 MonoBehaviour:
   m_ObjectHideFlags: 0

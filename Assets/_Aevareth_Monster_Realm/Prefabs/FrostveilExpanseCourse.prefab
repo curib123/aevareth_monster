@@ -121963,11 +121963,11 @@ MonoBehaviour:
   - Transform: {fileID: 3906325361778309852}
     Factor: {x: 0.58, y: 0.45}
   - Transform: {fileID: 3845083850633925793}
-    Factor: {x: 0.25, y: 0.65}
+    Factor: {x: 0.25, y: 0}
   - Transform: {fileID: 8808252274145176155}
-    Factor: {x: 0.25, y: 0.65}
+    Factor: {x: 0.25, y: 0}
   - Transform: {fileID: 6548517407040781053}
-    Factor: {x: 0.25, y: 0.65}
+    Factor: {x: 0.25, y: 0}
 --- !u!114 &2971262975226746216
 MonoBehaviour:
   m_ObjectHideFlags: 0
