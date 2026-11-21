@@ -183,7 +183,7 @@ namespace Aevareth.UI
             {
                 if (point == null || !point.Matches(worldId, locationId)) continue;
                 _controls?.CancelHeldInput();
-                if (!point.RestoreCheckpoint()) return false;
+                if (!point.RestoreEntry()) return false;
                 Physics2D.SyncTransforms();
                 if (suppressArrivalInteraction) point.SuppressReturnUntilExit(_controls != null ? _controls.PlayerBody : null);
                 if (_camera != null) _camera.SnapToTarget();

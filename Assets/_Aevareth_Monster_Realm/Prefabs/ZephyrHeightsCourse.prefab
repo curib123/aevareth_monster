@@ -10639,6 +10639,7 @@ Transform:
   - {fileID: 2216891262020916451}
   - {fileID: 6251493907565112988}
   - {fileID: 6582130466771896595}
+  - {fileID: 8548882354101743694}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8150133773417929682
@@ -45997,6 +45998,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &3052507516217093588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8548882354101743694}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8548882354101743694
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052507516217093588}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -366.44995, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8957035673173398324}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3057783977792156115
 GameObject:
   m_ObjectHideFlags: 0
@@ -68992,6 +69024,7 @@ MonoBehaviour:
   _player: {fileID: 54294752209727420}
   _respawn: {fileID: 5071474294563331531}
   _checkpoint: {fileID: 567287965355887479}
+  _entry: {fileID: 0}
   _worldId: zephyr-heights
   _locationId: world-passage
   _alternativeLocationId: 
@@ -71422,6 +71455,7 @@ MonoBehaviour:
   _player: {fileID: 54294752209727420}
   _respawn: {fileID: 5071474294563331531}
   _checkpoint: {fileID: 1422164521030940110}
+  _entry: {fileID: 0}
   _worldId: zephyr-heights
   _locationId: return-passage
   _alternativeLocationId: 
@@ -94433,7 +94467,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 54294752209727420}
   _respawn: {fileID: 5071474294563331531}
-  _checkpoint: {fileID: 1545944074805947327}
+  _checkpoint: {fileID: 5090632336415358871}
+  _entry: {fileID: 8548882354101743694}
   _worldId: zephyr-heights
   _locationId: arrival
   _alternativeLocationId: 

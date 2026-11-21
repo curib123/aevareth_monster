@@ -37213,6 +37213,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1311908525498298742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2945908680788032291}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2945908680788032291
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1311908525498298742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -554.13, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2405323961172008282}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1314724012050953036
 GameObject:
   m_ObjectHideFlags: 0
@@ -74278,7 +74309,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 3161101480223052912}
   _respawn: {fileID: 2456283548461543306}
-  _checkpoint: {fileID: 7403210822397000752}
+  _checkpoint: {fileID: 7902933154196265988}
+  _entry: {fileID: 2945908680788032291}
   _worldId: umbral-hollow
   _locationId: arrival
   _alternativeLocationId: 
@@ -92635,6 +92667,7 @@ Transform:
   - {fileID: 7899764599836985558}
   - {fileID: 6160288423800508590}
   - {fileID: 4439289311829811523}
+  - {fileID: 2945908680788032291}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &319643309678411490
@@ -115198,6 +115231,7 @@ MonoBehaviour:
   _player: {fileID: 3161101480223052912}
   _respawn: {fileID: 2456283548461543306}
   _checkpoint: {fileID: 3945364575508426380}
+  _entry: {fileID: 0}
   _worldId: umbral-hollow
   _locationId: return-passage
   _alternativeLocationId: 
@@ -115585,6 +115619,7 @@ MonoBehaviour:
   _player: {fileID: 3161101480223052912}
   _respawn: {fileID: 2456283548461543306}
   _checkpoint: {fileID: 7151863186471052961}
+  _entry: {fileID: 0}
   _worldId: umbral-hollow
   _locationId: world-passage
   _alternativeLocationId: 

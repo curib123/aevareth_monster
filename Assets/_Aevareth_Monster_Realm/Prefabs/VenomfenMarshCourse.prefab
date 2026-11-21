@@ -7199,6 +7199,7 @@ MonoBehaviour:
   _player: {fileID: 4712805308927373049}
   _respawn: {fileID: 2141574930362410092}
   _checkpoint: {fileID: 1260324601793068754}
+  _entry: {fileID: 0}
   _worldId: venomfen-marsh
   _locationId: return-passage
   _alternativeLocationId: 
@@ -35654,6 +35655,7 @@ MonoBehaviour:
   _player: {fileID: 4712805308927373049}
   _respawn: {fileID: 2141574930362410092}
   _checkpoint: {fileID: 1344109279215164326}
+  _entry: {fileID: 0}
   _worldId: venomfen-marsh
   _locationId: world-passage
   _alternativeLocationId: 
@@ -81311,6 +81313,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d0d02cd36134d87a9d75ecdcc532c74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.AevarethSafeArea
+--- !u!1 &4895351520263343835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1378422752805026316}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1378422752805026316
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4895351520263343835}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -590.45, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8371833485035366393}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4918028951392082313
 GameObject:
   m_ObjectHideFlags: 0
@@ -104809,6 +104842,7 @@ Transform:
   - {fileID: 2092490093803964406}
   - {fileID: 4981889674278754121}
   - {fileID: 2136043166703095438}
+  - {fileID: 1378422752805026316}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2366679651625378205
@@ -155812,7 +155846,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 4712805308927373049}
   _respawn: {fileID: 2141574930362410092}
-  _checkpoint: {fileID: 5485414127927762162}
+  _checkpoint: {fileID: 6953489738176214868}
+  _entry: {fileID: 1378422752805026316}
   _worldId: venomfen-marsh
   _locationId: arrival
   _alternativeLocationId: 

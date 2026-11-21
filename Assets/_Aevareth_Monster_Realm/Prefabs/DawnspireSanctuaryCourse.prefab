@@ -4091,6 +4091,7 @@ Transform:
   - {fileID: 1399642657807829396}
   - {fileID: 810224735972865507}
   - {fileID: 8805022944214334939}
+  - {fileID: 166767979347843312}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3681351924970660877
@@ -33768,7 +33769,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 2279292729356939863}
   _respawn: {fileID: 2605323075570274939}
-  _checkpoint: {fileID: 3300151294009497817}
+  _checkpoint: {fileID: 5005962178178982726}
+  _entry: {fileID: 166767979347843312}
   _worldId: dawnspire-sanctuary
   _locationId: arrival
   _alternativeLocationId: 
@@ -63058,6 +63060,7 @@ MonoBehaviour:
   _player: {fileID: 2279292729356939863}
   _respawn: {fileID: 2605323075570274939}
   _checkpoint: {fileID: 3815104161576109719}
+  _entry: {fileID: 0}
   _worldId: dawnspire-sanctuary
   _locationId: return-passage
   _alternativeLocationId: 
@@ -68078,6 +68081,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &4013344605688866945
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 166767979347843312}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &166767979347843312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013344605688866945}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -513.32996, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3415919120672504055}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4016750222534094367
 GameObject:
   m_ObjectHideFlags: 0
@@ -87697,6 +87731,7 @@ MonoBehaviour:
   _player: {fileID: 2279292729356939863}
   _respawn: {fileID: 2605323075570274939}
   _checkpoint: {fileID: 5959934889828674816}
+  _entry: {fileID: 0}
   _worldId: dawnspire-sanctuary
   _locationId: world-passage
   _alternativeLocationId: 

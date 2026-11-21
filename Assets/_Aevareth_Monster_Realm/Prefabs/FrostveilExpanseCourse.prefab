@@ -27264,6 +27264,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1493571062482651443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7694849581556217290}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7694849581556217290
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493571062482651443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -468.44995, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3084201968719862634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1493880054763125861
 GameObject:
   m_ObjectHideFlags: 0
@@ -29990,7 +30021,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 7185619555094357252}
   _respawn: {fileID: 2971262975226746216}
-  _checkpoint: {fileID: 2074249909852045873}
+  _checkpoint: {fileID: 8338278751535581947}
+  _entry: {fileID: 7694849581556217290}
   _worldId: frostveil-expanse
   _locationId: arrival
   _alternativeLocationId: 
@@ -117297,6 +117329,7 @@ MonoBehaviour:
   _player: {fileID: 7185619555094357252}
   _respawn: {fileID: 2971262975226746216}
   _checkpoint: {fileID: 6402414469378712376}
+  _entry: {fileID: 0}
   _worldId: frostveil-expanse
   _locationId: return-passage
   _alternativeLocationId: 
@@ -121900,6 +121933,7 @@ Transform:
   - {fileID: 1167236532749513613}
   - {fileID: 5931530528398663485}
   - {fileID: 5161241298426491797}
+  - {fileID: 7694849581556217290}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1295737305792450569
@@ -128402,6 +128436,7 @@ MonoBehaviour:
   _player: {fileID: 7185619555094357252}
   _respawn: {fileID: 2971262975226746216}
   _checkpoint: {fileID: 561627500420911811}
+  _entry: {fileID: 0}
   _worldId: frostveil-expanse
   _locationId: world-passage
   _alternativeLocationId: 

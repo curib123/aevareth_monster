@@ -11,6 +11,8 @@ namespace Aevareth.UI
         [SerializeField] private Rigidbody2D _player;
         [SerializeField] private PlatformerRespawn _respawn;
         [SerializeField] private Transform _checkpoint;
+        [Tooltip("Optional. Where opening the course on this location places the character instead of the checkpoint.")]
+        [SerializeField] private Transform _entry;
         [SerializeField] private string _worldId;
         [SerializeField] private string _locationId;
         [SerializeField] private string _alternativeLocationId;
@@ -114,15 +116,20 @@ namespace Aevareth.UI
 
         internal bool HasCheckpoint => _player != null && _respawn != null && _checkpoint != null;
 
-        public bool RestoreCheckpoint()
+        public bool RestoreCheckpoint() => RestoreAt(_checkpoint);
+
+        // Opening the course on this location starts at its authored first respawn; walking onto the location still saves its checkpoint.
+        public bool RestoreEntry() => RestoreAt(_entry != null ? _entry : _checkpoint);
+
+        private bool RestoreAt(Transform at)
         {
             if (!HasCheckpoint) return false;
-            var position = _checkpoint.position;
+            var position = at.position;
             _player.linearVelocity = Vector2.zero;
             _player.angularVelocity = 0f;
             _player.transform.position = new Vector3(position.x, position.y, _player.transform.position.z);
             _player.position = position;
-            _respawn.SetCheckpoint(_checkpoint);
+            _respawn.SetCheckpoint(at);
             return true;
         }
 

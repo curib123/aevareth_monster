@@ -3845,6 +3845,7 @@ MonoBehaviour:
   _player: {fileID: 4462521993002319944}
   _respawn: {fileID: 2867705287249892280}
   _checkpoint: {fileID: 1056821982908196890}
+  _entry: {fileID: 0}
   _worldId: tideglass-coast
   _locationId: sigil-passage
   _alternativeLocationId: 
@@ -29838,6 +29839,7 @@ Transform:
   - {fileID: 6598667415457277019}
   - {fileID: 8515320645331236478}
   - {fileID: 6864992920161642943}
+  - {fileID: 9102118288914705989}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5571109002682810660
@@ -57315,6 +57317,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &5236295024145532001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9102118288914705989}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9102118288914705989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5236295024145532001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -248.12999, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6048788140828394757}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5244752953053437573
 GameObject:
   m_ObjectHideFlags: 0
@@ -99296,7 +99329,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 4462521993002319944}
   _respawn: {fileID: 2867705287249892280}
-  _checkpoint: {fileID: 5066118184789381017}
+  _checkpoint: {fileID: 2176067930203085317}
+  _entry: {fileID: 9102118288914705989}
   _worldId: tideglass-coast
   _locationId: arrival
   _alternativeLocationId: 
@@ -103735,6 +103769,7 @@ MonoBehaviour:
   _player: {fileID: 4462521993002319944}
   _respawn: {fileID: 2867705287249892280}
   _checkpoint: {fileID: 7202662458474408939}
+  _entry: {fileID: 0}
   _worldId: tideglass-coast
   _locationId: world-passage
   _alternativeLocationId: 

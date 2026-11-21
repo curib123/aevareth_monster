@@ -506,6 +506,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d0d02cd36134d87a9d75ecdcc532c74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.AevarethSafeArea
+--- !u!1 &191971662535860166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2358827828817075090}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2358827828817075090
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191971662535860166}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -287.55, y: 0.34871557, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8052187674323552288}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &258277831135497115
 GameObject:
   m_ObjectHideFlags: 0
@@ -1412,6 +1443,7 @@ MonoBehaviour:
   _player: {fileID: 5222423993139115301}
   _respawn: {fileID: 40108752426131979}
   _checkpoint: {fileID: 5396189521952759797}
+  _entry: {fileID: 0}
   _worldId: verdant-reach
   _locationId: world-passage
   _alternativeLocationId: 
@@ -4777,6 +4809,7 @@ Transform:
   - {fileID: 8707040364578702611}
   - {fileID: 3310250824840685785}
   - {fileID: 8001234567000000001}
+  - {fileID: 2358827828817075090}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1300026114874676585
@@ -9594,6 +9627,7 @@ MonoBehaviour:
   _player: {fileID: 5222423993139115301}
   _respawn: {fileID: 40108752426131979}
   _checkpoint: {fileID: 3736194722130672372}
+  _entry: {fileID: 2358827828817075090}
   _worldId: verdant-reach
   _locationId: arrival
   _alternativeLocationId: 

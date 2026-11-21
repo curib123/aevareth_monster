@@ -133,7 +133,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCaseSource(nameof(WorldIds))]
-        public void FirstEntryPlacesTheCharacterAtTheCourseEntrySpawn(string worldId)
+        public void FirstEntryPlacesTheCharacterAtTheWestEdgeAndTheArrivalCheckpointStaysAtArrival(string worldId)
         {
             var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
             try
@@ -144,12 +144,18 @@ namespace Aevareth.Tests.EditMode
                 try
                 {
                     var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
-                    var spawn = view.transform.Find("Entry Spawn");
-                    Assert.That(spawn, Is.Not.Null, worldId);
+                    var wall = view.transform.Find("Course Boundaries/West Boundary").GetComponent<BoxCollider2D>();
+                    float inner = wall.transform.TransformPoint(wall.offset).x + wall.size.x * wall.transform.lossyScale.x * .5f;
                     var arrival = view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(worldId, "arrival"));
+                    var fields = new SerializedObject(arrival);
+                    var player = (Rigidbody2D)fields.FindProperty("_player").objectReferenceValue;
+                    var respawn = (PlatformerRespawn)fields.FindProperty("_respawn").objectReferenceValue;
+                    Assert.That(arrival.RestoreEntry(), Is.True, worldId);
+                    Assert.That(player.position.x - inner, Is.InRange(0f, 3f), worldId + " must first respawn at the west edge.");
+                    var spawn = (Transform)new SerializedObject(respawn).FindProperty("_spawn").objectReferenceValue;
+                    Assert.That((Vector2)spawn.position, Is.EqualTo(player.position), worldId + " falls at the start return to it.");
                     Assert.That(arrival.RestoreCheckpoint(), Is.True, worldId);
-                    var player = (Rigidbody2D)new SerializedObject(arrival).FindProperty("_player").objectReferenceValue;
-                    Assert.That(player.position, Is.EqualTo((Vector2)spawn.position), worldId + " must first respawn at its start point.");
+                    Assert.That(Mathf.Abs(player.position.x - arrival.transform.position.x), Is.LessThan(3f), worldId + " arrival keeps its own checkpoint.");
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }

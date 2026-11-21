@@ -121,31 +121,72 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
-        // A first entry restores the arrival checkpoint, so that checkpoint is the course's Entry Spawn, as Verdant Reach authors it.
+        // Opening a world at its first location places the character at the course's west edge, in front of the boundary wall.
+        // The arrival checkpoint stays where it was, so a fall after reaching it still returns there.
         [MenuItem("Tools/Aevareth/Project/Align Campaign First Respawn")]
         public static void AlignCampaignFirstRespawn()
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
-            foreach (string id in CampaignWorlds)
+            foreach (string id in CampaignWorlds.Prepend("verdant-reach"))
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
-                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + (id == "verdant-reach" ? "Verdant" : map.DisplayName.Replace(" ", "")) + "Course.prefab";
                 var course = PrefabUtility.LoadPrefabContents(path);
                 try
                 {
-                    var entry = course.transform.Find("Entry Spawn");
-                    var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(id, "arrival"));
-                    if (entry == null) throw new InvalidOperationException("The course needs its Entry Spawn: " + id);
-                    var fields = new SerializedObject(arrival);
-                    fields.FindProperty("_checkpoint").objectReferenceValue = entry;
-                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    PlaceFirstRespawn(course, id);
                     if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save the first respawn: " + id);
                 }
                 finally { PrefabUtility.UnloadPrefabContents(course); }
             }
+            // Verdant Reach's saved scene shortens its course, so its west edge is read from the scene instance.
+            var scene = EditorSceneManager.OpenScene(CampaignRoot + "Scenes/Platformer/Verdant Reach.unity", OpenSceneMode.Additive);
+            try
+            {
+                PlaceFirstRespawn(scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single().gameObject, "verdant-reach");
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Verdant Reach first respawn.");
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
             AssetDatabase.SaveAssets();
+        }
+
+        private static void PlaceFirstRespawn(GameObject course, string id)
+        {
+            var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(id, "arrival"));
+            var fields = new SerializedObject(arrival);
+            var player = ((Rigidbody2D)fields.FindProperty("_player").objectReferenceValue).GetComponent<CapsuleCollider2D>();
+            var wall = course.transform.Find("Course Boundaries/West Boundary").GetComponent<BoxCollider2D>();
+            var entry = course.transform.Find("Entry Spawn");
+            if (entry == null) throw new InvalidOperationException("The course needs its Entry Spawn: " + id);
+            float halfWidth = player.size.x * Mathf.Abs(player.transform.lossyScale.x) * .5f;
+            float inner = wall.transform.TransformPoint(wall.offset).x + Mathf.Abs(wall.size.x * wall.transform.lossyScale.x) * .5f;
+            var ground = course.GetComponentsInChildren<BoxCollider2D>(true).Where(item => item.enabled && !item.isTrigger && item != wall).ToArray();
+            var triggers = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Select(point => point.GetComponent<BoxCollider2D>()).ToArray();
+            float y = entry.position.y, x = float.NaN;
+            for (int sample = 0; sample <= 120 && float.IsNaN(x); sample++)
+            {
+                float candidate = inner + halfWidth + .6f + sample * .1f;
+                bool supported = ground.Any(item =>
+                {
+                    float half = Mathf.Abs(item.size.x * item.transform.lossyScale.x) * .5f, center = item.transform.TransformPoint(item.offset).x;
+                    float top = item.transform.TransformPoint(item.offset + Vector2.up * item.size.y * .5f).y;
+                    return candidate >= center - half + halfWidth && candidate <= center + half - halfWidth && Mathf.Abs(y - top) < .1f;
+                });
+                bool clear = triggers.All(trigger => Mathf.Abs(candidate - trigger.transform.position.x) > Mathf.Abs(trigger.size.x * trigger.transform.lossyScale.x) * .5f + halfWidth);
+                if (supported && clear) x = candidate;
+            }
+            if (float.IsNaN(x)) throw new InvalidOperationException("The west edge needs stable, clear ground: " + id);
+            var first = course.transform.Find("First Respawn");
+            if (first == null) { first = new GameObject("First Respawn").transform; first.SetParent(course.transform, false); }
+            first.position = new Vector3(x, y, entry.position.z);
+            fields.FindProperty("_entry").objectReferenceValue = first;
+            var arrivalCheckpoint = course.transform.Find("Checkpoint - arrival");
+            if (arrivalCheckpoint != null) fields.FindProperty("_checkpoint").objectReferenceValue = arrivalCheckpoint;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            Debug.Log("First respawn " + id + " x=" + x + " wall=" + inner);
         }
 
         [MenuItem("Tools/Aevareth/Project/Polish Campaign Labels")]

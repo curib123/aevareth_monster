@@ -54649,6 +54649,7 @@ MonoBehaviour:
   _player: {fileID: 4443915887984787998}
   _respawn: {fileID: 2253104183469533076}
   _checkpoint: {fileID: 3051570817914441470}
+  _entry: {fileID: 0}
   _worldId: astral-reverie
   _locationId: world-passage
   _alternativeLocationId: 
@@ -83759,6 +83760,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &4635465764657794623
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6920725267064303964}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6920725267064303964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4635465764657794623}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -623.49, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4978260870819830228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4638371522109507229
 GameObject:
   m_ObjectHideFlags: 0
@@ -94943,6 +94975,7 @@ MonoBehaviour:
   _player: {fileID: 4443915887984787998}
   _respawn: {fileID: 2253104183469533076}
   _checkpoint: {fileID: 1352525896490062133}
+  _entry: {fileID: 0}
   _worldId: astral-reverie
   _locationId: return-passage
   _alternativeLocationId: 
@@ -170236,6 +170269,7 @@ Transform:
   - {fileID: 4261009774203999441}
   - {fileID: 1158794674499242841}
   - {fileID: 7380240348497062597}
+  - {fileID: 6920725267064303964}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1301257803319100407
@@ -179184,7 +179218,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 4443915887984787998}
   _respawn: {fileID: 2253104183469533076}
-  _checkpoint: {fileID: 296536823034377466}
+  _checkpoint: {fileID: 7457883057976779219}
+  _entry: {fileID: 6920725267064303964}
   _worldId: astral-reverie
   _locationId: arrival
   _alternativeLocationId: 

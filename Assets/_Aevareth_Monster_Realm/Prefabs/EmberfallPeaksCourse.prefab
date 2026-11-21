@@ -8945,6 +8945,7 @@ Transform:
   - {fileID: 472684346196023467}
   - {fileID: 6044184546438981332}
   - {fileID: 4429805701439122870}
+  - {fileID: 3641425714633829120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5648605265020843182
@@ -38030,6 +38031,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &2488218830017887502
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3641425714633829120}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3641425714633829120
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2488218830017887502}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -309.32996, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6199899500065759435}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2488867858981018583
 GameObject:
   m_ObjectHideFlags: 0
@@ -44629,6 +44661,7 @@ MonoBehaviour:
   _player: {fileID: 5553795065529359206}
   _respawn: {fileID: 2037280288931624987}
   _checkpoint: {fileID: 5533561831608627553}
+  _entry: {fileID: 0}
   _worldId: emberfall-peaks
   _locationId: world-passage
   _alternativeLocationId: 
@@ -55336,7 +55369,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 5553795065529359206}
   _respawn: {fileID: 2037280288931624987}
-  _checkpoint: {fileID: 4281656486847447173}
+  _checkpoint: {fileID: 8847024217311573745}
+  _entry: {fileID: 3641425714633829120}
   _worldId: emberfall-peaks
   _locationId: arrival
   _alternativeLocationId: 
@@ -75342,6 +75376,7 @@ MonoBehaviour:
   _player: {fileID: 5553795065529359206}
   _respawn: {fileID: 2037280288931624987}
   _checkpoint: {fileID: 1835412610137379051}
+  _entry: {fileID: 0}
   _worldId: emberfall-peaks
   _locationId: return-passage
   _alternativeLocationId: 

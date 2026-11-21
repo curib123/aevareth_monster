@@ -15526,7 +15526,8 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 386804648061633557}
   _respawn: {fileID: 8525564003349698865}
-  _checkpoint: {fileID: 5435474435456158038}
+  _checkpoint: {fileID: 4069225631317367212}
+  _entry: {fileID: 8739358820059399308}
   _worldId: stormforge-reach
   _locationId: arrival
   _alternativeLocationId: 
@@ -31112,6 +31113,7 @@ Transform:
   - {fileID: 2085300575300134904}
   - {fileID: 8698131385676101463}
   - {fileID: 6609002303399111150}
+  - {fileID: 8739358820059399308}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5102403057213671141
@@ -74392,6 +74394,7 @@ MonoBehaviour:
   _player: {fileID: 386804648061633557}
   _respawn: {fileID: 8525564003349698865}
   _checkpoint: {fileID: 1452117030919136920}
+  _entry: {fileID: 0}
   _worldId: stormforge-reach
   _locationId: world-passage
   _alternativeLocationId: 
@@ -117183,6 +117186,7 @@ MonoBehaviour:
   _player: {fileID: 386804648061633557}
   _respawn: {fileID: 8525564003349698865}
   _checkpoint: {fileID: 4228757382016411459}
+  _entry: {fileID: 0}
   _worldId: stormforge-reach
   _locationId: return-passage
   _alternativeLocationId: 
@@ -127683,6 +127687,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &8384905668135114660
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8739358820059399308}
+  m_Layer: 0
+  m_Name: First Respawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8739358820059399308
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8384905668135114660}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -419.08997, y: 0.03, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5415715826143022990}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8385154232981502144
 GameObject:
   m_ObjectHideFlags: 0
