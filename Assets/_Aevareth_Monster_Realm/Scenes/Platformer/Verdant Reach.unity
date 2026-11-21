@@ -7595,6 +7595,7 @@ MonoBehaviour:
     LocationId: world-passage
     AlternativeLocationId: 
     Identity: 
+    ScenarioSpawnId: 
     StaysAfterStepId: 
     PracticeSign: {fileID: 0}
 --- !u!1 &1212629425
@@ -12759,15 +12760,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _bounds.x
-      value: -186.09999
+      value: -189.02126
       objectReference: {fileID: 0}
     - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _bounds.width
-      value: 360
+      value: 334.38983
       objectReference: {fileID: 0}
+    - target: {fileID: 7941502590282359364, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: _endBoundaryArtwork
+      value: 
+      objectReference: {fileID: 1877577458}
     - target: {fileID: 8013898295198537961, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 174.30002
+      value: 145.06859
       objectReference: {fileID: 0}
     - target: {fileID: 8052187674323552288, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
