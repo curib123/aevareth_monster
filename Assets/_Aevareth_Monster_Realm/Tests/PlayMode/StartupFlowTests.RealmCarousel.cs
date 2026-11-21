@@ -36,7 +36,8 @@ namespace Aevareth.Tests.PlayMode
             EventSystem.current.SetSelectedGameObject(FindButton("StarterChoice_leafkit").gameObject);
             yield return Press(Key.RightArrow);Assert.That(selection.SelectedId,Is.EqualTo("aquafin"));
             yield return new WaitForSecondsRealtime(.3f);Assert.That(scroll.horizontalNormalizedPosition,Is.EqualTo(.5f).Within(.03f));
-            Assert.That(selection.GetComponentsInChildren<Text>().Any(t=>t.text.Contains("Aquafin")&&t.text.Contains("selected")),Is.True);
+            Assert.That(selection.SelectedIndex,Is.EqualTo(1));
+            Assert.That(selection.GetComponentsInChildren<Text>().Any(t=>t.text=="2 / 3"),Is.True,"The compact counter follows the selected card.");
             yield return UiAuditRecorder.Capture("realm-starter-horizontal-selected-aquafin");
             yield return Press(Key.DownArrow);Assert.That(EventSystem.current.currentSelectedGameObject,Is.EqualTo(FindButton("ConfirmSelectionButton").gameObject));
             yield return Press(Key.Enter);yield return WaitScene(JourneyStartup.WorldScene);

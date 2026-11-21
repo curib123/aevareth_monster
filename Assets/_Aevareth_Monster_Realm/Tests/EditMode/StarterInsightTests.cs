@@ -12,7 +12,7 @@ using UnityEngine.UI;
 namespace Aevareth.Tests.EditMode
 {
     /// <summary>
-    /// The saved starter selection shows each starter's level-1 stats, its four opening moves with learn levels and runes, its
+    /// Starter details preserve each starter's starting-level stats, four opening moves with learn levels and runes, its
     /// first own-element skill and its first-world matchup, and recommends Leafkit with a badge and as the default choice.
     /// </summary>
     public sealed class StarterInsightTests
@@ -38,6 +38,8 @@ namespace Aevareth.Tests.EditMode
                 var badges = Enumerable.Range(0, 3).Select(i => (GameObject)fields.FindProperty("_recommendedBadges").GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
                 var advice = (Text)fields.FindProperty("_insightAdvice").objectReferenceValue;
                 var elementSkill = (Text)fields.FindProperty("_elementSkill").objectReferenceValue;
+                var detailLevel = (Text)fields.FindProperty("_starterDetailsLevel").objectReferenceValue;
+                Assert.That(detailLevel, Is.Not.Null, "Run StarterInsightAuthoring.ApplyBatch to author the details presentation.");
                 var world = (MapDefinition)fields.FindProperty("_firstWorld").objectReferenceValue;
                 Assert.That(world, Is.Not.Null);
                 Assert.That(stats.Concat(names).Concat(levels).Concat(new[] { advice, elementSkill }).All(t => t != null), Is.True);
@@ -46,23 +48,30 @@ namespace Aevareth.Tests.EditMode
                 for (int choice = 0; choice < ids.Length; choice++)
                 {
                     screen.PreviewChoice(choice);
+                    screen.PreviewStarterDetails(true);
+                    Assert.That(screen.StarterDetailsOpen, Is.True);
                     var monster = (MonsterDefinition)fields.FindProperty("_choiceMonsters").GetArrayElementAtIndex(choice).objectReferenceValue;
-                    var level1 = MonsterStats.For(monster, ChoiceSelectionScreen.StartingLevel);
-                    Assert.That(stats.Select(t => t.text), Is.EqualTo(new[] { level1.MaxHp.ToString(), level1.Offence.ToString(),
-                        level1.Defence.ToString(), (level1.CriticalChance * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" }), monster.Id);
+                    var startingStats = MonsterStats.For(monster, ChoiceSelectionScreen.StartingLevel);
+                    Assert.That(stats.Select(t => t.text), Is.EqualTo(new[] { startingStats.MaxHp.ToString(), startingStats.Offence.ToString(),
+                        startingStats.Defence.ToString(), (startingStats.CriticalChance * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" }), monster.Id);
+                    Assert.That(stats.Concat(names).Concat(levels).Concat(new[] { advice, elementSkill, detailLevel })
+                        .All(text => text.gameObject.activeInHierarchy), Is.True, "Every existing insight remains readable in Details.");
                     var opening = SkillLearning.Progression(monster).Take(4).ToArray();
                     Assert.That(names.Select(t => t.text), Is.EqualTo(opening.Select(skill => skill.DisplayName)), monster.Id);
                     Assert.That(levels.Select(t => t.text), Is.EqualTo(opening.Select(skill => "Lv " + SkillLearning.UnlockLevel(monster, skill))), monster.Id);
                     Assert.That(icons.All(icon => icon.enabled && icon.sprite != null), Is.True, monster.Id + " shows every opening rune.");
                     var own = SkillLearning.Progression(monster).First(skill => skill.Element == monster.Element);
                     StringAssert.Contains(own.DisplayName, elementSkill.text, monster.Id);
-                    StringAssert.StartsWith("Starts at Lv " + GameBalance.Current.StarterLevel, elementSkill.text, "Stats are shown at the starting level.");
+                    Assert.That(elementSkill.text, Is.EqualTo("First " + Elements.DisplayName(monster.Element) + " skill · " +
+                        own.DisplayName + " · Lv " + SkillLearning.UnlockLevel(monster, own)), monster.Id);
+                    Assert.That(detailLevel.text, Is.EqualTo("Lv " + ChoiceSelectionScreen.StartingLevel), "Stats use the separate starting-level label.");
                     Assert.That(badges.Select(badge => badge.activeSelf), Is.EqualTo(new[] { true, false, false }), "Only the recommended card is badged.");
-                    bool recommended = ids[choice] == screen.RecommendedId;
-                    Assert.That(advice.text.Contains("Recommended"), Is.EqualTo(recommended), monster.Id);
+                    Assert.That(advice.text.Contains("Recommended"), Is.False, "The existing ribbon already identifies the recommendation.");
                     StringAssert.Contains(world.DisplayName, advice.text, monster.Id);
                     int taken = Elements.EffectivenessPercent(world.Element, monster.Element);
                     StringAssert.Contains(taken > 100 ? "extra damage" : taken < 100 ? "Resists" : "normal damage", advice.text, monster.Id);
+                    screen.PreviewStarterDetails(false);
+                    Assert.That(screen.StarterDetailsOpen, Is.False);
                 }
                 Assert.That(Elements.EffectivenessPercent(world.Element, MapElement.Grass), Is.LessThanOrEqualTo(
                     Mathf.Min(Elements.EffectivenessPercent(world.Element, MapElement.Water), Elements.EffectivenessPercent(world.Element, MapElement.Fire))),
