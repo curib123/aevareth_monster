@@ -121,6 +121,33 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
+        // A first entry restores the arrival checkpoint, so that checkpoint is the course's Entry Spawn, as Verdant Reach authors it.
+        [MenuItem("Tools/Aevareth/Project/Align Campaign First Respawn")]
+        public static void AlignCampaignFirstRespawn()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            foreach (string id in CampaignWorlds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
+                string path = id == "tideglass-coast" ? PlaceholderPath : CampaignRoot + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
+                var course = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var entry = course.transform.Find("Entry Spawn");
+                    var arrival = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(id, "arrival"));
+                    if (entry == null) throw new InvalidOperationException("The course needs its Entry Spawn: " + id);
+                    var fields = new SerializedObject(arrival);
+                    fields.FindProperty("_checkpoint").objectReferenceValue = entry;
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save the first respawn: " + id);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(course); }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("Tools/Aevareth/Project/Polish Campaign Labels")]
         public static void PolishCampaignLabels()
         {

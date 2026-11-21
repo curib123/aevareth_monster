@@ -55336,7 +55336,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 5553795065529359206}
   _respawn: {fileID: 2037280288931624987}
-  _checkpoint: {fileID: 8847024217311573745}
+  _checkpoint: {fileID: 4281656486847447173}
   _worldId: emberfall-peaks
   _locationId: arrival
   _alternativeLocationId: 

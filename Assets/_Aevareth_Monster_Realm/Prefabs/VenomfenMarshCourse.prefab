@@ -155812,7 +155812,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 4712805308927373049}
   _respawn: {fileID: 2141574930362410092}
-  _checkpoint: {fileID: 6953489738176214868}
+  _checkpoint: {fileID: 5485414127927762162}
   _worldId: venomfen-marsh
   _locationId: arrival
   _alternativeLocationId: 

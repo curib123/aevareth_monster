@@ -94433,7 +94433,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 54294752209727420}
   _respawn: {fileID: 5071474294563331531}
-  _checkpoint: {fileID: 5090632336415358871}
+  _checkpoint: {fileID: 1545944074805947327}
   _worldId: zephyr-heights
   _locationId: arrival
   _alternativeLocationId: 

@@ -179184,7 +179184,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 4443915887984787998}
   _respawn: {fileID: 2253104183469533076}
-  _checkpoint: {fileID: 7457883057976779219}
+  _checkpoint: {fileID: 296536823034377466}
   _worldId: astral-reverie
   _locationId: arrival
   _alternativeLocationId: 

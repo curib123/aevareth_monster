@@ -33768,7 +33768,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 2279292729356939863}
   _respawn: {fileID: 2605323075570274939}
-  _checkpoint: {fileID: 5005962178178982726}
+  _checkpoint: {fileID: 3300151294009497817}
   _worldId: dawnspire-sanctuary
   _locationId: arrival
   _alternativeLocationId: 

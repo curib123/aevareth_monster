@@ -133,6 +133,30 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCaseSource(nameof(WorldIds))]
+        public void FirstEntryPlacesTheCharacterAtTheCourseEntrySpawn(string worldId)
+        {
+            var atlas = EditorSceneManager.OpenPreviewScene(AtlasPath);
+            try
+            {
+                var owner = atlas.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldMapScreen>(true)).Single();
+                string path = CourseEntry(owner, worldId).FindPropertyRelative("ScenePath").stringValue;
+                var scene = EditorSceneManager.OpenPreviewScene(path);
+                try
+                {
+                    var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                    var spawn = view.transform.Find("Entry Spawn");
+                    Assert.That(spawn, Is.Not.Null, worldId);
+                    var arrival = view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(point => point.Matches(worldId, "arrival"));
+                    Assert.That(arrival.RestoreCheckpoint(), Is.True, worldId);
+                    var player = (Rigidbody2D)new SerializedObject(arrival).FindProperty("_player").objectReferenceValue;
+                    Assert.That(player.position, Is.EqualTo((Vector2)spawn.position), worldId + " must first respawn at its start point.");
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(atlas); }
+        }
+
+        [TestCaseSource(nameof(WorldIds))]
         public void SavedMonsterEncountersFitPortraitCameraFromEasternAndWesternCheckpoints(string worldId)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";

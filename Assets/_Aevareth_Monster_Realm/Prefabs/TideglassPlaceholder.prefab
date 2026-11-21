@@ -99296,7 +99296,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 4462521993002319944}
   _respawn: {fileID: 2867705287249892280}
-  _checkpoint: {fileID: 2176067930203085317}
+  _checkpoint: {fileID: 5066118184789381017}
   _worldId: tideglass-coast
   _locationId: arrival
   _alternativeLocationId: 

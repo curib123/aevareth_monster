@@ -74278,7 +74278,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 3161101480223052912}
   _respawn: {fileID: 2456283548461543306}
-  _checkpoint: {fileID: 7902933154196265988}
+  _checkpoint: {fileID: 7403210822397000752}
   _worldId: umbral-hollow
   _locationId: arrival
   _alternativeLocationId: 

@@ -15526,7 +15526,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 386804648061633557}
   _respawn: {fileID: 8525564003349698865}
-  _checkpoint: {fileID: 4069225631317367212}
+  _checkpoint: {fileID: 5435474435456158038}
   _worldId: stormforge-reach
   _locationId: arrival
   _alternativeLocationId: 

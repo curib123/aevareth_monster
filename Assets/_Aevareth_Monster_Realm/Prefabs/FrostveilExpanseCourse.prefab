@@ -29990,7 +29990,7 @@ MonoBehaviour:
   _owner: {fileID: 0}
   _player: {fileID: 7185619555094357252}
   _respawn: {fileID: 2971262975226746216}
-  _checkpoint: {fileID: 8338278751535581947}
+  _checkpoint: {fileID: 2074249909852045873}
   _worldId: frostveil-expanse
   _locationId: arrival
   _alternativeLocationId: 
