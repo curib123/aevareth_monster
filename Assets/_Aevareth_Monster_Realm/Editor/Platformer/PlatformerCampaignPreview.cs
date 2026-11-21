@@ -22,8 +22,8 @@ namespace Aevareth.Editor
 
         [Serializable] private sealed class Shot
         {
-            public string WorldId, ScenePath, LocationId, ImagePath;
-            public Vector3 CameraPosition;
+            public string WorldId, ScenePath, LocationId, PreviewLabel, ImagePath, BoundaryArtwork;
+            public Vector3 CameraPosition, PlayerPosition;
             public string HudTitle, HudObjective;
         }
 
@@ -123,14 +123,16 @@ namespace Aevareth.Editor
                 .Distinct(StringComparer.Ordinal).ToArray();
             if (labels.Length == 0 || labels.Any(label => label.Any(character =>
                 !(character >= 'a' && character <= 'z') && !(character >= '0' && character <= '9') && character != '-')))
-                throw new InvalidOperationException("Preview locations must be arrival, main, secret, guardian or authored location IDs.");
+                throw new InvalidOperationException("Preview locations must be boundary-start, boundary-end, arrival, main, secret, guardian or authored location IDs.");
             return labels;
         }
 
         private static string ResolveLocation(MapDefinition map, RealmAdventureCatalog catalog, string label)
         {
             string id = label;
-            if (label == "main")
+            if (label == "boundary-start") id = "arrival";
+            else if (label == "boundary-end") id = map.Id == "tideglass-coast" ? "sigil-passage" : "world-passage";
+            else if (label == "main")
             {
                 var chapter = catalog.Chapters.Single(item => item.MapId == map.Id);
                 id = catalog.FindActivity(chapter.MainActivityIds[chapter.MainActivityIds.Length / 2])?.NodeId;
@@ -170,6 +172,14 @@ namespace Aevareth.Editor
                 var canvas = course.GetComponentsInChildren<Canvas>(true).Single(item => item.name == "Platformer HUD");
                 if (follow == null || canvas.GetComponent<CanvasScaler>() == null)
                     throw new InvalidOperationException("The saved course camera and HUD are required: " + scenePath);
+                bool boundaryStart = label == "boundary-start", boundaryEnd = label == "boundary-end";
+                var followFields = new SerializedObject(follow);
+                var player = (Transform)followFields.FindProperty("_target").objectReferenceValue;
+                var boundary = boundaryStart || boundaryEnd
+                    ? followFields.FindProperty(boundaryStart ? "_startBoundaryArtwork" : "_endBoundaryArtwork").objectReferenceValue as SpriteRenderer
+                    : null;
+                if ((boundaryStart || boundaryEnd) && (boundary == null || boundary.sprite == null || !boundary.enabled))
+                    throw new InvalidOperationException("Author and save campaign boundary artwork before capturing " + map.Id + "/" + label);
                 camera.scene = scene;
                 typeof(PlatformerCamera).GetField("_camera", PrivateInstance).SetValue(follow, camera);
                 canvas.renderMode = RenderMode.ScreenSpaceCamera;
@@ -178,7 +188,8 @@ namespace Aevareth.Editor
                 var parallax = course.GetComponentsInChildren<PlatformerParallax>(true);
                 foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("OnEnable", PrivateInstance).Invoke(layer, null);
                 var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, locationId));
-                if (!point.RestoreCheckpoint()) throw new InvalidOperationException("The saved checkpoint could not restore: " + map.Id + "/" + locationId);
+                bool restored = boundaryStart ? point.RestoreEntry() : point.RestoreCheckpoint();
+                if (!restored) throw new InvalidOperationException("The saved entry/checkpoint could not restore: " + map.Id + "/" + locationId);
                 var presentation = course.GetComponent<PlatformerStoryPresentation>();
                 if (presentation != null)
                 {
@@ -199,18 +210,30 @@ namespace Aevareth.Editor
                     foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("LateUpdate", PrivateInstance).Invoke(layer, null);
                     foreach (var safeArea in canvas.GetComponentsInChildren<AevarethSafeArea>(true))
                         typeof(AevarethSafeArea).GetMethod("Apply", PrivateInstance).Invoke(safeArea, null);
+                    if (boundary != null) RequireBoundaryInFrame(camera, boundary, map.Id, label);
                 });
                 var objective = course.GetComponentInChildren<PlatformerObjectivePanel>(true);
                 var objectiveFields = objective != null ? new SerializedObject(objective) : null;
                 return new Shot
                 {
-                    WorldId = map.Id, ScenePath = scenePath, LocationId = locationId,
+                    WorldId = map.Id, ScenePath = scenePath, LocationId = locationId, PreviewLabel = label,
                     ImagePath = imagePath, CameraPosition = camera.transform.position,
+                    PlayerPosition = player != null ? player.position : Vector3.zero,
+                    BoundaryArtwork = boundary != null ? AssetDatabase.GetAssetPath(boundary.sprite) + ":" + boundary.sprite.name : null,
                     HudTitle = (objectiveFields?.FindProperty("_worldName").objectReferenceValue as Text)?.text,
                     HudObjective = (objectiveFields?.FindProperty("_objective").objectReferenceValue as Text)?.text
                 };
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static void RequireBoundaryInFrame(Camera camera, SpriteRenderer artwork, string worldId, string label)
+        {
+            Bounds bounds = artwork.bounds;
+            Vector3 min = camera.WorldToViewportPoint(bounds.min), max = camera.WorldToViewportPoint(bounds.max);
+            if (!artwork.gameObject.activeInHierarchy || min.z <= 0f || max.z <= 0f ||
+                min.x < -.001f || max.x > 1.001f || min.y < -.001f || max.y > 1.001f)
+                throw new InvalidOperationException("Boundary artwork is outside the captured camera: " + worldId + "/" + label);
         }
     }
 }

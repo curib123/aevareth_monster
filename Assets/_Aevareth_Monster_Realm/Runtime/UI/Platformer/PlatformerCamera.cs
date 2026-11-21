@@ -12,6 +12,11 @@ namespace Aevareth.UI
         [SerializeField, Min(0.01f)] private float _smoothTime = .25f;
         [SerializeField, Min(0f), Tooltip("Minimum visible horizontal half-span on narrow viewports. Zero retains the authored camera size.")]
         private float _minimumHorizontalHalfSpan;
+        [SerializeField] private SpriteRenderer _startBoundaryArtwork;
+        [SerializeField] private SpriteRenderer _endBoundaryArtwork;
+        [SerializeField, Min(0f)] private float _boundaryFramingPadding = .2f;
+        [SerializeField, Min(0f)] private float _boundaryFramingDistance = 1.5f;
+        [SerializeField, Min(0f)] private float _boundaryFramingBlend = 3f;
         private Camera _camera;
         private float _authoredOrthographicSize;
         private bool _hasAuthoredOrthographicSize;
@@ -51,7 +56,36 @@ namespace Aevareth.UI
             _camera.orthographicSize = Mathf.Max(_authoredOrthographicSize, _minimumHorizontalHalfSpan / _camera.aspect);
         }
 
-        private Vector2 DesiredPosition() => Constrain((Vector2)_target.position + _offset);
+        private Vector2 DesiredPosition()
+        {
+            Vector2 point = Constrain((Vector2)_target.position + _offset);
+            if (!_camera.orthographic) return point;
+            float halfWidth = _camera.orthographicSize * _camera.aspect;
+            point.x = FrameBoundary(point.x, _startBoundaryArtwork, true, halfWidth);
+            point.x = FrameBoundary(point.x, _endBoundaryArtwork, false, halfWidth);
+            return Constrain(point);
+        }
+
+        private float FrameBoundary(float x, SpriteRenderer artwork, bool start, float halfWidth)
+        {
+            if (artwork == null || !artwork.enabled || !artwork.gameObject.activeInHierarchy ||
+                artwork.sprite == null || halfWidth <= 0f) return x;
+            Bounds bounds = artwork.bounds;
+            float targetX = _target.position.x;
+            float distance = start ? targetX - bounds.max.x : bounds.min.x - targetX;
+            float fullDistance = Mathf.Max(0f, _boundaryFramingDistance);
+            float weight = _boundaryFramingBlend > 0f
+                ? 1f - Mathf.SmoothStep(0f, 1f, (distance - fullDistance) / _boundaryFramingBlend)
+                : distance <= fullDistance ? 1f : 0f;
+            if (weight <= 0f) return x;
+            float padding = Mathf.Max(0f, _boundaryFramingPadding);
+            float framed = start ? Mathf.Min(x, bounds.min.x - padding + halfWidth)
+                : Mathf.Max(x, bounds.max.x + padding - halfWidth);
+            // An oversized authored sprite must not push the adventurer out of view.
+            float targetMargin = Mathf.Min(padding, halfWidth * .5f);
+            framed = Mathf.Clamp(framed, targetX - halfWidth + targetMargin, targetX + halfWidth - targetMargin);
+            return Mathf.Lerp(x, framed, weight);
+        }
 
         private Vector2 Constrain(Vector2 point)
         {
