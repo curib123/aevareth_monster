@@ -100,8 +100,8 @@ for inspection, and ask before using `execute_code`, `manage_gameobject`, `manag
 ## Unity-native checks (no Playwright, no MCP needed)
 
 ```bash
-# 6000.5.6f1 is the only install on this machine (2026-11-20).
-U="/c/Program Files/Unity/Hub/Editor/6000.5.6f1/Editor/Unity.exe"; P=C:/Users/<you>/aevareth_monster
+# Use the 6000.5.6f1-x86_64 install; the sibling 6000.5.6f1 folder lacks UnityPackageManager.exe and exits before loading (2026-11-21).
+U="/c/Program Files/Unity/Hub/Editor/6000.5.6f1-x86_64/Editor/Unity.exe"; P=C:/Users/<you>/aevareth_monster
 # EditMode (add -nographics); for PlayMode use -testPlatform PlayMode
 AEVARETH_TEST_SESSION=<token> "$U" -batchmode -nographics -projectPath $P -runTests -testPlatform EditMode -testFilter "Class;Class.Method" -testResults <xml> -logFile <log>
 python -I tools/unity/summarize_test_results.py <xml>     # counts and every non-passing test; exit 1 on failures

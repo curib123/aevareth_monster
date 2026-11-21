@@ -155,11 +155,21 @@ namespace Aevareth.Tests.EditMode
             Assert.That(form.All(control => control.parent == _safe), Is.True, "Keyboard coordinates retain their original sibling ownership.");
             foreach (var item in hidden)
                 Assert.That(form.Any(control => control == item.transform || control.IsChildOf(item.transform)), Is.False, item.name);
-            _layout.ApplyKeyboardLayout(new Vector2(1080, 2400), new Rect(0, 0, 1080, 2294), new Rect(0, 1517, 1080, 883), true, true, true);
-            Assert.That(hidden.All(item => !item.activeSelf), Is.True);
-            Assert.That(form.All(control => control.gameObject.activeInHierarchy), Is.True);
-            _layout.ApplyKeyboardLayout(new Vector2(1080, 2400), new Rect(0, 0, 1080, 2294), Rect.zero, false, false, true);
-            Assert.That(hidden.Select(item => item.activeSelf), Is.EqualTo(original));
+            // A preview scene has no screen, so size the canvas as a phone before applying keyboard geometry.
+            var camera = _screen.GetComponent<Canvas>().worldCamera;
+            var previousTarget = camera.targetTexture;
+            var target = new RenderTexture(1080, 2400, 24);
+            try
+            {
+                camera.targetTexture = target;
+                _layout.ApplyLayout(); Canvas.ForceUpdateCanvases();
+                _layout.ApplyKeyboardLayout(new Vector2(1080, 2400), new Rect(0, 0, 1080, 2294), new Rect(0, 1517, 1080, 883), true, true, true);
+                Assert.That(hidden.All(item => !item.activeSelf), Is.True);
+                Assert.That(form.All(control => control.gameObject.activeInHierarchy), Is.True);
+                _layout.ApplyKeyboardLayout(new Vector2(1080, 2400), new Rect(0, 0, 1080, 2294), Rect.zero, false, false, true);
+                Assert.That(hidden.Select(item => item.activeSelf), Is.EqualTo(original));
+            }
+            finally { camera.targetTexture = previousTarget; Object.DestroyImmediate(target); }
         }
 
         [Test]

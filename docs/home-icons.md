@@ -35,7 +35,7 @@ Close the interactive Editor, keep the checkout clean, and use a fresh scoped te
 
 ```powershell
 $env:AEVARETH_TEST_SESSION = 'home-icon-art-' + [guid]::NewGuid().ToString('N')
-$unityEditor = 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1\Editor\Unity.exe'
+$unityEditor = 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1-x86_64\Editor\Unity.exe'
 $projectPath = (Get-Location).Path
 & $unityEditor -batchmode -nographics -quit -projectPath $projectPath -executeMethod Aevareth.Editor.HomeIconOnlyControlsAuthoring.ApplyRewardsArtwork -logFile Logs/HomeRewardsArtwork.log
 ```

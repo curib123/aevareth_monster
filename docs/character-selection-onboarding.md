@@ -120,7 +120,7 @@ is `Aevareth.Editor.CharacterSelectionAuthoring.ApplyBatch` (menu: Tools > Aevar
 Its batch/test-session guard applies to the menu too. From the project root with its documented Editor installed:
 
 ```powershell
-$aevarethEditor = 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1\Editor\Unity.exe'
+$aevarethEditor = 'C:\Program Files\Unity\Hub\Editor\6000.5.6f1-x86_64\Editor\Unity.exe'
 $aevarethProject = (Get-Location).Path
 New-Item -ItemType Directory -Force Logs/CharacterUi | Out-Null
 $env:AEVARETH_TEST_SESSION = 'character-author-' + [guid]::NewGuid().ToString('N')
