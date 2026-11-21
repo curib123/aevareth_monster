@@ -6,6 +6,8 @@ using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -65,6 +67,13 @@ namespace Aevareth.UI
         [SerializeField] private GameObject[] _gildedChecks = Array.Empty<GameObject>();
         private bool _isLoading;
         private Coroutine _portraitAnimation;
+        private InputField _listeningNameInput, _listeningAgeInput;
+        private Keyboard _identityKeyboard;
+        private Selectable _pendingIdentityFocus;
+        private GameObject _identityFocusOrigin;
+        private int _identityFocusFrame, _identityCancelFrame = -1, _compositionFrame = -1;
+        private bool _hasIdentityDraft, _isComposing;
+        private string _nameDraft, _ageDraft;
 
         public string SelectedId => _selectedId;
         public string RecommendedId => _recommendedId;
@@ -85,6 +94,7 @@ namespace Aevareth.UI
         {
             BindButtons();
             RestoreSelection();
+            BindIdentityKeyboard();
         }
 
         private void Start()
@@ -108,7 +118,147 @@ namespace Aevareth.UI
             if (_portraitAnimation != null) StopCoroutine(_portraitAnimation);
             _portraitAnimation = null;
             UnbindButtons();
+            UnbindIdentityKeyboard();
+            ClearIdentityNavigation();
         }
+
+        private void Update()
+        {
+            if (!_isCharacterSelection || _isLoading) return;
+            BindIdentityKeyboard();
+            var events = EventSystem.current;
+            if (_identityKeyboard == null || events == null) return;
+            var selected = events.currentSelectedGameObject;
+            if (selected != null && !selected.transform.IsChildOf(transform)) return;
+            if (IdentityPointerActive) { ClearPendingIdentityFocus(); return; }
+            if (CompositionOwnsInput) return;
+
+            if (_identityKeyboard.escapeKey.wasPressedThisFrame)
+            {
+                ClearPendingIdentityFocus();
+                var input = FocusedIdentityInput();
+                if (input != null || _identityCancelFrame == Time.frameCount)
+                {
+                    if (input != null) input.DeactivateInputField();
+                    if (_confirmButton != null) _confirmButton.Select();
+                }
+                else GoBack();
+                return;
+            }
+            if (_identityKeyboard.tabKey.wasPressedThisFrame)
+            {
+                var controls = new Selectable[_choiceButtons.Length + 4];
+                controls[0] = _backButton;
+                Array.Copy(_choiceButtons, 0, controls, 1, _choiceButtons.Length);
+                controls[controls.Length - 3] = _nameInput;
+                controls[controls.Length - 2] = _ageInput;
+                controls[controls.Length - 1] = _confirmButton;
+                int index = Array.FindIndex(controls, control => control != null && control.gameObject == selected);
+                int step = _identityKeyboard.shiftKey.isPressed ? -1 : 1;
+                if (index < 0) index = step > 0 ? -1 : 0;
+                for (int i = 0; i < controls.Length; i++)
+                {
+                    index = (index + step + controls.Length) % controls.Length;
+                    if (controls[index] == null || !controls[index].IsActive() || !controls[index].IsInteractable()) continue;
+                    QueueIdentityFocus(controls[index]);
+                    break;
+                }
+            }
+            else if (_identityKeyboard.enterKey.wasPressedThisFrame || _identityKeyboard.numpadEnterKey.wasPressedThisFrame)
+                SubmitIdentityInput(FocusedIdentityInput());
+        }
+
+        private void LateUpdate()
+        {
+            if (_pendingIdentityFocus == null || Time.frameCount <= _identityFocusFrame) return;
+            // Wait for release and the EventSystem pass: the Enter that finishes a field must never press Continue.
+            if (_identityKeyboard != null && (_identityKeyboard.enterKey.isPressed ||
+                _identityKeyboard.numpadEnterKey.isPressed || _identityKeyboard.tabKey.isPressed)) return;
+            var target = _pendingIdentityFocus;
+            var origin = _identityFocusOrigin;
+            ClearPendingIdentityFocus();
+            var events = EventSystem.current;
+            if (_isLoading || CompositionOwnsInput || IdentityPointerActive || events == null ||
+                events.currentSelectedGameObject != origin || !target.IsActive() || !target.IsInteractable()) return;
+            target.Select();
+            if (target is InputField input) input.ActivateInputField();
+        }
+
+        private void OnApplicationFocus(bool focused) { if (!focused) ClearIdentityNavigation(); }
+        private void OnApplicationPause(bool paused) { if (paused) ClearIdentityNavigation(); }
+
+        private bool CompositionOwnsInput => _isComposing || _compositionFrame == Time.frameCount;
+        private static bool IdentityPointerActive => Pointer.current != null &&
+            (Pointer.current.press.isPressed || Pointer.current.press.wasPressedThisFrame || Pointer.current.press.wasReleasedThisFrame);
+        private InputField FocusedIdentityInput() => _nameInput != null && _nameInput.isFocused ? _nameInput :
+            _ageInput != null && _ageInput.isFocused ? _ageInput : null;
+
+        private void SubmitName(string value) => SubmitIdentityInput(_nameInput);
+        private void SubmitAge(string value) => SubmitIdentityInput(_ageInput);
+        private void SubmitIdentityInput(InputField input)
+        {
+            if (!_isCharacterSelection || _isLoading || !isActiveAndEnabled || input == null || !input.isFocused ||
+                input.wasCanceled || CompositionOwnsInput || EventSystem.current == null ||
+                EventSystem.current.currentSelectedGameObject != input.gameObject) return;
+            QueueIdentityFocus(input == _nameInput ? (Selectable)_ageInput : _confirmButton);
+        }
+
+        private void QueueIdentityFocus(Selectable target)
+        {
+            if (target == null || _pendingIdentityFocus != null || IdentityPointerActive) return;
+            _pendingIdentityFocus = target;
+            _identityFocusOrigin = EventSystem.current.currentSelectedGameObject;
+            _identityFocusFrame = Time.frameCount;
+        }
+
+        private void RememberName(string value) { if (_nameInput != null && !_nameInput.wasCanceled) _nameDraft = value; }
+        private void RememberAge(string value) { if (_ageInput != null && !_ageInput.wasCanceled) _ageDraft = value; }
+        private void EndNameEdit(string value) => EndIdentityEdit(_nameInput, value, ref _nameDraft);
+        private void EndAgeEdit(string value) => EndIdentityEdit(_ageInput, value, ref _ageDraft);
+        private void EndIdentityEdit(InputField input, string value, ref string draft)
+        {
+            if (input.wasCanceled)
+            {
+                // uGUI restores its activation-time text on Cancel. Keep the last committed edit, excluding IME composition.
+                input.SetTextWithoutNotify(draft ?? string.Empty);
+                _identityCancelFrame = Time.frameCount;
+                ClearPendingIdentityFocus();
+            }
+            else draft = value;
+            if (_isComposing) { _isComposing = false; _compositionFrame = Time.frameCount; }
+        }
+
+        private void BindIdentityKeyboard()
+        {
+            if (!_isCharacterSelection || _identityKeyboard == Keyboard.current) return;
+            UnbindIdentityKeyboard();
+            ClearIdentityNavigation();
+            _identityKeyboard = Keyboard.current;
+            if (_identityKeyboard == null) return;
+            _identityKeyboard.onIMECompositionChange += IdentityCompositionChanged;
+            _identityKeyboard.onTextInput += IdentityTextCommitted;
+        }
+        private void UnbindIdentityKeyboard()
+        {
+            if (_identityKeyboard == null) return;
+            _identityKeyboard.onIMECompositionChange -= IdentityCompositionChanged;
+            _identityKeyboard.onTextInput -= IdentityTextCommitted;
+            _identityKeyboard = null;
+        }
+        private void IdentityCompositionChanged(IMECompositionString composition)
+        {
+            if (FocusedIdentityInput() == null && !_isComposing) return;
+            _isComposing = composition.Count > 0;
+            _compositionFrame = Time.frameCount;
+        }
+        private void IdentityTextCommitted(char character)
+        {
+            // Some IMEs commit text without sending a final empty composition event.
+            if (_isComposing) { _isComposing = false; _compositionFrame = Time.frameCount; }
+        }
+        private void ClearPendingIdentityFocus() { _pendingIdentityFocus = null; _identityFocusOrigin = null; }
+        private void ClearIdentityNavigation()
+        { ClearPendingIdentityFocus(); _isComposing = false; _compositionFrame = -1; }
 
         public void SelectChoice(int index)
         {
@@ -222,10 +372,11 @@ namespace Aevareth.UI
             if (_choiceIds == null || _choiceIds.Length == 0)
                 return;
 
-            JourneyProfile profile = GetOrCreateAppRoot().Profile;
+            AppRoot root = GetOrCreateAppRoot();
+            JourneyProfile profile = root.Profile;
             string storedId = _isCharacterSelection ? profile.CharacterId : profile.StarterId;
             int storedIndex = Array.IndexOf(_choiceIds, storedId);
-            if (storedIndex >= 0)
+            if (storedIndex >= 0 && !(_isCharacterSelection && _hasIdentityDraft && !root.SavedProfile.HasCharacter))
                 _selectedId = storedId;
             else if (Array.IndexOf(_choiceIds, _selectedId) < 0)
                 // A new journey opens on the recommended companion; any saved or drafted choice still wins.
@@ -233,9 +384,14 @@ namespace Aevareth.UI
 
             if (_isCharacterSelection)
             {
-                if (_nameInput != null) _nameInput.SetTextWithoutNotify(profile.CharacterName);
-                if (_ageInput != null) _ageInput.SetTextWithoutNotify(profile.CharacterAge > 0
-                    ? profile.CharacterAge.ToString(CultureInfo.InvariantCulture) : string.Empty);
+                if (!_hasIdentityDraft)
+                {
+                    _nameDraft = profile.CharacterName;
+                    _ageDraft = profile.CharacterAge > 0 ? profile.CharacterAge.ToString(CultureInfo.InvariantCulture) : string.Empty;
+                    _hasIdentityDraft = true;
+                }
+                if (_nameInput != null) _nameInput.SetTextWithoutNotify(_nameDraft);
+                if (_ageInput != null) _ageInput.SetTextWithoutNotify(_ageDraft);
             }
             RefreshPresentation(true);
         }
@@ -568,6 +724,21 @@ namespace Aevareth.UI
             _listeningBackButton = _backButton;
             if (_listeningBackButton != null)
                 _listeningBackButton.onClick.AddListener(GoBack);
+            if (!_isCharacterSelection) return;
+            _listeningNameInput = _nameInput;
+            _listeningAgeInput = _ageInput;
+            if (_listeningNameInput != null)
+            {
+                _listeningNameInput.onSubmit.AddListener(SubmitName);
+                _listeningNameInput.onValueChanged.AddListener(RememberName);
+                _listeningNameInput.onEndEdit.AddListener(EndNameEdit);
+            }
+            if (_listeningAgeInput != null)
+            {
+                _listeningAgeInput.onSubmit.AddListener(SubmitAge);
+                _listeningAgeInput.onValueChanged.AddListener(RememberAge);
+                _listeningAgeInput.onEndEdit.AddListener(EndAgeEdit);
+            }
         }
 
         private void UnbindButtons()
@@ -583,6 +754,19 @@ namespace Aevareth.UI
                 _listeningBackButton.onClick.RemoveListener(GoBack);
             _listeningConfirmButton = null;
             _listeningBackButton = null;
+            if (_listeningNameInput != null)
+            {
+                _listeningNameInput.onSubmit.RemoveListener(SubmitName);
+                _listeningNameInput.onValueChanged.RemoveListener(RememberName);
+                _listeningNameInput.onEndEdit.RemoveListener(EndNameEdit);
+            }
+            if (_listeningAgeInput != null)
+            {
+                _listeningAgeInput.onSubmit.RemoveListener(SubmitAge);
+                _listeningAgeInput.onValueChanged.RemoveListener(RememberAge);
+                _listeningAgeInput.onEndEdit.RemoveListener(EndAgeEdit);
+            }
+            _listeningNameInput = _listeningAgeInput = null;
         }
 
         private static AppRoot GetOrCreateAppRoot()

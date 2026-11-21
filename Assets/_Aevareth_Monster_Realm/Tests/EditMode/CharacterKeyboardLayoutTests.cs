@@ -113,16 +113,59 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCase(false)] [TestCase(true)]
-        public void BlurOrKeyboardCloseRestoresEveryAuthoredControlExactly(bool blur)
+        [Test] public void KeyboardCloseRestoresEveryAuthoredControlExactly()
         {
             Build(1080,2400);var display=new Vector2(1080,2400);var safe=new Rect(Vector2.zero,display);
             var controls=Controls();var positions=Array.ConvertAll(controls,rect=>rect.anchoredPosition);var sizes=Array.ConvertAll(controls,rect=>rect.sizeDelta);
             int originalFont=_name.GetComponent<InputField>().textComponent.fontSize;
             _layout.ApplyKeyboardLayout(display,safe,new Rect(0,0,1080,1000),true,true,false);
-            _layout.ApplyKeyboardLayout(display,safe,new Rect(0,0,1080,1000),blur,!blur,false);
+            _layout.ApplyKeyboardLayout(display,safe,Rect.zero,false,false,false);
             for(int i=0;i<controls.Length;i++){Assert.That(controls[i].anchoredPosition,Is.EqualTo(positions[i]),controls[i].name);Assert.That(controls[i].sizeDelta,Is.EqualTo(sizes[i]),controls[i].name);}
             Assert.That(_name.GetComponent<InputField>().textComponent.fontSize,Is.EqualTo(originalFont));
+        }
+
+        [Test] public void BlurKeepsTheRaisedFormUntilTheVisibleKeyboardCloses()
+        {
+            Build(720,1280);var display=new Vector2(720,1280);var safe=new Rect(Vector2.zero,display);
+            Vector2 original=_confirm.anchoredPosition;var keyboard=new Rect(0,0,720,560);
+            _layout.ApplyKeyboardLayout(display,safe,keyboard,true,true,false);
+            Vector2 raised=_confirm.anchoredPosition;
+            Assert.That(raised,Is.Not.EqualTo(original));
+            _layout.ApplyKeyboardLayout(display,safe,keyboard,true,false,false);
+            Assert.That(_confirm.anchoredPosition,Is.EqualTo(raised),"Continue must not jump when it takes focus from an input.");
+            AssertForm(display,safe,560);
+            _layout.ApplyKeyboardLayout(display,safe,Rect.zero,false,false,false);
+            Assert.That(_confirm.anchoredPosition,Is.EqualTo(original));
+        }
+
+        [Test] public void KeyboardClosingDuringAPressKeepsContinueFixedThroughRelease()
+        {
+            Build(720,1280);var display=new Vector2(720,1280);var safe=new Rect(Vector2.zero,display);
+            Vector2 original=_confirm.anchoredPosition;
+            _layout.ApplyKeyboardLayout(display,safe,new Rect(0,0,720,560),true,true,false);
+            Vector2 raised=_confirm.anchoredPosition;
+            // Native deselection may close the IME on pointer-down, before the click arrives on pointer-up.
+            _layout.ApplyKeyboardLayout(display,safe,Rect.zero,false,false,false,true);
+            Assert.That(_confirm.anchoredPosition,Is.EqualTo(raised));
+            _layout.ApplyKeyboardLayout(display,safe,Rect.zero,false,false,false,true);
+            Assert.That(_confirm.anchoredPosition,Is.EqualTo(raised),"The release frame is still part of the same interaction.");
+            _layout.ApplyKeyboardLayout(display,safe,Rect.zero,false,false,false,false);
+            Assert.That(_confirm.anchoredPosition,Is.EqualTo(original));
+        }
+
+        [Test] public void EditingHidesOnlyAuthoredDecorationAndRestoresItsPreviousVisibility()
+        {
+            Build(720,1280);var display=new Vector2(720,1280);var safe=new Rect(Vector2.zero,display);
+            var visible=Node("Portrait decoration",_safe).gameObject;
+            var hidden=Node("Unused ornament",_safe).gameObject;hidden.SetActive(false);
+            var fields=new SerializedObject(_layout);var targets=fields.FindProperty("_keyboardHidden");
+            targets.arraySize=2;targets.GetArrayElementAtIndex(0).objectReferenceValue=visible;
+            targets.GetArrayElementAtIndex(1).objectReferenceValue=hidden;fields.ApplyModifiedPropertiesWithoutUndo();
+            _layout.ApplyKeyboardLayout(display,safe,new Rect(0,0,720,560),true,true,false);
+            Assert.That(visible.activeSelf,Is.False);Assert.That(hidden.activeSelf,Is.False);
+            Assert.That(_name.gameObject.activeInHierarchy,Is.True);Assert.That(_confirm.gameObject.activeInHierarchy,Is.True);
+            _layout.enabled=false;
+            Assert.That(visible.activeSelf,Is.True);Assert.That(hidden.activeSelf,Is.False);
         }
 
         [Test] public void RepeatedRenderAndResizeDoNotAccumulateOffsetsAndDisableRestoresTheNewBaseline()

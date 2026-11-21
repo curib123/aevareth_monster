@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Aevareth.UI
@@ -36,6 +37,8 @@ namespace Aevareth.UI
         [SerializeField] private RectTransform[] _types;
         [SerializeField] private RectTransform[] _states;
         [SerializeField] private RectTransform[] _cardRules;
+        [Tooltip("Authored portrait/header decoration hidden only while editing above the software keyboard.")]
+        [SerializeField] private GameObject[] _keyboardHidden = System.Array.Empty<GameObject>();
 
         [SerializeField] private GildedLayout _gildedLayout;
         private Canvas _canvas;
@@ -49,6 +52,7 @@ namespace Aevareth.UI
         private InputField _nameField,_ageField;
         private KeyboardPlacement[] _keyboardBaseline,_keyboardApplied;
         private KeyboardText[] _keyboardTextBaseline;
+        private bool[] _keyboardVisibilityBaseline;
         private Vector2 _keyboardDisplay,_keyboardRootSize;
         private Rect _keyboardSafe,_keyboardArea;
         private bool _keyboardFallback;
@@ -278,18 +282,31 @@ namespace Aevareth.UI
             if(_nameField==null&&_nameInput!=null)_nameField=_nameInput.GetComponent<InputField>();
             if(_ageField==null&&_ageInput!=null)_ageField=_ageInput.GetComponent<InputField>();
             bool focused=(_nameField!=null&&_nameField.isFocused)||(_ageField!=null&&_ageField.isFocused);
-            ApplyKeyboardLayout(display,safe,TouchScreenKeyboard.area,TouchScreenKeyboard.visible,focused,Application.platform==RuntimePlatform.Android);
+            bool pointerInteraction=false;
+            if(_keyboardBaseline!=null)
+                foreach(var device in InputSystem.devices)
+                    if(device is Pointer pointer && (pointer.press.isPressed || pointer.press.wasReleasedThisFrame))
+                    {pointerInteraction=true;break;}
+            ApplyKeyboardLayout(display,safe,TouchScreenKeyboard.area,TouchScreenKeyboard.visible,focused,
+                Application.platform==RuntimePlatform.Android,pointerInteraction);
         }
 
         /// <summary>Applies native keyboard geometry without changing focus, input state or authored placements.</summary>
-        public void ApplyKeyboardLayout(Vector2 display,Rect safeArea,Rect keyboardArea,bool keyboardVisible,bool identityInputFocused,bool androidAreaFallback)
+        public void ApplyKeyboardLayout(Vector2 display,Rect safeArea,Rect keyboardArea,bool keyboardVisible,bool identityInputFocused,bool androidAreaFallback,bool pointerInteractionActive=false)
         {
             CacheCanvas();
             if(!_isCharacterSelection||_canvasRect==null||_safeArea==null||_identityPanel==null||_nameInput==null||_ageInput==null||_confirmButton==null)return;
-            if(!keyboardVisible||!identityInputFocused||display.x<=0||display.y<=0){RestoreKeyboardLayout();return;}
+            if(display.x<=0||display.y<=0){RestoreKeyboardLayout();return;}
             Rect screen=new Rect(Vector2.zero,display);
             if(safeArea.width<=0||safeArea.height<=0)safeArea=screen;
             safeArea=Intersection(screen,safeArea);
+            // Selecting Continue blurs the field on pointer-down. Keep its target fixed through release,
+            // including the frame in which the native keyboard closes, so the same tap can finish.
+            if(_keyboardBaseline!=null&&pointerInteractionActive&&_keyboardDisplay==display&&
+                _keyboardSafe==safeArea&&_keyboardRootSize==_safeArea.rect.size)return;
+            // Focus can transfer between the fields or onto Continue before the IME finishes closing.
+            // Only an identity field may open this mode; blur alone must not move an already-open form.
+            if(!keyboardVisible||(!identityInputFocused&&_keyboardBaseline==null)){RestoreKeyboardLayout();return;}
             // Android can report a visible software keyboard with an empty area. Focus alone never implies one.
             if(keyboardArea.width<=0||keyboardArea.height<=0)
             {
@@ -310,6 +327,10 @@ namespace Aevareth.UI
             if(_gildedLayout!=null)_gildedLayout.ApplyLayout();
             var targets=new[]{_identityPanel,_nameLabel,_ageLabel,_nameInput,_ageInput,_confirmButton,_errorLabel};
             _keyboardBaseline=Capture(targets);
+            _keyboardVisibilityBaseline=new bool[_keyboardHidden.Length];
+            for(int i=0;i<_keyboardHidden.Length;i++)
+                if(_keyboardHidden[i]!=null)
+                {_keyboardVisibilityBaseline[i]=_keyboardHidden[i].activeSelf;_keyboardHidden[i].SetActive(false);}
             var textStates=new System.Collections.Generic.List<KeyboardText>();
             foreach(var field in new[]{_nameInput,_ageInput})foreach(var text in field.GetComponentsInChildren<Text>(true)){textStates.Add(new KeyboardText(text));text.fontSize=Mathf.Max(40,text.fontSize);text.resizeTextForBestFit=false;}
             foreach(var field in new[]{_nameLabel,_ageLabel})if(field!=null&&field.TryGetComponent<Text>(out var text)){textStates.Add(new KeyboardText(text));text.fontSize=Mathf.Max(36,text.fontSize);text.resizeTextForBestFit=false;}
@@ -358,7 +379,10 @@ namespace Aevareth.UI
         {
             if(_keyboardBaseline!=null)foreach(var placement in _keyboardBaseline)placement.Restore();
             if(_keyboardTextBaseline!=null)foreach(var text in _keyboardTextBaseline)text.Restore();
-            _keyboardBaseline=null;_keyboardApplied=null;_keyboardTextBaseline=null;
+            if(_keyboardVisibilityBaseline!=null)
+                for(int i=0;i<_keyboardVisibilityBaseline.Length&&i<_keyboardHidden.Length;i++)
+                    if(_keyboardHidden[i]!=null)_keyboardHidden[i].SetActive(_keyboardVisibilityBaseline[i]);
+            _keyboardBaseline=null;_keyboardApplied=null;_keyboardTextBaseline=null;_keyboardVisibilityBaseline=null;
         }
 
         private void ApplyHorizontalCards()
