@@ -44,7 +44,7 @@ namespace Aevareth.Editor
             Region(title.rectTransform, .035f, .025f, .70f, .225f); title.alignment = TextAnchor.MiddleLeft;
             Image glyph = CreateImage("Element Glyph", root, null);
             Region(glyph.rectTransform, .72f, .048f, .80f, .205f); glyph.preserveAspect = true;
-            Text element = Label("Monster Element", root, "Land", 28, true);
+            Text element = Label("Monster Element", root, "Grass", 28, true);
             Region(element.rectTransform, .81f, .025f, .965f, .225f); element.alignment = TextAnchor.MiddleRight;
 
             Text condition = Label("Monster Condition", root, string.Empty, 23);

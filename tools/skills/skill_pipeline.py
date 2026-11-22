@@ -27,14 +27,14 @@ ART_SOURCES = os.path.join(REPO, 'tools', 'artwork', 'sources')
 # Lab records promoted by hand-written production code before the pipeline existed; never generated again.
 HAND_AUTHORED_PROMOTIONS = {'proto-poison-venom-rupture'}
 
-# Lab element name -> production MapElement and id prefix (Land skills keep the Grass element, as in production).
-ELEMENTS = {'Land': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('Electric', 'electric'), 'Fire': ('Fire', 'fire'),
+# Lab element name -> production MapElement and id prefix (Grass lab records map to the Grass element).
+ELEMENTS = {'Grass': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('Electric', 'electric'), 'Fire': ('Fire', 'fire'),
             'Ice': ('Ice', 'ice'), 'Water': ('Water', 'water'), 'Dark': ('Dark', 'dark'), 'Light': ('Light', 'light'),
             'Poison': ('Poison', 'poison'), 'Psychic': ('Psychic', 'psychic')}
 
 # Contact particle palette per element: primary, dark edge (with alpha), light core (with alpha); art palette words.
 PALETTE = {
-    'Land': ((.55, .78, .28), (.16, .10, .04, .55), (.92, 1, .62, .6), 'moss green, bark brown, amber sap and stone grey'),
+    'Grass': ((.55, .78, .28), (.16, .10, .04, .55), (.92, 1, .62, .6), 'moss green, bark brown, amber sap and stone grey'),
     'Air': ((.62, .90, .96), (.10, .20, .30, .45), (.94, 1, 1, .6), 'pale sky cyan, white wind ribbons and silver feather edges'),
     'Electric': ((1, .86, .22), (.20, .12, .02, .5), (1, 1, .75, .65), 'electric yellow, white-hot cores and indigo outlines'),
     'Fire': ((1, .52, .14), (.22, .05, .02, .55), (1, .92, .58, .65), 'ember orange, crimson cores, golden sparks and soot'),

@@ -742,7 +742,7 @@ namespace Aevareth.UI
                     description = "A curious soul, guided by starlight and untold stories.";
                     break;
                 case "leafkit":
-                    title = "Leafkit \u00b7 Land";
+                    title = "Leafkit \u00b7 Grass";
                     description = "A playful forest spirit. Small paws, boundless courage.";
                     break;
                 case "aquafin":

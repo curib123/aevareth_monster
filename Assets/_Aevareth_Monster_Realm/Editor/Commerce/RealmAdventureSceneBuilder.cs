@@ -159,7 +159,7 @@ namespace Aevareth.Editor
             var content=CommerceUi.Rect("Horizontal Starter Cards",viewport);scroll.content=content;
             foreach(var card in cards)card.SetParent(content,false);
             var carousel=viewport.gameObject.AddComponent<CompanionCarousel>();Set(carousel,"_scrollRect",scroll);Set(carousel,"_selectionScreen",owner);Array(carousel,"_cards",cards);Array(carousel,"_portraits",new RectTransform[0]);carousel.AuthorNavigationHints();
-            var hint=CommerceUi.Text("Realm Starter Swipe Hint",safe,"Swipe or use ← → to choose · 1 / 3\nLeafkit · Land selected",CommerceUiTheme.Load(),0,0,1,1,28);
+            var hint=CommerceUi.Text("Realm Starter Swipe Hint",safe,"Swipe or use ← → to choose · 1 / 3\nLeafkit · Grass selected",CommerceUiTheme.Load(),0,0,1,1,28);
             Set(owner,"_companionCarousel",carousel);Set(owner,"_carouselHint",hint);Set(layout,"_carouselViewport",viewport);Set(layout,"_carouselContent",content);Set(layout,"_swipeHint",hint.rectTransform);
             var gilded=Read<GildedLayout>(layout,"_gildedLayout");var fields=new SerializedObject(gilded);var targets=fields.FindProperty("_targets");var placements=fields.FindProperty("_placements");
             for(int i=targets.arraySize-1;i>=0;i--)if(cards.Contains(targets.GetArrayElementAtIndex(i).objectReferenceValue as RectTransform)){targets.DeleteArrayElementAtIndex(i);if(targets.arraySize>placements.arraySize-1)targets.DeleteArrayElementAtIndex(i);placements.DeleteArrayElementAtIndex(i);}

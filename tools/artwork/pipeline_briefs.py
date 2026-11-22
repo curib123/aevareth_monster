@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SPECS = REPO / 'Assets/_Aevareth_Monster_Realm/Data/Adventure/Skills/Pipeline/skill-production-specs.json'
 PALETTE = {
-    'Land': 'moss green, bark brown, amber sap and stone grey', 'Air': 'pale sky cyan, white wind ribbons and silver edges',
+    'Grass': 'moss green, bark brown, amber sap and stone grey', 'Air': 'pale sky cyan, white wind ribbons and silver edges',
     'Electric': 'electric yellow, white-hot cores and indigo outlines', 'Fire': 'ember orange, crimson cores, golden sparks and soot',
     'Ice': 'glacier blue, white frost, cyan facets and deep navy outlines', 'Water': 'ocean blue, foam white, teal currents and deep navy outlines',
     'Dark': 'violet shadow, ink black, lilac edges and faint crimson', 'Light': 'warm gold, ivory radiance and soft rose edges',

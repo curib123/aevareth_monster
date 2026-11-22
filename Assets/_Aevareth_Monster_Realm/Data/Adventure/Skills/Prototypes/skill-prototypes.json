@@ -5,7 +5,7 @@
   {
    "id": "proto-land-bramblequake-stomp",
    "name": "Bramblequake Stomp",
-   "element": "Land",
+   "element": "Grass",
    "category": "Direct",
    "readiness": "ReadyForVisualProduction",
    "wave": 1,
@@ -34,17 +34,17 @@
    "cleanseSelf": false,
    "reflect": 0,
    "disrupt": 0,
-   "combos": "Direct skills treat a Rooted target's defence as 30% lower; Rootbind Crush consumes it (Land -> Direct).",
+   "combos": "Direct skills treat a Rooted target's defence as 30% lower; Rootbind Crush consumes it (Grass -> Direct).",
    "counterplay": "Ranged skills are unaffected; cleansing removes it.",
    "animation": "Two heavy bounds forward, then both forelegs slam at the target's feet; roots burst up and coil before the caster hops back to its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: stone, roots and dry leaves.",
-   "placeholder": "Developer placeholder only: the shared Land ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
+   "placeholder": "Developer placeholder only: the shared Grass ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied."
   },
   {
    "id": "proto-land-thornspire-barrage",
    "name": "Thornspire Barrage",
-   "element": "Land",
+   "element": "Grass",
    "category": "Ranged",
    "readiness": "Tested",
    "wave": 1,
@@ -78,12 +78,12 @@
    "animation": "Sequence (~2.4 s). Anticipation: the caster squats and presses its back low while three seed pods swell between its shoulder blades. Release: it arches and recoils on the spot, the pods burst, and three thorn spikes fan out left, centre and right on different arcs. Contact: each spike strikes the contact area 0.15 s apart, then sticks in the ground behind the target as a short thorn stalk. Signature: a widening three-spike fan that leaves a fence of stalks. Finish: the stalks crumble into dry leaves and soil that blow away. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. 3 readable contact beats, one per confirmed gameplay hit.",
    "camera": "Static arena during the windup; a short contact accent when the projectile connects. A micro-shake of at most 0.08 s per confirmed hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.35 s (energy gathering), release at projectile spawn (0.35 s), impact on projectile contact, block on shield contact, recovery as the trail dissipates (~0.85 s). Material: stone, roots and dry leaves.",
-   "placeholder": "Promoted to the production skill grass-thornspire-barrage (Ranged, Land) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
+   "placeholder": "Promoted to the production skill grass-thornspire-barrage (Ranged, Grass) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-land-rootbind-crush",
    "name": "Rootbind Crush",
-   "element": "Land",
+   "element": "Grass",
    "category": "Direct",
    "readiness": "Tested",
    "wave": 1,
@@ -117,12 +117,12 @@
    "animation": "Sequence (~2.2 s). Anticipation: the caster stamps twice and the ground shivers. Travel: it sinks into a mound and races along the depth lane as a dirt ridge, the mound scaling with depth. Contact: the ridge erupts under the target in a rising headbutt while roots lash around its legs for one beat. Recovery: the roots snap, the caster sinks and the ridge runs home in reverse. Signature: moving earth, never a straight dash. Finish: a low dust ring and root fragments that settle. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation.",
    "camera": "Anticipation framing on the caster, contact-focused accent of at most 0.24 s after the contact hold, bounded shake on contact. An impact freeze of 0.06 s only when the bonus actually triggers. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: stone, roots and dry leaves. A short combo accent plays only when its bonus triggers.",
-   "placeholder": "Promoted to the production skill grass-rootbind-crush (Direct, Land) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
+   "placeholder": "Promoted to the production skill grass-rootbind-crush (Direct, Grass) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-land-grovebark-bulwark",
    "name": "Grovebark Bulwark",
-   "element": "Land",
+   "element": "Grass",
    "category": "Buff",
    "readiness": "ReadyForVisualProduction",
    "wave": 1,
@@ -156,7 +156,7 @@
    "animation": "Sequence (~1.8 s). Anticipation: the caster plants its feet and exhales; bark creaks. Activation: overlapping bark plates grow across the shoulders, then the flanks, then the back, one beat each, while amber sap seals small cracks. Persist: a few moss-edged plates hover at the shoulders and flake away as the Buff's remaining hits are spent. Signature: plates assemble in sequence like armour being fitted. Finish: a short green glow eases out and the plates settle. Buff: anchored on the caster; a clear activation, then the persistent Buff visual follows the caster until the Buff ends.",
    "camera": "No arena movement; a gentle focus on the affected monster only. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (gathering), release at activation (0.30 s), impact as the Buff settles (0.55 s), block unused, recovery as the glow eases (0.80 s). Material: stone, roots and dry leaves.",
-   "placeholder": "Developer placeholder only: the shared Land ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied.",
+   "placeholder": "Developer placeholder only: the shared Grass ElementalVfxPreset burst and an element-tinted rune card. No final sprite sheet, icon or SFX until production assets are supplied.",
    "supportDefencePercent": 40
   },
   {
@@ -1904,7 +1904,7 @@
   {
    "id": "proto-land-quakeroot-ring",
    "name": "Quakeroot Ring",
-   "element": "Land",
+   "element": "Grass",
    "category": "Ranged",
    "readiness": "Tested",
    "wave": 1,
@@ -1939,7 +1939,7 @@
    "animation": "Sequence (~2.3 s). Anticipation: the caster plants its feet and the ground ahead of the target darkens in a ring. Release: a ring of root tips races outward along the ground from the caster's feet toward the target. Contact: the ring closes inward around the target and every root lifts at once, one bound burst at the target's body. Signature: a closing ring of roots. Finish: the roots sink back into the soil leaving a faint ring of crumbs. Ranged: the caster stays at its anchor (local lean, recoil or a small jump only); the projectile leaves the cast point, follows its trajectory and connects with the target's contact area before any impact plays. Area: one resolved hit; the effect expands, surrounds or converges on the target's visible body. Only the opposing monster takes damage, never an ally or an inactive monster, and targeting never depends on particle collisions.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent once when the area closes; a micro-shake of at most 0.1 s. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the cast point (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the effect dissipates (~0.80 s). Material: stone, earth rumble and dry roots.",
-   "placeholder": "Promoted to the production skill grass-quakeroot-ring (Ranged Area, Land) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
+   "placeholder": "Promoted to the production skill grass-quakeroot-ring (Ranged Area, Grass) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-air-skyspiral-cyclone",
@@ -2304,7 +2304,7 @@
   {
    "id": "proto-land-rootfist-barrage",
    "name": "Rootfist Barrage",
-   "element": "Land",
+   "element": "Grass",
    "category": "Direct",
    "readiness": "Tested",
    "wave": 1,
@@ -2339,7 +2339,7 @@
    "animation": "Sequence (~2.4 s). Anticipation: the caster wraps both fists in bark-hard roots and bounces on its legs. Travel: it bounds along the depth lane toward the target. Contact: three rooted punches land one after another, left, right and an overhead, each with its own root burst. Signature: the left-right-overhead rhythm. Finish: the roots flake away as the caster hops back to its anchor. Direct: begins at the battle anchor, anticipates, travels along the authored depth (scale interpolated toward the target's depth, lift separate from depth), contacts the visible body, then returns and restores position, scale, rotation, opacity, facing and shadow, including after cancellation. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "Anticipation framing on the caster, then a bounded contact accent on every confirmed hit; a micro-shake of at most 0.08 s per hit. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.30 s (wind-up), release at the dash start (0.30 s), impact on each confirmed contact, block when a shield absorbs, recovery as the return begins (~0.80 s). Material: thuds, bark creaks and root snaps.",
-   "placeholder": "Promoted to the production skill grass-rootfist-barrage (Direct Multi-Hit, Land) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
+   "placeholder": "Promoted to the production skill grass-rootfist-barrage (Direct Multi-Hit, Grass) through the code-ready pipeline, with an original sixteen-frame atlas and rune generated with the Codex CLI image tool and composed cues. The lab milestone above is unchanged."
   },
   {
    "id": "proto-electric-voltpunch-chain",
@@ -2704,7 +2704,7 @@
   {
    "id": "proto-land-leafsplit-volley",
    "name": "Leafsplit Volley",
-   "element": "Land",
+   "element": "Grass",
    "category": "Ranged",
    "readiness": "ReadyForVisualProduction",
    "wave": 2,
@@ -2736,7 +2736,7 @@
    "delivery": "MultiHit",
    "combos": "Three quick leaf strikes each check shields separately.",
    "counterplay": "A shield can absorb one or more leaves, while the short charge window rewards fast interruption.",
-   "animation": "Sequence (~1.85 s). Anticipation: the caster gathers Land energy and forms one large leaf in front of itself; the leaf grows through four stages and charges with a subtle green glow. Quick release: the large leaf snaps apart into three smaller sharp leaves that fire toward the enemy in rapid succession along a shallow fan. Contact: each leaf strikes at a slightly different angle with its own readable leaf-bloom contact beat, synchronized recoil and confirmed damage event. Signature: the large-leaf buildup and three-leaf split. Finish: the leaves dissolve into small pollen-like particles and the caster immediately returns to its normal idle pose. Ranged: the caster stays at its battle anchor (local lean, scale and recovery only); each projectile follows the authored trajectory to the target contact area before its impact. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
+   "animation": "Sequence (~1.85 s). Anticipation: the caster gathers Grass energy and forms one large leaf in front of itself; the leaf grows through four stages and charges with a subtle green glow. Quick release: the large leaf snaps apart into three smaller sharp leaves that fire toward the enemy in rapid succession along a shallow fan. Contact: each leaf strikes at a slightly different angle with its own readable leaf-bloom contact beat, synchronized recoil and confirmed damage event. Signature: the large-leaf buildup and three-leaf split. Finish: the leaves dissolve into small pollen-like particles and the caster immediately returns to its normal idle pose. Ranged: the caster stays at its battle anchor (local lean, scale and recovery only); each projectile follows the authored trajectory to the target contact area before its impact. Multi-Hit: 3 readable contact beats, one per confirmed gameplay hit; no decorative particle deals damage.",
    "camera": "A tight anticipation crop on the large leaf, followed by a bounded contact accent on each of the three confirmed hits; each micro-shake is at most 0.08 s. Reduced motion removes shake and zoom; the original camera state is restored after completion or cancellation.",
    "sfx": "Five original phases: charge 0.00-0.28 s (large leaf gathers), release at the split (0.28 s), impact on each confirmed leaf contact, block when a shield catches a leaf, recovery as the leaf motes dissolve (~0.80 s). Material: crisp leaf flicks, woody snaps and short pollen wisps.",
    "placeholder": "Reuse the retained Leaf Dart atlas, imported sprite subassets, pollen material, glow material, rune and small battle artwork; no new image or sprite assets are generated."

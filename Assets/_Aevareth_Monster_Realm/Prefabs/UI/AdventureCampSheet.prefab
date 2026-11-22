@@ -8468,7 +8468,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Land Prism
+  m_Text: Grass Prism
 --- !u!1 &8888199824165153037
 GameObject:
   m_ObjectHideFlags: 0

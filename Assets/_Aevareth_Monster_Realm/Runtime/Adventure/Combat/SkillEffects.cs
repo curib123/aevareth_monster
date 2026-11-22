@@ -18,7 +18,7 @@ namespace Aevareth.Adventure
         Shock = 3,
         /// <summary>Ice: Piercing skills ignore all of its defence instead of half.</summary>
         Frostbite = 4,
-        /// <summary>Land: Direct skills treat its defence as 30% lower.</summary>
+        /// <summary>Grass: Direct skills treat its defence as 30% lower.</summary>
         Rooted = 5,
         /// <summary>Dark: healing it receives from skills and passives is halved.</summary>
         Curse = 6,

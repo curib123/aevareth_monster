@@ -76,7 +76,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Text("TrainingSearchEmpty").text, Does.Contain("No skills"));
             Button("TrainingClearSearch").onClick.Invoke();
             Assert.That(search.text, Is.Empty);
-            Assert.That(VisibleSkills().Length, Is.EqualTo(4), "Clearing name search retains the Land and Learned filters.");
+            Assert.That(VisibleSkills().Length, Is.EqualTo(4), "Clearing name search retains the Grass and Learned filters.");
             search.text = "a skill that does not exist";
             Button("TrainingResetFilters").onClick.Invoke();
             Assert.That(search.text, Is.Empty);

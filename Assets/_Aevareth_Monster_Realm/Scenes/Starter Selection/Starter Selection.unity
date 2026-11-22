@@ -189,7 +189,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "First Land skill \xB7 Leaf Dart \xB7 Lv 1"
+  m_Text: "First Grass skill \xB7 Leaf Dart \xB7 Lv 1"
 --- !u!222 &32895882
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4243,7 +4243,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Land
+  m_Text: Grass
 --- !u!222 &468350742
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8944,7 +8944,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Leafkit \xB7 Land"
+  m_Text: "Leafkit \xB7 Grass"
 --- !u!222 &1275436128
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9128,7 +9128,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Leafkit \xB7 Land"
+  m_Text: "Leafkit \xB7 Grass"
 --- !u!222 &1298579993
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16863,7 +16863,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Takes normal damage from Verdant Reach's Land creatures.
+  m_Text: Takes normal damage from Verdant Reach's Grass creatures.
 --- !u!222 &1979236078
 CanvasRenderer:
   m_ObjectHideFlags: 0

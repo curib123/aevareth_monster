@@ -173967,7 +173967,7 @@ MonoBehaviour:
     m_Options:
     - m_Text: All elements
       m_Image: {fileID: 0}
-    - m_Text: Land
+    - m_Text: Grass
       m_Image: {fileID: 0}
     - m_Text: Water
       m_Image: {fileID: 0}
@@ -210691,7 +210691,7 @@ MonoBehaviour:
   - {fileID: 4929464898798291196}
   _resupplyItems:
   - Id: prism-land
-    DisplayName: Land Prism
+    DisplayName: Grass Prism
     Description: Capture any wild companion. A matching element improves the chance;
       weakening the target helps.
     Price: 30

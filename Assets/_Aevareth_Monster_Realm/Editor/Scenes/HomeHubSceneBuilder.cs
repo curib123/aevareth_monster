@@ -80,7 +80,7 @@ namespace Aevareth.Editor
             Image nameplate = Surface("Companion Nameplate", hubRoot, "tooltip");
             monsterName.transform.SetParent(nameplate.transform, false);
             Format(monsterName, 43, heading); Region(monsterName.rectTransform, .06f, .51f, .94f, .94f);
-            Text meta = Label("Companion Condition", nameplate.transform, "Lv. 1  ·  Land", 25);
+            Text meta = Label("Companion Condition", nameplate.transform, "Lv. 1  ·  Grass", 25);
             Region(meta.rectTransform, .05f, .23f, .95f, .51f);
             Image track = CreateImage("Hub Health Track", nameplate.transform, null);
             Region(track.rectTransform, .09f, .10f, .91f, .15f); track.color = new Color(.03f, .08f, .10f); track.raycastTarget = false;

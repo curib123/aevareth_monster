@@ -191,7 +191,7 @@ namespace Aevareth.Tests.EditMode
                 _time.Pass(TimeSpan.FromHours(24));
             }
             Assert.That(session.Progress.GetItemCount(ItemIds.VitalDraught), Is.EqualTo(1), "Day 2 was a Vital Draught.");
-            Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)), Is.EqualTo(1), "Day 3 was a Land Prism.");
+            Assert.That(session.Progress.GetItemCount(ItemIds.Prism(MapElement.Grass)), Is.EqualTo(1), "Day 3 was a Grass Prism.");
             Assert.That(Status(session).DailyDay, Is.EqualTo(4));
             Assert.That(Status(session).DailyStreak, Is.EqualTo(3));
             _time.Pass(TimeSpan.FromHours(48));   // a whole day is missed
