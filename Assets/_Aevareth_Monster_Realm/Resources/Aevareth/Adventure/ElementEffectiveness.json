@@ -5,15 +5,15 @@
   "disadvantagePercent": 75,
   "neutralPercent": 100,
   "elements": [
-    {"element":"Land", "advantage":["Fire","Water","Ice"], "disadvantage":["Light","Poison","Psychic"], "neutral":["Land","Air","Electric","Dark"]},
-    {"element":"Fire", "advantage":["Water","Ice","Air"], "disadvantage":["Land","Poison","Psychic"], "neutral":["Fire","Electric","Dark","Light"]},
-    {"element":"Water", "advantage":["Ice","Air","Electric"], "disadvantage":["Land","Fire","Psychic"], "neutral":["Water","Dark","Light","Poison"]},
-    {"element":"Ice", "advantage":["Air","Electric","Dark"], "disadvantage":["Land","Fire","Water"], "neutral":["Ice","Light","Poison","Psychic"]},
-    {"element":"Air", "advantage":["Electric","Dark","Light"], "disadvantage":["Fire","Water","Ice"], "neutral":["Air","Land","Poison","Psychic"]},
-    {"element":"Electric", "advantage":["Dark","Light","Poison"], "disadvantage":["Water","Ice","Air"], "neutral":["Electric","Land","Fire","Psychic"]},
-    {"element":"Dark", "advantage":["Light","Poison","Psychic"], "disadvantage":["Ice","Air","Electric"], "neutral":["Dark","Land","Fire","Water"]},
-    {"element":"Light", "advantage":["Land","Poison","Psychic"], "disadvantage":["Air","Electric","Dark"], "neutral":["Light","Fire","Water","Ice"]},
-    {"element":"Poison", "advantage":["Land","Fire","Psychic"], "disadvantage":["Electric","Dark","Light"], "neutral":["Poison","Water","Ice","Air"]},
-    {"element":"Psychic", "advantage":["Land","Fire","Water"], "disadvantage":["Dark","Light","Poison"], "neutral":["Psychic","Ice","Air","Electric"]}
+    {"element":"Grass", "advantage":["Fire","Water","Ice"], "disadvantage":["Light","Poison","Psychic"], "neutral":["Grass","Air","Electric","Dark"]},
+    {"element":"Fire", "advantage":["Water","Ice","Air"], "disadvantage":["Grass","Poison","Psychic"], "neutral":["Fire","Electric","Dark","Light"]},
+    {"element":"Water", "advantage":["Ice","Air","Electric"], "disadvantage":["Grass","Fire","Psychic"], "neutral":["Water","Dark","Light","Poison"]},
+    {"element":"Ice", "advantage":["Air","Electric","Dark"], "disadvantage":["Grass","Fire","Water"], "neutral":["Ice","Light","Poison","Psychic"]},
+    {"element":"Air", "advantage":["Electric","Dark","Light"], "disadvantage":["Fire","Water","Ice"], "neutral":["Air","Grass","Poison","Psychic"]},
+    {"element":"Electric", "advantage":["Dark","Light","Poison"], "disadvantage":["Water","Ice","Air"], "neutral":["Electric","Grass","Fire","Psychic"]},
+    {"element":"Dark", "advantage":["Light","Poison","Psychic"], "disadvantage":["Ice","Air","Electric"], "neutral":["Dark","Grass","Fire","Water"]},
+    {"element":"Light", "advantage":["Grass","Poison","Psychic"], "disadvantage":["Air","Electric","Dark"], "neutral":["Light","Fire","Water","Ice"]},
+    {"element":"Poison", "advantage":["Grass","Fire","Psychic"], "disadvantage":["Electric","Dark","Light"], "neutral":["Poison","Water","Ice","Air"]},
+    {"element":"Psychic", "advantage":["Grass","Fire","Water"], "disadvantage":["Dark","Light","Poison"], "neutral":["Psychic","Ice","Air","Electric"]}
   ]
 }

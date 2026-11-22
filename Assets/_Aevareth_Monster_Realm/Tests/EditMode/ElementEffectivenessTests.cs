@@ -128,7 +128,7 @@ namespace Aevareth.Tests.EditMode
             {
                 null,
                 missingRows,
-                json.Replace("\"element\":\"Fire\"", "\"element\":\"Land\""),
+                json.Replace("\"element\":\"Fire\"", "\"element\":\"Grass\""),
                 json.Replace("\"element\":\"Fire\"", "\"element\":\"Unknown\""),
                 json.Replace("[\"Fire\",\"Water\",\"Ice\"]", "[\"Fire\",\"Fire\",\"Ice\"]")
             };

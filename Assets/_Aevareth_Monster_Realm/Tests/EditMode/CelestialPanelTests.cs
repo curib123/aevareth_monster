@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(Property<Image>(card, "Portrait").sprite, Is.SameAs(_evolved));
             Assert.That(Property<MapElement>(card, "Element"), Is.EqualTo(MapElement.Grass));
             Assert.That(Texts(card), Does.Contain("Secret Test Companion"));
-            Assert.That(Texts(card), Does.Contain("Land"));
+            Assert.That(Texts(card), Does.Contain("Grass"));
             Assert.That(Property<Button>(card, "Button").interactable, Is.True);
         }
 

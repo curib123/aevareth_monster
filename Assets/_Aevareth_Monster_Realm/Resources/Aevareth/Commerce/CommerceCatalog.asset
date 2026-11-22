@@ -47,9 +47,9 @@ MonoBehaviour:
     IsPrism: 0
     PrismElement: 0
   - Id: prism-land
-    DisplayName: Land Prism
+    DisplayName: Grass Prism
     Description: Attempt to capture a wild monster, with a higher chance against
-      Land monsters.
+      Grass monsters.
     Price: 30
     PriceCurrency: 0
     Effect: 1

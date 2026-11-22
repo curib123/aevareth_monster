@@ -128,7 +128,7 @@ namespace Aevareth.Tests.PlayMode
             string before = File.ReadAllText(WorldPath);
             Assert.That(FindText("EncounterType").text, Does.Contain("CAPTURE AT 3 HP OR LESS"));
             yield return Click(FindButton("BattleItemsButton"));
-            Assert.That(FindText("Battle Item Guidance").text, Does.Contain("Land Prism").And.Contain("alive at 3 HP or less"));
+            Assert.That(FindText("Battle Item Guidance").text, Does.Contain("Grass Prism").And.Contain("alive at 3 HP or less"));
             yield return SelectPrismInOpenDrawer(matching);
             Assert.That(FindText("Battle Item Rejection").text, Does.Contain("3 HP or less"));
             Assert.That(FindText("Selected Item Effect").text, Does.Contain("0% capture chance").And.Contain("4/201 HP"));
@@ -140,7 +140,7 @@ namespace Aevareth.Tests.PlayMode
             typeof(BattleScreen).GetMethod("Refresh", BindingFlags.Instance | BindingFlags.NonPublic, null, Type.EmptyTypes, null).Invoke(screen, null);
             Assert.That(FindText("EncounterType").text, Does.Contain("IN CAPTURE RANGE").And.Contain("3 HP OR LESS"));
             yield return SelectPrismInOpenDrawer(wrong);
-            Assert.That(FindText("Battle Item Rejection").text, Does.Contain("Land Prism"));
+            Assert.That(FindText("Battle Item Rejection").text, Does.Contain("Grass Prism"));
             Assert.That(SceneComponent<BattleItemView>().UseButton, Is.Null);
             CapturePrismPreview("legendary-in-range-wrong-prism");
             Assert.That(battle.TurnNumber, Is.Zero);

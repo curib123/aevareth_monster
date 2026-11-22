@@ -6649,7 +6649,7 @@ MonoBehaviour:
     m_Options:
     - m_Text: All elements
       m_Image: {fileID: 0}
-    - m_Text: Land
+    - m_Text: Grass
       m_Image: {fileID: 0}
     - m_Text: Water
       m_Image: {fileID: 0}
@@ -78649,7 +78649,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Lv. 1  \xB7  Land  \xB7  HP 72/72"
+  m_Text: "Lv. 1  \xB7  Grass  \xB7  HP 72/72"
 --- !u!222 &384571802
 CanvasRenderer:
   m_ObjectHideFlags: 0

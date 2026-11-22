@@ -115,8 +115,8 @@ namespace Aevareth.Editor
             EditorGUILayout.Space(12f);
             EditorGUILayout.LabelField("Eight Completed Skill Showcase", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "The eight authored skills require three legal loadouts: Leafkit (4 Nature), " +
-                "Barkskip (3 more Nature + one repeat), and Aquafin (Pressure Needle + Water moves). " +
+                "The eight authored skills require three legal loadouts: Leafkit (4 Grass), " +
+                "Barkskip (3 more Grass + one repeat), and Aquafin (Pressure Needle + Water moves). " +
                 "All are level 100 with full uses; choose a battle preview below.",
                 MessageType.Info);
             for (int i = 0; i < MonsterSkillShowcaseCheatData.Labels.Length; i++)

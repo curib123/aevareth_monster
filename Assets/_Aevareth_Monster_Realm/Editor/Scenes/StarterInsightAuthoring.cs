@@ -31,8 +31,8 @@ namespace Aevareth.Editor
         /// <summary>
         /// Adds the level-1 stats, the four opening moves and the recommended companion to the saved Starter Selection scene.
         /// Additive and idempotent: an existing panel or ribbon is re-wired, never rebuilt, so Inspector tuning is kept.
-        /// Leafkit is recommended: the three starters share level-1 stats, and Verdant Reach's Land creatures deal extra
-        /// damage to Water and Fire but normal damage to Land.
+        /// Leafkit is recommended: the three starters share level-1 stats, and Verdant Reach's Grass creatures deal extra
+        /// damage to Water and Fire but normal damage to Grass.
         /// </summary>
         [MenuItem("Tools/Aevareth/Onboarding/Author Starter Stats, Skills and Recommendation")]
         public static void Author()

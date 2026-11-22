@@ -189,7 +189,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Starts at Lv 3 \xB7 First Land skill: Leaf Dart at Lv 1"
+  m_Text: "Starts at Lv 3 \xB7 First Grass skill: Leaf Dart at Lv 1"
 --- !u!222 &32895882
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3935,7 +3935,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Land
+  m_Text: Grass
 --- !u!222 &468350742
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8281,7 +8281,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Leafkit \xB7 Land"
+  m_Text: "Leafkit \xB7 Grass"
 --- !u!222 &1298579993
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15013,7 +15013,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Swipe or use \u2190 \u2192 to choose \xB7 1 / 3\nLeafkit \xB7 Land selected"
+  m_Text: "Swipe or use \u2190 \u2192 to choose \xB7 1 / 3\nLeafkit \xB7 Grass selected"
 --- !u!222 &1958090600
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15282,7 +15282,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u2605 Recommended \xB7 Takes normal damage from Verdant Reach's Land
+  m_Text: "\u2605 Recommended \xB7 Takes normal damage from Verdant Reach's Grass
     creatures."
 --- !u!222 &1979236078
 CanvasRenderer:

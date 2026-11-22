@@ -16,8 +16,8 @@ from .unity_yaml import REPO, ROOT
 
 SPECS = os.path.join(ROOT, 'Data', 'Adventure', 'Skills', 'Pipeline', 'skill-production-specs.json')
 KINDS = {'Ranged': 0, 'Direct': 1, 'Buff': 2, 'Shield': 3, 'Debuff': 4}
-# Element -> crisp material; Land and Dark alternate by category so a ranged and a direct skill never share a palette.
-MATERIALS = {'Land': ('thorn', 'root'), 'Air': ('air', 'air'), 'Electric': ('bolt', 'dash'), 'Fire': ('fire', 'fire'),
+# Element -> crisp material; Grass and Dark alternate by category so a ranged and a direct skill never share a palette.
+MATERIALS = {'Grass': ('thorn', 'root'), 'Air': ('air', 'air'), 'Electric': ('bolt', 'dash'), 'Fire': ('fire', 'fire'),
              'Ice': ('ice', 'ice'), 'Water': ('water', 'water'), 'Dark': ('raven', 'claw'), 'Light': ('light', 'light'),
              'Poison': ('poison', 'poison'), 'Psychic': ('psychic', 'psychic')}
 

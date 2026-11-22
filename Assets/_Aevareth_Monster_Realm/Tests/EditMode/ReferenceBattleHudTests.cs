@@ -462,8 +462,8 @@ namespace Aevareth.Tests.EditMode
                 }
             }
 
-            // Leafkit is Nature, but can learn the Light attack Radiant Ray:
-            // its matchup must be Light vs Water, never Nature vs Water.
+            // Leafkit is Grass, but can learn the Light attack Radiant Ray:
+            // its matchup must be Light vs Water, never Grass vs Water.
             var leafkit = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 Root + "Data/Adventure/Monsters/leafkit.asset");
             var crossElementSkill = BattleSkills.Find("light-radiant-ray");

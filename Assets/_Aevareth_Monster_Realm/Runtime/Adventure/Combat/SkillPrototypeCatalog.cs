@@ -81,7 +81,7 @@ namespace Aevareth.Adventure
         private static BattleSkill Build(SkillPrototypeRecord r, string where)
         {
             var kind = Parse<SkillKind>(r.category, where);
-            var element = r.element == "Land" ? MapElement.Grass : Parse<MapElement>(r.element, where);
+            var element = Parse<MapElement>(r.element, where);
             var status = Parse<StatusKind>(r.status, where);
             var behavior = Parse<SkillBehavior>(r.behavior, where);
             var applies = Parse<ElementalCondition>(r.applies, where);

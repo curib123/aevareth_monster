@@ -212,7 +212,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(definition.Back, Is.SameAs(definition.EvolutionBack[0]));
                 Assert.That(definition.Defence, Is.GreaterThanOrEqualTo(0));
                 Assert.That(definition.CritPercent, Is.InRange(0, 50));
-                string expectedElement = family.element == "land" ? "Land" : char.ToUpperInvariant(family.element[0]) + family.element.Substring(1);
+                string expectedElement = family.element == "land" ? "Grass" : char.ToUpperInvariant(family.element[0]) + family.element.Substring(1);
                 Assert.That(Elements.DisplayName(definition.Element), Is.EqualTo(expectedElement));
             }
             Assert.That(forms, Is.EqualTo(production.Sum(family => family.finalStage)));

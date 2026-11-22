@@ -16,7 +16,7 @@ namespace Aevareth.Tests.EditMode
     /// </summary>
     public sealed class AreaMultiHitSkillTests
     {
-        private static readonly string[] Elements = { "Land", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
+        private static readonly string[] Elements = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
         private readonly List<Object> _assets = new List<Object>();
 
         [TearDown] public void DestroyFixtures()

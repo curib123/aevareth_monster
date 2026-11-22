@@ -30,7 +30,7 @@ namespace Aevareth.Adventure
             MapElement.Ice, MapElement.Light, MapElement.Dark, MapElement.Poison, MapElement.Psychic
         });
 
-        public static string DisplayName(MapElement element) => element == MapElement.Grass ? "Land" : element.ToString();
+        public static string DisplayName(MapElement element) => element.ToString();
         public static bool IsValid(MapElement element) => (int)element >= 0 && (int)element < All.Count;
         public static int EffectivenessPercent(MapElement attacker, MapElement defender)
         {

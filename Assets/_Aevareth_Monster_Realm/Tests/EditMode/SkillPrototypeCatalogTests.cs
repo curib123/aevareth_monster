@@ -14,7 +14,7 @@ namespace Aevareth.Tests.EditMode
     /// definition resolves a bounded, valid turn in the Editor lab.</summary>
     public sealed class SkillPrototypeCatalogTests
     {
-        private static readonly string[] ElementNames = { "Land", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
+        private static readonly string[] ElementNames = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
         private IReadOnlyList<SkillPrototype> _catalog;
         private readonly List<Object> _assets = new List<Object>();
 
@@ -35,7 +35,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(byKind[SkillKind.Shield], Is.EqualTo(9));
             var expectedByElement = new Dictionary<string, int>
             {
-                ["Land"] = 7, ["Air"] = 8, ["Electric"] = 8, ["Fire"] = 8, ["Ice"] = 8,
+                ["Grass"] = 7, ["Air"] = 8, ["Electric"] = 8, ["Fire"] = 8, ["Ice"] = 8,
                 ["Water"] = 7, ["Dark"] = 8, ["Light"] = 7, ["Poison"] = 7, ["Psychic"] = 8,
             };
             foreach (string element in ElementNames)
@@ -64,7 +64,7 @@ namespace Aevareth.Tests.EditMode
                 Is.EqualTo(new[] { "proto-land-leafsplit-volley" }), "Only the approved later-wave prototype remains outside wave one.");
             var expectedByElement = new Dictionary<string, int>
             {
-                ["Land"] = 6, ["Air"] = 8, ["Electric"] = 8, ["Fire"] = 8, ["Ice"] = 8,
+                ["Grass"] = 6, ["Air"] = 8, ["Electric"] = 8, ["Fire"] = 8, ["Ice"] = 8,
                 ["Water"] = 7, ["Dark"] = 8, ["Light"] = 7, ["Poison"] = 7, ["Psychic"] = 8,
             };
             foreach (string element in ElementNames) Assert.That(wave.Count(p => p.Record.element == element), Is.EqualTo(expectedByElement[element]), element);
