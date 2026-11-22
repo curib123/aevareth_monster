@@ -13,7 +13,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class PlatformerWorldSceneBindingTests
     {
         private const string AtlasPath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
-        private static readonly string[] WorldIds = RealmAdventureContent.WorldIds;
+        private static readonly string[] WorldIds = Aevareth.Editor.PlatformerCourseAudit.WorldIds;
 
         [TestCase("Tideglass Coast", 116, 169)]
         [TestCase("Stormforge Reach", 120, 201)]
