@@ -65,6 +65,7 @@ namespace Aevareth.UI
             public MapElement Element;
             public Vector2 Player;
             public Vector2 Enemy;
+            public bool PaintingContacts;
         }
         [Tooltip("Optional per-element ground contacts in the 1080 x 1920 arena. Missing entries retain the existing painting-specific placements.")]
         [SerializeField] private ElementGroundAnchor[] _elementGroundAnchors = Array.Empty<ElementGroundAnchor>();
@@ -143,7 +144,9 @@ namespace Aevareth.UI
                 : originalArena ? _grassEnemyGround : _elementalEnemyGround;
             Vector2 playerGround = originalArena ? _playerGround : PaintedGround(element,false,map != null ? map.BattleArt : null);
             if(!originalArena) enemyGround=PaintedGround(element,true,map != null ? map.BattleArt : null);
-            if (TryGroundAnchors(element, out Vector2 authoredPlayer, out Vector2 authoredEnemy))
+            bool hasAnchors = TryGroundAnchors(element, out Vector2 authoredPlayer, out Vector2 authoredEnemy);
+            bool paintingContacts = hasAnchors && Array.Exists(_elementGroundAnchors, anchor => anchor.Element == element && anchor.PaintingContacts);
+            if (hasAnchors)
             {
                 playerGround = authoredPlayer;
                 enemyGround = authoredEnemy;
@@ -153,6 +156,14 @@ namespace Aevareth.UI
                 Vector2 field = new Vector2(1080f, 1080f / Mathf.Max(.1f, _referenceBattlefieldAspect));
                 playerGround = Vector2.Scale(_referencePlayerContact, field);
                 enemyGround = Vector2.Scale(_referenceEnemyContact, field);
+            }
+            if (paintingContacts && _environmentMotion != null && _environmentMotion.PaintingTransform != null && map?.BattleArt != null)
+            {
+                // The modern stage floats above a fullscreen painting. Project measured pixels through that actual cover crop.
+                if (_referenceComposition) FitPresentation(arena, content, size, displayBounds, default);
+                var painting = _environmentMotion.PaintingTransform;
+                playerGround = ProjectPaintingContact(authoredPlayer, map.BattleArt.rect.size, painting, arena);
+                enemyGround = ProjectPaintingContact(authoredEnemy, map.BattleArt.rect.size, painting, arena);
             }
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
             float framingScale = _monsterSizing != null ? _monsterSizing.MaximumScale : 1f;
@@ -219,6 +230,18 @@ namespace Aevareth.UI
         private static bool IsArenaPoint(Vector2 point) =>
             !float.IsNaN(point.x) && !float.IsInfinity(point.x) && !float.IsNaN(point.y) && !float.IsInfinity(point.y) &&
             point.x >= 0f && point.x <= 1080f && point.y >= 0f && point.y <= 1920f;
+
+        /// <summary>Stores source pixels from the top left in the existing 1080 x 1920 ground-anchor space.</summary>
+        public static Vector2 PaintingContact(Vector2 source, Vector2 sourceSize) =>
+            new Vector2(source.x / sourceSize.x * 1080f, (1f - source.y / sourceSize.y) * 1920f);
+
+        private static Vector2 ProjectPaintingContact(Vector2 contact, Vector2 sourceSize, RectTransform painting, RectTransform arena)
+        {
+            float cover = Mathf.Max(painting.rect.width / sourceSize.x, painting.rect.height / sourceSize.y);
+            Vector2 normalized = new Vector2(contact.x / 1080f, contact.y / 1920f);
+            Vector2 local = painting.rect.center + Vector2.Scale(normalized - Vector2.one * .5f, sourceSize * cover);
+            return (Vector2)arena.InverseTransformPoint(painting.TransformPoint(local)) - arena.rect.min;
+        }
 
         private void FitReferenceFighter(Image art, Vector2 ground, RectTransform content, Rect allowed,
             RectTransform shadow, RectTransform halo)
