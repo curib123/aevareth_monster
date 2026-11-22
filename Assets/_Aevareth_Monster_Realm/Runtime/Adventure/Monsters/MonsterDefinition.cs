@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aevareth.Adventure
 {
-    public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9 }
+    public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9, Land = 10, Dragonic = 11, Mythic = 12 }
     public enum MonsterType { Common = 0, Rare = 1, Legendary = 2, AncientGuardian = 3 }
     public enum MonsterFacing { Left = 0, Right = 1 }
     public enum EncounterLevelPolicy { Legacy = 0, Authored = 1, Fixed = 2 }

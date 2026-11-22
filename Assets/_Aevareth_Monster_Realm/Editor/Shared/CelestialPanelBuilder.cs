@@ -156,7 +156,7 @@ namespace Aevareth.Editor
             colors.disabledColor = new Color(.51f, .56f, .64f); colors.fadeDuration = .1f;
             button.colors = colors; return button;
         }
-        private static string Key(MapElement element) => element == MapElement.Grass ? "land" : element.ToString().ToLowerInvariant();
+        private static string Key(MapElement element) => Elements.AssetKey(element);
         private static Rect Visible(Sprite sprite)
         {
             if (Bounds.TryGetValue(sprite, out Rect rect)) return rect;

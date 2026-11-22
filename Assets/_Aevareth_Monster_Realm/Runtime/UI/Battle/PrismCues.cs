@@ -10,7 +10,8 @@ namespace Aevareth.UI
             SummonMaterialize = "sfx_summon_materialize", SummonComplete = "sfx_summon_complete";
 
         /// <summary>The element's own release layer, played with the Prism opening.</summary>
-        public static string Element(MapElement element) => "sfx_prism_element_" + element.ToString().ToLowerInvariant();
+        public static string Element(MapElement element) => "sfx_prism_element_" +
+            (element == MapElement.Grass ? "grass" : Elements.AssetKey(element));
 
         /// <summary>Shake beats build tension: 1, 2 then 3 (any later beat repeats the strongest).</summary>
         public static string Shake(int beat) => "sfx_prism_shake_" + (beat < 0 ? 1 : beat > 2 ? 3 : beat + 1);

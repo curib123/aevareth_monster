@@ -39,7 +39,7 @@ namespace Aevareth.UI
                 if(_number!=null)_number.text=entry.Number.ToString("000")+"  /  "+Elements.DisplayName(entry.Monster.Element).ToUpperInvariant();
                 if(_name!=null)_name.text=entry.DisplayName;
                 if(_state!=null)_state.text=state;
-                AevarethUiSkin.ApplyCodexState(_button, entry.Monster.Element.ToString(), entry.Owned, entry.Discovered);
+                AevarethUiSkin.ApplyCodexState(_button, Elements.AssetKey(entry.Monster.Element), entry.Owned, entry.Discovered);
             }
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);
         }

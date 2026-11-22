@@ -122,6 +122,9 @@ namespace Aevareth.Editor
                     case MapElement.Ice:texture=.27*Sine(p*3.71)*Math.Exp(-u*7)+.21*Sine(p*5.13)*Math.Exp(-u*10)+.32*hiss;break;
                     case MapElement.Light:texture=.23*Sine(p*2.01)*Math.Exp(-u*2)+.21*Sine(p*2.76)*Math.Exp(-u*4)+.17*Sine(p*4.07)*Math.Exp(-u*6)+.15*hiss;break;
                     case MapElement.Dark:texture=.32*Sine(p*.5+Sine(t*7)*.2)+.36*lowNoise+.12*Sine(p*1.017);break;
+                    case MapElement.Land:texture=.55*lowNoise+.2*Sine(p*.57)*Math.Exp(-u*12)+.12*hiss*Math.Exp(-u*20);break;
+                    case MapElement.Dragonic:texture=.25*Sine(p*.83+Sine(p*1.7)*.4)+.26*lowNoise+.18*Sine(p*2.4)*Math.Exp(-u*6);break;
+                    case MapElement.Mythic:texture=.19*Sine(p*1.5)+.17*Sine(p*2.51)*Math.Exp(-u*4)+.12*Sine(p*3.76)+.12*hiss;break;
                     case MapElement.Poison:texture=.22*Sine(p*.8+Sine(t*16))+.4*lowNoise+.22*hiss*Math.Abs(Sine(t*19));break;
                     default:texture=.21*Sine(p*2+Sine(p*.51))+.2*Sine(p*2.037)+.14*Sine(p*3.017)+.2*hiss;break;
                 }

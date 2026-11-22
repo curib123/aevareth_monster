@@ -37,7 +37,7 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("The battle content is missing or a party sheet already exists.");
                 var screenFields = new SerializedObject(screen);
                 var icons = screenFields.FindProperty("_monsterElementIcons");
-                if (icons == null || icons.arraySize < 10) throw new InvalidOperationException("The battle element icons are missing.");
+                if (icons == null || icons.arraySize < Aevareth.Adventure.Elements.All.Count) throw new InvalidOperationException("The battle element icons are missing.");
                 var launcher = CommerceUi.Button("BattleSwitchButton", content, "SWITCH", theme, 0, 0, 1, 1, null, true, 30);
                 var sheet = CommerceUi.Rect("Battle Party Sheet", content);
                 var backdrop = sheet.gameObject.AddComponent<Image>(); backdrop.color = new Color(0, 0, 0, .68f); backdrop.raycastTarget = true;

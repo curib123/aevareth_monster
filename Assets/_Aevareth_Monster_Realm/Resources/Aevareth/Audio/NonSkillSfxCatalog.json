@@ -475,6 +475,27 @@
       "ui": false,
       "priority": 1,
       "gain": 0.5
+    },
+    {
+      "id": "sfx_prism_element_terra",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_terra",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_dragonic",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_dragonic",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_mythic",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_mythic",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
     }
   ]
 }

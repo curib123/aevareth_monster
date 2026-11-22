@@ -221,9 +221,9 @@ namespace Aevareth.Tests.EditMode
                 var face = cards[0].GetComponent<Button>().targetGraphic as Image;
                 foreach (var element in Elements.All)
                 {
-                    var skill = BattleSkills.All.First(item => item.Element == element);
+                    var skill = PresentationSkill(element);
                     cards[0].Show(skill, SkillArtworkView.Resolve(skill), skill.MaxUses, "Ready", false, true);
-                    var expected = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Art/UI/Skills/ElementalSkillCard_" + element.ToString().ToLowerInvariant() + ".png");
+                    var expected = AssetDatabase.LoadAssetAtPath<Sprite>(root + "Art/UI/Skills/ElementalSkillCard_" + (element == MapElement.Grass ? "grass" : Elements.AssetKey(element)) + ".png");
                     Assert.That(expected, Is.Not.Null, element.ToString());
                     Assert.That(AssetDatabase.GetAssetPath(face.sprite), Is.EqualTo(AssetDatabase.GetAssetPath(expected)), element.ToString());
                     Assert.That(face.color, Is.EqualTo(Color.white));
@@ -233,6 +233,17 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(face.color, Is.EqualTo(Color.white));
             }
             finally { PrefabUtility.UnloadPrefabContents(prefab); }
+        }
+
+        private static BattleSkill PresentationSkill(MapElement element)
+        {
+            var skill = BattleSkills.All.FirstOrDefault(item => item.Element == element);
+            if (skill != null) return skill;
+            // An unregistered fixture exercises the face socket without admitting a phase-3 skill.
+            var constructor = typeof(BattleSkill).GetConstructors(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Single();
+            object[] values = constructor.GetParameters().Select(p => p.HasDefaultValue ? p.DefaultValue : null).ToArray();
+            values[0] = "test-only-element-face"; values[1] = "Face fixture"; values[2] = element; values[3] = 0; values[4] = 100;
+            return (BattleSkill)constructor.Invoke(values);
         }
 
         private static void AssertCard(SkillCardPanel card, Sprite sprite, string location)
@@ -249,7 +260,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(faces.arraySize, Is.EqualTo(Elements.All.Count));
             foreach (var element in Elements.All)
             {
-                var expected = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_" + element.ToString().ToLowerInvariant() + ".png");
+                var expected = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_" + (element == MapElement.Grass ? "grass" : Elements.AssetKey(element)) + ".png");
                 Assert.That(expected, Is.Not.Null, element.ToString());
                 Assert.That(AssetDatabase.GetAssetPath(faces.GetArrayElementAtIndex((int)element).objectReferenceValue), Is.EqualTo(AssetDatabase.GetAssetPath(expected)), location + " / " + card.name + " / " + element);
             }

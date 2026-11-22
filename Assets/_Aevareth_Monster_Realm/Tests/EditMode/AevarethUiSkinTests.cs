@@ -65,6 +65,10 @@ namespace Aevareth.Tests
         [TestCase("Grass", "skill_frame_land")]
         [TestCase("Poison", "skill_frame_poison")]
         [TestCase("Psychic", "skill_frame_psychic")]
+        [TestCase("land", "skill_frame_land")]
+        [TestCase("terra", "skill_frame_terra")]
+        [TestCase("Dragonic", "skill_frame_dragonic")]
+        [TestCase("Mythic", "skill_frame_mythic")]
         public void ElementAssetKeyPreservesLegacyLandName(string element, string expected)
         {
             Assert.That(AevarethUiSkin.ElementFrameId(element), Is.EqualTo(expected));

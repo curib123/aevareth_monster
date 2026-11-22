@@ -316,7 +316,7 @@ namespace Aevareth.UI
             _title.text = string.IsNullOrWhiteSpace(_monster.DisplayName) ? _monster.Id : _monster.DisplayName;
             _identity.text = Elements.DisplayName(_monster.Element).ToUpperInvariant() + "  ·  LEVEL " + level +
                 "  ·  FORM " + _monster.GetEvolutionStage(level);
-            AevarethUiSkin.ApplyElementLabel(_identity, _monster.Element.ToString());
+            AevarethUiSkin.ApplyElementLabel(_identity, Elements.AssetKey(_monster.Element));
             _portrait.sprite = _monster.GetFrontForLevel(level); _portrait.enabled = _portrait.sprite != null;
             FitLegacyPortrait();
             RefreshCommerceTraining();
@@ -380,7 +380,7 @@ namespace Aevareth.UI
                     preserveStateWhenDepleted:true);
                 // Locked and equipped cards stay focusable so controller users can read every move.
                 row.Button.interactable = true;
-                if(row.Button.GetComponent<SkillCardPanel>()==null)AevarethUiSkin.ApplyTrainingState(row.Button, skill.Element.ToString(), selected, equippedSlot >= 0, unlocked, unlocked);
+                if(row.Button.GetComponent<SkillCardPanel>()==null)AevarethUiSkin.ApplyTrainingState(row.Button, Elements.AssetKey(skill.Element), selected, equippedSlot >= 0, unlocked, unlocked);
             }
             ApplyFilters();
             if (_commercePresentation) ApplyCommerceTraining();

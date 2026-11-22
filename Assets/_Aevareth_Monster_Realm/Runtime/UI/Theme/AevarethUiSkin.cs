@@ -445,6 +445,8 @@ namespace Aevareth.UI
                 if (InteriorNames.Contains(child.name) && child.TryGetComponent<Image>(out var image) && image != target)
                     image.enabled = false;
         }
+        public static string ElementFrameId(Aevareth.Adventure.MapElement element) => "skill_frame_" + Aevareth.Adventure.Elements.AssetKey(element);
+        public static string ElementIconId(Aevareth.Adventure.MapElement element) => "element_" + Aevareth.Adventure.Elements.AssetKey(element);
         public static string ElementFrameId(string element) => "skill_frame_" + ElementKey(element);
         private static bool IsCelestialSurface(Transform item) =>
             item.GetComponentInParent<GildedLayout>(true) != null ||

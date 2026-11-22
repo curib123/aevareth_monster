@@ -72,7 +72,39 @@ namespace Aevareth.UI
                 case MapElement.Dark: AddDark(vertices); break;
                 case MapElement.Poison: AddPoison(vertices); break;
                 case MapElement.Psychic: AddPsychic(vertices); break;
+                case MapElement.Land: AddMineralAtmosphere(vertices); break;
+                case MapElement.Dragonic: AddScaleAtmosphere(vertices); break;
+                case MapElement.Mythic: AddWovenAtmosphere(vertices); break;
                 default: AddGrass(vertices); break;
+            }
+        }
+
+        private void AddMineralAtmosphere(VertexHelper vertices)
+        {
+            for(int i=0;i<8;i++)
+            {
+                float x=110+i*125+Mathf.Sin(_time*.15f+i)*12;
+                Vector2 p=new Vector2(x,850+Seed(i,51)*480);
+                AddStroke(vertices,p,p+new Vector2(12,2),1.5f,new Color(.76f,.53f,.27f,.16f));
+            }
+        }
+        private void AddScaleAtmosphere(VertexHelper vertices)
+        {
+            for(int i=0;i<6;i++)
+            {
+                Vector2 p=new Vector2(130+i*160,910+Seed(i,53)*500+Mathf.Sin(_time*.3f+i)*10);
+                Color tint=new Color(.24f,.67f,.49f,.14f);
+                AddStroke(vertices,p-new Vector2(8,0),p-new Vector2(0,10),1,tint);
+                AddStroke(vertices,p-new Vector2(0,10),p+new Vector2(8,0),1,tint);
+            }
+        }
+        private void AddWovenAtmosphere(VertexHelper vertices)
+        {
+            for(int i=0;i<4;i++)
+            {
+                Vector2 p=new Vector2(170+i*230,1080+Mathf.Sin(i*2.3f)*210);
+                AddStar(vertices,p,3,new Color(.92f,.69f,.78f,.18f));
+                AddStroke(vertices,p,p+new Vector2(42,24+Mathf.Sin(_time*.2f+i)*4),.5f,new Color(.36f,.80f,.76f,.09f));
             }
         }
 

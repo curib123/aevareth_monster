@@ -40,7 +40,7 @@ namespace Aevareth.Editor
             var glyph=CreateImage("Gilded Realm Guide Element",guide.transform,FantasyUiStyle.Sprite("Elements/element_land.png"));
             SanctuaryUi.Region(glyph.rectTransform,.035f,.39f,.19f,.93f);glyph.preserveAspect=true;glyph.color=MapElementGraphic.ElementColor(MapElement.Grass);
             Set(view,"_gildedGuideGlyph",glyph);
-            var vf=new SerializedObject(view);SanctuaryUi.Array(vf,"_gildedElements",Elements.All.Select(e=>FantasyUiStyle.Sprite("Elements/element_"+(e==MapElement.Grass?"land":e.ToString().ToLowerInvariant())+".png")).ToArray());vf.ApplyModifiedPropertiesWithoutUndo();
+            var vf=new SerializedObject(view);SanctuaryUi.Array(vf,"_gildedElements",Elements.All.Select(e=>FantasyUiStyle.Sprite("Elements/element_"+(Elements.AssetKey(e))+".png")).ToArray());vf.ApplyModifiedPropertiesWithoutUndo();
             GildedArtBuilder.Primary(Read<Button>(view,"_enterButton"),"Explore world");
             Hide(Read<Button>(view,"_enterButton"));
             var recenter=Read<Button>(view,"_recenterButton");Back(recenter);
@@ -200,7 +200,7 @@ namespace Aevareth.Editor
             var terrain=Read<RawImage>(node,"_terrain");terrain.enabled=false;
             var ring=Read<Image>(node,"_ring");AdventureUiBuilder.Place(ring.rectTransform,0,0,180,180);
             var face=CreateImage("Gilded Realm Medallion",visual,AdventureUiBuilder.Circle);AdventureUiBuilder.Place(face.rectTransform,0,0,170,170);face.color=GildedArtBuilder.Ink;
-            var element=CreateImage("Gilded Realm Element",face.transform,FantasyUiStyle.Sprite("Elements/element_"+(node.Map.Element==MapElement.Grass?"land":node.Map.Element.ToString().ToLowerInvariant())+".png"));Stretch(element.rectTransform);element.rectTransform.offsetMin=Vector2.one*40;element.rectTransform.offsetMax=Vector2.one*-40;element.preserveAspect=true;element.color=MapElementGraphic.ElementColor(node.Map.Element);element.raycastTarget=false;
+            var element=CreateImage("Gilded Realm Element",face.transform,FantasyUiStyle.Sprite("Elements/element_"+(Elements.AssetKey(node.Map.Element))+".png"));Stretch(element.rectTransform);element.rectTransform.offsetMin=Vector2.one*40;element.rectTransform.offsetMax=Vector2.one*-40;element.preserveAspect=true;element.color=MapElementGraphic.ElementColor(node.Map.Element);element.raycastTarget=false;
             Set(node,"_gildedElement",element);Set(node,"_gildedFace",face);
             var locked=CreateImage("Gilded Realm Lock",visual,FantasyUiStyle.Sprite("Icons/States/state_lock.png"));AdventureUiBuilder.Place(locked.rectTransform,0,0,70,70);locked.color=GildedArtBuilder.Gold;locked.preserveAspect=true;Set(node,"_gildedLock",locked.gameObject);
             Read<Text>(node,"_lock").enabled=false;Hide(Read<Text>(node,"_status"));

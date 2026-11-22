@@ -42,7 +42,7 @@ namespace Aevareth.Editor
                 AssetDatabase.LoadAssetAtPath<ElementalVfxPreset>(
                     CinematicVfxFoundationAuthoring.Root + "Presets/" + element + ".asset")).ToArray();
             if (required.Any(p => p == null))
-                throw new InvalidOperationException("All ten elemental presets must exist before authoring passives.");
+                throw new InvalidOperationException("All elemental presets must exist before authoring passives.");
             var existing = prefab.GetComponent<SkillPassivePresentation>().ElementPresets;
             if (existing == null || existing.Length != required.Length || required.Any(p => !existing.Contains(p)))
             {

@@ -48,6 +48,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(MapElement.Grass), TestCase(MapElement.Fire), TestCase(MapElement.Ice), TestCase(MapElement.Psychic)]
+        [TestCase(MapElement.Land), TestCase(MapElement.Dragonic), TestCase(MapElement.Mythic)]
         public void ActiveMonsterElementChoosesTheBackgroundAndNoMonsterRestoresTheBase(MapElement element)
         {
             var hub = OpenHub();

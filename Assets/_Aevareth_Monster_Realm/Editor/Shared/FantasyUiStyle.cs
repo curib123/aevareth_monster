@@ -30,7 +30,7 @@ namespace Aevareth.Editor
 
         public static Sprite[] ElementCards() => Elements.All.Select(element =>
             Sprite("Frames/skill_frame_" +
-                (element == MapElement.Grass ? "land" : element.ToString().ToLowerInvariant()) + ".png")).ToArray();
+                (Elements.AssetKey(element)) + ".png")).ToArray();
 
         internal static void ApplyToScene(UnityEngine.SceneManagement.Scene scene)
         {

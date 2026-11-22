@@ -29,8 +29,8 @@ namespace Aevareth.Editor
             if(catalog==null||!catalog.IsValid||AssetDatabase.LoadAssetAtPath<GameObject>(path)==null)
                 throw new InvalidOperationException("The existing commerce catalog and camp prefab are required.");
             var prisms=catalog.Items.Where(item=>item!=null&&item.IsPrism).ToArray();
-            if(prisms.Length!=10||prisms.Any(item=>item.Icon==null))
-                throw new InvalidOperationException("Each of the ten canonical Prism items needs its existing sprite.");
+            if(prisms.Length!=Elements.All.Count||prisms.Any(item=>item.Icon==null))
+                throw new InvalidOperationException("Each canonical Prism items needs its existing sprite.");
             var root=PrefabUtility.LoadPrefabContents(path);
             try
             {

@@ -1,0 +1,325 @@
+[
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/dragonic-background.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "8339eb2c989ffe32d77c983febe318531ce947f2a8b7ec310d93c044fa2be2f4",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/dragonic-card.png",
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "sha256": "7a52c21c27ee4af5c4482c10b1208244a2f2151e84533544c3a8f3cae1611ea8",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/dragonic-element.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "7bb74f56b8dec4bea81060f9d42d8df959b9bce57c3300b768191d7a62f803f8",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/dragonic-frame-rejected-heavy.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "1d67235b2c8a54c88710d11781e36ece30c5bbbada1fd96a66869c3f4838b2da",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "retained rejected variant",
+    "visualReview": "Opened individually with view_image; rejected because frame decoration was heavier than admitted UI",
+    "mapping": "No shipping mapping",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/dragonic-frame.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "9b0bae92e8080c272b7f10b2ee16fd6738509436ad6ba19411c4b4ca6d0f8b4c",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/dragonic-prism.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "3ea19569b89c6a7a90790ffbda50604a400e1070f8e71e2413102609a6ca4b76",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-background.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "b6c72e9913b3b0a9c535d28ffcc9d2d697995580d914137d1de69826d6f401c6",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-card.png",
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "sha256": "d7f5ec68fd180b0a8285171834c8c0ee71d3d3e166d22ace43578690c7a7bb5d",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-element-rejected-flower.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "66d3b85b2e9e4d59b172ee310403cee950060d262a1a683e38dd6895335f6201",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "retained rejected variant",
+    "visualReview": "Opened individually with view_image; rejected because central flower replaced constellation",
+    "mapping": "No shipping mapping",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-element.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "dc3b4ce18984e627ddbe0152d5f9463bd2b401694932290e5b94c5b1d2eeb5c4",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-frame-rejected-heavy.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "a42fa26eadff7c2a9810cceeeb66fc3cd24ed4be1083f4a14486ffd247446c04",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "retained rejected variant",
+    "visualReview": "Opened individually with view_image; rejected because frame decoration was heavier than admitted UI",
+    "mapping": "No shipping mapping",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-frame.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "f4b9fc843a731ef9ecac9b4b3307481d56b9adb90516871ef110801d9a548e8b",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/mythic-prism.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "7fd3700d796b4d4f746e4b8f61c8f3171ed233c30d1b71fc09fea7d2fe6fa3c0",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/terra-background.png",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "ffffc3c5d1d2ef7ed821b1166eed95892141f4bd6686e4b21833e9feda60f030",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/terra-card.png",
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "sha256": "605345228848f53e9e4288bd80064691b13239b158a79861190f06699ccf79fd",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/terra-element.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "b57d5207323bd9efc583996d6ba5c9d483da6c8da9da6c3834fc46576e4164ab",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/terra-frame-rejected-heavy.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "4ff8bf2b8ea2fbfd0780d905db85929f13e0c97fda33cad7ba33df490553e092",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "retained rejected variant",
+    "visualReview": "Opened individually with view_image; rejected because frame decoration was heavier than admitted UI",
+    "mapping": "No shipping mapping",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/terra-frame.png",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "sha256": "2bc562f433343f291708e549ad654d1cf9aed75b86d052da5050f0ee1915716b",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  },
+  {
+    "path": "tools/artwork/land-dragonic-mythic/raw/terra-prism.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "sha256": "2ebcfb0ca1da3708b1fdc05a7e032e60af1debf79a0a0e53e4c793d26fb5cae5",
+    "tool": "image_gen.imagegen (built-in)",
+    "toolVersion": "Not exposed by provider",
+    "model": "Not exposed by provider",
+    "date": "2026-11-22",
+    "status": "accepted source",
+    "visualReview": "Opened individually with view_image; accepted; final delivery also checked in UI-size contact sheet",
+    "mapping": "See art-provenance.json and art-plan.json",
+    "references": "See matching art-plan.json brief and generation-receipts.json call; prism calls also reference the accepted badge"
+  }
+]

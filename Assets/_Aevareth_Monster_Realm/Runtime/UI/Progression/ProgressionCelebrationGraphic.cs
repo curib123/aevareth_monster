@@ -157,6 +157,13 @@ namespace Aevareth.UI
                 case MapElement.Poison:
                     Ring(mesh,point,size,1.5f,0,tint,10);Ring(mesh,point+new Vector2(size,size)*.9f,size*.5f,1,0,tint,8);
                     Line(mesh,point-Vector2.up*size,point-Vector2.up*size*2.5f,1,tint);break;
+                case MapElement.Land:
+                    Quad(mesh,point+new Vector2(-size,-size*.5f),point+new Vector2(size,-size*.5f),point+new Vector2(size*.7f,size*.5f),point+new Vector2(-size*.7f,size*.5f),tint);
+                    Line(mesh,point-Vector2.right*size,point+Vector2.right*size,1,new Color(1,1,1,tint.a));break;
+                case MapElement.Dragonic:
+                    for(int claw=0;claw<3;claw++) Line(mesh,point+new Vector2((claw-1)*size,-size),point+new Vector2((claw-1)*size+size*.4f,size*(1.5f-claw*.2f)),1.5f,tint);break;
+                case MapElement.Mythic:
+                    for(int star=0;star<3;star++) { Vector2 a=point+Direction(star*2.094f+angle)*size*1.6f,b=point+Direction((star+1)*2.094f+angle)*size*1.6f;Line(mesh,a,b,1,tint);Diamond(mesh,a,size*.3f,tint); }break;
                 case MapElement.Psychic:
                     Diamond(mesh,point,size*1.3f,tint);Ring(mesh,point,size*1.8f,1,angle,tint,12);break;
             }

@@ -168,6 +168,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 49b33baa0097ee346896f42408b7c3a2, type: 2}
   - {fileID: 11400000, guid: 386dcfee1bb581e43b188168d02fc500, type: 2}
   - {fileID: 11400000, guid: 61ca645f0fb95ae4c8f1433e9a3ff54b, type: 2}
+  - {fileID: 11400000, guid: ca32c258b76e4bb5affcc7741ed13d9f, type: 2}
+  - {fileID: 11400000, guid: 8c1edcadadcb47369d4ede1d675f3af6, type: 2}
+  - {fileID: 11400000, guid: ee15cdce037b432880289a6f87ccd848, type: 2}
   Sigil: {fileID: 7154004049500678539}
   Spark: {fileID: 3129343093307359149}
   Caption: {fileID: 5189607501536048630}

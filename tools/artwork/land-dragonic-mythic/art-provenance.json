@@ -1,0 +1,362 @@
+[
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_terra.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/terra-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "b57d5207323bd9efc583996d6ba5c9d483da6c8da9da6c3834fc46576e4164ab",
+    "sha256": "1ea9546d64e406d391db6358a935a62d27eb8f3abf415151de4851ab741b00ce",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "bd3dc8c2ac4b45fd9a3cd799de2db4b4",
+    "metadataSha256": "fd9d63339e0dbc88fb2d25bab9ecc5f349434f98b92d143bab578d136e453102",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_terra.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/terra-frame.png",
+    "rawDimensions": [
+      1774,
+      887
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "2bc562f433343f291708e549ad654d1cf9aed75b86d052da5050f0ee1915716b",
+    "sha256": "b2d444c09d28cb6390a03e68efbdaf96c6d122ee12aba38bc791f575fde463c1",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "aad3a430cc70491480e9c312e73eccc4",
+    "metadataSha256": "e962d633eafa6aed0f0fd454c4f256d6fabe0fa4997575a97ae12d2d7f5360d9",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-terra.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/terra-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "2ebcfb0ca1da3708b1fdc05a7e032e60af1debf79a0a0e53e4c793d26fb5cae5",
+    "sha256": "c39493f94c8166a205b2913cb34db1bc6a206bde736020adabfbc528126df720",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "0f8cd8eb5aa449fcb480297693fb627e",
+    "metadataSha256": "4c7b6446131e67ed807d86b018be197b3470a41cf485309cc2b97573390ce4b3",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/11-terra.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/terra-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "ffffc3c5d1d2ef7ed821b1166eed95892141f4bd6686e4b21833e9feda60f030",
+    "sha256": "4e0777394a0beaf1b2c654780f8e2ce3e060ffac8c0a234881364aec29628bc4",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "94a13a2ea8ec4657a81f8c113b0f7f63",
+    "metadataSha256": "1a9132219953c98580196b321f69b21ce2229e204511cf0a06ad16153d47839a",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_terra.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/terra-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "605345228848f53e9e4288bd80064691b13239b158a79861190f06699ccf79fd",
+    "sha256": "f3cc691bbe090d19e8ec971d83479269d458d346f99ecd048918879172c0963a",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "80dffe076e2047f69b23743db23bf375",
+    "metadataSha256": "f542b3bfe40f9ce23b2dbe6e1895f9fea6fc37eab75a779784ebec8a96a45b5f",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_dragonic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/dragonic-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "7bb74f56b8dec4bea81060f9d42d8df959b9bce57c3300b768191d7a62f803f8",
+    "sha256": "266f872901ee15a09509bbd8f3b26f2a30b3f278f862847ae100512a2e73e687",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-dragonic.png at UI size. No native screen/device verification.",
+    "metaGuid": "ae1889e060124963a28ca9e56aa58b17",
+    "metadataSha256": "1069dde78e15a8b704ca825f278bdb20c466aa6d16e6a38381134a7d370e5182",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_dragonic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/dragonic-frame.png",
+    "rawDimensions": [
+      1774,
+      887
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "9b0bae92e8080c272b7f10b2ee16fd6738509436ad6ba19411c4b4ca6d0f8b4c",
+    "sha256": "fb36fe0e87c6331c235431884cc3788f9fa826266155f2af211f77d85fb82a82",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-dragonic.png at UI size. No native screen/device verification.",
+    "metaGuid": "4917cf85c7004630bedea105929d2717",
+    "metadataSha256": "45144d151354cdb7d5eee7d7e41e439f50d0826a56817defa44c151518106914",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-dragonic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/dragonic-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "3ea19569b89c6a7a90790ffbda50604a400e1070f8e71e2413102609a6ca4b76",
+    "sha256": "47d2ae962fb5e467f1c3ebaea1de60023ce4f14267e63dbcb1d97b0de82af7dd",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-dragonic.png at UI size. No native screen/device verification.",
+    "metaGuid": "203dd0c5f3f74e0a82c78f9740f959a9",
+    "metadataSha256": "d274ebbfc14ad52d4752dc1240b5e1f53998099fbdc61d74e24f712257b18961",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/12-dragonic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/dragonic-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "8339eb2c989ffe32d77c983febe318531ce947f2a8b7ec310d93c044fa2be2f4",
+    "sha256": "9954be10d0d9abb2066f3a74aba2215860459e77fab4940a5d48473973b83aa4",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-dragonic.png at UI size. No native screen/device verification.",
+    "metaGuid": "15ae09f0bc904412986e6bdcaec8eb0f",
+    "metadataSha256": "84807765ebe12e8261111db96ba7df5613c9b3af21aff1c33238faf066796cfa",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_dragonic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/dragonic-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "7a52c21c27ee4af5c4482c10b1208244a2f2151e84533544c3a8f3cae1611ea8",
+    "sha256": "73b1776aa869495b64de7d20beff6a0c6df98fe04537df0dc5f6cd3eb75e74e1",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-dragonic.png at UI size. No native screen/device verification.",
+    "metaGuid": "90df6b1fe59645f28bc1bc0320164917",
+    "metadataSha256": "b8b2b6c6790a1e83f0321fbab4436b15c37b37a80f636cc471e81034e6afbd0c",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_mythic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/mythic-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "dc3b4ce18984e627ddbe0152d5f9463bd2b401694932290e5b94c5b1d2eeb5c4",
+    "sha256": "1014d34df299363a56c3c6619829eaf40ed75ba5b64b2f61cae9a366979a0802",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-mythic.png at UI size. No native screen/device verification.",
+    "metaGuid": "e1d166eaca87425d8f188682d0f836b0",
+    "metadataSha256": "e76abc196778807aaa094ab2fbee06c0322b9c1c78f6406aafe35d13d3b21bb7",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_mythic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/mythic-frame.png",
+    "rawDimensions": [
+      1774,
+      887
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "f4b9fc843a731ef9ecac9b4b3307481d56b9adb90516871ef110801d9a548e8b",
+    "sha256": "2e2cfe69f77634f137d28be4133a3b30d02ae51386b0733ecb7fce67c3040ae9",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-mythic.png at UI size. No native screen/device verification.",
+    "metaGuid": "0df3eac43664437880eb224e2ef84718",
+    "metadataSha256": "57b816b9736559a54bb35e25952ca4acac5ade41d12716cfc3c315bf766541aa",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-mythic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/mythic-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "7fd3700d796b4d4f746e4b8f61c8f3171ed233c30d1b71fc09fea7d2fe6fa3c0",
+    "sha256": "d24cfac6eee85b6c6617053a1175cb251209f23ad42d6ca4e2e49a19500b3beb",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-mythic.png at UI size. No native screen/device verification.",
+    "metaGuid": "e77ac054dd0f4ceb8b73cde48aede80a",
+    "metadataSha256": "b4051822601b109a9893679865d928fb0071eb635efd6f440b841ec0c3a71152",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/13-mythic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/mythic-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "b6c72e9913b3b0a9c535d28ffcc9d2d697995580d914137d1de69826d6f401c6",
+    "sha256": "bc6f34bdfca7417115985d7c6bb24d59dcdafb13fe3fd3098bec6f6d5a6d5b5c",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-mythic.png at UI size. No native screen/device verification.",
+    "metaGuid": "830f6979e72446e6b3307b27d518f00f",
+    "metadataSha256": "d471d49fcaa73ffe9fa0aa99d06ec568c012f6b134f46ea9e733aeac3bd50ca1",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_mythic.png",
+    "source": "tools/artwork/land-dragonic-mythic/raw/mythic-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "d7f5ec68fd180b0a8285171834c8c0ee71d3d3e166d22ace43578690c7a7bb5d",
+    "sha256": "52f6b496012b06c499707c12ce0aed867245d6aa997dfd672b874fbad63b68c5",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-mythic.png at UI size. No native screen/device verification.",
+    "metaGuid": "8991296e08bc470a85ff6458815435aa",
+    "metadataSha256": "f2fe0f32f2d92f0cba31290a1fd75f327e0b672ca28265eedc48686319b325c5",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "744b915784641600954c3caeead224dfcf4c819570b7f07b159b2e456e7b92e3",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys terra",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "5c664d01f9744e758f4db53dc236ca9f",
+    "metadataSha256": "9ac5811f345740baed6d6280119232d1dcb08126542c7a8d89daf901a7ad5209",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-dragonic.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "e35aa9757f5336a1e1cd26d9849c173d369a56decaeff734f9363da167409876",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys dragonic",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "b5cd164fce634c1d9b9c32bea2ca1afa",
+    "metadataSha256": "d9a670b06b2ddce058c1b1573d68f5fad464405e1bdd5559ee4dd1a17bf1826b",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-land.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-mythic.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "0c660f312be2a719f8aac71155fd87bc96a3cc69a41af3dda1ae545ee8876ec0",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys mythic",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted: raw opened individually (terraces opened at delivery size); normalized delivery checked in review-terra.png at UI size. No native screen/device verification.",
+    "metaGuid": "5c71143f3b4441b98bc1846d38c59bae",
+    "metadataSha256": "4a751a22a4bf625c4ea32b96f0570fc4ba9800b918d0cd05e6992389ea4a0378",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-land.png.meta"
+  }
+]

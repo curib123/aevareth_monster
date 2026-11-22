@@ -215,7 +215,7 @@ namespace Aevareth.Editor
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             var sprites = Elements.All.Select(element => FantasyUiStyle.Sprite("Elements/element_" +
-                (element == MapElement.Grass ? "land" : element.ToString().ToLowerInvariant()) + ".png")).ToArray();
+                (Elements.AssetKey(element)) + ".png")).ToArray();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.IsValid() || !scene.isLoaded;
             if (opened) scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);

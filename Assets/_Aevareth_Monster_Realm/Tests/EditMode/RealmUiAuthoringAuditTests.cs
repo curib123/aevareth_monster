@@ -37,7 +37,7 @@ namespace Aevareth.Tests.EditMode
                     }
                     finally{vh.Dispose();Object.DestroyImmediate(mesh);}
                 }
-                Assert.That(signatures.Count,Is.EqualTo(10));
+                Assert.That(signatures.Count,Is.EqualTo(Elements.All.Count));
             }
             finally{Object.DestroyImmediate(go);Object.DestroyImmediate(catalog);}
         }

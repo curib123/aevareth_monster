@@ -17,6 +17,9 @@ PALETTE = {
     'Ice': 'glacier blue, white frost, cyan facets and deep navy outlines', 'Water': 'ocean blue, foam white, teal currents and deep navy outlines',
     'Dark': 'violet shadow, ink black, lilac edges and faint crimson', 'Light': 'warm gold, ivory radiance and soft rose edges',
     'Poison': 'acid lime, plum-violet, emerald droplets and ivory highlights', 'Psychic': 'magenta, violet rings, pearl white and prismatic edges',
+    'Land': 'ochre, umber stratified stone and ivory mineral seams',
+    'Dragonic': 'jade scales, bronze edges and restrained crimson claws',
+    'Mythic': 'opal, rose pink and teal woven constellation threads',
 }
 
 # Per skill: four rows of four frame descriptions, and the rune's centre motif.

@@ -94,9 +94,9 @@ namespace Aevareth.Editor
             Set(fields,"_effects",effects);Set(fields,"_advance",advance);Set(fields,"_audio",audio);
             var levelSound=AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/light-release.wav");
             Set(fields,"_levelSound",levelSound);Set(fields,"_skillSound",levelSound);
-            var sounds=fields.FindProperty("_evolutionSounds");sounds.arraySize=10;
-            string[] elements={"grass","water","fire","air","electric","ice","light","dark","poison","psychic"};
-            for(int i=0;i<10;i++) sounds.GetArrayElementAtIndex(i).objectReferenceValue=
+            var sounds=fields.FindProperty("_evolutionSounds");sounds.arraySize=Elements.All.Count;
+            string[] elements={"grass","water","fire","air","electric","ice","light","dark","poison","psychic","terra","dragonic","mythic"};
+            for(int i=0;i<Elements.All.Count;i++) sounds.GetArrayElementAtIndex(i).objectReferenceValue=
                 AssetDatabase.LoadAssetAtPath<AudioClip>(AdventureUiBuilder.Root+"/Audio/Skills/"+elements[i]+"-release.wav");
             fields.ApplyModifiedPropertiesWithoutUndo();
             controller.Hide();

@@ -18,7 +18,7 @@ namespace Aevareth.Editor
     {
         private const string Root="Assets/_Aevareth_Monster_Realm";
         private static readonly string[] Scenes={"Home/Home","World Map/World Map","Battle/Battle","Starter Selection/Starter Selection"};
-        private static readonly string[] Elements={"01-land","02-water","03-fire","04-air","05-electric","06-ice","07-light","08-dark","09-poison","10-psychic"};
+        private static readonly string[] Elements={"01-land","02-water","03-fire","04-air","05-electric","06-ice","07-light","08-dark","09-poison","10-psychic","11-terra","12-dragonic","13-mythic"};
         private static readonly (int w,int h,string name)[] Sizes={(1080,1920,"portrait"),(1080,2400,"tall"),(1536,2048,"tablet"),(1920,1080,"wide")};
         private static string _output;
         public static void BuildAndRender()
@@ -113,7 +113,7 @@ namespace Aevareth.Editor
             theme.Heading=GildedArtBuilder.Heading;theme.Body=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");theme.Paper=GildedArtBuilder.Sprite("Paper");theme.Border=GildedArtBuilder.Sprite("PanelBorder");theme.Primary=GildedArtBuilder.Sprite("CleanButton");theme.Terrace=GildedArtBuilder.Sprite("Terrace");
             theme.Coin=GildedArtBuilder.Sprite("CoinIcon");theme.Bag=GildedArtBuilder.Sprite("BagIcon");theme.Gear=GildedArtBuilder.Sprite("SettingsIcon");theme.Circle=AdventureUiBuilder.Circle;theme.Dock=new[]{AevarethUiRuntime.ResolveTheme().FindSprite("nav_home"),AevarethUiRuntime.ResolveTheme().FindSprite("nav_map"),AevarethUiRuntime.ResolveTheme().FindSprite("nav_codex")};
             theme.Elements=Elements.Select(name=>AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Art/UI/Commerce/ElementBackgrounds/"+name+".png")).ToArray();
-            if(theme.Elements.Any(sprite=>sprite==null))throw new InvalidOperationException("Import all ten approved elemental backgrounds as independent sprites before authoring.");
+            if(theme.Elements.Any(sprite=>sprite==null))throw new InvalidOperationException("Import all approved elemental backgrounds as independent sprites before authoring.");
             var codex=Canvas().GetComponentInChildren<MonsterCodexView>(true);theme.MonsterSprites=ReadArray<Sprite>(codex,"_sprites");var bounds=new SerializedObject(codex).FindProperty("_visibleRects");theme.MonsterVisibleRects=Enumerable.Range(0,bounds.arraySize).Select(i=>bounds.GetArrayElementAtIndex(i).rectValue).ToArray();
             var home=Canvas().GetComponent<HomeScreen>();theme.Wanderer=Read<Sprite>(home,"_wandererSprite");theme.Wayfarer=Read<Sprite>(home,"_wayfarerSprite");EditorUtility.SetDirty(theme);AssetDatabase.SaveAssets();return theme;
         }

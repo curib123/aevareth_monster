@@ -19,8 +19,8 @@ GROUPS = (
     ("Generated/Icons/Stats", 5, 256, 50),
     ("Generated/Icons/Items", 5, 256, 49),
     ("Generated/Icons/MonsterTypes", 4, 256, 49),
-    ("Commerce/Items", 24, 256, 49),
-    ("Generated/Elements", 10, 256, 49),
+    ("Commerce/Items", 36, 256, 49),
+    ("Generated/Elements", 13, 256, 49),
 )
 SINGLE_RUNES = {
     "rune_electric-lightning-dash", "rune_grass-leaf-dart", "rune_grass-root-aegis",

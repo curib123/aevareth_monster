@@ -10,7 +10,7 @@ namespace Aevareth.Adventure
         public const string VitalDraught = "vital-draught";
         public const string CaptureSigil = "capture-sigil"; // Preserved legacy inventory key; exchanged atomically.
         public static string Prism(MapElement element)
-        { if(!Elements.IsValid(element))throw new ArgumentOutOfRangeException(nameof(element));return "prism-"+(element==MapElement.Grass?"land":element.ToString().ToLowerInvariant()); }
+        { if(!Elements.IsValid(element))throw new ArgumentOutOfRangeException(nameof(element));return "prism-"+(Elements.AssetKey(element)); }
         /// <summary>
         /// Greater Prisms were removed from the game. They captured exactly like the ordinary Prism, so a saved one becomes the
         /// ordinary Prism of the same element when the save loads. Returns null for every other id.

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
@@ -309,13 +309,13 @@ namespace Aevareth.Tests.EditMode
             }
             finally {Object.DestroyImmediate(go);}
         }
-        [Test] public void TenPrismsUseOneNativeIconTypeAndKeepIndependentElementIdentity()
+        [Test] public void AllPrismsUseOneNativeIconTypeAndKeepIndependentElementIdentity()
         {
             var go=new GameObject("Prisms",typeof(RectTransform));var catalog=CommerceCatalog.CreateDefaults();
             try
             {
                 foreach(var element in Elements.All){var item=catalog.PrismFor(element);var icon=PrismIconGraphic.Create(go.transform,item,0,0,1,1);Assert.That(icon.Element,Is.EqualTo(element));Assert.That(icon.raycastTarget,Is.False);}
-                Assert.That(go.GetComponentsInChildren<PrismIconGraphic>().Length,Is.EqualTo(10));
+                Assert.That(go.GetComponentsInChildren<PrismIconGraphic>().Length,Is.EqualTo(Elements.All.Count));
             }
             finally{Object.DestroyImmediate(go);Object.DestroyImmediate(catalog);}
         }

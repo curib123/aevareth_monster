@@ -45,15 +45,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void ElementNamesAndPaletteDistinguishAllTenRealms()
+        public void ElementNamesAndPaletteDistinguishAllElements()
         {
             Assert.That(Elements.DisplayName(MapElement.Grass), Is.EqualTo("Grass"));
-            Assert.That(Elements.All.Select(MapElementGraphic.ElementColor).Distinct().Count(), Is.EqualTo(10));
+            Assert.That(Elements.All.Select(MapElementGraphic.ElementColor).Distinct().Count(), Is.EqualTo(13));
             foreach (MapElement element in Elements.All)
             {
                 Color color = MapElementGraphic.ElementColor(element);
                 Assert.That(color.a, Is.EqualTo(1f));
-                Assert.That(Mathf.Max(color.r, color.g, color.b), Is.GreaterThan(.75f), element.ToString());
+                Assert.That(Mathf.Max(color.r, color.g, color.b), Is.GreaterThan((int)element < 10 ? .75f : .60f), element.ToString());
             }
         }
     }
