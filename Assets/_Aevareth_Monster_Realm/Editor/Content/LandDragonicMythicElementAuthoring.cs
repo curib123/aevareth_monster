@@ -228,7 +228,8 @@ namespace Aevareth.Editor
                     Require(document.Contains("m_Script: {fileID: 11500000, guid: " + patch.scriptGuid + ", type: 3}"),
                         "Unexpected component owner: " + target.path + " &" + patch.documentId);
                 string field = ReadField(document, patch.field);
-                if (field == patch.after) continue;
+                // Applied append patches stay applied when later pipelines (skill runes) append after them.
+                if (field == patch.after || field.StartsWith(patch.after, StringComparison.Ordinal)) continue;
                 Require(field == patch.before, "Unexpected field; no writes performed: " + target.path + " &" + patch.documentId + " " + patch.field);
                 int at = document.IndexOf(patch.before, StringComparison.Ordinal);
                 Require(at >= 0, "Missing patch field: " + patch.field);

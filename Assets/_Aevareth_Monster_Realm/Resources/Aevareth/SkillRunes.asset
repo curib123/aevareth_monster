@@ -102,6 +102,24 @@ MonoBehaviour:
   - water-restoring-current
   - dark-hollow-curse
   - psychic-lucid-focus
+  - terra-scree-skip
+  - terra-silt-burden
+  - terra-fault-shoulder
+  - terra-strata-lock
+  - terra-closing-escarpment
+  - terra-mesa-overturn
+  - dragonic-scale-piston
+  - dragonic-crest-forfeit
+  - dragonic-keel-drive
+  - dragonic-overlap-coat
+  - dragonic-crown-vise
+  - dragonic-regal-piledive
+  - mythic-weft-shuttle
+  - mythic-loosened-legend
+  - mythic-foldstep-press
+  - mythic-selvedge-shelter
+  - mythic-fable-accordion
+  - mythic-lastfold-descent
   _sprites:
   - {fileID: 21300000, guid: 591973c603b35b609d42e1119d2d2212, type: 3}
   - {fileID: 21300000, guid: 44f9bfcd5f60568581114846d87687ed, type: 3}
@@ -192,3 +210,21 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0a5cb3ab655280c4a84c70c7443c2d12, type: 3}
   - {fileID: 21300000, guid: 6fe9a1c60a0a6bb499f463bb15abda9d, type: 3}
   - {fileID: 21300000, guid: 6209065ed388ff446af398805f57c34d, type: 3}
+  - {fileID: 21300000, guid: c747f98908bd4c0ab840aa1c44d363d1, type: 3}
+  - {fileID: 21300000, guid: 4a4a7e9de8e647dd9c4f001121401f16, type: 3}
+  - {fileID: 21300000, guid: 9ecd49d3b60341c9bbc44a9cf639c1cd, type: 3}
+  - {fileID: 21300000, guid: f1445b87178e4b13a56d1987ee2e4cd4, type: 3}
+  - {fileID: 21300000, guid: 1f16f6c6b1c046feb946a1445f3e52a9, type: 3}
+  - {fileID: 21300000, guid: 4ca7e5a5766e4515b2434d1b6348e07f, type: 3}
+  - {fileID: 21300000, guid: 97b4933023154f34bc66177569870c81, type: 3}
+  - {fileID: 21300000, guid: df2c38f46183414386469dc66f9326e6, type: 3}
+  - {fileID: 21300000, guid: 6dc3458c535a4008972f5f49d2de6b8d, type: 3}
+  - {fileID: 21300000, guid: bc6cd3c5f4fd4cf98dceb629fc20b203, type: 3}
+  - {fileID: 21300000, guid: 81d2b1c36ea44a6a95579b93b6daad35, type: 3}
+  - {fileID: 21300000, guid: 369867566a1b46628f0470777b7684ba, type: 3}
+  - {fileID: 21300000, guid: c34e8a620f1a4436ac34171e46d51f4e, type: 3}
+  - {fileID: 21300000, guid: 732690732b2a497396155a858aa32080, type: 3}
+  - {fileID: 21300000, guid: cf016828fff44636a0e921e388fc407a, type: 3}
+  - {fileID: 21300000, guid: 036c24f80f884e189f8bba7fcb57fd4a, type: 3}
+  - {fileID: 21300000, guid: cfc687e03bf74954892c45d741653e63, type: 3}
+  - {fileID: 21300000, guid: 029db01975b9433e882af28538b746dd, type: 3}

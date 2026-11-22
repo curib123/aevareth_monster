@@ -32,10 +32,12 @@ namespace Aevareth.Tests.EditMode
         [TestCase(MapElement.Land)]
         [TestCase(MapElement.Dragonic)]
         [TestCase(MapElement.Mythic)]
-        public void NativeArsenalsRemainEmptyUntilPhaseThree(MapElement element)
+        public void NativeArsenalsHoldTheirSixProductionSkills(MapElement element)
         {
-            Assert.That(BattleSkills.NativeLearnset(element), Is.Empty, "Phase 3 must replace this boundary receipt when production skills are admitted.");
-            Assert.That(BattleSkills.ForElement(element), Is.Empty);
+            var native = BattleSkills.NativeLearnset(element);
+            Assert.That(native, Has.Count.EqualTo(6));
+            Assert.That(native.All(skill => skill.Element == element && BattleSkillPipeline.IsPromoted(skill.Id)), Is.True);
+            Assert.That(BattleSkills.ForElement(element), Is.Not.Empty);
         }
     }
 

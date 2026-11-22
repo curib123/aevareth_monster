@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, SHIELD Mythic skill "SELVEDGE SHELTER". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette opal, rose pink and teal woven constellation threads; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Selvedge strips rise": frame 1 one rose strip lifts above empty centre; frame 2 a teal strip crosses it; frame 3 second rose and teal strips form a loose shallow arch; frame 4 four loose woven strips hover above centre with open sides and bottom.
+
+Row 2, frames 5-8 "Open weave canopy closes": frame 5 strips interlace at two corner stitches; frame 6 upper seam closes into a shallow woven arch; frame 7 one pearl thread slips outward through both corners then separates into two flecks; frame 8 the rose-teal arch remains above a fully open lower centre, no disk or sphere.
+
+Row 3, frames 9-12 "Selvedge canopy loop": frame 9 a shallow rose-teal woven arch with two pearl corner stitches; frame 10 weave widens minimally; frame 11 width eases inward; frame 12 exactly matches frame 9, no particles emitted for seamless loop.
+
+Row 4, frames 13-16 "Weave catches and loosens": frame 13 one corner stitch stretches and arch bows on absorption; frame 14 stitch rebounds with one pearl fleck; frame 15 two strips unlace and part; frame 16 only three short loose thread ends remain.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

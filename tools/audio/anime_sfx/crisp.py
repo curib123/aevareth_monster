@@ -161,7 +161,8 @@ def score(skill_id, kind, seed, arrangement, s=None):
                 midrange = {'leaf': (650, 4200), 'focus': (600, 3400), 'root': (220, 2500), 'thorn': (500, 4100),
                             'seed': (400, 3100), 'water': (450, 4500), 'dash': (500, 4100), 'bolt': (180, 2700),
                             'air': (400, 3600), 'claw': (300, 3000), 'raven': (900, 4100), 'psychic': (380, 3300),
-                            'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200)}
+                            'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200),
+                            'terra': (220, 2500), 'dragonic': (450, 3200), 'mythic': (650, 3400)}
                 lo, hi = midrange[kind]
                 # A wet slap needs a longer pressure body beneath its fine droplets.
                 body += _noise(.24, event_seed + 1000, lo, hi, .075 if kind == 'water' else .038, .0015) * .8
