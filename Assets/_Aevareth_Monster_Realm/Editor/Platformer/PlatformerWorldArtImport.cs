@@ -52,7 +52,7 @@ namespace Aevareth.Editor
             ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true, layout.cast_row_divider_from_top);
         }
 
-        public static float PlatformSurfaceOffset(MapDefinition map) => IsAdditionalWorld(map.Id) ? ReadAdditionalLayout(map.Id).SurfaceOffset : ReadLayout(map).platform_surface_offset;
+        public static float PlatformSurfaceOffset(MapDefinition map) => IsAdditionalWorld(map.Id) ? AdditionalPlatformOffset(map.Id) : ReadLayout(map).platform_surface_offset;
 
         private static WorldLayout ReadLayout(MapDefinition map)
         {

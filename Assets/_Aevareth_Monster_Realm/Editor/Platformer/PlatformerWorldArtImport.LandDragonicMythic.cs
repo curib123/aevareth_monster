@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
@@ -30,20 +31,28 @@ namespace Aevareth.Editor
             public float platform_walking_edge_y_from_top = float.NaN;
             public float terrain_walking_edge_y_from_top = float.NaN;
             public BattleMeasurement battle;
-            // Contact calibration is applied directly from measured pixels after fitting the saved artwork.
-            public float SurfaceOffset => 0f;
         }
 
         public static AdditionalLayout ReadAdditionalLayout(string id)
         {
             if (!IsAdditionalWorld(id)) throw new InvalidOperationException("Only the three reviewed additional worlds are supported: " + id);
             string path = "tools/artwork/land-dragonic-mythic/worlds/" + id + "/layout.json";
+            return ReadAdditionalLayoutAt(id, path);
+        }
+
+        private static AdditionalLayout ReadAdditionalLayoutAt(string id, string path)
+        {
             if (!File.Exists(path)) throw new InvalidOperationException("Missing measured world layout: " + path + ". Finish the artwork delivery before authoring.");
             AdditionalLayout layout;
-            try { layout = JsonUtility.FromJson<AdditionalLayout>(File.ReadAllText(path)); }
+            string json = File.ReadAllText(path);
+            foreach (string field in new[] { "id", "environment_row_boundaries_from_top", "kit_cells", "cast_cells", "platform_walking_edge_y_from_top",
+                "terrain_walking_edge_y_from_top", "battle", "player_contact_from_top", "enemy_contact_from_top" })
+                if (Regex.Matches(json, "\"" + field + "\"\\s*:").Count != 1)
+                    throw new InvalidOperationException("Missing/duplicate measured field '" + field + "' in " + path);
+            try { layout = JsonUtility.FromJson<AdditionalLayout>(json); }
             catch (Exception error) { throw new InvalidOperationException("Invalid measured world layout: " + path, error); }
             if (layout == null || layout.id != id || layout.environment_row_boundaries_from_top == null ||
-                layout.environment_row_boundaries_from_top.Length != 2 || layout.battle == null)
+                layout.environment_row_boundaries_from_top.Length != 2 || layout.kit_cells == null || layout.cast_cells == null || layout.battle == null)
                 throw new InvalidOperationException("Incomplete layout " + path + ": require id, two environment_row_boundaries_from_top, kit_cells, cast_cells, walking edges and battle contacts.");
             return layout;
         }
@@ -112,6 +121,17 @@ namespace Aevareth.Editor
             }
             finally { UnityEngine.Object.DestroyImmediate(texture); }
         }
+        private static float AdditionalPlatformOffset(string id)
+        {
+            var layout = ReadAdditionalLayout(id);
+            string path = AdditionalDirectory(id) + id + "-kit.png";
+            var sprite = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().SingleOrDefault(item => item.name == "Platform");
+            if (sprite == null) throw new InvalidOperationException("Import the measured platform sprite before calibrating: " + id);
+            float edge = ImageSize(path).y - layout.platform_walking_edge_y_from_top;
+            float fraction = (edge - sprite.rect.y) / sprite.rect.height;
+            return .5f - fraction * .6f;
+        }
+
         private static void ImportAdditionalWorld(Aevareth.Adventure.MapDefinition map)
         {
             PreflightAdditionalWorld(map.Id);

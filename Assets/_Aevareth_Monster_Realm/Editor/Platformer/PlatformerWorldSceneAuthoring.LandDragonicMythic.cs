@@ -185,7 +185,9 @@ namespace Aevareth.Editor
         private static void RequireAdditionalMapArray(SerializedProperty maps, bool complete)
         {
             var ids = Enumerable.Range(0, maps.arraySize).Select(i => (maps.GetArrayElementAtIndex(i).objectReferenceValue as MapDefinition)?.Id);
-            if (!ids.SequenceEqual(complete ? PostgameRules.WorldIds.Concat(AdditionalWorldIds) : PostgameRules.WorldIds))
+            var values = ids.ToArray();
+            if (values.Length != (complete ? 13 : 10) || !values.Take(10).OrderBy(id => id).SequenceEqual(PostgameRules.WorldIds.OrderBy(id => id)) ||
+                complete && !values.Skip(10).SequenceEqual(AdditionalWorldIds))
                 throw new InvalidOperationException("Preserve unexpected map list: " + maps.serializedObject.targetObject.name + "/" + maps.propertyPath);
         }
 

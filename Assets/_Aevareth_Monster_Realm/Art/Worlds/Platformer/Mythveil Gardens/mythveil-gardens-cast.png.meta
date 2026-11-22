@@ -1,2 +1,1963 @@
 fileFormatVersion: 2
 guid: 7e186b2008e6eb040a2e6c1fa778058c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3729443133109769672
+    second: mythveil-gardens-cast_0
+  - first:
+      213: -958618476896773296
+    second: mythveil-gardens-cast_1
+  - first:
+      213: -6665800106751188737
+    second: mythveil-gardens-cast_2
+  - first:
+      213: 8997503993787078698
+    second: mythveil-gardens-cast_3
+  - first:
+      213: 6912551253875208122
+    second: mythveil-gardens-cast_4
+  - first:
+      213: -8581042625392400028
+    second: mythveil-gardens-cast_5
+  - first:
+      213: -3890422375440621917
+    second: mythveil-gardens-cast_6
+  - first:
+      213: -2707138832258288314
+    second: mythveil-gardens-cast_7
+  - first:
+      213: -5573975891259271108
+    second: mythveil-gardens-cast_8
+  - first:
+      213: 5720320572054163849
+    second: mythveil-gardens-cast_9
+  - first:
+      213: 4756599930383668746
+    second: mythveil-gardens-cast_10
+  - first:
+      213: -758403815869861991
+    second: mythveil-gardens-cast_11
+  - first:
+      213: 9115022881655436414
+    second: mythveil-gardens-cast_12
+  - first:
+      213: 6262216847498550697
+    second: mythveil-gardens-cast_13
+  - first:
+      213: 4526546708245730927
+    second: mythveil-gardens-cast_14
+  - first:
+      213: 7214713175859312547
+    second: mythveil-gardens-cast_15
+  - first:
+      213: 179102885056953466
+    second: mythveil-gardens-cast_16
+  - first:
+      213: 6208954564664751903
+    second: mythveil-gardens-cast_17
+  - first:
+      213: -315259743819042189
+    second: mythveil-gardens-cast_18
+  - first:
+      213: 7796544280674872466
+    second: mythveil-gardens-cast_19
+  - first:
+      213: -3969796587592737050
+    second: mythveil-gardens-cast_20
+  - first:
+      213: 703031638838814979
+    second: mythveil-gardens-cast_21
+  - first:
+      213: 1934505731240102159
+    second: mythveil-gardens-cast_22
+  - first:
+      213: 8126880454139244260
+    second: mythveil-gardens-cast_23
+  - first:
+      213: -6954251827186375833
+    second: mythveil-gardens-cast_24
+  - first:
+      213: -604894243827510119
+    second: mythveil-gardens-cast_25
+  - first:
+      213: 765840778548051999
+    second: mythveil-gardens-cast_26
+  - first:
+      213: 5680771389266016478
+    second: mythveil-gardens-cast_27
+  - first:
+      213: -1542120452208816994
+    second: mythveil-gardens-cast_28
+  - first:
+      213: -4826854590815469947
+    second: mythveil-gardens-cast_29
+  - first:
+      213: -2193519644962672459
+    second: mythveil-gardens-cast_30
+  - first:
+      213: 8690395703107720117
+    second: mythveil-gardens-cast_31
+  - first:
+      213: -2507305037386041703
+    second: mythveil-gardens-cast_32
+  - first:
+      213: 8398526453435798727
+    second: mythveil-gardens-cast_33
+  - first:
+      213: -2035137645074293634
+    second: mythveil-gardens-cast_34
+  - first:
+      213: -8460015463917994148
+    second: mythveil-gardens-cast_35
+  - first:
+      213: 5171286858411616762
+    second: mythveil-gardens-cast_36
+  - first:
+      213: -9149342196666753249
+    second: mythveil-gardens-cast_37
+  - first:
+      213: 8531013085537026460
+    second: mythveil-gardens-cast_38
+  - first:
+      213: -5349920305753338157
+    second: mythveil-gardens-cast_39
+  - first:
+      213: 9060936803534906316
+    second: mythveil-gardens-cast_40
+  - first:
+      213: 3895378419742304816
+    second: mythveil-gardens-cast_41
+  - first:
+      213: 3433471062339399308
+    second: mythveil-gardens-cast_42
+  - first:
+      213: -4332949713691324984
+    second: mythveil-gardens-cast_43
+  - first:
+      213: 1470899054957489400
+    second: mythveil-gardens-cast_44
+  - first:
+      213: -5665158257951988224
+    second: mythveil-gardens-cast_45
+  - first:
+      213: -4465604394798633210
+    second: mythveil-gardens-cast_46
+  - first:
+      213: -1616057998123258040
+    second: mythveil-gardens-cast_47
+  - first:
+      213: -4030453384191240046
+    second: mythveil-gardens-cast_48
+  - first:
+      213: 4206452844237347441
+    second: mythveil-gardens-cast_49
+  - first:
+      213: 5204309103615392839
+    second: mythveil-gardens-cast_50
+  - first:
+      213: 3348279225121568906
+    second: mythveil-gardens-cast_51
+  - first:
+      213: -6850598688244261311
+    second: mythveil-gardens-cast_52
+  - first:
+      213: -6203389666471117466
+    second: mythveil-gardens-cast_53
+  - first:
+      213: -4837883174457865150
+    second: mythveil-gardens-cast_54
+  - first:
+      213: 4038261916053023729
+    second: mythveil-gardens-cast_55
+  - first:
+      213: 3766110071305276530
+    second: mythveil-gardens-cast_56
+  - first:
+      213: -8838687801172659594
+    second: mythveil-gardens-cast_57
+  - first:
+      213: -8142251493171795264
+    second: mythveil-gardens-cast_58
+  - first:
+      213: 3105892167903177022
+    second: mythveil-gardens-cast_59
+  - first:
+      213: 2305191113886486155
+    second: mythveil-gardens-cast_60
+  - first:
+      213: 3796893928447223475
+    second: mythveil-gardens-cast_61
+  - first:
+      213: -6289217415118901079
+    second: mythveil-gardens-cast_62
+  - first:
+      213: 1171694431580136201
+    second: mythveil-gardens-cast_63
+  - first:
+      213: -2721208320049651917
+    second: mythveil-gardens-cast_64
+  - first:
+      213: -8767085344912155594
+    second: mythveil-gardens-cast_65
+  - first:
+      213: 1799753532297150932
+    second: mythveil-gardens-cast_66
+  - first:
+      213: 2286198802294037700
+    second: mythveil-gardens-cast_67
+  - first:
+      213: -2711861421627101766
+    second: mythveil-gardens-cast_68
+  - first:
+      213: -4770457044612468146
+    second: mythveil-gardens-cast_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 925
+        width: 51
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ae8f8da3b5e3cc0800000000000000
+      internalID: -3729443133109769672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_1
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 517
+        width: 337
+        height: 507
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b1171039d42b2f0800000000000000
+      internalID: -958618476896773296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_2
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1001
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0a55dae125e73a0800000000000000
+      internalID: -6665800106751188737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_3
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 947
+        width: 57
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2856d6263e8ddc70800000000000000
+      internalID: 8997503993787078698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_4
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 521
+        width: 399
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfa9eabdb05eef50800000000000000
+      internalID: 6912551253875208122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_5
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 521
+        width: 379
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469200f42330ae880800000000000000
+      internalID: -8581042625392400028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_6
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 521
+        width: 381
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae51ad3671720ac0800000000000000
+      internalID: -3890422375440621917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_7
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 927
+        width: 66
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6453499339f4e6ad0800000000000000
+      internalID: -2707138832258288314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_8
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 967
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3856e6857245a2b0800000000000000
+      internalID: -5573975891259271108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_9
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 913
+        width: 37
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981d5a2b049a26f40800000000000000
+      internalID: 5720320572054163849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_10
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 963
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a069a256f66d20240800000000000000
+      internalID: 4756599930383668746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_11
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 945
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99fa6c66fbb9975f0800000000000000
+      internalID: -758403815869861991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_12
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 944
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7431a474011f7e70800000000000000
+      internalID: 9115022881655436414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_13
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 949
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad1e9d4b0dd7e650800000000000000
+      internalID: 6262216847498550697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_14
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 951
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66533c9f3681de30800000000000000
+      internalID: 4526546708245730927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_15
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 925
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7bc63886fcf1460800000000000000
+      internalID: 7214713175859312547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_16
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 923
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c3112002d4c7200800000000000000
+      internalID: 179102885056953466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_17
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 927
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17f165b743aa2650800000000000000
+      internalID: 6208954564664751903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_18
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 865
+        width: 53
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3727fadeee8ff9bf0800000000000000
+      internalID: -315259743819042189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_19
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 929
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29caa3527b3e23c60800000000000000
+      internalID: 7796544280674872466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_20
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 835
+        width: 65
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee1af5590378e8c0800000000000000
+      internalID: -3969796587592737050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_21
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 923
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30929dafc8ba1c900800000000000000
+      internalID: 703031638838814979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 839
+        width: 43
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09068e86beb8da10800000000000000
+      internalID: 1934505731240102159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_23
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 901
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eee80907ba78c070800000000000000
+      internalID: 8126880454139244260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_24
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 902
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763e1f1fec88d7f90800000000000000
+      internalID: -6954251827186375833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_25
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 892
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9949bfdd3ebfa97f0800000000000000
+      internalID: -604894243827510119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_26
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 885
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f108dd76120d0aa00800000000000000
+      internalID: 765840778548051999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_27
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 869
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed837630b7726de40800000000000000
+      internalID: 5680771389266016478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_28
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 821
+        width: 47
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c8a358e99499ae0800000000000000
+      internalID: -1542120452208816994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_29
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 827
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58efafbc251930db0800000000000000
+      internalID: -4826854590815469947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_30
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 831
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0b822318d0f81e0800000000000000
+      internalID: -2193519644962672459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_31
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 841
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3115929dc7a9870800000000000000
+      internalID: 8690395703107720117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_32
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 771
+        width: 40
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 996be0f4a53443dd0800000000000000
+      internalID: -2507305037386041703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_33
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 789
+        width: 45
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c413c5ef4f8d8470800000000000000
+      internalID: 8398526453435798727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_34
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 781
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c525c281db1c3e0800000000000000
+      internalID: -2035137645074293634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_35
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 811
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f3bd632ccf79a80800000000000000
+      internalID: -8460015463917994148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_36
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 757
+        width: 51
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af92543cff914c740800000000000000
+      internalID: 5171286858411616762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_37
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 805
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f9f275fb1070180800000000000000
+      internalID: -9149342196666753249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_38
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 815
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91c4a9b33f346670800000000000000
+      internalID: 8531013085537026460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_39
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 819
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de4ce6b3d341c5b0800000000000000
+      internalID: -5349920305753338157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 779
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc326f2140aeebd70800000000000000
+      internalID: 9060936803534906316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_41
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 769
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a667eb80a2f0630800000000000000
+      internalID: 3895378419742304816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_42
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 782
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ea2596db326af20800000000000000
+      internalID: 3433471062339399308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_43
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 785
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd4ccd31354ed3c0800000000000000
+      internalID: -4332949713691324984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_44
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 785
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fce237b5eea96410800000000000000
+      internalID: 1470899054957489400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_45
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 789
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006a66664905161b0800000000000000
+      internalID: -5665158257951988224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_46
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 773
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60faa94767cf602c0800000000000000
+      internalID: -4465604394798633210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_47
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 775
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f2f6d10db9299e0800000000000000
+      internalID: -1616057998123258040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_48
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 761
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29892875004f018c0800000000000000
+      internalID: -4030453384191240046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_49
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 765
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ad2393392506a30800000000000000
+      internalID: 4206452844237347441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_50
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 755
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74cb35e5e8b693840800000000000000
+      internalID: 5204309103615392839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_51
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 750
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88f03e173a777e20800000000000000
+      internalID: 3348279225121568906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_52
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 745
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e91700ac8cde0a0800000000000000
+      internalID: -6850598688244261311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_53
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 737
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66df8ae17f129e9a0800000000000000
+      internalID: -6203389666471117466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_54
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 703
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c899192e26cdcb0800000000000000
+      internalID: -4837883174457865150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_55
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 739
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb245821d9ca0830800000000000000
+      internalID: 4038261916053023729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_56
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 711
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c0c29f729e34430800000000000000
+      internalID: 3766110071305276530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_57
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 641
+        width: 31
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6727682364ca65580800000000000000
+      internalID: -8838687801172659594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_58
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 717
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cae99d0869e00f80800000000000000
+      internalID: -8142251493171795264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_59
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 663
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e39698298785a1b20800000000000000
+      internalID: 3105892167903177022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_60
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 649
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e479aca1fadff10800000000000000
+      internalID: 2305191113886486155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_61
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 612
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b62fee39e641b430800000000000000
+      internalID: 3796893928447223475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1536
+        height: 527
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a033a8251638b8a0800000000000000
+      internalID: -6289217415118901079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_63
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 525
+        width: 59
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90323aba0e1b24010800000000000000
+      internalID: 1171694431580136201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_64
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 522
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f5a9353735c3ad0800000000000000
+      internalID: -2721208320049651917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_65
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 463
+        width: 90
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c5afc245e055680800000000000000
+      internalID: -8767085344912155594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_66
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 504
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d183d75d420af810800000000000000
+      internalID: 1799753532297150932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_67
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 513
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ccd8a8a2b53abf10800000000000000
+      internalID: 2286198802294037700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_68
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 497
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abda4d3b7688d5ad0800000000000000
+      internalID: -2711861421627101766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mythveil-gardens-cast_69
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 488
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e423d97c79eebcdb0800000000000000
+      internalID: -4770457044612468146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mythveil-gardens-cast_0: -3729443133109769672
+      mythveil-gardens-cast_1: -958618476896773296
+      mythveil-gardens-cast_10: 4756599930383668746
+      mythveil-gardens-cast_11: -758403815869861991
+      mythveil-gardens-cast_12: 9115022881655436414
+      mythveil-gardens-cast_13: 6262216847498550697
+      mythveil-gardens-cast_14: 4526546708245730927
+      mythveil-gardens-cast_15: 7214713175859312547
+      mythveil-gardens-cast_16: 179102885056953466
+      mythveil-gardens-cast_17: 6208954564664751903
+      mythveil-gardens-cast_18: -315259743819042189
+      mythveil-gardens-cast_19: 7796544280674872466
+      mythveil-gardens-cast_2: -6665800106751188737
+      mythveil-gardens-cast_20: -3969796587592737050
+      mythveil-gardens-cast_21: 703031638838814979
+      mythveil-gardens-cast_22: 1934505731240102159
+      mythveil-gardens-cast_23: 8126880454139244260
+      mythveil-gardens-cast_24: -6954251827186375833
+      mythveil-gardens-cast_25: -604894243827510119
+      mythveil-gardens-cast_26: 765840778548051999
+      mythveil-gardens-cast_27: 5680771389266016478
+      mythveil-gardens-cast_28: -1542120452208816994
+      mythveil-gardens-cast_29: -4826854590815469947
+      mythveil-gardens-cast_3: 8997503993787078698
+      mythveil-gardens-cast_30: -2193519644962672459
+      mythveil-gardens-cast_31: 8690395703107720117
+      mythveil-gardens-cast_32: -2507305037386041703
+      mythveil-gardens-cast_33: 8398526453435798727
+      mythveil-gardens-cast_34: -2035137645074293634
+      mythveil-gardens-cast_35: -8460015463917994148
+      mythveil-gardens-cast_36: 5171286858411616762
+      mythveil-gardens-cast_37: -9149342196666753249
+      mythveil-gardens-cast_38: 8531013085537026460
+      mythveil-gardens-cast_39: -5349920305753338157
+      mythveil-gardens-cast_4: 6912551253875208122
+      mythveil-gardens-cast_40: 9060936803534906316
+      mythveil-gardens-cast_41: 3895378419742304816
+      mythveil-gardens-cast_42: 3433471062339399308
+      mythveil-gardens-cast_43: -4332949713691324984
+      mythveil-gardens-cast_44: 1470899054957489400
+      mythveil-gardens-cast_45: -5665158257951988224
+      mythveil-gardens-cast_46: -4465604394798633210
+      mythveil-gardens-cast_47: -1616057998123258040
+      mythveil-gardens-cast_48: -4030453384191240046
+      mythveil-gardens-cast_49: 4206452844237347441
+      mythveil-gardens-cast_5: -8581042625392400028
+      mythveil-gardens-cast_50: 5204309103615392839
+      mythveil-gardens-cast_51: 3348279225121568906
+      mythveil-gardens-cast_52: -6850598688244261311
+      mythveil-gardens-cast_53: -6203389666471117466
+      mythveil-gardens-cast_54: -4837883174457865150
+      mythveil-gardens-cast_55: 4038261916053023729
+      mythveil-gardens-cast_56: 3766110071305276530
+      mythveil-gardens-cast_57: -8838687801172659594
+      mythveil-gardens-cast_58: -8142251493171795264
+      mythveil-gardens-cast_59: 3105892167903177022
+      mythveil-gardens-cast_6: -3890422375440621917
+      mythveil-gardens-cast_60: 2305191113886486155
+      mythveil-gardens-cast_61: 3796893928447223475
+      mythveil-gardens-cast_62: -6289217415118901079
+      mythveil-gardens-cast_63: 1171694431580136201
+      mythveil-gardens-cast_64: -2721208320049651917
+      mythveil-gardens-cast_65: -8767085344912155594
+      mythveil-gardens-cast_66: 1799753532297150932
+      mythveil-gardens-cast_67: 2286198802294037700
+      mythveil-gardens-cast_68: -2711861421627101766
+      mythveil-gardens-cast_69: -4770457044612468146
+      mythveil-gardens-cast_7: -2707138832258288314
+      mythveil-gardens-cast_8: -5573975891259271108
+      mythveil-gardens-cast_9: 5720320572054163849
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
