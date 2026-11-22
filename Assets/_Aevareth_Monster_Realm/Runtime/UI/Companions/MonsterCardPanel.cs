@@ -57,10 +57,9 @@ namespace Aevareth.UI
             Sprite glyph = index >= 0 && index < _elementSprites.Length ? _elementSprites[index] : null;
             _elementGlyph.sprite = _sigilGlyph.sprite = glyph;
             _elementGlyph.enabled = _sigilGlyph.enabled = glyph != null;
-            int type = visible ? (int)monster.Type : -1;
-            Sprite typeIcon = type >= 0 && type < _typeIcons.Length ? _typeIcons[type] : null;
-            if (_typeGlyph != null) { _typeGlyph.sprite = typeIcon; _typeGlyph.enabled = typeIcon != null; }
-            if (_typeSigilGlyph != null) { _typeSigilGlyph.sprite = typeIcon; _typeSigilGlyph.enabled = typeIcon != null; }
+            // Legacy serialized rarity artwork is retained for asset compatibility but no longer rendered.
+            if (_typeGlyph != null) { _typeGlyph.sprite = null; _typeGlyph.enabled = false; }
+            if (_typeSigilGlyph != null) { _typeSigilGlyph.sprite = null; _typeSigilGlyph.enabled = false; }
             Color accent = MapElementGraphic.ElementColor(_element);
             _elementGlyph.color = accent;
             accent.a = visible ? .48f : .16f; _sigilGlyph.color = accent;
