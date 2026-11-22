@@ -17,7 +17,7 @@ namespace Aevareth.Editor
     /// backdrop prefab, and its two hosts. Explicit and additive: it never deletes the existing title or loading artwork
     /// (that art is hidden, and the original cover stays in the rotation), and re-running it changes nothing that exists.
     /// </summary>
-    public static class WorldSceneBackdropAuthoring
+    public static partial class WorldSceneBackdropAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         public const string CatalogPath = Root + "Resources/Aevareth/UI/WorldSceneCatalog.asset";
@@ -124,6 +124,7 @@ namespace Aevareth.Editor
                     Background = background, Npcs = npcs.ToArray(), Monsters = monsters.ToArray(),
                 });
             }
+            entries.AddRange(catalog.Entries.Where(entry => PlatformerWorldArtImport.IsAdditionalWorld(entry.WorldId)));
             catalog.Entries = entries.ToArray();
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();

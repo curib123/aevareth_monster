@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using Aevareth.Adventure;
 using System.Text;
 using Aevareth.UI;
 using UnityEditor;
@@ -16,11 +18,14 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Prefabs/";
 
+        public static readonly string[] WorldIds = PostgameRules.WorldIds.Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
+
         public static readonly string[] CoursePrefabs =
         {
             "VerdantCourse.prefab", "TideglassPlaceholder.prefab", "EmberfallPeaksCourse.prefab", "ZephyrHeightsCourse.prefab",
             "StormforgeReachCourse.prefab", "FrostveilExpanseCourse.prefab", "DawnspireSanctuaryCourse.prefab",
-            "UmbralHollowCourse.prefab", "VenomfenMarshCourse.prefab", "AstralReverieCourse.prefab"
+            "UmbralHollowCourse.prefab", "VenomfenMarshCourse.prefab", "AstralReverieCourse.prefab",
+            "TerraCrownBadlandsCourse.prefab", "DragonspireAerieCourse.prefab", "MythveilGardensCourse.prefab"
         };
 
         [MenuItem("Tools/Aevareth/Platformer/Audit Story Courses (Read Only)")]

@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Aevareth.Editor
 {
     /// <summary>Explicitly imports the selected world's original atlases without rewriting their image bytes.</summary>
-    public static class PlatformerWorldArtImport
+    public static partial class PlatformerWorldArtImport
     {
         private static readonly string[] EnvironmentNames = { "Far", "Middle", "Foreground" };
         private static readonly string[] KitNames = { "Platform", "Terrain", "Landmark", "Decoration", "NpcChibi", "TrainerChibi", "NpcPortrait", "TrainerPortrait" };
@@ -31,7 +31,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Import world art in a closed batch Editor with AEVARETH_TEST_SESSION.");
             string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
-            if (!RealmAdventureContent.WorldIds.Skip(1).Contains(id))
+            if (!RealmAdventureContent.WorldIds.Skip(1).Contains(id) && !IsAdditionalWorld(id))
                 throw new InvalidOperationException("Select one successor world with AEVARETH_AUTHOR_WORLD; preserve Verdant artwork.");
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + id + ".asset");
             EnsureImported(map);
@@ -40,6 +40,7 @@ namespace Aevareth.Editor
         internal static void EnsureImported(MapDefinition map)
         {
             if (map == null) throw new ArgumentNullException(nameof(map));
+            if (IsAdditionalWorld(map.Id)) { ImportAdditionalWorld(map); return; }
             var layout = ReadLayout(map);
             var boundaries = layout.environment_row_boundaries_from_top ?? Array.Empty<int>();
             if (boundaries.Length != 0 && boundaries.Length != 2) throw new InvalidOperationException("A three-layer atlas needs two row boundaries: " + map.Id);
@@ -51,7 +52,7 @@ namespace Aevareth.Editor
             ImportAtlas(directory + map.Id + "-cast.png", CastNames, 4, 2, true, layout.cast_row_divider_from_top);
         }
 
-        public static float PlatformSurfaceOffset(MapDefinition map) => ReadLayout(map).platform_surface_offset;
+        public static float PlatformSurfaceOffset(MapDefinition map) => IsAdditionalWorld(map.Id) ? ReadAdditionalLayout(map.Id).SurfaceOffset : ReadLayout(map).platform_surface_offset;
 
         private static WorldLayout ReadLayout(MapDefinition map)
         {
@@ -76,12 +77,9 @@ namespace Aevareth.Editor
             Debug.Log("ELEMENTAL_ART_REIMPORTED: nine successor worlds; Verdant preserved.");
         }
 
-        internal static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0, int secondRowEnd = 0)
+        internal static void ImportAtlas(string path, string[] names, int columns, int rows, bool crop, int firstRowHeight = 0, int secondRowEnd = 0, Rect[] measured = null, bool validateOnly = false)
         {
             if (!File.Exists(path)) throw new InvalidOperationException("Generate the selected world's original artwork first: " + path);
-            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer == null) throw new InvalidOperationException("The world atlas has no texture importer: " + path);
             var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             try
             {
@@ -91,7 +89,7 @@ namespace Aevareth.Editor
                 if (!crop && rows == 3)
                     for (int layer = 1; layer < 3; layer++)
                     {
-                        int top = source.height - Mathf.RoundToInt(source.height * layer / 3f);
+                        int top = source.height - (firstRowHeight > 0 ? (layer == 1 ? firstRowHeight : secondRowEnd) : Mathf.RoundToInt(source.height * layer / 3f));
                         int transparent = 0, sampled = 0;
                         for (int y = top - source.height / 18; y < top - 6; y++)
                             for (int x = 0; x < source.width; x += 3)
@@ -99,6 +97,37 @@ namespace Aevareth.Editor
                         if (sampled == 0 || transparent < sampled * .7f)
                             throw new InvalidOperationException("Middle and foreground upper bands must be transparent: " + path + " layer " + layer);
                     }
+                var regions = new Rect[names.Length];
+                for (int i = 0; i < names.Length; i++)
+                {
+                    int col = i % columns, row = i / columns;
+                    int left = Mathf.RoundToInt((float)source.width * col / columns);
+                    int right = Mathf.RoundToInt((float)source.width * (col + 1) / columns);
+                    int top = source.height - Mathf.RoundToInt((float)source.height * row / rows);
+                    int bottom = source.height - Mathf.RoundToInt((float)source.height * (row + 1) / rows);
+                    if (firstRowHeight > 0)
+                    {
+                        if (firstRowHeight >= source.height || (rows != 2 && rows != 3) ||
+                            (rows == 3 && (secondRowEnd <= firstRowHeight || secondRowEnd >= source.height)))
+                            throw new InvalidOperationException("Invalid authored atlas row divider: " + path);
+                        var boundaries = rows == 2 ? new[] { 0, firstRowHeight, source.height } :
+                            new[] { 0, firstRowHeight, secondRowEnd, source.height };
+                        top = source.height - boundaries[row];
+                        bottom = source.height - boundaries[row + 1];
+                    }
+                    Rect rect = new Rect(left, bottom, right - left, top - bottom);
+                    // Keep antialiased atlas dividers outside the transparent scenery layers.
+                    if (!crop && rows == 3 && i > 0) rect.height -= 3;
+                    if (measured != null) rect = measured[i];
+                    if (crop) rect = AlphaBounds(pixels, source.width, (int)rect.xMin, (int)rect.yMin, (int)rect.xMax, (int)rect.yMax);
+                    if (rect.width <= 0 || rect.height <= 0 || rect.xMin < 0 || rect.yMin < 0 || rect.xMax > source.width || rect.yMax > source.height)
+                        throw new InvalidOperationException("Measured sprite region is outside its source: " + path + "/" + names[i]);
+                    regions[i] = rect;
+                }
+                if (validateOnly) return;
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) throw new InvalidOperationException("The world atlas has no texture importer: " + path);
                 importer.textureType = TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Multiple;
                 importer.spritePixelsPerUnit = 100f;
@@ -130,31 +159,12 @@ namespace Aevareth.Editor
                 var sprites = new SpriteRect[names.Length];
                 for (int i = 0; i < names.Length; i++)
                 {
-                    int col = i % columns, row = i / columns;
-                    int left = Mathf.RoundToInt((float)source.width * col / columns);
-                    int right = Mathf.RoundToInt((float)source.width * (col + 1) / columns);
-                    int top = source.height - Mathf.RoundToInt((float)source.height * row / rows);
-                    int bottom = source.height - Mathf.RoundToInt((float)source.height * (row + 1) / rows);
-                    if (firstRowHeight > 0)
-                    {
-                        if (firstRowHeight >= source.height || (rows != 2 && rows != 3) ||
-                            (rows == 3 && (secondRowEnd <= firstRowHeight || secondRowEnd >= source.height)))
-                            throw new InvalidOperationException("Invalid authored atlas row divider: " + path);
-                        var boundaries = rows == 2 ? new[] { 0, firstRowHeight, source.height } :
-                            new[] { 0, firstRowHeight, secondRowEnd, source.height };
-                        top = source.height - boundaries[row];
-                        bottom = source.height - boundaries[row + 1];
-                    }
-                    Rect rect = new Rect(left, bottom, right - left, top - bottom);
-                    // Keep antialiased atlas dividers outside the transparent scenery layers.
-                    if (!crop && rows == 3 && i > 0) rect.height -= 3;
-                    if (crop) rect = AlphaBounds(pixels, source.width, left, bottom, right, top);
                     if (!retained.TryGetValue(names[i], out var sprite))
                     {
                         var pair = nameIds.FirstOrDefault(item => item.name == names[i]);
                         sprite = new SpriteRect { name = names[i], spriteID = pair != null ? pair.GetFileGUID() : GUID.Generate() };
                     }
-                    sprite.rect = rect;
+                    sprite.rect = regions[i];
                     sprite.alignment = SpriteAlignment.Center;
                     sprite.pivot = new Vector2(.5f, .5f);
                     sprite.border = Vector4.zero;

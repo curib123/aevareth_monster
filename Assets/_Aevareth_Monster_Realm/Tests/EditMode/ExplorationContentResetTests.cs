@@ -98,7 +98,7 @@ namespace Aevareth.Tests.EditMode
             var passages = ExplorationContentReset.PassageLocations();
             var kept = ExplorationContentReset.KeptLocations();
             var entries = new HashSet<string>();
-            var prefabs = ExplorationContentReset.CoursePrefabs().ToArray();
+            var prefabs = ExplorationContentReset.CoursePrefabs().Where(path => PlatformerCourseAudit.CoursePrefabs.Take(10).Contains(Path.GetFileName(path))).ToArray();
             Assert.That(prefabs, Has.Length.EqualTo(10));
             foreach (string path in prefabs)
             {

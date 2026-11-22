@@ -16,6 +16,7 @@ namespace Aevareth.Tests.EditMode
         {
             "tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach", "frostveil-expanse",
             "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie", "verdant-reach",
+            "terra-crown-badlands", "dragonspire-aerie", "mythveil-gardens",
         };
 
         private static WorldSceneCatalog Catalog() =>
@@ -35,6 +36,12 @@ namespace Aevareth.Tests.EditMode
             {
                 Assert.That(entry.Background, Is.Not.Null, entry.WorldId);
                 Assert.That(entry.Background.rect.height, Is.GreaterThan(entry.Background.rect.width), entry.WorldId + " is a portrait painting.");
+                if (Aevareth.Editor.PlatformerWorldSceneAuthoring.AdditionalWorldIds.Contains(entry.WorldId))
+                {
+                    Assert.That(entry.HideCharacters, Is.True, entry.WorldId);
+                    Assert.That(entry.Npcs, Is.Empty); Assert.That(entry.Monsters, Is.Empty);
+                    continue;
+                }
                 Assert.That(entry.HideCharacters, Is.False, entry.WorldId);
                 Assert.That(entry.Npcs, Is.Not.Empty, entry.WorldId);
                 Assert.That(entry.Npcs.All(sprite => sprite != null), Is.True, entry.WorldId + " NPC art");
@@ -45,7 +52,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EveryMonsterIsNativeToItsWorldAndCarriesItsStageSizingData()
         {
-            foreach (var entry in Catalog().Entries.Skip(1))
+            foreach (var entry in Catalog().Entries.Skip(1).Where(entry => !entry.HideCharacters))
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + entry.WorldId + ".asset");
                 Assert.That(map, Is.Not.Null, entry.WorldId);
@@ -72,7 +79,7 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void EveryWorldOffersEachOfItsNativeMonstersSoEveryLoadingCanDiffer()
         {
-            foreach (var entry in Catalog().Entries.Skip(1))
+            foreach (var entry in Catalog().Entries.Skip(1).Where(entry => !entry.HideCharacters))
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + entry.WorldId + ".asset");
                 int native = map.EncounterPool.Count(monster => monster != null);

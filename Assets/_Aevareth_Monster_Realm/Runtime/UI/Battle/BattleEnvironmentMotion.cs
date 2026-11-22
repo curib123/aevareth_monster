@@ -23,6 +23,7 @@ namespace Aevareth.UI
         public float Phase => _phase;
         public MapElement Element => _element;
         public bool IsAnimating => _animating;
+        internal RectTransform PaintingTransform => _backdrop != null ? _backdrop.transform as RectTransform : null;
 
         public void Configure(MapDefinition map, Vector2 enemyGround, Vector2 playerGround)
         {
