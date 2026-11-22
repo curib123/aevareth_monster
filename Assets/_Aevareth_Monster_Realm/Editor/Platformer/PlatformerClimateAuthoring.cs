@@ -48,6 +48,7 @@ namespace Aevareth.Editor
             ("Emberfall Peaks", "Fire"), ("Frostveil Expanse", "Ice"), ("Tideglass Coast", "Water"),
             ("Umbral Hollow", "Dark"), ("Dawnspire Sanctuary", "Light"), ("Venomfen Marsh", "Poison"),
             ("Astral Reverie", "Psychic"),
+            ("Terra Crown Badlands", "Terra"), ("Dragonspire Aerie", "Dragonic"), ("Mythveil Gardens", "Mythic"),
         };
 
         // Atlas frames (row-major from the top-left of elemental-shapes.png).
@@ -136,6 +137,21 @@ namespace Aevareth.Editor
                 V("Green Bubbles", 3, L("Bubbles", Ring, Edge.Bottom, 1.3f, (4f, 6f), (.1f, .2f), (-.12f, .12f), (.45f, 1f), C(0x9ee84a, .5f), C(0xd6ff7a, .55f), sway: .25f),
                     L("Mist", Cloud, Edge.Bottom, .18f, (9f, 11f), (1f, 1.6f), (.02f, .08f), (.03f, .1f), C(0x8ad04a, .07f), C(0xb0e85a, .09f))),
             },
+            ["Terra"] = new[]
+            {
+                V("Mineral Dust", 5, L("Dust", Soft, Edge.Area, 1.2f, (4f, 6f), (.04f, .07f), (.06f, .18f), (-.03f, .06f), C(0xe8bd7a, .3f), C(0xf5d69e, .4f))),
+                V("Shale Haze", 2, L("Haze", Cloud, Edge.Left, .12f, (8f, 10f), (.8f, 1.1f), (.1f, .2f), (0f, .02f), C(0xc99463, .04f), C(0xf1d6a5, .06f))),
+            },
+            ["Dragonic"] = new[]
+            {
+                V("Aerie Mist", 5, L("Mist", Cloud, Edge.Left, .16f, (8f, 10f), (.8f, 1.2f), (.12f, .25f), (0f, .03f), C(0xb5dfcc, .05f), C(0xe5eee2, .07f))),
+                V("Bronze Motes", 2, L("Motes", Soft, Edge.Bottom, 1f, (4f, 6f), (.04f, .07f), (-.08f, .1f), (.08f, .2f), C(0xdba969, .3f), C(0xf2d59b, .4f))),
+            },
+            ["Mythic"] = new[]
+            {
+                V("Pearl Drift", 5, L("Pearls", Soft, Edge.Area, 1.2f, (4f, 6f), (.04f, .08f), (-.07f, .08f), (.03f, .12f), C(0xf8d4d8, .35f), C(0xbcebe0, .4f))),
+                V("Opal Petals", 2, L("Petals", Leaf, Edge.Top, .7f, (5f, 7f), (.08f, .12f), (.06f, .15f), (-.18f, -.1f), C(0xf2d6dc, .35f), C(0xd4eee8, .4f), spin: 18f)),
+            },
             ["Psychic"] = new[]
             {
                 V("Violet Motes", 4, L("Motes", Soft, Edge.Area, 3f, (4f, 6f), (.05f, .1f), (-.15f, .15f), (-.1f, .2f), C(0xc08aff, .65f), C(0xff9ae8, .7f), sway: .3f),
@@ -208,6 +224,17 @@ namespace Aevareth.Editor
                 if (rebuild || AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(world.Element)) == null) BuildPrefab(world.Element, material);
             AssetDatabase.SaveAssets();
             foreach (var world in Worlds) Place(world.Scene, world.Element);
+        }
+
+        internal static GameObject EnsureAdditionalPrefab(string element)
+        {
+            if (element != "Terra" && element != "Dragonic" && element != "Mythic") throw new ArgumentException(element);
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(element));
+            if (existing != null) return existing;
+            var material = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+            if (material == null || material.mainTexture == null) throw new InvalidOperationException("The shared climate material/atlas is missing.");
+            BuildPrefab(element, material);
+            return AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(element));
         }
 
         private static void BuildPrefab(string element, Material material)

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Aevareth.Editor
 {
     /// <summary>Authors the Atlas marker presentation without rebuilding the surrounding scene.</summary>
-    public static class AtlasMarkerAuthoring
+    public static partial class AtlasMarkerAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity";
 
@@ -29,7 +29,7 @@ namespace Aevareth.Editor
                 if (enter == null) throw new InvalidOperationException("The authored Atlas Explore control is missing.");
                 enter.gameObject.SetActive(false);
                 var nodes = view.GetComponentsInChildren<WorldSelectionNodeView>(true);
-                if (nodes.Length != 10) throw new InvalidOperationException("The Atlas requires its ten authored world markers.");
+                if (nodes.Length != 10 && nodes.Length != 13) throw new InvalidOperationException("The Atlas requires ten original or thirteen expanded world markers.");
                 foreach (var node in nodes) StyleMarker(node);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save the Atlas markers.");

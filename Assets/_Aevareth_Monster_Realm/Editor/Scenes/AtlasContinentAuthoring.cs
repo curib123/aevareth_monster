@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Editor
 {
     /// <summary>Explicitly installs the editable continent layer on the existing Atlas.</summary>
-    public static class AtlasContinentAuthoring
+    public static partial class AtlasContinentAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm";
         private const string ScenePath = Root + "/Scenes/World Map/World Map.unity";

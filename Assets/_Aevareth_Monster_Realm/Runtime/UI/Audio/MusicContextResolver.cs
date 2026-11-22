@@ -143,6 +143,10 @@ namespace Aevareth.UI
                 case "umbral-hollow": return "bgm_world_umbral_hollow";
                 case "venomfen-marsh": return "bgm_world_venomfen_marsh";
                 case "astral-reverie": return "bgm_world_astral_reverie";
+                // shortcut: reuse calm recordings until the three new worlds have reviewed original loops.
+                case "terra-crown-badlands": return "bgm_world_emberfall_peaks";
+                case "dragonspire-aerie": return "bgm_world_stormforge_reach";
+                case "mythveil-gardens": return "bgm_world_dawnspire_sanctuary";
                 default: return "bgm_atlas_ten_seals";
             }
         }

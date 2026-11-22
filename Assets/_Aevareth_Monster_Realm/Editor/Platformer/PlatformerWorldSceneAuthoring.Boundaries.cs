@@ -80,7 +80,7 @@ namespace Aevareth.Editor
 
         internal static bool AuthorCourseBoundaries(GameObject course, string id)
         {
-            RequireBoundary(course != null && (id == "verdant-reach" || CampaignWorlds.Contains(id)), "Select a canonical course.");
+            RequireBoundary(course != null && (id == "verdant-reach" || CampaignWorlds.Contains(id) || PlatformerWorldArtImport.IsAdditionalWorld(id)), "Select a canonical course.");
             var view = course.GetComponent<PlatformerAdventureView>();
             var camera = view != null && view.CourseCamera != null ? view.CourseCamera.GetComponent<PlatformerCamera>() : null;
             var west = course.transform.Find("Course Boundaries/West Boundary")?.GetComponent<BoxCollider2D>();
