@@ -534,7 +534,7 @@ namespace Aevareth.Editor
                     if(panel==null)panel=CommerceUi.Surface("Monster Family Story Panel",scroll.content,theme).rectTransform;
                     var storyFace=panel.GetComponent<Image>();storyFace.raycastTarget=false;storyFace.type=Image.Type.Sliced;
                     var oldFrame=panel.Find("Gilded Frame");if(oldFrame!=null)oldFrame.gameObject.SetActive(false);
-                    string[] elements={"grass","water","fire","air","electric","ice","light","dark","poison","psychic"};
+                    string[] elements={"grass","water","fire","air","electric","ice","light","dark","poison","psychic","terra","dragonic","mythic"};
                     var skins=elements.Select(element=>AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_"+element+".png")).ToArray();
                     if(skins.Any(sprite=>sprite==null))throw new InvalidOperationException("An elemental story frame is missing.");
                     storyFace.sprite=skins[0];
@@ -776,7 +776,7 @@ namespace Aevareth.Editor
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             var elements=Elements.All.Select(element=>FantasyUiStyle.Sprite("Elements/element_"+
-                (element==MapElement.Grass?"land":element.ToString().ToLowerInvariant())+".png")).ToArray();
+                (Elements.AssetKey(element))+".png")).ToArray();
             var fade=FantasyUiStyle.Sprite("Backgrounds/readability_gradient.png");
             var flip=ImportMonsterFlipIcon();
             var plus=ImportMonsterPlusIcon();
@@ -1124,8 +1124,8 @@ namespace Aevareth.Editor
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
             var theme=CommerceUiTheme.Load();
-            if(theme==null||theme.Elements==null||theme.Elements.Length<10||theme.Elements.Any(sprite=>sprite==null))
-                throw new InvalidOperationException("The ten authored elemental backgrounds are required.");
+            if(theme==null||theme.Elements==null||theme.Elements.Length<Elements.All.Count||theme.Elements.Any(sprite=>sprite==null))
+                throw new InvalidOperationException("The authored elemental backgrounds are required.");
             foreach(string name in new[]{"Home/Home","World Map/World Map"})
             {
                 string path=Root+name+".unity";var scene=SceneManager.GetSceneByPath(path);

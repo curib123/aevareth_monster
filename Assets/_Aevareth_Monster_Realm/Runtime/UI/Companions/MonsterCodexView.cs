@@ -216,7 +216,7 @@ namespace Aevareth.UI
             _lastFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
         }
         public void SetFilter(string search,int element,CodexDiscovery discovery)
-        { _search.SetTextWithoutNotify(search??string.Empty);_element.SetValueWithoutNotify(Mathf.Clamp(element+1,0,10));_discovery.SetValueWithoutNotify((int)discovery);RefreshResults(); }
+        { _search.SetTextWithoutNotify(search??string.Empty);_element.SetValueWithoutNotify(Mathf.Clamp(element+1,0,Elements.All.Count));_discovery.SetValueWithoutNotify((int)discovery);RefreshResults(); }
         public void SelectForm(int index)
         {if(_entry==null||!_entry.Discovered)return;int next=Mathf.Clamp(index,0,_entry.Forms.Count-1);bool changed=_form!=next||_back;_form=next;_back=false;RefreshDetail();if(changed)AevarethUiRuntime.PlayCue("sfx_ui_page_turn");}
         public void SetTab(bool skills)

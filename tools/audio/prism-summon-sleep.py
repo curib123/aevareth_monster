@@ -9,6 +9,8 @@ Capture timeline (BattleScreen.AnimateCapture, seconds from the throw):
 Battle introduction (BattlePrismDeployment): throw, open (+ the element flavour), materialize, complete.
 Sleep (MonsterRestCard): sfx_sleep_start, sfx_sleep_pulse (an HP restore beat), sfx_sleep_recovered, sfx_wake.
 """
+import argparse
+import hashlib
 import json
 import os
 import wave
@@ -121,10 +123,10 @@ def finish(x, fade_out=.05, fade_in=.002):
     return x
 
 
-def write(name, x):
-    os.makedirs(OUT, exist_ok=True)
+def write(name, x, directory=OUT):
+    os.makedirs(directory, exist_ok=True)
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
-    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+    with wave.open(os.path.join(directory, name + ".wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     return len(x) / SR
 
@@ -276,6 +278,19 @@ def element_cue(name):
         hiss = band(noise(len(t)), 3500, 9500) * attack(t, .05) * expdec(t, .2) * .35
         parts = [(rng.uniform(.02, .4), sweep(tt(.09), rng.uniform(220, 360), rng.uniform(480, 700)) * expdec(tt(.09), .04) * .5, 1) for _ in range(5)]
         return hiss + place(d, parts)
+    if name == "Land":
+        grit = low(noise(len(t)), 1500) * attack(t, .009) * expdec(t, .13) * .45
+        strata = place(d, [(i * .045, bell(f, .4, .09, partials=((1, 1), (1.43, .3)), a=.003) * .4, 1)
+                           for i, f in enumerate((180, 255, 340))])
+        return grit + strata
+    if name == "Dragonic":
+        scales = place(d, [(i * .055, bell(f, .38, .085, partials=((1, 1), (2.37, .25)), a=.002) * .35, 1)
+                           for i, f in enumerate((310, 465, 620))])
+        return scales + band(noise(len(t)), 750, 3800) * attack(t, .018) * expdec(t, .12) * .22
+    if name == "Mythic":
+        threads = place(d, [(i * .07, bell(f, .4, .16, partials=((1, 1), (1.5, .3)), a=.012) * .3, 1)
+                            for i, f in enumerate((560, 840, 1120))])
+        return threads + band(noise(len(t)), 1200, 3900) * np.sin(np.pi * t / d) * .08
     fm = np.sin(2 * np.pi * 660 * t + 2.4 * np.sin(2 * np.pi * 5.2 * t)) * attack(t, .05) * expdec(t, .22) * .55  # Psychic
     return add(fm, np.sin(2 * np.pi * 666 * t + 1.1) * attack(t, .05) * expdec(t, .22) * .35, bell(1320, .5, .2, a=.01) * .22)
 
@@ -338,7 +353,50 @@ def wake():
     return finish(verb(place(d, [(0, n1, 1), (.16, n2, 1), (0, stretch, 1), (.3, spark, 1)]), .26), .3)
 
 
+def selected_elements(names):
+    """New-only release/evolution preparation; old recordings are never opened for writing."""
+    global rng
+    keys = {"Land": "terra", "Dragonic": "dragonic", "Mythic": "mythic"}
+    summary = []
+    with open(CATALOG, encoding="utf-8") as handle:
+        catalog = json.load(handle)
+    for name in names:
+        rng = np.random.default_rng(20261122 + list(keys).index(name))
+        key = keys[name]
+        release = finish(verb(element_cue(name), .16), .10)
+        cue = "sfx_prism_element_" + key
+        write(cue, release)
+        # A separate, slower material bloom for evolution; no native skill is admitted here.
+        material = element_cue(name)
+        evolution = finish(verb(place(1.0, [(0, material * .65, 1), (.24, material * .38, 1)]), .2), .15, .015)
+        directory = os.path.join("Assets", "_Aevareth_Monster_Realm", "Audio", "Skills")
+        write(key + "-release", evolution, directory)
+        if not any(c["id"] == cue for c in catalog["cues"]):
+            catalog["cues"].append({"id": cue, "resource": "Aevareth/Audio/Sfx/" + cue,
+                                    "ui": False, "priority": 1, "gain": .55})
+        for path, signal in [(os.path.join(OUT, cue + ".wav"), release), (os.path.join(directory, key + "-release.wav"), evolution)]:
+            with open(path, "rb") as handle:
+                digest = hashlib.sha256(handle.read()).hexdigest()
+            summary.append({"path": path.replace("\\", "/"), "sha256": digest, "sampleRate": SR,
+                            "channels": 1, "bits": 16, "duration": len(signal) / SR,
+                            "peakDbfs": float(20 * np.log10(np.abs(signal).max())),
+                            "rmsDbfs": float(20 * np.log10(np.sqrt(np.mean(signal ** 2)))),
+                            "source": "tools/audio/prism-summon-sleep.py --elements " + name,
+                            "originalSamples": "Synthesized here; no external recordings", "audition": "Not subjectively auditioned"})
+    with open(CATALOG, "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(catalog, handle, indent=2); handle.write("\n")
+    with open("tools/artwork/land-dragonic-mythic/audio-provenance.json", "w", encoding="utf-8") as handle:
+        json.dump(summary, handle, indent=2); handle.write("\n")
+    print("Prepared only selected new-element prism and evolution cues: " + ", ".join(names))
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--elements", nargs="+", choices=("Land", "Dragonic", "Mythic"), help="Write only these new-element release/evolution cues.")
+    args = parser.parse_args()
+    if args.elements:
+        selected_elements(args.elements)
+        return
     cues = {}
     cues["sfx_prism_throw"] = (prism_throw(), 1)
     cues["sfx_prism_open"] = (prism_open(), 1)

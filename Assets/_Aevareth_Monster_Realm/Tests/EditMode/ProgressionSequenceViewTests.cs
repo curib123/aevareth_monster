@@ -119,7 +119,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(labels.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
                 }
                 var sounds = data.FindProperty("_evolutionSounds");
-                Assert.That(sounds.arraySize, Is.EqualTo(10));
+                Assert.That(sounds.arraySize, Is.EqualTo(Elements.All.Count));
                 for (int i = 0; i < sounds.arraySize; i++)
                     Assert.That(sounds.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null, ((MapElement)i).ToString());
             }

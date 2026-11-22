@@ -11,12 +11,12 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Tests.EditMode
 {
     /// <summary>
-    /// The ten Area and ten Multi-Hit skills. They are Ranged or Direct attacks with an Area or Multi-Hit delivery, code-ready
+    /// The thirteen Area and eleven Multi-Hit skills. They are Ranged or Direct attacks with an Area or Multi-Hit delivery, code-ready
     /// in the pipeline and not promoted until their art exists. These tests cover their rules, isolation and combat resolution.
     /// </summary>
     public sealed class AreaMultiHitSkillTests
     {
-        private static readonly string[] Elements = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic" };
+        private static readonly string[] Elements = { "Grass", "Air", "Electric", "Fire", "Ice", "Water", "Dark", "Light", "Poison", "Psychic", "Land", "Dragonic", "Mythic" };
         private readonly List<Object> _assets = new List<Object>();
 
         [TearDown] public void DestroyFixtures()
@@ -40,19 +40,19 @@ namespace Aevareth.Tests.EditMode
         private BattleState Lab(BattleSkill[] player, BattleSkill enemy) =>
             BattleLab.Create(Monster("hero", MapElement.Grass), Monster("foe", MapElement.Grass), 7, 20, 20, player, new[] { enemy });
 
-        [Test] public void ExactlyTenAreaAndTenMultiHitSkillsExistOnePerElement()
+        [Test] public void AreaCoversThirteenElementsAndMultiHitKeepsItsOriginalTen()
         {
             foreach (var delivery in new[] { SkillDelivery.Area, SkillDelivery.MultiHit })
             {
                 var skills = Delivered(delivery);
-                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 11 : 10), delivery.ToString());
-                Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(10), delivery + " covers every element once.");
+                Assert.That(skills, Has.Length.EqualTo(delivery == SkillDelivery.MultiHit ? 11 : 13), delivery.ToString());
+                Assert.That(skills.Select(skill => skill.Element).Distinct().Count(), Is.EqualTo(delivery == SkillDelivery.MultiHit ? 10 : 13), delivery + " retains its reviewed elemental coverage.");
                 Assert.That(skills.Select(skill => skill.DisplayName).Distinct().Count(), Is.EqualTo(skills.Length));
             }
-            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(21),
-                "No skill outside the twenty uses the new deliveries.");
-            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(21));
-            Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(10));
+            Assert.That(BattleSkillPipeline.All.Count(skill => skill.Effects != null && skill.Effects.Delivery != SkillDelivery.Standard), Is.EqualTo(24),
+                "Only the reviewed Area and Multi-Hit skills use these deliveries.");
+            Assert.That(SkillPrototypeCatalog.Load().Count(p => p.Record.delivery == "Area" || p.Record.delivery == "MultiHit"), Is.EqualTo(24));
+            Assert.That(SkillPrototypeCatalog.Load().Select(p => p.Record.element).Where(e => Elements.Contains(e)).Distinct().Count(), Is.EqualTo(13));
         }
 
         [Test] public void NewSkillsKeepTheExistingKindsAndArePlayableOnlyOnceProduced()
@@ -86,7 +86,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EveryNewSkillHasItsOwnSpecWithMatchingDeliveryAndHitBeats()
         {
             var specs = PipelineSkillProduction.LoadSpecs().Where(spec => spec.delivery == "Area" || spec.delivery == "MultiHit").ToArray();
-            Assert.That(specs, Has.Length.EqualTo(21));
+            Assert.That(specs, Has.Length.EqualTo(24));
             foreach (var spec in specs)
             {
                 var skill = BattleSkillPipeline.Find(spec.productionId);
@@ -173,7 +173,7 @@ namespace Aevareth.Tests.EditMode
                 return string.Join("/", skill.Element, skill.Kind, skill.PowerPercent, skill.MaxUses, skill.UnlockLevel, fx.Hits, fx.PiercePercent,
                     fx.ShieldPiercePercent, fx.LifestealPercent, fx.CriticalBonusPoints, fx.FinisherBonusPercent, fx.BreakShield, fx.ConsumesPoison, fx.DisruptUses, fx.Delivery);
             }).ToArray();
-            Assert.That(signature.Distinct().Count(), Is.EqualTo(21));
+            Assert.That(signature.Distinct().Count(), Is.EqualTo(24));
         }
 
         [Test] public void InvalidDeliveryCombinationsAreRejected()

@@ -28,7 +28,7 @@ namespace Aevareth.Editor
         public static void Author()
         {
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            var artworkPaths = Elements.All.Select(element => Root + "Art/UI/Skills/ElementalSkillCard_" + element.ToString().ToLowerInvariant() + ".png").ToArray();
+            var artworkPaths = Elements.All.Select(element => Root + "Art/UI/Skills/ElementalSkillCard_" + (element == MapElement.Grass ? "grass" : Elements.AssetKey(element)) + ".png").ToArray();
             foreach (string path in artworkPaths.Concat(new[] { Artwork }))
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter)) throw new InvalidOperationException("The new skill card artwork is missing: " + path);
             var parchment = ConfigureArtwork(Artwork);

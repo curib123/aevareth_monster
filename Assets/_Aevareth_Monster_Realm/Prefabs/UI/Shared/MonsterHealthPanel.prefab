@@ -384,6 +384,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ece97455040f59a1a32be792adccb368, type: 3}
   - {fileID: 21300000, guid: 466fe59614d2588aa75660b64dfb81a1, type: 3}
   - {fileID: 21300000, guid: 98c921648bf15aa68239e2874c4c4744, type: 3}
+  - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
+  - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
+  - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
   _typeIcons:
   - {fileID: 21300000, guid: ef9d0d9f61fe73143846f7fb83cb4700, type: 3}
   - {fileID: 21300000, guid: 25a7e5f0ba8f6dc488e2e90eb1afdeb3, type: 3}

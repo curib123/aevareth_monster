@@ -197,6 +197,7 @@ namespace Aevareth.Editor
             {
                 string name = part.Trim();
                 if (name.Equals("land", StringComparison.OrdinalIgnoreCase)) name = nameof(MapElement.Grass);
+                else if (name.Equals("terra", StringComparison.OrdinalIgnoreCase)) name = nameof(MapElement.Land);
                 if (!Enum.TryParse(name, true, out MapElement element) || !Elements.IsValid(element))
                     throw new InvalidOperationException("Unknown battle element in " + SelectionVariable + ": " + part);
                 selected.Add(element);

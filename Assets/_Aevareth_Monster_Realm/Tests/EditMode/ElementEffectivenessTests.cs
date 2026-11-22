@@ -10,19 +10,27 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ElementEffectivenessTests
     {
+        private static readonly string[] OriginalSnapshot =
+        {
+            "NAANNADNDD", "DNDAAANNND", "DANANANNDD", "NDDNADAANN", "NDNDNDAAAN",
+            "DDDAANNANN", "ANNDDNNDAA", "NNNDDDANAA", "ANANDNDDNA", "AAANNNDDDN"
+        };
         // Rows and columns follow the stable serialized MapElement ordering.
         private static readonly string[] Expected =
         {
-            "NAANNADNDD",
-            "DNDAAANNND",
-            "DANANANNDD",
-            "NDDNADAANN",
-            "NDNDNDAAAN",
-            "DDDAANNANN",
-            "ANNDDNNDAA",
-            "NNNDDDANAA",
-            "ANANDNDDNA",
-            "AAANNNDDDN"
+            "NAANNADNDDANN",
+            "DNDAAANNNDNNN",
+            "DANANANNDDNNN",
+            "NDDNADAANNNNN",
+            "NDNDNDAAANNNN",
+            "DDDAANNANNNAN",
+            "ANNDDNNDAANNN",
+            "NNNDDDANAANNN",
+            "ANANDNDDNANNA",
+            "AAANNNDDDNNNN",
+            "DNADADNNANNNN",
+            "NAANADDNNNNND",
+            "NNNNNNDADADAN"
         };
 
         public static IEnumerable<TestCaseData> EveryMatchup()
@@ -35,13 +43,49 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        public static IEnumerable<TestCaseData> ExistingSkillMatchups()
+        {
+            foreach (var test in EveryMatchup())
+                // The original 100 battle fixtures retain production equipment; new arsenals arrive in phase 3.
+                if ((int)(MapElement)test.Arguments[0] < 10 && (int)(MapElement)test.Arguments[1] < 10) yield return test;
+        }
+
+        [Test]
+        public void OriginalHundredDirectedPairsRemainUnchanged()
+        {
+            for (int attacker = 0; attacker < 10; attacker++)
+            {
+                Assert.That(Expected[attacker].Substring(0, 10), Is.EqualTo(OriginalSnapshot[attacker]));
+                for (int defender = 0; defender < 10; defender++)
+                {
+                    char cell = OriginalSnapshot[attacker][defender];
+                    Assert.That(Elements.EffectivenessPercent((MapElement)attacker, (MapElement)defender),
+                        Is.EqualTo(cell == 'A' ? 150 : cell == 'D' ? 75 : 100));
+                }
+            }
+        }
+
+        [Test]
+        public void ParserAcceptsVariableAndEmptyCategoriesWhenTheDefenderUnionIsComplete()
+        {
+            var parse = typeof(Elements).GetMethod("ParseEffectiveness", BindingFlags.NonPublic | BindingFlags.Static);
+            string json = Resources.Load<TextAsset>("Aevareth/Adventure/ElementEffectiveness").text;
+            string moved = json.Replace("\"advantage\":[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "\"advantage\":[]")
+                .Replace("\"neutral\":[\"Grass\",\"Air\",\"Electric\",\"Dark\",\"Dragonic\",\"Mythic\"]",
+                    "\"neutral\":[\"Grass\",\"Air\",\"Electric\",\"Dark\",\"Dragonic\",\"Mythic\",\"Fire\",\"Water\",\"Ice\",\"Land\"]");
+            Assert.That(moved, Is.Not.EqualTo(json));
+            var table = (int[,])parse.Invoke(null, new object[] { moved });
+            Assert.That(table[0, (int)MapElement.Fire], Is.EqualTo(100));
+            Assert.That(table[0, (int)MapElement.Light], Is.EqualTo(75));
+        }
+
         [TestCaseSource(nameof(EveryMatchup))]
         public void MatchupUsesTheSpecifiedV1Percent(MapElement attacker, MapElement defender, int expected)
         {
             Assert.That(Elements.EffectivenessPercent(attacker, defender), Is.EqualTo(expected));
         }
 
-        [TestCaseSource(nameof(EveryMatchup))]
+        [TestCaseSource(nameof(ExistingSkillMatchups))]
         public void EveryMatchupAffectsTheActualSkillDamage(MapElement attacker, MapElement defender, int expected)
         {
             var player = Monster(attacker);
@@ -112,7 +156,9 @@ namespace Aevareth.Tests.EditMode
         public void InvalidElementValuesAreRejected()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent((MapElement)(-1), MapElement.Fire));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)10));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent((MapElement)13, MapElement.Fire));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)(-1)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)13));
         }
 
         [Test]
@@ -130,7 +176,11 @@ namespace Aevareth.Tests.EditMode
                 missingRows,
                 json.Replace("\"element\":\"Fire\"", "\"element\":\"Grass\""),
                 json.Replace("\"element\":\"Fire\"", "\"element\":\"Unknown\""),
-                json.Replace("[\"Fire\",\"Water\",\"Ice\"]", "[\"Fire\",\"Fire\",\"Ice\"]")
+                json.Replace("[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "[\"Fire\",\"Fire\",\"Ice\",\"Land\"]"),
+                json.Replace("[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "[\"Light\",\"Water\",\"Ice\",\"Land\"]"),
+                json.Replace("[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "[\"Fire\",\"Water\",\"Ice\"]"),
+                json.Replace("[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "null"),
+                json.Replace("[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "[\"Unknown\",\"Water\",\"Ice\",\"Land\"]")
             };
             foreach (string value in malformed)
             {
@@ -158,7 +208,7 @@ namespace Aevareth.Tests.EditMode
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = element.ToString();
             monster.Element = element; monster.MaxHp = 1000; monster.Attack = 32;
-            monster.SkillProgression = new[] { BattleSkills.ForElement(element)[0].Id };
+            monster.SkillProgression = BattleSkills.ForElement(element).Count == 0 ? Array.Empty<string>() : new[] { BattleSkills.ForElement(element)[0].Id };
             monster.Defence = monster.CritPercent = 0; monster.Passive = PassiveKind.None;
             return monster;
         }

@@ -1,4 +1,5 @@
 using System.Collections;
+using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -9,6 +10,34 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed class EditorFirstSkinRuntimeTests
     {
+        [UnityTest]
+        public IEnumerator NewElementsResolveAuthoredCaptureCuesAndProgressionPalettes()
+        {
+            var theme = AevarethUiRuntime.ResolveTheme();
+            var catalog = CommerceCatalog.Load();
+            var root = new GameObject("New element presentation fixture", typeof(RectTransform), typeof(CanvasRenderer));
+            var progression = root.AddComponent<ProgressionCelebrationGraphic>();
+            try
+            {
+                foreach (var element in new[] { MapElement.Land, MapElement.Dragonic, MapElement.Mythic })
+                {
+                    Assert.That(theme.FindSprite(AevarethUiSkin.ElementIconId(element)), Is.Not.Null);
+                    Assert.That(theme.FindElementColor(element), Is.Not.EqualTo(theme.FindElementColor(MapElement.Grass)));
+                    var item = catalog.PrismFor(element);
+                    Assert.That(item.IsValid && item.Icon != null, Is.True);
+                    var icon = PrismIconGraphic.Create(root.transform, item, 0, 0, 1, 1);
+                    Assert.That(icon.Element, Is.EqualTo(element));
+                    Assert.That(Resources.Load<AudioClip>("Aevareth/Audio/Sfx/" + PrismCues.Element(element)), Is.Not.Null);
+                    progression.SetFrame(element, .42f, true, false);
+                    yield return null;
+                    progression.SetFrame(element, 1f, true, false);
+                    yield return null;
+                    Object.Destroy(icon.gameObject);
+                }
+            }
+            finally { Object.Destroy(root); }
+        }
+
         [UnityTest]
         public IEnumerator CollectionStatePreservesAuthoredCardAndUpdatesItsStateFrame()
         {

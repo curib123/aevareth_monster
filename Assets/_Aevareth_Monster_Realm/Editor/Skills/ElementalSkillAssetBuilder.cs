@@ -35,7 +35,7 @@ namespace Aevareth.Editor
                 for (int phase = 0; phase < clips.Length; phase++)
                 {
                     string phaseName = phase == 0 ? "charge" : phase == 1 ? "release" : phase == 2 ? "impact" : phase == 3 ? "block" : "recovery";
-                    string path = AudioRoot + "/" + element.ToString().ToLowerInvariant() + (palette == 0 ? "-" : "-variant-") + phaseName + ".wav";
+                    string path = AudioRoot + "/" + (element == MapElement.Grass ? "grass" : Elements.AssetKey(element)) + (palette == 0 ? "-" : "-variant-") + phaseName + ".wav";
                     WriteIfChanged(path, Synthesize(element, phase, palette));
                     AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
                     var importer = (AudioImporter)AssetImporter.GetAtPath(path);

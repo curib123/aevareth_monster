@@ -4032,6 +4032,972 @@
    "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/psychic-lucid-focus-",
    "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/psychic-lucid-focus.prefab",
    "artSource": "tools/artwork/sources/lucid-focus"
+  },
+  {
+   "productionId": "terra-scree-skip",
+   "prototypeId": "proto-terra-scree-skip",
+   "name": "Scree Skip",
+   "element": "Land",
+   "category": "Ranged",
+   "motion": "flick",
+   "duration": 1.75,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Scree chip compresses",
+    "Flat scree skipping flight",
+    "Scree coin flattens on contact",
+    "Scree grit falls"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ScreeSkip/scree-skip-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-scree-skip.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-scree-skip-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-scree-skip-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-scree-skip.prefab",
+   "artSource": "tools/artwork/sources/scree-skip"
+  },
+  {
+   "productionId": "terra-silt-burden",
+   "prototypeId": "proto-terra-silt-burden",
+   "name": "Silt Burden",
+   "element": "Land",
+   "category": "Debuff",
+   "motion": "anchored",
+   "duration": 1.9,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Silt weights gather",
+    "Offset plumb blocks appear",
+    "Broken plumb brackets loop",
+    "Silt brackets slough"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SiltBurden/silt-burden-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-silt-burden.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-silt-burden-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-silt-burden.prefab",
+   "artSource": "tools/artwork/sources/silt-burden"
+  },
+  {
+   "productionId": "terra-fault-shoulder",
+   "prototypeId": "proto-terra-fault-shoulder",
+   "name": "Fault Shoulder",
+   "element": "Land",
+   "category": "Direct",
+   "motion": "lunge",
+   "duration": 1.95,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Fault wedges brace",
+    "Oblique shoulder wake",
+    "Off-centre fault compression",
+    "Oblique grit recovery"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FaultShoulder/fault-shoulder-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-fault-shoulder.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-fault-shoulder-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-fault-shoulder-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-fault-shoulder.prefab",
+   "artSource": "tools/artwork/sources/fault-shoulder"
+  },
+  {
+   "productionId": "terra-strata-lock",
+   "prototypeId": "proto-terra-strata-lock",
+   "name": "Strata Lock",
+   "element": "Land",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.85,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Lintel layers lift",
+    "Strata lock closes",
+    "Three strata lintels loop",
+    "Strata absorbs and unkeys"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/StrataLock/strata-lock-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-strata-lock.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-strata-lock-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-strata-lock.prefab",
+   "artSource": "tools/artwork/sources/strata-lock"
+  },
+  {
+   "productionId": "terra-closing-escarpment",
+   "prototypeId": "proto-terra-closing-escarpment",
+   "name": "Closing Escarpment",
+   "element": "Land",
+   "category": "Ranged",
+   "motion": "brace",
+   "duration": 2.35,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Twin terrace seeds gather",
+    "Terrace panels spread",
+    "Stepped escarpments close",
+    "Terrace flakes separate"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ClosingEscarpment/closing-escarpment-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-closing-escarpment.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-closing-escarpment-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-closing-escarpment-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-closing-escarpment.prefab",
+   "artSource": "tools/artwork/sources/closing-escarpment"
+  },
+  {
+   "productionId": "terra-mesa-overturn",
+   "prototypeId": "proto-terra-mesa-overturn",
+   "name": "Mesa Overturn",
+   "element": "Land",
+   "category": "Direct",
+   "motion": "bound",
+   "duration": 2.45,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Mesa torque braces",
+    "Overturn body arc",
+    "Inverted trapezoid strike",
+    "Mesa torque unwinds"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.76,
+    0.53,
+    0.27
+   ],
+   "edge": [
+    0.25,
+    0.14,
+    0.05,
+    0.55
+   ],
+   "core": [
+    0.94,
+    0.88,
+    0.69,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/MesaOverturn/mesa-overturn-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-mesa-overturn.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_terra-mesa-overturn-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-mesa-overturn-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/terra-mesa-overturn.prefab",
+   "artSource": "tools/artwork/sources/mesa-overturn"
+  },
+  {
+   "productionId": "dragonic-scale-piston",
+   "prototypeId": "proto-dragonic-scale-piston",
+   "name": "Scale Piston",
+   "element": "Dragonic",
+   "category": "Ranged",
+   "motion": "recoil",
+   "duration": 1.8,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Scale sleeves nest",
+    "Nested sleeve flight",
+    "Sleeves telescope shut",
+    "Scale cuffs open"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/ScalePiston/scale-piston-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-scale-piston.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-scale-piston-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-piston-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-scale-piston.prefab",
+   "artSource": "tools/artwork/sources/scale-piston"
+  },
+  {
+   "productionId": "dragonic-crest-forfeit",
+   "prototypeId": "proto-dragonic-crest-forfeit",
+   "name": "Crest Forfeit",
+   "element": "Dragonic",
+   "category": "Debuff",
+   "motion": "anchored",
+   "duration": 1.85,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Crest bars gather",
+    "Middle crest notch drops",
+    "Broken three-prong crest loop",
+    "Crest chips and exits"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CrestForfeit/crest-forfeit-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-crest-forfeit.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-crest-forfeit-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-crest-forfeit.prefab",
+   "artSource": "tools/artwork/sources/crest-forfeit"
+  },
+  {
+   "productionId": "dragonic-keel-drive",
+   "prototypeId": "proto-dragonic-keel-drive",
+   "name": "Keel Drive",
+   "element": "Dragonic",
+   "category": "Direct",
+   "motion": "glide",
+   "duration": 2.05,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Keel folds brace",
+    "Low keel body glide",
+    "Keel notch presses",
+    "Keel wake closes"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/KeelDrive/keel-drive-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-keel-drive.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-keel-drive-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-keel-drive-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-keel-drive.prefab",
+   "artSource": "tools/artwork/sources/keel-drive"
+  },
+  {
+   "productionId": "dragonic-overlap-coat",
+   "prototypeId": "proto-dragonic-overlap-coat",
+   "name": "Overlap Coat",
+   "element": "Dragonic",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 1.95,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Lamella tabs rise",
+    "Diagonal tabs overlap",
+    "Herringbone coat loop",
+    "Lamella catch and shed"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/OverlapCoat/overlap-coat-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-overlap-coat.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-overlap-coat-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-overlap-coat.prefab",
+   "artSource": "tools/artwork/sources/overlap-coat"
+  },
+  {
+   "productionId": "dragonic-crown-vise",
+   "prototypeId": "proto-dragonic-crown-vise",
+   "name": "Crown Vise",
+   "element": "Dragonic",
+   "category": "Ranged",
+   "motion": "puff",
+   "duration": 2.3,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Four scale corners gather",
+    "Scale corners surround",
+    "Four corner latch closes",
+    "Corner tabs fold out"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/CrownVise/crown-vise-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-crown-vise.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-crown-vise-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crown-vise-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-crown-vise.prefab",
+   "artSource": "tools/artwork/sources/crown-vise"
+  },
+  {
+   "productionId": "dragonic-regal-piledive",
+   "prototypeId": "proto-dragonic-regal-piledive",
+   "name": "Regal Piledive",
+   "element": "Dragonic",
+   "category": "Direct",
+   "motion": "aerial",
+   "duration": 2.4,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Regal spine compresses",
+    "Steep visible body dive",
+    "Stacked scale pillar strike",
+    "Spine fragments lift home"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.24,
+    0.67,
+    0.49
+   ],
+   "edge": [
+    0.09,
+    0.21,
+    0.16,
+    0.55
+   ],
+   "core": [
+    0.73,
+    0.38,
+    0.25,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/RegalPiledive/regal-piledive-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-regal-piledive.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_dragonic-regal-piledive-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-regal-piledive-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/dragonic-regal-piledive.prefab",
+   "artSource": "tools/artwork/sources/regal-piledive"
+  },
+  {
+   "productionId": "mythic-weft-shuttle",
+   "prototypeId": "proto-mythic-weft-shuttle",
+   "name": "Weft Shuttle",
+   "element": "Mythic",
+   "category": "Ranged",
+   "motion": "still",
+   "duration": 1.85,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Hollow weave gathers",
+    "Stepped shuttle flight",
+    "Single weft knot contact",
+    "Loose threads fall"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/WeftShuttle/weft-shuttle-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-weft-shuttle.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-weft-shuttle-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-weft-shuttle-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-weft-shuttle.prefab",
+   "artSource": "tools/artwork/sources/weft-shuttle"
+  },
+  {
+   "productionId": "mythic-loosened-legend",
+   "prototypeId": "proto-mythic-loosened-legend",
+   "name": "Loosened Legend",
+   "element": "Mythic",
+   "category": "Debuff",
+   "motion": "anchored",
+   "duration": 1.9,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Hem corners gather",
+    "Open chevrons unthread",
+    "Unstitched chevrons loop",
+    "Hem reacts and unravels"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/LoosenedLegend/loosened-legend-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-loosened-legend.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-loosened-legend-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-loosened-legend.prefab",
+   "artSource": "tools/artwork/sources/loosened-legend"
+  },
+  {
+   "productionId": "mythic-foldstep-press",
+   "prototypeId": "proto-mythic-foldstep-press",
+   "name": "Foldstep Press",
+   "element": "Mythic",
+   "category": "Direct",
+   "motion": "lunge",
+   "duration": 2.0,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Fold corners brace",
+    "Folded body wake",
+    "Box corner compression",
+    "Fold wake unfolds home"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FoldstepPress/foldstep-press-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-foldstep-press.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-foldstep-press-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-foldstep-press-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-foldstep-press.prefab",
+   "artSource": "tools/artwork/sources/foldstep-press"
+  },
+  {
+   "productionId": "mythic-selvedge-shelter",
+   "prototypeId": "proto-mythic-selvedge-shelter",
+   "name": "Selvedge Shelter",
+   "element": "Mythic",
+   "category": "Shield",
+   "motion": "anchored",
+   "duration": 2.05,
+   "preparation": 0.12,
+   "release": 0.4,
+   "contact": 0.7,
+   "recovery": 0.86,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Selvedge strips rise",
+    "Open weave canopy closes",
+    "Selvedge canopy loop",
+    "Weave catches and loosens"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery",
+    "status-hit",
+    "status-exit"
+   ],
+   "persistent": true,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/SelvedgeShelter/selvedge-shelter-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-selvedge-shelter.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-selvedge-shelter-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-selvedge-shelter.prefab",
+   "artSource": "tools/artwork/sources/selvedge-shelter"
+  },
+  {
+   "productionId": "mythic-fable-accordion",
+   "prototypeId": "proto-mythic-fable-accordion",
+   "name": "Fable Accordion",
+   "element": "Mythic",
+   "category": "Ranged",
+   "motion": "squash",
+   "duration": 2.4,
+   "preparation": 0.06,
+   "release": 0.3,
+   "contact": 0.6,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Area",
+   "tracks": [
+    "Pleat seed gathers",
+    "Pleat bands surround",
+    "Accordion seam closes",
+    "Pleat threads retract"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/FableAccordion/fable-accordion-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-fable-accordion.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-fable-accordion-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-fable-accordion-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-fable-accordion.prefab",
+   "artSource": "tools/artwork/sources/fable-accordion"
+  },
+  {
+   "productionId": "mythic-lastfold-descent",
+   "prototypeId": "proto-mythic-lastfold-descent",
+   "name": "Lastfold Descent",
+   "element": "Mythic",
+   "category": "Direct",
+   "motion": "aerial",
+   "duration": 2.5,
+   "preparation": 0.08,
+   "release": 0.26,
+   "contact": 0.56,
+   "recovery": 0.82,
+   "hits": 1,
+   "delivery": "Standard",
+   "tracks": [
+    "Lastfold canopy gathers",
+    "Visible folded body descent",
+    "Single diagonal fold press",
+    "Lastfold unfurls home"
+   ],
+   "phases": [
+    "charge",
+    "release",
+    "impact",
+    "block",
+    "recovery"
+   ],
+   "persistent": false,
+   "conditionIndicator": false,
+   "accent": [
+    0.92,
+    0.69,
+    0.78
+   ],
+   "edge": [
+    0.17,
+    0.25,
+    0.28,
+    0.45
+   ],
+   "core": [
+    0.36,
+    0.8,
+    0.76,
+    0.6
+   ],
+   "atlas": "Assets/_Aevareth_Monster_Realm/Art/VFX/LastfoldDescent/lastfold-descent-atlas.png",
+   "icon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-lastfold-descent.png",
+   "smallIcon": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Icons/Skills/rune_mythic-lastfold-descent-small.png",
+   "audioPrefix": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-",
+   "prefab": "Assets/_Aevareth_Monster_Realm/Prefabs/Skills/mythic-lastfold-descent.prefab",
+   "artSource": "tools/artwork/sources/lastfold-descent"
   }
  ]
 }

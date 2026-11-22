@@ -126,7 +126,7 @@ namespace Aevareth.Tests.EditMode
         {
             Object.DestroyImmediate(_catalog);_catalog=Object.Instantiate(CommerceCatalog.Load());
             Assert.That(_catalog,Is.Not.Null);var prisms=_catalog.Items.Where(item=>item.IsPrism).ToArray();
-            Assert.That(prisms.Length,Is.EqualTo(10));
+            Assert.That(prisms.Length,Is.EqualTo(Elements.All.Count));
             File.WriteAllText(_path,"{\"version\":14,\"coins\":10000}");_session=new WorldSession(_path);
             foreach(var item in prisms)
             {
@@ -193,7 +193,7 @@ namespace Aevareth.Tests.EditMode
         }
         [Test] public void AllTenIndependentBackgroundsAreConfigured()
         {
-            var theme=CommerceUiTheme.Load();Assert.That(theme,Is.Not.Null);Assert.That(theme.Elements.Length,Is.EqualTo(10));Assert.That(theme.Elements.All(sprite=>sprite!=null),Is.True);Assert.That(theme.Elements.Distinct().Count(),Is.EqualTo(10));
+            var theme=CommerceUiTheme.Load();Assert.That(theme,Is.Not.Null);Assert.That(theme.Elements.Length,Is.EqualTo(Elements.All.Count));Assert.That(theme.Elements.All(sprite=>sprite!=null),Is.True);Assert.That(theme.Elements.Distinct().Count(),Is.EqualTo(Elements.All.Count));
         }
         [Test] public void MonsterDetailsHealthBarShowsTheActualInjuredFraction()
         {

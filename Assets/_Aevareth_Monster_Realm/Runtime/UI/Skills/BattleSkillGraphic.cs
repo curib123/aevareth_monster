@@ -66,6 +66,10 @@ namespace Aevareth.UI
             new Vector2(-1f, 0f), new Vector2(-0.3f, 0.35f)
         };
 
+        private static readonly Vector2[] Land = { new Vector2(-1f,-.6f),new Vector2(-.7f,.3f),new Vector2(-.1f,.65f),new Vector2(.8f,.4f),new Vector2(1f,-.6f) };
+        private static readonly Vector2[] Dragonic = { new Vector2(0,1.3f),new Vector2(.7f,.4f),new Vector2(.5f,-.4f),new Vector2(0,-1f),new Vector2(-.5f,-.4f),new Vector2(-.7f,.4f) };
+        private static readonly Vector2[] Mythic = { new Vector2(0,1.2f),new Vector2(.4f,.6f),new Vector2(.9f,.3f),new Vector2(.55f,-.3f),new Vector2(.3f,-1f),new Vector2(-.4f,-.5f),new Vector2(-1f,-.2f),new Vector2(-.5f,.4f) };
+
         private SkillBehavior _behavior;
         public void ConfigureBehavior(SkillBehavior behavior) => _behavior = behavior;
         private MapElement _element;
@@ -382,6 +386,9 @@ namespace Aevareth.UI
                 case MapElement.Dark: shape = Dark; break;
                 case MapElement.Poison: shape = Poison; break;
                 case MapElement.Psychic: shape = Psychic; break;
+                case MapElement.Land: shape = Land; break;
+                case MapElement.Dragonic: shape = Dragonic; break;
+                case MapElement.Mythic: shape = Mythic; break;
                 default: shape = Leaf; break;
             }
             int first = vertices.currentVertCount;
@@ -453,6 +460,9 @@ namespace Aevareth.UI
                 case MapElement.Dark: return new Color(0.64f, 0.43f, 0.95f);
                 case MapElement.Poison: return new Color(0.79f, 0.46f, 1f);
                 case MapElement.Psychic: return new Color(1f, 0.46f, 0.79f);
+                case MapElement.Land: return new Color(.76f,.53f,.27f);
+                case MapElement.Dragonic: return new Color(.24f,.67f,.49f);
+                case MapElement.Mythic: return new Color(.92f,.69f,.78f);
                 default: return new Color(0.61f, 0.94f, 0.23f);
             }
         }

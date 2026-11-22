@@ -9,13 +9,13 @@ using UnityEngine.SceneManagement;
 
 namespace Aevareth.Editor
 {
-    /// <summary>Binds the ten element terrace sprites to the saved Home hub (additive, idempotent; nothing else in the scene changes).</summary>
+    /// <summary>Binds the element terrace sprites to the saved Home hub (additive, idempotent; nothing else in the scene changes).</summary>
     public static class HomeElementTerraceAuthoring
     {
         private const string ScenePath = "Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity";
         private const string Folder = "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/";
         /// <summary>MapElement order, so the runtime indexes the array by (int)monster.Element.</summary>
-        internal static readonly string[] Elements = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic" };
+        internal static readonly string[] Elements = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic", "terra", "dragonic", "mythic" };
 
         [MenuItem("Tools/Aevareth/Project/Wire Home Element Terraces")]
         public static void Apply()

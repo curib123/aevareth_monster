@@ -369,6 +369,54 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: 6fe9a1c60a0a6bb499f463bb15abda9d, type: 3}
   - Id: rune_psychic-lucid-focus
     Sprite: {fileID: 21300000, guid: 6209065ed388ff446af398805f57c34d, type: 3}
+  - Id: element_terra
+    Sprite: {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
+  - Id: skill_frame_terra
+    Sprite: {fileID: 21300000, guid: aad3a430cc70491480e9c312e73eccc4, type: 3}
+  - Id: element_dragonic
+    Sprite: {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
+  - Id: skill_frame_dragonic
+    Sprite: {fileID: 21300000, guid: 4917cf85c7004630bedea105929d2717, type: 3}
+  - Id: element_mythic
+    Sprite: {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - Id: skill_frame_mythic
+    Sprite: {fileID: 21300000, guid: 0df3eac43664437880eb224e2ef84718, type: 3}
+  - Id: rune_terra-scree-skip
+    Sprite: {fileID: 21300000, guid: c747f98908bd4c0ab840aa1c44d363d1, type: 3}
+  - Id: rune_terra-silt-burden
+    Sprite: {fileID: 21300000, guid: 4a4a7e9de8e647dd9c4f001121401f16, type: 3}
+  - Id: rune_terra-fault-shoulder
+    Sprite: {fileID: 21300000, guid: 9ecd49d3b60341c9bbc44a9cf639c1cd, type: 3}
+  - Id: rune_terra-strata-lock
+    Sprite: {fileID: 21300000, guid: f1445b87178e4b13a56d1987ee2e4cd4, type: 3}
+  - Id: rune_terra-closing-escarpment
+    Sprite: {fileID: 21300000, guid: 1f16f6c6b1c046feb946a1445f3e52a9, type: 3}
+  - Id: rune_terra-mesa-overturn
+    Sprite: {fileID: 21300000, guid: 4ca7e5a5766e4515b2434d1b6348e07f, type: 3}
+  - Id: rune_dragonic-scale-piston
+    Sprite: {fileID: 21300000, guid: 97b4933023154f34bc66177569870c81, type: 3}
+  - Id: rune_dragonic-crest-forfeit
+    Sprite: {fileID: 21300000, guid: df2c38f46183414386469dc66f9326e6, type: 3}
+  - Id: rune_dragonic-keel-drive
+    Sprite: {fileID: 21300000, guid: 6dc3458c535a4008972f5f49d2de6b8d, type: 3}
+  - Id: rune_dragonic-overlap-coat
+    Sprite: {fileID: 21300000, guid: bc6cd3c5f4fd4cf98dceb629fc20b203, type: 3}
+  - Id: rune_dragonic-crown-vise
+    Sprite: {fileID: 21300000, guid: 81d2b1c36ea44a6a95579b93b6daad35, type: 3}
+  - Id: rune_dragonic-regal-piledive
+    Sprite: {fileID: 21300000, guid: 369867566a1b46628f0470777b7684ba, type: 3}
+  - Id: rune_mythic-weft-shuttle
+    Sprite: {fileID: 21300000, guid: c34e8a620f1a4436ac34171e46d51f4e, type: 3}
+  - Id: rune_mythic-loosened-legend
+    Sprite: {fileID: 21300000, guid: 732690732b2a497396155a858aa32080, type: 3}
+  - Id: rune_mythic-foldstep-press
+    Sprite: {fileID: 21300000, guid: cf016828fff44636a0e921e388fc407a, type: 3}
+  - Id: rune_mythic-selvedge-shelter
+    Sprite: {fileID: 21300000, guid: 036c24f80f884e189f8bba7fcb57fd4a, type: 3}
+  - Id: rune_mythic-fable-accordion
+    Sprite: {fileID: 21300000, guid: cfc687e03bf74954892c45d741653e63, type: 3}
+  - Id: rune_mythic-lastfold-descent
+    Sprite: {fileID: 21300000, guid: 029db01975b9433e882af28538b746dd, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
@@ -450,3 +498,9 @@ MonoBehaviour:
     Color: {r: 0.79, g: 0.46, b: 1, a: 1}
   - Id: psychic
     Color: {r: 1, g: 0.46, b: 0.79, a: 1}
+  - Id: terra
+    Color: {r: 0.76, g: 0.53, b: 0.27, a: 1}
+  - Id: dragonic
+    Color: {r: 0.24, g: 0.67, b: 0.49, a: 1}
+  - Id: mythic
+    Color: {r: 0.92, g: 0.69, b: 0.78, a: 1}

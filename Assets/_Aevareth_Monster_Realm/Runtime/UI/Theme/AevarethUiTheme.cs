@@ -1,4 +1,5 @@
 using System;
+using Aevareth.Adventure;
 using UnityEngine;
 
 namespace Aevareth.UI
@@ -56,7 +57,10 @@ namespace Aevareth.UI
             new NamedColor { Id = "light", Color = new Color(1f, 0.91f, 0.62f) },
             new NamedColor { Id = "dark", Color = new Color(0.64f, 0.43f, 0.95f) },
             new NamedColor { Id = "poison", Color = new Color(0.79f, 0.46f, 1f) },
-            new NamedColor { Id = "psychic", Color = new Color(1f, 0.46f, 0.79f) }
+            new NamedColor { Id = "psychic", Color = new Color(1f, 0.46f, 0.79f) },
+            new NamedColor { Id = "terra", Color = new Color(.76f, .53f, .27f) },
+            new NamedColor { Id = "dragonic", Color = new Color(.24f, .67f, .49f) },
+            new NamedColor { Id = "mythic", Color = new Color(.92f, .69f, .78f) }
         };
 
         public const float ReferenceWidth = 1080f;
@@ -91,6 +95,8 @@ namespace Aevareth.UI
                 if (string.Equals(_cues[i].Id, id, StringComparison.Ordinal)) return _cues[i].Clip;
             return null;
         }
+
+        public Color FindElementColor(MapElement element) => FindElementColor(Elements.AssetKey(element));
 
         public Color FindElementColor(string id)
         {

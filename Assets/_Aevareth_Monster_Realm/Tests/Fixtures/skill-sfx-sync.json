@@ -7105,6 +7105,1308 @@
      ]
     }
    ]
+  },
+  {
+   "skill": "terra-scree-skip",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-scree-skip-charge.wav",
+     "beats": [
+      {
+       "name": "Scree chip compresses begins",
+       "normalized": 0.02,
+       "seconds": 0.035
+      },
+      {
+       "name": "Scree chip compresses peaks",
+       "normalized": 0.23,
+       "seconds": 0.4025
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-scree-skip-release.wav",
+     "beats": [
+      {
+       "name": "Flat scree skipping flight",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-scree-skip-impact.wav",
+     "beats": [
+      {
+       "name": "Scree coin flattens on contact",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-scree-skip-block.wav",
+     "beats": [
+      {
+       "name": "shield catches scree skip",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-scree-skip-recovery.wav",
+     "beats": [
+      {
+       "name": "Scree grit falls",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "terra-silt-burden",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-charge.wav",
+     "beats": [
+      {
+       "name": "Silt weights gather begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Silt weights gather peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-release.wav",
+     "beats": [
+      {
+       "name": "Offset plumb blocks appear",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-impact.wav",
+     "beats": [
+      {
+       "name": "Broken plumb brackets loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-block.wav",
+     "beats": [
+      {
+       "name": "shield catches silt burden",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-recovery.wav",
+     "beats": [
+      {
+       "name": "Silt brackets slough",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-status-hit.wav",
+     "beats": [
+      {
+       "name": "Silt brackets slough reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-silt-burden-status-exit.wav",
+     "beats": [
+      {
+       "name": "Silt brackets slough fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "terra-fault-shoulder",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-fault-shoulder-charge.wav",
+     "beats": [
+      {
+       "name": "Fault wedges brace begins",
+       "normalized": 0.03,
+       "seconds": 0.0585
+      },
+      {
+       "name": "Fault wedges brace peaks",
+       "normalized": 0.2025,
+       "seconds": 0.3949
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-fault-shoulder-release.wav",
+     "beats": [
+      {
+       "name": "Oblique shoulder wake",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-fault-shoulder-impact.wav",
+     "beats": [
+      {
+       "name": "Off-centre fault compression",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-fault-shoulder-block.wav",
+     "beats": [
+      {
+       "name": "shield catches fault shoulder",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-fault-shoulder-recovery.wav",
+     "beats": [
+      {
+       "name": "Oblique grit recovery",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "terra-strata-lock",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-charge.wav",
+     "beats": [
+      {
+       "name": "Lintel layers lift begins",
+       "normalized": 0.12,
+       "seconds": 0.222
+      },
+      {
+       "name": "Lintel layers lift peaks",
+       "normalized": 0.33,
+       "seconds": 0.6105
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-release.wav",
+     "beats": [
+      {
+       "name": "Strata lock closes",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-impact.wav",
+     "beats": [
+      {
+       "name": "Three strata lintels loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-block.wav",
+     "beats": [
+      {
+       "name": "shield catches strata lock",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-recovery.wav",
+     "beats": [
+      {
+       "name": "Three strata lintels loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-status-hit.wav",
+     "beats": [
+      {
+       "name": "Strata absorbs and unkeys reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-strata-lock-status-exit.wav",
+     "beats": [
+      {
+       "name": "Strata absorbs and unkeys fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "terra-closing-escarpment",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-closing-escarpment-charge.wav",
+     "beats": [
+      {
+       "name": "Twin terrace seeds gather begins",
+       "normalized": 0.02,
+       "seconds": 0.047
+      },
+      {
+       "name": "Twin terrace seeds gather peaks",
+       "normalized": 0.23,
+       "seconds": 0.5405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-closing-escarpment-release.wav",
+     "beats": [
+      {
+       "name": "Terrace panels spread",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-closing-escarpment-impact.wav",
+     "beats": [
+      {
+       "name": "Stepped escarpments close",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-closing-escarpment-block.wav",
+     "beats": [
+      {
+       "name": "shield catches closing escarpment",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-closing-escarpment-recovery.wav",
+     "beats": [
+      {
+       "name": "Terrace flakes separate",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "terra-mesa-overturn",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-mesa-overturn-charge.wav",
+     "beats": [
+      {
+       "name": "Mesa torque braces begins",
+       "normalized": 0.03,
+       "seconds": 0.0735
+      },
+      {
+       "name": "Mesa torque braces peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4961
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-mesa-overturn-release.wav",
+     "beats": [
+      {
+       "name": "Overturn body arc",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-mesa-overturn-impact.wav",
+     "beats": [
+      {
+       "name": "Inverted trapezoid strike",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-mesa-overturn-block.wav",
+     "beats": [
+      {
+       "name": "shield catches mesa overturn",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/terra-mesa-overturn-recovery.wav",
+     "beats": [
+      {
+       "name": "Mesa torque unwinds",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-scale-piston",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-piston-charge.wav",
+     "beats": [
+      {
+       "name": "Scale sleeves nest begins",
+       "normalized": 0.02,
+       "seconds": 0.036
+      },
+      {
+       "name": "Scale sleeves nest peaks",
+       "normalized": 0.23,
+       "seconds": 0.414
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-piston-release.wav",
+     "beats": [
+      {
+       "name": "Nested sleeve flight",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-piston-impact.wav",
+     "beats": [
+      {
+       "name": "Sleeves telescope shut",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-piston-block.wav",
+     "beats": [
+      {
+       "name": "shield catches scale piston",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-scale-piston-recovery.wav",
+     "beats": [
+      {
+       "name": "Scale cuffs open",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-crest-forfeit",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-charge.wav",
+     "beats": [
+      {
+       "name": "Crest bars gather begins",
+       "normalized": 0.02,
+       "seconds": 0.037
+      },
+      {
+       "name": "Crest bars gather peaks",
+       "normalized": 0.23,
+       "seconds": 0.4255
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-release.wav",
+     "beats": [
+      {
+       "name": "Middle crest notch drops",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-impact.wav",
+     "beats": [
+      {
+       "name": "Broken three-prong crest loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-block.wav",
+     "beats": [
+      {
+       "name": "shield catches crest forfeit",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-recovery.wav",
+     "beats": [
+      {
+       "name": "Crest chips and exits",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-status-hit.wav",
+     "beats": [
+      {
+       "name": "Crest chips and exits reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crest-forfeit-status-exit.wav",
+     "beats": [
+      {
+       "name": "Crest chips and exits fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-keel-drive",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-keel-drive-charge.wav",
+     "beats": [
+      {
+       "name": "Keel folds brace begins",
+       "normalized": 0.03,
+       "seconds": 0.0615
+      },
+      {
+       "name": "Keel folds brace peaks",
+       "normalized": 0.2025,
+       "seconds": 0.4151
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-keel-drive-release.wav",
+     "beats": [
+      {
+       "name": "Low keel body glide",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-keel-drive-impact.wav",
+     "beats": [
+      {
+       "name": "Keel notch presses",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-keel-drive-block.wav",
+     "beats": [
+      {
+       "name": "shield catches keel drive",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-keel-drive-recovery.wav",
+     "beats": [
+      {
+       "name": "Keel wake closes",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-overlap-coat",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-charge.wav",
+     "beats": [
+      {
+       "name": "Lamella tabs rise begins",
+       "normalized": 0.12,
+       "seconds": 0.234
+      },
+      {
+       "name": "Lamella tabs rise peaks",
+       "normalized": 0.33,
+       "seconds": 0.6435
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-release.wav",
+     "beats": [
+      {
+       "name": "Diagonal tabs overlap",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-impact.wav",
+     "beats": [
+      {
+       "name": "Herringbone coat loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-block.wav",
+     "beats": [
+      {
+       "name": "shield catches overlap coat",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-recovery.wav",
+     "beats": [
+      {
+       "name": "Herringbone coat loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-status-hit.wav",
+     "beats": [
+      {
+       "name": "Lamella catch and shed reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-overlap-coat-status-exit.wav",
+     "beats": [
+      {
+       "name": "Lamella catch and shed fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-crown-vise",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crown-vise-charge.wav",
+     "beats": [
+      {
+       "name": "Four scale corners gather begins",
+       "normalized": 0.02,
+       "seconds": 0.046
+      },
+      {
+       "name": "Four scale corners gather peaks",
+       "normalized": 0.23,
+       "seconds": 0.529
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crown-vise-release.wav",
+     "beats": [
+      {
+       "name": "Scale corners surround",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crown-vise-impact.wav",
+     "beats": [
+      {
+       "name": "Four corner latch closes",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crown-vise-block.wav",
+     "beats": [
+      {
+       "name": "shield catches crown vise",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-crown-vise-recovery.wav",
+     "beats": [
+      {
+       "name": "Corner tabs fold out",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "dragonic-regal-piledive",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-regal-piledive-charge.wav",
+     "beats": [
+      {
+       "name": "Regal spine compresses begins",
+       "normalized": 0.03,
+       "seconds": 0.072
+      },
+      {
+       "name": "Regal spine compresses peaks",
+       "normalized": 0.2025,
+       "seconds": 0.486
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-regal-piledive-release.wav",
+     "beats": [
+      {
+       "name": "Steep visible body dive",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-regal-piledive-impact.wav",
+     "beats": [
+      {
+       "name": "Stacked scale pillar strike",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-regal-piledive-block.wav",
+     "beats": [
+      {
+       "name": "shield catches regal piledive",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/dragonic-regal-piledive-recovery.wav",
+     "beats": [
+      {
+       "name": "Spine fragments lift home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-weft-shuttle",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-weft-shuttle-charge.wav",
+     "beats": [
+      {
+       "name": "Hollow weave gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.037
+      },
+      {
+       "name": "Hollow weave gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.4255
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-weft-shuttle-release.wav",
+     "beats": [
+      {
+       "name": "Stepped shuttle flight",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-weft-shuttle-impact.wav",
+     "beats": [
+      {
+       "name": "Single weft knot contact",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-weft-shuttle-block.wav",
+     "beats": [
+      {
+       "name": "shield catches weft shuttle",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-weft-shuttle-recovery.wav",
+     "beats": [
+      {
+       "name": "Loose threads fall",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-loosened-legend",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-charge.wav",
+     "beats": [
+      {
+       "name": "Hem corners gather begins",
+       "normalized": 0.02,
+       "seconds": 0.038
+      },
+      {
+       "name": "Hem corners gather peaks",
+       "normalized": 0.23,
+       "seconds": 0.437
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-release.wav",
+     "beats": [
+      {
+       "name": "Open chevrons unthread",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-impact.wav",
+     "beats": [
+      {
+       "name": "Unstitched chevrons loop",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-block.wav",
+     "beats": [
+      {
+       "name": "shield catches loosened legend",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-recovery.wav",
+     "beats": [
+      {
+       "name": "Hem reacts and unravels",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-status-hit.wav",
+     "beats": [
+      {
+       "name": "Hem reacts and unravels reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-loosened-legend-status-exit.wav",
+     "beats": [
+      {
+       "name": "Hem reacts and unravels fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-foldstep-press",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-foldstep-press-charge.wav",
+     "beats": [
+      {
+       "name": "Fold corners brace begins",
+       "normalized": 0.03,
+       "seconds": 0.06
+      },
+      {
+       "name": "Fold corners brace peaks",
+       "normalized": 0.2025,
+       "seconds": 0.405
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-foldstep-press-release.wav",
+     "beats": [
+      {
+       "name": "Folded body wake",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-foldstep-press-impact.wav",
+     "beats": [
+      {
+       "name": "Box corner compression",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-foldstep-press-block.wav",
+     "beats": [
+      {
+       "name": "shield catches foldstep press",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-foldstep-press-recovery.wav",
+     "beats": [
+      {
+       "name": "Fold wake unfolds home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-selvedge-shelter",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-charge.wav",
+     "beats": [
+      {
+       "name": "Selvedge strips rise begins",
+       "normalized": 0.12,
+       "seconds": 0.246
+      },
+      {
+       "name": "Selvedge strips rise peaks",
+       "normalized": 0.33,
+       "seconds": 0.6765
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-release.wav",
+     "beats": [
+      {
+       "name": "Open weave canopy closes",
+       "normalized": 0.4,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-impact.wav",
+     "beats": [
+      {
+       "name": "Selvedge canopy loop",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-block.wav",
+     "beats": [
+      {
+       "name": "shield catches selvedge shelter",
+       "normalized": 0.7,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-recovery.wav",
+     "beats": [
+      {
+       "name": "Selvedge canopy loop settles",
+       "normalized": 0.86,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-hit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-status-hit.wav",
+     "beats": [
+      {
+       "name": "Weave catches and loosens reacts",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "status-exit",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-selvedge-shelter-status-exit.wav",
+     "beats": [
+      {
+       "name": "Weave catches and loosens fades",
+       "normalized": -1.0,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-fable-accordion",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-fable-accordion-charge.wav",
+     "beats": [
+      {
+       "name": "Pleat seed gathers begins",
+       "normalized": 0.02,
+       "seconds": 0.048
+      },
+      {
+       "name": "Pleat seed gathers peaks",
+       "normalized": 0.23,
+       "seconds": 0.552
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-fable-accordion-release.wav",
+     "beats": [
+      {
+       "name": "Pleat bands surround",
+       "normalized": 0.3,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-fable-accordion-impact.wav",
+     "beats": [
+      {
+       "name": "Accordion seam closes",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-fable-accordion-block.wav",
+     "beats": [
+      {
+       "name": "shield catches fable accordion",
+       "normalized": 0.6,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-fable-accordion-recovery.wav",
+     "beats": [
+      {
+       "name": "Pleat threads retract",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "skill": "mythic-lastfold-descent",
+   "cues": [
+    {
+     "phase": "charge",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-charge.wav",
+     "beats": [
+      {
+       "name": "Lastfold canopy gathers begins",
+       "normalized": 0.03,
+       "seconds": 0.075
+      },
+      {
+       "name": "Lastfold canopy gathers peaks",
+       "normalized": 0.2025,
+       "seconds": 0.5062
+      }
+     ]
+    },
+    {
+     "phase": "release",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-release.wav",
+     "beats": [
+      {
+       "name": "Visible folded body descent",
+       "normalized": 0.26,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "impact",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-impact.wav",
+     "beats": [
+      {
+       "name": "Single diagonal fold press",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "block",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-block.wav",
+     "beats": [
+      {
+       "name": "shield catches lastfold descent",
+       "normalized": 0.56,
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "phase": "recovery",
+     "path": "Assets/_Aevareth_Monster_Realm/Audio/Skills/V2/mythic-lastfold-descent-recovery.wav",
+     "beats": [
+      {
+       "name": "Lastfold unfurls home",
+       "normalized": 0.82,
+       "seconds": 0.0
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -8,6 +8,7 @@ screen reads as one panel while the dark ink text on it stays legible.
 Run from Assets/_Aevareth_Monster_Realm/Art/UI:  python <repo>/tools/ui-art/build_home_element_terraces.py
 Output: Home/ElementTerraces/terrace-<element>.png in MapElement order (the .meta files are authored once).
 """
+import argparse
 import os
 import numpy as np
 from PIL import Image
@@ -27,6 +28,9 @@ ELEMENTS = [
     ("dark",     "08-dark",     (234, 228, 244), (78, 62, 116)),
     ("poison",   "09-poison",   (239, 238, 226), (108, 70, 124)),
     ("psychic",  "10-psychic",  (249, 235, 243), (142, 80, 132)),
+    ("terra", "11-terra", (249, 239, 220), (139, 94, 50)),
+    ("dragonic", "12-dragonic", (234, 244, 231), (57, 110, 84)),
+    ("mythic", "13-mythic", (250, 237, 242), (139, 96, 125)),
 ]
 
 terrace = np.array(Image.open("Sigil/gilded-terrace.png").convert("RGB")).astype(float)
@@ -60,6 +64,11 @@ def build(source, tint, accent):
     return Image.fromarray(result.clip(0, 255).astype("uint8"))
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--keys", nargs="+", choices=[e[0] for e in ELEMENTS], help="Prepare only these keys; existing outputs stay untouched.")
+    args = parser.parse_args()
     os.makedirs("Home/ElementTerraces", exist_ok=True)
     for element, source, tint, accent in ELEMENTS:
+        if args.keys and element not in args.keys:
+            continue
         build(source, tint, accent).save(f"Home/ElementTerraces/terrace-{element}.png", optimize=True)

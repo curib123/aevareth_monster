@@ -222,7 +222,7 @@ namespace Aevareth.Editor
             var trackSprite = AssetDatabase.LoadAssetAtPath<Sprite>(bars + "progress_track.png");
             var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(bars + "progress_fill.png");
             if (root == null || theme == null || theme.Paper == null || theme.Border == null ||
-                theme.Elements == null || theme.Elements.Length < 10 || theme.Elements.Take(10).Any(sprite => sprite == null) ||
+                theme.Elements == null || theme.Elements.Length < Aevareth.Adventure.Elements.All.Count || theme.Elements.Take(Aevareth.Adventure.Elements.All.Count).Any(sprite => sprite == null) ||
                 trackSprite == null || fillSprite == null)
                 throw new InvalidOperationException("The result panel or existing capture artwork is incomplete.");
             if (root.transform.Find("Battle Capture Result Card") != null)

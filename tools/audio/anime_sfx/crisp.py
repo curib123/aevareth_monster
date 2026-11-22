@@ -98,6 +98,18 @@ def _material(kind, seed, blocked=False):
         attack = _noise(.24, seed, 700, 5600, .01)
         body = _norm(dsp.lp(foley.splash(n, 0, seed + 1, size=.45, droplets=4, spread=.08), 4200)) * dsp.expdecay(n, .05) * .34 +             _body(n, seed + 3, 150, .05) * .3
         tail = _norm(foley.bubbles(n, 80, seed + 2, r_min=.8, r_max=3.0)) * dsp.expdecay(n, .04) * .13
+    elif kind == 'terra':
+        attack = _noise(.24, seed, 400, 2900, .012) * .7
+        body = _body(n, seed + 1, 105, .075) * .65 + _norm(foley.knock(n, 0, seed + 3, f=330, decay=.025)) * .25
+        tail = _noise(.24, seed + 2, 180, 1700, .055) * .16
+    elif kind == 'dragonic':
+        attack = _noise(.24, seed, 800, 4200, .008) * .75
+        body = _body(n, seed + 1, 180, .065) * .45 + _norm(foley.glass(n, 0, 740, seed + 3, decay=.045)) * .25
+        tail = _noise(.24, seed + 2, 400, 2100, .04) * .18
+    elif kind == 'mythic':
+        attack = _noise(.24, seed, 1200, 4300, .009) * .55
+        body = _norm(foley.glass(n, 0, 1120, seed + 1, decay=.065)) * .25 + _body(n, seed + 3, 280, .07) * .3
+        tail = _noise(.24, seed + 2, 650, 2700, .065) * .12
     else:
         raise ValueError('No crisp material for ' + kind)
     if blocked:
@@ -128,7 +140,8 @@ def score(skill_id, kind, seed, arrangement, s=None):
             spectra = {'root': (220, 1400), 'focus': (650, 2300), 'leaf': (1000, 4000), 'thorn': (500, 2700),
                        'seed': (480, 2600), 'water': (1100, 4400), 'dash': (800, 3500), 'bolt': (450, 2300),
                        'air': (600, 4100), 'claw': (180, 1700), 'raven': (450, 2900), 'psychic': (350, 2100),
-                       'fire': (300, 2200), 'ice': (900, 4200), 'light': (800, 3600), 'poison': (400, 2500)}
+                       'fire': (300, 2200), 'ice': (900, 4200), 'light': (800, 3600), 'poison': (400, 2500),
+                       'terra': (180, 1500), 'dragonic': (450, 2800), 'mythic': (650, 3100)}
             lo, hi = spectra[kind]
             wind = foley.whoosh(n, .015, cue.length * (.88 if charge else .66), cue.length,
                                seed + 10, f_lo=lo, f_hi=hi, q=.6,
@@ -148,7 +161,8 @@ def score(skill_id, kind, seed, arrangement, s=None):
                 midrange = {'leaf': (650, 4200), 'focus': (600, 3400), 'root': (220, 2500), 'thorn': (500, 4100),
                             'seed': (400, 3100), 'water': (450, 4500), 'dash': (500, 4100), 'bolt': (180, 2700),
                             'air': (400, 3600), 'claw': (300, 3000), 'raven': (900, 4100), 'psychic': (380, 3300),
-                            'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200)}
+                            'fire': (220, 3000), 'ice': (600, 4400), 'light': (500, 3800), 'poison': (350, 3200),
+                            'terra': (220, 2500), 'dragonic': (450, 3200), 'mythic': (650, 3400)}
                 lo, hi = midrange[kind]
                 # A wet slap needs a longer pressure body beneath its fine droplets.
                 body += _noise(.24, event_seed + 1000, lo, hi, .075 if kind == 'water' else .038, .0015) * .8

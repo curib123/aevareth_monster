@@ -17,7 +17,7 @@ namespace Aevareth.UI
                 if (MonsterSprites[i] == sprite) { rect = MonsterVisibleRects[i]; return true; }
             rect = default; return false;
         }
-        public Sprite[] Elements = new Sprite[10];
+        public Sprite[] Elements = new Sprite[Aevareth.Adventure.Elements.All.Count];
         public Sprite[] SkillRoles = new Sprite[0];
         public Sprite[] Dock = new Sprite[3];
         public Sprite Wanderer, Wayfarer;

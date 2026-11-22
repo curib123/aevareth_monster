@@ -366,4 +366,40 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: 8b1ef84521afd5e4fa057653a847e0c6, type: 3}
     IsPrism: 0
     PrismElement: 0
+  - Id: prism-terra
+    DisplayName: Land Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Land monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 0f8cd8eb5aa449fcb480297693fb627e, type: 3}
+    IsPrism: 1
+    PrismElement: 10
+  - Id: prism-dragonic
+    DisplayName: Dragonic Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Dragonic monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 203dd0c5f3f74e0a82c78f9740f959a9, type: 3}
+    IsPrism: 1
+    PrismElement: 11
+  - Id: prism-mythic
+    DisplayName: Mythic Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Mythic monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: e77ac054dd0f4ceb8b73cde48aede80a, type: 3}
+    IsPrism: 1
+    PrismElement: 12
   _monsterPrice: 250

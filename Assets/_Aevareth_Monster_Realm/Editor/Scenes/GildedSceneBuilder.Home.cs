@@ -33,7 +33,7 @@ namespace Aevareth.Editor
             var conditionFace=CreateImage("Gilded Condition Background",plate,AdventureUiBuilder.Circle);SanctuaryUi.Region(conditionFace.rectTransform,.68f,.14f,.88f,.43f);conditionFace.color=new Color(.67f,.78f,.52f);conditionFace.transform.SetSiblingIndex(condition.transform.GetSiblingIndex());Set(hub,"_gildedConditionBackground",conditionFace);
             var glyph=CreateImage("Gilded Hero Element",plate,FantasyUiStyle.Sprite("Elements/element_land.png"));SanctuaryUi.Region(glyph.rectTransform,.14f,.10f,.21f,.44f);glyph.preserveAspect=true;
             Set(hub,"_gildedLevel",level);Set(hub,"_gildedHealth",health);Set(hub,"_gildedCondition",condition);Set(hub,"_gildedElement",glyph);
-            var hf=new SerializedObject(hub);SanctuaryUi.Array(hf,"_gildedElements",Elements.All.Select(e=>FantasyUiStyle.Sprite("Elements/element_"+(e==MapElement.Grass?"land":e.ToString().ToLowerInvariant())+".png")).ToArray());hf.ApplyModifiedPropertiesWithoutUndo();
+            var hf=new SerializedObject(hub);SanctuaryUi.Array(hf,"_gildedElements",Elements.All.Select(e=>FantasyUiStyle.Sprite("Elements/element_"+(Elements.AssetKey(e))+".png")).ToArray());hf.ApplyModifiedPropertiesWithoutUndo();
             var details=plate.GetComponent<Button>()??plate.gameObject.AddComponent<Button>();details.targetGraphic=plate.GetComponent<Image>();
             plate.GetComponent<Image>().raycastTarget=true;
             details.onClick=new Button.ButtonClickedEvent();

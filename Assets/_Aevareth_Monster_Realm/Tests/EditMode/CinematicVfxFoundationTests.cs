@@ -28,15 +28,18 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void TenElementPresetsHaveDistinctShapeAndMotionDesigns()
+        public void AllElementPresetsHaveDistinctShapeAndMotionDesigns()
         {
             var paths = AssetDatabase.FindAssets("t:ElementalVfxPreset", new[] { Root });
-            Assert.That(paths.Length, Is.EqualTo(10));
+            Assert.That(paths.Length, Is.EqualTo(13));
             var assets = paths.Select(g => AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(g))).ToArray();
             var elements = assets.Select(a => new SerializedObject(a).FindProperty("Element").enumValueIndex).ToArray();
             Assert.That(elements.Distinct().Count(), Is.EqualTo(Elements.All.Count));
             var shapes = assets.Select(a => new SerializedObject(a).FindProperty("Formation").enumValueIndex).ToArray();
             Assert.That(shapes.Distinct().Count(), Is.EqualTo(10), "Elements differ in topology, not only tint.");
+            var designs = assets.Cast<ElementalVfxPreset>().Select(p =>
+                p.Formation + ":" + p.DeliveryMask.name + ":" + p.ImpactMask.name + ":" + p.FanAngle + ":" + p.Spin + ":" + p.Gravity);
+            Assert.That(designs.Distinct().Count(), Is.EqualTo(13), "New elements reuse the vocabulary with distinct masks and motion.");
         }
 
     }

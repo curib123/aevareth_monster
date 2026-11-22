@@ -395,8 +395,8 @@ namespace Aevareth.Editor
                 var card=button.gameObject.AddComponent<BattleSkillCardView>(); var c=new SerializedObject(card);
                 Set(c,"_rune",rune); Set(c,"_elementAccent",marker); Set(c,"_name",label); Set(c,"_cost",cost);
                 Set(c,"_metadata",metadata); Set(c,"_effect",effect); Set(c,"_affinity",affinity); Set(c,"_availability",available);
-                var frameArray=c.FindProperty("_elementFrames"); frameArray.arraySize=10;
-                for(int j=0;j<10;j++) frameArray.GetArrayElementAtIndex(j).objectReferenceValue=frames[j];
+                var frameArray=c.FindProperty("_elementFrames"); frameArray.arraySize=Elements.All.Count;
+                for(int j=0;j<Elements.All.Count;j++) frameArray.GetArrayElementAtIndex(j).objectReferenceValue=frames[j];
                 c.ApplyModifiedPropertiesWithoutUndo(); buttons[i]=button; labels[i]=label; cards[i]=card;
             }
             var so=new SerializedObject(panel);

@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, DIRECT Dragonic skill "KEEL DRIVE". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette jade scales, bronze edges and restrained crimson claws; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Keel folds brace": frame 1 one blunt jade V-fold below empty centre; frame 2 bronze rim thickens at fold base; frame 3 second shallow V nests behind first; frame 4 both folds lean back to LEFT with large open centre.
+
+Row 2, frames 5-8 "Low keel body glide": frame 5 two shallow jade V-wakes stream LEFT below moving empty centre; frame 6 wakes narrow into a low trough; frame 7 near rim rises slightly; frame 8 trough tips RIGHT beside moving centre, attached to body glide, never a bullet or literal ship.
+
+Row 3, frames 9-12 "Keel notch presses": frame 9 one deep blunt V-notch compresses at lower centre with a short bronze seam; frame 10 two rounded jade chips eject LEFT and RIGHT; frame 11 small bronze edge pieces drop; frame 12 notch relaxes into two short open folds without new contact.
+
+Row 4, frames 13-16 "Keel wake closes": frame 13 low V-fold wake shortens LEFT toward returning open centre; frame 14 both folds close to tiny marks; frame 15 one bronze fleck; frame 16 almost empty with one jade chip.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

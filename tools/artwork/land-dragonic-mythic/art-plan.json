@@ -1,0 +1,182 @@
+[
+  {
+    "key": "terra",
+    "kind": "element",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/terra-element.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_terra.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental element. Primary request: original terra asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Land (asset key terra, entirely separate from legacy Grass): ochre and umber stratified stone, ivory mineral seams, angular stacked sediment, grounded mass. No green leaf motif.  Transparent exterior. Match reference circular gold medallion framing and four tiny cardinal jewels; central elemental symbol rendered ivory and gold over elemental faceted jewel. One strong readable symbol, generous transparent margins. Requested delivery size 1254x1254; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "terra",
+    "kind": "frame",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/terra-frame.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_terra.png",
+    "size": [
+      512,
+      256
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental frame. Primary request: original terra asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Land (asset key terra, entirely separate from legacy Grass): ochre and umber stratified stone, ivory mineral seams, angular stacked sediment, grounded mass. No green leaf motif.  Match exact reference clipped-corner rectangular border silhouette, thin muted gold and elemental trim, dark navy empty central socket; transparent exterior. No text, symbols or controls. Border must remain readable at UI size. Requested delivery size 512x256; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "terra",
+    "kind": "prism",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/terra-prism.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-terra.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental prism. Primary request: original terra asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Land (asset key terra, entirely separate from legacy Grass): ochre and umber stratified stone, ivory mineral seams, angular stacked sediment, grounded mass. No green leaf motif.  Match reference solitary vertical faceted diamond capture prism with gold scrollwork end caps, small inset jewels and central elemental emblem. Transparent exterior and generous margins. Glossy painted fantasy item illustration, no platform. Requested delivery size 1254x1254; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "terra",
+    "kind": "background",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/terra-background.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/11-terra.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental background. Primary request: original terra asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Land (asset key terra, entirely separate from legacy Grass): ochre and umber stratified stone, ivory mineral seams, angular stacked sediment, grounded mass. No green leaf motif. Vast warm sandstone mesas, layered ochre cliffs and ivory mineral outcrops under a soft pale sky. Wide painted fantasy environment, delicate anime fantasy illustration matching reference, atmospheric depth. Foreground circular stone terrace centered at x=768 y=809 with clean level standing area. Quiet bright middle foreground for shared card and monster. No text, people, creatures, labels, controls or UI frame. Fill opaque image. Requested delivery size 1536x1024; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "terra",
+    "kind": "card",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/terra-card.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_terra.png",
+    "size": [
+      1983,
+      793
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental card. Primary request: original terra asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Land (asset key terra, entirely separate from legacy Grass): ochre and umber stratified stone, ivory mineral seams, angular stacked sediment, grounded mass. No green leaf motif.  Match exact long horizontal clipped-corner parchment skill-card silhouette and thin gold border, transparent exterior. Subtle elemental decoration on LEFT THIRD only, remaining two thirds quiet warm parchment for existing content sockets. No text, numbers, controls, buttons, icons or extra panels. Requested delivery size 1983x793; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "dragonic",
+    "kind": "element",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/dragonic-element.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_dragonic.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental element. Primary request: original dragonic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Dragonic: deep jade, bronze, restrained crimson; overlapping scales and three curved talon marks. No creature or text.  Transparent exterior. Match reference circular gold medallion framing and four tiny cardinal jewels; central elemental symbol rendered ivory and gold over elemental faceted jewel. One strong readable symbol, generous transparent margins. Requested delivery size 1254x1254; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "dragonic",
+    "kind": "frame",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/dragonic-frame.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_dragonic.png",
+    "size": [
+      512,
+      256
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental frame. Primary request: original dragonic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Dragonic: deep jade, bronze, restrained crimson; overlapping scales and three curved talon marks. No creature or text.  Match exact reference clipped-corner rectangular border silhouette, thin muted gold and elemental trim, dark navy empty central socket; transparent exterior. No text, symbols or controls. Border must remain readable at UI size. Requested delivery size 512x256; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "dragonic",
+    "kind": "prism",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/dragonic-prism.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-dragonic.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental prism. Primary request: original dragonic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Dragonic: deep jade, bronze, restrained crimson; overlapping scales and three curved talon marks. No creature or text.  Match reference solitary vertical faceted diamond capture prism with gold scrollwork end caps, small inset jewels and central elemental emblem. Transparent exterior and generous margins. Glossy painted fantasy item illustration, no platform. Requested delivery size 1254x1254; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "dragonic",
+    "kind": "background",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/dragonic-background.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/12-dragonic.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental background. Primary request: original dragonic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Dragonic: deep jade, bronze, restrained crimson; overlapping scales and three curved talon marks. No creature or text. Jade mountain sanctuary with bronze-veined rock spires, subtle scale-shaped stone architecture and restrained crimson banners. Wide painted fantasy environment, delicate anime fantasy illustration matching reference, atmospheric depth. Foreground circular stone terrace centered at x=768 y=809 with clean level standing area. Quiet bright middle foreground for shared card and monster. No text, people, creatures, labels, controls or UI frame. Fill opaque image. Requested delivery size 1536x1024; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "dragonic",
+    "kind": "card",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/dragonic-card.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_dragonic.png",
+    "size": [
+      1983,
+      793
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental card. Primary request: original dragonic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Dragonic: deep jade, bronze, restrained crimson; overlapping scales and three curved talon marks. No creature or text.  Match exact long horizontal clipped-corner parchment skill-card silhouette and thin gold border, transparent exterior. Subtle elemental decoration on LEFT THIRD only, remaining two thirds quiet warm parchment for existing content sockets. No text, numbers, controls, buttons, icons or extra panels. Requested delivery size 1983x793; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "mythic",
+    "kind": "element",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/mythic-element.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_mythic.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental element. Primary request: original mythic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Mythic: opal, rose and teal; woven constellation of three connected pearly stars, fine interlacing threads. Distinct from psychic eye or light sun.  Transparent exterior. Match reference circular gold medallion framing and four tiny cardinal jewels; central elemental symbol rendered ivory and gold over elemental faceted jewel. One strong readable symbol, generous transparent margins. Requested delivery size 1254x1254; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "mythic",
+    "kind": "frame",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/mythic-frame.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_mythic.png",
+    "size": [
+      512,
+      256
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental frame. Primary request: original mythic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Mythic: opal, rose and teal; woven constellation of three connected pearly stars, fine interlacing threads. Distinct from psychic eye or light sun.  Match exact reference clipped-corner rectangular border silhouette, thin muted gold and elemental trim, dark navy empty central socket; transparent exterior. No text, symbols or controls. Border must remain readable at UI size. Requested delivery size 512x256; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "mythic",
+    "kind": "prism",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/mythic-prism.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-mythic.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental prism. Primary request: original mythic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Mythic: opal, rose and teal; woven constellation of three connected pearly stars, fine interlacing threads. Distinct from psychic eye or light sun.  Match reference solitary vertical faceted diamond capture prism with gold scrollwork end caps, small inset jewels and central elemental emblem. Transparent exterior and generous margins. Glossy painted fantasy item illustration, no platform. Requested delivery size 1254x1254; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "mythic",
+    "kind": "background",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/mythic-background.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/13-mythic.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental background. Primary request: original mythic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Mythic: opal, rose and teal; woven constellation of three connected pearly stars, fine interlacing threads. Distinct from psychic eye or light sun. Opalescent rose and teal sanctuary, pearl stone arches and delicate woven star paths in a luminous twilight sky. Wide painted fantasy environment, delicate anime fantasy illustration matching reference, atmospheric depth. Foreground circular stone terrace centered at x=768 y=809 with clean level standing area. Quiet bright middle foreground for shared card and monster. No text, people, creatures, labels, controls or UI frame. Fill opaque image. Requested delivery size 1536x1024; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  },
+  {
+    "key": "mythic",
+    "kind": "card",
+    "brief": "tools/artwork/land-dragonic-mythic/briefs/mythic-card.txt",
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_mythic.png",
+    "size": [
+      1983,
+      793
+    ],
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "prompt": "Use case: stylized-concept. Asset type: Aevareth Monster Realm elemental card. Primary request: original mythic asset. Reference image is a STYLE AND COMPOSITION reference only; create new elemental content. Mythic: opal, rose and teal; woven constellation of three connected pearly stars, fine interlacing threads. Distinct from psychic eye or light sun.  Match exact long horizontal clipped-corner parchment skill-card silhouette and thin gold border, transparent exterior. Subtle elemental decoration on LEFT THIRD only, remaining two thirds quiet warm parchment for existing content sockets. No text, numbers, controls, buttons, icons or extra panels. Requested delivery size 1983x793; preserve proportions. High finish painted fantasy game art, crisp silhouette. No writing, watermark or mock screenshot."
+  }
+]

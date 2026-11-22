@@ -45,21 +45,24 @@ namespace Aevareth.UI
             new[]{"Radiant ray and star dust","Dawn blade crescent","Beacon star crown","Twin halo shield","Dazzling crossburst","Solar chorus rays","Prismatic light needle","Returning dawn feathers","Sunward radiant guard","Purifying halo ascent","Revealing focused rays","Daybreak judgment pillar"},
             new[]{"Umbra sphere and violet smoke","Crossed night crescents","Umbral moon focus","Folded night mantle","Dread-mark tendrils","Collapsing eclipse","Needle of black glass","Returning night-feast motes","Veiled guardian orbit","Void-cleansing implosion","Hollow armor fragments","Oblivion rift eruption"},
             new[]{"Venom droplet and mist","Twin toxic fang arcs","Fungal spore crown","Rotating spore shield","Virulent flower bloom","Miasma billowing burst","Caustic acid needle","Returning parasitic spores","Venom-focus double helix","Clear antidote ward","Corrosive petal rain","Plague spore eruption"},
-            new[]{"Concentric mind bolt","Astral palm crescent","Clairvoyant star eye","Triple psychic lens","Fractured mind orbit","Astral singularity","Piercing thought prism","Returning essence ribbons","Telekinetic mindguard","Lucid cleansing lens","Fractured armor orbit","Reality-splitting rays"}
+            new[]{"Concentric mind bolt","Astral palm crescent","Clairvoyant star eye","Triple psychic lens","Fractured mind orbit","Astral singularity","Piercing thought prism","Returning essence ribbons","Telekinetic mindguard","Lucid cleansing lens","Fractured armor orbit","Reality-splitting rays"},
+            new[]{"Stratified stone shard","Three sediment cleaves","Ochre cairn crown","Interlocking basalt ward","Settling mineral snare","Fault-line rise","Flint needle","Returning amber grit","Orbiting strata","Ivory dust clearing","Weathered armor chips","Terrace upheaval"},
+            new[]{"Jade scale flight","Bronze claw arc","Crest of scales","Overlapping scale ward","Crimson talon seal","Coiling drake wake","Horn lance","Returning scale spiral","Jade crest orbit","Molted scale clearing","Bronze armor rakes","Three-claw fracture"},
+            new[]{"Opal thread dart","Woven star crescent","Constellation crown","Interwoven opal ward","Rose thread bind","Teal star weave","Narrow fate needle","Returning pearl ribbon","Woven constellation","Unraveling veil","Frayed armor threads","Constellation convergence"}
         };
         private static readonly Color[] Primaries =
         {
             new Color(.40f,.95f,.20f),new Color(.12f,.72f,1f),new Color(1f,.26f,.045f),
             new Color(.32f,1f,.82f),new Color(1f,.81f,.12f),new Color(.45f,.86f,1f),
-            new Color(1f,.88f,.43f),new Color(.62f,.23f,.96f),new Color(.52f,.97f,.12f),new Color(.94f,.34f,1f)
+            new Color(1f,.88f,.43f),new Color(.62f,.23f,.96f),new Color(.52f,.97f,.12f),new Color(.94f,.34f,1f),new Color(.76f,.53f,.27f),new Color(.24f,.67f,.49f),new Color(.92f,.69f,.78f)
         };
         private static readonly Color[] Secondaries =
         {
             new Color(1f,.89f,.42f),new Color(.78f,1f,1f),new Color(1f,.87f,.42f),
             new Color(.91f,1f,.97f),new Color(.77f,.92f,1f),new Color(.92f,.97f,1f),
-            new Color(1f,.99f,.86f),new Color(.99f,.35f,.77f),new Color(.90f,.42f,1f),new Color(.43f,.93f,1f)
+            new Color(1f,.99f,.86f),new Color(.99f,.35f,.77f),new Color(.90f,.42f,1f),new Color(.43f,.93f,1f),new Color(.94f,.88f,.69f),new Color(.73f,.38f,.25f),new Color(.36f,.80f,.76f)
         };
-        private static readonly float[] Spins={1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f};
+        private static readonly float[] Spins={1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f,.35f,-.75f,1.05f};
         private static readonly SkillVfxShape[] Charges={SkillVfxShape.Spiral,SkillVfxShape.Converge,SkillVfxShape.Crown,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Fountain,
             SkillVfxShape.Lance,SkillVfxShape.Crescent,SkillVfxShape.Orbit,SkillVfxShape.Petals,SkillVfxShape.Fragments,SkillVfxShape.Eruption};
         private static readonly SkillVfxShape[] Flights={SkillVfxShape.Spiral,SkillVfxShape.Crescent,SkillVfxShape.Fountain,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Wave,

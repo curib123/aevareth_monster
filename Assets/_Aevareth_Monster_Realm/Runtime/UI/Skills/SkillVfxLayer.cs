@@ -130,6 +130,9 @@ namespace Aevareth.UI
                 case MapElement.Light:point*=index%4==0?1.25f:.87f;point.y+=motion*radius*.18f;break;
                 case MapElement.Dark:point*=1-motion*.38f;point.y-=radius*.14f;break;
                 case MapElement.Poison:point.y*=.70f;point.x+=Mathf.Sin(index*1.7f+motion*4)*radius*.18f;point.y+=motion*radius*.45f;break;
+                case MapElement.Land:point.x=Mathf.Round(point.x/20)*20;point.y=point.y*.45f-motion*radius*.25f;break;
+                case MapElement.Dragonic:point.x*=.75f;point.y+=Mathf.Abs(point.x)*.4f+Mathf.Sin(index*2.1f)*radius*.1f;break;
+                case MapElement.Mythic:point+=Polar(index*2.4f+motion*.7f,radius*.12f,.6f);break;
                 case MapElement.Psychic:
                     float angle=(index%3-1)*.48f+motion*.65f;
                     point=new Vector2(point.x*Mathf.Cos(angle)-point.y*Mathf.Sin(angle),point.x*Mathf.Sin(angle)+point.y*Mathf.Cos(angle));break;
@@ -274,6 +277,9 @@ namespace Aevareth.UI
                 case MapElement.Light:offset.y+=age*80;break;
                 case MapElement.Dark:offset+=Polar(age*4+random*Tau,age*35);break;
                 case MapElement.Poison:offset.y+=age*age*100;offset.x+=Mathf.Sin(age*7+random*6)*30;break;
+                case MapElement.Land:offset.x*=.85f;offset.y-=age*age*260;break;
+                case MapElement.Dragonic:offset.x+=Mathf.Sin(age*5+random*3)*age*38;offset.y-=age*age*65;break;
+                case MapElement.Mythic:offset+=Polar(random*Tau+age,age*28,.45f);offset.y+=age*24;break;
                 case MapElement.Psychic:offset=Polar(Mathf.Atan2(offset.y,offset.x)+age*3,offset.magnitude,.7f);break;
             }
             return offset;
@@ -333,6 +339,9 @@ namespace Aevareth.UI
                     case MapElement.Dark: x-=side*travel*.4f; y-=travel*.28f; break;
                     case MapElement.Poison: x+=Mathf.Sin(time*3+height*6)*20; y+=travel*.65f; break;
                     case MapElement.Psychic: x+=Mathf.Sin(time*4+height*6)*24; y+=Mathf.Cos(time*3+seed*6)*16; break;
+                    case MapElement.Land: x+=Mathf.Sin(time+seed*6)*6; y-=travel*.9f; break;
+                    case MapElement.Dragonic: x+=side*Mathf.Sin(time*2+height*5)*14; y+=travel*.3f; break;
+                    case MapElement.Mythic: x+=Mathf.Sin(time*2+height*6)*12; y+=Mathf.Cos(time*2+seed*6)*8; break;
                 }
                 float size=(38+Random(i,24)*44)*Mathf.Clamp(_recipe.Spread,.6f,1.25f);
                 Particle(offset+i,new Vector2(x,y),size,time,alpha,seed*360+time*_recipe.Spin*25,21,true);
@@ -408,6 +417,9 @@ namespace Aevareth.UI
                 case MapElement.Light:return 1+Mathf.Cos(angle*8)*detail;
                 case MapElement.Dark:return (1-age*.35f)*(1+Mathf.Sin(angle*3-age*3)*detail);
                 case MapElement.Poison:return 1+Mathf.Sin(angle*5+age*2)*.13f;
+                case MapElement.Land:return 1+Mathf.Round(Mathf.Sin(angle*4)*3)*.035f;
+                case MapElement.Dragonic:return 1+Mathf.Abs(Mathf.Cos(angle*3))*.16f;
+                case MapElement.Mythic:return 1+Mathf.Sin(angle*3+age)*Mathf.Cos(angle*2-age)*.10f;
                 default:return 1+Mathf.Cos(angle*(_recipe.Variant==1?3:2)+age*2)*.18f;
             }
         }

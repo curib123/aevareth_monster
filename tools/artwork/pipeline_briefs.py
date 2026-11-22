@@ -17,6 +17,9 @@ PALETTE = {
     'Ice': 'glacier blue, white frost, cyan facets and deep navy outlines', 'Water': 'ocean blue, foam white, teal currents and deep navy outlines',
     'Dark': 'violet shadow, ink black, lilac edges and faint crimson', 'Light': 'warm gold, ivory radiance and soft rose edges',
     'Poison': 'acid lime, plum-violet, emerald droplets and ivory highlights', 'Psychic': 'magenta, violet rings, pearl white and prismatic edges',
+    'Land': 'ochre, umber stratified stone and ivory mineral seams',
+    'Dragonic': 'jade scales, bronze edges and restrained crimson claws',
+    'Mythic': 'opal, rose pink and teal woven constellation threads',
 }
 
 # Per skill: four rows of four frame descriptions, and the rune's centre motif.
@@ -268,11 +271,177 @@ DIRECTION = {
         'frame 9 the first thorn strikes the centre with a small acid splash and a venom drip; frame 10 the second strikes slightly above with a second splash; frame 11 the third strikes slightly below with a third splash and dripping venom; frame 12 three venom drips sizzling with tiny plum smoke',
         'frame 13 venom drips hissing with small smoke puffs; frame 14 fewer drips; frame 15 two drips; frame 16 almost empty: three tiny lime motes'],
         'three venom thorns in a loose fan, each dripping acid-lime venom'),
+    # Locked native skill directions; effects only, no literal body parts.
+    'terra-scree-skip': (['frame 1 three ochre grains gather around an open centre; frame 2 grains compress into one flat blunt chip; frame 3 the chip broadens sideways with '
+     'an ivory seam; frame 4 one small oval scree coin tilts edge-on, aimed RIGHT',
+     'frame 5 one flat scree coin flies RIGHT slightly upward with three small grains trailing LEFT; frame 6 the coin tilts down; frame 7 it tips up '
+     'once more without touching anything; frame 8 it levels edge-on and continues RIGHT, compact and centred',
+     'frame 9 one blunt coin edge compresses at the centre into a narrow ivory notch; frame 10 the coin buckles into flat ochre flakes scattered RIGHT; '
+     'frame 11 smaller flat flakes tumble down and right; frame 12 only separated flakes remain, no new flash',
+     'frame 13 ochre grit drops below centre; frame 14 fewer grains with large gaps; frame 15 two flat dust flecks; frame 16 almost empty with one umber '
+     'grain'],
+        'one blunt oval scree coin in profile with an ivory seam, flattening into three short horizontal ochre flakes'),
+    'terra-silt-burden': (['frame 1 two ochre silt grains beside an open centre; frame 2 a tiny square block forms above left; frame 3 a second lower block forms right; frame '
+     '4 three staggered blunt blocks gather with ivory seams and empty centre',
+     'frame 5 two broken right-angle brackets appear above an empty centre; frame 6 their lower segments sag DOWN; frame 7 a third short plumb block '
+     'settles between brackets without closing the centre; frame 8 the ivory seams separate into a visibly weighted uneven arrangement',
+     'frame 9 two staggered ochre right-angle brackets held around a large empty centre; frame 10 the lower corners sink a little; frame 11 return '
+     'halfway; frame 12 return exactly to frame 9 shape and placement for a seamless four-frame loop',
+     'frame 13 one bracket edge sheds a small ivory chip as a hit reaction; frame 14 the chip falls with bracket still readable; frame 15 both brackets '
+     'crumble into separate silt grains; frame 16 almost empty, two falling grains'],
+        'two uneven broken ochre right-angle brackets hanging from three tiny silt blocks, an open gap between their lowered corners'),
+    'terra-fault-shoulder': (['frame 1 a short slanted ochre facet left of an open centre; frame 2 a second parallel facet appears lower left; frame 3 ivory seams brighten along '
+     'both blunt edges; frame 4 both facets tilt back like a braced offset wedge, leaving centre empty',
+     'frame 5 two oblique stone streaks trail LEFT of an open moving centre; frame 6 streaks lengthen low behind centre; frame 7 the lower streak '
+     'narrows; frame 8 both streaks bunch forward beside centre heading RIGHT, an attached body wake not a projectile',
+     'frame 9 one oblique blunt seam compresses at lower centre with a short ivory notch; frame 10 two flat chips buckle UP and RIGHT; frame 11 three '
+     'small angular chips scatter diagonally; frame 12 the notch opens and thins without a second strike',
+     'frame 13 two slanted ochre wakes shorten toward LEFT; frame 14 wakes crumble into separated grit; frame 15 one low fleck; frame 16 almost empty '
+     'with two dust grains'],
+        'two parallel oblique ochre fault facets meeting one short ivory compression notch at their lower right end'),
+    'terra-strata-lock': (['frame 1 one short ochre bar above an open centre; frame 2 second wider bar rises below it; frame 3 third short bar appears offset right; frame 4 '
+     'three horizontal lintels lift into a loose stepped awning with fully open lower centre',
+     'frame 5 upper lintel slides LEFT; frame 6 lower lintel slides RIGHT; frame 7 ivory mineral keys touch at their offset ends; frame 8 a compact '
+     'three-tier stone awning locks above the empty centre, never a disk or wall',
+     'frame 9 three ochre lintels with ivory joining seams, large empty region below; frame 10 centre seam brightens slightly; frame 11 brightness '
+     'eases; frame 12 identical to frame 9, no moving chips or broken edges in loop',
+     'frame 13 front lintel dents with one ivory contact chip; frame 14 dent relaxes and chip falls; frame 15 lintels slide apart into three short bars; '
+     'frame 16 bars dissolve into sparse ochre dust'],
+        'three offset horizontal stone lintels interlocked by two ivory mineral keys into a stepped open-bottom awning'),
+    'terra-closing-escarpment': (['frame 1 two ochre grains flank an empty centre; frame 2 each grain grows one short step; frame 3 three-step seeds face inward; frame 4 twin '
+     'compact ivory-veined stepped seeds are held apart, oriented RIGHT',
+     'frame 5 twin stepped seeds travel RIGHT together with sparse dust trailing LEFT; frame 6 seeds reach centre and separate outward; frame 7 two '
+     'detached concave terrace panels unfold LEFT and RIGHT around the empty centre; frame 8 their stepped edges angle inward, wide transparent gaps '
+     'above and below',
+     'frame 9 two blunt stepped edges converge at central height into one ivory horizontal crush seam, one contact only; frame 10 the seam splits into '
+     'flat flakes scattering outward; frame 11 panels delaminate downward; frame 12 separated rectangular fragments expose most of centre',
+     'frame 13 a few thin ochre flakes fall outward; frame 14 fewer flakes and no remaining panels; frame 15 two umber grains; frame 16 almost empty '
+     'with one ivory speck'],
+        'two inward-facing ochre stair-step panels meeting at one short horizontal ivory seam, with open space above and below'),
+    'terra-mesa-overturn': (['frame 1 a short ochre trapezoid behind an empty centre; frame 2 two smaller offset facets tuck beneath it; frame 3 ivory seams align into an '
+     'angled stack; frame 4 stack tips backward as if torque-loaded, empty centre preserved',
+     'frame 5 three blunt trapezoid streaks trail LEFT of moving open centre; frame 6 streaks rise in first bound arc; frame 7 a second lower arc tips '
+     'the top facet downward; frame 8 inverted blunt cap leans DOWN and RIGHT beside moving centre, attached to caster action not detached projectile',
+     'frame 9 inverted broad trapezoid cap meets centre at its lower corner with a thick ivory compression edge; frame 10 cap splits diagonally and '
+     'throws flat ochre chunks RIGHT; frame 11 broken facets peel away from centre; frame 12 widely separated chunks fall, no second flash',
+     'frame 13 inverted cap outline unwinds LEFT into three short marks; frame 14 marks crumble; frame 15 two soft dust flecks; frame 16 almost empty '
+     'with one ochre grain'],
+        'one inverted ochre trapezoid with a diagonal ivory fracture and three offset short torque facets behind it'),
+    'dragonic-scale-piston': (['frame 1 a short jade curved strip appears beside an empty centre; frame 2 a second curved strip nests inside it; frame 3 three broad hollow '
+     'sleeves overlap with bronze lips; frame 4 sleeves align into one blunt compact packet pointed RIGHT',
+     'frame 5 one three-sleeve jade packet flies RIGHT with a short bronze wake LEFT; frame 6 front sleeve slides slightly forward; frame 7 rear sleeve '
+     'catches up; frame 8 packet shortens while still flying RIGHT, no detached duplicate packets',
+     'frame 9 front sleeve compresses into rear sleeves at centre into one thick bronze-edged oval notch; frame 10 compressed packet splits into three '
+     'curved jade chips scattering RIGHT; frame 11 chips turn edge-on; frame 12 only separate curved fragments remain',
+     'frame 13 three small open C-shaped jade cuffs fall; frame 14 fewer curved chips with large gaps; frame 15 one bronze lip fleck; frame 16 almost '
+     'empty, one jade speck'],
+        'three nested blunt jade sleeves with bronze lips telescoping into a thick short oval notch'),
+    'dragonic-crest-forfeit': (['frame 1 one short bronze-tipped jade bar gathers left of empty centre; frame 2 a second taller bar appears; frame 3 third short bar appears right; '
+     'frame 4 three uneven upright bars lift as one open-bottom crest silhouette, no ring',
+     'frame 5 three upright jade prongs appear above empty centre; frame 6 middle prong gains a bronze notch; frame 7 middle prong drops below the other '
+     'two; frame 8 only two unequal prongs remain linked by one low bar, a clear empty notch at top',
+     'frame 9 two unequal jade prongs joined by a low bronze bar, open middle notch; frame 10 tips lean outward slightly; frame 11 tips ease inward; '
+     'frame 12 exactly matches frame 9 for seamless loop',
+     'frame 13 one prong releases a tiny bronze chip for hit reaction; frame 14 chip drops and prong remains; frame 15 low bar separates and prongs '
+     'flake; frame 16 almost empty with two jade flecks'],
+        'an incomplete three-prong jade crest with its middle prong missing and one bronze chip falling through the notch'),
+    'dragonic-keel-drive': (['frame 1 one blunt jade V-fold below empty centre; frame 2 bronze rim thickens at fold base; frame 3 second shallow V nests behind first; frame 4 '
+     'both folds lean back to LEFT with large open centre',
+     'frame 5 two shallow jade V-wakes stream LEFT below moving empty centre; frame 6 wakes narrow into a low trough; frame 7 near rim rises slightly; '
+     'frame 8 trough tips RIGHT beside moving centre, attached to body glide, never a bullet or literal ship',
+     'frame 9 one deep blunt V-notch compresses at lower centre with a short bronze seam; frame 10 two rounded jade chips eject LEFT and RIGHT; frame 11 '
+     'small bronze edge pieces drop; frame 12 notch relaxes into two short open folds without new contact',
+     'frame 13 low V-fold wake shortens LEFT toward returning open centre; frame 14 both folds close to tiny marks; frame 15 one bronze fleck; frame 16 '
+     'almost empty with one jade chip'],
+        'a deep blunt jade V-fold with a bronze keel seam and two short low parallel wake marks behind it'),
+    'dragonic-overlap-coat': (['frame 1 two jade lamella tabs gather above empty centre; frame 2 two more rise offset below; frame 3 six rounded tabs form two loose vertical '
+     'strips; frame 4 strips tilt diagonally with bronze edges and open lower centre',
+     'frame 5 left strip overlaps its three tabs downward; frame 6 right strip overlaps upward; frame 7 strips meet in a staggered herringbone seam; '
+     'frame 8 compact diagonal jade canopy is complete above centre with no enclosure or hex grid',
+     'frame 9 six overlapping jade tabs in a narrow herringbone canopy; frame 10 bronze seam brightens softly without tabs moving; frame 11 seam dims; '
+     'frame 12 exactly matches frame 9 for seamless loop',
+     'frame 13 front tab flexes inward on one absorption with a small bronze edge tick; frame 14 tab relaxes without falling apart; frame 15 tabs slide '
+     'diagonally away; frame 16 tabs dissolve to three small jade flecks'],
+        'six rounded jade lamella tabs overlapping into two diagonal strips joined by one bronze herringbone seam'),
+    'dragonic-crown-vise': (['frame 1 one small jade corner tab forms beside empty centre; frame 2 second appears opposite; frame 3 four rounded right-angle tabs gather; frame '
+     '4 four bronze-edged tabs pack loosely around a transparent core pointed RIGHT',
+     'frame 5 one four-tab open packet flies RIGHT with sparse bronze grains LEFT; frame 6 tabs spread outward around empty centre; frame 7 upper and '
+     'lower corner pairs separate vertically; frame 8 four detached corner plates face diagonally inward with body-sized transparent gaps',
+     'frame 9 four inner tips latch simultaneously at centre into one small blunt bronze square notch; frame 10 four jade plates kick outward; frame 11 '
+     'plates fold away from centre; frame 12 detached brackets shed small rounded chips, no repeated flashes',
+     'frame 13 four tiny open jade brackets drift outward; frame 14 only two brackets remain; frame 15 two bronze grains; frame 16 almost empty with one '
+     'jade fleck'],
+        'four rounded jade corner plates facing inward to one small bronze square latch, wide open gaps between plates'),
+    'dragonic-regal-piledive': (['frame 1 one small jade square with bronze seam above empty centre; frame 2 two tapered squares stack obliquely; frame 3 three blunt scale blocks '
+     'compress behind open centre; frame 4 stack narrows upward like a short stepped spine, no head or tail',
+     'frame 5 a short jade stepped wake rises behind moving empty centre; frame 6 wake tips steeply DOWN and RIGHT; frame 7 bronze seams align along '
+     'descending wake; frame 8 narrow blunt stepped pillar follows right edge of moving centre toward contact, attached body motion not detached '
+     'projectile',
+     'frame 9 narrow jade pillar presses DOWN at centre with one thick bronze seam at its base; frame 10 base buckles and small jade plates eject '
+     'sideways; frame 11 bronze seam splits into short chips; frame 12 pillar opens into separate falling pieces, no second hit',
+     'frame 13 two tapered jade wake marks lift LEFT behind returning centre; frame 14 marks shorten into scale flecks; frame 15 one bronze chip; frame '
+     '16 almost empty with two faint jade grains'],
+        'a narrow blunt jade stepped pillar with three bronze seams and a single buckled seam at its base'),
+    'mythic-weft-shuttle': (['frame 1 one short rose thread and one teal thread gather beside empty centre; frame 2 threads cross twice; frame 3 threads outline a hollow blunt '
+     'lozenge; frame 4 one compact hollow woven lozenge with pearl corners faces RIGHT, no needle tip',
+     'frame 5 one hollow lozenge flies RIGHT slightly upward, a short rose tail LEFT; frame 6 it levels along a shallow step with teal tail visible; '
+     'frame 7 it glides slightly downward around a smooth corner; frame 8 it levels RIGHT with hollow centre still clear, no duplicates',
+     'frame 9 leading weave edge compresses at centre into one small off-axis rose-teal knot; frame 10 two short loose thread tails flick RIGHT from '
+     'knot; frame 11 knot opens into three short threads; frame 12 threads separate without flash or ring',
+     'frame 13 three short rose and teal threads fall in gentle hooks; frame 14 two shorter threads; frame 15 one pearl fleck; frame 16 almost empty '
+     'with one teal thread tip'],
+        'one hollow blunt rose-and-teal woven lozenge tied at its right corner into a small offset pearl knot'),
+    'mythic-loosened-legend': (['frame 1 two short rose stitched segments gather beside open centre; frame 2 two teal segments join their tips; frame 3 four pearl stitch dots '
+     'appear at crossing; frame 4 two loose downward chevrons hover with a single cross-thread between them and large empty centre',
+     'frame 5 two disconnected rose-teal chevrons appear above empty centre; frame 6 a cross-thread loosens downward; frame 7 one pearl stitch slips off '
+     'cross-thread; frame 8 cross-thread is gone leaving two open drooping chevrons, no closed loop or text',
+     'frame 9 two open downward chevrons with three pearl stitch dots and empty centre; frame 10 teal tip droops slightly; frame 11 it rises halfway; '
+     'frame 12 exactly matches frame 9 for seamless four-frame loop',
+     'frame 13 one pearl stitch tugs outward at a chevron tip for hit reaction; frame 14 stitch rests with two short trailing threads; frame 15 both '
+     'chevrons unravel into separate short fibres; frame 16 almost empty with one pearl dot'],
+        'two disconnected downward rose-and-teal chevrons with one loose pearl stitch dropping through their open centre'),
+    'mythic-foldstep-press': (['frame 1 one small rose folded corner behind an empty centre; frame 2 a teal plane folds behind it; frame 3 pearl crease lines cross at lower '
+     'corner; frame 4 two blunt folded planes brace back LEFT leaving an open triangular void',
+     'frame 5 two short accordion folds trail LEFT behind moving empty centre; frame 6 fold angles narrow while centre advances RIGHT; frame 7 rear fold '
+     'compresses; frame 8 front fold tilts RIGHT beside centre, attached to caster not a projectile or page',
+     'frame 9 one blunt rose-teal box corner flattens inward at lower centre with an open triangular void; frame 10 pearl crease snaps into two short '
+     'fibre tails RIGHT; frame 11 planes peel apart softly; frame 12 crease remains faint without another strike',
+     'frame 13 folded wake opens toward LEFT behind returning centre; frame 14 planes shrink into three short fibres; frame 15 one pearl fleck; frame 16 '
+     'almost empty with a rose thread tip'],
+        'a blunt rose-and-teal folded box corner pressing inward around one empty triangular void with a short pearl crease'),
+    'mythic-selvedge-shelter': (['frame 1 one rose strip lifts above empty centre; frame 2 a teal strip crosses it; frame 3 second rose and teal strips form a loose shallow arch; '
+     'frame 4 four loose woven strips hover above centre with open sides and bottom',
+     'frame 5 strips interlace at two corner stitches; frame 6 upper seam closes into a shallow woven arch; frame 7 one pearl thread slips outward '
+     'through both corners then separates into two flecks; frame 8 the rose-teal arch remains above a fully open lower centre, no disk or sphere',
+     'frame 9 a shallow rose-teal woven arch with two pearl corner stitches; frame 10 weave widens minimally; frame 11 width eases inward; frame 12 '
+     'exactly matches frame 9, no particles emitted for seamless loop',
+     'frame 13 one corner stitch stretches and arch bows on absorption; frame 14 stitch rebounds with one pearl fleck; frame 15 two strips unlace and '
+     'part; frame 16 only three short loose thread ends remain'],
+        'two rose strips interlaced with two teal strips into a shallow open-bottom arch, locked by two pearl corner stitches'),
+    'mythic-fable-accordion': (['frame 1 two rose and teal short threads gather beside empty centre; frame 2 threads fold into a small blunt pleat; frame 3 three folds pack '
+     'together; frame 4 one compact hollow pleat seed points RIGHT with pearl seams',
+     'frame 5 one pleat seed flies RIGHT with a short teal thread LEFT; frame 6 it opens above and below empty centre into two parallel folded bands; '
+     'frame 7 pleated bands lengthen around centre with sides open; frame 8 band ends tilt inward, no enclosing disk or ring',
+     'frame 9 upper and lower pleats fold inward simultaneously into one flat pearl zigzag seam across centre; frame 10 seam opens and short rose '
+     'threads scatter LEFT and RIGHT; frame 11 pleats unlace into thin teal fibres; frame 12 one fine return thread trails LEFT, no second contact',
+     'frame 13 a fine teal thread retreats LEFT with one pearl stitch; frame 14 shorter return thread and two separated rose fibres; frame 15 one pearl '
+     'fleck; frame 16 almost empty with one teal tip'],
+        'two parallel rose-and-teal pleated bands folding toward one flat pearl zigzag seam with one fine thread returning left'),
+    'mythic-lastfold-descent': (['frame 1 one small rose folded facet behind upper empty centre; frame 2 teal second facet joins; frame 3 third facet opens a broad tilted fan; '
+     'frame 4 one pearl diagonal crease draws taut across fan, open centre preserved',
+     'frame 5 broad folded fan trails LEFT behind ascending moving centre; frame 6 fan opens at top of arc; frame 7 fan tips DOWN and RIGHT behind '
+     'descending centre; frame 8 three blunt folds gather beside leading body, not a wing, creature, weapon or detached bullet',
+     'frame 9 one broad oblique folded fan closes along a single pearl diagonal seam at centre; frame 10 seam parts into two large soft rose-teal planes '
+     'drifting RIGHT; frame 11 planes unravel at outer edges into short fibres; frame 12 widely separated fibres remain, no repeated fold strike',
+     'frame 13 three short folded threads unfurl toward LEFT behind returning centre; frame 14 only loose rose and teal fibres; frame 15 two pearl '
+     'stitch dots; frame 16 almost empty with one thread tip'],
+        'a broad tilted rose-and-teal folded fan closed along one long pearl diagonal crease, three blunt folds trailing behind'),
 }
 
 
-def brief(skill, kind):
-    spec = SPECS_BY_ID[skill]
+def brief(skill, kind, spec=None):
+    if spec is None:
+        spec = {s["productionId"]: s for s in json.loads(SPECS.read_text(encoding="utf-8"))["skills"]}[skill]
     rows, motif = DIRECTION[skill]
     palette = PALETTE[spec['element']]
     name = spec['name'].upper()

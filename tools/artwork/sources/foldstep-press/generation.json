@@ -1,0 +1,65 @@
+{
+  "skill": "Foldstep Press",
+  "production_id": "mythic-foldstep-press",
+  "generator": "Codex built-in image_gen.imagegen, transparent_background=true; model/version not exposed, 2026-11-23",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": [
+    "atlas-source.png",
+    "rune-source.png"
+  ],
+  "preparation": "python tools/artwork/pipeline-skill.py mythic-foldstep-press",
+  "images": {
+    "atlas": {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-1e31e76e-c2c9-4f9d-8e2b-23a66c5a5362.png",
+      "raw": "atlas-generated.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "b81cc659d135e80bf53b33340830f892f65afa24d4fd5899961300c05b45cb5f",
+      "source": "atlas-source.png",
+      "source_sha256": "83edbce72181c29c409bd091876116fdebb5bc8aa78cbff57afd1d340d9febaa",
+      "prompt_field": "atlas_prompt",
+      "normalization": "Existing canonical cleanup and premultiplied resampling, followed by uniform skill-wide scale about each cell centre to retain at least 15% clear margins; original generated pixels retained in atlas-generated.png",
+      "review": "Opened generated return and prepared element contact sheet; category rows, motif, silhouette, alpha, padding and pipeline checks accepted offline. Native playback/camera acceptance pending.",
+      "cell_padding_prepared": true,
+      "cell_resampled_side": 428
+    },
+    "rune": {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-d0df3b28-6a80-485d-9f4d-b9e250ff3264.png",
+      "raw": "rune-generated.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "5f0a04d6361f8f74d5d0d7d84edcda9be5d81ca6a44b0ffeaaf6c06c6fe48b2e",
+      "source": "rune-source.png",
+      "source_sha256": "2d7e4020edc1c84067974f0842af6ffd8cb9924e3abc4f878d911196a829d235",
+      "prompt_field": "rune_prompt",
+      "normalization": "RGBA LANCZOS to 1024x1024",
+      "review": "Opened generated return and prepared element contact sheet; category rows, motif, silhouette, alpha, padding and pipeline checks accepted offline. Native playback/camera acceptance pending.",
+      "edit_instruction": "Fill only the central transparent triangular hole with completely opaque opal enamel matching the existing pearl/rose/teal background. Preserve the folded motif, constellations and gold rim; transparency only outside the rim."
+    }
+  },
+  "rejected": [
+    {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-1732c3d8-9415-4ebe-8c7a-fc23490375d7.png",
+      "raw": "rune-rejected-hole.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "4a594f95cf22fb119ab824644e0112357a31496bab53232a7c29f934794693d7",
+      "source": "rune-source.png",
+      "source_sha256": "914d788f36ec04ade123fbd8d7096441ca5afe36a1b315e4c635a2cdedc1931d",
+      "prompt_field": "rune_prompt",
+      "normalization": "RGBA LANCZOS to 1024x1024",
+      "review": "pending visual and pipeline review",
+      "reason": "Transparent centre hole violates opaque enamel within rune disk"
+    }
+  ]
+}

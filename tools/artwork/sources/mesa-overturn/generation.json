@@ -1,0 +1,47 @@
+{
+  "skill": "Mesa Overturn",
+  "production_id": "terra-mesa-overturn",
+  "generator": "Codex built-in image_gen.imagegen, transparent_background=true; model/version not exposed, 2026-11-23",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": [
+    "atlas-source.png",
+    "rune-source.png"
+  ],
+  "preparation": "python tools/artwork/pipeline-skill.py terra-mesa-overturn",
+  "images": {
+    "atlas": {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-dedf7e73-3968-497b-8af0-de2563f3997c.png",
+      "raw": "atlas-generated.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "35e49a3e269474d89597c875cf2db0f04ea381fce43ae39bd4a3920e832f1c36",
+      "source": "atlas-source.png",
+      "source_sha256": "ed2c68cf3f7de52b181d21f6df91d9451404481283cc8b7a38da4f2e83861a18",
+      "prompt_field": "atlas_prompt",
+      "normalization": "Existing canonical cleanup and premultiplied resampling, followed by uniform skill-wide scale about each cell centre to retain at least 15% clear margins; original generated pixels retained in atlas-generated.png",
+      "review": "Opened generated return and prepared element contact sheet; category rows, motif, silhouette, alpha, padding and pipeline checks accepted offline. Native playback/camera acceptance pending.",
+      "cell_padding_prepared": true,
+      "cell_resampled_side": 408
+    },
+    "rune": {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-efcf2cc2-6fde-4684-bf96-3c5f0e8a7268.png",
+      "raw": "rune-generated.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "b2a5d533eef782423da4572f4295af56fc6f4a584dfba5d90b9a0a67b5cce621",
+      "source": "rune-source.png",
+      "source_sha256": "45052e9dd5f43bad2972490049cf4c5c8bb9039bce4ad0736069ec42cfbe2f77",
+      "prompt_field": "rune_prompt",
+      "normalization": "RGBA LANCZOS to 1024x1024",
+      "review": "Opened generated return and prepared element contact sheet; category rows, motif, silhouette, alpha, padding and pipeline checks accepted offline. Native playback/camera acceptance pending."
+    }
+  }
+}

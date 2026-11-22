@@ -15,7 +15,7 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private static readonly string[] TypeNames = { "common", "rare", "legendary", "guardian" };
-        private static readonly string[] ElementNames = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic" };
+        private static readonly string[] ElementNames = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic", "terra", "dragonic", "mythic" };
         private static readonly string[] CardPrefabs = { "Prefabs/UI/Components/AevarethGildedMonsterCard.prefab", "Prefabs/UI/Components/AevarethCelestialMonsterCard.prefab" };
         private static readonly string[] Scenes = { "Scenes/Home/Home.unity", "Scenes/World Map/World Map.unity" };
 

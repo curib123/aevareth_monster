@@ -98,6 +98,15 @@ namespace Aevareth.UI
                     case MapElement.Dark: AddCrescent(vertices); return;
                     case MapElement.Poison: AddFlask(vertices); return;
                     case MapElement.Psychic: AddEye(vertices); return;
+                    case MapElement.Land:
+                        AddStroke(vertices, new[] { new Vector2(-.45f,-.35f), new Vector2(-.22f,.12f), new Vector2(0,.42f), new Vector2(.22f,.12f), new Vector2(.45f,-.35f), new Vector2(-.45f,-.35f) }, .06f);
+                        AddLine(vertices,new Vector2(-.3f,-.12f),new Vector2(.3f,-.12f),.06f); return;
+                    case MapElement.Dragonic:
+                        for(int i=0;i<3;i++) AddStroke(vertices,new[] { new Vector2(-.34f+i*.27f,.40f-i*.07f),new Vector2(-.43f+i*.27f,.04f),new Vector2(-.24f+i*.27f,-.42f+i*.08f) },.065f);
+                        return;
+                    case MapElement.Mythic:
+                        AddStroke(vertices,new[] { new Vector2(-.4f,-.24f),new Vector2(-.2f,.32f),new Vector2(.28f,.18f),new Vector2(.38f,-.30f),new Vector2(-.4f,-.24f) },.045f);
+                        AddDisc(vertices,new Vector2(-.2f,.32f),.075f,8); AddDisc(vertices,new Vector2(.28f,.18f),.065f,8); AddDisc(vertices,new Vector2(.38f,-.30f),.06f,8); return;
                 }
             }
             Vector2[] points = _element == MapElement.Water ? Droplet : _element == MapElement.Fire ? Flame : Leaf;
@@ -121,6 +130,9 @@ namespace Aevareth.UI
                 case MapElement.Dark: return new Color(.78f,.63f,.98f);
                 case MapElement.Poison: return new Color(.76f,.94f,.36f);
                 case MapElement.Psychic: return new Color(1f,.59f,.87f);
+                case MapElement.Land: return new Color(.76f,.53f,.27f);
+                case MapElement.Dragonic: return new Color(.24f,.67f,.49f);
+                case MapElement.Mythic: return new Color(.92f,.69f,.78f);
                 default: return new Color(.49f,.90f,.51f);
             }
         }

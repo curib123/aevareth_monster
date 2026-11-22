@@ -132,6 +132,9 @@ namespace Aevareth.UI
                     case MapElement.Ice: Triangle(vertices,new Vector2(x-9,y+13),new Vector2(x,y+29),new Vector2(x+9,y+13),secondary);Triangle(vertices,new Vector2(x-9,y+13),new Vector2(x+9,y+13),new Vector2(x,y),primary);break;
                     case MapElement.Light: Line(vertices,new Vector2(x-13,y+13),new Vector2(x+13,y+13),3,secondary);Line(vertices,new Vector2(x,y),new Vector2(x,y+26),3,secondary);break;
                     case MapElement.Dark: Line(vertices,new Vector2(x+12,y),new Vector2(x-6,y+13),4,primary);Line(vertices,new Vector2(x-6,y+13),new Vector2(x+12,y+26),4,primary);break;
+                    case MapElement.Land: Line(vertices,new Vector2(x-16,y),new Vector2(x+16,y),4,primary);Line(vertices,new Vector2(x-11,y+9),new Vector2(x+11,y+9),3,secondary);break;
+                    case MapElement.Dragonic: for(int claw=0;claw<3;claw++) Line(vertices,new Vector2(x-12+claw*9,y),new Vector2(x-6+claw*9,y+25-claw*3),3,primary);break;
+                    case MapElement.Mythic: Line(vertices,new Vector2(x-16,y+3),new Vector2(x,y+25),2,primary);Line(vertices,new Vector2(x,y+25),new Vector2(x+16,y+6),2,secondary);Line(vertices,new Vector2(x-16,y+3),new Vector2(x+16,y+6),1,primary);break;
                     case MapElement.Poison: Triangle(vertices,new Vector2(x-11,y),new Vector2(x+11,y),new Vector2(x,y+19),primary);Line(vertices,new Vector2(x-15,y+23),new Vector2(x+15,y+23),2,secondary);break;
                     default: Line(vertices,new Vector2(x-15,y+13),new Vector2(x,y+25),2,primary);Line(vertices,new Vector2(x,y+25),new Vector2(x+15,y+13),2,primary);Line(vertices,new Vector2(x+15,y+13),new Vector2(x,y),2,secondary);Line(vertices,new Vector2(x,y),new Vector2(x-15,y+13),2,secondary);break;
                 }

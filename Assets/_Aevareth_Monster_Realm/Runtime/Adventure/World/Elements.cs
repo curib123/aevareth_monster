@@ -27,10 +27,16 @@ namespace Aevareth.Adventure
         public static IReadOnlyList<MapElement> All { get; } = Array.AsReadOnly(new[]
         {
             MapElement.Grass, MapElement.Water, MapElement.Fire, MapElement.Air, MapElement.Electric,
-            MapElement.Ice, MapElement.Light, MapElement.Dark, MapElement.Poison, MapElement.Psychic
+            MapElement.Ice, MapElement.Light, MapElement.Dark, MapElement.Poison, MapElement.Psychic,
+            MapElement.Land, MapElement.Dragonic, MapElement.Mythic
         });
 
         public static string DisplayName(MapElement element) => element.ToString();
+        public static string AssetKey(MapElement element)
+        {
+            if (!IsValid(element)) throw new ArgumentOutOfRangeException(nameof(element));
+            return element == MapElement.Grass ? "land" : element == MapElement.Land ? "terra" : element.ToString().ToLowerInvariant();
+        }
         public static bool IsValid(MapElement element) => (int)element >= 0 && (int)element < All.Count;
         public static int EffectivenessPercent(MapElement attacker, MapElement defender)
         {
@@ -71,16 +77,18 @@ namespace Aevareth.Adventure
                 if (seenRows[attacker]) throw new InvalidOperationException("Duplicate elemental effectiveness row: " + row.element);
                 seenRows[attacker] = true;
                 var seenTargets = new bool[All.Count];
-                FillRow(table, attacker, seenTargets, row.advantage, 3, config.advantagePercent);
-                FillRow(table, attacker, seenTargets, row.disadvantage, 3, config.disadvantagePercent);
-                FillRow(table, attacker, seenTargets, row.neutral, 4, config.neutralPercent);
+                FillRow(table, attacker, seenTargets, row.advantage, config.advantagePercent);
+                FillRow(table, attacker, seenTargets, row.disadvantage, config.disadvantagePercent);
+                FillRow(table, attacker, seenTargets, row.neutral, config.neutralPercent);
+                for (int defender = 0; defender < All.Count; defender++)
+                    if (!seenTargets[defender]) throw new InvalidOperationException("Missing elemental matchup: " + row.element + " -> " + All[defender]);
             }
             return table;
         }
 
-        private static void FillRow(int[,] table, int attacker, bool[] seenTargets, string[] targets, int count, int percent)
+        private static void FillRow(int[,] table, int attacker, bool[] seenTargets, string[] targets, int percent)
         {
-            if (targets == null || targets.Length != count)
+            if (targets == null)
                 throw new InvalidOperationException("Elemental effectiveness has an incomplete matchup category.");
             foreach (string name in targets)
             {

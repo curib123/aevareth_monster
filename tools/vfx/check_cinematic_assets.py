@@ -2,6 +2,7 @@
 """Read-only Unity YAML/GUID preflight; not a substitute for Unity tests."""
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ SKILLS = ASSETS / "Prefabs" / "Skills"
 ELEMENTS = (
     ("Grass", 0), ("Water", 1), ("Fire", 2), ("Air", 3), ("Electric", 4),
     ("Ice", 5), ("Light", 6), ("Dark", 7), ("Poison", 8), ("Psychic", 9),
+    ("Land", 10), ("Dragonic", 11), ("Mythic", 12),
 )
 # Only Vine Lash uses this legacy prototype's exact preset binding.
 # Other seven completed skills have distinct authoring layouts; inspect
@@ -42,7 +44,7 @@ def guid_for(path: Path) -> str:
     return matches[0]
 
 
-def check() -> None:
+def check(elements_only: bool = False) -> None:
     palettes: dict[str, str] = {}
     for name, index in ELEMENTS:
         asset = PRESETS / f"{name}.asset"
@@ -75,10 +77,14 @@ def check() -> None:
         section[0], re.MULTILINE,
     )
     require(refs == [palettes[name] for name, _ in ELEMENTS],
-            "Passive palettes must reference all ten presets in enum order")
+            "Passive palettes must reference all thirteen presets in enum order")
     for field in ("Sigil", "Spark"):
         require(re.search(rf"^  {field}: \{{fileID: [1-9][0-9]*\}}$", text, re.MULTILINE)
                 is not None, f"Passive prefab: missing {field} binding")
+
+    if elements_only:
+        print("PASS: 13 reusable elemental presets and all saved passive palettes; retained Electric bindings preserved.")
+        return
 
     used = set(palettes.values())
     require(passive_guid not in used, "Passive prefab reuses an elemental preset GUID")
@@ -100,12 +106,15 @@ def check() -> None:
         require(binding in content, f"{asset}: incorrect elemental preset binding")
         require("SkillAuthoredSequence" in content,
                 f"{asset}: missing authored sequence")
-    print("PASS: 10 reusable presets, 8 canonical skill prefabs, and the retained Vine Lash cinematic prototype.")
+    print("PASS: 13 reusable presets, 8 canonical skill prefabs, and the retained Vine Lash cinematic prototype.")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--elements-only", action="store_true", help="Check current elemental foundations without the retained eight-skill prototype audit.")
+    args = parser.parse_args()
     try:
-        check()
+        check(args.elements_only)
     except (ValueError, OSError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         sys.exit(1)

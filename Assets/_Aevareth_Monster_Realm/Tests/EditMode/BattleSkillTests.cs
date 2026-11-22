@@ -45,8 +45,8 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void CatalogContainsOnlyEightAuthoredSkillIdsAndRejectsUnknownElements()
         {
-            Assert.That(BattleSkills.All, Has.Count.EqualTo(15 + BattleSkillPipeline.Promoted.Count), "Hand-authored skills plus promoted pipeline skills.");
-            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(15 + BattleSkillPipeline.Promoted.Count));
+            Assert.That(BattleSkills.All, Has.Count.EqualTo(14 + BattleSkillPipeline.Promoted.Count), "Hand-authored skills plus promoted pipeline skills.");
+            Assert.That(BattleSkills.All.Select(skill => skill.Id).Distinct().Count(), Is.EqualTo(14 + BattleSkillPipeline.Promoted.Count));
             foreach (BattleSkill skill in BattleSkills.All) Assert.That(BattleSkills.Find(skill.Id), Is.SameAs(skill));
             Assert.That(BattleSkills.Find("unknown-future-move"), Is.Null);
             Assert.Throws<ArgumentOutOfRangeException>(() => BattleSkills.ForElement((MapElement)99));

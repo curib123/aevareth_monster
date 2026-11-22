@@ -1,0 +1,65 @@
+{
+  "skill": "Closing Escarpment",
+  "production_id": "terra-closing-escarpment",
+  "generator": "Codex built-in image_gen.imagegen, transparent_background=true; model/version not exposed, 2026-11-23",
+  "briefs": [
+    "atlas-brief.txt",
+    "rune-brief.txt"
+  ],
+  "brief_source": "tools/artwork/pipeline_briefs.py",
+  "sources": [
+    "atlas-source.png",
+    "rune-source.png"
+  ],
+  "preparation": "python tools/artwork/pipeline-skill.py terra-closing-escarpment",
+  "images": {
+    "atlas": {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-2f73452d-bd6d-41ee-b22f-74c9d665d457.png",
+      "raw": "atlas-generated.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "43d2e02e4318ea161f4f92dfff5eee0654694aa4d68097394f9c9c518f4799e0",
+      "source": "atlas-source.png",
+      "source_sha256": "552d01408c67589fcc95bd86323df1c3a5df1c4a719a1bdfa7cc4dbfcb6f9e4c",
+      "prompt_field": "atlas_prompt",
+      "normalization": "Existing canonical cleanup and premultiplied resampling, followed by uniform skill-wide scale about each cell centre to retain at least 15% clear margins; original generated pixels retained in atlas-generated.png",
+      "review": "Opened generated return and prepared element contact sheet; category rows, motif, silhouette, alpha, padding and pipeline checks accepted offline. Native playback/camera acceptance pending.",
+      "cell_padding_prepared": true,
+      "cell_resampled_side": 404,
+      "edit_instruction": "Preserve the 4x4 atlas and all choreography; enlarge only frame16 single umber grain to about 7% of cell width with a fully opaque ochre core and crisp edge so it survives canonical cleanup. Original rejected return retained."
+    },
+    "rune": {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-e60c151a-61e3-49f0-adfc-2b866c189dbb.png",
+      "raw": "rune-generated.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "63fe59af053e1e472612db8bbf1229553022c84e6830356e0959846989d5d931",
+      "source": "rune-source.png",
+      "source_sha256": "8e1e004a4df1351408e35e300fd2fbca1302554e9e23e4a6bdb13b68355b15eb",
+      "prompt_field": "rune_prompt",
+      "normalization": "RGBA LANCZOS to 1024x1024",
+      "review": "Opened generated return and prepared element contact sheet; category rows, motif, silhouette, alpha, padding and pipeline checks accepted offline. Native playback/camera acceptance pending."
+    }
+  },
+  "rejected": [
+    {
+      "tool_output": "C:\\Users\\studi\\.codex\\generated_images\\01a20483-452f-73c2-a221-218b24fedb18\\exec-d1c7a3f4-7e5a-452f-8464-a0ddba4b1d4d.png",
+      "raw": "atlas-rejected-empty-final.png",
+      "raw_dimensions": [
+        1254,
+        1254
+      ],
+      "raw_sha256": "d211ced616c841c1fda04460ad7876fad3f82895945639bc86f3f19565bf4c2b",
+      "source": "atlas-source.png",
+      "source_sha256": "d211ced616c841c1fda04460ad7876fad3f82895945639bc86f3f19565bf4c2b",
+      "prompt_field": "atlas_prompt",
+      "normalization": "unaltered original generated pixels",
+      "review": "pending visual and pipeline review",
+      "reason": "pipeline-skill.py: frame 15 empty after canonical cleanup; retained as atlas-rejected-empty-final.png"
+    }
+  ]
+}

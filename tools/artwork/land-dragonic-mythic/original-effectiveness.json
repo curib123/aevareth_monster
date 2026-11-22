@@ -1,0 +1,122 @@
+{
+  "Grass": {
+    "Fire": 150,
+    "Water": 150,
+    "Ice": 150,
+    "Light": 75,
+    "Poison": 75,
+    "Psychic": 75,
+    "Grass": 100,
+    "Air": 100,
+    "Electric": 100,
+    "Dark": 100
+  },
+  "Fire": {
+    "Water": 150,
+    "Ice": 150,
+    "Air": 150,
+    "Grass": 75,
+    "Poison": 75,
+    "Psychic": 75,
+    "Fire": 100,
+    "Electric": 100,
+    "Dark": 100,
+    "Light": 100
+  },
+  "Water": {
+    "Ice": 150,
+    "Air": 150,
+    "Electric": 150,
+    "Grass": 75,
+    "Fire": 75,
+    "Psychic": 75,
+    "Water": 100,
+    "Dark": 100,
+    "Light": 100,
+    "Poison": 100
+  },
+  "Ice": {
+    "Air": 150,
+    "Electric": 150,
+    "Dark": 150,
+    "Grass": 75,
+    "Fire": 75,
+    "Water": 75,
+    "Ice": 100,
+    "Light": 100,
+    "Poison": 100,
+    "Psychic": 100
+  },
+  "Air": {
+    "Electric": 150,
+    "Dark": 150,
+    "Light": 150,
+    "Fire": 75,
+    "Water": 75,
+    "Ice": 75,
+    "Air": 100,
+    "Grass": 100,
+    "Poison": 100,
+    "Psychic": 100
+  },
+  "Electric": {
+    "Dark": 150,
+    "Light": 150,
+    "Poison": 150,
+    "Water": 75,
+    "Ice": 75,
+    "Air": 75,
+    "Electric": 100,
+    "Grass": 100,
+    "Fire": 100,
+    "Psychic": 100
+  },
+  "Dark": {
+    "Light": 150,
+    "Poison": 150,
+    "Psychic": 150,
+    "Ice": 75,
+    "Air": 75,
+    "Electric": 75,
+    "Dark": 100,
+    "Grass": 100,
+    "Fire": 100,
+    "Water": 100
+  },
+  "Light": {
+    "Grass": 150,
+    "Poison": 150,
+    "Psychic": 150,
+    "Air": 75,
+    "Electric": 75,
+    "Dark": 75,
+    "Light": 100,
+    "Fire": 100,
+    "Water": 100,
+    "Ice": 100
+  },
+  "Poison": {
+    "Grass": 150,
+    "Fire": 150,
+    "Psychic": 150,
+    "Electric": 75,
+    "Dark": 75,
+    "Light": 75,
+    "Poison": 100,
+    "Water": 100,
+    "Ice": 100,
+    "Air": 100
+  },
+  "Psychic": {
+    "Grass": 150,
+    "Fire": 150,
+    "Water": 150,
+    "Dark": 75,
+    "Light": 75,
+    "Poison": 75,
+    "Psychic": 100,
+    "Ice": 100,
+    "Air": 100,
+    "Electric": 100
+  }
+}

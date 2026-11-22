@@ -8,9 +8,9 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class ElementalCoreTests
     {
-        [Test] public void TenProductionElementsAreAvailableWithoutRenumberingLegacySaves()
+        [Test] public void ProductionElementsAreAvailableWithoutRenumberingLegacySaves()
         {
-            Assert.That(Enum.GetValues(typeof(MapElement)).Length,Is.EqualTo(10));
+            Assert.That(Enum.GetValues(typeof(MapElement)).Length,Is.EqualTo(Elements.All.Count));
             Assert.That((int)MapElement.Grass,Is.Zero); Assert.That((int)MapElement.Water,Is.EqualTo(1)); Assert.That((int)MapElement.Fire,Is.EqualTo(2));
         }
         [TestCase(1,1)] [TestCase(9,1)] [TestCase(10,2)] [TestCase(19,2)] [TestCase(20,3)]

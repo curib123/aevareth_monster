@@ -15,6 +15,7 @@ A pipeline skill is not playable until its art and audio exist and the explicit 
 import json
 import os
 import re
+import runpy
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -30,7 +31,8 @@ HAND_AUTHORED_PROMOTIONS = {'proto-poison-venom-rupture'}
 # Lab element name -> production MapElement and id prefix (Grass lab records map to the Grass element).
 ELEMENTS = {'Grass': ('Grass', 'grass'), 'Air': ('Air', 'air'), 'Electric': ('Electric', 'electric'), 'Fire': ('Fire', 'fire'),
             'Ice': ('Ice', 'ice'), 'Water': ('Water', 'water'), 'Dark': ('Dark', 'dark'), 'Light': ('Light', 'light'),
-            'Poison': ('Poison', 'poison'), 'Psychic': ('Psychic', 'psychic')}
+            'Poison': ('Poison', 'poison'), 'Psychic': ('Psychic', 'psychic'),
+            'Land': ('Land', 'terra'), 'Dragonic': ('Dragonic', 'dragonic'), 'Mythic': ('Mythic', 'mythic')}
 
 # Contact particle palette per element: primary, dark edge (with alpha), light core (with alpha); art palette words.
 PALETTE = {
@@ -44,6 +46,9 @@ PALETTE = {
     'Light': ((1, .90, .52), (.24, .17, .04, .45), (1, 1, .9, .65), 'warm gold, ivory radiance and soft rose edges'),
     'Poison': ((.60, .86, .16), (.12, .02, .16, .55), (.86, 1, .56, .6), 'acid lime, plum-violet, emerald droplets and ivory highlights'),
     'Psychic': ((.86, .48, .98), (.14, .04, .24, .5), (.98, .86, 1, .6), 'magenta, violet rings, pearl white and prismatic edges'),
+    'Land': ((.76, .53, .27), (.25, .14, .05, .55), (.94, .88, .69, .6), 'ochre and umber stone with ivory mineral seams'),
+    'Dragonic': ((.24, .67, .49), (.09, .21, .16, .55), (.73, .38, .25, .6), 'jade scales, bronze and restrained crimson'),
+    'Mythic': ((.92, .69, .78), (.17, .25, .28, .45), (.36, .80, .76, .6), 'opal, rose pink and teal woven constellations'),
 }
 
 # Per-skill choreography: duration, motion preset and the four sprite-track names (frames 0-3, 4-7, 8-11, 12-15).
@@ -127,6 +132,25 @@ SKILLS = {
     'proto-water-restoring-current': (1.9, 'anchored', ('Water wells upward', 'Current closes around caster', 'Ripple answers a hit', 'Current settles')),
     'proto-dark-hollow-curse': (1.9, 'lean', ('Shadow hollow opens', 'Curse ring travels', 'Hollow ring dims healing', 'Ring lifts away')),
     'proto-psychic-lucid-focus': (1.8, 'anchored', ('Thought noise clears', 'Lucid rings align', 'Focus iris pulses', 'Rings soften')),
+    # --- locked Land, Dragonic and Mythic native skills (phase 3a)
+    'proto-terra-scree-skip': (1.75, 'flick', ('Scree chip compresses', 'Flat scree skipping flight', 'Scree coin flattens on contact', 'Scree grit falls')),
+    'proto-terra-silt-burden': (1.9, 'anchored', ('Silt weights gather', 'Offset plumb blocks appear', 'Broken plumb brackets loop', 'Silt brackets slough')),
+    'proto-terra-fault-shoulder': (1.95, 'lunge', ('Fault wedges brace', 'Oblique shoulder wake', 'Off-centre fault compression', 'Oblique grit recovery')),
+    'proto-terra-strata-lock': (1.85, 'anchored', ('Lintel layers lift', 'Strata lock closes', 'Three strata lintels loop', 'Strata absorbs and unkeys')),
+    'proto-terra-closing-escarpment': (2.35, 'brace', ('Twin terrace seeds gather', 'Terrace panels spread', 'Stepped escarpments close', 'Terrace flakes separate')),
+    'proto-terra-mesa-overturn': (2.45, 'bound', ('Mesa torque braces', 'Overturn body arc', 'Inverted trapezoid strike', 'Mesa torque unwinds')),
+    'proto-dragonic-scale-piston': (1.8, 'recoil', ('Scale sleeves nest', 'Nested sleeve flight', 'Sleeves telescope shut', 'Scale cuffs open')),
+    'proto-dragonic-crest-forfeit': (1.85, 'anchored', ('Crest bars gather', 'Middle crest notch drops', 'Broken three-prong crest loop', 'Crest chips and exits')),
+    'proto-dragonic-keel-drive': (2.05, 'glide', ('Keel folds brace', 'Low keel body glide', 'Keel notch presses', 'Keel wake closes')),
+    'proto-dragonic-overlap-coat': (1.95, 'anchored', ('Lamella tabs rise', 'Diagonal tabs overlap', 'Herringbone coat loop', 'Lamella catch and shed')),
+    'proto-dragonic-crown-vise': (2.3, 'puff', ('Four scale corners gather', 'Scale corners surround', 'Four corner latch closes', 'Corner tabs fold out')),
+    'proto-dragonic-regal-piledive': (2.4, 'aerial', ('Regal spine compresses', 'Steep visible body dive', 'Stacked scale pillar strike', 'Spine fragments lift home')),
+    'proto-mythic-weft-shuttle': (1.85, 'still', ('Hollow weave gathers', 'Stepped shuttle flight', 'Single weft knot contact', 'Loose threads fall')),
+    'proto-mythic-loosened-legend': (1.9, 'anchored', ('Hem corners gather', 'Open chevrons unthread', 'Unstitched chevrons loop', 'Hem reacts and unravels')),
+    'proto-mythic-foldstep-press': (2.0, 'lunge', ('Fold corners brace', 'Folded body wake', 'Box corner compression', 'Fold wake unfolds home')),
+    'proto-mythic-selvedge-shelter': (2.05, 'anchored', ('Selvedge strips rise', 'Open weave canopy closes', 'Selvedge canopy loop', 'Weave catches and loosens')),
+    'proto-mythic-fable-accordion': (2.4, 'squash', ('Pleat seed gathers', 'Pleat bands surround', 'Accordion seam closes', 'Pleat threads retract')),
+    'proto-mythic-lastfold-descent': (2.5, 'aerial', ('Lastfold canopy gathers', 'Visible folded body descent', 'Single diagonal fold press', 'Lastfold unfurls home')),
 }
 
 # Normalized markers per category: (preparation, release, contact, recovery).
@@ -245,6 +269,8 @@ def spec(record):
 
 def art_source(record, s):
     rows = ROWS[s['category']]
+    # Retain the Grass-era source prompt wording as historical generation provenance.
+    art_element = 'Land' if record['element'] == 'Grass' else record['element']
     primary, dark, light, words = PALETTE[record['element']]
     lines = []
     for i, (track, row) in enumerate(zip(s['tracks'], rows)):
@@ -257,7 +283,7 @@ def art_source(record, s):
     }.get(delivery, '')
     atlas_prompt = (
         f'Use case: stylized-concept. Asset type: production 16-frame VFX animation atlas for a 2D anime-fantasy monster RPG, '
-        f'{s["category"].upper()} {record["element"]} skill {record["name"].upper()}. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. '
+        f'{s["category"].upper()} {art_element} skill {record["name"].upper()}. Square 2048x2048 PNG, REAL TRANSPARENT alpha background. '
         f'EXACTLY 4 columns x 4 rows, 16 centered equal 512px cells, read left to right top to bottom; no grid lines, text, letters, numbers or labels. '
         f'Leave a 15% clear margin inside every cell; NO pixels crossing a cell edge. Original hand-painted crisp game illustration, '
         f'palette: {words}; clean silhouettes and minimal glow. These are effects around the existing monster; never draw a replacement monster, '
@@ -265,9 +291,15 @@ def art_source(record, s):
         delivery_note + ' Same rendering and palette in all frames. Exact transparency outside the effects: no haze, fog, checkerboard or borders.')
     rune_prompt = (
         f'Use case: stylized-concept. Asset type: original circular skill rune icon for a polished anime-fantasy 2D monster RPG, '
-        f'{record["name"].upper()}, a {record["element"]} {s["category"]} skill. Square PNG with genuine transparent alpha outside one round disk, '
+        f'{record["name"].upper()}, a {art_element} {s["category"]} skill. Square PNG with genuine transparent alpha outside one round disk, '
         f'circle diameter about 82% of canvas, narrow ornate aged-gold rim, solid enamel centre in {words}. Centre motif: the skill\'s signature, '
         f'"{s["tracks"][2]}", as one bold readable silhouette at 64px. No creature, face, text, numbers, letters, watermark, square panel or checkerboard.')
+    if s['element'] in ('Land', 'Dragonic', 'Mythic'):
+        detailed_brief = runpy.run_path(os.path.join(REPO, 'tools', 'artwork', 'pipeline_briefs.py'))['brief']
+        atlas_prompt = detailed_brief(s['productionId'], 'atlas', s)
+        rune_prompt = detailed_brief(s['productionId'], 'rune', s)
+        if delivery == 'Area':
+            lines.append('AREA delivery: one closing contact on the opposing active monster only.')
     if s.get('assetReuse'):
         generation = ('Reuse the existing Leaf Dart atlas, imported 16 sprite subassets, rune, small battle artwork and '
                       'serialized material bindings; do not generate or write any new image or sprite assets.')
@@ -329,6 +361,8 @@ def main(argv):
         stale.append(os.path.relpath(path, REPO))
         if '--check' not in argv:
             os.makedirs(os.path.dirname(path), exist_ok=True)
+            if current is not None and '\r\n' in current:
+                text = text.replace('\r\n', '\n').replace('\n', '\r\n')
             with open(path, 'w', encoding='utf-8', newline='') as handle:
                 handle.write(text)
     if '--check' in argv and stale:

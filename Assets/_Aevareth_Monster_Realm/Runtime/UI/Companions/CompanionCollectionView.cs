@@ -334,7 +334,7 @@ namespace Aevareth.UI
                         _session.IsMonsterEquipped(row.Monster.Id, _starterId, _catalog) ? "Equipped" : "Reserve";
                     row.Indicator.color = selected ? Gold : Ivory;
                 }
-                AevarethUiSkin.ApplyCollectionState(row.Button, row.Monster.Element.ToString(), selected,
+                AevarethUiSkin.ApplyCollectionState(row.Button, Elements.AssetKey(row.Monster.Element), selected,
                     false, _session.Progress.GetMonsterHp(row.Monster) <= 0);
             }
         }
@@ -461,6 +461,9 @@ namespace Aevareth.UI
                 case MapElement.Dark: return new Color(.80f, .70f, .94f);
                 case MapElement.Poison: return new Color(.80f, .66f, .91f);
                 case MapElement.Psychic: return new Color(1f, .66f, .85f);
+                case MapElement.Land: return new Color(.76f,.53f,.27f);
+                case MapElement.Dragonic: return new Color(.24f,.67f,.49f);
+                case MapElement.Mythic: return new Color(.92f,.69f,.78f);
                 default: return new Color(0.64f, 0.86f, 0.57f);
             }
         }

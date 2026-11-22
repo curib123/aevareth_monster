@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then save it as a PNG file named atlas-source.png in the current working directory. Do not write code, do not edit other files, do not draw it yourself programmatically.
+
+Image brief. Use case: stylized-concept. Asset type: production 16-frame VFX animation sprite atlas for a 2D anime-fantasy monster RPG, SHIELD Land skill "STRATA LOCK". Square image, REAL TRANSPARENT alpha background. EXACTLY 4 columns x 4 rows of 16 equal square cells, read left to right, top to bottom. No grid lines, borders, text, letters, numbers or labels. Every effect is centred in its own cell with at least 15% fully transparent margin; NO pixel crosses a cell edge. Original hand-painted crisp game illustration with bold dark contours, palette ochre, umber stratified stone and ivory mineral seams; clean readable silhouettes, minimal glow, no blur haze. These are effects only: never draw a monster, creature, character, hand, face, weapon, scenery or ground.
+
+Row 1, frames 1-4 "Lintel layers lift": frame 1 one short ochre bar above an open centre; frame 2 second wider bar rises below it; frame 3 third short bar appears offset right; frame 4 three horizontal lintels lift into a loose stepped awning with fully open lower centre.
+
+Row 2, frames 5-8 "Strata lock closes": frame 5 upper lintel slides LEFT; frame 6 lower lintel slides RIGHT; frame 7 ivory mineral keys touch at their offset ends; frame 8 a compact three-tier stone awning locks above the empty centre, never a disk or wall.
+
+Row 3, frames 9-12 "Three strata lintels loop": frame 9 three ochre lintels with ivory joining seams, large empty region below; frame 10 centre seam brightens slightly; frame 11 brightness eases; frame 12 identical to frame 9, no moving chips or broken edges in loop.
+
+Row 4, frames 13-16 "Strata absorbs and unkeys": frame 13 front lintel dents with one ivory contact chip; frame 14 dent relaxes and chip falls; frame 15 lintels slide apart into three short bars; frame 16 bars dissolve into sparse ochre dust.
+
+Same rendering style, scale and palette in all 16 frames. Exact transparency everywhere outside the painted effects: no background colour, haze, fog, vignette or checkerboard pattern.

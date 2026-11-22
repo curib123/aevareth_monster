@@ -38,7 +38,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(vertices.Count,Is.InRange(1,6000),element.ToString());
                     signatures.Add(string.Join(";",vertices));
                 }
-                Assert.That(signatures.Count,Is.EqualTo(10));
+                Assert.That(signatures.Count,Is.EqualTo(Elements.All.Count));
                 graphic.SetFrame(MapElement.Fire,.1f,true,true);
                 var first=Capture(graphic);
                 graphic.SetFrame(MapElement.Fire,.9f,true,true);
