@@ -190,6 +190,29 @@ sweeps, including 720 new-world camera poses and 24 captured views. Repeating
 generation and explicit authoring preserved all asset bytes. No Android device
 was used.
 
+The twelve additional courses have eight saved floating-platform trails each,
+adding 46 one-way ledges per world. Four ascent, terrace and descent arrangements
+rotate across regions, with broad landings and open ground beneath. Each region's
+existing platform artwork keeps its proportions, and its measured painted tread
+is aligned with its collider. The added ledges use the existing jump controls;
+their first and last landings are low enough to enter from either direction.
+Passages, checkpoints, the original low steps and the ground are preserved.
+
+`Tools/Aevareth/Platformer/Author Additional World Floating Platforms`
+(`PlatformerWorldSceneAuthoring.AuthorAdditionalFloatingPlatforms`) adds these
+trails to the twelve saved course prefabs in a closed, clean batch Editor with
+`AEVARETH_TEST_SESSION`. Existing trail groups are preserved on rerun; their
+positions, widths, artwork and one-way collision settings remain Inspector-owned.
+`AdditionalFloatingPlatformTests` checks saved bindings, painted treads and
+passage clearance. `AdditionalFloatingPlatformRuntimeTests` uses the saved player
+motor and isolated native Physics2D simulation to jump every landing in both
+directions, return safely to ground and walk under each trail.
+The 2026-11-23 checks passed 37 EditMode cases and the native PlayMode physics
+sweep: 1,104 successful landing checks across 552 new platforms, plus 96 ground
+approaches and 36 camera captures. Repeat authoring preserved every asset byte.
+These are closed-batch native simulation and camera results; Android touch input
+and physical-device performance were not tested.
+
 Each successor has six regional identities: keeper, primary trainer, scholar,
 witness, sentinel and secondary trainer. Each has a distinct chibi course sprite
 and matching detailed dialogue portrait. Map speakers, world-story activities
