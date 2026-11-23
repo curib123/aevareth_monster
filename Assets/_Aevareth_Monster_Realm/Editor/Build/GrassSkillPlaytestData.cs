@@ -51,7 +51,7 @@ namespace Aevareth.Editor
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                 .OrderBy(map => map.Id).ToArray();
-            if (maps.Length != 10) throw new InvalidOperationException("Expected the ten canonical worlds.");
+            if (maps.Length != PlatformerCourseAudit.WorldIds.Length) throw new InvalidOperationException("Expected every registered Atlas world.");
             var data = new DeviceProgress
             {
                 currentNodes = maps.Select(map => new Position { mapId = map.Id, nodeId = map.Nodes[0].Id }).ToArray(),

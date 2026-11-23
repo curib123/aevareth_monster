@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Neonvault Sanctum
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: clearpane-terraces
   RequiredWorldNodeId: 
   Element: 18
   Accent: {r: 0.78, g: 0.3, b: 1, a: 1}

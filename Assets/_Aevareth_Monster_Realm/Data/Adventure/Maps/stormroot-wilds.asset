@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Stormroot Wilds
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: cedarheart-grove
   RequiredWorldNodeId: 
   Element: 17
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
@@ -71,7 +71,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Emberfrost Rift
+    Title: Cedarheart Grove
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,7 +93,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: emberfrost-rift
+    TargetWorldId: cedarheart-grove
     TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
@@ -151,7 +151,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Prismtide Lagoon
+    Title: Clearpane Terraces
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +173,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: prismtide-lagoon
+    TargetWorldId: clearpane-terraces
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

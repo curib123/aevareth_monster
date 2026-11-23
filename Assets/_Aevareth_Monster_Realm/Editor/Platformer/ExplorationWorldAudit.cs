@@ -202,7 +202,7 @@ namespace Aevareth.Editor
 
             // ---- world transitions ----------------------------------------------------------------------------------------
             int worldIndex = Array.IndexOf(PlatformerCourseAudit.WorldIds, worldId);
-            string expectedRequired = worldIndex > 0 && worldIndex < 10 ? PlatformerCourseAudit.WorldIds[worldIndex - 1] : string.Empty;
+            string expectedRequired = worldIndex > 0 ? PlatformerCourseAudit.WorldIds[worldIndex - 1] : string.Empty; // one story order (AtlasStorySequenceAuthoring)
             if ((map.RequiredWorldId ?? string.Empty) != expectedRequired)
                 Add("transition", "the world requires '" + map.RequiredWorldId + "' but the unlock order says '" + expectedRequired + "'");
             bool leadsOn = false;

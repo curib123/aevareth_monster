@@ -2303,7 +2303,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Concord Homecoming
+    Title: Terra Crown Badlands
     Position: {x: 0.6318147, y: 0.8545343}
     FieldPosition: {x: 0.6318147, y: 0.8545343}
     Trigger: 6

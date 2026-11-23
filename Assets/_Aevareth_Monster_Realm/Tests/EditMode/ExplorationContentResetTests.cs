@@ -23,13 +23,14 @@ namespace Aevareth.Tests.EditMode
             .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(Data + "Maps/" + id + ".asset")).ToArray();
 
         [Test]
-        public void EveryWorldIsOpenAndNoLocationHoldsAnEventLockOrObjective()
+        public void WorldsOpenInStoryOrderAndNoLocationHoldsAnEventLockOrObjective()
         {
             var world = new WorldSession { ExplorationContent = false };
             foreach (var map in Maps())
             {
                 Assert.That(map, Is.Not.Null);
-                Assert.That(world.IsWorldUnlocked(map), Is.True, map.Id);
+                // A new journey opens the first chapter; each later one opens once its predecessor is reached.
+                Assert.That(world.IsWorldUnlocked(map), Is.EqualTo(string.IsNullOrEmpty(map.RequiredWorldId)), map.Id);
                 foreach (var node in map.Nodes)
                 {
                     string key = map.Id + "/" + node.Id;

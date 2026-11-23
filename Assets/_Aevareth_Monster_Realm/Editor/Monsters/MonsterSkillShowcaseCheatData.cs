@@ -96,9 +96,9 @@ namespace Aevareth.Editor
                 { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                 .OrderBy(map => map.Id, StringComparer.Ordinal).ToArray();
-            if (maps.Length != 10 || maps.Any(map => map == null || map.Nodes == null ||
+            if (maps.Length != PlatformerCourseAudit.WorldIds.Length || maps.Any(map => map == null || map.Nodes == null ||
                 !map.Nodes.Any(node => node != null && !string.IsNullOrWhiteSpace(node.Id))) ||
-                maps.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != 10 ||
+                maps.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != PlatformerCourseAudit.WorldIds.Length ||
                 !maps.Any(map => map.Id == "verdant-reach"))
                 throw new InvalidOperationException("The skill test requires all ten canonical world entrances.");
 

@@ -35,9 +35,8 @@ namespace Aevareth.Tests.EditMode
                 var markers = Enumerable.Range(0, nodes.arraySize).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
                 // Later element batches append after these thirteen without moving them.
                 Assert.That(markers.Take(13).Select(node => node.Map.Id), Is.EqualTo(PostgameRules.WorldIds.Concat(NewIds)));
-                Vector2[] original = { new Vector2(560,930), new Vector2(870,380), new Vector2(1740,360), new Vector2(1320,1070),
-                    new Vector2(2240,910), new Vector2(2830,360), new Vector2(1980,1480), new Vector2(2860,1460), new Vector2(3120,970), new Vector2(680,1500) };
-                Assert.That(markers.Take(10).Select(node => node.Position), Is.EqualTo(original));
+                // Every chapter sits on the serpentine story road (AtlasStorySequenceAuthoring).
+                Assert.That(markers.Select(node => node.Position), Is.EqualTo(Enumerable.Range(0, markers.Length).Select(AtlasStorySequenceAuthoring.Position)));
                 var continents = view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
                 Assert.That(continents.Select(item => item.Map.Id), Is.SupersetOf(PostgameRules.WorldIds.Concat(NewIds)));
                 Assert.That(view.Scroll.content.GetComponentsInChildren<MapRouteGraphic>(true).Length, Is.EqualTo(markers.Length - 1));
@@ -87,8 +86,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map, Is.Not.Null, NewIds[i]);
                 Assert.That(map.Element, Is.EqualTo((MapElement)(10 + i)));
                 Assert.That(map.MapArt, Is.Not.Null); Assert.That(map.ExplorationArt, Is.Not.Null); Assert.That(map.BattleArt, Is.Not.Null);
-                Assert.That(map.EncounterPool, Is.Empty); Assert.That(map.RequiredWorldId, Is.Null.Or.Empty);
-                Assert.That(session.IsWorldUnlocked(map), Is.True);
+                Assert.That(map.EncounterPool, Is.Empty);
+                Assert.That(map.RequiredWorldId, Is.EqualTo(i == 0 ? "astral-reverie" : NewIds[i - 1]), "Chapters unlock in story order.");
                 Assert.That(map.Nodes.Select(node => node.Id), Is.EqualTo(new[] { "arrival", "passage-back", "passage-next-landing", "world-passage" }));
                 foreach (var node in map.Nodes)
                 {
@@ -167,7 +166,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void PassagesConnectBothWaysAndTheFinalEasternExitLeadsOnToSteelcrest()
+        public void PassagesConnectBothWaysAndTheFinalEasternExitLeadsOnToTheNextChapter()
         {
             var astral = Map("astral-reverie").Nodes.Single(node => node.Id == "world-passage");
             Assert.That(astral.TargetWorldId, Is.EqualTo(NewIds[0])); Assert.That(astral.TargetNodeId, Is.EqualTo("arrival"));
@@ -177,7 +176,7 @@ namespace Aevareth.Tests.EditMode
                 var back = map.Nodes.Single(node => node.Id == "passage-back");
                 Assert.That(back.TargetWorldId, Is.EqualTo(i == 0 ? "astral-reverie" : NewIds[i - 1]));
                 var next = map.Nodes.Single(node => node.Id == "world-passage");
-                Assert.That(next.TargetWorldId, Is.EqualTo(i == 2 ? "steelcrest-citadel" : NewIds[i + 1]));
+                Assert.That(next.TargetWorldId, Is.EqualTo(i == 2 ? PlatformerWorldSceneAuthoring.NewElementWorlds.Ids[0] : NewIds[i + 1]));
                 foreach (var node in new[] { back, next }) Assert.That(Map(node.TargetWorldId).Nodes.Any(target => target.Id == node.TargetNodeId), Is.True);
             }
         }
