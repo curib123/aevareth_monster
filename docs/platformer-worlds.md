@@ -385,13 +385,15 @@ actual checkpoints across portrait ratios. The camera and distant scenery
 adjustments preserve terrain, interaction triggers, saved checkpoints and the
 platformer motor. The sizing guide records its separate native validation.
 
-## Falling Star story props (2026-11-13)
+## Falling Star story props (2026-11-13, removed)
+
+Removed with the story on 2026-11-23; the exploration reset had already cleared the containers.
 
 Each course now also holds a `Falling Star Story` container beside the existing scenery: a question-mark marker and
 `PlatformerStoryProp`s. Props read saved story steps and show authored stages (art, solid colliders, tints); a blocked path in
 Verdant Reach (dark vines) and Frostveil Expanse (ice wall) is a real collider, taller than the route planner's platform limit. Story
 points no longer move the player: a place that story state keeps closed is inert and silent. See
-[falling-star-story.md](falling-star-story.md).
+[main-story.md](main-story.md).
 
 ## Exploration audit (2026-11-13)
 
@@ -451,7 +453,7 @@ can vent smoke while Emberfall's distant kilns are still dark. The wind organ,
 restored clinic intake and completed Orrery each use their own artwork and
 motion. Optional workers and repaired structures also read the saved local
 job. The regional questions, characters and jobs are listed in the
-[Falling Star chapter guide](falling-star-story.md).
+[Falling Star chapter guide](main-story.md).
 
 The regular adventure playtest uses the separate Android package
 `com.aevareth.monster.adventure.test`. The device guide covers the two-phone

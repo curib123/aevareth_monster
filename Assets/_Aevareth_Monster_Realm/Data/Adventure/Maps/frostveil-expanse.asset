@@ -109,8 +109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 34
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -310,9 +309,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 34
-    AdventureId: frostveil-expanse-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -447,8 +445,7 @@ MonoBehaviour:
     WildPool: []
     Level: 61
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -486,8 +483,7 @@ MonoBehaviour:
     WildPool: []
     Level: 34
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -531,9 +527,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 62
-    AdventureId: frostveil-expanse-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -570,7 +565,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2212,8 +2207,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2708,9 +2702,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2986,9 +2979,8 @@ MonoBehaviour:
       Level: 35
     WildPool: []
     Level: 55
-    AdventureId: frostveil-expanse-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3568,9 +3560,8 @@ MonoBehaviour:
       Level: 36
     WildPool: []
     Level: 56
-    AdventureId: frostveil-expanse-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 1
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3881,7 +3872,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: frostveil-expanse-star-5
+    AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-frostveil-expanse-inquiry-rescue-line
     Strategy: 0
@@ -4468,8 +4459,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-local-supply-sled-offer
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4544,8 +4534,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-inquiry-rescue-line
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-4
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4695,8 +4684,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: frostveil-expanse-local-windbreak-offer
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5682,8 +5670,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 38bfdc818224a2b41a79ade9d0bd60b1, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5720,8 +5707,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5758,8 +5744,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5796,8 +5781,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 319e9476e80cc184e9ff17c3b75ba14d, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5834,8 +5818,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ed7852b868dbb0f4ba2646274e2b331c, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5910,8 +5893,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 22606b3a4a1f87444965fd7ae0b4ced3, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5948,8 +5930,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
     Level: 59
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-frostveil-expanse-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

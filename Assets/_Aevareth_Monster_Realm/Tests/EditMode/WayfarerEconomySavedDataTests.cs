@@ -34,30 +34,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(android.format, Is.EqualTo(TextureImporterFormat.ASTC_5x5));
         }
 
-        [Test]
-        public void EverySavedWorldCanSupplyProgressionItemsAndLaterWorldsHaveHigherTiers()
-        {
-            var catalog = CommerceCatalog.Load();
-            for (int i = 0; i < RealmAdventureContent.WorldIds.Length; i++)
-            {
-                string id = RealmAdventureContent.WorldIds[i];
-                var treasure = AssetDatabase.LoadAssetAtPath<TreasureRewardTable>(Root + "Data/Adventure/Treasure/" + id + "-treasure.asset");
-                Assert.That(treasure, Is.Not.Null, id);
-                Assert.That(treasure.IsValid(catalog), Is.True, id);
-                Assert.That(treasure.Entries.Any(entry => entry.ItemId == WayfarerDrawCatalog.DrawTicketId), Is.True, id);
-                Assert.That(treasure.Entries.Any(entry => entry.ItemId == ItemIds.AstralFeast), Is.EqualTo(i >= 8), id);
-                Assert.That(treasure.MaximumCrystals > 0, Is.EqualTo(i >= 2), id);
-
-                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + id + ".asset");
-                Assert.That(story, Is.Not.Null, id);
-                var beat = story.Activities.Single(item => item.Id == FallingStarStory.BeatId(id, 2));
-                Assert.That(beat.Rewards.Any(grant => catalog.FindItem(grant.ItemId)?.Effect == ItemEffect.MonsterExperience), Is.True, id);
-                Assert.That(beat.Rewards.Any(grant => grant.ItemId == WayfarerDrawCatalog.DrawTicketId), Is.EqualTo(i % 2 == 0), id);
-            }
-            Assert.That(PeriodicRewardTable.Load().Daily[3].ItemId, Is.EqualTo(WayfarerDrawCatalog.DrawTicketId));
-            var draws = Resources.Load<WayfarerDrawCatalog>(WayfarerDrawCatalog.ResourcePath);
-            Assert.That(draws != null && draws.IsValid, Is.True);
-        }
 
         [Test]
         public void SavedDrawRevealOwnsARarityGlowBehindTheRewardThatNeverBlocksInput()

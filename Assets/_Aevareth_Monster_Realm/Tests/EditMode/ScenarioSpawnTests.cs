@@ -322,12 +322,13 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+
         [Test]
         public void ScenarioChronicleShowsOnlyEarnedScenarioPages()
         {
             using (var fixture = new ScenarioFixture())
             {
-                ScenarioEffects.TryApply(fixture.Session.Progress, new[] { AdventureFlags.Done(FallingStarStory.Worlds[0].Beats[0].Id) }, null, null, out _);
+                ScenarioEffects.TryApply(fixture.Session.Progress, new[] { AdventureFlags.Done("verdant-reach-star-1") }, null, null, out _);
                 Assert.That(StoryChronicle.EntriesFor(fixture.Session), Is.Empty, "Old campaign flags cannot populate the new journal.");
                 Assert.That(StoryChronicle.EmptyTextFor(fixture.Session), Does.Not.Contain("Lira"));
                 fixture.SetStatus(fixture.Side.Id, ScenarioQuestStatus.Completed, "done");

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.Core;
@@ -70,25 +70,6 @@ namespace Aevareth.Tests.EditMode
                 .GetValue(_screen.GetComponent<RealmAdventureHost>());
 
         [Test]
-        public void ArrivalAtTheFirstStepUsesTheExistingDialogueAndProgressOwner()
-        {
-            StartAdventure();
-            WithAppRoot(() =>
-            {
-                var first = FallingStarStory.Find("verdant-reach").Beats[0];
-                Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-                Assert.That(_screen.TryEnterPlatformerLocation(first.NodeId), Is.True);
-                Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo(first.NodeId));
-                Assert.That(_session.IsTravelling, Is.False);
-                var activity = OpenActivityView();
-                Assert.That(activity.IsOpen, Is.True);
-                Assert.That(activity.ActivityId, Is.EqualTo(first.Id));
-                Assert.That(_screen.TryEnterPlatformerLocation("arrival"), Is.False, "An open dialogue blocks another encounter.");
-                activity.Close();
-            });
-        }
-
-        [Test]
         public void ABlockedDestinationCannotMoveTheSavedLocationOrOpenAnEncounter()
         {
             var before = _session.GetCurrentNode(_map);
@@ -100,85 +81,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_screen.PendingNode, Is.Null);
         }
 
-        [Test]
-        public void ASecondStepStaysInertUntilTheFirstIsDoneThenOpensItsOwnDialogue()
-        {
-            StartAdventure();
-            WithAppRoot(() =>
-            {
-                var beats = FallingStarStory.Find("verdant-reach").Beats;
-                var catalog = RealmAdventureCatalog.Load();
-                Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-                Assert.That(_screen.TryEnterPlatformerLocation(beats[1].NodeId), Is.False, "A later step is inert, never a wall: nothing opens.");
-                Assert.That(_session.GetCurrentNode(_map).Id, Is.EqualTo("arrival"), "A closed step never moves the player.");
-                Assert.That(_screen.TryEnterPlatformerLocation(beats[0].NodeId), Is.True);
-                var activity = OpenActivityView();
-                Assert.That(activity.IsOpen && activity.ActivityId == beats[0].Id, Is.True);
-                activity.Close();
-                Assert.That(_session.TryResolveAdventureActivity(catalog, beats[0].Id, FallingStarStory.ContinueChoice, "leafkit", Monsters(),
-                    System.Guid.NewGuid().ToString("N")), Is.True, _session.LastError);
-                // The second step is now open: reachable, bound to its own activity and waiting for its dialogue.
-                var second = _map.Nodes.Single(n => n.Id == beats[1].NodeId);
-                Assert.That(_session.CanReachPlatformerLocation(_map, second, out string reason), Is.True, reason);
-                Assert.That(_session.GetAdventureActivity(_map, second)?.Id, Is.EqualTo(beats[1].Id));
-                Assert.That(ExplorationGuidance.HasUnfinishedInteraction(_session, _map, second), Is.True);
-                Assert.That(ExplorationGuidance.Destination(_session, _map)?.Id, Is.EqualTo(beats[1].NodeId), "The arrow now points at the second step.");
-            });
-        }
 
-        [Test]
-        public void TheSevenStepsReachEveryCoursePointInOrderIncludingTheWalkBackLeft()
-        {
-            const string root = "Assets/_Aevareth_Monster_Realm";
-            var catalog = RealmAdventureCatalog.Load();
-            var monsters = Monsters();
-            StartAdventure();
-            Assert.That(_session.VisitNode(_map, "arrival", 0), Is.EqualTo(NodeVisitResult.Empty));
-            var course = AssetDatabase.LoadAssetAtPath<GameObject>(root + "/Prefabs/VerdantCourse.prefab");
-            var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            float previousX = float.NaN;
-            int walkedBackLeft = 0;
-            foreach (var beat in FallingStarStory.Find("verdant-reach").Beats)
-            {
-                var point = points.Single(p => p.Matches(_map.Id, beat.NodeId));
-                float x = point.transform.localPosition.x;
-                if (!float.IsNaN(previousX) && x < previousX) walkedBackLeft++;
-                previousX = x;
-                if (beat.NodeId == "guardian")
-                {
-                    // The quiet shrine just before the Guardian is walked through first, exactly as the arrow leads there.
-                    Assert.That(ExplorationGuidance.Destination(_session, _map)?.Id, Is.EqualTo("shrine"));
-                    Assert.That(_session.TryBeginPlatformerTravel(_map, "shrine"), Is.True, _session.LastError);
-                    Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                    Assert.That(_session.VisitNode(_map, "shrine", 19), Is.EqualTo(NodeVisitResult.Empty));
-                    Assert.That(_session.Progress.HasCompleted(_map.Id, "shrine"), Is.True);
-                }
-                Assert.That(_session.TryBeginPlatformerTravel(_map, beat.NodeId), Is.True, beat.Id + ": " + _session.LastError);
-                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                var node = _map.Nodes.Single(n => n.Id == beat.NodeId);
-                var activity = _session.GetAdventureActivity(_map, node);
-                Assert.That(activity, Is.Not.Null, beat.Id);
-                Assert.That(activity.Id, Is.EqualTo(beat.Id));
-                if (beat.Kind == StoryBeatKind.Battle)
-                {
-                    var visit = _session.VisitNode(_map, beat.NodeId, 19);
-                    Assert.That(visit, Is.EqualTo(NodeVisitResult.Battle), beat.Id);
-                    Assert.That(_session.TryBindEncounterCompanion("leafkit", "leafkit", monsters), Is.True, _session.LastError);
-                    Assert.That(_session.ResolveEncounter(true, false), Is.True, _session.LastError);
-                }
-                else
-                    Assert.That(_session.TryResolveAdventureActivity(catalog, beat.Id, FallingStarStory.ContinueChoice, "leafkit", monsters,
-                        System.Guid.NewGuid().ToString("N")), Is.True, beat.Id + ": " + _session.LastError);
-                Assert.That(_session.IsAdventureComplete(beat.Id), Is.True, beat.Id);
-            }
-            Assert.That(walkedBackLeft, Is.GreaterThanOrEqualTo(1), "The story sends the player back left at least once.");
-            Assert.That(_session.Progress.HasCompleted(_map.Id, "guardian"), Is.True);
-            Assert.That(_session.IsWorldCompleted(_map), Is.True);
-            Assert.That(_session.TryBeginPlatformerTravel(_map, "world-passage"), Is.True, _session.LastError);
-            Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-            Assert.That(_session.VisitNode(_map, "world-passage", 19), Is.EqualTo(NodeVisitResult.Portal));
-            Assert.That(_map.Nodes.Single(n => n.Id == "world-passage").TargetWorldId, Is.EqualTo("tideglass-coast"));
-        }
 
         [Test]
         public void EveryWorldsMainStoryAndRequiredQuestLocationsUseItsOwnRegisteredCourse()
@@ -209,84 +112,7 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCaseSource(nameof(SuccessorIndexes))]
-        public void CompleteCoursesDoNotBypassTheirPredecessorsStoryAndGuardian(int worldIndex)
-        {
-            const string root = "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/";
-            var previous = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + RealmAdventureContent.WorldIds[worldIndex - 1] + ".asset");
-            var next = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + RealmAdventureContent.WorldIds[worldIndex] + ".asset");
-            Assert.That(next.RequiredWorldId, Is.EqualTo(previous.Id));
-            Assert.That(next.RequiredWorldNodeId, Is.EqualTo("guardian"));
-            var catalog = RealmAdventureCatalog.Load();
-            var chapter = catalog.Chapters.Single(candidate => candidate.MapId == previous.Id);
-            var requiredIds = chapter.MainActivityIds.Concat(catalog.Quests.Where(quest => quest.MapId == previous.Id && !quest.Optional)
-                .SelectMany(quest => quest.ActivityIds)).Distinct().ToArray();
-            Assert.That(requiredIds, Is.Not.Empty, previous.Id);
-            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "aevareth-platformer-gate-" + System.Guid.NewGuid().ToString("N") + ".json");
-            void Save(bool guardian, bool story)
-            {
-                var completedActivities = story ? requiredIds : requiredIds.Where(id => id != requiredIds.Last());
-                var flags = new[] { AdventureFlags.Initialized }.Concat(PostgameRules.FinalStoryFlags)
-                    .Concat(completedActivities.Select(AdventureFlags.Done));
-                System.IO.File.WriteAllText(path, "{\"version\":13,\"currentMapId\":\"" + previous.Id + "\",\"completedNodes\":[" +
-                    (guardian ? "\"" + previous.Id + "/guardian\"" : string.Empty) + "],\"storyFlags\":[" +
-                    string.Join(",", flags.Select(flag => "\"" + flag + "\"")) + "]}");
-                _session = new WorldSession(path);
-                typeof(WorldMapScreen).GetField("_session", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_screen, _session);
-            }
-            try
-            {
-                foreach (bool guardian in new[] { false, true })
-                {
-                    Save(guardian, !guardian);
-                    string before = System.IO.File.ReadAllText(path);
-                    Assert.That(_screen.CanEnterPlatformerWorld(next), Is.True, "A complete course is available independently of earned story access.");
-                    Assert.That(_session.IsWorldCompleted(previous), Is.False, previous.Id);
-                    Assert.That(_session.IsWorldUnlocked(next), Is.False, next.Id);
-                    Assert.That(_session.TryBeginPlatformerTravel(next, "arrival"), Is.False, next.Id);
-                    Assert.That(_session.TryEnterWorld(next), Is.False, next.Id);
-                    Assert.That(_session.Progress.CurrentMapId, Is.EqualTo(previous.Id));
-                    Assert.That(_session.Progress.GetCurrentNodeId(next.Id), Is.Empty);
-                    Assert.That(System.IO.File.ReadAllText(path), Is.EqualTo(before), "Blocked course entry must preserve the save.");
-                }
-                Save(true, true);
-                Assert.That(_session.IsWorldCompleted(previous), Is.True, previous.Id);
-                Assert.That(_session.IsWorldUnlocked(next), Is.True, next.Id);
-                Assert.That(_session.TryEnterWorld(next), Is.True, _session.LastError);
-                Assert.That(_session.TryBeginPlatformerTravel(next, "arrival"), Is.True, _session.LastError);
-                Assert.That(_session.ArriveAtNode(), Is.True, _session.LastError);
-                Assert.That(new WorldSession(path).Progress.CurrentMapId, Is.EqualTo(next.Id));
-                Assert.That(new WorldSession(path).Progress.GetCurrentNodeId(next.Id), Is.EqualTo("arrival"));
-            }
-            finally { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
-        }
 
-        [Test]
-        public void LaterMainStoryStopCannotChangeCheckpointBeforeTheEarlierActivity()
-        {
-            const string root = "Assets/_Aevareth_Monster_Realm";
-            var catalog = RealmAdventureCatalog.Load();
-            var chapter = catalog.Chapters.Single(c => c.MapId == "verdant-reach");
-            var later = catalog.FindActivity(chapter.MainActivityIds[1]);
-            var monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { root + "/Data/Adventure/Monsters" })
-                .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
-            var map = ScriptableObject.CreateInstance<MapDefinition>();
-            try
-            {
-                map.Id = chapter.MapId;
-                var arrival = new MapNodeDefinition { Id = "arrival" };
-                var skipped = new MapNodeDefinition { Id = later.NodeId, AdventureId = later.Id };
-                map.Nodes = new[] { arrival, skipped };
-                var session = new WorldSession();
-                Assert.That(session.TryInitializeAdventure(catalog, CommerceCatalog.Load(), "leafkit", monsters), Is.True, session.LastError);
-                session.SelectMap(map);
-                Assert.That(session.CanReachPlatformerLocation(map, skipped, out var reason), Is.False);
-                Assert.That(reason, Does.Contain("first"));
-                Assert.That(session.TryBeginPlatformerTravel(map, skipped.Id), Is.False);
-                Assert.That(session.GetCurrentNode(map), Is.SameAs(arrival));
-            }
-            finally { Object.DestroyImmediate(map); }
-        }
 
         [Test]
         public void PhysicalArrivalDoesNotRequireAnObsoleteMapEdge()

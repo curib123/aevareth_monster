@@ -109,8 +109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 17
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -310,9 +309,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 17
-    AdventureId: zephyr-heights-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -441,8 +439,7 @@ MonoBehaviour:
     WildPool: []
     Level: 41
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -480,8 +477,7 @@ MonoBehaviour:
     WildPool: []
     Level: 17
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -525,9 +521,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 42
-    AdventureId: zephyr-heights-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -564,7 +559,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: zephyr-heights-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2206,8 +2201,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2740,9 +2734,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: zephyr-heights-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2904,9 +2897,8 @@ MonoBehaviour:
       Level: 22
     WildPool: []
     Level: 35
-    AdventureId: zephyr-heights-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3410,9 +3402,8 @@ MonoBehaviour:
       Level: 23
     WildPool: []
     Level: 36
-    AdventureId: zephyr-heights-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3723,9 +3714,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: zephyr-heights-star-5
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-4
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4119,8 +4109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-local-windsock-offer
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4346,8 +4335,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: zephyr-heights-local-garden-span-offer
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5334,8 +5322,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 89df32e39c1e73e48864dc254b675af9, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5372,8 +5359,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5410,8 +5396,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5448,8 +5433,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 540395e5e3669474dac1f680c828ac42, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5486,8 +5470,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e533a28deb6be9b4ca596036bc92ea64, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5562,8 +5545,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a59c7fdae597aa4468c7065689f3cf6b, type: 2}
     Level: 39
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-zephyr-heights-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

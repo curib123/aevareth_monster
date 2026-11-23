@@ -16,17 +16,7 @@ MonoBehaviour:
   _activities: []
   _quests: []
   _challenges: []
-  _worldStories:
-  - {fileID: 11400000, guid: 4a2cd5d4733142e44a4db092341d1e05, type: 2}
-  - {fileID: 11400000, guid: c05ca3451d4e3014b841072875d80024, type: 2}
-  - {fileID: 11400000, guid: 571f4fa5c3a7db04c8b4254fd1f9ca53, type: 2}
-  - {fileID: 11400000, guid: 5247b475bd54b0a4e86ca9f7f75653b3, type: 2}
-  - {fileID: 11400000, guid: 3ceaf4a28d0f8064da56aeff902a988a, type: 2}
-  - {fileID: 11400000, guid: 6ab5e80ca3f586549973b90e6ce34690, type: 2}
-  - {fileID: 11400000, guid: 1baa47d92605aab44aa978f7e1b5ced3, type: 2}
-  - {fileID: 11400000, guid: 49bf6b8b896b8fa4ca03984e8c26f3fb, type: 2}
-  - {fileID: 11400000, guid: 0596b16f95bfb3e4aad0a70ff5f7ee89, type: 2}
-  - {fileID: 11400000, guid: a66b79b72f9695840a8c99f47dd983cb, type: 2}
+  _worldStories: []
   _chapterOrder:
   - verdant-reach
   - tideglass-coast

@@ -39,7 +39,6 @@ namespace Aevareth.Editor
             var commerce = CommerceCatalog.Load();
             if (commerce == null || !commerce.IsValid) throw new InvalidOperationException("The existing shop is unavailable.");
             var worldIds = RealmAdventureContent.WorldIds;
-            var stories = worldIds.Select(id => Require<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + id + ".asset")).ToArray();
             var chests = worldIds.Select(id => Require<TreasureRewardTable>(Root + "Data/Adventure/Treasure/" + id + "-treasure.asset")).ToArray();
             var periodic = Require<PeriodicRewardTable>(Root + "Resources/Aevareth/Adventure/PeriodicRewards.asset");
             var icons = Products.Select(ImportIcon).ToArray();
@@ -64,16 +63,15 @@ namespace Aevareth.Editor
             if (AssetDatabase.LoadAssetAtPath<WayfarerDrawCatalog>(DrawPath) == null)
                 AssetDatabase.CreateAsset(WayfarerDrawCatalog.CreateDefaults(), DrawPath);
 
-            for (int i = 0; i < stories.Length; i++)
+            for (int i = 0; i < chests.Length; i++)
             {
                 AuthorChests(chests[i], i);
-                AuthorStory(stories[i], i);
                 if (!chests[i].IsValid(commerce)) throw new InvalidOperationException("Invalid treasure table " + worldIds[i]);
             }
             AddDailyItem(periodic, 0, ItemIds.GrowthBerry);
             AddDailyItem(periodic, 3, WayfarerDrawCatalog.DrawTicketId);
             AssetDatabase.SaveAssets();
-            Debug.Log("Authored the Wayfarer shop, five draw pools, and reward additions across " + stories.Length + " saved worlds.");
+            Debug.Log("Authored the Wayfarer shop, five draw pools, and reward additions across " + chests.Length + " saved worlds.");
         }
 
         private static T Require<T>(string path) where T : UnityEngine.Object =>
@@ -121,23 +119,6 @@ namespace Aevareth.Editor
             table.Entries = table.Entries.Append(new TreasureRewardEntry { ItemId = id, Weight = weight }).ToArray();
         }
 
-        private static void AuthorStory(RealmWorldStory story, int world)
-        {
-            var chapter = story.Activities.Single(activity => activity.Id == FallingStarStory.BeatId(story.WorldId, 2));
-            AddQuestItem(chapter, world < 3 ? ItemIds.GrowthBerry :
-                world < 6 ? ItemIds.SpiritFruit : world < 9 ? ItemIds.ElderNectar : ItemIds.AstralFeast);
-            if (world % 2 == 0) AddQuestItem(chapter, WayfarerDrawCatalog.DrawTicketId);
-
-            var job = story.Quests.Where(quest => quest != null && quest.IsLocalJob && !quest.Retired && quest.ActivityIds.Length > 0)
-                .OrderBy(quest => quest.Id, StringComparer.Ordinal).FirstOrDefault();
-            if (job != null)
-            {
-                var end = story.Activities.Single(activity => activity.Id == job.ActivityIds[job.ActivityIds.Length - 1]);
-                AddQuestItem(end, WayfarerDrawCatalog.DrawTicketId);
-                AddQuestItem(end, world < 4 ? ItemIds.LearnSkillItem : ItemIds.TrainingResetSeed);
-            }
-            EditorUtility.SetDirty(story);
-        }
 
         private static void AddQuestItem(AdventureActivity activity, string id)
         {

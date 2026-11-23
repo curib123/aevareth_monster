@@ -1,4 +1,6 @@
-> **Superseded for the main story (2026-11-13).** The ten worlds now tell [Aevareth: The Falling Star](falling-star-story.md): seven steps
+> **Retired (2026-11-23).** No main story is authored now; see [main-story.md](main-story.md).
+>
+> **Superseded for the main story (2026-11-13).** The ten worlds now tell [Aevareth: The Falling Star](main-story.md): seven steps
 > each, with every event in the walking course. The 29 to 56 stops described below remain in the catalog as retired, optional content so
 > that every earlier id, flag and saved choice stays valid. The arrow and portrait-framing sections still apply.
 

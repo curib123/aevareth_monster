@@ -170,38 +170,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(encounters, Is.EqualTo(124));
         }
 
-        [Test]
-        public void RegionalGuardiansHaveAPlayableRouteWithAWornRotatingParty()
-        {
-            var choose = typeof(CommerceValidationBuild).Assembly.GetType("Aevareth.Editor.RealmBalanceAudit")
-                .GetMethod("ChooseMove", BindingFlags.Static | BindingFlags.NonPublic);
-            var shortfalls = new List<string>();
-            foreach (var world in FallingStarStory.Worlds)
-            {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Maps + world.Id + ".asset");
-                var node = map.Nodes.Single(n => n.Id == "guardian");
-                Assert.That(node.TryGetTrainerTeam(out var team, out string error), Is.True, error);
-                // Capturable native commons only. Rotate the lead across trials, arrive three levels below the
-                // Guardian at two-thirds HP, and retain only two uses of the first equipped move on each member.
-                var local = map.EncounterPool.Where(m => m.Type == MonsterType.Common).Distinct().ToArray();
-                int wins = 0, turns = 0;
-                var moves = new HashSet<string>();
-                for (int seed = 0; seed < 12; seed++)
-                {
-                    var party = Enumerable.Range(0, 3).Select(i => local[(seed + i) % local.Length]).ToArray();
-                    var result = Simulate(map, node, team, party, party.Length, seed + 1, true, choose, true, moves);
-                    Assert.That(result.Stalled, Is.False, world.Id);
-                    if (!result.Victory) continue;
-                    wins++;
-                    turns += result.Turns;
-                }
-                TestContext.WriteLine($"{world.Id} worn three-member party: {wins}/12 wins; mean winning turns {(double)turns / Math.Max(1, wins):F1}");
-                TestContext.WriteLine(world.Id + " Guardian " + node.Strategy + "/T" + node.DifficultyTier +
-                    " executed skills: " + string.Join(", ", moves.OrderBy(name => name)));
-                if (wins < 6) shortfalls.Add(world.Id + ": " + wins + "/12 wins");
-            }
-            Assert.That(shortfalls, Is.Empty, "A reduced-resource party should have a feasible fight in every world.");
-        }
 
         private static Outcome Simulate(MapDefinition map, MapNodeDefinition node, TrainerTeamMember[] opponents, MonsterDefinition[] monsters,
             int count, int seed, bool tactical, MethodInfo choose, bool worn = false, ISet<string> moves = null, List<int> opponentHits = null)

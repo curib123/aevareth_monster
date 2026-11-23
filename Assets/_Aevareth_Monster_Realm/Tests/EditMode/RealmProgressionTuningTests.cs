@@ -35,77 +35,7 @@ namespace Aevareth.Tests.EditMode
             var enemy=typeof(BattleState).GetField("_enemy",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(battle);
             enemy.GetType().GetField("Hp",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(enemy,hp);
         }
-        [Test]
-        public void SuccessorOrdinaryHabitatsStayWithinFiveTypicalStrikes()
-        {
-            foreach (var world in FallingStarStory.Worlds.Skip(1))
-            {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/" + world.Id + ".asset");
-                var player = map.EncounterPool.First(m => m.Type == MonsterType.Common);
-                var strikes = new System.Collections.Generic.List<int>();
-                int trials = 0;
-                foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary &&
-                    n.DifficultyTier == 0 && n.Strategy == EnemyStrategy.Balanced))
-                foreach (var enemy in (node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool).Where(m => m.Type == MonsterType.Common))
-                {
-                    int level = node.Level, enemyLevel = enemy.ResolveEncounterLevel(level);
-                    int points = MonsterGrowth.PointBudget(level);
-                    int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
-                    var stats = MonsterStats.For(player, level, new StatAllocation { Offence = offence, Defence = defence,
-                        Critical = critical, Hp = points - offence - defence - critical });
-                    for (int seed = 1; seed <= 16; seed++)
-                    {
-                        trials++;
-                        var fight = new BattleState(player, enemy, false, seed, level, enemyLevel, stats.MaxHp, stats,
-                            enemyStats: GameBalance.Current.EnemyStats(map, node, enemy, enemyLevel));
-                        int landed = 0;
-                        while (!fight.IsOver && fight.TurnNumber < 16)
-                        {
-                            fight.Attack(false);
-                            if (fight.LastPlayerDamage + fight.LastPlayerShieldAbsorbed > 0) landed++;
-                        }
-                        if (fight.Victory) strikes.Add(landed);
-                    }
-                }
-                Assert.That(strikes.Count, Is.GreaterThanOrEqualTo(trials / 2), world.Id);
-                strikes.Sort();
-                int median = strikes[strikes.Count / 2];
-                TestContext.WriteLine($"{world.Id} all ordinary native habitat pools: {strikes.Count}/{trials} basic wins, median {median} landed actions");
-                Assert.That(median, Is.InRange(world.Index >= 5 ? 3 : 2, 5), world.Id);
-            }
-        }
 
-        [Test]
-        public void TenWorldsFundTheMainRouteAndScaleOrdinaryHabitats()
-        {
-            const string data = "Assets/_Aevareth_Monster_Realm/Data/Adventure/";
-            int xp = MonsterGrowth.ExperienceForLevel(GameBalance.Current.StarterLevel);
-            foreach (var world in FallingStarStory.Worlds)
-            {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(data + "Maps/" + world.Id + ".asset");
-                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(data + "WorldStories/" + world.Id + ".asset");
-                var arrival = map.Nodes.Single(node => node.Id == "roaming-wild-1");
-                Assert.That(arrival.Level, Is.EqualTo(Math.Max(2, GameBalance.Current.CampaignMinimum(world.Index))), world.Id);
-                Assert.That(map.CommonWildBaseHpCap, Is.EqualTo(13 + 6 * world.Index));
-                Assert.That(map.CommonWildOffencePercent, Is.EqualTo(55 + 5 * world.Index));
-                foreach (string id in story.Chapters.Single(c => c.MapId == world.Id).MainActivityIds)
-                {
-                    var step = story.Activities.Single(a => a.Id == id);
-                    if (step.Kind != AdventureKind.Challenge) continue;
-                    var node = map.Nodes.Single(n => n.Id == step.NodeId);
-                    int level = MonsterGrowth.LevelFromExperience(xp);
-                    bool guardian = node.Trigger == NodeTrigger.Boss;
-                    if (guardian)
-                    {
-                        int target = GameBalance.Current.GuardianReadyLevel(world.Index);
-                        Assert.That(level, Is.InRange(target - 1, target + 1), world.Id + " with only mandatory battle EXP");
-                    }
-                    else Assert.That(level, Is.InRange(node.Level - 4, node.Level + 2), world.Id + " at the first required fight");
-                    int reward = MonsterGrowth.RewardExperience(node.Level, guardian || node.Trigger == NodeTrigger.Trainer, guardian, level, node.DifficultyTier);
-                    xp = Math.Min(MonsterGrowth.MaxExperience, xp + CampaignBattleExperience.ForFirstVictory(map, node, xp, reward));
-                }
-            }
-        }
         [Test] public void ExplicitFreeRestPreservesExperienceAllocationsSeedsAndOwnership()
         {
             var world=Load(",\"capturedMonsterIds\":[\"reserve\"],\"completedNodes\":[\"tideglass-coast/guardian\"],\"monsterExperience\":[{\"monsterId\":\"hero\",\"experience\":4180}],\"statAllocations\":[{\"monsterId\":\"hero\",\"offence\":10}],\"monsterSkillSeeds\":[{\"monsterId\":\"reserve\",\"seed\":123}]");

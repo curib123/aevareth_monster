@@ -152,7 +152,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 5
-    AdventureId: verdant-reach-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -194,9 +194,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     Level: 5
-    AdventureId: verdant-reach-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -363,8 +362,7 @@ MonoBehaviour:
     WildPool: []
     Level: 10
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -403,8 +401,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -448,9 +445,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 12
-    AdventureId: verdant-reach-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
@@ -606,9 +602,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 5
-    AdventureId: verdant-reach-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -891,8 +886,7 @@ MonoBehaviour:
     WildPool: []
     Level: 18
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 1
     CaptureResistance: 1
@@ -930,8 +924,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -967,8 +960,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -1046,9 +1038,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: verdant-reach-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2362,9 +2353,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 4
-    AdventureId: verdant-reach-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3057,9 +3047,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: verdant-reach-star-5
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-4
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3335,8 +3324,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: verdant-reach-local-boardwalk-offer
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4098,9 +4086,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: concord-epilogue
-    AdventureRequiredFlags:
-    - falling-star-restored
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4323,8 +4310,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 732c083347ce3c1458d4424f6cddbdd0, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4362,8 +4348,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6832b674e7c3c1a4d975909b90e7a765, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4400,8 +4385,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4438,8 +4422,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5ad78c7b9a5cd8b4ca8cff0f8e1c2f20, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4477,8 +4460,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 970aa0c23cdd7b74a8007e7363b15fc2, type: 2}
     Level: 9
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-verdant-reach-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

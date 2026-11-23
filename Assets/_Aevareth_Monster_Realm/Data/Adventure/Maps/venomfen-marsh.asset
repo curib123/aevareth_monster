@@ -109,8 +109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 70
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -312,9 +311,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 70
-    AdventureId: venomfen-marsh-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -450,8 +448,7 @@ MonoBehaviour:
     WildPool: []
     Level: 91
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-3
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -489,8 +486,7 @@ MonoBehaviour:
     WildPool: []
     Level: 70
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -534,9 +530,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 92
-    AdventureId: venomfen-marsh-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1
@@ -573,7 +568,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2217,8 +2212,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2827,9 +2821,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3026,8 +3019,7 @@ MonoBehaviour:
     WildPool: []
     Level: 84
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3110,9 +3102,8 @@ MonoBehaviour:
       Level: 51
     WildPool: []
     Level: 85
-    AdventureId: venomfen-marsh-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3808,9 +3799,8 @@ MonoBehaviour:
       Level: 51
     WildPool: []
     Level: 86
-    AdventureId: venomfen-marsh-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 3
     CaptureResistance: 1
@@ -4122,7 +4112,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: venomfen-marsh-star-5
+    AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-venomfen-marsh-inquiry-two-outflows
     Strategy: 0
@@ -4711,8 +4701,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-local-clinic-tap-offer
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4787,8 +4776,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-inquiry-water-trail
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-4
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4827,8 +4815,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-local-medicine-landing-offer
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4943,8 +4930,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: venomfen-marsh-local-nesting-mat-offer
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6159,8 +6145,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: fa942415182ea074eb42af50155951f7, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6197,8 +6182,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6235,8 +6219,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6273,8 +6256,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6311,8 +6293,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6387,8 +6368,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c24c87d84a05a4f4297938241b80cc5b, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6425,8 +6405,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6463,8 +6442,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 27683497dcb2e04488ae5311f4764d41, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6501,8 +6479,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2a0e0542014ccdb45aff3c6f66a827e4, type: 2}
     Level: 89
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-venomfen-marsh-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

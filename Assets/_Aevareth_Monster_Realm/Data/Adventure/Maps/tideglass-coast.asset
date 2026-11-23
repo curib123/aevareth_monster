@@ -108,8 +108,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -322,8 +321,7 @@ MonoBehaviour:
     WildPool: []
     Level: 21
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -362,8 +360,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -407,9 +404,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 22
-    AdventureId: tideglass-coast-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -565,9 +561,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 5
-    AdventureId: tideglass-coast-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -800,8 +795,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -840,8 +834,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -879,8 +872,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -916,8 +908,7 @@ MonoBehaviour:
     WildPool: []
     Level: 5
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -954,7 +945,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: tideglass-coast-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -1703,8 +1694,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2042,9 +2032,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: tideglass-coast-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2357,9 +2346,8 @@ MonoBehaviour:
       Level: 11
     WildPool: []
     Level: 15
-    AdventureId: tideglass-coast-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -2786,9 +2774,8 @@ MonoBehaviour:
       Level: 12
     WildPool: []
     Level: 16
-    AdventureId: tideglass-coast-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3136,9 +3123,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: tideglass-coast-star-5
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-4
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3413,8 +3399,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: tideglass-coast-local-dive-bell-offer
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3602,8 +3587,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: tideglass-coast-rowan-at-the-pier
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4441,8 +4425,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4479,8 +4462,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4517,8 +4499,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4555,8 +4536,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4594,8 +4574,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     Level: 19
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-tideglass-coast-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

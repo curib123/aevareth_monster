@@ -109,8 +109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 10
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -308,9 +307,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 10
-    AdventureId: emberfall-peaks-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -440,8 +438,7 @@ MonoBehaviour:
     WildPool: []
     Level: 31
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -479,8 +476,7 @@ MonoBehaviour:
     WildPool: []
     Level: 10
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -524,9 +520,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 32
-    AdventureId: emberfall-peaks-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 1
     CaptureResistance: 1
@@ -563,7 +558,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2205,8 +2200,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2701,9 +2695,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2863,9 +2856,8 @@ MonoBehaviour:
       Level: 16
     WildPool: []
     Level: 25
-    AdventureId: emberfall-peaks-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3331,9 +3323,8 @@ MonoBehaviour:
       Level: 16
     WildPool: []
     Level: 26
-    AdventureId: emberfall-peaks-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 1
     CaptureResistance: 1
@@ -3722,9 +3713,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: emberfall-peaks-star-5
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-4
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4114,8 +4104,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: emberfall-peaks-local-shelter-flue-offer
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5103,8 +5092,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5141,8 +5129,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5179,8 +5166,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5217,8 +5203,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5256,8 +5241,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5332,8 +5316,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     Level: 29
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-emberfall-peaks-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

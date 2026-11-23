@@ -149,8 +149,8 @@ namespace Aevareth.Editor
             if (boss.Trigger != NodeTrigger.Boss || !boss.IsStory || boss.Level <= 1 || boss.Level > MonsterGrowth.MaxLevel || boss.Legendary ||
                 boss.TrainerMonster == null || (boss.TrainerMonster != guardian && (boss.TrainerMonster.Id != OriginalGuardians[index] ||
                     boss.TrainerMonster.Type != MonsterType.Common)) || (boss.TrainerTeam != null && boss.TrainerTeam.Length != 0) ||
-                string.IsNullOrWhiteSpace(boss.RequiredStoryFlag) || boss.PrerequisiteNodeIds == null || boss.PrerequisiteNodeIds.Length == 0 ||
-                boss.AdventureRequiredFlags == null || boss.AdventureRequiredFlags.Length == 0)
+                string.IsNullOrWhiteSpace(boss.RequiredStoryFlag) || boss.PrerequisiteNodeIds == null || boss.PrerequisiteNodeIds.Length == 0)
+                // Its main-story gates were cleared with the deleted story.
                 throw new InvalidOperationException("Preserve the final Guardian's authored level, story gates, rewards and single-monster encounter.");
             var guardianDefinition = guardian;
             if ((map.EncounterPool ?? Array.Empty<MonsterDefinition>()).Contains(guardianDefinition) || map.Nodes.Any(node =>

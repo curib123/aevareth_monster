@@ -109,8 +109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 45
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -310,9 +309,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 45
-    AdventureId: dawnspire-sanctuary-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -447,8 +445,7 @@ MonoBehaviour:
     WildPool: []
     Level: 71
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-3
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -486,8 +483,7 @@ MonoBehaviour:
     WildPool: []
     Level: 45
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -531,9 +527,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 72
-    AdventureId: dawnspire-sanctuary-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -570,7 +565,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2214,8 +2209,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2633,9 +2627,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3028,9 +3021,8 @@ MonoBehaviour:
       Level: 39
     WildPool: []
     Level: 65
-    AdventureId: dawnspire-sanctuary-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3650,9 +3642,8 @@ MonoBehaviour:
       Level: 39
     WildPool: []
     Level: 66
-    AdventureId: dawnspire-sanctuary-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -4004,7 +3995,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: dawnspire-sanctuary-star-5
+    AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-dawnspire-sanctuary-inquiry-reflector
     Strategy: 0
@@ -4479,8 +4470,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: dawnspire-sanctuary-local-gate-latch-offer
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4706,8 +4696,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: dawnspire-sanctuary-local-garden-rill-offer
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4782,8 +4771,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: dawnspire-sanctuary-inquiry-reflector
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-4
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4820,8 +4808,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: dawnspire-sanctuary-local-sundial-offer
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5807,8 +5794,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 399be22478beeb84c86a123e01d781b6, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5845,8 +5831,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5883,8 +5868,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5921,8 +5905,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5959,8 +5942,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d5ad1815e3098364f84c1f2453de3ed9, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6035,8 +6017,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e640dcb019363c147af1b64a22600091, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6073,8 +6054,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6111,8 +6091,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 20d53ec621719a54bbb97b99687b3f4e, type: 2}
     Level: 69
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-dawnspire-sanctuary-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

@@ -1,6 +1,0 @@
-﻿Use your built-in image generation tool to create ONE raster image asset for a 2D anime-fantasy monster-collection mobile game, then save it as a PNG.
-Style: painterly anime-fantasy game prop in the same family as reference image 1 (rich saturated colors, crisp clean silhouette, soft rim light, fine hand-painted detail). It will sit on a side-scrolling game road, in front of a painted background, so it must read clearly on any background.
-Output rules: genuinely transparent background (real alpha channel); no ground plane, no cast shadow, no glow halo outside the object, no backdrop, no checkerboard, no text or letters; keep a small empty margin (at least 4 percent) around the object so nothing is clipped. Do not create any other files.
-Asset: a low creeping patch of dark star blight on the ground.
-Subject: a flat, wide patch hugging the ground: dark violet-black mist, small crystal splinters and thin thorny sprouts with glowing magenta veins, soft irregular feathered edges that fade to nothing. Very wide and low, canvas 1536x512, patch spans about 92 percent of the width and sits on the bottom third.
-Save the final image as C:\aev-art-work\out\star-blight-patch.png (copy it from wherever the image tool saved it). Reply with only the final path and size.

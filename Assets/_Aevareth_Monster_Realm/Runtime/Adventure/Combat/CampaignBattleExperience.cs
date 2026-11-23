@@ -22,25 +22,8 @@ namespace Aevareth.Adventure
             foreach(var milestone in rules.FirstClearExperienceMilestones)
                 if(milestone.MapId==map.Id&&milestone.NodeId==node.Id)
                     return ForMilestone(milestone.StartLevel,milestone.TargetLevel,leadExperience,ordinaryReward);
-            if(!includeLegacy || !rules.UseLegacyCampaignExperience)return ordinaryReward;
-            var world = FallingStarStory.Find(map.Id);
-            if (world == null) return ordinaryReward;
-
-            int startLevel, targetLevel;
-            if (node.Trigger == NodeTrigger.Boss && node.Id == world.Beats[5].NodeId)
-            {
-                startLevel = rules.GuardianReadyLevel(world.Index);
-                targetLevel = rules.CampaignArrivalLevel(world.Index);
-            }
-            else if ((node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Wild) &&
-                node.Id == world.Beats[2].NodeId)
-            {
-                startLevel = world.Index == 0 ? rules.StarterLevel : rules.CampaignArrivalLevel(world.Index - 1);
-                targetLevel = rules.GuardianReadyLevel(world.Index);
-            }
-            else return ordinaryReward;
-
-            return ForMilestone(startLevel,targetLevel,leadExperience,ordinaryReward);
+            // The story-beat experience curve left with the Falling Star story; only configured milestones apply now.
+            return ordinaryReward;
         }
 
         public static int ForMilestone(int startLevel,int targetLevel,int leadExperience,int ordinaryReward)

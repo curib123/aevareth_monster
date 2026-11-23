@@ -43,46 +43,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.GetQuestObjective(), Is.Empty);
         }
 
-        [Test]
-        public void DisablingExplorationContentPreservesSavedStoryAndCheckpoints()
-        {
-            var starter = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Data + "Monsters/leafkit.asset");
-            var directory = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "aevareth-reset-" + Guid.NewGuid().ToString("N")));
-            try
-            {
-                string path = Path.Combine(directory.FullName, "world.json");
-                string[] kept = { "adventure-system-initialized", AdventureFlags.Initialized, FallingStarStory.MigratedFlag,
-                    "local-investigations-introduced", "sanctuary-first-rest" };
-                string[] story = { AdventureFlags.Done("verdant-reach-star-1"), "wild-captured/verdant-reach/wild-meadow",
-                    "atlas-unlock-seen-tideglass-coast", FallingStarStory.RestoredFlag };
-                File.WriteAllText(path, "{\"version\":16,\"coins\":321,\"crystals\":7," +
-                    "\"currentMapId\":\"emberfall-peaks\",\"currentNodes\":[{\"mapId\":\"emberfall-peaks\",\"nodeId\":\"shrine\"}]," +
-                    "\"capturedMonsterIds\":[\"leafkit\"],\"completedNodes\":[\"verdant-reach/guardian\",\"emberfall-peaks/keeper\"]," +
-                    "\"depletedWildNodes\":[\"emberfall-peaks/roaming-wild-1\"]," +
-                    "\"storyFlags\":[\"" + string.Join("\",\"", kept.Concat(story)) + "\"]}");
-                string original = File.ReadAllText(path);
-                WorldProgress Load()
-                {
-                    var loaded = new WorldSession(path) { ExplorationContent = false };
-                    Assert.That(loaded.TryInitializeAdventure(RealmAdventureCatalog.Load(), CommerceCatalog.Load(), starter.Id,
-                        new[] { starter }), Is.True, loaded.LastError);
-                    return loaded.Progress;
-                }
-                var progress = Load();
-                Assert.That(progress.CompletedNodes, Is.EquivalentTo(new[] { "verdant-reach/guardian", "emberfall-peaks/keeper" }));
-                Assert.That(progress.DepletedWildNodes, Is.EquivalentTo(new[] { "emberfall-peaks/roaming-wild-1" }));
-                Assert.That(progress.StoryFlags, Is.EquivalentTo(kept.Concat(story)));
-                Assert.That(progress.HasStoryFlag(WorldSession.ExplorationResetFlag), Is.False);
-                Assert.That(progress.Coins, Is.EqualTo(321));
-                Assert.That(progress.Crystals, Is.EqualTo(7));
-                Assert.That(progress.CapturedMonsterIds, Does.Contain("leafkit"));
-                Assert.That(progress.CurrentMapId, Is.EqualTo("emberfall-peaks"));
-                Assert.That(progress.GetCurrentNodeId("emberfall-peaks"), Is.EqualTo("shrine"));
-                Assert.That(Load().StoryFlags, Is.EquivalentTo(progress.StoryFlags), "Reloading empty exploration preserves the same story state.");
-                Assert.That(File.ReadAllText(path), Is.EqualTo(original), "Disabling content must not rewrite a legacy save.");
-            }
-            finally { directory.Delete(true); }
-        }
 
         [Test]
         public void ANewJourneyGoesStraightIntoTheFirstWorld()

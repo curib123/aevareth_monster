@@ -76606,7 +76606,7 @@ MonoBehaviour:
     Seconds: 5.96
     Interval: 3.5
     WingBeat: 10
-    BeginsAfterStep: venomfen-marsh-star-6
+    BeginsAfterStep: 
     Motion: 2
     Anchor: {fileID: 0}
     Radius: {x: 2.1, y: 0.95}

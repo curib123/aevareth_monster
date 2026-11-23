@@ -26588,7 +26588,7 @@ MonoBehaviour:
     Seconds: 5.48
     Interval: 3.5
     WingBeat: 10
-    BeginsAfterStep: stormforge-reach-star-6
+    BeginsAfterStep: 
     Motion: 0
     Anchor: {fileID: 0}
     Radius: {x: 1.1, y: 0.45}

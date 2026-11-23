@@ -91,8 +91,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(node.RewardCoins, Is.Zero, "Walking must not create a coin farm.");
                 Assert.That(node.NeighborNodeIds.Count(neighbor=>!neighbor.StartsWith("adv-",StringComparison.Ordinal)), Is.EqualTo(2),
                     "Both original road edges must survive; new authored districts may add reciprocal junctions.");
-                if(node.NeighborNodeIds.Any(neighbor=>neighbor.StartsWith("adv-",StringComparison.Ordinal)))
-                    Assert.That(node.AdventureId, Is.Not.Empty, "A new branch on an original trail landing must belong to its authored interaction.");
+                // Trail landings no longer carry main-story interactions: the story they belonged to was deleted.
                 foreach (string neighbor in node.NeighborNodeIds)
                     Assert.That(map.Nodes.Single(other => other.Id == neighbor).NeighborNodeIds, Does.Contain(node.Id));
             }

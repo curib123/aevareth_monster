@@ -175864,7 +175864,7 @@ MonoBehaviour:
     Seconds: 6.08
     Interval: 3.5
     WingBeat: 10
-    BeginsAfterStep: astral-reverie-star-6
+    BeginsAfterStep: 
     Motion: 1
     Anchor: {fileID: 0}
     Radius: {x: 1.35, y: 0.7}

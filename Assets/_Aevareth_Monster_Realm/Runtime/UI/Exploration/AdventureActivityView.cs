@@ -32,7 +32,7 @@ namespace Aevareth.UI
             _changed = changed; _closed = closed; _transaction = Guid.NewGuid().ToString("N"); _lastActionFrame = -1; _open = true;
             _scenarioActivity = activity.Id != null && activity.Id.StartsWith("scenario:", StringComparison.Ordinal);
             _choosingScenario = false; _scenarioChoices.Clear(); _scenarioChoicePage = 0;
-            string greeting = _scenarioActivity ? null : LocalAdventure.ReturningGreeting(activity, session.Progress);
+            string greeting = null; // returning greetings belonged to the removed local investigations story
             string dialogueKey = _scenarioActivity ? session.GetActiveScenarioNode(activity.QuestId)?.DialogueKey :
                 greeting == null ? "activity/" + activity.Id + "/prompt" : null;
             Present(dialogueKey,

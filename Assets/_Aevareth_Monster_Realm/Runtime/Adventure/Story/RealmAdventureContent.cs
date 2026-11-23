@@ -268,10 +268,6 @@ namespace Aevareth.Adventure
                 foreach(Branch branch in Branches.Where(item=>item.World==world)) AddBranch(branch,activities,quests);
                 AddPostgame(world,activities,quests,challenges);
             }
-            activities.Add(Activity("concord-epilogue",WorldIds[0],"adv-concord-epilogue",FallingStarStory.EpilogueTitle,"Lira and the Ten Keepers",
-                FallingStarStory.EpiloguePrompt.Replace("\n"," "),
-                "concord-homecoming",AdventureKind.Epilogue,FallingStarStory.EpilogueChoices.Select(c=>Answer(c.id,c.caption,c.response)).ToArray(),
-                new[]{FallingStarStory.RestoredFlag}));
             for(int floor=1;floor<=20;floor++)
             {
                 int world=(floor-1)%10;string id="concord-tower-"+floor.ToString("00");
@@ -294,13 +290,14 @@ namespace Aevareth.Adventure
                     activity.Rewards=new[]{new ItemGrant{ItemId=ItemIds.VitalDraught,Count=1}};
             }
             AddMainActs(activities,quests,chapters);
-            // The Falling Star is each world's only main story; the earlier main quests stay in the catalog, retired and optional.
-            FallingStarStory.Apply(activities,quests,chapters);
             foreach(string map in WorldIds)
             {
                 var finale=activities.First(activity=>activity.Id==map+"-main-5");
                 finale.Rewards=finale.Rewards.Concat(new[]{new ItemGrant{ItemId=ItemIds.EmpowerElixir,Count=1},new ItemGrant{ItemId=ItemIds.WeakeningFlask,Count=1}}).ToArray();
             }
+            // No main story is authored yet: the earlier Concord road stays retired (its ids and saved flags remain valid).
+            foreach(var quest in quests.Where(q=>!q.Optional)){quest.Retired=true;quest.Optional=true;}
+            foreach(var chapter in chapters)chapter.MainActivityIds=Array.Empty<string>();
             catalog.Chapters=chapters.ToArray();catalog.Activities=activities.ToArray();catalog.Quests=quests.ToArray();catalog.Challenges=challenges.ToArray();
             return catalog;
         }
