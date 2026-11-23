@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "collection": "Expanded-world monster concept sheets",
+  "repository": "curib123/aevareth_monster",
+  "reference_repository_commit": "b3329d79778aabfbae0bd2608c72e69815fd1f3e",
+  "status": "source-concepts",
+  "generator": "OpenAI image_gen",
+  "provenance_note": "Latest selected full-bodied monster sheets generated in the user's ChatGPT design session. Names identify concept rows only and do not replace runtime monster identifiers.",
+  "counts": {
+    "worlds": 12,
+    "families": 60,
+    "evolution_designs": 300,
+    "png_files": 12
+  },
+  "layout": {
+    "family_rows": 5,
+    "stage_columns": 5,
+    "row_order": "top-to-bottom",
+    "stage_order": "left-to-right",
+    "view": "front or front three-quarter",
+    "uniform_crop_grid": false,
+    "crop_rectangles": null
+  },
+  "design_requirements": [
+    "Detailed polished 2D fantasy game artwork following user-supplied evolution references",
+    "Five distinct living monster families per world with five evolution stages each",
+    "Stage 5 changes anatomy, silhouette, posture, or signature structures and includes an external elemental aura",
+    "World-matched colors and aura motifs"
+  ],
+  "production_limits": [
+    "Native concept sheets; not UHD individual sprites",
+    "Stage placements and spacing are not a verified equal-cell sprite atlas",
+    "Some aura particles touch canvas edges; crop padding is not production-validated",
+    "No back-view or 16-frame idle animation sheets are included",
+    "Source-only addition; no admission into the runtime monster catalog or Unity import"
+  ],
+  "sheets": [
+    {
+      "world_order": 1,
+      "world_slug": "terra-crown-badlands",
+      "world_name": "Terra Crown Badlands",
+      "element": "Land",
+      "file": "terra-crown-badlands.png",
+      "width": 1268,
+      "height": 1241,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3154386,
+      "sha256": "7a9180e5a27333df07579cb76b6ab6de005a98cc19aaba6fcd33e48d953aa4af",
+      "git_blob_sha1": "b9c62c4b99bf2a9fe5a668c9075178012e9ecd84",
+      "original_generated_filename": "exec-67fb23ca-2811-4023-bdf0-eb63c1c75214.png",
+      "palette": [
+        "ochre",
+        "sandstone",
+        "amber",
+        "cream",
+        "small turquoise accents"
+      ],
+      "aura": "Golden sand and mineral energy",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Craggnash",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Terragait",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Dunewisp",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Stridrift",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Ochremaw",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 2,
+      "world_slug": "dragonspire-aerie",
+      "world_name": "Dragonspire Aerie",
+      "element": "Dragonic",
+      "file": "dragonspire-aerie.png",
+      "width": 1261,
+      "height": 1247,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3009398,
+      "sha256": "e0b6cd9926730c70a03e62c7b402f628cea21f13832911c3e4bb4062036679fa",
+      "git_blob_sha1": "ba2ad447e83346e0dd3c351b5e26995db1c6fcf2",
+      "original_generated_filename": "exec-f646de5c-0cd5-465b-8008-bdf065e8b6d1.png",
+      "palette": [
+        "deep jade",
+        "bronze",
+        "ivory",
+        "restrained crimson"
+      ],
+      "aura": "Jade and ivory draconic force",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Vowcarapace",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Crestvigil",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Oathsovereign",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Hexadrift",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Crownmaw",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 3,
+      "world_slug": "mythveil-gardens",
+      "world_name": "Mythveil Gardens",
+      "element": "Mythic",
+      "file": "mythveil-gardens.png",
+      "width": 1218,
+      "height": 1291,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3235667,
+      "sha256": "8fe52c3d0a7dbc46ceaf56747b1f937e1777405203a8b00291cc156559ada09e",
+      "git_blob_sha1": "d14491b3c80c77b1b65b7c5b4a0d533757e13ddd",
+      "original_generated_filename": "exec-40ee15d8-2f03-4516-8d53-1d2aeb6f74f6.png",
+      "palette": [
+        "pearl",
+        "cream",
+        "soft aqua",
+        "dusty rose",
+        "gold"
+      ],
+      "aura": "Opal and lotus magic",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Pearlgrin",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Veilstrider",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Ivoryveil",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Lotuflare",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Roseregent",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 4,
+      "world_slug": "emberfrost-rift",
+      "world_name": "Emberfrost Rift",
+      "element": "Fire + Ice",
+      "file": "emberfrost-rift.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3057780,
+      "sha256": "2f55ddc137edeb0da42a1decefc9003a689996cef8d3f49d9c2f885a5184752f",
+      "git_blob_sha1": "7823517e249a9158357bbb6c165735e7d5bdb504",
+      "original_generated_filename": "exec-13e71167-101d-4c32-8c41-4bd6a9ef1146.png",
+      "palette": [
+        "ember orange",
+        "glacier blue",
+        "white steam",
+        "gold"
+      ],
+      "aura": "Fire, frost, and steam",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Brimmaw",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Thawstride",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Vaporveil",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Trifrost",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Meltlurker",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 5,
+      "world_slug": "steelcrest-citadel",
+      "world_name": "Steelcrest Citadel",
+      "element": "Metal",
+      "file": "steelcrest-citadel.png",
+      "width": 1217,
+      "height": 1293,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 2999248,
+      "sha256": "bc17395baa452b6f4b65e467affa54979fbd4dadc7b552ce8b449eb2405eac61",
+      "git_blob_sha1": "422d6f2fe84d01d11857b52153a9f3de4d75ffde",
+      "original_generated_filename": "exec-f9fe721f-71d7-404d-b98a-4dc3bad8c5c9.png",
+      "palette": [
+        "steel silver",
+        "gunmetal",
+        "slate blue",
+        "small bronze accents"
+      ],
+      "aura": "Metallic ribbons",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Kraggrin",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Velmourn",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Slinkforge",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Quellox",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Gravenulk",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 6,
+      "world_slug": "sapphire-spires",
+      "world_name": "Sapphire Spires",
+      "element": "Crystal",
+      "file": "sapphire-spires.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3313933,
+      "sha256": "e3afc044e4af69b7d232a14db148191490c399998880dde67dff41eeffc1afd9",
+      "git_blob_sha1": "a8b48f7b9d9d9fda19b943f111a4efb379109dc7",
+      "original_generated_filename": "exec-780ec843-b0a8-46d4-8a1f-4fa53c69d857.png",
+      "palette": [
+        "sapphire blue",
+        "quartz white",
+        "pale stone",
+        "small prismatic highlights"
+      ],
+      "aura": "Blue-white crystal field",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Asterquill",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Tesselmar",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Vitravax",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Nymerune",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Quoradon",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 7,
+      "world_slug": "prismtide-lagoon",
+      "world_name": "Prismtide Lagoon",
+      "element": "Crystal + Water",
+      "file": "prismtide-lagoon.png",
+      "width": 1199,
+      "height": 1312,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3013582,
+      "sha256": "0d0fe3e368f723047b9ed5861080a01b7823e1845849cd1a1ef03a4d857c0ac6",
+      "git_blob_sha1": "da23b2ea3bf36860acd55cc01e243d8bb001ff3a",
+      "original_generated_filename": "exec-f1b52156-66b3-473a-9f94-c1bb997ea444.png",
+      "palette": [
+        "turquoise",
+        "sapphire",
+        "quartz",
+        "pale stone",
+        "white foam"
+      ],
+      "aura": "Water and crystal energy",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Quartztide Bront",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Foamstep Triskel",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Spirebreast Veilor",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Mistveil Oru",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Tidebelly Muru",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 8,
+      "world_slug": "cedarheart-grove",
+      "world_name": "Cedarheart Grove",
+      "element": "Wood",
+      "file": "cedarheart-grove.png",
+      "width": 1262,
+      "height": 1246,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 2886009,
+      "sha256": "fe8013f232ca2bebe81ef939cae4a43fc7dd5b6a9159b5c501c4cd9c4dffee69",
+      "git_blob_sha1": "19d18fc6f324c689ae2a1b558245dbd6c4f4e206",
+      "original_generated_filename": "exec-482cf7e9-a0b2-4862-9d01-dd577e3d007e.png",
+      "palette": [
+        "cedar red-brown",
+        "honey timber",
+        "amber",
+        "cream",
+        "russet"
+      ],
+      "aura": "Amber sap and warm wood light",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Burlumb",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Sapstrider",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Cedarjaw",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Amberfloat",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Cedarcoil Ruun",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 9,
+      "world_slug": "stormroot-wilds",
+      "world_name": "Stormroot Wilds",
+      "element": "Electric + Wood",
+      "file": "stormroot-wilds.png",
+      "width": 1271,
+      "height": 1237,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3374659,
+      "sha256": "fcac1555af1e0aa7c2db858b76db8e484c6890e633025451f98c4acb21fdcd95",
+      "git_blob_sha1": "78681c8628b6a74d51103e6a24d8d7af1af76a83",
+      "original_generated_filename": "exec-6dbc6432-40be-49f2-8b19-accc93bb195b.png",
+      "palette": [
+        "bark brown",
+        "golden yellow",
+        "deep forest green",
+        "storm grey"
+      ],
+      "aura": "Golden lightning and root-shaped energy",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Thornvolt Rakk",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Coilstep Zumi",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Rootlash Skorr",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Stormmantle Vesh",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Boltcrest Tarn",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 10,
+      "world_slug": "clearpane-terraces",
+      "world_name": "Clearpane Terraces",
+      "element": "Glass",
+      "file": "clearpane-terraces.png",
+      "width": 1268,
+      "height": 1240,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3142365,
+      "sha256": "76066644e5f1ac1e8f8a2b73c43e1265e3d57d5739fd24d92f7979b92007e60d",
+      "git_blob_sha1": "4ac4fbc5fce59e67b66045209fb6cdaf57755230",
+      "original_generated_filename": "exec-c2771766-59fe-4e07-b727-6d559d1f4f70.png",
+      "palette": [
+        "sea-glass turquoise",
+        "clear glass",
+        "pale stone",
+        "cream",
+        "small amber accents"
+      ],
+      "aura": "Lens and refraction effects",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Glazeling",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Veilmaw",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Shardbelly",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Prismgullet",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Clearlume",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 11,
+      "world_slug": "neonvault-sanctum",
+      "world_name": "Neonvault Sanctum",
+      "element": "Tech",
+      "file": "neonvault-sanctum.png",
+      "width": 1278,
+      "height": 1230,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3325329,
+      "sha256": "9cff1715fef1e203916c457946d5630cfe4c099a594a2b4fc4a82c50717e70e1",
+      "git_blob_sha1": "bc24281a24d68dc150ffdacfd2b3572eb2773ea8",
+      "original_generated_filename": "exec-ae33d487-c777-4867-a095-5dd056c84348.png",
+      "palette": [
+        "gunmetal",
+        "neon violet",
+        "small amber accents"
+      ],
+      "aura": "Circuit patterns and hexagonal energy fields",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Nexogrit",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Pulseryn",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Auralisk",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Codaveil",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Fluxmaw",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "world_order": 12,
+      "world_slug": "twinfold-confluence",
+      "world_name": "Twinfold Confluence",
+      "element": "Hybrid",
+      "file": "twinfold-confluence.png",
+      "width": 1218,
+      "height": 1291,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bytes": 3332744,
+      "sha256": "721f48e8432c5f68339a6b6070e0aae99bf4204e536e4d630cf014ad2ec4baed",
+      "git_blob_sha1": "f5caca6239c98d03d7440989c770b04d748a9a81",
+      "original_generated_filename": "exec-792c7d8d-8de0-46f6-b70f-a4307bfbb3d2.png",
+      "palette": [
+        "warm amber",
+        "cool blue",
+        "crimson",
+        "gold",
+        "silver",
+        "cream"
+      ],
+      "aura": "Paired elemental fusion ribbons",
+      "family_rows": [
+        {
+          "row": 1,
+          "concept_family_name": "Concorda",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 2,
+          "concept_family_name": "Twindrift",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 3,
+          "concept_family_name": "Crestrift",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 4,
+          "concept_family_name": "Equilume",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "row": 5,
+          "concept_family_name": "Bindrift",
+          "stages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}
+
