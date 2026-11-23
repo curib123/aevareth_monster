@@ -66,6 +66,12 @@ namespace Aevareth.UI
             new Vector2(-1f, 0f), new Vector2(-0.3f, 0.35f)
         };
 
+        private static readonly Vector2[] MetalShape = { new Vector2(.87f,.5f),new Vector2(0,1f),new Vector2(-.87f,.5f),new Vector2(-.87f,-.5f),new Vector2(0,-1f),new Vector2(.87f,-.5f) };
+        private static readonly Vector2[] CrystalShape = { new Vector2(0,1.3f),new Vector2(.35f,.2f),new Vector2(.8f,.6f),new Vector2(.55f,-.9f),new Vector2(-.55f,-.9f),new Vector2(-.8f,.6f),new Vector2(-.35f,.2f) };
+        private static readonly Vector2[] WoodShape = { new Vector2(1f,0),new Vector2(.7f,.65f),new Vector2(0,.9f),new Vector2(-.7f,.65f),new Vector2(-1f,0),new Vector2(-.7f,-.65f),new Vector2(0,-.9f),new Vector2(.7f,-.65f) };
+        private static readonly Vector2[] GlassShape = { new Vector2(0,1.2f),new Vector2(.6f,.1f),new Vector2(.55f,-.6f),new Vector2(0,-.95f),new Vector2(-.55f,-.6f),new Vector2(-.6f,.1f) };
+        private static readonly Vector2[] HybridShape = { new Vector2(-1f,0),new Vector2(-.6f,.7f),new Vector2(0,.3f),new Vector2(.6f,.7f),new Vector2(1f,0),new Vector2(.6f,-.7f),new Vector2(0,-.3f),new Vector2(-.6f,-.7f) };
+        private static readonly Vector2[] TechShape = { new Vector2(-.6f,-.9f),new Vector2(.6f,-.9f),new Vector2(.9f,-.6f),new Vector2(.9f,.6f),new Vector2(.6f,.9f),new Vector2(-.6f,.9f),new Vector2(-.9f,.6f),new Vector2(-.9f,-.6f) };
         private static readonly Vector2[] Land = { new Vector2(-1f,-.6f),new Vector2(-.7f,.3f),new Vector2(-.1f,.65f),new Vector2(.8f,.4f),new Vector2(1f,-.6f) };
         private static readonly Vector2[] Dragonic = { new Vector2(0,1.3f),new Vector2(.7f,.4f),new Vector2(.5f,-.4f),new Vector2(0,-1f),new Vector2(-.5f,-.4f),new Vector2(-.7f,.4f) };
         private static readonly Vector2[] Mythic = { new Vector2(0,1.2f),new Vector2(.4f,.6f),new Vector2(.9f,.3f),new Vector2(.55f,-.3f),new Vector2(.3f,-1f),new Vector2(-.4f,-.5f),new Vector2(-1f,-.2f),new Vector2(-.5f,.4f) };
@@ -389,6 +395,12 @@ namespace Aevareth.UI
                 case MapElement.Land: shape = Land; break;
                 case MapElement.Dragonic: shape = Dragonic; break;
                 case MapElement.Mythic: shape = Mythic; break;
+                case MapElement.Metal: shape = MetalShape; break;
+                case MapElement.Crystal: shape = CrystalShape; break;
+                case MapElement.Wood: shape = WoodShape; break;
+                case MapElement.Glass: shape = GlassShape; break;
+                case MapElement.Hybrid: shape = HybridShape; break;
+                case MapElement.Tech: shape = TechShape; break;
                 default: shape = Leaf; break;
             }
             int first = vertices.currentVertCount;
@@ -463,6 +475,12 @@ namespace Aevareth.UI
                 case MapElement.Land: return new Color(.76f,.53f,.27f);
                 case MapElement.Dragonic: return new Color(.24f,.67f,.49f);
                 case MapElement.Mythic: return new Color(.92f,.69f,.78f);
+                case MapElement.Metal: return new Color(.66f,.71f,.78f);
+                case MapElement.Crystal: return new Color(.40f,.50f,.98f);
+                case MapElement.Wood: return new Color(.64f,.36f,.24f);
+                case MapElement.Glass: return new Color(.22f,.76f,.70f);
+                case MapElement.Hybrid: return new Color(.90f,.28f,.42f);
+                case MapElement.Tech: return new Color(.78f,.30f,1f);
                 default: return new Color(0.61f, 0.94f, 0.23f);
             }
         }

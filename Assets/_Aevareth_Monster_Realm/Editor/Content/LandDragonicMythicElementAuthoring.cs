@@ -19,7 +19,11 @@ namespace Aevareth.Editor
     public static class LandDragonicMythicElementAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private const string PlanPath = "tools/artwork/land-dragonic-mythic/element-authoring-plan.json";
+        // One reviewed plan per additive element batch; both use the same byte-preserving procedure.
+        private sealed class Batch { public string PlanPath; public int Artifacts, FirstElement, LastElement; }
+        private static readonly Batch Ldm = new Batch { PlanPath = "tools/artwork/land-dragonic-mythic/element-authoring-plan.json", Artifacts = 30, FirstElement = 10, LastElement = 12 };
+        private static readonly Batch Six = new Batch { PlanPath = "tools/artwork/metal-crystal-wood-glass-hybrid-tech/element-authoring-plan.json", Artifacts = 60, FirstElement = 13, LastElement = 18 };
+        private static Batch _batch = Ldm;
         private static readonly Regex Documents = new Regex(@"^--- !u!\d+ &(-?\d+)[^\n]*\n", RegexOptions.Multiline);
 
         [Serializable] private sealed class Plan { public int version; public Artifact[] artifacts; public Target[] targets; }
@@ -36,8 +40,14 @@ namespace Aevareth.Editor
         [Serializable] private sealed class Patch { public string documentId, scriptGuid, field, before, after; }
 
         [MenuItem("Tools/Aevareth/Content/Apply Land Dragonic Mythic Elements")]
-        public static void ApplyBatch()
+        public static void ApplyBatch() => Apply(Ldm);
+
+        [MenuItem("Tools/Aevareth/Content/Apply Metal Crystal Wood Glass Hybrid Tech Elements")]
+        public static void ApplySixBatch() => Apply(Six);
+
+        private static void Apply(Batch batch)
         {
+            _batch = batch;
             Guard();
             Plan plan = ReadPlan();
             var originals = new Dictionary<string, byte[]>();
@@ -96,6 +106,8 @@ namespace Aevareth.Editor
         }
 
         /// <summary>Read-only batch receipt; also proves that a second ApplyBatch would make zero changes.</summary>
+        public static void ValidateSixBatch() { _batch = Six; ValidateBatch(); _batch = Ldm; }
+
         public static void ValidateBatch()
         {
             Guard();
@@ -202,9 +214,9 @@ namespace Aevareth.Editor
 
         private static Plan ReadPlan()
         {
-            Require(File.Exists(PlanPath), "Missing additive authoring plan: " + PlanPath);
-            var plan = JsonUtility.FromJson<Plan>(File.ReadAllText(PlanPath));
-            Require(plan != null && plan.version == 1 && plan.artifacts != null && plan.artifacts.Length == 30 &&
+            Require(File.Exists(_batch.PlanPath), "Missing additive authoring plan: " + _batch.PlanPath);
+            var plan = JsonUtility.FromJson<Plan>(File.ReadAllText(_batch.PlanPath));
+            Require(plan != null && plan.version == 1 && plan.artifacts != null && plan.artifacts.Length == _batch.Artifacts &&
                 plan.targets != null && plan.targets.Length == 16, "Invalid LDM authoring plan header.");
             Require(plan.targets.Select(t => t.path).Distinct().Count() == plan.targets.Length, "Duplicate LDM saved owner.");
             Require(plan.artifacts.Select(a => a.path).Distinct().Count() == plan.artifacts.Length, "Duplicate LDM artifact.");
@@ -230,6 +242,7 @@ namespace Aevareth.Editor
                 string field = ReadField(document, patch.field);
                 // Applied append patches stay applied when later pipelines (skill runes) append after them.
                 if (field == patch.after || field.StartsWith(patch.after, StringComparison.Ordinal)) continue;
+                if (SupersededByLaterBatch(target.path, patch, field)) continue;
                 Require(field == patch.before, "Unexpected field; no writes performed: " + target.path + " &" + patch.documentId + " " + patch.field);
                 int at = document.IndexOf(patch.before, StringComparison.Ordinal);
                 Require(at >= 0, "Missing patch field: " + patch.field);
@@ -246,12 +259,24 @@ namespace Aevareth.Editor
                 if (found == 0)
                 {
                     source = source.TrimEnd('\n') + "\n" + target.appendDocuments;
-                    changes.Add(target.path + " authored three Prism rows from the saved template");
+                    changes.Add(target.path + " authored the batch Prism rows from the saved template");
                 }
-                else Require(source.Contains(target.appendDocuments), "Authored template objects changed: " + target.path);
+                // Unity re-sorts documents when it saves the scene; each authored document must survive verbatim, in any order.
+                else Require(Regex.Split(target.appendDocuments, @"(?m)^(?=--- !u!)").Where(document => document.Length > 0).All(source.Contains),
+                    "Authored template objects changed: " + target.path);
             }
             Require(oldIds.IsSubsetOf(DocumentIds(source)), "Existing saved object IDs were removed: " + target.path);
             return source;
+        }
+
+        // A later batch may replace a value this batch set (the Camp row panel height); that later value counts as applied.
+        private static bool SupersededByLaterBatch(string path, Patch patch, string field)
+        {
+            if (_batch != Ldm || !File.Exists(Six.PlanPath)) return false;
+            var later = JsonUtility.FromJson<Plan>(File.ReadAllText(Six.PlanPath));
+            return later?.targets != null && later.targets.Where(t => t.path == path && t.patches != null).SelectMany(t => t.patches)
+                .Any(next => next.documentId == patch.documentId && next.field == patch.field && next.before == patch.after &&
+                    (field == next.after || field.StartsWith(next.after, StringComparison.Ordinal)));
         }
 
         private static string ReadField(string document, string field)
@@ -300,7 +325,7 @@ namespace Aevareth.Editor
             else if (artifact.kind == "preset")
             {
                 var preset = asset as ElementalVfxPreset;
-                Require(preset != null && (int)preset.Element >= 10 && (int)preset.Element <= 12 && preset.ParticleMaterial != null &&
+                Require(preset != null && (int)preset.Element >= _batch.FirstElement && (int)preset.Element <= _batch.LastElement && preset.ParticleMaterial != null &&
                     preset.ChargeMask != null && preset.DeliveryMask != null && preset.ImpactMask != null && preset.AftermathMask != null,
                     "Incomplete new elemental preset: " + artifact.path);
             }

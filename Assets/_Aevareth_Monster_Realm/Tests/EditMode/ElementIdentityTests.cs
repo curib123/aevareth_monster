@@ -13,9 +13,9 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void SavedOrdinalsAndAssetKeysStayDistinct()
         {
-            string[] names = { "Grass", "Water", "Fire", "Air", "Electric", "Ice", "Light", "Dark", "Poison", "Psychic", "Land", "Dragonic", "Mythic" };
-            string[] keys = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic", "terra", "dragonic", "mythic" };
-            Assert.That(Elements.All.Count, Is.EqualTo(13));
+            string[] names = { "Grass", "Water", "Fire", "Air", "Electric", "Ice", "Light", "Dark", "Poison", "Psychic", "Land", "Dragonic", "Mythic", "Metal", "Crystal", "Wood", "Glass", "Hybrid", "Tech" };
+            string[] keys = { "land", "water", "fire", "air", "electric", "ice", "light", "dark", "poison", "psychic", "terra", "dragonic", "mythic", "metal", "crystal", "wood", "glass", "hybrid", "tech" };
+            Assert.That(Elements.All.Count, Is.EqualTo(19));
             for (int i = 0; i < names.Length; i++)
             {
                 Assert.That(Elements.All[i].ToString(), Is.EqualTo(names[i]));
@@ -25,8 +25,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(saved.element, Is.EqualTo(Elements.All[i]));
                 Assert.That(JsonUtility.FromJson<SavedElement>(JsonUtility.ToJson(saved)).element, Is.EqualTo(saved.element));
             }
-            Assert.That(Elements.All.Select(Elements.AssetKey).Distinct().Count(), Is.EqualTo(13));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.AssetKey((MapElement)13));
+            Assert.That(Elements.All.Select(Elements.AssetKey).Distinct().Count(), Is.EqualTo(19));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.AssetKey((MapElement)19));
         }
 
         [TestCase(MapElement.Land)]

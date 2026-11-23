@@ -1,0 +1,386 @@
+fileFormatVersion: 2
+guid: a3bec1b541a05124eaefa85891218c2a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7494013097634894125
+    second: stormroot-wilds-cast_0
+  - first:
+      213: 4998647324868736018
+    second: stormroot-wilds-cast_1
+  - first:
+      213: -643069904718985440
+    second: stormroot-wilds-cast_2
+  - first:
+      213: -4610915272823930237
+    second: stormroot-wilds-cast_3
+  - first:
+      213: 3950989345665432186
+    second: stormroot-wilds-cast_4
+  - first:
+      213: 3441448206957842700
+    second: stormroot-wilds-cast_5
+  - first:
+      213: 4514885500585087025
+    second: stormroot-wilds-cast_6
+  - first:
+      213: -4386434310199038827
+    second: stormroot-wilds-cast_7
+  - first:
+      213: -2951043686964811306
+    second: stormroot-wilds-cast_8
+  - first:
+      213: 944025250440150246
+    second: stormroot-wilds-cast_9
+  - first:
+      213: 5420938998328434504
+    second: stormroot-wilds-cast_10
+  - first:
+      213: -595105593751516144
+    second: stormroot-wilds-cast_11
+  - first:
+      213: 2778541754403724489
+    second: stormroot-wilds-cast_12
+  - first:
+      213: -7306123304032991306
+    second: stormroot-wilds-cast_13
+  - first:
+      213: -8187496753302311376
+    second: stormroot-wilds-cast_14
+  - first:
+      213: 4113396376342709240
+    second: stormroot-wilds-cast_15
+  - first:
+      213: -7439635803769285219
+    second: stormroot-wilds-cast_16
+  - first:
+      213: 8666121740129317513
+    second: stormroot-wilds-cast_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 530
+        width: 243
+        height: 487
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4673cec797a210f46bc2063625c0a917
+      internalID: 512995681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 532
+        width: 266
+        height: 490
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa277d62fa52214f941c19631509d8a
+      internalID: 1036618459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 531
+        width: 332
+        height: 483
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7940a5f5b68af4344a409582758d17b1
+      internalID: -1730176317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 532
+        width: 255
+        height: 488
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1214f161bb47e1d43b9c314b6fabf2b7
+      internalID: 1240120383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 4
+        width: 382
+        height: 505
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fbc12fd114a4234caacdca37fcf6a71
+      internalID: 307672337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 4
+        width: 381
+        height: 509
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5160980a81ec23d49bdf06aca564f3f9
+      internalID: 1795979014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 4
+        width: 382
+        height: 499
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0eb00836b60014e9a11a3055ae9fa1
+      internalID: 214743186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 4
+        width: 381
+        height: 508
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d19e32da3265264da3322133ec2f664
+      internalID: 1767093164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1594cd05a9e587a4886883ba1dd16e3a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: 512995681
+      SupportChibi2: 1036618459
+      SupportChibi3: -1730176317
+      SupportChibi4: 1240120383
+      SupportPortrait1: 307672337
+      SupportPortrait2: 1795979014
+      SupportPortrait3: 214743186
+      SupportPortrait4: 1767093164
+      stormroot-wilds-cast_0: -7494013097634894125
+      stormroot-wilds-cast_1: 4998647324868736018
+      stormroot-wilds-cast_10: 5420938998328434504
+      stormroot-wilds-cast_11: -595105593751516144
+      stormroot-wilds-cast_12: 2778541754403724489
+      stormroot-wilds-cast_13: -7306123304032991306
+      stormroot-wilds-cast_14: -8187496753302311376
+      stormroot-wilds-cast_15: 4113396376342709240
+      stormroot-wilds-cast_16: -7439635803769285219
+      stormroot-wilds-cast_17: 8666121740129317513
+      stormroot-wilds-cast_2: -643069904718985440
+      stormroot-wilds-cast_3: -4610915272823930237
+      stormroot-wilds-cast_4: 3950989345665432186
+      stormroot-wilds-cast_5: 3441448206957842700
+      stormroot-wilds-cast_6: 4514885500585087025
+      stormroot-wilds-cast_7: -4386434310199038827
+      stormroot-wilds-cast_8: -2951043686964811306
+      stormroot-wilds-cast_9: 944025250440150246
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

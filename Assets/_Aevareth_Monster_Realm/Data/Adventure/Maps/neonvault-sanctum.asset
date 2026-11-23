@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: neonvault-sanctum
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: neonvault-sanctum
+  DisplayName: Neonvault Sanctum
+  Subtitle: 
+  Description: 
+  RequiredWorldId: 
+  RequiredWorldNodeId: 
+  Element: 18
+  Accent: {r: 0.78, g: 0.3, b: 1, a: 1}
+  MapArt: {fileID: 21300000, guid: 471e046aeb56f16498005930b851caf1, type: 3}
+  ExplorationArt: {fileID: 1316371327, guid: 5296d6e8d3a818041a8e5405191665f9, type: 3}
+  BattleArt: {fileID: 21300000, guid: 029d52ce48f38694cae1d5ddf1cf147a, type: 3}
+  MapSize: {x: 0, y: 0}
+  FieldSize: {x: 0, y: 0}
+  CommonWildBaseHpCap: 0
+  CommonWildOffencePercent: 100
+  ChallengeBudgets: []
+  EncounterPool: []
+  Nodes:
+  - Id: arrival
+    Title: Arrival
+    Position: {x: 0.03, y: 0.5}
+    FieldPosition: {x: 0.03, y: 0.5}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - passage-back
+    - passage-next-landing
+    - world-passage
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: passage-back
+    Title: Clearpane Terraces
+    Position: {x: 0.01, y: 0.5}
+    FieldPosition: {x: 0.01, y: 0.5}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - passage-next-landing
+    - world-passage
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: clearpane-terraces
+    TargetNodeId: passage-next-landing
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: passage-next-landing
+    Title: Passage landing
+    Position: {x: 0.96, y: 0.5}
+    FieldPosition: {x: 0.96, y: 0.5}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - passage-back
+    - world-passage
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: world-passage
+    Title: Twinfold Confluence
+    Position: {x: 0.98, y: 0.5}
+    FieldPosition: {x: 0.98, y: 0.5}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - passage-back
+    - passage-next-landing
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: twinfold-confluence
+    TargetNodeId: arrival
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
+    Level: 5
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  Routes: []
+  FieldRoutes: []
+  AdventureChapter: 
+  EstimatedMinHours: 0
+  EstimatedMaxHours: 0

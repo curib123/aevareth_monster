@@ -48,21 +48,29 @@ namespace Aevareth.UI
             new[]{"Concentric mind bolt","Astral palm crescent","Clairvoyant star eye","Triple psychic lens","Fractured mind orbit","Astral singularity","Piercing thought prism","Returning essence ribbons","Telekinetic mindguard","Lucid cleansing lens","Fractured armor orbit","Reality-splitting rays"},
             new[]{"Stratified stone shard","Three sediment cleaves","Ochre cairn crown","Interlocking basalt ward","Settling mineral snare","Fault-line rise","Flint needle","Returning amber grit","Orbiting strata","Ivory dust clearing","Weathered armor chips","Terrace upheaval"},
             new[]{"Jade scale flight","Bronze claw arc","Crest of scales","Overlapping scale ward","Crimson talon seal","Coiling drake wake","Horn lance","Returning scale spiral","Jade crest orbit","Molted scale clearing","Bronze armor rakes","Three-claw fracture"},
-            new[]{"Opal thread dart","Woven star crescent","Constellation crown","Interwoven opal ward","Rose thread bind","Teal star weave","Narrow fate needle","Returning pearl ribbon","Woven constellation","Unraveling veil","Frayed armor threads","Constellation convergence"}
+            new[]{"Opal thread dart","Woven star crescent","Constellation crown","Interwoven opal ward","Rose thread bind","Teal star weave","Narrow fate needle","Returning pearl ribbon","Woven constellation","Unraveling veil","Frayed armor threads","Constellation convergence"},
+            new[]{"Forged steel bolt","Twin plate cleaves","Riveted ingot crown","Interlocking plate ward","Clamping steel ring","Rising anvil strike","Tempered steel needle","Returning filings","Orbiting plates","Polishing sheen","Dented armor plates","Hammerfall"},
+            new[]{"Sapphire shard","Twin facet arcs","Quartz point crown","Faceted prism ward","Refracting snare","Crystal spire rise","Prismatic needle","Returning glints","Orbiting facets","Clarifying refraction","Cracked armor facets","Spire cascade"},
+            new[]{"Cedar splinter dart","Twin grain cleaves","Growth-ring crown","Plank shield ward","Root bind","Timber rise","Heartwood spike","Returning sap","Orbiting rings","Seasoned clearing","Split armor bark","Felling stroke"},
+            new[]{"Sea-glass drop","Twin pane arcs","Leaded pane crown","Translucent pane ward","Glazed snare","Pane cascade","Thin glass needle","Returning reflections","Orbiting panes","Clear-glass cleanse","Frosted armor shards","Shattering pane"},
+            new[]{"Twinned bolt","Split arcs","Fused crown","Interlocking halves ward","Paired binding","Converging surge","Seamed needle","Returning halves","Orbiting pair","Rebalancing seam","Mismatched armor shards","Fusion convergence"},
+            new[]{"Circuit pulse","Twin trace arcs","Node crown","Hex grid ward","Lockdown loop","Signal surge","Laser trace needle","Returning packets","Orbiting nodes","System reset","Glitched armor plates","Overclock burst"}
         };
         private static readonly Color[] Primaries =
         {
             new Color(.40f,.95f,.20f),new Color(.12f,.72f,1f),new Color(1f,.26f,.045f),
             new Color(.32f,1f,.82f),new Color(1f,.81f,.12f),new Color(.45f,.86f,1f),
-            new Color(1f,.88f,.43f),new Color(.62f,.23f,.96f),new Color(.52f,.97f,.12f),new Color(.94f,.34f,1f),new Color(.76f,.53f,.27f),new Color(.24f,.67f,.49f),new Color(.92f,.69f,.78f)
+            new Color(1f,.88f,.43f),new Color(.62f,.23f,.96f),new Color(.52f,.97f,.12f),new Color(.94f,.34f,1f),new Color(.76f,.53f,.27f),new Color(.24f,.67f,.49f),new Color(.92f,.69f,.78f),
+            new Color(.66f,.71f,.78f),new Color(.40f,.50f,.98f),new Color(.64f,.36f,.24f),new Color(.22f,.76f,.70f),new Color(.90f,.28f,.42f),new Color(.78f,.30f,1f)
         };
         private static readonly Color[] Secondaries =
         {
             new Color(1f,.89f,.42f),new Color(.78f,1f,1f),new Color(1f,.87f,.42f),
             new Color(.91f,1f,.97f),new Color(.77f,.92f,1f),new Color(.92f,.97f,1f),
-            new Color(1f,.99f,.86f),new Color(.99f,.35f,.77f),new Color(.90f,.42f,1f),new Color(.43f,.93f,1f),new Color(.94f,.88f,.69f),new Color(.73f,.38f,.25f),new Color(.36f,.80f,.76f)
+            new Color(1f,.99f,.86f),new Color(.99f,.35f,.77f),new Color(.90f,.42f,1f),new Color(.43f,.93f,1f),new Color(.94f,.88f,.69f),new Color(.73f,.38f,.25f),new Color(.36f,.80f,.76f),
+            new Color(.80f,.58f,.32f),new Color(.86f,.94f,1f),new Color(.93f,.74f,.42f),new Color(.86f,.98f,.96f),new Color(1f,.80f,.35f),new Color(.80f,.70f,1f)
         };
-        private static readonly float[] Spins={1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f,.35f,-.75f,1.05f};
+        private static readonly float[] Spins={1.3f,.9f,1.8f,2.5f,3.2f,.65f,.8f,-1.5f,1.1f,-1.9f,.35f,-.75f,1.05f,.5f,-1.2f,.6f,-.4f,1.4f,2.2f};
         private static readonly SkillVfxShape[] Charges={SkillVfxShape.Spiral,SkillVfxShape.Converge,SkillVfxShape.Crown,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Fountain,
             SkillVfxShape.Lance,SkillVfxShape.Crescent,SkillVfxShape.Orbit,SkillVfxShape.Petals,SkillVfxShape.Fragments,SkillVfxShape.Eruption};
         private static readonly SkillVfxShape[] Flights={SkillVfxShape.Spiral,SkillVfxShape.Crescent,SkillVfxShape.Fountain,SkillVfxShape.Lattice,SkillVfxShape.Vortex,SkillVfxShape.Wave,

@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: c81292daa4d10234dadbb6a24916b6e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5856651082383078049
+    second: stormroot-wilds-kit_0
+  - first:
+      213: -6857735399306671790
+    second: stormroot-wilds-kit_1
+  - first:
+      213: -5333505965908567295
+    second: stormroot-wilds-kit_2
+  - first:
+      213: -1471065705083482133
+    second: stormroot-wilds-kit_3
+  - first:
+      213: -2798008783489799041
+    second: stormroot-wilds-kit_4
+  - first:
+      213: -3676086918567336913
+    second: stormroot-wilds-kit_5
+  - first:
+      213: -8725567130067167879
+    second: stormroot-wilds-kit_6
+  - first:
+      213: 8866386885803553121
+    second: stormroot-wilds-kit_7
+  - first:
+      213: -6845079086602997085
+    second: stormroot-wilds-kit_8
+  - first:
+      213: -2625962920926306331
+    second: stormroot-wilds-kit_9
+  - first:
+      213: -7157555426830552320
+    second: stormroot-wilds-kit_10
+  - first:
+      213: 7617580601791376857
+    second: stormroot-wilds-kit_11
+  - first:
+      213: 5751358306247216192
+    second: stormroot-wilds-kit_12
+  - first:
+      213: 1479878882782277823
+    second: stormroot-wilds-kit_13
+  - first:
+      213: -5415212127531947825
+    second: stormroot-wilds-kit_14
+  - first:
+      213: -4753500617691385029
+    second: stormroot-wilds-kit_15
+  - first:
+      213: -4550162782391350768
+    second: stormroot-wilds-kit_16
+  - first:
+      213: 7406601671097807101
+    second: stormroot-wilds-kit_17
+  - first:
+      213: -3823271533052431157
+    second: stormroot-wilds-kit_18
+  - first:
+      213: -2116513582015185887
+    second: stormroot-wilds-kit_19
+  - first:
+      213: 1864624668981431314
+    second: stormroot-wilds-kit_20
+  - first:
+      213: 5991022864870386651
+    second: stormroot-wilds-kit_21
+  - first:
+      213: -5081743822496024724
+    second: stormroot-wilds-kit_22
+  - first:
+      213: 412680775677322446
+    second: stormroot-wilds-kit_23
+  - first:
+      213: 5368250727459093364
+    second: stormroot-wilds-kit_24
+  - first:
+      213: -2723731599219628582
+    second: stormroot-wilds-kit_25
+  - first:
+      213: -4690488992544622529
+    second: stormroot-wilds-kit_26
+  - first:
+      213: 7799257502518291128
+    second: stormroot-wilds-kit_27
+  - first:
+      213: -5727858616520669967
+    second: stormroot-wilds-kit_28
+  - first:
+      213: 68225422896583299
+    second: stormroot-wilds-kit_29
+  - first:
+      213: -2540546075466792022
+    second: stormroot-wilds-kit_30
+  - first:
+      213: -2607071575429009895
+    second: stormroot-wilds-kit_31
+  - first:
+      213: 5139729878869924983
+    second: stormroot-wilds-kit_32
+  - first:
+      213: 8509916542438614205
+    second: stormroot-wilds-kit_33
+  - first:
+      213: 6100909035636250490
+    second: stormroot-wilds-kit_34
+  - first:
+      213: 7411385286355274028
+    second: stormroot-wilds-kit_35
+  - first:
+      213: 5593701095786402892
+    second: stormroot-wilds-kit_36
+  - first:
+      213: 5183811121916282857
+    second: stormroot-wilds-kit_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 649
+        width: 371
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6322fc22794d4444895fc09a7ba996a5
+      internalID: 1123388318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 578
+        width: 361
+        height: 369
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ee2497ce3ac6ee4386e0ed4fc25ff46
+      internalID: -553826620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 558
+        width: 364
+        height: 456
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36b968abc70860442a67abbae951b190
+      internalID: -1416005657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 619
+        width: 368
+        height: 268
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a1da479d075e2f4f8ccdbd385c11c27
+      internalID: 1985446035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 10
+        width: 309
+        height: 494
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2df35ae1c21b1748b86a429443de93c
+      internalID: 1186077875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 10
+        width: 280
+        height: 501
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c7396cae6f74b46a471f58530263d8
+      internalID: 1527176332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 18
+        width: 357
+        height: 484
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdf1b8a6218cbb2418ee0efd401913f6
+      internalID: 1352239192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 17
+        width: 375
+        height: 494
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5205f1a8d52b3e4e917cdcc60f425db
+      internalID: 1989540158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ca257d1c93800554ba23bab5ef659178
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: 1985446035
+      Landmark: -1416005657
+      NpcChibi: 1186077875
+      NpcPortrait: 1352239192
+      Platform: 1123388318
+      Terrain: -553826620
+      TrainerChibi: 1527176332
+      TrainerPortrait: 1989540158
+      stormroot-wilds-kit_0: -5856651082383078049
+      stormroot-wilds-kit_1: -6857735399306671790
+      stormroot-wilds-kit_10: -7157555426830552320
+      stormroot-wilds-kit_11: 7617580601791376857
+      stormroot-wilds-kit_12: 5751358306247216192
+      stormroot-wilds-kit_13: 1479878882782277823
+      stormroot-wilds-kit_14: -5415212127531947825
+      stormroot-wilds-kit_15: -4753500617691385029
+      stormroot-wilds-kit_16: -4550162782391350768
+      stormroot-wilds-kit_17: 7406601671097807101
+      stormroot-wilds-kit_18: -3823271533052431157
+      stormroot-wilds-kit_19: -2116513582015185887
+      stormroot-wilds-kit_2: -5333505965908567295
+      stormroot-wilds-kit_20: 1864624668981431314
+      stormroot-wilds-kit_21: 5991022864870386651
+      stormroot-wilds-kit_22: -5081743822496024724
+      stormroot-wilds-kit_23: 412680775677322446
+      stormroot-wilds-kit_24: 5368250727459093364
+      stormroot-wilds-kit_25: -2723731599219628582
+      stormroot-wilds-kit_26: -4690488992544622529
+      stormroot-wilds-kit_27: 7799257502518291128
+      stormroot-wilds-kit_28: -5727858616520669967
+      stormroot-wilds-kit_29: 68225422896583299
+      stormroot-wilds-kit_3: -1471065705083482133
+      stormroot-wilds-kit_30: -2540546075466792022
+      stormroot-wilds-kit_31: -2607071575429009895
+      stormroot-wilds-kit_32: 5139729878869924983
+      stormroot-wilds-kit_33: 8509916542438614205
+      stormroot-wilds-kit_34: 6100909035636250490
+      stormroot-wilds-kit_35: 7411385286355274028
+      stormroot-wilds-kit_36: 5593701095786402892
+      stormroot-wilds-kit_37: 5183811121916282857
+      stormroot-wilds-kit_4: -2798008783489799041
+      stormroot-wilds-kit_5: -3676086918567336913
+      stormroot-wilds-kit_6: -8725567130067167879
+      stormroot-wilds-kit_7: 8866386885803553121
+      stormroot-wilds-kit_8: -6845079086602997085
+      stormroot-wilds-kit_9: -2625962920926306331
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

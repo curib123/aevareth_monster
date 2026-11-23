@@ -4785,33 +4785,79 @@ MonoBehaviour:
   - Element: 0
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 1
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 2
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 3
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 4
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 5
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 6
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 7
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 8
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 9
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
+  - Element: 10
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 11
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 12
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 13
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 14
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 15
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 16
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 18
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 17
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
   _enemyHealthPanel: {fileID: 198835908}
   _playerHealthPanel: {fileID: 1996009514}
   _healthPanelWidth: 720
@@ -5003,6 +5049,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _stageLayout: {fileID: 82881662}
   _encounterType: {fileID: 1796301842}
   _locationLabel: {fileID: 864838153}
@@ -5287,6 +5339,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _typeIcons:
   - {fileID: 21300000, guid: ef9d0d9f61fe73143846f7fb83cb4700, type: 3}
   - {fileID: 21300000, guid: 25a7e5f0ba8f6dc488e2e90eb1afdeb3, type: 3}
@@ -13142,6 +13200,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: aad3a430cc70491480e9c312e73eccc4, type: 3}
   - {fileID: 21300000, guid: 4917cf85c7004630bedea105929d2717, type: 3}
   - {fileID: 21300000, guid: 0df3eac43664437880eb224e2ef84718, type: 3}
+  - {fileID: 21300000, guid: 5452d17810104d51a7d7a0a9f10bd254, type: 3}
+  - {fileID: 21300000, guid: a15e1176a16d4ac7be04ba8cf6e85359, type: 3}
+  - {fileID: 21300000, guid: 0e1c059cd6fd4b658942f41a8165ae40, type: 3}
+  - {fileID: 21300000, guid: 318b9aae52b44722952097ac32501786, type: 3}
+  - {fileID: 21300000, guid: 182a95a354544f3b85c0f2aee961eff9, type: 3}
+  - {fileID: 21300000, guid: 3846e2c14a634d66af96aa29589a3c32, type: 3}
   _elementAccent: {fileID: 1742894584}
   _name: {fileID: 1678220087}
   _cost: {fileID: 1792523651}
@@ -13290,6 +13354,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -26826,6 +26896,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: aad3a430cc70491480e9c312e73eccc4, type: 3}
   - {fileID: 21300000, guid: 4917cf85c7004630bedea105929d2717, type: 3}
   - {fileID: 21300000, guid: 0df3eac43664437880eb224e2ef84718, type: 3}
+  - {fileID: 21300000, guid: 5452d17810104d51a7d7a0a9f10bd254, type: 3}
+  - {fileID: 21300000, guid: a15e1176a16d4ac7be04ba8cf6e85359, type: 3}
+  - {fileID: 21300000, guid: 0e1c059cd6fd4b658942f41a8165ae40, type: 3}
+  - {fileID: 21300000, guid: 318b9aae52b44722952097ac32501786, type: 3}
+  - {fileID: 21300000, guid: 182a95a354544f3b85c0f2aee961eff9, type: 3}
+  - {fileID: 21300000, guid: 3846e2c14a634d66af96aa29589a3c32, type: 3}
   _elementAccent: {fileID: 994648486}
   _name: {fileID: 1110532776}
   _cost: {fileID: 266605552}
@@ -27009,6 +27085,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -29544,6 +29626,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: aad3a430cc70491480e9c312e73eccc4, type: 3}
   - {fileID: 21300000, guid: 4917cf85c7004630bedea105929d2717, type: 3}
   - {fileID: 21300000, guid: 0df3eac43664437880eb224e2ef84718, type: 3}
+  - {fileID: 21300000, guid: 5452d17810104d51a7d7a0a9f10bd254, type: 3}
+  - {fileID: 21300000, guid: a15e1176a16d4ac7be04ba8cf6e85359, type: 3}
+  - {fileID: 21300000, guid: 0e1c059cd6fd4b658942f41a8165ae40, type: 3}
+  - {fileID: 21300000, guid: 318b9aae52b44722952097ac32501786, type: 3}
+  - {fileID: 21300000, guid: 182a95a354544f3b85c0f2aee961eff9, type: 3}
+  - {fileID: 21300000, guid: 3846e2c14a634d66af96aa29589a3c32, type: 3}
   _elementAccent: {fileID: 1519784010}
   _name: {fileID: 344966573}
   _cost: {fileID: 1576730941}
@@ -29692,6 +29780,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -46316,6 +46410,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 34e6ec943cff480aacb75849149b5957, type: 3}
   - {fileID: 8300000, guid: a340a148f9a140cb905c54fbfb8ed575, type: 3}
   - {fileID: 8300000, guid: 8f38923a93b4491a9c7e1538736e4171, type: 3}
+  - {fileID: 8300000, guid: a2c3075a8d3e4db89397e9250189c0a2, type: 3}
+  - {fileID: 8300000, guid: 06d381a3fe6540c6b983e67be0bf7c2c, type: 3}
+  - {fileID: 8300000, guid: aedba7b611c44a579b52b560fbadfdc9, type: 3}
+  - {fileID: 8300000, guid: af6f90dedc674238a829e63b898bf68b, type: 3}
+  - {fileID: 8300000, guid: ce4ad690ef4d490f99f8048798a9d622, type: 3}
+  - {fileID: 8300000, guid: 9c035109d5df4fbfb6beaf56c49108fd, type: 3}
   _levelCelebrationSeconds: 1
   _evolutionTransitionSeconds: 2.7
   _evolutionHoldSeconds: 1
@@ -50880,6 +50980,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: aad3a430cc70491480e9c312e73eccc4, type: 3}
   - {fileID: 21300000, guid: 4917cf85c7004630bedea105929d2717, type: 3}
   - {fileID: 21300000, guid: 0df3eac43664437880eb224e2ef84718, type: 3}
+  - {fileID: 21300000, guid: 5452d17810104d51a7d7a0a9f10bd254, type: 3}
+  - {fileID: 21300000, guid: a15e1176a16d4ac7be04ba8cf6e85359, type: 3}
+  - {fileID: 21300000, guid: 0e1c059cd6fd4b658942f41a8165ae40, type: 3}
+  - {fileID: 21300000, guid: 318b9aae52b44722952097ac32501786, type: 3}
+  - {fileID: 21300000, guid: 182a95a354544f3b85c0f2aee961eff9, type: 3}
+  - {fileID: 21300000, guid: 3846e2c14a634d66af96aa29589a3c32, type: 3}
   _elementAccent: {fileID: 373506404}
   _name: {fileID: 1963166611}
   _cost: {fileID: 270673230}
@@ -51028,6 +51134,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}

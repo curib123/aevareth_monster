@@ -1,0 +1,366 @@
+fileFormatVersion: 2
+guid: 28e8068bea1aae94c951513bfa4d2aac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7880865430809073381
+    second: emberfrost-rift-cast_0
+  - first:
+      213: -5776456482491742575
+    second: emberfrost-rift-cast_1
+  - first:
+      213: 5919350889628938364
+    second: emberfrost-rift-cast_2
+  - first:
+      213: 3043250907269612049
+    second: emberfrost-rift-cast_3
+  - first:
+      213: 1186562569703557119
+    second: emberfrost-rift-cast_4
+  - first:
+      213: -7391184663523639692
+    second: emberfrost-rift-cast_5
+  - first:
+      213: -8851658859254363741
+    second: emberfrost-rift-cast_6
+  - first:
+      213: 328453401882092591
+    second: emberfrost-rift-cast_7
+  - first:
+      213: -1244413141642379546
+    second: emberfrost-rift-cast_8
+  - first:
+      213: 6628875375689608357
+    second: emberfrost-rift-cast_9
+  - first:
+      213: -1326863497866817030
+    second: emberfrost-rift-cast_10
+  - first:
+      213: -1416129731781891154
+    second: emberfrost-rift-cast_11
+  - first:
+      213: -1632583261403498118
+    second: emberfrost-rift-cast_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 539
+        width: 298
+        height: 478
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9edf2ed608a9f904ab25d07490b17d67
+      internalID: 204449638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 541
+        width: 246
+        height: 479
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8056afb3dd5e064cbf42867ced03a48
+      internalID: 1221745557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 540
+        width: 239
+        height: 481
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65cc70acc52cbe54388ddcf30379834e
+      internalID: -1294024587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 538
+        width: 306
+        height: 475
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5890b6431119a574983f81e9b93bc5e0
+      internalID: 488771038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 7
+        width: 378
+        height: 514
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb885fd8e0294b848988fb6d87206996
+      internalID: 721728501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 6
+        width: 380
+        height: 519
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59230339fe5e85c4a82b64b3b67242f5
+      internalID: -1501823721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 6
+        width: 376
+        height: 518
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 942ee7abd082f5842b32f4b66d96fd1e
+      internalID: -669989964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 7
+        width: 376
+        height: 510
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e21a0e4fff293734d81a6854222d556d
+      internalID: -296276326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9e2c18bf625857f4ea45f5de16298248
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: 204449638
+      SupportChibi2: 1221745557
+      SupportChibi3: -1294024587
+      SupportChibi4: 488771038
+      SupportPortrait1: 721728501
+      SupportPortrait2: -1501823721
+      SupportPortrait3: -669989964
+      SupportPortrait4: -296276326
+      emberfrost-rift-cast_0: -7880865430809073381
+      emberfrost-rift-cast_1: -5776456482491742575
+      emberfrost-rift-cast_10: -1326863497866817030
+      emberfrost-rift-cast_11: -1416129731781891154
+      emberfrost-rift-cast_12: -1632583261403498118
+      emberfrost-rift-cast_2: 5919350889628938364
+      emberfrost-rift-cast_3: 3043250907269612049
+      emberfrost-rift-cast_4: 1186562569703557119
+      emberfrost-rift-cast_5: -7391184663523639692
+      emberfrost-rift-cast_6: -8851658859254363741
+      emberfrost-rift-cast_7: 328453401882092591
+      emberfrost-rift-cast_8: -1244413141642379546
+      emberfrost-rift-cast_9: 6628875375689608357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

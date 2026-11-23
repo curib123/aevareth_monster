@@ -402,4 +402,76 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: e77ac054dd0f4ceb8b73cde48aede80a, type: 3}
     IsPrism: 1
     PrismElement: 12
+  - Id: prism-metal
+    DisplayName: Metal Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Metal monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 22c6ec1c6f7d4bdb93cfffafd52a82e5, type: 3}
+    IsPrism: 1
+    PrismElement: 13
+  - Id: prism-crystal
+    DisplayName: Crystal Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Crystal monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 063bad79ba7741b49bc6fdee205d30c8, type: 3}
+    IsPrism: 1
+    PrismElement: 14
+  - Id: prism-wood
+    DisplayName: Wood Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Wood monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: c2f53110e06a454fbfef1638ab1a039a, type: 3}
+    IsPrism: 1
+    PrismElement: 15
+  - Id: prism-glass
+    DisplayName: Glass Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Glass monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 930dde60b1ac4b23a931037f29213590, type: 3}
+    IsPrism: 1
+    PrismElement: 16
+  - Id: prism-hybrid
+    DisplayName: Hybrid Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Hybrid monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 1
+    PrismElement: 17
+  - Id: prism-tech
+    DisplayName: Tech Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Tech monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: ad654230a75a4b51a4494664b3464987, type: 3}
+    IsPrism: 1
+    PrismElement: 18
   _monsterPrice: 250

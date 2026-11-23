@@ -60,7 +60,13 @@ namespace Aevareth.UI
             new NamedColor { Id = "psychic", Color = new Color(1f, 0.46f, 0.79f) },
             new NamedColor { Id = "terra", Color = new Color(.76f, .53f, .27f) },
             new NamedColor { Id = "dragonic", Color = new Color(.24f, .67f, .49f) },
-            new NamedColor { Id = "mythic", Color = new Color(.92f, .69f, .78f) }
+            new NamedColor { Id = "mythic", Color = new Color(.92f, .69f, .78f) },
+            new NamedColor { Id = "metal", Color = new Color(.66f, .71f, .78f) },
+            new NamedColor { Id = "crystal", Color = new Color(.40f, .50f, .98f) },
+            new NamedColor { Id = "wood", Color = new Color(.64f, .36f, .24f) },
+            new NamedColor { Id = "glass", Color = new Color(.22f, .76f, .70f) },
+            new NamedColor { Id = "hybrid", Color = new Color(.90f, .28f, .42f) },
+            new NamedColor { Id = "tech", Color = new Color(.78f, .30f, 1f) }
         };
 
         public const float ReferenceWidth = 1080f;

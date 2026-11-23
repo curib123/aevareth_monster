@@ -133,6 +133,12 @@ namespace Aevareth.UI
                 case MapElement.Land:point.x=Mathf.Round(point.x/20)*20;point.y=point.y*.45f-motion*radius*.25f;break;
                 case MapElement.Dragonic:point.x*=.75f;point.y+=Mathf.Abs(point.x)*.4f+Mathf.Sin(index*2.1f)*radius*.1f;break;
                 case MapElement.Mythic:point+=Polar(index*2.4f+motion*.7f,radius*.12f,.6f);break;
+                case MapElement.Metal:point.x=Mathf.Round(point.x/14)*14;break;
+                case MapElement.Crystal:point*=1+Mathf.Abs(Mathf.Sin(index*1.7f))*.25f;break;
+                case MapElement.Wood:point.y*=.8f;break;
+                case MapElement.Glass:point*=.9f;break;
+                case MapElement.Hybrid:point.x*=index%2==0?1.1f:.9f;break;
+                case MapElement.Tech:point=new Vector2(Mathf.Round(point.x/10)*10,Mathf.Round(point.y/10)*10);break;
                 case MapElement.Psychic:
                     float angle=(index%3-1)*.48f+motion*.65f;
                     point=new Vector2(point.x*Mathf.Cos(angle)-point.y*Mathf.Sin(angle),point.x*Mathf.Sin(angle)+point.y*Mathf.Cos(angle));break;
@@ -280,6 +286,12 @@ namespace Aevareth.UI
                 case MapElement.Land:offset.x*=.85f;offset.y-=age*age*260;break;
                 case MapElement.Dragonic:offset.x+=Mathf.Sin(age*5+random*3)*age*38;offset.y-=age*age*65;break;
                 case MapElement.Mythic:offset+=Polar(random*Tau+age,age*28,.45f);offset.y+=age*24;break;
+                case MapElement.Metal:offset.y-=age*age*180;break;
+                case MapElement.Crystal:offset*=1+age*.3f;break;
+                case MapElement.Wood:offset.y-=age*age*120;offset.x+=Mathf.Sin(age*3+random*6)*age*10;break;
+                case MapElement.Glass:offset.y+=age*16;break;
+                case MapElement.Hybrid:offset.x+=(random>.5f?1:-1)*age*30;break;
+                case MapElement.Tech:offset=new Vector2(Mathf.Round(offset.x/8)*8,Mathf.Round(offset.y/8)*8);break;
                 case MapElement.Psychic:offset=Polar(Mathf.Atan2(offset.y,offset.x)+age*3,offset.magnitude,.7f);break;
             }
             return offset;
@@ -342,6 +354,12 @@ namespace Aevareth.UI
                     case MapElement.Land: x+=Mathf.Sin(time+seed*6)*6; y-=travel*.9f; break;
                     case MapElement.Dragonic: x+=side*Mathf.Sin(time*2+height*5)*14; y+=travel*.3f; break;
                     case MapElement.Mythic: x+=Mathf.Sin(time*2+height*6)*12; y+=Mathf.Cos(time*2+seed*6)*8; break;
+                    case MapElement.Metal: y-=travel*.6f; break;
+                    case MapElement.Crystal: x+=Mathf.Sin(time+seed*6)*4; y+=travel*.2f; break;
+                    case MapElement.Wood: x+=Mathf.Sin(time*.8f+seed*6)*10; y-=travel*.7f; break;
+                    case MapElement.Glass: y+=travel*.15f; break;
+                    case MapElement.Hybrid: x+=side*Mathf.Sin(time+height*4)*10; break;
+                    case MapElement.Tech: y+=Mathf.Round(travel*.5f/12)*12; break;
                 }
                 float size=(38+Random(i,24)*44)*Mathf.Clamp(_recipe.Spread,.6f,1.25f);
                 Particle(offset+i,new Vector2(x,y),size,time,alpha,seed*360+time*_recipe.Spin*25,21,true);
@@ -420,6 +438,12 @@ namespace Aevareth.UI
                 case MapElement.Land:return 1+Mathf.Round(Mathf.Sin(angle*4)*3)*.035f;
                 case MapElement.Dragonic:return 1+Mathf.Abs(Mathf.Cos(angle*3))*.16f;
                 case MapElement.Mythic:return 1+Mathf.Sin(angle*3+age)*Mathf.Cos(angle*2-age)*.10f;
+                case MapElement.Metal:return 1+Mathf.Round(Mathf.Cos(angle*6)*2)*.04f;
+                case MapElement.Crystal:return 1+Mathf.Abs(Mathf.Sin(angle*5))*.14f;
+                case MapElement.Wood:return 1+Mathf.Sin(angle*8)*.03f;
+                case MapElement.Glass:return 1;
+                case MapElement.Hybrid:return 1+Mathf.Sign(Mathf.Sin(angle))*.06f;
+                case MapElement.Tech:return 1+Mathf.Round(Mathf.Sin(angle*4)*2)*.05f;
                 default:return 1+Mathf.Cos(angle*(_recipe.Variant==1?3:2)+age*2)*.18f;
             }
         }

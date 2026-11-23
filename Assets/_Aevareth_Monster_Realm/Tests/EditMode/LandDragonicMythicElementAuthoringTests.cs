@@ -75,6 +75,25 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
+        public void MetalCrystalWoodGlassHybridTechAdditionsMatchTheirReviewedPlan()
+        {
+            var batch = Author.GetField("_batch", PrivateStatic);
+            object previous = batch.GetValue(null);
+            batch.SetValue(null, Author.GetField("Six", PrivateStatic).GetValue(null));
+            try
+            {
+                foreach (object target in Targets(Plan()))
+                {
+                    string source = File.ReadAllText((string)Field(target, "path")).Replace("\r\n", "\n");
+                    var changes = new List<string>();
+                    Assert.That(Prepare(source, target, changes), Is.EqualTo(source), (string)Field(target, "path") + ": run ApplySixBatch first");
+                    Assert.That(changes, Is.Empty);
+                }
+            }
+            finally { batch.SetValue(null, previous); }
+        }
+
+        [Test]
         public void ImportedSavedOwnersResolveEveryActiveElementSocket()
         {
             foreach (object target in Targets(Plan()))
@@ -118,15 +137,15 @@ namespace Aevareth.Tests.EditMode
                     var array = data.FindProperty(name);
                     if (owner is SkillCardPanel && data.FindProperty("_referenceFace").objectReferenceValue == null && array.arraySize == 0)
                         continue; // Retained celestial compatibility prefab has no parchment face socket.
-                    Assert.That(array.arraySize, Is.EqualTo(13), path + " / " + owner.name + " / " + name);
-                    for (int i = 0; i < 13; i++) Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null, path + " / " + name + " / " + i);
+                    Assert.That(array.arraySize, Is.EqualTo(Elements.All.Count), path + " / " + owner.name + " / " + name);
+                    for (int i = 0; i < Elements.All.Count; i++) Assert.That(array.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null, path + " / " + name + " / " + i);
                 }
                 if (owner is MonsterCodexView codex)
                 {
                     var dropdown = (Dropdown)data.FindProperty("_element").objectReferenceValue;
-                    Assert.That(dropdown.options.Count, Is.EqualTo(14), path);
+                    Assert.That(dropdown.options.Count, Is.EqualTo(Elements.All.Count + 1), path);
                     Assert.That(dropdown.options.Skip(1).Select(o => o.text), Is.EqualTo(Elements.All.Select(Elements.DisplayName)));
-                    foreach (var element in new[] { MapElement.Land, MapElement.Dragonic, MapElement.Mythic })
+                    foreach (var element in Elements.All.Skip(10))
                     {
                         codex.SetFilter(string.Empty, (int)element, CodexDiscovery.All);
                         Assert.That(dropdown.value, Is.EqualTo((int)element + 1));
@@ -136,8 +155,8 @@ namespace Aevareth.Tests.EditMode
                 {
                     var buttons = data.FindProperty("_resupplyButtons");
                     var items = data.FindProperty("_resupplyItems");
-                    Assert.That(buttons.arraySize, Is.EqualTo(13)); Assert.That(items.arraySize, Is.EqualTo(13));
-                    for (int i = 0; i < 13; i++)
+                    Assert.That(buttons.arraySize, Is.EqualTo(Elements.All.Count)); Assert.That(items.arraySize, Is.EqualTo(Elements.All.Count));
+                    for (int i = 0; i < Elements.All.Count; i++)
                     {
                         Assert.That(buttons.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null, path);
                         Assert.That(buttons.GetArrayElementAtIndex(i).objectReferenceValue.name, Is.EqualTo("Resupply_" + ItemIds.Prism((MapElement)i)));
@@ -178,7 +197,7 @@ namespace Aevareth.Tests.EditMode
         public void RecipeElementArraysGrowWhileTwelveDesignSlotsStayTwelve()
         {
             foreach (string name in new[] { "Motifs", "Primaries", "Secondaries", "Spins" })
-                Assert.That(((Array)typeof(SkillVfxRecipes).GetField(name, PrivateStatic).GetValue(null)).Length, Is.EqualTo(13), name);
+                Assert.That(((Array)typeof(SkillVfxRecipes).GetField(name, PrivateStatic).GetValue(null)).Length, Is.EqualTo(Elements.All.Count), name);
             foreach (string name in new[] { "Charges", "Flights", "Contacts", "Residues" })
                 Assert.That(((Array)typeof(SkillVfxRecipes).GetField(name, PrivateStatic).GetValue(null)).Length, Is.EqualTo(12), name);
         }

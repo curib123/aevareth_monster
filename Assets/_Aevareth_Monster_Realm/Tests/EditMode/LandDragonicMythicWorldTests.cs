@@ -33,16 +33,17 @@ namespace Aevareth.Tests.EditMode
                 var view = owner.GetComponentInChildren<WorldSelectionView>(true);
                 var data = new SerializedObject(view); var nodes = data.FindProperty("_nodes");
                 var markers = Enumerable.Range(0, nodes.arraySize).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
-                Assert.That(markers.Select(node => node.Map.Id), Is.EqualTo(PostgameRules.WorldIds.Concat(NewIds)));
+                // Later element batches append after these thirteen without moving them.
+                Assert.That(markers.Take(13).Select(node => node.Map.Id), Is.EqualTo(PostgameRules.WorldIds.Concat(NewIds)));
                 Vector2[] original = { new Vector2(560,930), new Vector2(870,380), new Vector2(1740,360), new Vector2(1320,1070),
                     new Vector2(2240,910), new Vector2(2830,360), new Vector2(1980,1480), new Vector2(2860,1460), new Vector2(3120,970), new Vector2(680,1500) };
                 Assert.That(markers.Take(10).Select(node => node.Position), Is.EqualTo(original));
                 var continents = view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
-                Assert.That(continents.Select(item => item.Map.Id), Is.EquivalentTo(PostgameRules.WorldIds.Concat(NewIds)));
-                Assert.That(view.Scroll.content.GetComponentsInChildren<MapRouteGraphic>(true).Length, Is.EqualTo(12));
+                Assert.That(continents.Select(item => item.Map.Id), Is.SupersetOf(PostgameRules.WorldIds.Concat(NewIds)));
+                Assert.That(view.Scroll.content.GetComponentsInChildren<MapRouteGraphic>(true).Length, Is.EqualTo(markers.Length - 1));
                 Assert.That(view.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(2600f));
                 var registry = new SerializedObject(owner).FindProperty("_courseScenes");
-                Assert.That(registry.arraySize, Is.EqualTo(13));
+                Assert.That(registry.arraySize, Is.EqualTo(markers.Length));
                 for (int i = 0; i < 3; i++)
                 {
                     var entry = registry.GetArrayElementAtIndex(10 + i);
@@ -69,7 +70,7 @@ namespace Aevareth.Tests.EditMode
                     if (maps == null || !maps.isArray) continue;
                     var ids = Enumerable.Range(0, maps.arraySize).Select(i => ((MapDefinition)maps.GetArrayElementAtIndex(i).objectReferenceValue).Id).ToArray();
                     Assert.That(ids.Take(10), Is.EquivalentTo(PostgameRules.WorldIds), component.name);
-                    Assert.That(ids.Skip(10), Is.EqualTo(NewIds), component.name); consumers++;
+                    Assert.That(ids.Skip(10).Take(3), Is.EqualTo(NewIds), component.name); consumers++;
                 }
                 Assert.That(consumers, Is.GreaterThan(0));
             }
@@ -166,7 +167,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void PassagesConnectBothWaysAndTheFinalEasternExitReturnsToDragonspire()
+        public void PassagesConnectBothWaysAndTheFinalEasternExitLeadsOnToSteelcrest()
         {
             var astral = Map("astral-reverie").Nodes.Single(node => node.Id == "world-passage");
             Assert.That(astral.TargetWorldId, Is.EqualTo(NewIds[0])); Assert.That(astral.TargetNodeId, Is.EqualTo("arrival"));
@@ -176,7 +177,7 @@ namespace Aevareth.Tests.EditMode
                 var back = map.Nodes.Single(node => node.Id == "passage-back");
                 Assert.That(back.TargetWorldId, Is.EqualTo(i == 0 ? "astral-reverie" : NewIds[i - 1]));
                 var next = map.Nodes.Single(node => node.Id == "world-passage");
-                Assert.That(next.TargetWorldId, Is.EqualTo(i == 2 ? NewIds[1] : NewIds[i + 1]));
+                Assert.That(next.TargetWorldId, Is.EqualTo(i == 2 ? "steelcrest-citadel" : NewIds[i + 1]));
                 foreach (var node in new[] { back, next }) Assert.That(Map(node.TargetWorldId).Nodes.Any(target => target.Id == node.TargetNodeId), Is.True);
             }
         }

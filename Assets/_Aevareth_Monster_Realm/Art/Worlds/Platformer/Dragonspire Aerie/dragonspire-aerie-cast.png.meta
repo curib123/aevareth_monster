@@ -1,0 +1,422 @@
+fileFormatVersion: 2
+guid: d453c1069869bc44694a9419bef3b87f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3017004950381427117
+    second: dragonspire-aerie-cast_0
+  - first:
+      213: 7174218196255717768
+    second: dragonspire-aerie-cast_1
+  - first:
+      213: -3993438467590360293
+    second: dragonspire-aerie-cast_2
+  - first:
+      213: 7751428425049115213
+    second: dragonspire-aerie-cast_3
+  - first:
+      213: -1243566257460133120
+    second: dragonspire-aerie-cast_4
+  - first:
+      213: -4635377672315317280
+    second: dragonspire-aerie-cast_5
+  - first:
+      213: -9129598024180364606
+    second: dragonspire-aerie-cast_6
+  - first:
+      213: -6648384524679538804
+    second: dragonspire-aerie-cast_7
+  - first:
+      213: 6696154735199181308
+    second: dragonspire-aerie-cast_8
+  - first:
+      213: 1841868600257718179
+    second: dragonspire-aerie-cast_9
+  - first:
+      213: -9159111217080604608
+    second: dragonspire-aerie-cast_10
+  - first:
+      213: 4437754043220323920
+    second: dragonspire-aerie-cast_11
+  - first:
+      213: -934847036687537227
+    second: dragonspire-aerie-cast_12
+  - first:
+      213: -583739255508675182
+    second: dragonspire-aerie-cast_13
+  - first:
+      213: 685605490978097083
+    second: dragonspire-aerie-cast_14
+  - first:
+      213: 986327588526420907
+    second: dragonspire-aerie-cast_15
+  - first:
+      213: 40818223896827419
+    second: dragonspire-aerie-cast_16
+  - first:
+      213: -5945415234118274083
+    second: dragonspire-aerie-cast_17
+  - first:
+      213: -582642547180170548
+    second: dragonspire-aerie-cast_18
+  - first:
+      213: 1228768156504924468
+    second: dragonspire-aerie-cast_19
+  - first:
+      213: -5768602592697374206
+    second: dragonspire-aerie-cast_20
+  - first:
+      213: 5631980419048818706
+    second: dragonspire-aerie-cast_21
+  - first:
+      213: -3401915845356395977
+    second: dragonspire-aerie-cast_22
+  - first:
+      213: 2250728351631839461
+    second: dragonspire-aerie-cast_23
+  - first:
+      213: -4314638060910669801
+    second: dragonspire-aerie-cast_24
+  - first:
+      213: 5869940048364070042
+    second: dragonspire-aerie-cast_25
+  - first:
+      213: -3140735876474309785
+    second: dragonspire-aerie-cast_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 541
+        width: 282
+        height: 477
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12c575984b7d05a479aca50b3d7ed2ed
+      internalID: -1264435335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 542
+        width: 234
+        height: 477
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7042c40fefefd8040b182b6d123bec29
+      internalID: -1392242884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 541
+        width: 275
+        height: 479
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8305214941f1add45b9f167d3013f2e3
+      internalID: 1335136342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 541
+        width: 296
+        height: 463
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc18ca62cba4ef24a9a2319bb14df961
+      internalID: 1771491342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1
+        width: 384
+        height: 519
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8497f2a0cab60f4091b168034219f7c
+      internalID: 669877589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 1
+        width: 377
+        height: 519
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df9d36cb103366349a7606acaf8a9fa9
+      internalID: -1141485081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 2
+        width: 385
+        height: 517
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11700ec0cc7b86843aa230f637703e0d
+      internalID: 508597269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1
+        width: 382
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73b65a417ea20354195e8fe4b97df122
+      internalID: -172060334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e4f662c378eaf454e8a1d54f107975d6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: -1264435335
+      SupportChibi2: -1392242884
+      SupportChibi3: 1335136342
+      SupportChibi4: 1771491342
+      SupportPortrait1: 669877589
+      SupportPortrait2: -1141485081
+      SupportPortrait3: 508597269
+      SupportPortrait4: -172060334
+      dragonspire-aerie-cast_0: 3017004950381427117
+      dragonspire-aerie-cast_1: 7174218196255717768
+      dragonspire-aerie-cast_10: -9159111217080604608
+      dragonspire-aerie-cast_11: 4437754043220323920
+      dragonspire-aerie-cast_12: -934847036687537227
+      dragonspire-aerie-cast_13: -583739255508675182
+      dragonspire-aerie-cast_14: 685605490978097083
+      dragonspire-aerie-cast_15: 986327588526420907
+      dragonspire-aerie-cast_16: 40818223896827419
+      dragonspire-aerie-cast_17: -5945415234118274083
+      dragonspire-aerie-cast_18: -582642547180170548
+      dragonspire-aerie-cast_19: 1228768156504924468
+      dragonspire-aerie-cast_2: -3993438467590360293
+      dragonspire-aerie-cast_20: -5768602592697374206
+      dragonspire-aerie-cast_21: 5631980419048818706
+      dragonspire-aerie-cast_22: -3401915845356395977
+      dragonspire-aerie-cast_23: 2250728351631839461
+      dragonspire-aerie-cast_24: -4314638060910669801
+      dragonspire-aerie-cast_25: 5869940048364070042
+      dragonspire-aerie-cast_26: -3140735876474309785
+      dragonspire-aerie-cast_3: 7751428425049115213
+      dragonspire-aerie-cast_4: -1243566257460133120
+      dragonspire-aerie-cast_5: -4635377672315317280
+      dragonspire-aerie-cast_6: -9129598024180364606
+      dragonspire-aerie-cast_7: -6648384524679538804
+      dragonspire-aerie-cast_8: 6696154735199181308
+      dragonspire-aerie-cast_9: 1841868600257718179
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

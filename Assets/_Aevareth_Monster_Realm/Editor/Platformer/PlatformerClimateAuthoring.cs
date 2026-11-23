@@ -49,6 +49,8 @@ namespace Aevareth.Editor
             ("Umbral Hollow", "Dark"), ("Dawnspire Sanctuary", "Light"), ("Venomfen Marsh", "Poison"),
             ("Astral Reverie", "Psychic"),
             ("Terra Crown Badlands", "Terra"), ("Dragonspire Aerie", "Dragonic"), ("Mythveil Gardens", "Mythic"),
+            ("Steelcrest Citadel", "Metal"), ("Sapphire Spires", "Crystal"), ("Cedarheart Grove", "Wood"), ("Clearpane Terraces", "Glass"),
+            ("Neonvault Sanctum", "Tech"), ("Twinfold Confluence", "Hybrid"), ("Emberfrost Rift", "Hybrid"), ("Stormroot Wilds", "Hybrid"), ("Prismtide Lagoon", "Hybrid"),
         };
 
         // Atlas frames (row-major from the top-left of elemental-shapes.png).
@@ -152,6 +154,37 @@ namespace Aevareth.Editor
                 V("Pearl Drift", 5, L("Pearls", Soft, Edge.Area, 1.2f, (4f, 6f), (.04f, .08f), (-.07f, .08f), (.03f, .12f), C(0xf8d4d8, .35f), C(0xbcebe0, .4f))),
                 V("Opal Petals", 2, L("Petals", Leaf, Edge.Top, .7f, (5f, 7f), (.08f, .12f), (.06f, .15f), (-.18f, -.1f), C(0xf2d6dc, .35f), C(0xd4eee8, .4f), spin: 18f)),
             },
+            ["Metal"] = new[]
+            {
+                V("Steel Glints", 5, L("Glints", Star, Edge.Area, .9f, (1.5f, 2.2f), (.06f, .1f), (-.03f, .03f), (-.03f, .03f), C(0xdfe6ee, .5f), C(0xffffff, .6f), pulse: true)),
+                V("Citadel Haze", 2, L("Haze", Cloud, Edge.Left, .12f, (8f, 10f), (.8f, 1.1f), (.1f, .2f), (0f, .02f), C(0xaab4c2, .04f), C(0xd8dee6, .06f))),
+            },
+            ["Crystal"] = new[]
+            {
+                V("Prism Sparkles", 5, L("Sparkles", Diamond, Edge.Area, 1.1f, (2f, 3f), (.05f, .09f), (-.04f, .04f), (-.02f, .05f), C(0x8fa4ff, .45f), C(0xe6f0ff, .6f), pulse: true)),
+                V("Quartz Motes", 2, L("Motes", Soft, Edge.Bottom, .9f, (4f, 6f), (.04f, .07f), (-.05f, .05f), (.06f, .16f), C(0xb9c6ff, .3f), C(0xffffff, .35f))),
+            },
+            ["Wood"] = new[]
+            {
+                V("Drifting Sawdust", 5, L("Dust", Soft, Edge.Area, 1.1f, (4f, 6f), (.04f, .07f), (-.06f, .08f), (-.04f, .04f), C(0xd9a46a, .3f), C(0xf0cf98, .4f))),
+                V("Amber Leaves", 2, L("Leaves", Leaf, Edge.Top, .7f, (6f, 8f), (.12f, .2f), (-.3f, -.1f), (-.45f, -.3f), C(0xb8642e, .5f), C(0xd99a4a, .5f), spin: 45f, sway: .25f)),
+            },
+            ["Glass"] = new[]
+            {
+                V("Glass Glimmers", 5, L("Glimmers", Disc, Edge.Area, .8f, (2f, 3f), (.05f, .08f), (-.02f, .02f), (0f, .04f), C(0x9ff0e4, .4f), C(0xffffff, .5f), pulse: true)),
+                V("Sea Mist", 2, L("Mist", Cloud, Edge.Bottom, .15f, (9f, 11f), (1f, 1.5f), (.02f, .08f), (.02f, .06f), C(0x9ee6da, .05f), C(0xe6fbf7, .07f))),
+            },
+            ["Hybrid"] = new[]
+            {
+                V("Twin Motes", 5, L("Warm", Soft, Edge.Left, 1f, (5f, 7f), (.04f, .07f), (.08f, .18f), (-.02f, .04f), C(0xffb36b, .35f), C(0xffd79a, .4f)),
+                    L("Cool", Soft, Edge.Area, 1f, (5f, 7f), (.04f, .07f), (-.18f, -.08f), (-.02f, .04f), C(0x7fb6ff, .35f), C(0xbfe0ff, .4f))),
+                V("Seam Glints", 2, L("Glints", Star, Edge.Area, .6f, (1.5f, 2.2f), (.06f, .1f), (0f, 0f), (0f, .03f), C(0xffd27a, .5f), C(0xff7a95, .5f), pulse: true)),
+            },
+            ["Tech"] = new[]
+            {
+                V("Signal Nodes", 5, L("Nodes", Dots, Edge.Area, 1f, (2f, 3f), (.04f, .07f), (0f, 0f), (.02f, .06f), C(0xb77bff, .45f), C(0xe3c8ff, .55f), pulse: true)),
+                V("Circuit Haze", 2, L("Haze", Cloud, Edge.Left, .12f, (8f, 10f), (.8f, 1.1f), (.1f, .2f), (0f, .02f), C(0x7a4fb8, .05f), C(0xc8a8ff, .06f))),
+            },
             ["Psychic"] = new[]
             {
                 V("Violet Motes", 4, L("Motes", Soft, Edge.Area, 3f, (4f, 6f), (.05f, .1f), (-.15f, .15f), (-.1f, .2f), C(0xc08aff, .65f), C(0xff9ae8, .7f), sway: .3f),
@@ -228,7 +261,7 @@ namespace Aevareth.Editor
 
         internal static GameObject EnsureAdditionalPrefab(string element)
         {
-            if (element != "Terra" && element != "Dragonic" && element != "Mythic") throw new ArgumentException(element);
+            if (!PlatformerWorldSceneAuthoring.AdditionalBatches.Any(batch => batch.Climates.Contains(element))) throw new ArgumentException(element);
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(element));
             if (existing != null) return existing;
             var material = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);

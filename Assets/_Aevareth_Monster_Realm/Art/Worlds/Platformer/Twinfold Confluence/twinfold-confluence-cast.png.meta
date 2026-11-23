@@ -1,0 +1,410 @@
+fileFormatVersion: 2
+guid: d4379bbaf29369c4aa72523e7d76cd7a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4181275095116969091
+    second: twinfold-confluence-cast_0
+  - first:
+      213: 7325801972805258203
+    second: twinfold-confluence-cast_1
+  - first:
+      213: -8517938699025994541
+    second: twinfold-confluence-cast_2
+  - first:
+      213: -5347485166625004481
+    second: twinfold-confluence-cast_3
+  - first:
+      213: 475146650891995340
+    second: twinfold-confluence-cast_4
+  - first:
+      213: 1558868810790956197
+    second: twinfold-confluence-cast_5
+  - first:
+      213: -853400601075860683
+    second: twinfold-confluence-cast_6
+  - first:
+      213: 7056034099116623612
+    second: twinfold-confluence-cast_7
+  - first:
+      213: -9103210133725186172
+    second: twinfold-confluence-cast_8
+  - first:
+      213: 8566389805302254371
+    second: twinfold-confluence-cast_9
+  - first:
+      213: 1985851922285896132
+    second: twinfold-confluence-cast_10
+  - first:
+      213: 6817670963448224618
+    second: twinfold-confluence-cast_11
+  - first:
+      213: -1320199491488783858
+    second: twinfold-confluence-cast_12
+  - first:
+      213: -7853103029952907083
+    second: twinfold-confluence-cast_13
+  - first:
+      213: -3379916351343885932
+    second: twinfold-confluence-cast_14
+  - first:
+      213: -9118133305670879879
+    second: twinfold-confluence-cast_15
+  - first:
+      213: -7016677308430546896
+    second: twinfold-confluence-cast_16
+  - first:
+      213: 1161045365712279317
+    second: twinfold-confluence-cast_17
+  - first:
+      213: -1796397433469130004
+    second: twinfold-confluence-cast_18
+  - first:
+      213: -4576924727679971875
+    second: twinfold-confluence-cast_19
+  - first:
+      213: 6250199205450556884
+    second: twinfold-confluence-cast_20
+  - first:
+      213: -5354641098023522701
+    second: twinfold-confluence-cast_21
+  - first:
+      213: -6467900042128104326
+    second: twinfold-confluence-cast_22
+  - first:
+      213: 2881872267005195328
+    second: twinfold-confluence-cast_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 531
+        width: 265
+        height: 485
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7f082be1259045429b9d3dc08b833f7
+      internalID: -1448225788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 530
+        width: 253
+        height: 485
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d746de7c6cd3d4449bee42490939d193
+      internalID: -2058963406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 530
+        width: 259
+        height: 490
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 121ffda621b43df498f4d6f7b29a5d30
+      internalID: -510618151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 530
+        width: 301
+        height: 491
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60d5397c6973ab543a343a9900d072b6
+      internalID: -56339425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 3
+        width: 380
+        height: 506
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f41c4480d7fb724abb47498bb6ac80c
+      internalID: -1776664788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 3
+        width: 381
+        height: 506
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e818381028bd99149b333065d6649aee
+      internalID: 1942952724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 4
+        width: 378
+        height: 507
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e359f235c9175c44963fbcc88059c84
+      internalID: -1559662782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 4
+        width: 385
+        height: 506
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78f60114c8f5bad4db655cbb33cec1aa
+      internalID: -1255243283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a51ceaca1ecbdb441bc6e0aa16356410
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: -1448225788
+      SupportChibi2: -2058963406
+      SupportChibi3: -510618151
+      SupportChibi4: -56339425
+      SupportPortrait1: -1776664788
+      SupportPortrait2: 1942952724
+      SupportPortrait3: -1559662782
+      SupportPortrait4: -1255243283
+      twinfold-confluence-cast_0: -4181275095116969091
+      twinfold-confluence-cast_1: 7325801972805258203
+      twinfold-confluence-cast_10: 1985851922285896132
+      twinfold-confluence-cast_11: 6817670963448224618
+      twinfold-confluence-cast_12: -1320199491488783858
+      twinfold-confluence-cast_13: -7853103029952907083
+      twinfold-confluence-cast_14: -3379916351343885932
+      twinfold-confluence-cast_15: -9118133305670879879
+      twinfold-confluence-cast_16: -7016677308430546896
+      twinfold-confluence-cast_17: 1161045365712279317
+      twinfold-confluence-cast_18: -1796397433469130004
+      twinfold-confluence-cast_19: -4576924727679971875
+      twinfold-confluence-cast_2: -8517938699025994541
+      twinfold-confluence-cast_20: 6250199205450556884
+      twinfold-confluence-cast_21: -5354641098023522701
+      twinfold-confluence-cast_22: -6467900042128104326
+      twinfold-confluence-cast_23: 2881872267005195328
+      twinfold-confluence-cast_3: -5347485166625004481
+      twinfold-confluence-cast_4: 475146650891995340
+      twinfold-confluence-cast_5: 1558868810790956197
+      twinfold-confluence-cast_6: -853400601075860683
+      twinfold-confluence-cast_7: 7056034099116623612
+      twinfold-confluence-cast_8: -9103210133725186172
+      twinfold-confluence-cast_9: 8566389805302254371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

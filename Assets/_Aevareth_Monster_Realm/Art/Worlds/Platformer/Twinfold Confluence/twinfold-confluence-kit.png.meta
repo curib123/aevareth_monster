@@ -1,0 +1,438 @@
+fileFormatVersion: 2
+guid: 255a228ab3811274eac3452d5aa54f63
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5884068488674284252
+    second: twinfold-confluence-kit_0
+  - first:
+      213: -8016647608136401931
+    second: twinfold-confluence-kit_1
+  - first:
+      213: 3683410351789829156
+    second: twinfold-confluence-kit_2
+  - first:
+      213: -387759733796847767
+    second: twinfold-confluence-kit_3
+  - first:
+      213: -6963147272434247742
+    second: twinfold-confluence-kit_4
+  - first:
+      213: -7136921184810525518
+    second: twinfold-confluence-kit_5
+  - first:
+      213: -674348801211012178
+    second: twinfold-confluence-kit_6
+  - first:
+      213: -6258572112295406480
+    second: twinfold-confluence-kit_7
+  - first:
+      213: 9085718037234317606
+    second: twinfold-confluence-kit_8
+  - first:
+      213: -3019770760746266724
+    second: twinfold-confluence-kit_9
+  - first:
+      213: 9095379972599311327
+    second: twinfold-confluence-kit_10
+  - first:
+      213: -897747896862879421
+    second: twinfold-confluence-kit_11
+  - first:
+      213: -7415398907773612626
+    second: twinfold-confluence-kit_12
+  - first:
+      213: -9173689677496223507
+    second: twinfold-confluence-kit_13
+  - first:
+      213: -2672885016808054673
+    second: twinfold-confluence-kit_14
+  - first:
+      213: -3021496308385301871
+    second: twinfold-confluence-kit_15
+  - first:
+      213: -4583240935657356054
+    second: twinfold-confluence-kit_16
+  - first:
+      213: -3582577375556986846
+    second: twinfold-confluence-kit_17
+  - first:
+      213: -3214163226334952976
+    second: twinfold-confluence-kit_18
+  - first:
+      213: 175015724562400142
+    second: twinfold-confluence-kit_19
+  - first:
+      213: -3592383998293619629
+    second: twinfold-confluence-kit_20
+  - first:
+      213: -8968914034076097626
+    second: twinfold-confluence-kit_21
+  - first:
+      213: -4226893470245898980
+    second: twinfold-confluence-kit_22
+  - first:
+      213: 3864413095827915647
+    second: twinfold-confluence-kit_23
+  - first:
+      213: 3542935550035974718
+    second: twinfold-confluence-kit_24
+  - first:
+      213: 4442804725252862860
+    second: twinfold-confluence-kit_25
+  - first:
+      213: 1723314881677698967
+    second: twinfold-confluence-kit_26
+  - first:
+      213: -3399633918141391283
+    second: twinfold-confluence-kit_27
+  - first:
+      213: -6361593451515280138
+    second: twinfold-confluence-kit_28
+  - first:
+      213: 5278726790055712373
+    second: twinfold-confluence-kit_29
+  - first:
+      213: -8588620086452684468
+    second: twinfold-confluence-kit_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 651
+        width: 378
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b26a5a99b974e4083cebb76aa08577
+      internalID: 1503225680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 582
+        width: 370
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 640ba887ec2458e4eb6cba93671b90d7
+      internalID: 554491280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 568
+        width: 425
+        height: 446
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fba870b5552d31544982627ddc481400
+      internalID: -1042931009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 591
+        width: 310
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42253b6a29b579248bea6f1aa659a545
+      internalID: 957028052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 10
+        width: 279
+        height: 506
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8edefb01a61232a4eb9d83eb24ccb090
+      internalID: -527510026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 8
+        width: 261
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 722bf810859b4e34e97d3d6b8c5bee65
+      internalID: -1863384243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 12
+        width: 382
+        height: 511
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8d97eabf941e9f488486bb4a0e5bf7c
+      internalID: 2095558258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 11
+        width: 372
+        height: 514
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e852affcdb9957439cb455260c46925
+      internalID: -1908069793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 30dce5c6d6236834d8a46fdcc8a09a89
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: 957028052
+      Landmark: -1042931009
+      NpcChibi: -527510026
+      NpcPortrait: 2095558258
+      Platform: 1503225680
+      Terrain: 554491280
+      TrainerChibi: -1863384243
+      TrainerPortrait: -1908069793
+      twinfold-confluence-kit_0: -5884068488674284252
+      twinfold-confluence-kit_1: -8016647608136401931
+      twinfold-confluence-kit_10: 9095379972599311327
+      twinfold-confluence-kit_11: -897747896862879421
+      twinfold-confluence-kit_12: -7415398907773612626
+      twinfold-confluence-kit_13: -9173689677496223507
+      twinfold-confluence-kit_14: -2672885016808054673
+      twinfold-confluence-kit_15: -3021496308385301871
+      twinfold-confluence-kit_16: -4583240935657356054
+      twinfold-confluence-kit_17: -3582577375556986846
+      twinfold-confluence-kit_18: -3214163226334952976
+      twinfold-confluence-kit_19: 175015724562400142
+      twinfold-confluence-kit_2: 3683410351789829156
+      twinfold-confluence-kit_20: -3592383998293619629
+      twinfold-confluence-kit_21: -8968914034076097626
+      twinfold-confluence-kit_22: -4226893470245898980
+      twinfold-confluence-kit_23: 3864413095827915647
+      twinfold-confluence-kit_24: 3542935550035974718
+      twinfold-confluence-kit_25: 4442804725252862860
+      twinfold-confluence-kit_26: 1723314881677698967
+      twinfold-confluence-kit_27: -3399633918141391283
+      twinfold-confluence-kit_28: -6361593451515280138
+      twinfold-confluence-kit_29: 5278726790055712373
+      twinfold-confluence-kit_3: -387759733796847767
+      twinfold-confluence-kit_30: -8588620086452684468
+      twinfold-confluence-kit_4: -6963147272434247742
+      twinfold-confluence-kit_5: -7136921184810525518
+      twinfold-confluence-kit_6: -674348801211012178
+      twinfold-confluence-kit_7: -6258572112295406480
+      twinfold-confluence-kit_8: 9085718037234317606
+      twinfold-confluence-kit_9: -3019770760746266724
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

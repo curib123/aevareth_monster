@@ -56,6 +56,42 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Astral Reverie.unity
     guid: c364f9e7093c7c446923b01041e5b105
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Terra Crown Badlands.unity
+    guid: 0118d3f9125eba549a3ef4f58554be29
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Dragonspire Aerie.unity
+    guid: 83e04eea6b84f0e41835bef2f24908e1
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Mythveil Gardens.unity
+    guid: bd0fbd7aa7df08546a8108699dde54b3
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Steelcrest Citadel.unity
+    guid: 4670f9a9d34a8854f9b20ee9ad68401d
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Sapphire Spires.unity
+    guid: 34f8efede3dd5314888d8dad73b6a987
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Cedarheart Grove.unity
+    guid: bc8813d01f5cc7642aa1df453e0dea96
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Clearpane Terraces.unity
+    guid: 607da236e937c984c922b0bcf84c1ec2
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Neonvault Sanctum.unity
+    guid: a387be1bf55355a4d84f25e1bace575f
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Twinfold Confluence.unity
+    guid: 1a14533771343a54d87c30b9cb86804b
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Emberfrost Rift.unity
+    guid: d2b983c61897aa045971bcd2456599c8
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Stormroot Wilds.unity
+    guid: 6f84c098ef896c349b5d1b07f0c8637f
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Prismtide Lagoon.unity
+    guid: 278ab821c1f4d38429ccb89722557596
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

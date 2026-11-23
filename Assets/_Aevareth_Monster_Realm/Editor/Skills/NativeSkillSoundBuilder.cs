@@ -125,6 +125,12 @@ namespace Aevareth.Editor
                     case MapElement.Land:texture=.55*lowNoise+.2*Sine(p*.57)*Math.Exp(-u*12)+.12*hiss*Math.Exp(-u*20);break;
                     case MapElement.Dragonic:texture=.25*Sine(p*.83+Sine(p*1.7)*.4)+.26*lowNoise+.18*Sine(p*2.4)*Math.Exp(-u*6);break;
                     case MapElement.Mythic:texture=.19*Sine(p*1.5)+.17*Sine(p*2.51)*Math.Exp(-u*4)+.12*Sine(p*3.76)+.12*hiss;break;
+                    case MapElement.Metal:texture=.3*Sine(p*.92)*Math.Exp(-u*5)+.18*Sine(p*2.54)*Math.Exp(-u*7)+.15*lowNoise;break;
+                    case MapElement.Crystal:texture=.2*Sine(p*2.2)*Math.Exp(-u*5)+.16*Sine(p*3.3)*Math.Exp(-u*6)+.1*hiss;break;
+                    case MapElement.Wood:texture=.4*lowNoise*Math.Exp(-u*10)+.22*Sine(p*.6)*Math.Exp(-u*9);break;
+                    case MapElement.Glass:texture=.24*Sine(p*2.0)*Math.Exp(-u*3)+.08*hiss;break;
+                    case MapElement.Hybrid:texture=.2*Sine(p*.75)+.2*Sine(p*1.5)*Math.Exp(-u*4)+.12*lowNoise;break;
+                    case MapElement.Tech:texture=.22*Math.Sign(Sine(p*1.8))*Math.Exp(-u*8)+.15*Sine(p*.4);break;
                     case MapElement.Poison:texture=.22*Sine(p*.8+Sine(t*16))+.4*lowNoise+.22*hiss*Math.Abs(Sine(t*19));break;
                     default:texture=.21*Sine(p*2+Sine(p*.51))+.2*Sine(p*2.037)+.14*Sine(p*3.017)+.2*hiss;break;
                 }

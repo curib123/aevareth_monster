@@ -1,0 +1,137 @@
+{
+ "id": "steelcrest-citadel",
+ "environment_row_boundaries_from_top": [
+  342,
+  683
+ ],
+ "kit_cells": [
+  {
+   "name": "Platform",
+   "x": 3,
+   "y": 196,
+   "width": 383,
+   "height": 193
+  },
+  {
+   "name": "Terrain",
+   "x": 386,
+   "y": 76,
+   "width": 373,
+   "height": 378
+  },
+  {
+   "name": "Landmark",
+   "x": 768,
+   "y": 5,
+   "width": 387,
+   "height": 450
+  },
+  {
+   "name": "Decoration",
+   "x": 1156,
+   "y": 202,
+   "width": 374,
+   "height": 235
+  },
+  {
+   "name": "NpcChibi",
+   "x": 53,
+   "y": 511,
+   "width": 289,
+   "height": 509
+  },
+  {
+   "name": "TrainerChibi",
+   "x": 436,
+   "y": 511,
+   "width": 259,
+   "height": 509
+  },
+  {
+   "name": "NpcPortrait",
+   "x": 759,
+   "y": 511,
+   "width": 389,
+   "height": 505
+  },
+  {
+   "name": "TrainerPortrait",
+   "x": 1152,
+   "y": 510,
+   "width": 379,
+   "height": 505
+  }
+ ],
+ "cast_cells": [
+  {
+   "name": "SupportChibi1",
+   "x": 36,
+   "y": 6,
+   "width": 282,
+   "height": 480
+  },
+  {
+   "name": "SupportChibi2",
+   "x": 438,
+   "y": 10,
+   "width": 255,
+   "height": 476
+  },
+  {
+   "name": "SupportChibi3",
+   "x": 824,
+   "y": 6,
+   "width": 253,
+   "height": 481
+  },
+  {
+   "name": "SupportChibi4",
+   "x": 1182,
+   "y": 4,
+   "width": 319,
+   "height": 481
+  },
+  {
+   "name": "SupportPortrait1",
+   "x": 1,
+   "y": 497,
+   "width": 381,
+   "height": 523
+  },
+  {
+   "name": "SupportPortrait2",
+   "x": 385,
+   "y": 503,
+   "width": 380,
+   "height": 517
+  },
+  {
+   "name": "SupportPortrait3",
+   "x": 768,
+   "y": 501,
+   "width": 380,
+   "height": 519
+  },
+  {
+   "name": "SupportPortrait4",
+   "x": 1154,
+   "y": 499,
+   "width": 380,
+   "height": 521
+  }
+ ],
+ "platform_walking_edge_y_from_top": 222.0,
+ "terrain_walking_edge_y_from_top": 103.0,
+ "battle": {
+  "width": 941,
+  "height": 1672,
+  "player_contact_from_top": {
+   "x": 282.0,
+   "y": 1321.0
+  },
+  "enemy_contact_from_top": {
+   "x": 649.0,
+   "y": 853.0
+  }
+ }
+}

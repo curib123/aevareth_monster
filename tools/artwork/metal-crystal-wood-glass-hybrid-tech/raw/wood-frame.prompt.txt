@@ -1,0 +1,1 @@
+Derived, not generated: tools recolor of Art/UI/Generated/Frames/skill_frame_terra.png trim to the element color (see README).

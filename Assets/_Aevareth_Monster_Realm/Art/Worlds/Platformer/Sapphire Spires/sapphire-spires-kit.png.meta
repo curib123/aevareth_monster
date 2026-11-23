@@ -1,0 +1,590 @@
+fileFormatVersion: 2
+guid: d7401590208beaa4f881399fad48f4ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4980798349001863975
+    second: sapphire-spires-kit_0
+  - first:
+      213: 415769972079651274
+    second: sapphire-spires-kit_1
+  - first:
+      213: -7072629746133313743
+    second: sapphire-spires-kit_2
+  - first:
+      213: -8465128155401409582
+    second: sapphire-spires-kit_3
+  - first:
+      213: -5675463231004117842
+    second: sapphire-spires-kit_4
+  - first:
+      213: 8973024320192030409
+    second: sapphire-spires-kit_5
+  - first:
+      213: 1641460254915402694
+    second: sapphire-spires-kit_6
+  - first:
+      213: -7652795722913223351
+    second: sapphire-spires-kit_7
+  - first:
+      213: 3194189332474414501
+    second: sapphire-spires-kit_8
+  - first:
+      213: -2236010018631963136
+    second: sapphire-spires-kit_9
+  - first:
+      213: 8926753343351160051
+    second: sapphire-spires-kit_10
+  - first:
+      213: -455783511512332637
+    second: sapphire-spires-kit_11
+  - first:
+      213: -8775734954871977269
+    second: sapphire-spires-kit_12
+  - first:
+      213: -2464091419891160840
+    second: sapphire-spires-kit_13
+  - first:
+      213: 5718426668921340264
+    second: sapphire-spires-kit_14
+  - first:
+      213: 7440713881338778312
+    second: sapphire-spires-kit_15
+  - first:
+      213: 3554865114508644687
+    second: sapphire-spires-kit_16
+  - first:
+      213: -4166788885590109529
+    second: sapphire-spires-kit_17
+  - first:
+      213: -1139885451064442245
+    second: sapphire-spires-kit_18
+  - first:
+      213: -1435072476988323732
+    second: sapphire-spires-kit_19
+  - first:
+      213: -2923653058809869558
+    second: sapphire-spires-kit_20
+  - first:
+      213: 6410420219358053950
+    second: sapphire-spires-kit_21
+  - first:
+      213: 522306576061788258
+    second: sapphire-spires-kit_22
+  - first:
+      213: -4241232701910650934
+    second: sapphire-spires-kit_23
+  - first:
+      213: -4554989259638650957
+    second: sapphire-spires-kit_24
+  - first:
+      213: 718631186118545339
+    second: sapphire-spires-kit_25
+  - first:
+      213: -7219525831832262211
+    second: sapphire-spires-kit_26
+  - first:
+      213: -5127225379532253279
+    second: sapphire-spires-kit_27
+  - first:
+      213: 5210553780655600689
+    second: sapphire-spires-kit_28
+  - first:
+      213: 434575485545207244
+    second: sapphire-spires-kit_29
+  - first:
+      213: 1580413518705269671
+    second: sapphire-spires-kit_30
+  - first:
+      213: 8150901410153745855
+    second: sapphire-spires-kit_31
+  - first:
+      213: -4132507014230598725
+    second: sapphire-spires-kit_32
+  - first:
+      213: 5193188041030910447
+    second: sapphire-spires-kit_33
+  - first:
+      213: -2621980113249185490
+    second: sapphire-spires-kit_34
+  - first:
+      213: 838161989148476645
+    second: sapphire-spires-kit_35
+  - first:
+      213: 7229776613068190282
+    second: sapphire-spires-kit_36
+  - first:
+      213: -5718089835621260277
+    second: sapphire-spires-kit_37
+  - first:
+      213: 4672084063082940706
+    second: sapphire-spires-kit_38
+  - first:
+      213: -1590951202223741477
+    second: sapphire-spires-kit_39
+  - first:
+      213: -6458234101102464062
+    second: sapphire-spires-kit_40
+  - first:
+      213: -6423183430771492193
+    second: sapphire-spires-kit_41
+  - first:
+      213: 1295546777254913012
+    second: sapphire-spires-kit_42
+  - first:
+      213: -8850270843186809091
+    second: sapphire-spires-kit_43
+  - first:
+      213: 7064820493365114976
+    second: sapphire-spires-kit_44
+  - first:
+      213: -7009398522175664826
+    second: sapphire-spires-kit_45
+  - first:
+      213: 2735748680160886677
+    second: sapphire-spires-kit_46
+  - first:
+      213: -7050356801856934147
+    second: sapphire-spires-kit_47
+  - first:
+      213: -8001175296579468844
+    second: sapphire-spires-kit_48
+  - first:
+      213: 7740714855604846778
+    second: sapphire-spires-kit_49
+  - first:
+      213: -1881228041692277977
+    second: sapphire-spires-kit_50
+  - first:
+      213: 4018779832173247404
+    second: sapphire-spires-kit_51
+  - first:
+      213: -2550519352742582493
+    second: sapphire-spires-kit_52
+  - first:
+      213: -7237721858172927868
+    second: sapphire-spires-kit_53
+  - first:
+      213: -503821437775380698
+    second: sapphire-spires-kit_54
+  - first:
+      213: -5083014951942919523
+    second: sapphire-spires-kit_55
+  - first:
+      213: -5162865603524050378
+    second: sapphire-spires-kit_56
+  - first:
+      213: -922217107827054182
+    second: sapphire-spires-kit_57
+  - first:
+      213: -6944694727242421516
+    second: sapphire-spires-kit_58
+  - first:
+      213: 6007460149070910326
+    second: sapphire-spires-kit_59
+  - first:
+      213: 852248429441665605
+    second: sapphire-spires-kit_60
+  - first:
+      213: 4914358661925669526
+    second: sapphire-spires-kit_61
+  - first:
+      213: 4770005685993217877
+    second: sapphire-spires-kit_62
+  - first:
+      213: -3529767589872031040
+    second: sapphire-spires-kit_63
+  - first:
+      213: 6538243654409266205
+    second: sapphire-spires-kit_64
+  - first:
+      213: -1719228790824988139
+    second: sapphire-spires-kit_65
+  - first:
+      213: 4627501622740781560
+    second: sapphire-spires-kit_66
+  - first:
+      213: -2861177989159087462
+    second: sapphire-spires-kit_67
+  - first:
+      213: 1751783707239337343
+    second: sapphire-spires-kit_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 681
+        width: 362
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b468a49e85511a64b9c24c49d4e1652c
+      internalID: 714152509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 597
+        width: 369
+        height: 332
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b98efaf0f19d7742871ae8e26e45121
+      internalID: -1800663304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 580
+        width: 373
+        height: 418
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae205da2e862f64d9fa5c36290059bf
+      internalID: 1312949260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 606
+        width: 365
+        height: 282
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d96c9b0aa162f144b9c8109bbba13653
+      internalID: -1081148969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 10
+        width: 292
+        height: 485
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 917e9f3b1b8a5a94d8113d9c0b6da3a1
+      internalID: 1422889317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 9
+        width: 258
+        height: 502
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb6b16fbbf8fc74294bc9fe4ce8623c
+      internalID: -370802388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 17
+        width: 366
+        height: 482
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5dc2dffba7a06f4082bb82b6f040679
+      internalID: -178352990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 17
+        width: 369
+        height: 494
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf51baf89dc27e478ee976569b9b4c2
+      internalID: 433729619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4148e8aa89608f04eb7c11a1b0dad18b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -1081148969
+      Landmark: 1312949260
+      NpcChibi: 1422889317
+      NpcPortrait: -178352990
+      Platform: 714152509
+      Terrain: -1800663304
+      TrainerChibi: -370802388
+      TrainerPortrait: 433729619
+      sapphire-spires-kit_0: -4980798349001863975
+      sapphire-spires-kit_1: 415769972079651274
+      sapphire-spires-kit_10: 8926753343351160051
+      sapphire-spires-kit_11: -455783511512332637
+      sapphire-spires-kit_12: -8775734954871977269
+      sapphire-spires-kit_13: -2464091419891160840
+      sapphire-spires-kit_14: 5718426668921340264
+      sapphire-spires-kit_15: 7440713881338778312
+      sapphire-spires-kit_16: 3554865114508644687
+      sapphire-spires-kit_17: -4166788885590109529
+      sapphire-spires-kit_18: -1139885451064442245
+      sapphire-spires-kit_19: -1435072476988323732
+      sapphire-spires-kit_2: -7072629746133313743
+      sapphire-spires-kit_20: -2923653058809869558
+      sapphire-spires-kit_21: 6410420219358053950
+      sapphire-spires-kit_22: 522306576061788258
+      sapphire-spires-kit_23: -4241232701910650934
+      sapphire-spires-kit_24: -4554989259638650957
+      sapphire-spires-kit_25: 718631186118545339
+      sapphire-spires-kit_26: -7219525831832262211
+      sapphire-spires-kit_27: -5127225379532253279
+      sapphire-spires-kit_28: 5210553780655600689
+      sapphire-spires-kit_29: 434575485545207244
+      sapphire-spires-kit_3: -8465128155401409582
+      sapphire-spires-kit_30: 1580413518705269671
+      sapphire-spires-kit_31: 8150901410153745855
+      sapphire-spires-kit_32: -4132507014230598725
+      sapphire-spires-kit_33: 5193188041030910447
+      sapphire-spires-kit_34: -2621980113249185490
+      sapphire-spires-kit_35: 838161989148476645
+      sapphire-spires-kit_36: 7229776613068190282
+      sapphire-spires-kit_37: -5718089835621260277
+      sapphire-spires-kit_38: 4672084063082940706
+      sapphire-spires-kit_39: -1590951202223741477
+      sapphire-spires-kit_4: -5675463231004117842
+      sapphire-spires-kit_40: -6458234101102464062
+      sapphire-spires-kit_41: -6423183430771492193
+      sapphire-spires-kit_42: 1295546777254913012
+      sapphire-spires-kit_43: -8850270843186809091
+      sapphire-spires-kit_44: 7064820493365114976
+      sapphire-spires-kit_45: -7009398522175664826
+      sapphire-spires-kit_46: 2735748680160886677
+      sapphire-spires-kit_47: -7050356801856934147
+      sapphire-spires-kit_48: -8001175296579468844
+      sapphire-spires-kit_49: 7740714855604846778
+      sapphire-spires-kit_5: 8973024320192030409
+      sapphire-spires-kit_50: -1881228041692277977
+      sapphire-spires-kit_51: 4018779832173247404
+      sapphire-spires-kit_52: -2550519352742582493
+      sapphire-spires-kit_53: -7237721858172927868
+      sapphire-spires-kit_54: -503821437775380698
+      sapphire-spires-kit_55: -5083014951942919523
+      sapphire-spires-kit_56: -5162865603524050378
+      sapphire-spires-kit_57: -922217107827054182
+      sapphire-spires-kit_58: -6944694727242421516
+      sapphire-spires-kit_59: 6007460149070910326
+      sapphire-spires-kit_6: 1641460254915402694
+      sapphire-spires-kit_60: 852248429441665605
+      sapphire-spires-kit_61: 4914358661925669526
+      sapphire-spires-kit_62: 4770005685993217877
+      sapphire-spires-kit_63: -3529767589872031040
+      sapphire-spires-kit_64: 6538243654409266205
+      sapphire-spires-kit_65: -1719228790824988139
+      sapphire-spires-kit_66: 4627501622740781560
+      sapphire-spires-kit_67: -2861177989159087462
+      sapphire-spires-kit_68: 1751783707239337343
+      sapphire-spires-kit_7: -7652795722913223351
+      sapphire-spires-kit_8: 3194189332474414501
+      sapphire-spires-kit_9: -2236010018631963136
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

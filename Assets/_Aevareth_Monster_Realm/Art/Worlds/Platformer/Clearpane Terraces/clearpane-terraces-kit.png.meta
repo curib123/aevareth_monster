@@ -1,0 +1,454 @@
+fileFormatVersion: 2
+guid: d4cc756214827214895665155088bb5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3487646465852377501
+    second: clearpane-terraces-kit_0
+  - first:
+      213: -8716548150952749401
+    second: clearpane-terraces-kit_1
+  - first:
+      213: -8372334408099295604
+    second: clearpane-terraces-kit_2
+  - first:
+      213: 1541777781110289921
+    second: clearpane-terraces-kit_3
+  - first:
+      213: 7502240619102595125
+    second: clearpane-terraces-kit_4
+  - first:
+      213: -1997650635853807081
+    second: clearpane-terraces-kit_5
+  - first:
+      213: 3027483197757054090
+    second: clearpane-terraces-kit_6
+  - first:
+      213: -6045327164471605700
+    second: clearpane-terraces-kit_7
+  - first:
+      213: -1475535190253378673
+    second: clearpane-terraces-kit_8
+  - first:
+      213: 890390546706874399
+    second: clearpane-terraces-kit_9
+  - first:
+      213: -4788854269466145839
+    second: clearpane-terraces-kit_10
+  - first:
+      213: 424527647502981633
+    second: clearpane-terraces-kit_11
+  - first:
+      213: -199564065488494447
+    second: clearpane-terraces-kit_12
+  - first:
+      213: 1746600957081278526
+    second: clearpane-terraces-kit_13
+  - first:
+      213: -7905169955495039824
+    second: clearpane-terraces-kit_14
+  - first:
+      213: 365242525926314969
+    second: clearpane-terraces-kit_15
+  - first:
+      213: 1210266117851067923
+    second: clearpane-terraces-kit_16
+  - first:
+      213: -5024243343964592644
+    second: clearpane-terraces-kit_17
+  - first:
+      213: 8189732386186545990
+    second: clearpane-terraces-kit_18
+  - first:
+      213: 4731116395678916380
+    second: clearpane-terraces-kit_19
+  - first:
+      213: -5398314114598522367
+    second: clearpane-terraces-kit_20
+  - first:
+      213: 3535261671769854234
+    second: clearpane-terraces-kit_21
+  - first:
+      213: 3010372391165385895
+    second: clearpane-terraces-kit_22
+  - first:
+      213: -5413547312185347751
+    second: clearpane-terraces-kit_23
+  - first:
+      213: 5179014399671263495
+    second: clearpane-terraces-kit_24
+  - first:
+      213: -6450022483834455656
+    second: clearpane-terraces-kit_25
+  - first:
+      213: -7932846971253485008
+    second: clearpane-terraces-kit_26
+  - first:
+      213: 6909437021064530360
+    second: clearpane-terraces-kit_27
+  - first:
+      213: -3216482866777118311
+    second: clearpane-terraces-kit_28
+  - first:
+      213: 2606592390321167261
+    second: clearpane-terraces-kit_29
+  - first:
+      213: 6898285419139011393
+    second: clearpane-terraces-kit_30
+  - first:
+      213: 2121380986711786386
+    second: clearpane-terraces-kit_31
+  - first:
+      213: -6793685310119961711
+    second: clearpane-terraces-kit_32
+  - first:
+      213: 4977520022503470854
+    second: clearpane-terraces-kit_33
+  - first:
+      213: 1503978553187985856
+    second: clearpane-terraces-kit_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 662
+        width: 369
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58574b79dc2b67e49a01f1f9f343701a
+      internalID: 181188238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 590
+        width: 360
+        height: 314
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c6c277629fe47f44b2cc14e84167441
+      internalID: 559780250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 575
+        width: 360
+        height: 439
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3161eb06ae64284bbcc8545b3f9e7b0
+      internalID: 803069267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 619
+        width: 356
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79928be5b3cc0d14e88b4fe96d3f641b
+      internalID: -1541419248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 9
+        width: 296
+        height: 523
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ef3a4344b8aa6468a54addd98f5414
+      internalID: 1696426417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 10
+        width: 266
+        height: 526
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fabcbefdcec2528469f1f448b796be87
+      internalID: 1674588842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 17
+        width: 377
+        height: 517
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 551f2a366e2e430418e0f27d35e16dbb
+      internalID: 1973377041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 17
+        width: 365
+        height: 517
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e962c4f44481c4c86ede4480cd2774
+      internalID: 359822370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9c4d59eede7ee3647ba97834922afede
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -1541419248
+      Landmark: 803069267
+      NpcChibi: 1696426417
+      NpcPortrait: 1973377041
+      Platform: 181188238
+      Terrain: 559780250
+      TrainerChibi: 1674588842
+      TrainerPortrait: 359822370
+      clearpane-terraces-kit_0: -3487646465852377501
+      clearpane-terraces-kit_1: -8716548150952749401
+      clearpane-terraces-kit_10: -4788854269466145839
+      clearpane-terraces-kit_11: 424527647502981633
+      clearpane-terraces-kit_12: -199564065488494447
+      clearpane-terraces-kit_13: 1746600957081278526
+      clearpane-terraces-kit_14: -7905169955495039824
+      clearpane-terraces-kit_15: 365242525926314969
+      clearpane-terraces-kit_16: 1210266117851067923
+      clearpane-terraces-kit_17: -5024243343964592644
+      clearpane-terraces-kit_18: 8189732386186545990
+      clearpane-terraces-kit_19: 4731116395678916380
+      clearpane-terraces-kit_2: -8372334408099295604
+      clearpane-terraces-kit_20: -5398314114598522367
+      clearpane-terraces-kit_21: 3535261671769854234
+      clearpane-terraces-kit_22: 3010372391165385895
+      clearpane-terraces-kit_23: -5413547312185347751
+      clearpane-terraces-kit_24: 5179014399671263495
+      clearpane-terraces-kit_25: -6450022483834455656
+      clearpane-terraces-kit_26: -7932846971253485008
+      clearpane-terraces-kit_27: 6909437021064530360
+      clearpane-terraces-kit_28: -3216482866777118311
+      clearpane-terraces-kit_29: 2606592390321167261
+      clearpane-terraces-kit_3: 1541777781110289921
+      clearpane-terraces-kit_30: 6898285419139011393
+      clearpane-terraces-kit_31: 2121380986711786386
+      clearpane-terraces-kit_32: -6793685310119961711
+      clearpane-terraces-kit_33: 4977520022503470854
+      clearpane-terraces-kit_34: 1503978553187985856
+      clearpane-terraces-kit_4: 7502240619102595125
+      clearpane-terraces-kit_5: -1997650635853807081
+      clearpane-terraces-kit_6: 3027483197757054090
+      clearpane-terraces-kit_7: -6045327164471605700
+      clearpane-terraces-kit_8: -1475535190253378673
+      clearpane-terraces-kit_9: 890390546706874399
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

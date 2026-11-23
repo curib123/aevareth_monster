@@ -15,8 +15,48 @@ namespace Aevareth.Editor
 {
     public static partial class PlatformerWorldSceneAuthoring
     {
-        public static readonly string[] AdditionalWorldIds = { "terra-crown-badlands", "dragonspire-aerie", "mythveil-gardens" };
-        private static readonly string[] AdditionalClimates = { "Terra", "Dragonic", "Mythic" };
+        /// <summary>One additive set of empty element worlds appended after the canonical ten (and after earlier batches).</summary>
+        public sealed class WorldBatch
+        {
+            public string Name, Log, ArtFolder, BackWorld, BackWorldOriginalTarget, BackWorldOriginalNode;
+            public string[] Ids, Names, Climates;
+            public MapElement[] Elements;
+            public Vector2[] Markers;
+            public Vector2 MinimumContent;
+            public int Prior;
+        }
+
+        public static readonly WorldBatch LdmWorlds = new WorldBatch
+        {
+            Name = "LDM", Log = "LDM_WORLDS", ArtFolder = "tools/artwork/land-dragonic-mythic/worlds/", Prior = 10,
+            Ids = new[] { "terra-crown-badlands", "dragonspire-aerie", "mythveil-gardens" },
+            Names = new[] { "Terra Crown Badlands", "Dragonspire Aerie", "Mythveil Gardens" },
+            Climates = new[] { "Terra", "Dragonic", "Mythic" },
+            Elements = new[] { MapElement.Land, MapElement.Dragonic, MapElement.Mythic },
+            BackWorld = "astral-reverie", BackWorldOriginalTarget = "verdant-reach", BackWorldOriginalNode = "arrival",
+            Markers = new[] { new Vector2(560f, 2150f), new Vector2(1500f, 2150f), new Vector2(2440f, 2150f) },
+            MinimumContent = new Vector2(3600f, 2600f),
+        };
+
+        public static readonly WorldBatch NewElementWorlds = new WorldBatch
+        {
+            Name = "New element", Log = "NEW_ELEMENT_WORLDS", ArtFolder = "tools/artwork/metal-crystal-wood-glass-hybrid-tech/worlds/", Prior = 13,
+            Ids = new[] { "steelcrest-citadel", "sapphire-spires", "cedarheart-grove", "clearpane-terraces", "neonvault-sanctum",
+                "twinfold-confluence", "emberfrost-rift", "stormroot-wilds", "prismtide-lagoon" },
+            Names = new[] { "Steelcrest Citadel", "Sapphire Spires", "Cedarheart Grove", "Clearpane Terraces", "Neonvault Sanctum",
+                "Twinfold Confluence", "Emberfrost Rift", "Stormroot Wilds", "Prismtide Lagoon" },
+            Climates = new[] { "Metal", "Crystal", "Wood", "Glass", "Tech", "Hybrid", "Hybrid", "Hybrid", "Hybrid" },
+            Elements = new[] { MapElement.Metal, MapElement.Crystal, MapElement.Wood, MapElement.Glass, MapElement.Tech,
+                MapElement.Hybrid, MapElement.Hybrid, MapElement.Hybrid, MapElement.Hybrid },
+            BackWorld = "mythveil-gardens", BackWorldOriginalTarget = "dragonspire-aerie", BackWorldOriginalNode = "passage-next-landing",
+            Markers = new[] { new Vector2(420f, 2750f), new Vector2(1120f, 2750f), new Vector2(1820f, 2750f), new Vector2(2520f, 2750f), new Vector2(3220f, 2750f),
+                new Vector2(420f, 3350f), new Vector2(1120f, 3350f), new Vector2(1820f, 3350f), new Vector2(2520f, 3350f) },
+            MinimumContent = new Vector2(3600f, 3900f),
+        };
+
+        public static readonly WorldBatch[] AdditionalBatches = { LdmWorlds, NewElementWorlds };
+        public static readonly string[] AdditionalWorldIds = AdditionalBatches.SelectMany(batch => batch.Ids).ToArray();
+        public static WorldBatch BatchOf(string id) => AdditionalBatches.SingleOrDefault(batch => batch.Ids.Contains(id));
         private const string AdditionalMarker = "Authored Empty Elemental Course";
         private const string HomeScene = CampaignRoot + "Scenes/Home/Home.unity";
         private const string BattleScene = CampaignRoot + "Scenes/Battle/Battle.unity";
@@ -25,24 +65,29 @@ namespace Aevareth.Editor
         private static string AdditionalScenePath(string id) => PlatformerScenes + "/" + PlatformerWorldArtImport.AdditionalFolder(id) + ".unity";
 
         [MenuItem("Tools/Aevareth/Platformer/Author Land Dragonic Mythic Worlds")]
-        public static void AuthorLandDragonicMythicWorlds()
+        public static void AuthorLandDragonicMythicWorlds() => AuthorAdditionalWorlds(LdmWorlds);
+
+        [MenuItem("Tools/Aevareth/Platformer/Author New Element Worlds")]
+        public static void AuthorNewElementWorlds() => AuthorAdditionalWorlds(NewElementWorlds);
+
+        private static void AuthorAdditionalWorlds(WorldBatch batch)
         {
             RequireIdleCleanScenes();
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
                 throw new InvalidOperationException("Use a closed, idle batch Editor with an explicit AEVARETH_TEST_SESSION; preserve unsaved scenes/prefabs.");
-            bool complete = PreflightAdditionalWorlds();
+            bool complete = PreflightAdditionalWorlds(batch);
             if (complete)
             {
-                ValidateAdditionalWorlds();
-                Debug.Log("LDM_WORLDS_UNCHANGED: thirteen registered empty courses verified; no writes.");
+                ValidateAdditionalWorlds(batch);
+                Debug.Log(batch.Log + "_UNCHANGED: registered empty courses verified; no writes.");
                 return;
             }
-            var maps = AdditionalWorldIds.Select((id, index) =>
+            var maps = batch.Ids.Select((id, index) =>
             {
                 var map = ScriptableObject.CreateInstance<MapDefinition>();
-                map.Id = id; map.DisplayName = PlatformerWorldArtImport.AdditionalFolder(id);
-                map.Element = (MapElement)(10 + index); map.Accent = MapElementGraphic.ElementColor(map.Element);
-                map.Nodes = AdditionalNodes(index);
+                map.Id = id; map.DisplayName = batch.Names[index];
+                map.Element = batch.Elements[index]; map.Accent = MapElementGraphic.ElementColor(map.Element);
+                map.Nodes = AdditionalNodes(batch, index);
                 return map;
             }).ToArray();
             try
@@ -56,43 +101,51 @@ namespace Aevareth.Editor
                     map.ExplorationArt = LoadElementalSprites(map)["Far"];
                     map.BattleArt = PlatformerWorldArtImport.ImportAdditionalSingle(CampaignRoot + "Art/Battle/V3/" + map.Id + "-battle.png");
                     AssetDatabase.CreateAsset(map, AdditionalMapPath(map.Id));
-                    var climate = PlatformerClimateAuthoring.EnsureAdditionalPrefab(AdditionalClimates[i]);
+                    var climate = PlatformerClimateAuthoring.EnsureAdditionalPrefab(batch.Climates[i]);
                     AuthorAdditionalCourse(map, climate);
-                    SaveCourseScene(AdditionalScenePath(map.Id), AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(map.Id)));
                 }
-                var astral = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath("astral-reverie"));
-                var exit = astral.Nodes.Single(node => node.Id == "world-passage");
-                exit.TargetWorldId = maps[0].Id; exit.TargetNodeId = "arrival";
-                EditorUtility.SetDirty(astral);
-                AppendAdditionalSceneBindings(ScenePath, maps, true);
-                AppendAdditionalSceneBindings(HomeScene, maps, false);
+                // Single-scene saves unload unsaved objects, so they wait until every map is a saved asset.
+                foreach (var map in maps)
+                    SaveAdditionalCourseScene(AdditionalScenePath(map.Id), AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(map.Id)));
+                // Those scene switches unloaded the in-memory map objects; bind the saved assets instead.
+                maps = batch.Ids.Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id))).ToArray();
+                var back = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(batch.BackWorld));
+                var exit = back.Nodes.Single(node => node.Id == "world-passage");
+                exit.TargetWorldId = maps[0].Id; exit.TargetNodeId = "arrival"; exit.Title = maps[0].DisplayName;
+                EditorUtility.SetDirty(back);
+                AppendAdditionalSceneBindings(batch, ScenePath, maps, true);
+                AppendAdditionalSceneBindings(batch, HomeScene, maps, false);
                 AppendAdditionalBattleAnchors(maps);
                 WorldSceneBackdropAuthoring.AppendAdditionalWorlds(maps);
                 var scenes = EditorBuildSettings.scenes.ToList();
                 scenes.AddRange(maps.Select(map => new EditorBuildSettingsScene(AdditionalScenePath(map.Id), true)));
                 EditorBuildSettings.scenes = scenes.ToArray();
                 AssetDatabase.SaveAssets();
-                ValidateAdditionalWorlds();
-                Debug.Log("LDM_WORLDS_AUTHORED: Terra Crown Badlands, Dragonspire Aerie, Mythveil Gardens; empty courses, thirteen Atlas entries.");
+                ValidateAdditionalWorlds(batch);
+                Debug.Log(batch.Log + "_AUTHORED: " + string.Join(", ", batch.Names) + "; empty courses, " + (batch.Prior + batch.Ids.Length) + " Atlas entries.");
             }
             finally
             {
-                foreach (var map in maps) if (!EditorUtility.IsPersistent(map)) Object.DestroyImmediate(map);
+                foreach (var map in maps) if (map != null && !EditorUtility.IsPersistent(map)) Object.DestroyImmediate(map);
             }
         }
 
-        private static MapNodeDefinition[] AdditionalNodes(int index)
+        private static string WorldTitle(string id) => BatchOf(id) is WorldBatch batch ? batch.Names[Array.IndexOf(batch.Ids, id)] :
+            AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id)).DisplayName;
+
+        private static MapNodeDefinition[] AdditionalNodes(WorldBatch batch, int index)
         {
-            string previous = index == 0 ? "astral-reverie" : AdditionalWorldIds[index - 1];
-            string next = index == 2 ? AdditionalWorldIds[1] : AdditionalWorldIds[index + 1];
+            int last = batch.Ids.Length - 1;
+            string previous = index == 0 ? batch.BackWorld : batch.Ids[index - 1];
+            string next = index == last ? batch.Ids[last - 1] : batch.Ids[index + 1];
             var nodes = new[]
             {
                 new MapNodeDefinition { Id = "arrival", Title = "Arrival", Position = new Vector2(.03f, .5f) },
-                new MapNodeDefinition { Id = "passage-back", Title = (previous == "astral-reverie" ? "Astral Reverie" : PlatformerWorldArtImport.AdditionalFolder(previous)), Trigger = NodeTrigger.Portal,
+                new MapNodeDefinition { Id = "passage-back", Title = WorldTitle(previous), Trigger = NodeTrigger.Portal,
                     TargetWorldId = previous, TargetNodeId = index == 0 ? "world-passage" : "passage-next-landing", Position = new Vector2(.01f, .5f) },
                 new MapNodeDefinition { Id = "passage-next-landing", Title = "Passage landing", Position = new Vector2(.96f, .5f) },
-                new MapNodeDefinition { Id = "world-passage", Title = PlatformerWorldArtImport.AdditionalFolder(next), Trigger = NodeTrigger.Portal,
-                    TargetWorldId = next, TargetNodeId = index == 2 ? "passage-next-landing" : "arrival", Position = new Vector2(.98f, .5f) },
+                new MapNodeDefinition { Id = "world-passage", Title = WorldTitle(next), Trigger = NodeTrigger.Portal,
+                    TargetWorldId = next, TargetNodeId = index == last ? "passage-next-landing" : "arrival", Position = new Vector2(.98f, .5f) },
             };
             foreach (var node in nodes)
             {
@@ -102,22 +155,28 @@ namespace Aevareth.Editor
             return nodes;
         }
 
-        private static bool PreflightAdditionalWorlds()
+        // Ordered world IDs that must precede a batch (the canonical ten are checked as a set).
+        private static string[] EarlierBatchIds(WorldBatch batch) =>
+            AdditionalBatches.TakeWhile(other => other != batch).SelectMany(other => other.Ids).ToArray();
+        private static string[] LaterBatchIds(WorldBatch batch) =>
+            AdditionalBatches.SkipWhile(other => other != batch).Skip(1).SelectMany(other => other.Ids).ToArray();
+
+        private static bool PreflightAdditionalWorlds(WorldBatch batch)
         {
-            foreach (string id in AdditionalWorldIds) PlatformerWorldArtImport.PreflightAdditionalWorld(id);
-            string[] paths = AdditionalWorldIds.SelectMany((id, i) => new[] { AdditionalMapPath(id), AdditionalPrefabPath(id), AdditionalScenePath(id),
-                CampaignRoot + "Prefabs/UI/AtlasContinents/" + id + ".prefab", PlatformerClimateAuthoring.PrefabPath(AdditionalClimates[i]) }).ToArray();
+            foreach (string id in batch.Ids) PlatformerWorldArtImport.PreflightAdditionalWorld(id);
+            string[] paths = batch.Ids.SelectMany((id, i) => new[] { AdditionalMapPath(id), AdditionalPrefabPath(id), AdditionalScenePath(id),
+                CampaignRoot + "Prefabs/UI/AtlasContinents/" + id + ".prefab", PlatformerClimateAuthoring.PrefabPath(batch.Climates[i]) }).Distinct().ToArray();
             int existing = paths.Count(File.Exists);
             if (existing != 0 && existing != paths.Length)
-                throw new InvalidOperationException("Partial/conflicting LDM authoring outputs. Preserve them and repair/restore the interrupted operation before retrying: " + string.Join(", ", paths.Where(File.Exists)));
+                throw new InvalidOperationException("Partial/conflicting " + batch.Name + " authoring outputs. Preserve them and repair/restore the interrupted operation before retrying: " + string.Join(", ", paths.Where(File.Exists)));
             bool complete = existing == paths.Length;
             var allMaps = AssetDatabase.FindAssets("t:MapDefinition").Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            foreach (string id in AdditionalWorldIds)
+            foreach (string id in batch.Ids)
                 if (allMaps.Count(map => map != null && map.Id == id) != (complete ? 1 : 0))
                     throw new InvalidOperationException("Duplicate or unexpected map ID before authoring: " + id);
-            foreach (string id in PostgameRules.WorldIds)
+            foreach (string id in PostgameRules.WorldIds.Concat(EarlierBatchIds(batch)))
                 if (AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id))?.Id != id)
-                    throw new InvalidOperationException("Preserve all ten original canonical maps: " + id);
+                    throw new InvalidOperationException("Author the earlier worlds first and preserve their maps: " + id);
             foreach (string path in paths.Where(File.Exists))
                 if (EditorUtility.IsDirty(AssetDatabase.LoadMainAssetAtPath(path))) throw new InvalidOperationException("Preserve dirty authored asset: " + path);
             var template = AssetDatabase.LoadAssetAtPath<GameObject>(CampaignRoot + "Prefabs/AstralReverieCourse.prefab");
@@ -129,7 +188,7 @@ namespace Aevareth.Editor
                 if (template.GetComponentsInChildren(type, true).Length > 0) throw new InvalidOperationException("The course template must be in its empty reset state: " + type.Name);
             foreach (string path in new[] { "Prefabs/TideglassPlatform.prefab", "Art/VFX/verdant-atmosphere.mat", "Art/VFX/elemental-mist.mat", "Resources/Aevareth/UI/WorldSceneCatalog.asset" })
                 if (AssetDatabase.LoadMainAssetAtPath(CampaignRoot + path) == null) throw new InvalidOperationException("Missing required shared asset: " + path);
-            foreach (var element in new[] { MapElement.Land, MapElement.Dragonic, MapElement.Mythic })
+            foreach (var element in batch.Elements.Distinct())
                 if (FantasyUiStyle.Sprite("Elements/element_" + Elements.AssetKey(element) + ".png") == null) throw new InvalidOperationException("Missing Atlas element icon: " + element);
             foreach (string path in new[] { ScenePath, HomeScene })
             {
@@ -142,7 +201,7 @@ namespace Aevareth.Editor
                         if (component == null) continue;
                         var maps = new SerializedObject(component).FindProperty("_maps");
                         if (maps == null || !maps.isArray) continue;
-                        RequireAdditionalMapArray(maps, complete); arrays++;
+                        RequireAdditionalMapArray(batch, maps, complete); arrays++;
                     }
                     if (arrays == 0) throw new InvalidOperationException("Missing saved map consumers: " + path);
                     if (path == ScenePath)
@@ -151,7 +210,7 @@ namespace Aevareth.Editor
                         var view = owner.GetComponentInChildren<WorldSelectionView>(true);
                         var nodes = new SerializedObject(view).FindProperty("_nodes");
                         string[] ids = Enumerable.Range(0, nodes.arraySize).Select(i => ((WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue)?.Map?.Id).ToArray();
-                        if (!ids.SequenceEqual(complete ? PostgameRules.WorldIds.Concat(AdditionalWorldIds) : PostgameRules.WorldIds)) throw new InvalidOperationException("Unexpected Atlas marker order/duplicates.");
+                        if (!ExpectedOrder(batch, ids, complete)) throw new InvalidOperationException("Unexpected Atlas marker order/duplicates.");
                         if (view.Scroll?.content?.Find("Atlas Continent Artwork") == null || view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true).Length != nodes.arraySize)
                             throw new InvalidOperationException("Preserve the existing continent layer and its one-to-one map bindings.");
                         var registry = new SerializedObject(owner).FindProperty("_courseScenes");
@@ -160,12 +219,14 @@ namespace Aevareth.Editor
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
-            var astral = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath("astral-reverie"));
-            var exit = astral.Nodes.Single(node => node.Id == "world-passage");
-            if (exit.Trigger != NodeTrigger.Portal || exit.TargetWorldId != (complete ? AdditionalWorldIds[0] : "verdant-reach") || exit.TargetNodeId != "arrival" || EditorUtility.IsDirty(astral))
-                throw new InvalidOperationException("Preserve the unexpected/dirty Astral final passage; expected its original Verdant return or the reviewed Terra connection.");
+            var back = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(batch.BackWorld));
+            var exit = back.Nodes.Single(node => node.Id == "world-passage");
+            bool linked = exit.TargetWorldId == batch.Ids[0] && exit.TargetNodeId == "arrival";
+            bool original = exit.TargetWorldId == batch.BackWorldOriginalTarget && exit.TargetNodeId == batch.BackWorldOriginalNode;
+            if (exit.Trigger != NodeTrigger.Portal || !(complete ? linked : original) || EditorUtility.IsDirty(back))
+                throw new InvalidOperationException("Preserve the unexpected/dirty final passage of " + batch.BackWorld + "; expected its original target or the reviewed " + batch.Ids[0] + " connection.");
             var catalog = AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(WorldSceneBackdropAuthoring.CatalogPath);
-            if (catalog == null || EditorUtility.IsDirty(catalog) || catalog.Entries.Count(entry => AdditionalWorldIds.Contains(entry.WorldId)) != (complete ? 3 : 0))
+            if (catalog == null || EditorUtility.IsDirty(catalog) || catalog.Entries.Count(entry => batch.Ids.Contains(entry.WorldId)) != (complete ? batch.Ids.Length : 0))
                 throw new InvalidOperationException("Unexpected/dirty backdrop catalog entries.");
             var battle = EditorSceneManager.OpenPreviewScene(BattleScene);
             try
@@ -173,21 +234,33 @@ namespace Aevareth.Editor
                 var stage = battle.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 var anchors = new SerializedObject(stage).FindProperty("_elementGroundAnchors");
                 var elements = Enumerable.Range(0, anchors.arraySize).Select(i => anchors.GetArrayElementAtIndex(i).FindPropertyRelative("Element").intValue).ToArray();
-                if (elements.Distinct().Count() != elements.Length || elements.Count(element => element >= 10) != (complete ? 3 : 0))
+                var own = batch.Elements.Distinct().Select(element => (int)element).ToArray();
+                if (elements.Distinct().Count() != elements.Length || elements.Count(own.Contains) != (complete ? own.Length : 0))
                     throw new InvalidOperationException("Unexpected or duplicate new battle floor anchors.");
             }
             finally { EditorSceneManager.ClosePreviewScene(battle); }
-            if (AdditionalWorldIds.Any(id => EditorBuildSettings.scenes.Count(scene => scene.path == AdditionalScenePath(id)) != (complete ? 1 : 0)))
+            if (batch.Ids.Any(id => EditorBuildSettings.scenes.Count(scene => scene.path == AdditionalScenePath(id)) != (complete ? 1 : 0)))
                 throw new InvalidOperationException("Unexpected or duplicate new build scenes.");
             return complete;
         }
 
-        private static void RequireAdditionalMapArray(SerializedProperty maps, bool complete)
+        // Canonical ten (any order), then earlier batches, then this batch when complete, then only later batches (in order).
+        private static bool ExpectedOrder(WorldBatch batch, string[] ids, bool complete)
         {
-            var ids = Enumerable.Range(0, maps.arraySize).Select(i => (maps.GetArrayElementAtIndex(i).objectReferenceValue as MapDefinition)?.Id);
-            var values = ids.ToArray();
-            if (values.Length != (complete ? 13 : 10) || !values.Take(10).OrderBy(id => id).SequenceEqual(PostgameRules.WorldIds.OrderBy(id => id)) ||
-                complete && !values.Skip(10).SequenceEqual(AdditionalWorldIds))
+            if (ids.Length < 10 || !ids.Take(10).OrderBy(id => id).SequenceEqual(PostgameRules.WorldIds.OrderBy(id => id))) return false;
+            var earlier = EarlierBatchIds(batch);
+            if (!ids.Skip(10).Take(earlier.Length).SequenceEqual(earlier)) return false;
+            var rest = ids.Skip(10 + earlier.Length).ToArray();
+            if (!complete) return rest.Length == 0;
+            if (!rest.Take(batch.Ids.Length).SequenceEqual(batch.Ids)) return false;
+            var later = rest.Skip(batch.Ids.Length).ToArray();
+            return later.SequenceEqual(LaterBatchIds(batch).Take(later.Length));
+        }
+
+        private static void RequireAdditionalMapArray(WorldBatch batch, SerializedProperty maps, bool complete)
+        {
+            var values = Enumerable.Range(0, maps.arraySize).Select(i => (maps.GetArrayElementAtIndex(i).objectReferenceValue as MapDefinition)?.Id).ToArray();
+            if (!ExpectedOrder(batch, values, complete))
                 throw new InvalidOperationException("Preserve unexpected map list: " + maps.serializedObject.targetObject.name + "/" + maps.propertyPath);
         }
 
@@ -240,7 +313,8 @@ namespace Aevareth.Editor
                 CampaignReference(course.GetComponent<PlatformerRespawn>(), "_player", body);
                 follow.transform.localPosition = new Vector3(8f, 4f, -10f);
                 var camera = new SerializedObject(follow);
-                camera.FindProperty("_bounds").rectValue = new Rect(0f, -5f, 376f, 18f);
+                // Half a unit deeper than campaign courses: flat empty courses still need far cover on 9:24 lenses.
+                camera.FindProperty("_bounds").rectValue = new Rect(0f, -5.5f, 376f, 18.5f);
                 camera.FindProperty("_offset").vector2Value = new Vector2(0f, 4f);
                 camera.FindProperty("_startBoundaryArtwork").objectReferenceValue = null;
                 camera.FindProperty("_endBoundaryArtwork").objectReferenceValue = null;
@@ -273,6 +347,8 @@ namespace Aevareth.Editor
                 targets.arraySize = passages.Length;
                 for (int i = 0; i < passages.Length; i++) targets.GetArrayElementAtIndex(i).objectReferenceValue = passages[i];
                 controlsData.ApplyModifiedPropertiesWithoutUndo();
+                // The same tallest-lens far coverage the campaign courses received.
+                MonsterStageSizingAuthoring.AuthorWorldFarCoverage(course);
                 PlaceFirstRespawn(course, map.Id);
                 AuthorCourseBoundaries(course, map.Id);
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(climate, follow.transform);
@@ -287,13 +363,23 @@ namespace Aevareth.Editor
                 if (objective != null)
                 {
                     var data = new SerializedObject(objective);
-                    ((Text)data.FindProperty("_worldName").objectReferenceValue).text = map.DisplayName;
-                    ((Text)data.FindProperty("_objective").objectReferenceValue).text = string.Empty;
+                    if (data.FindProperty("_worldName").objectReferenceValue is Text title) title.text = map.DisplayName;
+                    // The exploration reset removed the objective line from the template; empty courses have none.
+                    if (data.FindProperty("_objective").objectReferenceValue is Text objectiveText) objectiveText.text = string.Empty;
                 }
                 VerifyAdditionalCourse(course, map);
                 if (PrefabUtility.SaveAsPrefabAsset(course, AdditionalPrefabPath(map.Id)) == null) throw new InvalidOperationException("Could not save course: " + map.Id);
             }
             finally { if (course != null) Object.DestroyImmediate(course); EditorSceneManager.ClosePreviewScene(preview); }
+        }
+
+        // Batch mode refuses additive NewScene beside its untitled scene, so the course scene is the single loaded scene.
+        private static void SaveAdditionalCourseScene(string path, GameObject prefab)
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+            instance.SetActive(false);
+            if (!EditorSceneManager.SaveScene(scene, path)) throw new InvalidOperationException("Could not save " + path);
         }
 
         private static void CalibrateAdditionalTerrain(GameObject course, MapDefinition map)
@@ -329,8 +415,9 @@ namespace Aevareth.Editor
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void AppendAdditionalSceneBindings(string path, MapDefinition[] maps, bool atlas)
+        private static void AppendAdditionalSceneBindings(WorldBatch batch, string path, MapDefinition[] maps, bool atlas)
         {
+            int count = batch.Prior + maps.Length;
             var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
             try
             {
@@ -339,25 +426,25 @@ namespace Aevareth.Editor
                     if (component == null) continue;
                     var fields = new SerializedObject(component); var array = fields.FindProperty("_maps");
                     if (array == null || !array.isArray) continue;
-                    RequireAdditionalMapArray(array, false);
-                    array.arraySize = 13;
-                    for (int i = 0; i < 3; i++) array.GetArrayElementAtIndex(10 + i).objectReferenceValue = maps[i];
+                    RequireAdditionalMapArray(batch, array, false);
+                    array.arraySize = count;
+                    for (int i = 0; i < maps.Length; i++) array.GetArrayElementAtIndex(batch.Prior + i).objectReferenceValue = maps[i];
                     fields.ApplyModifiedPropertiesWithoutUndo();
                 }
                 if (atlas)
                 {
                     var owner = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
-                    var data = new SerializedObject(owner); var registry = data.FindProperty("_courseScenes"); registry.arraySize = 13;
-                    for (int i = 0; i < 3; i++)
+                    var data = new SerializedObject(owner); var registry = data.FindProperty("_courseScenes"); registry.arraySize = count;
+                    for (int i = 0; i < maps.Length; i++)
                     {
-                        var entry = registry.GetArrayElementAtIndex(10 + i);
+                        var entry = registry.GetArrayElementAtIndex(batch.Prior + i);
                         entry.FindPropertyRelative("Map").objectReferenceValue = maps[i];
                         entry.FindPropertyRelative("Template").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(maps[i].Id)).GetComponent<PlatformerAdventureView>();
                         entry.FindPropertyRelative("ScenePath").stringValue = AdditionalScenePath(maps[i].Id);
                         entry.FindPropertyRelative("SceneOnlyLocations").arraySize = 0;
                     }
                     data.ApplyModifiedPropertiesWithoutUndo();
-                    AtlasMarkerAuthoring.AppendAdditionalWorlds(owner.GetComponentInChildren<WorldSelectionView>(true), maps);
+                    AtlasMarkerAuthoring.AppendAdditionalWorlds(owner.GetComponentInChildren<WorldSelectionView>(true), maps, batch.Prior, batch.Markers, batch.MinimumContent);
                 }
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save " + path);
@@ -365,6 +452,7 @@ namespace Aevareth.Editor
             finally { EditorSceneManager.CloseScene(scene, true); }
         }
 
+        // One floor anchor per element; worlds that share an element (Hybrid) share its measured painting contacts.
         private static void AppendAdditionalBattleAnchors(MapDefinition[] maps)
         {
             var scene = EditorSceneManager.OpenScene(BattleScene, OpenSceneMode.Additive);
@@ -372,7 +460,7 @@ namespace Aevareth.Editor
             {
                 var stage = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<BattleStageLayout>(true)).Single();
                 var data = new SerializedObject(stage); var anchors = data.FindProperty("_elementGroundAnchors");
-                foreach (var map in maps)
+                foreach (var map in maps.GroupBy(map => map.Element).Select(group => group.First()))
                 {
                     var measurement = PlatformerWorldArtImport.ReadAdditionalLayout(map.Id).battle;
                     var anchor = anchors.GetArrayElementAtIndex(anchors.arraySize++);
@@ -402,9 +490,11 @@ namespace Aevareth.Editor
             if (course.GetComponentsInChildren<PlatformerClimate>(true).Length != 1) throw new InvalidOperationException("Missing new climate: " + map.Id);
         }
 
-        public static void ValidateAdditionalWorlds()
+        public static void ValidateAdditionalWorlds() { foreach (var batch in AdditionalBatches) ValidateAdditionalWorlds(batch); }
+
+        private static void ValidateAdditionalWorlds(WorldBatch batch)
         {
-            foreach (string id in AdditionalWorldIds)
+            foreach (string id in batch.Ids)
             {
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id));
                 if (map == null || map.MapArt == null || map.ExplorationArt == null || map.BattleArt == null || map.EncounterPool.Length != 0 ||

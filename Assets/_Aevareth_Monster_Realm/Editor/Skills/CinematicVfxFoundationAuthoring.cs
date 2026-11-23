@@ -44,13 +44,16 @@ namespace Aevareth.Editor
                 // Canonical order is inspected by name below, so vocabulary survives enum reordering.
                 string key = element == MapElement.Grass ? "grass" : Elements.AssetKey(element);
                 int design = key == "grass" ? 0 : key == "water" ? 1 : key == "fire" ? 2 : key == "ice" ? 3 :
-                    key == "air" ? 4 : key == "electric" ? 5 : key == "psychic" ? 6 : key == "poison" ? 7 : key == "dark" ? 8 : key == "light" ? 9 : key == "terra" ? 10 : key == "dragonic" ? 11 : key == "mythic" ? 12 : throw new InvalidOperationException("Unknown elemental VFX design: " + key);
-                preset.Formation = design == 10 ? ElementalFormation.Eruption : design == 11 ? ElementalFormation.Crystal : design == 12 ? ElementalFormation.Orbit : formations[design];
+                    key == "air" ? 4 : key == "electric" ? 5 : key == "psychic" ? 6 : key == "poison" ? 7 : key == "dark" ? 8 : key == "light" ? 9 : key == "terra" ? 10 : key == "dragonic" ? 11 : key == "mythic" ? 12 : key == "metal" ? 13 : key == "crystal" ? 14 : key == "wood" ? 15 : key == "glass" ? 16 : key == "hybrid" ? 17 : key == "tech" ? 18 : throw new InvalidOperationException("Unknown elemental VFX design: " + key);
+                preset.Formation = design == 10 ? ElementalFormation.Eruption : design == 11 ? ElementalFormation.Crystal : design == 12 ? ElementalFormation.Orbit :
+                    design >= 13 ? new[] { ElementalFormation.Eruption, ElementalFormation.Crystal, ElementalFormation.Petals, ElementalFormation.Radiance, ElementalFormation.Orbit, ElementalFormation.Fork }[design - 13] : formations[design];
                 Color[] colors = { new Color(.38f,.94f,.47f), new Color(.18f,.76f,1), new Color(1,.34f,.1f), new Color(.82f,.62f,.37f),
-                    new Color(.62f,1,.86f), new Color(1,.86f,.18f), new Color(.76f,.4f,1), new Color(.7f,.95f,.19f), new Color(.42f,.25f,.68f), new Color(1,.94f,.65f), new Color(.76f,.53f,.27f), new Color(.24f,.67f,.49f), new Color(.92f,.69f,.78f) };
-                preset.Primary = colors[design]; preset.Secondary = design == 10 ? new Color(.94f,.88f,.69f) : design == 11 ? new Color(.73f,.38f,.25f) : design == 12 ? new Color(.36f,.80f,.76f) : Color.Lerp(colors[design], Color.white, .65f);
-                string[] delivery = { "Slash", "Circle", "Streak", "Spark", "Ring", "Streak", "Sigil", "Cloud", "Cloud", "Spark", "Spark", "Slash", "Sigil" };
-                string[] impacts = { "Slash", "Ring", "Cloud", "Spark", "Streak", "Spark", "Sigil", "Cloud", "Ring", "Spark", "Noise", "Slash", "Sigil" };
+                    new Color(.62f,1,.86f), new Color(1,.86f,.18f), new Color(.76f,.4f,1), new Color(.7f,.95f,.19f), new Color(.42f,.25f,.68f), new Color(1,.94f,.65f), new Color(.76f,.53f,.27f), new Color(.24f,.67f,.49f), new Color(.92f,.69f,.78f),
+                    new Color(.66f,.71f,.78f), new Color(.40f,.50f,.98f), new Color(.60f,.33f,.22f), new Color(.22f,.76f,.70f), new Color(.90f,.28f,.42f), new Color(.78f,.30f,1f) };
+                preset.Primary = colors[design]; preset.Secondary = design == 10 ? new Color(.94f,.88f,.69f) : design == 11 ? new Color(.73f,.38f,.25f) : design == 12 ? new Color(.36f,.80f,.76f) :
+                    design >= 13 ? new[] { new Color(.80f,.58f,.32f), new Color(.86f,.94f,1f), new Color(.93f,.74f,.42f), new Color(.86f,.98f,.96f), new Color(1f,.80f,.35f), new Color(.80f,.70f,1f) }[design - 13] : Color.Lerp(colors[design], Color.white, .65f);
+                string[] delivery = { "Slash", "Circle", "Streak", "Spark", "Ring", "Streak", "Sigil", "Cloud", "Cloud", "Spark", "Spark", "Slash", "Sigil", "Slash", "Streak", "Slash", "Circle", "Ring", "Spark" };
+                string[] impacts = { "Slash", "Ring", "Cloud", "Spark", "Streak", "Spark", "Sigil", "Cloud", "Ring", "Spark", "Noise", "Slash", "Sigil", "Ring", "Spark", "Noise", "Circle", "Ring", "Spark" };
                 preset.ChargeMask = Sprite(design == 6 || design == 9 || design == 12 ? "Sigil" : "Ring");
                 preset.DeliveryMask = Sprite(delivery[design]); preset.ImpactMask = Sprite(impacts[design]);
                 preset.AftermathMask = Sprite(design == 0 ? "Slash" : design == 3 ? "Spark" : "Cloud");
@@ -59,11 +62,11 @@ namespace Aevareth.Editor
                 preset.ParticleMaterial.shader = shader;
                 preset.ParticleMaterial.SetTexture("_Base_Map", AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "Textures/" + impacts[design] + ".png"));
                 EditorUtility.SetDirty(preset.ParticleMaterial);
-                preset.Spin = new[] { 140f, -90, 45, 20, 290, -30, 100, -55, -120, 65, 15, -45, 80 }[design];
-                preset.Arc = new[] { 25f, 115, 45, 65, 80, -35, 0, 60, -70, 0, 18, 55, 25 }[design];
-                preset.FanAngle = new[] { 70f, 150, 30, 100, 320, 12, 360, 240, 180, 360, 65, 110, 240 }[design];
-                preset.Speed = new[] { 110f, 70, 130, 90, 150, 240, 35, 25, 55, 180, 65, 105, 40 }[design];
-                preset.Gravity = new[] { .12f, .25f, -.1f, .5f, 0, 0, 0, -.06f, -.03f, 0, .8f, .15f, -.02f }[design];
+                preset.Spin = new[] { 140f, -90, 45, 20, 290, -30, 100, -55, -120, 65, 15, -45, 80, 30, -60, 20, 10, 120, 200 }[design];
+                preset.Arc = new[] { 25f, 115, 45, 65, 80, -35, 0, 60, -70, 0, 18, 55, 25, 10, 30, 35, 0, 90, -20 }[design];
+                preset.FanAngle = new[] { 70f, 150, 30, 100, 320, 12, 360, 240, 180, 360, 65, 110, 240, 50, 200, 90, 160, 180, 120 }[design];
+                preset.Speed = new[] { 110f, 70, 130, 90, 150, 240, 35, 25, 55, 180, 65, 105, 40, 140, 120, 80, 60, 100, 200 }[design];
+                preset.Gravity = new[] { .12f, .25f, -.1f, .5f, 0, 0, 0, -.06f, -.03f, 0, .8f, .15f, -.02f, .35f, -.05f, .3f, 0, 0, 0 }[design];
                 preset.Stretch = design == 0 ? new Vector2(.35f, 1.4f) : design == 5 ? new Vector2(.12f, 2.4f) : Vector2.one;
                 EditorUtility.SetDirty(preset);
             }
@@ -83,7 +86,7 @@ namespace Aevareth.Editor
                 settings.sampleRateOverride = 24000; importer.defaultSampleSettings = settings; importer.SaveAndReimport();
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("CINEMATIC_FOUNDATION_AUTHORED: 8 masks, 13 elemental presets, 3 Android tiers, 10 retained Grass/Water phase cues.");
+            Debug.Log("CINEMATIC_FOUNDATION_AUTHORED: 8 masks, 19 elemental presets, 3 Android tiers, 10 retained Grass/Water phase cues.");
         }
 
         private static void ImportMask(string name)

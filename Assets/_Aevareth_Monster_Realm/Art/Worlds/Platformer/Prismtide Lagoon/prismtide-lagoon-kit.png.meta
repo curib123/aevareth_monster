@@ -1,0 +1,398 @@
+fileFormatVersion: 2
+guid: 4af6877e26344ff4189ce764c7b443e4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4945077324467816419
+    second: prismtide-lagoon-kit_0
+  - first:
+      213: 6401901767796946751
+    second: prismtide-lagoon-kit_1
+  - first:
+      213: 7083805208783500540
+    second: prismtide-lagoon-kit_2
+  - first:
+      213: 5860027778016290849
+    second: prismtide-lagoon-kit_3
+  - first:
+      213: -6342718846851086561
+    second: prismtide-lagoon-kit_4
+  - first:
+      213: -1545024181132016250
+    second: prismtide-lagoon-kit_5
+  - first:
+      213: 9095682607206957957
+    second: prismtide-lagoon-kit_6
+  - first:
+      213: -876389949038452874
+    second: prismtide-lagoon-kit_7
+  - first:
+      213: 140329896647598169
+    second: prismtide-lagoon-kit_8
+  - first:
+      213: 8230118302385962585
+    second: prismtide-lagoon-kit_9
+  - first:
+      213: -1660541437072213889
+    second: prismtide-lagoon-kit_10
+  - first:
+      213: -4590197682515396778
+    second: prismtide-lagoon-kit_11
+  - first:
+      213: 2423164408525416574
+    second: prismtide-lagoon-kit_12
+  - first:
+      213: -2258037868843373540
+    second: prismtide-lagoon-kit_13
+  - first:
+      213: -854612512551621185
+    second: prismtide-lagoon-kit_14
+  - first:
+      213: -2104653543700793165
+    second: prismtide-lagoon-kit_15
+  - first:
+      213: 8969835292693910851
+    second: prismtide-lagoon-kit_16
+  - first:
+      213: 34283399269809800
+    second: prismtide-lagoon-kit_17
+  - first:
+      213: -7183042768732821050
+    second: prismtide-lagoon-kit_18
+  - first:
+      213: 2601532214815341206
+    second: prismtide-lagoon-kit_19
+  - first:
+      213: 3130085896299125359
+    second: prismtide-lagoon-kit_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 648
+        width: 367
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30db542a8a5a4b341a84a4f2c8394f6e
+      internalID: 198331126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 580
+        width: 366
+        height: 354
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc94fc42a17da4440918cf2ccc9614d3
+      internalID: 684639261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 561
+        width: 367
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d84877215b7c844496c150d3c6559a5
+      internalID: -1557863759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 601
+        width: 354
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d32151747bf75f24ca9be7cf3fb81c8a
+      internalID: -1709524671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 7
+        width: 327
+        height: 495
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ba6c60c4d22ed74393005ec382fc955
+      internalID: 2059651136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 7
+        width: 282
+        height: 503
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01de4ef74bbc7fd4486a92ef0c8b9314
+      internalID: -964475248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 12
+        width: 362
+        height: 498
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d095d4065a0986a49b360f48ee214e75
+      internalID: -1847666161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 12
+        width: 378
+        height: 500
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce2025d54084ab34a8fb9233bd7635ab
+      internalID: 726876209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 983bf893d33b3e94ba8e9879f33c61b0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -1709524671
+      Landmark: -1557863759
+      NpcChibi: 2059651136
+      NpcPortrait: -1847666161
+      Platform: 198331126
+      Terrain: 684639261
+      TrainerChibi: -964475248
+      TrainerPortrait: 726876209
+      prismtide-lagoon-kit_0: -4945077324467816419
+      prismtide-lagoon-kit_1: 6401901767796946751
+      prismtide-lagoon-kit_10: -1660541437072213889
+      prismtide-lagoon-kit_11: -4590197682515396778
+      prismtide-lagoon-kit_12: 2423164408525416574
+      prismtide-lagoon-kit_13: -2258037868843373540
+      prismtide-lagoon-kit_14: -854612512551621185
+      prismtide-lagoon-kit_15: -2104653543700793165
+      prismtide-lagoon-kit_16: 8969835292693910851
+      prismtide-lagoon-kit_17: 34283399269809800
+      prismtide-lagoon-kit_18: -7183042768732821050
+      prismtide-lagoon-kit_19: 2601532214815341206
+      prismtide-lagoon-kit_2: 7083805208783500540
+      prismtide-lagoon-kit_20: 3130085896299125359
+      prismtide-lagoon-kit_3: 5860027778016290849
+      prismtide-lagoon-kit_4: -6342718846851086561
+      prismtide-lagoon-kit_5: -1545024181132016250
+      prismtide-lagoon-kit_6: 9095682607206957957
+      prismtide-lagoon-kit_7: -876389949038452874
+      prismtide-lagoon-kit_8: 140329896647598169
+      prismtide-lagoon-kit_9: 8230118302385962585
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

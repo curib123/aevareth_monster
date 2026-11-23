@@ -1,0 +1,620 @@
+[
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_metal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "c9239233723796d9e51c964f0bc1ef91a34f646e2e9f38599afb11a6613e5dec",
+    "sha256": "089d8fbcb20c4df203117b6a80b079e9af7931b29cba98a2baa3fb343260c002",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_metal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-frame.png",
+    "rawDimensions": [
+      512,
+      256
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "9ad9ad53cc2cefa191464c1a939cce759d0abd90ff18e56aa266258f95111c5e",
+    "sha256": "5c583037ffa2f33b57a466d6a664ec6f7a53d970bbcb04212bd8f3e1ddbe1b2f",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-metal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "f441092df94947d6920e2f73f7b6e94b28165fe42dfb7d7d4f8a92bd50d36448",
+    "sha256": "5b0aaa7e387d8943d77ab1456015193f9c7787c677dd808509660270030daff7",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/14-metal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "58e748195847ac16c308a97d47ec03584d6ee4c5d6ce726f9afbd2446fae0463",
+    "sha256": "4f2137fbd1bc1b25239726eb75d491b4489f4c16df4f5a29125a62bc24c57d47",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_metal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "9072c3d8a2a31aba555b0e2db25b40af062486d197824cdb323997ac0b8e037d",
+    "sha256": "04f1e926619f7a3a6a822c9fa837510e063e2df10a408f182a43bcb15799d5db",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_crystal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "a5427b4b77a7d742e4328e85ca88eaf58ddca5e5318100c6f46c721a63862468",
+    "sha256": "2e10cbcefe527e1b23853e818634130afe266201bd3760e09d3db1171596b795",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_crystal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-frame.png",
+    "rawDimensions": [
+      512,
+      256
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "73f17505a890f516f650b782d427ffff3cf95572b82ce7776baa3f2f9c709f4d",
+    "sha256": "ca572a67971ef64462d85f1207122c264af6f93f9ce65c9fc21138eecf9af26a",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-crystal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "416b485c441bbff16da6a93309eb722434e1516b390a018be0c5390e91d284b4",
+    "sha256": "efb465747b7529a29e481c577a4241783274a8d1a9c0127dc32132c6abbe386d",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/15-crystal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "80e7068f23558c60d750ea8950b2a7077661c5af1d9359e876f3154eb46cc4e5",
+    "sha256": "4615002e299e92000329ce3ee8cf3514a26bf49e8594a2eadfc45ada6cb0334e",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_crystal.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "887262f6b2616c0648ba41a35c6dcb3b2108b63feeb97944f9a285b3e5d4b8eb",
+    "sha256": "03505239a056361fceba4dc02ca9fad976861b3ac4f9799fa542d145a68e7209",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_wood.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "9a253565126341c6aab991ca52aa655e33b42134fce47c9e18a969700660fa1d",
+    "sha256": "2a5b1b9a7f776056ee7678be03c66b5cbb8105a9656466b61ebf5f731dea0ffa",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_wood.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-frame.png",
+    "rawDimensions": [
+      512,
+      256
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "41a8c7066c149152e84e12d67f0285be14215cdf5cf513d50c280d6440d6ea7a",
+    "sha256": "ddea67530e230a2da2d5a472c15d266da16b2b4453b54526e33da73d1ba122de",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-wood.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "e8af258eb8811ef662372a280d40575cd06e93884a2d9eb1c20c9dbb5b603d0e",
+    "sha256": "e34d49a71db679efdca6ba9b5d8c94d1362b7f7bfdb89d8fad137c193dd4d079",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/16-wood.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "bc35d4899fdf8e3850aa0653f79a226c0f43b94d91e287fa789ccedd328225d5",
+    "sha256": "3ecf5ce68595a053b1d67715b41b50334661da5df69cc879600ff430bd7d495a",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_wood.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "357e6d565812a5d1ee5de2e519fdc7310a6b3cff85a41220dce1bdc68704523d",
+    "sha256": "82706302d3c3f596cf787c8e7ea2823894f3c401a5d18152d71478a21bfbd6c9",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_glass.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "4c8b9b661a210feba4e364eb6ab24e683a856175c978552dde121c7da3ffa573",
+    "sha256": "61e7d877ce52e57096093a0307a73142c1e3315347b6e92eee182ed5171f5563",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_glass.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-frame.png",
+    "rawDimensions": [
+      512,
+      256
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "bd174316494950b4da4abf6de753e73d62fd831668d78b7e1af3e8af757eabf9",
+    "sha256": "8a0919e3923a2512de3b4368dcbcd10ee5e5cb921cc74fe7e0e73b60b558e936",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-glass.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "de31e25740a2a5e6b68412ed73a15497c3800f94e89bafaa72ec6fdea7dbd7bc",
+    "sha256": "0742cd01c9fae2375d1e8b69f4f43a387179ff43f972b9bb0d41e41ecb9c8911",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/17-glass.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "dbe1b84e4ef59c8a8ae23b6a795e8ff73001cdcd694486aae70983450e2f3a01",
+    "sha256": "3e5239c43af94a5fd338d3014f8a0666ab38f190ed15ea1f28095593c41c2f1d",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_glass.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "f6f3182d273d62dedfd1119b04bf3d630413015f25d2f2e8cb842cdd0bfe2ab9",
+    "sha256": "046fde2d6265dd972fb34a614fcbfbfa4340d2a096d199ca7dcc8a9f05c6e462",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_hybrid.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "f73a1ef43d87185fcc65681bb3c3249d569ea57469fea8805066772f1b3ed84d",
+    "sha256": "8543a360fab60a3cf8c4cfd7a89282f4f9e1093be11ab200b87eb7b7a0c07992",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_hybrid.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-frame.png",
+    "rawDimensions": [
+      512,
+      256
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "ba554d33a53a3a28f15f7a7d8c3cac19561d8db048536bc4ba1429698d1a85db",
+    "sha256": "4aacef3156b20e38f560c3f5d25a5f3b2a53b1f14692b3c6114d4b66ea34ab4e",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-hybrid.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "fca637888f9ae0195c11748c610391b67f33b7a4ef2658279035dd37d27529ab",
+    "sha256": "9a6a93665fdb090e86c60928c975e74d187eb4e6c37976230b3c6af17e6c3298",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/18-hybrid.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "a77ed87133db0a5595041b36a152f1c627b8fad48c27a5104e89c05d208c1a69",
+    "sha256": "e0e912a591090f608e025e99e7de2b850fb027f0d798f74b6ab7a5fc5d29780d",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_hybrid.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "bb61c978fcefbedf6c531ced69abfbc0835d24c0e995a1ad44c0fbc163f8a85b",
+    "sha256": "d6eb749660f4a2cfc2cb16c075635fe4606956c8e511fbc1b1ee89527d1ed05a",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_tech.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-element.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "085e09a40ffa8994402afebe416c6578ccf3c12565d6a7fcce22cd1bff0ee01f",
+    "sha256": "6b27377a92198c7a19cee25cc24aed0706583cbc4d1c7a92f933ccf5a34f750c",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_tech.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-frame.png",
+    "rawDimensions": [
+      512,
+      256
+    ],
+    "dimensions": [
+      512,
+      256
+    ],
+    "mode": "RGBA",
+    "rawSha256": "5663e12dc464ca84528b59f964fbe6389fb2efae5764fb3ba7bd5ef0454b258f",
+    "sha256": "7195dcdea45940c5689c3be5f01555afb12c888b25581418e04f1a9bd379294d",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-tech.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-prism.png",
+    "rawDimensions": [
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "rawSha256": "ddc89c08538839a34d9d160ab75ba2895b3a13c713358293663946d8d2c8730a",
+    "sha256": "3d6f56b910390c52cbda2b8396197a7de6ec172f51aa27b698a6d17a3c87c7c8",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/19-tech.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-background.png",
+    "rawDimensions": [
+      1536,
+      1024
+    ],
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "rawSha256": "fd7a2aaff692a587f8253ad28ea95ac619910d70d66639c7336f974d0bf2c50e",
+    "sha256": "83534980bd47d9d2e9b69331e311546b8e040b874e2814edbda6f0fa94aa1cae",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_tech.png",
+    "source": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-card.png",
+    "rawDimensions": [
+      1983,
+      793
+    ],
+    "dimensions": [
+      1983,
+      793
+    ],
+    "mode": "RGBA",
+    "rawSha256": "226c640c5ff81113a76ab798b1be28db877e16b79fa5375974fd023ff7b1d664",
+    "sha256": "ed8d039606f2bb2b08a5f4ecea682265127da89fb5593663d50c42c617bae994",
+    "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+    "preparation": "Lanczos delivery-size normalization only; original retained; exterior clipped to the admitted sibling alpha silhouette",
+    "visualReview": "Opened raw individually; accepted for final-size inspection"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-metal.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "953f5b0071e80526f62c1bc32aa45e91d07cae91d88d67f58cd2ba5b172960db",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys metal",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted at delivery size in a contact sheet. No native screen/device verification.",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-crystal.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "368bb3e67783396b3464e2736c7ee01b23671373dc823ec00338a8667743f67f",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys crystal",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted at delivery size in a contact sheet. No native screen/device verification.",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-wood.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "549a13ab4b628bffaee119ae7fd609a270c7804f83cfea6029881f59e89c10b9",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys wood",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted at delivery size in a contact sheet. No native screen/device verification.",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-glass.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "73889c81ba42c4218d67f0e192fce5f918cdbd2de994f30ea7ed4514b3ae2183",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys glass",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted at delivery size in a contact sheet. No native screen/device verification.",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-hybrid.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "251d01da59351500078b7f8df629a0a7d5f7231a83f00d39a8eb32116f17b4d5",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys hybrid",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted at delivery size in a contact sheet. No native screen/device verification.",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png.meta"
+  },
+  {
+    "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-tech.png",
+    "dimensions": [
+      941,
+      1672
+    ],
+    "mode": "RGB",
+    "sha256": "22cd5635cf4b98b667a42f1c2f588eb7f9ba5174f3a1df2e1fb1595dc97723b8",
+    "source": "tools/ui-art/build_home_element_terraces.py --keys tech",
+    "preparation": "Existing Home composition, new background and panel tint only",
+    "visualReview": "Accepted at delivery size in a contact sheet. No native screen/device verification.",
+    "importerSibling": "Assets/_Aevareth_Monster_Realm/Art/UI/Home/ElementTerraces/terrace-terra.png.meta"
+  }
+]

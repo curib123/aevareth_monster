@@ -47,3 +47,5 @@ References:
 Assets/_Aevareth_Monster_Realm/Art/Battle/V3/emberfall-peaks-battle.png
 Assets/_Aevareth_Monster_Realm/Art/Battle/V3/dawnspire-sanctuary-battle.png
 
+
+Delivered 2026-11-23 via Codex CLI built-in image generation: kit, cast, atlas and battle (attempt 1 of each, prompts above). Battle paintings Lanczos-resized from 940x1674 to 941x1672.

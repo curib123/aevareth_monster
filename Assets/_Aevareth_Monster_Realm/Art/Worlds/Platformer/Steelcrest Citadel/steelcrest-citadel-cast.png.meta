@@ -1,0 +1,402 @@
+fileFormatVersion: 2
+guid: dfe088843b2e89c4eaffff420785d0bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2453094064846950922
+    second: steelcrest-citadel-cast_0
+  - first:
+      213: -9085921941766475289
+    second: steelcrest-citadel-cast_1
+  - first:
+      213: 4103609685755624935
+    second: steelcrest-citadel-cast_2
+  - first:
+      213: 606888026106267817
+    second: steelcrest-citadel-cast_3
+  - first:
+      213: -4224693040104348733
+    second: steelcrest-citadel-cast_4
+  - first:
+      213: 2653710861640338358
+    second: steelcrest-citadel-cast_5
+  - first:
+      213: -414910897062566654
+    second: steelcrest-citadel-cast_6
+  - first:
+      213: 3681792269782538471
+    second: steelcrest-citadel-cast_7
+  - first:
+      213: -5447044856988247649
+    second: steelcrest-citadel-cast_8
+  - first:
+      213: -4210700371097197028
+    second: steelcrest-citadel-cast_9
+  - first:
+      213: 7458326311380403619
+    second: steelcrest-citadel-cast_10
+  - first:
+      213: -2155708196017101785
+    second: steelcrest-citadel-cast_11
+  - first:
+      213: 3103255375450298237
+    second: steelcrest-citadel-cast_12
+  - first:
+      213: 5571618177104343873
+    second: steelcrest-citadel-cast_13
+  - first:
+      213: -6496841113191497246
+    second: steelcrest-citadel-cast_14
+  - first:
+      213: 5844366234784568644
+    second: steelcrest-citadel-cast_15
+  - first:
+      213: -5253766179520186756
+    second: steelcrest-citadel-cast_16
+  - first:
+      213: 6112491790771723593
+    second: steelcrest-citadel-cast_17
+  - first:
+      213: -1656768712195893978
+    second: steelcrest-citadel-cast_18
+  - first:
+      213: 8445482883386018814
+    second: steelcrest-citadel-cast_19
+  - first:
+      213: -8914845509003090869
+    second: steelcrest-citadel-cast_20
+  - first:
+      213: -3477250865448790093
+    second: steelcrest-citadel-cast_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SupportChibi1
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 540
+        width: 278
+        height: 477
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf0c25ffd70643048b97224ecab351f9
+      internalID: 308210989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi2
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 539
+        width: 251
+        height: 473
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f9b9ddbe9f74f440834a21e0746c24d
+      internalID: -1056005884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi3
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 538
+        width: 250
+        height: 479
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b74b3fd888d334498ba8874d3c7474a
+      internalID: -386701320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportChibi4
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 541
+        width: 315
+        height: 477
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53b759f002ae6744abdd3f9b4bc639a4
+      internalID: 1734178447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait1
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 6
+        width: 377
+        height: 519
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55fcb8456e007a04bacbd6929188f881
+      internalID: 674915961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait2
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 5
+        width: 377
+        height: 514
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 198c0a306497fcd46b085e3bc00e8927
+      internalID: -1691463079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait3
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 6
+        width: 377
+        height: 515
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 690bfa15eac407448b7ea7496d05abff
+      internalID: 1048419326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SupportPortrait4
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 5
+        width: 376
+        height: 518
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846e7b6e8aae74749a85287e1eab1e96
+      internalID: -1182267404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8ab8f6de6e643f7448280e2bfa7741a4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SupportChibi1: 308210989
+      SupportChibi2: -1056005884
+      SupportChibi3: -386701320
+      SupportChibi4: 1734178447
+      SupportPortrait1: 674915961
+      SupportPortrait2: -1691463079
+      SupportPortrait3: 1048419326
+      SupportPortrait4: -1182267404
+      steelcrest-citadel-cast_0: 2453094064846950922
+      steelcrest-citadel-cast_1: -9085921941766475289
+      steelcrest-citadel-cast_10: 7458326311380403619
+      steelcrest-citadel-cast_11: -2155708196017101785
+      steelcrest-citadel-cast_12: 3103255375450298237
+      steelcrest-citadel-cast_13: 5571618177104343873
+      steelcrest-citadel-cast_14: -6496841113191497246
+      steelcrest-citadel-cast_15: 5844366234784568644
+      steelcrest-citadel-cast_16: -5253766179520186756
+      steelcrest-citadel-cast_17: 6112491790771723593
+      steelcrest-citadel-cast_18: -1656768712195893978
+      steelcrest-citadel-cast_19: 8445482883386018814
+      steelcrest-citadel-cast_2: 4103609685755624935
+      steelcrest-citadel-cast_20: -8914845509003090869
+      steelcrest-citadel-cast_21: -3477250865448790093
+      steelcrest-citadel-cast_3: 606888026106267817
+      steelcrest-citadel-cast_4: -4224693040104348733
+      steelcrest-citadel-cast_5: 2653710861640338358
+      steelcrest-citadel-cast_6: -414910897062566654
+      steelcrest-citadel-cast_7: 3681792269782538471
+      steelcrest-citadel-cast_8: -5447044856988247649
+      steelcrest-citadel-cast_9: -4210700371097197028
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

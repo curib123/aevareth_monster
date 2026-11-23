@@ -164,6 +164,12 @@ namespace Aevareth.UI
                     for(int claw=0;claw<3;claw++) Line(mesh,point+new Vector2((claw-1)*size,-size),point+new Vector2((claw-1)*size+size*.4f,size*(1.5f-claw*.2f)),1.5f,tint);break;
                 case MapElement.Mythic:
                     for(int star=0;star<3;star++) { Vector2 a=point+Direction(star*2.094f+angle)*size*1.6f,b=point+Direction((star+1)*2.094f+angle)*size*1.6f;Line(mesh,a,b,1,tint);Diamond(mesh,a,size*.3f,tint); }break;
+                case MapElement.Metal: Ring(mesh,point,size*1.3f,1.5f,angle,tint,6);Line(mesh,point-Vector2.right*size*.7f,point+Vector2.right*size*.7f,1,tint);break;
+                case MapElement.Crystal: for(int c=-1;c<=1;c++) Diamond(mesh,point+new Vector2(c*size*.8f,-Mathf.Abs(c)*size*.4f),size*(.7f-Mathf.Abs(c)*.2f),tint);break;
+                case MapElement.Wood: Ring(mesh,point,size*1.4f,1,angle,tint,16);Ring(mesh,point,size*.7f,1,angle,tint,12);break;
+                case MapElement.Glass: Diamond(mesh,point,size*1.1f,new Color(tint.r,tint.g,tint.b,tint.a*.5f));Line(mesh,point-Vector2.up*size,point+Vector2.up*size,1,tint);break;
+                case MapElement.Hybrid: Ring(mesh,point-Vector2.right*size*.45f,size,1,angle,tint,14);Ring(mesh,point+Vector2.right*size*.45f,size,1,-angle,tint,14);break;
+                case MapElement.Tech: Ring(mesh,point,size,1,angle,tint,4);for(int n=0;n<3;n++) Line(mesh,point,point+Direction(n*2.094f+angle)*size*1.8f,1,tint);break;
                 case MapElement.Psychic:
                     Diamond(mesh,point,size*1.3f,tint);Ring(mesh,point,size*1.8f,1,angle,tint,12);break;
             }

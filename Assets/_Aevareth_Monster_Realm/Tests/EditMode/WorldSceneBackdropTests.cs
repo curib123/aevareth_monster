@@ -12,12 +12,11 @@ namespace Aevareth.Tests.EditMode
     public sealed class WorldSceneBackdropTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] Worlds =
+        private static readonly string[] Worlds = new[]
         {
             "tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach", "frostveil-expanse",
             "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie", "verdant-reach",
-            "terra-crown-badlands", "dragonspire-aerie", "mythveil-gardens",
-        };
+        }.Concat(Aevareth.Editor.PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
 
         private static WorldSceneCatalog Catalog() =>
             AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(Root + "Resources/Aevareth/UI/WorldSceneCatalog.asset");

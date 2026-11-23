@@ -69,6 +69,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags: []
@@ -107,6 +109,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags:
@@ -147,6 +151,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags: []
@@ -190,6 +196,8 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 93
     AdventureId: 
     AdventureRequiredFlags: []
@@ -229,6 +237,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags: []
@@ -271,6 +281,8 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 95
     AdventureId: 
     AdventureRequiredFlags: []
@@ -311,6 +323,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: astral-reverie-star-7
     AdventureRequiredFlags:
@@ -364,6 +378,8 @@ MonoBehaviour:
     WildPool:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags: []
@@ -403,6 +419,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags: []
@@ -451,6 +469,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
       Level: 58
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 98
     AdventureId: 
     AdventureRequiredFlags:
@@ -490,6 +510,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 84
     AdventureId: 
     AdventureRequiredFlags:
@@ -537,6 +559,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 99
     AdventureId: astral-reverie-star-6
     AdventureRequiredFlags:
@@ -576,6 +600,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-star-1
     AdventureRequiredFlags: []
@@ -617,6 +643,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-main-2
     AdventureRequiredFlags: []
@@ -654,6 +682,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-camp-wild-meadow
     AdventureRequiredFlags: []
@@ -693,6 +723,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-main-3
     AdventureRequiredFlags: []
@@ -730,6 +762,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -767,6 +801,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-camp-wild-canopy
     AdventureRequiredFlags: []
@@ -805,6 +841,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-main-4
     AdventureRequiredFlags: []
@@ -842,6 +880,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -879,6 +919,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -916,6 +958,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -953,6 +997,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -990,6 +1036,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1027,6 +1075,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1064,6 +1114,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-camp-wild-ruins
     AdventureRequiredFlags: []
@@ -1101,6 +1153,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-main-5
     AdventureRequiredFlags: []
@@ -1138,6 +1192,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1175,6 +1231,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-camp-sentinel
     AdventureRequiredFlags: []
@@ -1212,6 +1270,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1249,6 +1309,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1286,6 +1348,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-camp-guardian
     AdventureRequiredFlags: []
@@ -1324,6 +1388,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 87
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1361,6 +1427,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1398,6 +1466,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1435,6 +1505,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1472,6 +1544,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1509,6 +1583,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 87
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1546,6 +1622,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1583,6 +1661,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1620,6 +1700,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1657,6 +1739,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1703,6 +1787,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
       Level: 56
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 94
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1740,6 +1826,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1777,6 +1865,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1814,6 +1904,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1851,6 +1943,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1888,6 +1982,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1925,6 +2021,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1962,6 +2060,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -1999,6 +2099,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -2036,6 +2138,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -2073,6 +2177,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -2110,6 +2216,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -2147,6 +2255,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -2183,6 +2293,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -2211,7 +2323,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: concord-homecoming
     StoryPhases: []
-    TargetWorldId: verdant-reach
+    TargetWorldId: terra-crown-badlands
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}
@@ -2220,6 +2332,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags:
@@ -2258,6 +2372,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-camp-sparring
     AdventureRequiredFlags: []
@@ -2294,6 +2410,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-route-a
     AdventureRequiredFlags:
@@ -2331,6 +2449,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-route-b
     AdventureRequiredFlags:
@@ -2369,6 +2489,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-witness
     AdventureRequiredFlags:
@@ -2407,6 +2529,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-record
     AdventureRequiredFlags:
@@ -2445,6 +2569,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-approach
     AdventureRequiredFlags:
@@ -2484,6 +2610,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-mechanism
     AdventureRequiredFlags:
@@ -2523,6 +2651,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-dispute
     AdventureRequiredFlags:
@@ -2562,6 +2692,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-action
     AdventureRequiredFlags:
@@ -2601,6 +2733,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-balance
     AdventureRequiredFlags:
@@ -2640,6 +2774,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-1
     AdventureRequiredFlags:
@@ -2679,6 +2815,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-2
     AdventureRequiredFlags:
@@ -2717,6 +2855,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-3
     AdventureRequiredFlags:
@@ -2755,6 +2895,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-4
     AdventureRequiredFlags:
@@ -2793,6 +2935,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-5
     AdventureRequiredFlags:
@@ -2831,6 +2975,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-6
     AdventureRequiredFlags:
@@ -2869,6 +3015,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-7
     AdventureRequiredFlags:
@@ -2907,6 +3055,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-8
     AdventureRequiredFlags:
@@ -2945,6 +3095,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-extension-9
     AdventureRequiredFlags:
@@ -2983,6 +3135,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-star-2
     AdventureRequiredFlags:
@@ -3021,6 +3175,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-trial-a-camp
     AdventureRequiredFlags:
@@ -3067,6 +3223,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
       Level: 55
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 93
     AdventureId: 
     AdventureRequiredFlags:
@@ -3105,6 +3263,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-vow-provenance-trial-b-camp
     AdventureRequiredFlags:
@@ -3151,6 +3311,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
       Level: 56
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 94
     AdventureId: astral-reverie-star-4
     AdventureRequiredFlags:
@@ -3189,6 +3351,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-witness
     AdventureRequiredFlags:
@@ -3227,6 +3391,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-record
     AdventureRequiredFlags:
@@ -3265,6 +3431,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-approach
     AdventureRequiredFlags:
@@ -3304,6 +3472,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-mechanism
     AdventureRequiredFlags:
@@ -3343,6 +3513,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-dispute
     AdventureRequiredFlags:
@@ -3382,6 +3554,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-action
     AdventureRequiredFlags:
@@ -3421,6 +3595,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-balance
     AdventureRequiredFlags:
@@ -3460,6 +3636,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-1
     AdventureRequiredFlags:
@@ -3499,6 +3677,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-2
     AdventureRequiredFlags:
@@ -3537,6 +3717,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-3
     AdventureRequiredFlags:
@@ -3575,6 +3757,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-4
     AdventureRequiredFlags:
@@ -3613,6 +3797,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-5
     AdventureRequiredFlags:
@@ -3651,6 +3837,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-6
     AdventureRequiredFlags:
@@ -3689,6 +3877,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-7
     AdventureRequiredFlags:
@@ -3727,6 +3917,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-8
     AdventureRequiredFlags:
@@ -3765,6 +3957,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-extension-9
     AdventureRequiredFlags:
@@ -3803,6 +3997,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-conclusion
     AdventureRequiredFlags:
@@ -3841,6 +4037,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-trial-a-camp
     AdventureRequiredFlags:
@@ -3887,6 +4085,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
       Level: 57
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 95
     AdventureId: astral-reverie-star-3
     AdventureRequiredFlags:
@@ -3925,6 +4125,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-memory-refuge-trial-b-camp
     AdventureRequiredFlags:
@@ -3971,6 +4173,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
       Level: 57
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 96
     AdventureId: 
     AdventureRequiredFlags:
@@ -4009,6 +4213,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-witness
     AdventureRequiredFlags:
@@ -4047,6 +4253,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-record
     AdventureRequiredFlags:
@@ -4085,6 +4293,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-approach
     AdventureRequiredFlags:
@@ -4124,6 +4334,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-mechanism
     AdventureRequiredFlags:
@@ -4163,6 +4375,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-dispute
     AdventureRequiredFlags:
@@ -4202,6 +4416,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-action
     AdventureRequiredFlags:
@@ -4241,6 +4457,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-balance
     AdventureRequiredFlags:
@@ -4280,6 +4498,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-1
     AdventureRequiredFlags:
@@ -4319,6 +4539,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-2
     AdventureRequiredFlags:
@@ -4357,6 +4579,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-3
     AdventureRequiredFlags:
@@ -4395,6 +4619,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-4
     AdventureRequiredFlags:
@@ -4433,6 +4659,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-star-5
     AdventureRequiredFlags:
@@ -4471,6 +4699,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-6
     AdventureRequiredFlags:
@@ -4509,6 +4739,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-7
     AdventureRequiredFlags:
@@ -4547,6 +4779,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-8
     AdventureRequiredFlags:
@@ -4585,6 +4819,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-extension-9
     AdventureRequiredFlags:
@@ -4623,6 +4859,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-conclusion
     AdventureRequiredFlags:
@@ -4661,6 +4899,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-trial-a-camp
     AdventureRequiredFlags:
@@ -4707,6 +4947,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
       Level: 58
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -4745,6 +4987,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-act-assembly-neighbor-trial-b-camp
     AdventureRequiredFlags:
@@ -4791,6 +5035,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
       Level: 58
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -4829,6 +5075,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-keepers-history-evidence
     AdventureRequiredFlags: []
@@ -4866,6 +5114,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-keepers-history-mechanism
     AdventureRequiredFlags:
@@ -4904,6 +5154,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-inquiry-second-bearing
     AdventureRequiredFlags:
@@ -4942,6 +5194,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-quiet-lamp-offer
     AdventureRequiredFlags:
@@ -4980,6 +5234,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-quiet-lamp
     AdventureRequiredFlags:
@@ -5018,6 +5274,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-companion-memory-resolution
     AdventureRequiredFlags:
@@ -5056,6 +5314,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-contradictory-archive-evidence
     AdventureRequiredFlags: []
@@ -5093,6 +5353,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-contradictory-archive-mechanism
     AdventureRequiredFlags:
@@ -5131,6 +5393,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-contradictory-archive-resolution
     AdventureRequiredFlags:
@@ -5169,6 +5433,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-sky-walk-offer
     AdventureRequiredFlags:
@@ -5207,6 +5473,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-sky-walk
     AdventureRequiredFlags:
@@ -5245,6 +5513,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-dream-sequence-resolution
     AdventureRequiredFlags:
@@ -5283,6 +5553,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-unwritten-letter-evidence
     AdventureRequiredFlags: []
@@ -5320,6 +5592,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-unwritten-letter-mechanism
     AdventureRequiredFlags:
@@ -5358,6 +5632,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-unwritten-letter-resolution
     AdventureRequiredFlags:
@@ -5396,6 +5672,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-star-dial-offer
     AdventureRequiredFlags:
@@ -5434,6 +5712,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-star-dial
     AdventureRequiredFlags:
@@ -5472,6 +5752,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-inquiry-first-bearing
     AdventureRequiredFlags:
@@ -5510,6 +5792,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-memory-alcove-offer
     AdventureRequiredFlags:
@@ -5548,6 +5832,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-memory-alcove
     AdventureRequiredFlags:
@@ -5586,6 +5872,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-assembly-seat-resolution
     AdventureRequiredFlags:
@@ -5623,6 +5911,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-legendary-trace
     AdventureRequiredFlags:
@@ -5660,6 +5950,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-legendary-invitation
     AdventureRequiredFlags:
@@ -5698,6 +5990,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-legendary-resolution
     AdventureRequiredFlags:
@@ -5737,6 +6031,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-champion-camp
     AdventureRequiredFlags:
@@ -5785,6 +6081,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
       Level: 56
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 94
     AdventureId: 
     AdventureRequiredFlags:
@@ -5823,6 +6121,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-elite-camp
     AdventureRequiredFlags:
@@ -5871,6 +6171,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
       Level: 56
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 94
     AdventureId: 
     AdventureRequiredFlags:
@@ -5910,6 +6212,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-legendary-camp
     AdventureRequiredFlags:
@@ -5951,6 +6255,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 94
     AdventureId: 
     AdventureRequiredFlags:
@@ -5991,6 +6297,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-tower-10-camp
     AdventureRequiredFlags:
@@ -6039,6 +6347,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
       Level: 53
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 89
     AdventureId: 
     AdventureRequiredFlags:
@@ -6078,6 +6388,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-tower-20-camp
     AdventureRequiredFlags:
@@ -6126,6 +6438,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
       Level: 56
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 94
     AdventureId: 
     AdventureRequiredFlags:
@@ -6165,6 +6479,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: concord-superboss-camp
     AdventureRequiredFlags:
@@ -6213,6 +6529,8 @@ MonoBehaviour:
     - Monster: {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
       Level: 60
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 100
     AdventureId: 
     AdventureRequiredFlags:
@@ -6272,6 +6590,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6309,6 +6629,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6346,6 +6668,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6383,6 +6707,8 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 5
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6420,6 +6746,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 92
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6457,6 +6785,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 93
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6494,6 +6824,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6532,6 +6864,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6570,6 +6904,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6608,6 +6944,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6646,6 +6984,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6685,6 +7025,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 40e837dde1ab3fc45a81389778ee6cb1, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags: []
@@ -6722,6 +7064,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: d3fbc98c5337e084c92e0c384334c458, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6760,6 +7104,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6798,6 +7144,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: 06cd79f377a767840a1f7aa77572a584, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:
@@ -6836,6 +7184,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool:
     - {fileID: 11400000, guid: d45cf6d261580f249ba1e9c189524add, type: 2}
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
     Level: 97
     AdventureId: 
     AdventureRequiredFlags:

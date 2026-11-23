@@ -25,7 +25,7 @@ namespace Aevareth.Tests.EditMode
                     var types = fields.FindProperty(component is InventoryShopView ? "_monsterTypeIcons" : "_typeIcons");
                     var elements = fields.FindProperty(component is InventoryShopView ? "_monsterElementIcons" : component is MonsterHealthPanel ? "_elements" : "_elementSprites");
                     Assert.That(types.arraySize, Is.EqualTo(4), path);
-                    Assert.That(elements.arraySize, Is.EqualTo(13), path);
+                    Assert.That(elements.arraySize, Is.EqualTo(Elements.All.Count), path);
                     for (int i = 0; i < types.arraySize; i++) Assert.That(types.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
                     for (int i = 0; i < elements.arraySize; i++) Assert.That(elements.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
                 }

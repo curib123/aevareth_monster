@@ -1,0 +1,426 @@
+fileFormatVersion: 2
+guid: 2e936720d1eb286408822f985335fae5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 791067753810633479
+    second: cedarheart-grove-kit_0
+  - first:
+      213: 3294579820886100894
+    second: cedarheart-grove-kit_1
+  - first:
+      213: 1009115534118875215
+    second: cedarheart-grove-kit_2
+  - first:
+      213: 661174136278538891
+    second: cedarheart-grove-kit_3
+  - first:
+      213: 8659202488013411643
+    second: cedarheart-grove-kit_4
+  - first:
+      213: -5478413253612573540
+    second: cedarheart-grove-kit_5
+  - first:
+      213: 1173394518821655998
+    second: cedarheart-grove-kit_6
+  - first:
+      213: 7070497436273186758
+    second: cedarheart-grove-kit_7
+  - first:
+      213: -7737250477094022529
+    second: cedarheart-grove-kit_8
+  - first:
+      213: 5724661853793729831
+    second: cedarheart-grove-kit_9
+  - first:
+      213: 7457841099639433830
+    second: cedarheart-grove-kit_10
+  - first:
+      213: -3895003738255741415
+    second: cedarheart-grove-kit_11
+  - first:
+      213: -1214963208870524823
+    second: cedarheart-grove-kit_12
+  - first:
+      213: -5626399971092978974
+    second: cedarheart-grove-kit_13
+  - first:
+      213: -1359187329896625382
+    second: cedarheart-grove-kit_14
+  - first:
+      213: -3841382529802640236
+    second: cedarheart-grove-kit_15
+  - first:
+      213: -5932640676704242647
+    second: cedarheart-grove-kit_16
+  - first:
+      213: 2990733919692280100
+    second: cedarheart-grove-kit_17
+  - first:
+      213: 8281580331789961600
+    second: cedarheart-grove-kit_18
+  - first:
+      213: -4856897461649365883
+    second: cedarheart-grove-kit_19
+  - first:
+      213: 429717147650835869
+    second: cedarheart-grove-kit_20
+  - first:
+      213: 6505657508078832021
+    second: cedarheart-grove-kit_21
+  - first:
+      213: -5200025535571749053
+    second: cedarheart-grove-kit_22
+  - first:
+      213: -1943136433246049469
+    second: cedarheart-grove-kit_23
+  - first:
+      213: 3856790303742806320
+    second: cedarheart-grove-kit_24
+  - first:
+      213: 1091140283774211533
+    second: cedarheart-grove-kit_25
+  - first:
+      213: -7826011269244303784
+    second: cedarheart-grove-kit_26
+  - first:
+      213: -7240051125888584073
+    second: cedarheart-grove-kit_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 644
+        width: 370
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c91f88500fe543458623ea77b25b241
+      internalID: -2132533926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 589
+        width: 380
+        height: 368
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0c03462e745f2747a392ef3477a4c84
+      internalID: 2060299942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 574
+        width: 386
+        height: 442
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c34f39ee05dbe74fa639c2cd3704351
+      internalID: 1360551876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 590
+        width: 327
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d86f2e3604ba63a46a6d0ee55b297e59
+      internalID: -966949790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 8
+        width: 291
+        height: 517
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01c7425cd0e592c4280694347708f1ad
+      internalID: -171384056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 8
+        width: 272
+        height: 521
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab58fdf7ca4e7849ab283d1b87ee428
+      internalID: -742367894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 13
+        width: 375
+        height: 519
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53b45bb9dd6ee3e459c398ef0e8f24b6
+      internalID: 955268661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 21
+        width: 361
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f8a9220badf404e831e951ea81fb10
+      internalID: 1270355639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2b3a6b8d347ada148a9dd3b48316a9c3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -966949790
+      Landmark: 1360551876
+      NpcChibi: -171384056
+      NpcPortrait: 955268661
+      Platform: -2132533926
+      Terrain: 2060299942
+      TrainerChibi: -742367894
+      TrainerPortrait: 1270355639
+      cedarheart-grove-kit_0: 791067753810633479
+      cedarheart-grove-kit_1: 3294579820886100894
+      cedarheart-grove-kit_10: 7457841099639433830
+      cedarheart-grove-kit_11: -3895003738255741415
+      cedarheart-grove-kit_12: -1214963208870524823
+      cedarheart-grove-kit_13: -5626399971092978974
+      cedarheart-grove-kit_14: -1359187329896625382
+      cedarheart-grove-kit_15: -3841382529802640236
+      cedarheart-grove-kit_16: -5932640676704242647
+      cedarheart-grove-kit_17: 2990733919692280100
+      cedarheart-grove-kit_18: 8281580331789961600
+      cedarheart-grove-kit_19: -4856897461649365883
+      cedarheart-grove-kit_2: 1009115534118875215
+      cedarheart-grove-kit_20: 429717147650835869
+      cedarheart-grove-kit_21: 6505657508078832021
+      cedarheart-grove-kit_22: -5200025535571749053
+      cedarheart-grove-kit_23: -1943136433246049469
+      cedarheart-grove-kit_24: 3856790303742806320
+      cedarheart-grove-kit_25: 1091140283774211533
+      cedarheart-grove-kit_26: -7826011269244303784
+      cedarheart-grove-kit_27: -7240051125888584073
+      cedarheart-grove-kit_3: 661174136278538891
+      cedarheart-grove-kit_4: 8659202488013411643
+      cedarheart-grove-kit_5: -5478413253612573540
+      cedarheart-grove-kit_6: 1173394518821655998
+      cedarheart-grove-kit_7: 7070497436273186758
+      cedarheart-grove-kit_8: -7737250477094022529
+      cedarheart-grove-kit_9: 5724661853793729831
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

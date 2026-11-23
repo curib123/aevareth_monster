@@ -28,7 +28,8 @@ namespace Aevareth.Adventure
         {
             MapElement.Grass, MapElement.Water, MapElement.Fire, MapElement.Air, MapElement.Electric,
             MapElement.Ice, MapElement.Light, MapElement.Dark, MapElement.Poison, MapElement.Psychic,
-            MapElement.Land, MapElement.Dragonic, MapElement.Mythic
+            MapElement.Land, MapElement.Dragonic, MapElement.Mythic,
+            MapElement.Metal, MapElement.Crystal, MapElement.Wood, MapElement.Glass, MapElement.Hybrid, MapElement.Tech
         });
 
         public static string DisplayName(MapElement element) => element.ToString();

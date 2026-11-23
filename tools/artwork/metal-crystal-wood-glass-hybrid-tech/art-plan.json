@@ -1,0 +1,332 @@
+[
+ {
+  "key": "metal",
+  "kind": "element",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_metal.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-element.prompt.txt"
+ },
+ {
+  "key": "metal",
+  "kind": "frame",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_metal.png",
+  "size": [
+   512,
+   256
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-frame.prompt.txt"
+ },
+ {
+  "key": "metal",
+  "kind": "prism",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-metal.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-prism.prompt.txt"
+ },
+ {
+  "key": "metal",
+  "kind": "background",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/14-metal.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-background.prompt.txt"
+ },
+ {
+  "key": "metal",
+  "kind": "card",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_metal.png",
+  "size": [
+   1983,
+   793
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/metal-card.prompt.txt"
+ },
+ {
+  "key": "crystal",
+  "kind": "element",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_crystal.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-element.prompt.txt"
+ },
+ {
+  "key": "crystal",
+  "kind": "frame",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_crystal.png",
+  "size": [
+   512,
+   256
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-frame.prompt.txt"
+ },
+ {
+  "key": "crystal",
+  "kind": "prism",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-crystal.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-prism.prompt.txt"
+ },
+ {
+  "key": "crystal",
+  "kind": "background",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/15-crystal.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-background.prompt.txt"
+ },
+ {
+  "key": "crystal",
+  "kind": "card",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_crystal.png",
+  "size": [
+   1983,
+   793
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/crystal-card.prompt.txt"
+ },
+ {
+  "key": "wood",
+  "kind": "element",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_wood.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-element.prompt.txt"
+ },
+ {
+  "key": "wood",
+  "kind": "frame",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_wood.png",
+  "size": [
+   512,
+   256
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-frame.prompt.txt"
+ },
+ {
+  "key": "wood",
+  "kind": "prism",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-wood.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-prism.prompt.txt"
+ },
+ {
+  "key": "wood",
+  "kind": "background",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/16-wood.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-background.prompt.txt"
+ },
+ {
+  "key": "wood",
+  "kind": "card",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_wood.png",
+  "size": [
+   1983,
+   793
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/wood-card.prompt.txt"
+ },
+ {
+  "key": "glass",
+  "kind": "element",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_glass.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-element.prompt.txt"
+ },
+ {
+  "key": "glass",
+  "kind": "frame",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_glass.png",
+  "size": [
+   512,
+   256
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-frame.prompt.txt"
+ },
+ {
+  "key": "glass",
+  "kind": "prism",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-glass.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-prism.prompt.txt"
+ },
+ {
+  "key": "glass",
+  "kind": "background",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/17-glass.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-background.prompt.txt"
+ },
+ {
+  "key": "glass",
+  "kind": "card",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_glass.png",
+  "size": [
+   1983,
+   793
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/glass-card.prompt.txt"
+ },
+ {
+  "key": "hybrid",
+  "kind": "element",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_hybrid.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-element.prompt.txt"
+ },
+ {
+  "key": "hybrid",
+  "kind": "frame",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_hybrid.png",
+  "size": [
+   512,
+   256
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-frame.prompt.txt"
+ },
+ {
+  "key": "hybrid",
+  "kind": "prism",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-hybrid.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-prism.prompt.txt"
+ },
+ {
+  "key": "hybrid",
+  "kind": "background",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/18-hybrid.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-background.prompt.txt"
+ },
+ {
+  "key": "hybrid",
+  "kind": "card",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_hybrid.png",
+  "size": [
+   1983,
+   793
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/hybrid-card.prompt.txt"
+ },
+ {
+  "key": "tech",
+  "kind": "element",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_tech.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Elements/element_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-element.prompt.txt"
+ },
+ {
+  "key": "tech",
+  "kind": "frame",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_tech.png",
+  "size": [
+   512,
+   256
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Frames/skill_frame_land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-frame.prompt.txt"
+ },
+ {
+  "key": "tech",
+  "kind": "prism",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-tech.png",
+  "size": [
+   1254,
+   1254
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/Items/prism-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-prism.prompt.txt"
+ },
+ {
+  "key": "tech",
+  "kind": "background",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/19-tech.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Commerce/ElementBackgrounds/01-land.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-background.prompt.txt"
+ },
+ {
+  "key": "tech",
+  "kind": "card",
+  "asset": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_tech.png",
+  "size": [
+   1983,
+   793
+  ],
+  "reference": "Assets/_Aevareth_Monster_Realm/Art/UI/Skills/ElementalSkillCard_grass.png",
+  "prompt": "tools/artwork/metal-crystal-wood-glass-hybrid-tech/raw/tech-card.prompt.txt"
+ }
+]
