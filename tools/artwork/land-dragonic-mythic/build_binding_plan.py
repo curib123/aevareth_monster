@@ -8,13 +8,17 @@ import json
 from functools import lru_cache
 from pathlib import Path
 import re
+import sys
 import uuid
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+# Optional batch folder (with batch.json) lets a later element batch reuse this exact procedure.
+HERE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[3]
 ROOT = 'Assets/_Aevareth_Monster_Realm/'
-KEYS = ('terra', 'dragonic', 'mythic')
-NAMES = ('Land', 'Dragonic', 'Mythic')
+BATCH = json.loads((HERE / 'batch.json').read_text()) if (HERE / 'batch.json').exists() else dict(
+    keys=['terra', 'dragonic', 'mythic'], names=['Land', 'Dragonic', 'Mythic'], first=10,
+    colors=[[.76, .53, .27], [.24, .67, .49], [.92, .69, .78]], campTemplates=['poison', 'psychic'], campHeight=1300)
+KEYS, NAMES, FIRST = tuple(BATCH['keys']), tuple(BATCH['names']), BATCH['first']
 OWNERS = [
     'Scenes/Home/Home.unity', 'Scenes/World Map/World Map.unity', 'Scenes/Battle/Battle.unity',
     'Scenes/Starter Selection/Starter Selection.unity', 'Prefabs/Skills/ElectricPassiveIndicator.prefab',
@@ -62,7 +66,7 @@ def patch(target, document_id, name, after):
 
 def append_refs(target, identifier, name, paths, local_id=21300000):
     before = field(docs(read(target['path']))[identifier], name)
-    assert len(re.findall(r'^  - \{fileID:', before, re.M)) == 10, (target['path'], identifier, name)
+    assert len(re.findall(r'^  - \{fileID:', before, re.M)) == FIRST, (target['path'], identifier, name)
     patch(target, identifier, name, before + ''.join('  - ' + reference(p, local_id) + '\n' for p in paths))
 
 
@@ -76,7 +80,7 @@ def new_id(used):
 
 def item_rows():
     return ''.join('  - Id: prism-%s\n    DisplayName: %s Prism\n    Description: Attempt to capture a wild monster, with a higher chance against\n      %s monsters.\n    Price: 30\n    PriceCurrency: 0\n    Effect: 1\n    Percent: 1\n    DurationTurns: 0\n    Icon: %s\n    IsPrism: 1\n    PrismElement: %d\n' %
-                   (key, name, name, reference('Art/UI/Commerce/Items/prism-' + key + '.png'), 10 + i)
+                   (key, name, name, reference('Art/UI/Commerce/Items/prism-' + key + '.png'), FIRST + i)
                    for i, (key, name) in enumerate(zip(KEYS, NAMES)))
 
 
@@ -89,9 +93,9 @@ def camp_rows(target):
     by_name = {re.search(r'^  m_Name: (.*)$', d, re.M)[1]: i for i, d in gameobjects.items()}
     appended, new_buttons, new_transforms = [], [], []
     parent_id = None
-    for index, (key, name) in enumerate(zip(KEYS, NAMES), 10):
+    for index, (key, name) in enumerate(zip(KEYS, NAMES), FIRST):
         # Reuse the last authored row in the matching column; all styling and child sockets survive.
-        old_key = 'poison' if index % 2 == 0 else 'psychic'
+        old_key = BATCH['campTemplates'][index % 2]
         row_go = by_name['Resupply_prism-' + old_key]
         row_transform = go_transforms[row_go]
         parent = re.search(r'  m_Father: \{fileID: (\d+)\}', transforms[row_transform])[1]
@@ -116,12 +120,12 @@ def camp_rows(target):
             if identifier == row_transform:
                 document = re.sub(r'(m_AnchoredPosition: \{x: [^,]+, y: )[^}]+', r'\g<1>' + str(-188 * (index // 2)), document)
             document = re.sub(r'^  _element: \d+$', '  _element: ' + str(index), document, flags=re.M)
-            document = document.replace('m_Text: ' + old_key.capitalize() + ' Prism', 'm_Text: ' + name + ' Prism')
+            document = document.replace('m_Text: ' + BATCH.get('templateNames', {}).get(old_key, old_key.capitalize()) + ' Prism', 'm_Text: ' + name + ' Prism')
             document = document.replace(guid(ROOT + 'Art/UI/Commerce/Items/prism-' + old_key + '.png'), guid(ROOT + 'Art/UI/Commerce/Items/prism-' + key + '.png'))
             appended.append(document.rstrip('\n') + '\n')
     patch(target, parent_id, 'm_Children', field(original[parent_id], 'm_Children') + ''.join('  - {fileID: ' + t + '}\n' for t in new_transforms))
     old_size = field(original[parent_id], 'm_SizeDelta')
-    patch(target, parent_id, 'm_SizeDelta', re.sub(r'y: [^}]+', 'y: 1300', old_size))
+    patch(target, parent_id, 'm_SizeDelta', re.sub(r'y: [^}]+', 'y: ' + str(BATCH['campHeight']), old_size))
     target['appendDocuments'] = ''.join(appended)
     return new_buttons
 
@@ -142,7 +146,7 @@ def main():
         'frame': ['Art/UI/Generated/Frames/skill_frame_' + k + '.png' for k in KEYS],
         'card': ['Art/UI/Skills/ElementalSkillCard_' + k + '.png' for k in KEYS],
         'terrace': ['Art/UI/Home/ElementTerraces/terrace-' + k + '.png' for k in KEYS],
-        'background': ['Art/UI/Commerce/ElementBackgrounds/' + str(11 + i) + '-' + k + '.png' for i, k in enumerate(KEYS)],
+        'background': ['Art/UI/Commerce/ElementBackgrounds/' + str(FIRST + 1 + i) + '-' + k + '.png' for i, k in enumerate(KEYS)],
         'preset': ['Art/VFX/Cinematic/Presets/' + n + '.asset' for n in NAMES],
         'sound': ['Audio/Skills/' + k + '-release.wav' for k in KEYS],
     }
@@ -160,14 +164,14 @@ def main():
             assert len(codex) == 1
             dropdown = re.search(r'^  _element: \{fileID: (\d+)\}', codex[0], re.M)[1]
             options = field(records[dropdown], 'm_Options')
-            assert len(re.findall(r'^    - m_Text:', options, re.M)) == 11
+            assert len(re.findall(r'^    - m_Text:', options, re.M)) == FIRST + 1
             patch(target, dropdown, 'm_Options', options + ''.join('    - m_Text: ' + n + '\n      m_Image: {fileID: 0}\n' for n in NAMES))
 
     theme = indexed['Resources/Aevareth/UI/AevarethUiTheme.asset']
     record = docs(read(theme['path']))['11400000']
     sprites = ''.join('  - Id: element_' + k + '\n    Sprite: ' + reference(paths['badge'][i]) + '\n  - Id: skill_frame_' + k + '\n    Sprite: ' + reference(paths['frame'][i]) + '\n' for i, k in enumerate(KEYS))
     patch(theme, '11400000', '_sprites', field(record, '_sprites') + sprites)
-    colors = ((.76, .53, .27), (.24, .67, .49), (.92, .69, .78))
+    colors = [tuple(c) for c in BATCH['colors']]
     patch(theme, '11400000', '_elements', field(record, '_elements') + ''.join('  - Id: %s\n    Color: {r: %s, g: %s, b: %s, a: 1}\n' % (k, *clr) for k, clr in zip(KEYS, colors)))
     append_refs(indexed['Resources/Aevareth/UI/CommerceUiTheme.asset'], '11400000', 'Elements', paths['background'])
     catalog = indexed['Resources/Aevareth/Commerce/CommerceCatalog.asset']
@@ -198,7 +202,7 @@ def main():
         for relative in entries:
             path = ROOT + relative
             artifacts.append(dict(path=path, guid=guid(path), sha256=hashlib.sha256((REPO / path).read_bytes()).hexdigest(), kind=kind, width=0, height=0))
-    assert len(targets) == 16 and len(artifacts) == 30
+    assert len(targets) == 16 and len(artifacts) == 10 * len(KEYS)
     plan = dict(version=1, artifacts=artifacts, targets=targets)
     output.write_text(json.dumps(plan, indent=2) + '\n', encoding='utf-8')
     print('Prepared %d exact field additions across %d saved owners; %d preflighted artifacts. No Assets writes.' % (sum(len(t['patches']) for t in targets), len(targets), len(artifacts)))

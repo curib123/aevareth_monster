@@ -1811,6 +1811,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -4089,6 +4095,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -9065,6 +9077,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _statValues:
   - {fileID: 244032572}
   - {fileID: 2082800933}
@@ -9088,6 +9106,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 94a13a2ea8ec4657a81f8c113b0f7f63, type: 3}
   - {fileID: 21300000, guid: 15ae09f0bc904412986e6bdcaec8eb0f, type: 3}
   - {fileID: 21300000, guid: 830f6979e72446e6b3307b27d518f00f, type: 3}
+  - {fileID: 21300000, guid: aa97e6fbdaeb41a0af0f16d2b5a1fca2, type: 3}
+  - {fileID: 21300000, guid: f0b4131cb6be4c47b9917f7110b421c1, type: 3}
+  - {fileID: 21300000, guid: 9fde22cfa87749658c803d6c8992c92b, type: 3}
+  - {fileID: 21300000, guid: 24319498179642d8a1ccc8ed7767456d, type: 3}
+  - {fileID: 21300000, guid: 3418c1e05bc6489e8a9ea608cc719e7c, type: 3}
+  - {fileID: 21300000, guid: 149a5bac514c4d24825a87ed48a2a1a6, type: 3}
   _monsterElementIcon: {fileID: 568380559}
   _monsterElementIcons:
   - {fileID: 21300000, guid: 211fdf799827571fad0d61bd9e8ef691, type: 3}
@@ -9103,6 +9127,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _monsterHpFill: {fileID: 437395749}
   _monsterHpValue: {fileID: 1398018891}
   _monsterTabs: {fileID: 1786304040}
@@ -10088,6 +10118,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -11173,6 +11209,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -12701,6 +12743,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -13026,6 +13074,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -13496,6 +13550,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -18329,6 +18389,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -23236,6 +23302,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -26035,6 +26107,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -31407,6 +31485,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -33371,6 +33455,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -36387,6 +36477,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -38518,6 +38614,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -39525,6 +39627,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -40501,6 +40609,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -42330,6 +42444,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -44108,6 +44228,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -45852,6 +45978,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -46989,6 +47121,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -49278,6 +49416,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -52075,6 +52219,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -55125,6 +55275,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -56354,6 +56510,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -58589,6 +58751,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -58797,6 +58965,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -59791,6 +59965,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -61888,6 +62068,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -64084,6 +64270,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -65237,6 +65429,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -65946,6 +66144,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -66380,6 +66584,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -71711,6 +71921,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -75827,6 +76043,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -79177,6 +79399,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -81986,6 +82214,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -85790,6 +86024,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -89580,6 +89820,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -92364,6 +92610,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -92590,6 +92842,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _gildedGuideSprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: b7a4bc08bd9af724a93617e7b307c82e, type: 3}
@@ -93379,6 +93637,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -95968,6 +96232,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -98194,6 +98464,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -98947,6 +99223,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -100205,6 +100487,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -100524,6 +100812,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -103763,6 +104057,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -112743,6 +113043,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -114628,6 +114934,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -117955,6 +118267,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -121947,6 +122265,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -123780,6 +124104,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -128087,6 +128417,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -132054,6 +132390,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -132737,6 +133079,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -135438,6 +135786,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -140439,6 +140793,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -142198,6 +142558,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -142369,6 +142735,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -144504,6 +144876,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -145123,6 +145501,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -145686,6 +146070,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -150458,6 +150848,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -152193,6 +152589,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -152715,6 +153117,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -153517,6 +153925,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -154885,6 +155299,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -158575,6 +158995,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -164144,6 +164570,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -164425,6 +164857,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -164831,6 +165269,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -168511,6 +168955,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -169027,6 +169477,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -170007,6 +170463,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -170989,6 +171451,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -171459,6 +171927,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -175072,6 +175546,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -176307,6 +176787,18 @@ MonoBehaviour:
     - m_Text: Dragonic
       m_Image: {fileID: 0}
     - m_Text: Mythic
+      m_Image: {fileID: 0}
+    - m_Text: Metal
+      m_Image: {fileID: 0}
+    - m_Text: Crystal
+      m_Image: {fileID: 0}
+    - m_Text: Wood
+      m_Image: {fileID: 0}
+    - m_Text: Glass
+      m_Image: {fileID: 0}
+    - m_Text: Hybrid
+      m_Image: {fileID: 0}
+    - m_Text: Tech
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -182166,6 +182658,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -184593,6 +185091,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -193260,6 +193764,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -193431,6 +193941,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -195286,6 +195802,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -199263,6 +199785,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -200957,6 +201485,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -206412,6 +206946,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -208765,6 +209305,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -209249,6 +209795,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -213239,6 +213791,12 @@ MonoBehaviour:
   - {fileID: 1586029032895594364}
   - {fileID: 1794502582771123012}
   - {fileID: 3313929109259769883}
+  - {fileID: 3538562929786535225}
+  - {fileID: 3574731145516960257}
+  - {fileID: 3824894555517206146}
+  - {fileID: 1736583522140888914}
+  - {fileID: 2096389542468104245}
+  - {fileID: 4438648027293808775}
   _resupplyItems:
   - Id: prism-land
     DisplayName: Grass Prism
@@ -213396,6 +213954,78 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: e77ac054dd0f4ceb8b73cde48aede80a, type: 3}
     IsPrism: 1
     PrismElement: 12
+  - Id: prism-metal
+    DisplayName: Metal Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Metal monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 22c6ec1c6f7d4bdb93cfffafd52a82e5, type: 3}
+    IsPrism: 1
+    PrismElement: 13
+  - Id: prism-crystal
+    DisplayName: Crystal Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Crystal monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 063bad79ba7741b49bc6fdee205d30c8, type: 3}
+    IsPrism: 1
+    PrismElement: 14
+  - Id: prism-wood
+    DisplayName: Wood Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Wood monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: c2f53110e06a454fbfef1638ab1a039a, type: 3}
+    IsPrism: 1
+    PrismElement: 15
+  - Id: prism-glass
+    DisplayName: Glass Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Glass monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 930dde60b1ac4b23a931037f29213590, type: 3}
+    IsPrism: 1
+    PrismElement: 16
+  - Id: prism-hybrid
+    DisplayName: Hybrid Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Hybrid monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 1
+    PrismElement: 17
+  - Id: prism-tech
+    DisplayName: Tech Prism
+    Description: Attempt to capture a wild monster, with a higher chance against
+      Tech monsters.
+    Price: 30
+    PriceCurrency: 0
+    Effect: 1
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: ad654230a75a4b51a4494664b3464987, type: 3}
+    IsPrism: 1
+    PrismElement: 18
   _restStatus: {fileID: 4929464898798291195}
 --- !u!225 &971408237
 CanvasGroup:
@@ -215583,6 +216213,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -232210,6 +232846,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -232381,6 +233023,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -239156,6 +239804,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -239576,6 +240230,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -241067,6 +241727,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -243857,6 +244523,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -244330,6 +245002,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -248539,6 +249217,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -248805,6 +249489,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -251842,6 +252532,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -256923,6 +257619,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -262004,6 +262706,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -266562,6 +267270,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -269955,6 +270669,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -272280,6 +273000,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -274695,6 +275421,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -279009,6 +279741,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -280637,6 +281375,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -281785,6 +282529,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -283296,6 +284046,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -283637,6 +284393,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -287739,6 +288501,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -293275,6 +294043,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -293885,6 +294659,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -297136,6 +297916,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -298772,6 +299558,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -302600,6 +303392,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -305447,6 +306245,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -305989,6 +306793,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -311742,6 +312552,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -314883,6 +315699,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -317856,6 +318678,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -324709,6 +325537,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -326144,6 +326978,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -329142,6 +329982,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -336379,6 +337225,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -341525,6 +342377,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -345560,6 +346418,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -348685,6 +349549,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -349339,6 +350209,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -351093,6 +351969,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -352338,6 +353220,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -355927,6 +356815,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -357106,6 +358000,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -360819,6 +361719,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -363852,6 +364758,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -365556,6 +366468,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -370602,6 +371520,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -373215,6 +374139,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -376527,6 +377457,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -378709,6 +379645,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -379501,6 +380443,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -382464,6 +383412,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -383841,6 +384795,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -387837,6 +388797,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -388712,6 +389678,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -390064,6 +391036,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -390802,6 +391780,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -395048,6 +396032,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -399893,6 +400883,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -405288,6 +406284,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -405860,6 +406862,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -408829,6 +409837,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -410001,6 +411015,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -410452,6 +411472,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -413833,6 +414859,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -418177,6 +419209,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -423836,6 +424874,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -430147,6 +431191,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -430748,6 +431798,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -434501,6 +435557,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -436621,6 +437683,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -439678,6 +440746,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -442860,6 +443934,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -449363,6 +450443,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -451694,6 +452780,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -455490,6 +456582,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -457609,6 +458707,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -457855,6 +458959,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -458026,6 +459136,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -458272,6 +459388,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -458757,6 +459879,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -461859,6 +462987,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -462413,6 +463547,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -463474,6 +464614,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -467245,6 +468391,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80dffe076e2047f69b23743db23bf375, type: 3}
   - {fileID: 21300000, guid: 90df6b1fe59645f28bc1bc0320164917, type: 3}
   - {fileID: 21300000, guid: 8991296e08bc470a85ff6458815435aa, type: 3}
+  - {fileID: 21300000, guid: 3d42629dab1f4bf39ef704d49ac883c6, type: 3}
+  - {fileID: 21300000, guid: 9ba08b676f174c39be5e261695850149, type: 3}
+  - {fileID: 21300000, guid: fd98a1cb6ab74df097be7bcdd8542992, type: 3}
+  - {fileID: 21300000, guid: da64bef5a0b143ad9337466c6a6106f2, type: 3}
+  - {fileID: 21300000, guid: 50bd2d64d3564c6b8b3747b05442f94d, type: 3}
+  - {fileID: 21300000, guid: 7843bc18ef1d4614871fb09994bdde1c, type: 3}
   _availableStateColor: {r: 0.1, g: 0.36, b: 0.24, a: 1}
   _lockedStateColor: {r: 0.4, g: 0.43, b: 0.41, a: 1}
   _depletedStateColor: {r: 0.54, g: 0.19, b: 0.12, a: 1}
@@ -468169,6 +469321,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}
@@ -475714,3 +476872,69 @@ SceneRoots:
   - {fileID: 1642339137}
   - {fileID: 971408228}
   - {fileID: 961535643}
+--- !u!114 &3538562929786535225 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 770143161307665984, guid: 6c4939f498dafc449877663248c5734c, type: 3}
+  m_PrefabInstance: {fileID: 4929464898798291193}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3574731145516960257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 559875392989895275, guid: 6c4939f498dafc449877663248c5734c, type: 3}
+  m_PrefabInstance: {fileID: 4929464898798291193}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &3824894555517206146 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1446628745197884268, guid: 6c4939f498dafc449877663248c5734c, type: 3}
+  m_PrefabInstance: {fileID: 4929464898798291193}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1736583522140888914 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1303987828971893245, guid: 6c4939f498dafc449877663248c5734c, type: 3}
+  m_PrefabInstance: {fileID: 4929464898798291193}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &2096389542468104245 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 237403364165722374, guid: 6c4939f498dafc449877663248c5734c, type: 3}
+  m_PrefabInstance: {fileID: 4929464898798291193}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &4438648027293808775 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2838230691652890298, guid: 6c4939f498dafc449877663248c5734c, type: 3}
+  m_PrefabInstance: {fileID: 4929464898798291193}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button

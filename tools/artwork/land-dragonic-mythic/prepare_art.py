@@ -3,12 +3,13 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 import uuid
 
 from PIL import Image, ImageChops
 
-HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+HERE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[3]
 
 
 def sha(path):
@@ -58,7 +59,7 @@ def main():
                             rawSha256=sha(source), sha256=sha(asset), reference=item['reference'],
                             preparation=preparation, visualReview='Opened raw individually; accepted for final-size inspection'))
     (HERE / 'art-provenance.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
-    print('Prepared 15 reviewed new assets and sibling-derived metadata; legacy assets untouched.')
+    print('Prepared %d reviewed new assets and sibling-derived metadata; legacy assets untouched.' % len(receipt))
 
 
 if __name__ == '__main__':

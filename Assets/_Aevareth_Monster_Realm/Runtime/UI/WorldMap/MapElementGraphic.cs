@@ -107,6 +107,22 @@ namespace Aevareth.UI
                     case MapElement.Mythic:
                         AddStroke(vertices,new[] { new Vector2(-.4f,-.24f),new Vector2(-.2f,.32f),new Vector2(.28f,.18f),new Vector2(.38f,-.30f),new Vector2(-.4f,-.24f) },.045f);
                         AddDisc(vertices,new Vector2(-.2f,.32f),.075f,8); AddDisc(vertices,new Vector2(.28f,.18f),.065f,8); AddDisc(vertices,new Vector2(.38f,-.30f),.06f,8); return;
+                    case MapElement.Metal:
+                        AddStroke(vertices,Polygon(.42f,6,.5236f),.06f); AddLine(vertices,new Vector2(-.26f,.08f),new Vector2(.26f,.08f),.05f); AddLine(vertices,new Vector2(-.26f,-.1f),new Vector2(.26f,-.1f),.05f); return;
+                    case MapElement.Crystal:
+                        for(int i=-1;i<=1;i++) AddStroke(vertices,new[] { new Vector2(i*.24f-.1f,-.36f),new Vector2(i*.24f,.42f-Mathf.Abs(i)*.14f),new Vector2(i*.24f+.1f,-.36f) },.05f);
+                        return;
+                    case MapElement.Wood:
+                        AddStroke(vertices,Polygon(.42f,12,0),.055f); AddStroke(vertices,Polygon(.24f,10,0),.045f); AddDisc(vertices,Vector2.zero,.06f,8); return;
+                    case MapElement.Glass:
+                        AddStroke(vertices,new[] { new Vector2(0,.44f),new Vector2(.3f,0),new Vector2(0,-.44f),new Vector2(-.3f,0),new Vector2(0,.44f) },.05f);
+                        AddLine(vertices,new Vector2(-.3f,0),new Vector2(.3f,0),.035f); AddLine(vertices,new Vector2(0,.44f),new Vector2(0,-.44f),.035f); return;
+                    case MapElement.Hybrid:
+                        AddStroke(vertices,Polygon(.26f,12,0,new Vector2(-.14f,0)),.05f); AddStroke(vertices,Polygon(.26f,12,0,new Vector2(.14f,0)),.05f); return;
+                    case MapElement.Tech:
+                        AddStroke(vertices,Polygon(.2f,4,.7854f),.05f);
+                        foreach(var end in new[] { new Vector2(.4f,.3f),new Vector2(.4f,-.3f),new Vector2(-.42f,0) }) { AddLine(vertices,end*.45f,end,.04f); AddDisc(vertices,end,.06f,8); }
+                        return;
                 }
             }
             Vector2[] points = _element == MapElement.Water ? Droplet : _element == MapElement.Fire ? Flame : Leaf;
@@ -133,6 +149,12 @@ namespace Aevareth.UI
                 case MapElement.Land: return new Color(.76f,.53f,.27f);
                 case MapElement.Dragonic: return new Color(.24f,.67f,.49f);
                 case MapElement.Mythic: return new Color(.92f,.69f,.78f);
+                case MapElement.Metal: return new Color(.66f,.71f,.78f);
+                case MapElement.Crystal: return new Color(.40f,.50f,.98f);
+                case MapElement.Wood: return new Color(.64f,.36f,.24f);
+                case MapElement.Glass: return new Color(.22f,.76f,.70f);
+                case MapElement.Hybrid: return new Color(.90f,.28f,.42f);
+                case MapElement.Tech: return new Color(.78f,.30f,1f);
                 default: return new Color(.49f,.90f,.51f);
             }
         }
@@ -243,6 +265,14 @@ namespace Aevareth.UI
             AddRectangle(vertices, -.17f, .35f, .34f, .11f);
             AddFan(vertices, new[] { new Vector2(-.11f,.16f), new Vector2(.11f,.16f), new Vector2(.37f,-.26f),
                 new Vector2(.30f,-.46f), new Vector2(-.30f,-.46f), new Vector2(-.37f,-.26f) }, new Vector2(0f,-.1f));
+        }
+
+        // Closed regular outline (first point repeated) for the procedural element glyphs.
+        private static Vector2[] Polygon(float radius, int sides, float phase, Vector2 center = default)
+        {
+            var points = new Vector2[sides + 1];
+            for (int i = 0; i <= sides; i++) { float a = phase + i * Mathf.PI * 2f / sides; points[i] = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius; }
+            return points;
         }
 
         private void AddDisc(VertexHelper vertices, Vector2 center, float radius, int segments)

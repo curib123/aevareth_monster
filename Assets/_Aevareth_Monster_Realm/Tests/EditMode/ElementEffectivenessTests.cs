@@ -18,19 +18,25 @@ namespace Aevareth.Tests.EditMode
         // Rows and columns follow the stable serialized MapElement ordering.
         private static readonly string[] Expected =
         {
-            "NAANNADNDDANN",
-            "DNDAAANNNDNNN",
-            "DANANANNDDNNN",
-            "NDDNADAANNNNN",
-            "NDNDNDAAANNNN",
-            "DDDAANNANNNAN",
-            "ANNDDNNDAANNN",
-            "NNNDDDANAANNN",
-            "ANANDNDDNANNA",
-            "AAANNNDDDNNNN",
-            "DNADADNNANNNN",
-            "NAANADDNNNNND",
-            "NNNNNNDADADAN"
+            "NAANNADNDDANNDNNNNN",
+            "DNDAAANNNDNNNNNDNNA",
+            "DANANANNDDNNNANANNN",
+            "NDDNADAANNNNNNNNNNN",
+            "NDNDNDAAANNNNANDDNA",
+            "DDDAANNANNNANDNNNNN",
+            "ANNDDNNDAANNNNDNDNN",
+            "NNNDDDANAANNNNDNNNN",
+            "ANANDNDDNANNADDADND",
+            "AAANNNDDDNNNNNNNNAN",
+            "DNADADNNANNNNNANANN",
+            "NAANADDNNNNNDDNNNNN",
+            "NNNNNNDADADANDNNNAD",
+            "NDDNDANNNNNNADANANN",
+            "NNDANNNANNDANDNNNNN",
+            "NADNANNNDNANNDNNNNN",
+            "NNNNNNANNADNNDDNNAN",
+            "NNNNNNDNNDNAANNNNDA",
+            "NDNNDNNNDNNNNAANANN"
         };
 
         public static IEnumerable<TestCaseData> EveryMatchup()
@@ -71,8 +77,8 @@ namespace Aevareth.Tests.EditMode
             var parse = typeof(Elements).GetMethod("ParseEffectiveness", BindingFlags.NonPublic | BindingFlags.Static);
             string json = Resources.Load<TextAsset>("Aevareth/Adventure/ElementEffectiveness").text;
             string moved = json.Replace("\"advantage\":[\"Fire\",\"Water\",\"Ice\",\"Land\"]", "\"advantage\":[]")
-                .Replace("\"neutral\":[\"Grass\",\"Air\",\"Electric\",\"Dark\",\"Dragonic\",\"Mythic\"]",
-                    "\"neutral\":[\"Grass\",\"Air\",\"Electric\",\"Dark\",\"Dragonic\",\"Mythic\",\"Fire\",\"Water\",\"Ice\",\"Land\"]");
+                .Replace("\"neutral\":[\"Grass\",\"Air\",\"Electric\",\"Dark\",\"Dragonic\",\"Mythic\",\"Crystal\",\"Wood\",\"Glass\",\"Hybrid\",\"Tech\"]",
+                    "\"neutral\":[\"Grass\",\"Air\",\"Electric\",\"Dark\",\"Dragonic\",\"Mythic\",\"Crystal\",\"Wood\",\"Glass\",\"Hybrid\",\"Tech\",\"Fire\",\"Water\",\"Ice\",\"Land\"]");
             Assert.That(moved, Is.Not.EqualTo(json));
             var table = (int[,])parse.Invoke(null, new object[] { moved });
             Assert.That(table[0, (int)MapElement.Fire], Is.EqualTo(100));
@@ -156,9 +162,9 @@ namespace Aevareth.Tests.EditMode
         public void InvalidElementValuesAreRejected()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent((MapElement)(-1), MapElement.Fire));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent((MapElement)13, MapElement.Fire));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent((MapElement)19, MapElement.Fire));
             Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)(-1)));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)13));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Elements.EffectivenessPercent(MapElement.Fire, (MapElement)19));
         }
 
         [Test]

@@ -18,7 +18,7 @@ namespace Aevareth.Editor
     {
         private const string Root="Assets/_Aevareth_Monster_Realm";
         private static readonly string[] Scenes={"Home/Home","World Map/World Map","Battle/Battle","Starter Selection/Starter Selection"};
-        private static readonly string[] Elements={"01-land","02-water","03-fire","04-air","05-electric","06-ice","07-light","08-dark","09-poison","10-psychic","11-terra","12-dragonic","13-mythic"};
+        private static readonly string[] Elements={"01-land","02-water","03-fire","04-air","05-electric","06-ice","07-light","08-dark","09-poison","10-psychic","11-terra","12-dragonic","13-mythic","14-metal","15-crystal","16-wood","17-glass","18-hybrid","19-tech"};
         private static readonly (int w,int h,string name)[] Sizes={(1080,1920,"portrait"),(1080,2400,"tall"),(1536,2048,"tablet"),(1920,1080,"wide")};
         private static string _output;
         public static void BuildAndRender()

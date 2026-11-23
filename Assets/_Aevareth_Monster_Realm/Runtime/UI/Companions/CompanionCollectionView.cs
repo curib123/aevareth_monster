@@ -464,6 +464,12 @@ namespace Aevareth.UI
                 case MapElement.Land: return new Color(.76f,.53f,.27f);
                 case MapElement.Dragonic: return new Color(.24f,.67f,.49f);
                 case MapElement.Mythic: return new Color(.92f,.69f,.78f);
+                case MapElement.Metal: return new Color(.66f,.71f,.78f);
+                case MapElement.Crystal: return new Color(.40f,.50f,.98f);
+                case MapElement.Wood: return new Color(.64f,.36f,.24f);
+                case MapElement.Glass: return new Color(.22f,.76f,.70f);
+                case MapElement.Hybrid: return new Color(.90f,.28f,.42f);
+                case MapElement.Tech: return new Color(.78f,.30f,1f);
                 default: return new Color(0.64f, 0.86f, 0.57f);
             }
         }

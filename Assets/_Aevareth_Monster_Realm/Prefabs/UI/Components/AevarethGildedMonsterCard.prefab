@@ -982,6 +982,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bd3dc8c2ac4b45fd9a3cd799de2db4b4, type: 3}
   - {fileID: 21300000, guid: ae1889e060124963a28ca9e56aa58b17, type: 3}
   - {fileID: 21300000, guid: e1d166eaca87425d8f188682d0f836b0, type: 3}
+  - {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
   _sprites:
   - {fileID: -7813102268451743204, guid: 97f6259e6aaf4f742bc82a8e824d9863, type: 3}
   - {fileID: -2690792559708188323, guid: c9fdc1f49002afa43af84b1f47f1ec69, type: 3}

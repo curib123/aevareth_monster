@@ -31,6 +31,12 @@ ELEMENTS = [
     ("terra", "11-terra", (249, 239, 220), (139, 94, 50)),
     ("dragonic", "12-dragonic", (234, 244, 231), (57, 110, 84)),
     ("mythic", "13-mythic", (250, 237, 242), (139, 96, 125)),
+    ("metal", "14-metal", (238, 241, 245), (88, 98, 112)),
+    ("crystal", "15-crystal", (234, 238, 252), (60, 76, 150)),
+    ("wood", "16-wood", (248, 236, 222), (120, 70, 44)),
+    ("glass", "17-glass", (230, 246, 243), (40, 120, 112)),
+    ("hybrid", "18-hybrid", (250, 234, 236), (140, 50, 70)),
+    ("tech", "19-tech", (240, 232, 250), (100, 56, 150)),
 ]
 
 terrace = np.array(Image.open("Sigil/gilded-terrace.png").convert("RGB")).astype(float)

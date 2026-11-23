@@ -291,6 +291,34 @@ def element_cue(name):
         threads = place(d, [(i * .07, bell(f, .4, .16, partials=((1, 1), (1.5, .3)), a=.012) * .3, 1)
                             for i, f in enumerate((560, 840, 1120))])
         return threads + band(noise(len(t)), 1200, 3900) * np.sin(np.pi * t / d) * .08
+    if name == "Metal":
+        # Struck plate: inharmonic partials give the anvil ring; a short low knock carries the weight.
+        clang = bell(392, .5, .14, partials=((1, 1), (2.76, .45), (5.4, .2)), a=.001) * .45
+        knock = low(noise(len(t)), 900) * attack(t, .002) * expdec(t, .03) * .35
+        return add(clang, knock, place(d, [(.09, bell(588, .35, .1, partials=((1, 1), (2.76, .3)), a=.001) * .22, 1)]))
+    if name == "Crystal":
+        chimes = place(d, [(i * .05, bell(f, .4, .12, partials=((1, 1), (3.0, .2)), a=.002) * .28, 1)
+                           for i, f in enumerate((1318, 1760, 2349))])
+        return chimes + band(noise(len(t)), 3000, 8000) * attack(t, .004) * expdec(t, .05) * .1
+    if name == "Wood":
+        # Hollow log knock plus a short marimba-like (4x overtone) bar.
+        knock = band(noise(len(t)), 250, 1400) * attack(t, .002) * expdec(t, .04) * .4
+        bars = place(d, [(i * .06, bell(f, .3, .07, partials=((1, 1), (3.93, .25)), a=.002) * .4, 1) for i, f in enumerate((262, 330))])
+        return knock + bars
+    if name == "Glass":
+        # Rubbed-glass ring: slow attack, near-pure partials with a gentle beat.
+        ring = bell(880, .55, .3, partials=((1, 1), (2.0, .15)), a=.03) * .3
+        return add(ring, bell(884, .55, .3, a=.03) * .22, band(noise(len(t)), 2500, 6000) * attack(t, .01) * expdec(t, .03) * .05)
+    if name == "Hybrid":
+        # Two contrasting tones (warm low, cool high) that converge onto one shared pitch.
+        warm = np.sin(2 * np.pi * (330 + 110 * np.clip(t / .3, 0, 1)) * t) * attack(t, .01) * expdec(t, .25) * .3
+        cool = np.sin(2 * np.pi * (660 - 220 * np.clip(t / .3, 0, 1)) * t) * attack(t, .01) * expdec(t, .25) * .25
+        return add(warm, cool, place(d, [(.3, bell(440, .3, .14, a=.004) * .3, 1)]))
+    if name == "Tech":
+        # Clean square-ish blips over a soft sub thump; no noise burst, nothing like an electric zap.
+        blips = place(d, [(i * .055, np.sign(np.sin(2 * np.pi * f * tt(.05))) * attack(tt(.05), .002) * expdec(tt(.05), .02) * .14, 1)
+                          for i, f in enumerate((880, 1320, 1760))])
+        return blips + low(np.sin(2 * np.pi * 70 * t), 200) * attack(t, .005) * expdec(t, .08) * .35
     fm = np.sin(2 * np.pi * 660 * t + 2.4 * np.sin(2 * np.pi * 5.2 * t)) * attack(t, .05) * expdec(t, .22) * .55  # Psychic
     return add(fm, np.sin(2 * np.pi * 666 * t + 1.1) * attack(t, .05) * expdec(t, .22) * .35, bell(1320, .5, .2, a=.01) * .22)
 
@@ -356,7 +384,10 @@ def wake():
 def selected_elements(names):
     """New-only release/evolution preparation; old recordings are never opened for writing."""
     global rng
-    keys = {"Land": "terra", "Dragonic": "dragonic", "Mythic": "mythic"}
+    six = ("Metal", "Crystal", "Wood", "Glass", "Hybrid", "Tech")
+    keys = {"Land": "terra", "Dragonic": "dragonic", "Mythic": "mythic", **{n: n.lower() for n in six}}
+    batch = "metal-crystal-wood-glass-hybrid-tech" if names[0] in six else "land-dragonic-mythic"
+    assert all((n in six) == (names[0] in six) for n in names), "Prepare one element batch at a time."
     summary = []
     with open(CATALOG, encoding="utf-8") as handle:
         catalog = json.load(handle)
@@ -385,14 +416,15 @@ def selected_elements(names):
                             "originalSamples": "Synthesized here; no external recordings", "audition": "Not subjectively auditioned"})
     with open(CATALOG, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(catalog, handle, indent=2); handle.write("\n")
-    with open("tools/artwork/land-dragonic-mythic/audio-provenance.json", "w", encoding="utf-8") as handle:
+    os.makedirs("tools/artwork/" + batch, exist_ok=True)
+    with open("tools/artwork/" + batch + "/audio-provenance.json", "w", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2); handle.write("\n")
     print("Prepared only selected new-element prism and evolution cues: " + ", ".join(names))
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--elements", nargs="+", choices=("Land", "Dragonic", "Mythic"), help="Write only these new-element release/evolution cues.")
+    parser.add_argument("--elements", nargs="+", choices=("Land", "Dragonic", "Mythic", "Metal", "Crystal", "Wood", "Glass", "Hybrid", "Tech"), help="Write only these new-element release/evolution cues.")
     args = parser.parse_args()
     if args.elements:
         selected_elements(args.elements)

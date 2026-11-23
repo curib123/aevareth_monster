@@ -75,6 +75,8 @@ namespace Aevareth.UI
                 case MapElement.Land: AddMineralAtmosphere(vertices); break;
                 case MapElement.Dragonic: AddScaleAtmosphere(vertices); break;
                 case MapElement.Mythic: AddWovenAtmosphere(vertices); break;
+                case MapElement.Metal: case MapElement.Crystal: case MapElement.Wood:
+                case MapElement.Glass: case MapElement.Hybrid: case MapElement.Tech: AddElementMotes(vertices); break;
                 default: AddGrass(vertices); break;
             }
         }
@@ -98,6 +100,16 @@ namespace Aevareth.UI
                 AddStroke(vertices,p-new Vector2(0,10),p+new Vector2(8,0),1,tint);
             }
         }
+        private void AddElementMotes(VertexHelper vertices)
+        {
+            Color tint = MapElementGraphic.ElementColor(_element); tint.a = .14f;
+            for(int i=0;i<7;i++)
+            {
+                Vector2 p=new Vector2(120+i*140,880+Seed(i,57)*460+Mathf.Sin(_time*.25f+i)*10);
+                AddStroke(vertices,p,p+new Vector2(10,6),1.2f,tint);
+            }
+        }
+
         private void AddWovenAtmosphere(VertexHelper vertices)
         {
             for(int i=0;i<4;i++)

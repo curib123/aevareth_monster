@@ -35,7 +35,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_atlas.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(2600f));
             var continents=_atlas.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
             var nodes=_atlas.GetComponentsInChildren<WorldSelectionNodeView>(true);
-            Assert.That(continents.Length,Is.EqualTo(13));
+            Assert.That(continents.Length,Is.EqualTo(nodes.Length));
             Assert.That(continents.Select(continent=>continent.Map),Is.EquivalentTo(nodes.Select(node=>node.Map)));
             foreach(var continent in continents)
             {

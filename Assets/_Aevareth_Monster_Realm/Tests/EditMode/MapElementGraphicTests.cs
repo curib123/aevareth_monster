@@ -48,7 +48,7 @@ namespace Aevareth.Tests.EditMode
         public void ElementNamesAndPaletteDistinguishAllElements()
         {
             Assert.That(Elements.DisplayName(MapElement.Grass), Is.EqualTo("Grass"));
-            Assert.That(Elements.All.Select(MapElementGraphic.ElementColor).Distinct().Count(), Is.EqualTo(13));
+            Assert.That(Elements.All.Select(MapElementGraphic.ElementColor).Distinct().Count(), Is.EqualTo(Elements.All.Count));
             foreach (MapElement element in Elements.All)
             {
                 Color color = MapElementGraphic.ElementColor(element);

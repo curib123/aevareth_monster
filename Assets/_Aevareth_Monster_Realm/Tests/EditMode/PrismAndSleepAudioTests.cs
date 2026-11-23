@@ -43,7 +43,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(catalog[id].ui, Is.False, id + " is a world cue, mixed with the world SFX volume.");
                 Assert.That(Resources.Load<AudioClip>(catalog[id].resource), Is.Not.Null, id);
             }
-            Assert.That(AllIds().Count(), Is.EqualTo(29));
+            Assert.That(AllIds().Count(), Is.EqualTo(35));
         }
 
         [Test] public void CuesAreUnclippedLevelMatchedAndNotSilent()
@@ -86,7 +86,7 @@ namespace Aevareth.Tests.EditMode
             }
             Assert.That(Brightness(PrismCues.Shake(2)), Is.GreaterThan(Brightness(PrismCues.Shake(0))), "The third shake is more tense than the first.");
             var layers = Enum.GetValues(typeof(MapElement)).Cast<MapElement>().Select(PrismCues.Element).ToArray();
-            Assert.That(layers.Distinct().Count(), Is.EqualTo(13));
+            Assert.That(layers.Distinct().Count(), Is.EqualTo(Elements.All.Count));
             Assert.That(layers.Select(id => Math.Round(Brightness(id), 2)).Distinct().Count(), Is.GreaterThanOrEqualTo(7), "Element layers are tonally different.");
         }
 

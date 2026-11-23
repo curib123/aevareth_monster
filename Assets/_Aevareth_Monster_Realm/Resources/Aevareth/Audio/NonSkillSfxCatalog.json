@@ -496,6 +496,48 @@
       "ui": false,
       "priority": 1,
       "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_metal",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_metal",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_crystal",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_crystal",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_wood",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_wood",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_glass",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_glass",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_hybrid",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_hybrid",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
+    },
+    {
+      "id": "sfx_prism_element_tech",
+      "resource": "Aevareth/Audio/Sfx/sfx_prism_element_tech",
+      "ui": false,
+      "priority": 1,
+      "gain": 0.55
     }
   ]
 }

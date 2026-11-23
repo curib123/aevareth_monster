@@ -417,6 +417,30 @@ MonoBehaviour:
     Sprite: {fileID: 21300000, guid: cfc687e03bf74954892c45d741653e63, type: 3}
   - Id: rune_mythic-lastfold-descent
     Sprite: {fileID: 21300000, guid: 029db01975b9433e882af28538b746dd, type: 3}
+  - Id: element_metal
+    Sprite: {fileID: 21300000, guid: d4a3e3e5040942d5874226adb6e1c529, type: 3}
+  - Id: skill_frame_metal
+    Sprite: {fileID: 21300000, guid: 5452d17810104d51a7d7a0a9f10bd254, type: 3}
+  - Id: element_crystal
+    Sprite: {fileID: 21300000, guid: 674d99d86eb84ffbb5f9ccd04886b191, type: 3}
+  - Id: skill_frame_crystal
+    Sprite: {fileID: 21300000, guid: a15e1176a16d4ac7be04ba8cf6e85359, type: 3}
+  - Id: element_wood
+    Sprite: {fileID: 21300000, guid: 21ae381dea9045a2aaadb1b1468ad6c5, type: 3}
+  - Id: skill_frame_wood
+    Sprite: {fileID: 21300000, guid: 0e1c059cd6fd4b658942f41a8165ae40, type: 3}
+  - Id: element_glass
+    Sprite: {fileID: 21300000, guid: 39bac8e3468e4e0097e232f3d70cb51c, type: 3}
+  - Id: skill_frame_glass
+    Sprite: {fileID: 21300000, guid: 318b9aae52b44722952097ac32501786, type: 3}
+  - Id: element_hybrid
+    Sprite: {fileID: 21300000, guid: 645c94d4be5c49aebf2aa7b9f18f0822, type: 3}
+  - Id: skill_frame_hybrid
+    Sprite: {fileID: 21300000, guid: 182a95a354544f3b85c0f2aee961eff9, type: 3}
+  - Id: element_tech
+    Sprite: {fileID: 21300000, guid: 39fe5a04554347d5a5eac4c925ba8a43, type: 3}
+  - Id: skill_frame_tech
+    Sprite: {fileID: 21300000, guid: 3846e2c14a634d66af96aa29589a3c32, type: 3}
   _cues:
   - Id: ui_cancel
     Clip: {fileID: 8300000, guid: 8e1ec39c72035249b1da5fb23f9528be, type: 3}
@@ -504,3 +528,15 @@ MonoBehaviour:
     Color: {r: 0.24, g: 0.67, b: 0.49, a: 1}
   - Id: mythic
     Color: {r: 0.92, g: 0.69, b: 0.78, a: 1}
+  - Id: metal
+    Color: {r: 0.66, g: 0.71, b: 0.78, a: 1}
+  - Id: crystal
+    Color: {r: 0.4, g: 0.5, b: 0.98, a: 1}
+  - Id: wood
+    Color: {r: 0.64, g: 0.36, b: 0.24, a: 1}
+  - Id: glass
+    Color: {r: 0.22, g: 0.76, b: 0.7, a: 1}
+  - Id: hybrid
+    Color: {r: 0.9, g: 0.28, b: 0.42, a: 1}
+  - Id: tech
+    Color: {r: 0.78, g: 0.3, b: 1.0, a: 1}

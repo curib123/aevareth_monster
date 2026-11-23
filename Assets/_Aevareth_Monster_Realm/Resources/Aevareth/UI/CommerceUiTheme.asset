@@ -2439,6 +2439,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 94a13a2ea8ec4657a81f8c113b0f7f63, type: 3}
   - {fileID: 21300000, guid: 15ae09f0bc904412986e6bdcaec8eb0f, type: 3}
   - {fileID: 21300000, guid: 830f6979e72446e6b3307b27d518f00f, type: 3}
+  - {fileID: 21300000, guid: aa97e6fbdaeb41a0af0f16d2b5a1fca2, type: 3}
+  - {fileID: 21300000, guid: f0b4131cb6be4c47b9917f7110b421c1, type: 3}
+  - {fileID: 21300000, guid: 9fde22cfa87749658c803d6c8992c92b, type: 3}
+  - {fileID: 21300000, guid: 24319498179642d8a1ccc8ed7767456d, type: 3}
+  - {fileID: 21300000, guid: 3418c1e05bc6489e8a9ea608cc719e7c, type: 3}
+  - {fileID: 21300000, guid: 149a5bac514c4d24825a87ed48a2a1a6, type: 3}
   SkillRoles:
   - {fileID: 21300000, guid: 1b1001bfffb94551a08d393107f6154c, type: 3}
   - {fileID: 21300000, guid: d23f3e972eac4c10a4a79ff00f5f11e1, type: 3}
