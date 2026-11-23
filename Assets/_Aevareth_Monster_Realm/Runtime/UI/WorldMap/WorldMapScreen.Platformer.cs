@@ -107,7 +107,7 @@ namespace Aevareth.UI
             var entry = FindCourseScene(map);
             if (entry == null || entry.Template == null || string.IsNullOrWhiteSpace(entry.ScenePath)) yield break;
             if (_loadedCourses.TryGetValue(map.Id, out var cached) && cached != null) yield break;
-            if (!Application.CanStreamedLevelBeLoaded(entry.ScenePath)) yield break;
+            if (!IsBuildScene(entry.ScenePath)) yield break;
             if (_loadingCourses.Add(map.Id))
             {
                 var scene = SceneManager.GetSceneByPath(entry.ScenePath);
@@ -190,6 +190,10 @@ namespace Aevareth.UI
                 course.CanRestoreLocation(map.Id, location);
         }
 
+        // The current build list, as BootstrapController reads it. CanStreamedLevelBeLoaded can lag newly added
+        // course scenes inside the Editor; in a player every listed scene is built.
+        private static bool IsBuildScene(string path) => SceneUtility.GetBuildIndexByScenePath(path) >= 0;
+
         public bool CanEnterPlatformerWorld(MapDefinition map) =>
             map != null && CanEnterPlatformerWorldAt(map, PlatformerLocationId(map));
 
@@ -200,7 +204,7 @@ namespace Aevareth.UI
             if (_loadedCourses.TryGetValue(map.Id, out var loaded) && loaded != null) return false;
             var entry = FindCourseScene(map);
             return entry != null && entry.Template != null && entry.Template.CourseCamera != null &&
-                   !string.IsNullOrWhiteSpace(entry.ScenePath) && Application.CanStreamedLevelBeLoaded(entry.ScenePath) &&
+                   !string.IsNullOrWhiteSpace(entry.ScenePath) && IsBuildScene(entry.ScenePath) &&
                    (entry.Template.CanRestoreLocation(map.Id, location) ||
                     entry.SceneOnlyLocations != null && Array.IndexOf(entry.SceneOnlyLocations, location) >= 0);
         }
