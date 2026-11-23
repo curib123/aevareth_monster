@@ -634,3 +634,57 @@ MonoBehaviour:
     HideCharacters: 1
     Npcs: []
     Monsters: []
+  - WorldId: steelcrest-citadel
+    DisplayName: Steelcrest Citadel
+    Background: {fileID: 1958456582, guid: bd6c330ea9b0b854cb75a4e6ae5d6e67, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: sapphire-spires
+    DisplayName: Sapphire Spires
+    Background: {fileID: 560643155, guid: dd1743f3f31de484898e7a39f7b3a2a9, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: cedarheart-grove
+    DisplayName: Cedarheart Grove
+    Background: {fileID: 1878106575, guid: 6dac1d3d118c2e54896de8ff8f9979ea, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: clearpane-terraces
+    DisplayName: Clearpane Terraces
+    Background: {fileID: 77130228, guid: b2838728103f9e14ab08b627e2d6e034, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: neonvault-sanctum
+    DisplayName: Neonvault Sanctum
+    Background: {fileID: 1316371327, guid: 5296d6e8d3a818041a8e5405191665f9, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: twinfold-confluence
+    DisplayName: Twinfold Confluence
+    Background: {fileID: 1735740403, guid: 424c8199a7c67854d95b582b770230c6, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: emberfrost-rift
+    DisplayName: Emberfrost Rift
+    Background: {fileID: -1452760452, guid: 462f790ccf46a0c44ad1f59bdf986ace, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: stormroot-wilds
+    DisplayName: Stormroot Wilds
+    Background: {fileID: -2016482914, guid: b764b3c8cefd7b245b7b2789cdd5a4d6, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: prismtide-lagoon
+    DisplayName: Prismtide Lagoon
+    Background: {fileID: -1812566906, guid: 535d634e9eefa014fabd7fcb445b3131, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []

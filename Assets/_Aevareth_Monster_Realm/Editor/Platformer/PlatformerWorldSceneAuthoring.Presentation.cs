@@ -27,7 +27,7 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
             string id = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
-            if (PlatformerWorldArtImport.IsAdditionalWorld(id)) { AuthorLandDragonicMythicWorlds(); return; }
+            if (PlatformerWorldArtImport.IsAdditionalWorld(id)) { AuthorAdditionalWorlds(BatchOf(id)); return; }
             if (!CampaignWorlds.Contains(id)) throw new InvalidOperationException("Select one successor world with AEVARETH_AUTHOR_WORLD; preserve Verdant separately.");
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
             if (map == null) throw new InvalidOperationException("The selected canonical map is missing.");

@@ -4834,6 +4834,30 @@ MonoBehaviour:
     Player: {x: 323.6557, y: 403.0622}
     Enemy: {x: 744.8672, y: 940.47845}
     PaintingContacts: 1
+  - Element: 13
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 14
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 15
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 16
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 18
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 17
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
   _enemyHealthPanel: {fileID: 198835908}
   _playerHealthPanel: {fileID: 1996009514}
   _healthPanelWidth: 720

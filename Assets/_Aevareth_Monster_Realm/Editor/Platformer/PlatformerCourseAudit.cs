@@ -25,7 +25,10 @@ namespace Aevareth.Editor
             "VerdantCourse.prefab", "TideglassPlaceholder.prefab", "EmberfallPeaksCourse.prefab", "ZephyrHeightsCourse.prefab",
             "StormforgeReachCourse.prefab", "FrostveilExpanseCourse.prefab", "DawnspireSanctuaryCourse.prefab",
             "UmbralHollowCourse.prefab", "VenomfenMarshCourse.prefab", "AstralReverieCourse.prefab",
-            "TerraCrownBadlandsCourse.prefab", "DragonspireAerieCourse.prefab", "MythveilGardensCourse.prefab"
+            "TerraCrownBadlandsCourse.prefab", "DragonspireAerieCourse.prefab", "MythveilGardensCourse.prefab",
+            "SteelcrestCitadelCourse.prefab", "SapphireSpiresCourse.prefab", "CedarheartGroveCourse.prefab", "ClearpaneTerracesCourse.prefab",
+            "NeonvaultSanctumCourse.prefab", "TwinfoldConfluenceCourse.prefab", "EmberfrostRiftCourse.prefab", "StormrootWildsCourse.prefab",
+            "PrismtideLagoonCourse.prefab"
         };
 
         [MenuItem("Tools/Aevareth/Platformer/Audit Story Courses (Read Only)")]

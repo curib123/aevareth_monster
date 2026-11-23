@@ -10,20 +10,21 @@ namespace Aevareth.Editor
 {
     public static partial class AtlasMarkerAuthoring
     {
-        internal static void AppendAdditionalWorlds(WorldSelectionView view, MapDefinition[] maps)
+        internal static void AppendAdditionalWorlds(WorldSelectionView view, MapDefinition[] maps, int prior, Vector2[] markers, Vector2 minimumContent)
         {
             var data = new SerializedObject(view);
             var nodes = data.FindProperty("_nodes");
-            if (nodes.arraySize != 10 || maps.Length != 3) throw new InvalidOperationException("Append only to the reviewed ten-node Atlas.");
+            if (nodes.arraySize != prior || markers.Length != maps.Length) throw new InvalidOperationException("Append only to the reviewed " + prior + "-node Atlas.");
+            // The last canonical marker is the styling template for every appended world.
             var template = (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(9).objectReferenceValue;
-            var previous = template;
-            nodes.arraySize = 13;
+            var previous = (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(prior - 1).objectReferenceValue;
+            nodes.arraySize = prior + maps.Length;
             for (int i = 0; i < maps.Length; i++)
             {
                 var node = UnityEngine.Object.Instantiate(template, template.transform.parent);
                 node.name = "WorldNode_" + maps[i].Id;
                 var rect = (RectTransform)node.transform;
-                rect.anchoredPosition = new Vector2(560f + i * 940f, 2150f);
+                rect.anchoredPosition = markers[i];
                 var fields = new SerializedObject(node);
                 fields.FindProperty("_map").objectReferenceValue = maps[i];
                 var title = (Text)fields.FindProperty("_title").objectReferenceValue;
@@ -38,8 +39,8 @@ namespace Aevareth.Editor
                 StyleMarker(node);
                 // Cloned automatic navigation must not point back into the template's own hierarchy.
                 node.Button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
-                nodes.GetArrayElementAtIndex(10 + i).objectReferenceValue = node;
-                var trail = new GameObject("Golden World Trail " + (10 + i), typeof(RectTransform), typeof(CanvasRenderer), typeof(MapRouteGraphic)).GetComponent<MapRouteGraphic>();
+                nodes.GetArrayElementAtIndex(prior + i).objectReferenceValue = node;
+                var trail = new GameObject("Golden World Trail " + (prior + i), typeof(RectTransform), typeof(CanvasRenderer), typeof(MapRouteGraphic)).GetComponent<MapRouteGraphic>();
                 trail.transform.SetParent(view.Scroll.content, false);
                 trail.transform.SetSiblingIndex(1);
                 trail.Configure(previous.Position + new Vector2(96f, -88f), node.Position + new Vector2(96f, -88f), new Color(1f, .82f, .43f));
@@ -47,9 +48,9 @@ namespace Aevareth.Editor
             }
             data.ApplyModifiedPropertiesWithoutUndo();
             var size = view.Scroll.content.sizeDelta;
-            view.Scroll.content.sizeDelta = new Vector2(Mathf.Max(3600f, size.x), Mathf.Max(2600f, size.y));
+            view.Scroll.content.sizeDelta = new Vector2(Mathf.Max(minimumContent.x, size.x), Mathf.Max(minimumContent.y, size.y));
             AtlasContinentAuthoring.AppendAdditionalWorlds(view.Scroll.content, maps,
-                Enumerable.Range(10, 3).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray());
+                Enumerable.Range(prior, maps.Length).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray());
         }
     }
 }

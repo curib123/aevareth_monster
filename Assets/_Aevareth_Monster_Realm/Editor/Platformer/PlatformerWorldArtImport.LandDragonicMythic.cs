@@ -10,7 +10,7 @@ namespace Aevareth.Editor
     public static partial class PlatformerWorldArtImport
     {
         internal const string AdditionalArtRoot = "Assets/_Aevareth_Monster_Realm/Art/";
-        internal static bool IsAdditionalWorld(string id) => id == "terra-crown-badlands" || id == "dragonspire-aerie" || id == "mythveil-gardens";
+        internal static bool IsAdditionalWorld(string id) => PlatformerWorldSceneAuthoring.BatchOf(id) != null;
 
         [Serializable] public sealed class MeasuredCell
         {
@@ -35,8 +35,8 @@ namespace Aevareth.Editor
 
         public static AdditionalLayout ReadAdditionalLayout(string id)
         {
-            if (!IsAdditionalWorld(id)) throw new InvalidOperationException("Only the three reviewed additional worlds are supported: " + id);
-            string path = "tools/artwork/land-dragonic-mythic/worlds/" + id + "/layout.json";
+            var batch = PlatformerWorldSceneAuthoring.BatchOf(id) ?? throw new InvalidOperationException("Only reviewed additional worlds are supported: " + id);
+            string path = batch.ArtFolder + id + "/layout.json";
             return ReadAdditionalLayoutAt(id, path);
         }
 
@@ -57,8 +57,8 @@ namespace Aevareth.Editor
             return layout;
         }
 
-        internal static string AdditionalFolder(string id) => id == "terra-crown-badlands" ? "Terra Crown Badlands" :
-            id == "dragonspire-aerie" ? "Dragonspire Aerie" : id == "mythveil-gardens" ? "Mythveil Gardens" : throw new ArgumentException(id);
+        internal static string AdditionalFolder(string id) => PlatformerWorldSceneAuthoring.BatchOf(id) is PlatformerWorldSceneAuthoring.WorldBatch batch ?
+            batch.Names[Array.IndexOf(batch.Ids, id)] : throw new ArgumentException(id);
         internal static string AdditionalDirectory(string id) => AdditionalArtRoot + "Worlds/Platformer/" + AdditionalFolder(id) + "/";
 
         internal static void PreflightAdditionalWorld(string id)

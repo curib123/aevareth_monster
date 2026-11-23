@@ -261,7 +261,9 @@ namespace Aevareth.Editor
                     source = source.TrimEnd('\n') + "\n" + target.appendDocuments;
                     changes.Add(target.path + " authored the batch Prism rows from the saved template");
                 }
-                else Require(source.Contains(target.appendDocuments), "Authored template objects changed: " + target.path);
+                // Unity re-sorts documents when it saves the scene; each authored document must survive verbatim, in any order.
+                else Require(Regex.Split(target.appendDocuments, @"(?m)^(?=--- !u!)").Where(document => document.Length > 0).All(source.Contains),
+                    "Authored template objects changed: " + target.path);
             }
             Require(oldIds.IsSubsetOf(DocumentIds(source)), "Existing saved object IDs were removed: " + target.path);
             return source;

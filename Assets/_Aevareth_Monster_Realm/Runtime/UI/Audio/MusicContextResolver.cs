@@ -147,6 +147,15 @@ namespace Aevareth.UI
                 case "terra-crown-badlands": return "bgm_world_emberfall_peaks";
                 case "dragonspire-aerie": return "bgm_world_stormforge_reach";
                 case "mythveil-gardens": return "bgm_world_dawnspire_sanctuary";
+                case "steelcrest-citadel": return "bgm_world_stormforge_reach";
+                case "sapphire-spires": return "bgm_world_frostveil_expanse";
+                case "cedarheart-grove": return "bgm_world_verdant_reach";
+                case "clearpane-terraces": return "bgm_world_tideglass_coast";
+                case "neonvault-sanctum": return "bgm_world_astral_reverie";
+                case "twinfold-confluence": return "bgm_world_zephyr_heights";
+                case "emberfrost-rift": return "bgm_world_emberfall_peaks";
+                case "stormroot-wilds": return "bgm_world_venomfen_marsh";
+                case "prismtide-lagoon": return "bgm_world_tideglass_coast";
                 default: return "bgm_atlas_ten_seals";
             }
         }

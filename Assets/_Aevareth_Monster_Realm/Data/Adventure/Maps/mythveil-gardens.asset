@@ -151,7 +151,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Dragonspire Aerie
+    Title: Steelcrest Citadel
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,8 +173,8 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: dragonspire-aerie
-    TargetNodeId: passage-next-landing
+    TargetWorldId: steelcrest-citadel
+    TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
