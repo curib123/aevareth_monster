@@ -54,14 +54,16 @@ namespace Aevareth.Tests.EditMode
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
-            Assert.That(tiles, Is.EqualTo(9 * 2 * 3), "Nine worlds, two layers, three mirrored tiles each.");
-            Assert.That(blended, Is.EqualTo(7 * 2 * 3), "Seven worlds have cut bottom edges; Dawnspire and Venomfen stand objects on a transparent bottom.");
+            Assert.That(tiles, Is.EqualTo(PlatformerParallaxBlendAuthoring.CoursePrefabs.Length * 2 * 3), "Two layers, three mirrored tiles per world.");
+            Assert.That(blended, Is.EqualTo((PlatformerParallaxBlendAuthoring.CoursePrefabs.Length - WorldsWithoutACutEdge.Length) * 2 * 3),
+                "Every new course has both extensions; Dawnspire and Venomfen keep their transparent bottoms.");
         }
 
         [Test]
         public void BlendsContinueTheirTilesExactlyAtTheSeamAndEndSoftly()
         {
-            foreach (string world in new[] { "tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach", "frostveil-expanse", "umbral-hollow", "astral-reverie" })
+            foreach (string world in new[] { "tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach", "frostveil-expanse", "umbral-hollow", "astral-reverie" }
+                .Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds))
             {
                 string folder = "Assets/_Aevareth_Monster_Realm/Art/Worlds/Platformer/" + string.Join(" ", world.Split('-').Select(w => char.ToUpper(w[0]) + w.Substring(1))) + "/";
                 var sheet = Load(folder + world + "-environment.png");
@@ -79,9 +81,12 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(difference / width, Is.LessThan(.02f), world + " " + layer + " blend meets its tile with no visible seam.");
                     var last = blend.GetPixels(0, 0, width, 1);
                     float meanAlpha = last.Average(pixel => pixel.a), maxAlpha = last.Max(pixel => pixel.a);
-                    if (layer == "Foreground") Assert.That(maxAlpha, Is.LessThan(.01f), world + " foreground fades to nothing, so it never covers platforms.");
-                    else Assert.That(meanAlpha, Is.GreaterThan(.97f), world + " middle ends as a solid mass behind the terrain.");
+                    if (layer == "Foreground" && !PlatformerWorldSceneAuthoring.AdditionalWorldIds.Contains(world))
+                        Assert.That(maxAlpha, Is.LessThan(.01f), world + " foreground fades to nothing, so it never covers platforms.");
+                    else Assert.That(meanAlpha, Is.GreaterThan(.97f), world + " base stays solid to the bottom of the view.");
+                    Object.DestroyImmediate(blend);
                 }
+                Object.DestroyImmediate(sheet);
             }
         }
 

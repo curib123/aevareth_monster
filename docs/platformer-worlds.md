@@ -160,12 +160,16 @@ sky visible. Verdant's existing scenery configuration is preserved.
 Bottom edges. The Middle and Foreground strips are cut flat along their bottom
 edge, so on tall phones (the camera's minimum horizontal span enlarges the view
 on narrow screens) or when the camera drops, a hard line showed above empty space.
-Seven worlds (Tideglass, Emberfall, Zephyr, Stormforge, Frostveil, Umbral, Astral)
-now give each Middle and Foreground tile a `Bottom Blend` child, built by
+Seven original worlds (Tideglass, Emberfall, Zephyr, Stormforge, Frostveil, Umbral,
+Astral) and all twelve additional worlds give each Middle and Foreground tile a
+`Bottom Blend` child, built by
 `tools/artwork/build_parallax_bottom_blends.py` from the tile's own bottom rows
 (mirrored and progressively blurred, so the seam is invisible). A Middle blend
 continues the world's own water, smoke, cloud or haze as an opaque mass behind the
-terrain; a Foreground blend fades to nothing so it never covers a platform.
+terrain. The original Foreground blends fade to nothing. The twelve new courses
+have deeper, solid Foreground bases below the original art, extending past the
+lowest screen edge so their scenery no longer floats above visible sky. These
+extensions do not change the terrain's walkable surfaces or the original art.
 Dawnspire Sanctuary and Venomfen Marsh stand objects on a transparent bottom and
 need none. `PlatformerParallax` mirrors a blend with its tile when it wraps. The
 original environment sheets, tiles, factors and scrolling are unchanged; author the
@@ -173,8 +177,18 @@ children with `Tools/Aevareth/Project/Author Parallax Bottom Blends` (idempotent
 `ParallaxBottomBlendTests` and `ParallaxBottomsAreFinishedOnEveryAndroidPortraitAspectAndCameraHeight`
 check the children, the seam pixels and coverage at 9:16 to 9:22.5 with the camera at
 arrival and at its lowest. Camera previews were rendered at 540 wide in a graphics batch
-Editor; no physical device was used. The Far painting still ends about 0.05 world units
-short of the view's lower edge at an extreme 9:24 aspect; that is unchanged.
+Editor; no physical device was used. Generate only selected worlds with
+`python tools/artwork/build_parallax_bottom_blends.py --worlds <world-id> ...`.
+The original courses retain their previously documented Far-layer shortfall of
+about 0.05 world units at the extreme 9:24 aspect.
+`ParallaxBottomRuntimeTests` additionally checks the twelve new worlds at five
+portrait aspects through 9:24, at arrival/lowest/highest camera positions and
+through long travel, wrapping and reversal. Opposite-color camera clears with
+only the Foreground visible verify that its base covers the lower screen edge.
+The 2026-11-23 closed-batch checks passed 25 EditMode cases and two PlayMode
+sweeps, including 720 new-world camera poses and 24 captured views. Repeating
+generation and explicit authoring preserved all asset bytes. No Android device
+was used.
 
 Each successor has six regional identities: keeper, primary trainer, scholar,
 witness, sentinel and secondary trainer. Each has a distinct chibi course sprite

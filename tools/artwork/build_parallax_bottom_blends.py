@@ -5,13 +5,16 @@ Foreground strips. Middle and Foreground are cut flat along their bottom edge, s
 drops, a hard straight line shows above empty space. For every strip whose bottom edge is opaque this writes
 <id>-middle-bottom-blend.png / <id>-foreground-bottom-blend.png: the strip's own bottom rows mirrored and progressively
 blurred (so the seam is invisible), then settling into the strip's low-frequency bottom colour. Middle stays opaque (it
-sits behind the terrain); Foreground fades to nothing so it never covers platforms. Strips that stand objects on a
+sits behind the terrain); the original Foreground blends fade to nothing so they never cover platforms. The twelve
+additional courses extend both layers, with a deeper solid foreground base below the original art. Strips that stand objects on a
 transparent bottom (Dawnspire Sanctuary, Venomfen Marsh) have no cut edge and get no blend.
 
 Run from the repository root:  python tools/artwork/build_parallax_bottom_blends.py
+Select only the courses to update with --worlds <world-id> [<world-id> ...].
 Each PNG gets a .meta the first time (single sprite, top-centre pivot, importer settings copied from the environment
 sheet); existing .meta files are left alone so GUIDs stay stable.
 """
+import argparse
 import os
 import re
 import uuid
@@ -22,6 +25,10 @@ from PIL import Image, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets", "_Aevareth_Monster_Realm", "Art", "Worlds", "Platformer")
 WORLDS = ["tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach", "frostveil-expanse",
           "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie"]
+ADDITIONAL_WORLDS = ["terra-crown-badlands", "dragonspire-aerie", "mythveil-gardens", "emberfrost-rift",
+                     "steelcrest-citadel", "sapphire-spires", "prismtide-lagoon", "cedarheart-grove",
+                     "stormroot-wilds", "clearpane-terraces", "neonvault-sanctum", "twinfold-confluence"]
+WORLDS += ADDITIONAL_WORLDS
 # height: rows of blend; fade: rows over which the blend fades out (0 = stays as is); mirror: rows of real detail mirrored.
 LAYERS = {
     "Middle": {"height": 256, "fade": 0, "mirror": 72, "darken": .80, "opaque": True},
@@ -50,10 +57,10 @@ def blurred_levels(premult):
     return [np.array(image if sigma == 0 else image.filter(ImageFilter.GaussianBlur(sigma))).astype(float) for sigma in SIGMAS]
 
 
-def build(strip, spec):
+def build(strip, spec, force=False):
     rows, width, _ = strip.shape
     alpha = strip[..., 3] / 255.0
-    if alpha[-6:].mean() < CUT_ALPHA:
+    if not force and alpha[-6:].mean() < CUT_ALPHA:
         return None
     n, height = spec["mirror"], spec["height"]
     premult = strip.copy().astype(float)
@@ -112,16 +119,21 @@ def write_meta(path, environment_meta_path):
 
 
 def main():
-    for world in WORLDS:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--worlds", nargs="+", choices=WORLDS, default=WORLDS)
+    for world in parser.parse_args().worlds:
         folder = os.path.join(ROOT, world.replace("-", " ").title())
         sheet_path = os.path.join(folder, world + "-environment.png")
         meta_path = sheet_path + ".meta"
         sheet = Image.open(sheet_path).convert("RGBA")
         meta = open(meta_path, encoding="utf8").read()
         for layer, spec in LAYERS.items():
+            # New courses need a solid foreground base all the way to their lowest camera edge.
+            if world in ADDITIONAL_WORLDS and layer == "Foreground":
+                spec = dict(spec, height=512, fade=0, opaque=True)
             x, y, width, height = strip_rect(meta, layer)
             top = sheet.height - (y + height)                       # Unity rects count from the bottom
-            blend = build(np.array(sheet.crop((x, top, x + width, top + height))), spec)
+            blend = build(np.array(sheet.crop((x, top, x + width, top + height))), spec, force=world in ADDITIONAL_WORLDS)
             target = os.path.join(folder, "%s-%s-bottom-blend.png" % (world, layer.lower()))
             if blend is None:
                 print("skip  %-22s %-10s transparent bottom edge" % (world, layer))
