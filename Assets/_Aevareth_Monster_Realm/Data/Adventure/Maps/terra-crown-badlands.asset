@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Terra Crown Badlands
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: astral-reverie
   RequiredWorldNodeId: 
   Element: 10
   Accent: {r: 0.76, g: 0.53, b: 0.27, a: 1}

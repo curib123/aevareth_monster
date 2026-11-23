@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Sapphire Spires
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: steelcrest-citadel
   RequiredWorldNodeId: 
   Element: 14
   Accent: {r: 0.4, g: 0.5, b: 0.98, a: 1}
@@ -151,7 +151,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Cedarheart Grove
+    Title: Prismtide Lagoon
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +173,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: cedarheart-grove
+    TargetWorldId: prismtide-lagoon
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

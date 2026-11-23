@@ -42,9 +42,8 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryNewWorldIsAnEmptyUnlockedCourseOfItsElement()
+        public void EveryNewWorldIsAnEmptyChainedCourseOfItsElement()
         {
-            var session = new WorldSession { ExplorationContent = false };
             var elements = PlatformerWorldSceneAuthoring.NewElementWorlds.Elements;
             Assert.That(elements.Count(element => element == MapElement.Hybrid), Is.EqualTo(4), "Hybrid fuses two elements in four worlds.");
             for (int i = 0; i < Ids.Length; i++)
@@ -54,7 +53,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Element, Is.EqualTo(elements[i]), Ids[i]);
                 Assert.That(map.MapArt != null && map.ExplorationArt != null && map.BattleArt != null, Is.True, Ids[i]);
                 Assert.That(map.EncounterPool, Is.Empty, "Monsters arrive later; the courses stay empty.");
-                Assert.That(session.IsWorldUnlocked(map), Is.True, Ids[i]);
+                Assert.That(map.RequiredWorldId, Is.EqualTo(i == 0 ? "mythveil-gardens" : Ids[i - 1]), "Chapters unlock in story order.");
                 Assert.That(map.Nodes.All(node => !node.IsStory && string.IsNullOrEmpty(node.QuestId) && string.IsNullOrEmpty(node.AdventureId)), Is.True, Ids[i]);
                 string path = Root + "Scenes/Platformer/" + Names[i] + ".unity";
                 Assert.That(EditorBuildSettings.scenes.Count(scene => scene.enabled && scene.path == path), Is.EqualTo(1), path);

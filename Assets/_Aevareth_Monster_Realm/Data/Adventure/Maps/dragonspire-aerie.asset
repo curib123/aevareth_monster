@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Dragonspire Aerie
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: terra-crown-badlands
   RequiredWorldNodeId: 
   Element: 11
   Accent: {r: 0.24, g: 0.67, b: 0.49, a: 1}

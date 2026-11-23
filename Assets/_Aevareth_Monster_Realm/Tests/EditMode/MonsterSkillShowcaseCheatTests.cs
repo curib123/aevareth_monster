@@ -83,7 +83,7 @@ namespace Aevareth.Tests.EditMode
                     { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                     .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                     .ToArray();
-                Assert.That(maps.Length, Is.EqualTo(10));
+                Assert.That(maps.Length, Is.EqualTo(Aevareth.Editor.PlatformerCourseAudit.WorldIds.Length));
                 foreach (var map in maps)
                 {
                     Assert.That(world.IsWorldUnlocked(map), Is.True, map.Id + " should be open for testing.");

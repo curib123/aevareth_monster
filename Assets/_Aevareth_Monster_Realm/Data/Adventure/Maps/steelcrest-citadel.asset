@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Steelcrest Citadel
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: emberfrost-rift
   RequiredWorldNodeId: 
   Element: 13
   Accent: {r: 0.66, g: 0.71, b: 0.78, a: 1}
@@ -71,7 +71,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Mythveil Gardens
+    Title: Emberfrost Rift
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,8 +93,8 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: mythveil-gardens
-    TargetNodeId: world-passage
+    TargetWorldId: emberfrost-rift
+    TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 

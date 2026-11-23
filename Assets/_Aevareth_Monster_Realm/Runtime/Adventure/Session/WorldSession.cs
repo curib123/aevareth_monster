@@ -600,17 +600,26 @@ namespace Aevareth.Adventure
             return string.IsNullOrEmpty(GetWorldLockedReason(map));
         }
 
+        // Standing in a world, holding a saved checkpoint there or having completed any of its locations.
+        private bool HasReachedWorld(string mapId)
+        {
+            if (Progress.CurrentMapId == mapId || !string.IsNullOrEmpty(Progress.GetCurrentNodeId(mapId))) return true;
+            string prefix = WorldProgress.NodeKey(mapId, string.Empty);
+            foreach (string completed in Progress.CompletedNodes)
+                if (completed.StartsWith(prefix, StringComparison.Ordinal)) return true;
+            return false;
+        }
+
         public string GetWorldLockedReason(MapDefinition map)
         {
             ValidateMap(map);
             if (ScenariosEnabled) return Progress.IsScenarioWorldUnlocked(map.Id) ? string.Empty : "Complete the earlier world's main quest to unlock this world.";
-            if (!ExplorationContent || string.IsNullOrWhiteSpace(map.RequiredWorldId) || Progress.CurrentMapId == map.Id ||
-                !string.IsNullOrEmpty(Progress.GetCurrentNodeId(map.Id)))
+            if (string.IsNullOrWhiteSpace(map.RequiredWorldId) || HasReachedWorld(map.Id))
                 return string.Empty;
-            string prefix = WorldProgress.NodeKey(map.Id, string.Empty);
-            foreach (string completed in Progress.CompletedNodes)
-                if (completed.StartsWith(prefix, StringComparison.Ordinal))
-                    return string.Empty;
+            // Empty courses have no guardians to defeat: the next chapter opens once its predecessor has been reached,
+            // so the Atlas reveals the story order one step at a time.
+            if (!ExplorationContent)
+                return HasReachedWorld(map.RequiredWorldId) ? string.Empty : "Reach the previous world to unlock this one.";
             string adventureWorldReason=AdventureWorldLockedReason(map);if(adventureWorldReason.Length>0)return adventureWorldReason;
             string requiredNode = string.IsNullOrWhiteSpace(map.RequiredWorldNodeId)
                 ? "guardian" : map.RequiredWorldNodeId;

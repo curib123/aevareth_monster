@@ -33434,9 +33434,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6259857603489868169}
-  m_Text: 'Twinfold
-
-    Confluence'
+  m_Text: Mythveil Gardens
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -34977,9 +34975,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6752248921112726678}
-  m_Text: 'Twinfold
-
-    Confluence'
+  m_Text: Mythveil Gardens
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -35727,7 +35723,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6864929203397635801}
-  m_Text: Stormroot Wilds
+  m_Text: Steelcrest Citadel
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -47812,7 +47808,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8738214996719857239}
-  m_Text: Stormroot Wilds
+  m_Text: Steelcrest Citadel
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

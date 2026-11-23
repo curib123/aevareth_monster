@@ -34,23 +34,23 @@ namespace Aevareth.Editor
             Climates = new[] { "Terra", "Dragonic", "Mythic" },
             Elements = new[] { MapElement.Land, MapElement.Dragonic, MapElement.Mythic },
             BackWorld = "astral-reverie", BackWorldOriginalTarget = "verdant-reach", BackWorldOriginalNode = "arrival",
-            Markers = new[] { new Vector2(560f, 2150f), new Vector2(1500f, 2150f), new Vector2(2440f, 2150f) },
+            Markers = Enumerable.Range(10, 3).Select(AtlasStorySequenceAuthoring.Position).ToArray(),
             MinimumContent = new Vector2(3600f, 2600f),
         };
 
         public static readonly WorldBatch NewElementWorlds = new WorldBatch
         {
             Name = "New element", Log = "NEW_ELEMENT_WORLDS", ArtFolder = "tools/artwork/metal-crystal-wood-glass-hybrid-tech/worlds/", Prior = 13,
-            Ids = new[] { "steelcrest-citadel", "sapphire-spires", "cedarheart-grove", "clearpane-terraces", "neonvault-sanctum",
-                "twinfold-confluence", "emberfrost-rift", "stormroot-wilds", "prismtide-lagoon" },
-            Names = new[] { "Steelcrest Citadel", "Sapphire Spires", "Cedarheart Grove", "Clearpane Terraces", "Neonvault Sanctum",
-                "Twinfold Confluence", "Emberfrost Rift", "Stormroot Wilds", "Prismtide Lagoon" },
-            Climates = new[] { "Metal", "Crystal", "Wood", "Glass", "Tech", "Hybrid", "Hybrid", "Hybrid", "Hybrid" },
-            Elements = new[] { MapElement.Metal, MapElement.Crystal, MapElement.Wood, MapElement.Glass, MapElement.Tech,
-                MapElement.Hybrid, MapElement.Hybrid, MapElement.Hybrid, MapElement.Hybrid },
+            // Story order: each Hybrid fusion follows the worlds of the elements it fuses; Twinfold closes the journey.
+            Ids = new[] { "emberfrost-rift", "steelcrest-citadel", "sapphire-spires", "prismtide-lagoon", "cedarheart-grove",
+                "stormroot-wilds", "clearpane-terraces", "neonvault-sanctum", "twinfold-confluence" },
+            Names = new[] { "Emberfrost Rift", "Steelcrest Citadel", "Sapphire Spires", "Prismtide Lagoon", "Cedarheart Grove",
+                "Stormroot Wilds", "Clearpane Terraces", "Neonvault Sanctum", "Twinfold Confluence" },
+            Climates = new[] { "Hybrid", "Metal", "Crystal", "Hybrid", "Wood", "Hybrid", "Glass", "Tech", "Hybrid" },
+            Elements = new[] { MapElement.Hybrid, MapElement.Metal, MapElement.Crystal, MapElement.Hybrid, MapElement.Wood,
+                MapElement.Hybrid, MapElement.Glass, MapElement.Tech, MapElement.Hybrid },
             BackWorld = "mythveil-gardens", BackWorldOriginalTarget = "dragonspire-aerie", BackWorldOriginalNode = "passage-next-landing",
-            Markers = new[] { new Vector2(420f, 2750f), new Vector2(1120f, 2750f), new Vector2(1820f, 2750f), new Vector2(2520f, 2750f), new Vector2(3220f, 2750f),
-                new Vector2(420f, 3350f), new Vector2(1120f, 3350f), new Vector2(1820f, 3350f), new Vector2(2520f, 3350f) },
+            Markers = Enumerable.Range(13, 9).Select(AtlasStorySequenceAuthoring.Position).ToArray(),
             MinimumContent = new Vector2(3600f, 3900f),
         };
 

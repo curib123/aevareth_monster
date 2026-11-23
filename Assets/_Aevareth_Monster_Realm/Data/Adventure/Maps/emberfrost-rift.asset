@@ -16,7 +16,7 @@ MonoBehaviour:
   DisplayName: Emberfrost Rift
   Subtitle: 
   Description: 
-  RequiredWorldId: 
+  RequiredWorldId: mythveil-gardens
   RequiredWorldNodeId: 
   Element: 17
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
@@ -71,7 +71,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Twinfold Confluence
+    Title: Mythveil Gardens
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,7 +93,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: twinfold-confluence
+    TargetWorldId: mythveil-gardens
     TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
@@ -151,7 +151,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Stormroot Wilds
+    Title: Steelcrest Citadel
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +173,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: stormroot-wilds
+    TargetWorldId: steelcrest-citadel
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

@@ -23848,9 +23848,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5192756018188425908}
-  m_Text: 'Dragonspire
-
-    Aerie'
+  m_Text: Emberfrost Rift
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -28871,9 +28869,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6330245784013137087}
-  m_Text: 'Dragonspire
-
-    Aerie'
+  m_Text: Dragonspire Aerie
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -29345,9 +29341,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6502051656210285277}
-  m_Text: 'Dragonspire
-
-    Aerie'
+  m_Text: Emberfrost Rift
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -44341,9 +44335,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8017155997054379562}
-  m_Text: 'Dragonspire
-
-    Aerie'
+  m_Text: Dragonspire Aerie
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
