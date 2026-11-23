@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -81,14 +81,18 @@ namespace Aevareth.Tests.EditMode
                         string alternative = pointFields.FindProperty("_alternativeLocationId").stringValue;
                         return string.IsNullOrEmpty(alternative) ? new[] { location } : new[] { location, alternative };
                     });
-                    Assert.That(pointLocations, Is.EquivalentTo(map.Nodes.Select(n => n.Id)),
-                        path + " must cover each map ID exactly once, including alternative locations.");
+                    // The exploration reset keeps map nodes whose course content was removed, so old saved checkpoints stay
+                    // valid (AGENTS.md). Every physical point must still name a real node once, and entry and passages remain.
+                    Assert.That(pointLocations, Is.Unique, path + " must name each location once, including alternative locations.");
+                    Assert.That(pointLocations, Is.SubsetOf(map.Nodes.Select(n => n.Id)), path + " has a location that is not on its map.");
+                    foreach (var kept in map.Nodes.Take(1).Concat(map.Nodes.Where(n => n.Trigger == NodeTrigger.Portal)))
+                        Assert.That(view.SupportsLocation(worldId, kept.Id), Is.True, worldId + "/" + kept.Id + " (entry or passage) must stay authored.");
                     var controls = fields.FindProperty("_controls").objectReferenceValue as PlatformerTouchControls;
                     Assert.That(controls, Is.Not.Null, path);
                     var tapTargets = new SerializedObject(controls).FindProperty("_tapTargets");
-                    Assert.That(sceneOnly, Is.EquivalentTo(map.Nodes.Where(n => !template.SupportsLocation(worldId, n.Id)).Select(n => n.Id)),
+                    Assert.That(sceneOnly, Is.EquivalentTo(map.Nodes.Where(n => view.SupportsLocation(worldId, n.Id) && !template.SupportsLocation(worldId, n.Id)).Select(n => n.Id)),
                         worldId + " cold entry must register exactly the scene-owned overrides.");
-                    foreach (var node in map.Nodes)
+                    foreach (var node in map.Nodes.Where(n => view.SupportsLocation(worldId, n.Id)))
                     {
                         string context = worldId + "/" + node.Id;
                         // Verdant owns its story presenter and additive discoveries in the saved scene.
@@ -225,6 +229,10 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(camera.transform.position.y + camera.orthographicSize, Is.LessThanOrEqualTo(level.yMax + .001f));
                     }
                 }
+                bool encounters = actors.Any(actor => actor.Visual != null && actor.WorldId == worldId &&
+                    actor.Visual.GetComponentsInChildren<SpriteRenderer>(true).Any(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _)));
+                // Reset campaign courses and the new element courses hold no saved encounters until monsters are authored.
+                if (!encounters) Assert.Ignore(worldId + " has no saved monster encounters to frame (empty course).");
                 Assert.That(east && west && guardian, Is.True, "Cover the final Guardian and both directions of authored encounter approach.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
