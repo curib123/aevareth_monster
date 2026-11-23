@@ -194,10 +194,29 @@ measured Android frame rate, memory use or physical-device performance.
 Selected residents walk short grounded patrols. Their interaction triggers
 travel with them and their checkpoint anchors stay on the safe landing. Residents
 pause for nearby players, open activities and reduced motion. Regional flight
-slots animate four-frame sprites at different depths. Verdant begins with insects,
-then gains butterflies and birds as the road recovers. Later regions gain a
-second flyby after their Guardian. Flights, movement and scenery read progress
+slots animate four-frame sprites at different depths. All 22 saved courses have
+ambient flying wildlife. The original ten flocks are preserved; the twelve
+additional worlds use two regional bird/insect slots from the existing wildlife
+and elemental flight atlases, available without story gates. Crossing flights
+bound their parallax drift during long walks, reversals and jumps, then leave the
+camera view before hiding for the next pass. Reduced motion hides flights, and
+pause holds their timing. Retained orbit/landing slots with missing scenery
+anchors use the crossing path. Flights, movement and scenery read progress
 without writing to the journey file.
+
+`Tools/Aevareth/Platformer/Author Missing Ambient Flights`
+(`PlatformerWorldSceneAuthoring.AuthorMissingAmbientFlights`) adds only missing
+flocks to the saved course prefabs in a closed, clean batch Editor with an
+explicit `AEVARETH_TEST_SESSION`. Existing flocks, including Verdant's scene-owned
+flock, are skipped. Artwork, animation strips, bodies, camera/course bindings and
+flight timing remain editable in the Inspector.
+
+2026-11-23 validation: all 22 saved-course binding cases passed. A native
+PlayMode sweep checked both flight directions, long horizontal/vertical camera
+movement, 9:16 and 9:24 views, wing frames, offscreen exits, pause and reduced
+motion, and rendered 22 camera images with visible flight pixels. The broader
+serialized-reference audit still reports the same 621 unresolved references as
+the pre-change baseline. No Android device validation was performed.
 
 ## Guardians, hidden Legendaries and progression
 

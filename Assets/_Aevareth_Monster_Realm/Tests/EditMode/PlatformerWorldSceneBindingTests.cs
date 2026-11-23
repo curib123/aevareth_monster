@@ -62,6 +62,23 @@ namespace Aevareth.Tests.EditMode
                 {
                     var view = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                     Assert.That(view.CourseCamera, Is.Not.Null, path);
+                    var flock = view.GetComponentsInChildren<PlatformerAmbientFlights>(true).Single();
+                    var flightFields = new SerializedObject(flock);
+                    Assert.That(flightFields.FindProperty("_camera").objectReferenceValue, Is.SameAs(view.CourseCamera), path);
+                    Assert.That(flightFields.FindProperty("_course").objectReferenceValue, Is.SameAs(view), path);
+                    var flights = flightFields.FindProperty("_flights");
+                    Assert.That(flights.arraySize, Is.InRange(1, 3), path + " keeps a bounded authored flock.");
+                    for (int i = 0; i < flights.arraySize; i++)
+                    {
+                        var flight = flights.GetArrayElementAtIndex(i);
+                        var body = flight.FindPropertyRelative("Body").objectReferenceValue as SpriteRenderer;
+                        Assert.That(body, Is.Not.Null, path);
+                        Assert.That(body.transform.IsChildOf(flock.transform), Is.True, path);
+                        var frames = flight.FindPropertyRelative("Frames");
+                        Assert.That(frames.arraySize, Is.EqualTo(4), path);
+                        for (int frame = 0; frame < frames.arraySize; frame++)
+                            Assert.That(frames.GetArrayElementAtIndex(frame).objectReferenceValue, Is.Not.Null, path + " wing frame " + frame);
+                    }
                     var fields = new SerializedObject(view);
                     Assert.That(fields.FindProperty("_placeholderWorldId").stringValue, Is.Empty, path);
                     Assert.That(fields.FindProperty("_placeholderEntryId").stringValue, Is.Empty, path);

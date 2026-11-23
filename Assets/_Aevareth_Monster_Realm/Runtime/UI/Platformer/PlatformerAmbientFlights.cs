@@ -71,8 +71,9 @@ namespace Aevareth.UI
             foreach (var f in _flights)
             {
                 if (f.Body == null || f.Frames == null || f.Frames.Length == 0) continue;
-                bool anchored = f.Motion != Path.Crossing;
-                if (quiet || !f.Available || anchored && (f.Anchor == null ||
+                // A retained flock can outlive its restoration scenery; missing anchors fall back to flybys.
+                bool anchored = f.Motion != Path.Crossing && f.Anchor != null;
+                if (quiet || !f.Available || anchored && (
                     Mathf.Abs(f.Anchor.position.x - cameraPosition.x) > halfWidth + f.Radius.x ||
                     Mathf.Abs(f.Anchor.position.y - cameraPosition.y) > halfHeight + f.Radius.y + 2f))
                 {
@@ -92,13 +93,13 @@ namespace Aevareth.UI
                 }
                 float x, y;
                 bool resting = false;
-                if (f.Motion == Path.Orbit)
+                if (anchored && f.Motion == Path.Orbit)
                 {
                     float angle = f.Phase + (f.Left ? -1f : 1f) * t * Mathf.PI * 2f;
                     x = f.Anchor.position.x + f.Radius.x * Mathf.Cos(angle);
                     y = f.Anchor.position.y + f.Radius.y * Mathf.Sin(angle);
                 }
-                else if (f.Motion == Path.Land)
+                else if (anchored && f.Motion == Path.Land)
                 {
                     // Approach, rest on the intake, then leave in the direction of flight.
                     float approach = 1f - Mathf.SmoothStep(0f, 1f, t / .36f);
@@ -110,8 +111,11 @@ namespace Aevareth.UI
                 else
                 {
                     float travel = Mathf.Lerp(-halfWidth, halfWidth, f.Left ? 1f - t : t);
-                    x = Mathf.LerpUnclamped(f.OriginX, cameraPosition.x, f.Depth) + travel;
-                    y = Mathf.LerpUnclamped(f.OriginY, cameraPosition.y, f.Depth) + halfHeight * f.Height
+                    // Bound parallax drift during travel, and return to the offscreen endpoints before hiding.
+                    Vector2 drift = Vector2.ClampMagnitude(new Vector2(f.OriginX - cameraPosition.x,
+                        f.OriginY - cameraPosition.y) * (1f - Mathf.Clamp01(f.Depth)), .6f) * Mathf.Sin(t * Mathf.PI);
+                    x = cameraPosition.x + drift.x + travel;
+                    y = cameraPosition.y + drift.y + halfHeight * f.Height
                         + .18f * Mathf.Sin(t * 9f + f.Phase) + .09f * Mathf.Sin(t * 17f);
                 }
                 f.Body.transform.position = new Vector3(x, y, f.Body.transform.position.z);
