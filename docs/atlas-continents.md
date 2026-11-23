@@ -54,3 +54,23 @@ checkpoint coverage before travel. All ten campaign worlds now have authored
 playable courses; entry still requires the predecessor story and guardian.
 Test a future world's unlock, marker,
 scroll bounds, checkpoint recovery and course entry before making it available.
+
+## Element world batches
+
+The Atlas has 22 entries: the ten campaign worlds, then two additive batches of
+empty, unlocked element worlds authored by `PlatformerWorldSceneAuthoring`
+(`WorldBatch` definitions in `PlatformerWorldSceneAuthoring.LandDragonicMythic.cs`):
+
+| Batch | Menu tool | Worlds (element) |
+| --- | --- | --- |
+| Land, Dragonic, Mythic | `Tools/Aevareth/Platformer/Author Land Dragonic Mythic Worlds` | Terra Crown Badlands (Land), Dragonspire Aerie (Dragonic), Mythveil Gardens (Mythic) |
+| New elements | `Tools/Aevareth/Platformer/Author New Element Worlds` | Steelcrest Citadel (Metal), Sapphire Spires (Crystal), Cedarheart Grove (Wood), Clearpane Terraces (Glass), Neonvault Sanctum (Tech), Twinfold Confluence, Emberfrost Rift, Stormroot Wilds, Prismtide Lagoon (Hybrid) |
+
+Each batch appends after the previous one without moving earlier markers,
+relinks the previous last world's passage to its first world, and is
+idempotent when complete. Run it in a closed batch Editor with
+`AEVARETH_TEST_SESSION`. Artwork, prompts and measured `layout.json` files are
+under `tools/artwork/land-dragonic-mythic/worlds/` and
+`tools/artwork/metal-crystal-wood-glass-hybrid-tech/worlds/`. The courses have
+no encounters, story or monsters yet; add those to the course and map before
+making a world's content available.
