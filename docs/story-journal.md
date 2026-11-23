@@ -1,6 +1,8 @@
+> **Retired (2026-11-23).** No main story is authored now and the Story tab is empty; see [main-story.md](main-story.md).
+>
 > **Updated (2026-11-13).** The Story tab now reads the Falling Star's saved steps (`StoryChronicle`): a page when a world's first step,
 > dark-fragment step, Guardian step and final step are finished, plus the Home epilogue. The Lanterns pages described below are gone.
-> The rules (a record, never a to-do list; plain language; read only) are unchanged. See [falling-star-story.md](falling-star-story.md).
+> The rules (a record, never a to-do list; plain language; read only) are unchanged. See [main-story.md](main-story.md).
 
 # Story Journal
 

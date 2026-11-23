@@ -113,8 +113,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 84
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -326,9 +325,8 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 84
-    AdventureId: astral-reverie-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -473,8 +471,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 98
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-3
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 3
     CaptureResistance: 1
@@ -514,8 +511,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 84
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -562,9 +558,8 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 99
-    AdventureId: astral-reverie-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 3
     CaptureResistance: 1
@@ -603,7 +598,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 1
-    AdventureId: astral-reverie-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2336,8 +2331,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3138,9 +3132,8 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 1
-    AdventureId: astral-reverie-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -3227,8 +3220,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 93
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-5
+    AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 3
     CaptureResistance: 1
@@ -3314,9 +3306,8 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 94
-    AdventureId: astral-reverie-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 1
     DifficultyTier: 3
     CaptureResistance: 1
@@ -4088,9 +4079,8 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 95
-    AdventureId: astral-reverie-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 3
     CaptureResistance: 1
@@ -4662,7 +4652,7 @@ MonoBehaviour:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 1
-    AdventureId: astral-reverie-star-5
+    AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-astral-reverie-inquiry-second-bearing
     Strategy: 0
@@ -5198,8 +5188,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-quiet-lamp-offer
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5437,8 +5426,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-sky-walk-offer
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5676,8 +5664,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-star-dial-offer
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5756,8 +5743,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-inquiry-first-bearing
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-4
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5796,8 +5782,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 1
     AdventureId: astral-reverie-local-memory-alcove-offer
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6828,8 +6813,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6868,8 +6852,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6908,8 +6891,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6948,8 +6930,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6988,8 +6969,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -7068,8 +7048,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -7108,8 +7087,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -7148,8 +7126,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -7188,8 +7165,7 @@ MonoBehaviour:
     ScenarioEncounterId: 
     Level: 97
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-astral-reverie-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

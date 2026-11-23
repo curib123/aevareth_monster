@@ -23,48 +23,6 @@ namespace Aevareth.Editor
         private const string Ui = Root + "Resources/Aevareth/UI/";
         private const string PrefabPath = Ui + "StoryDialogue.prefab";
 
-        [MenuItem("Tools/Aevareth/Story/Author Regional Investigation Actions")]
-        public static void AuthorRegionalInvestigations()
-        {
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
-                throw new InvalidOperationException("Use a closed batch Editor with an isolated test session.");
-            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
-            try
-            {
-                var view = root.GetComponent<StoryDialogueView>();
-                var fields = new SerializedObject(view);
-                if (fields.FindProperty("_investigationActions").arraySize == 0)
-                {
-                    var panel = (RectTransform)fields.FindProperty("_panel").objectReferenceValue;
-                    AuthorInvestigationButtons(view, panel);
-                    if (!PrefabUtility.SaveAsPrefabAsset(root, PrefabPath))
-                        throw new InvalidOperationException("Unable to save investigation actions.");
-                }
-            }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
-
-            var dialogue = AssetDatabase.LoadAssetAtPath<StoryDialogueCatalog>(Ui + "StoryDialogueCatalog.asset");
-            foreach (var world in FallingStarStory.Worlds)
-            {
-                var story = AssetDatabase.LoadAssetAtPath<RealmWorldStory>(Root + "Data/Adventure/WorldStories/" + world.Id + ".asset");
-                foreach (var task in LocalAdventure.Investigations(world.Index))
-                {
-                    string id = task.Id(world.Id);
-                    var activity = story.Activities.Single(a => a.Id == id);
-                    activity.Kind = AdventureKind.Puzzle;
-                    activity.Prompt = task.Request;
-                    activity.Choices = task.Actions();
-                    story.Quests.Single(q => q.Id == id).Summary = task.Request;
-                    var turn = dialogue.Conversations.Single(c => c.Key == "activity/" + id + "/prompt").Lines.Single();
-                    turn.Text = task.Request;
-                    EditorUtility.SetDirty(story);
-                    EditorUtility.SetDirty(dialogue);
-                }
-            }
-            AssetDatabase.SaveAssets();
-        }
-
         private static void AuthorInvestigationButtons(StoryDialogueView view, RectTransform panel)
         {
             var fields = new SerializedObject(view);

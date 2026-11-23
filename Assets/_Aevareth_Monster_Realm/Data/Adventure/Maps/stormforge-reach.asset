@@ -109,8 +109,7 @@ MonoBehaviour:
     WildPool: []
     Level: 25
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -310,9 +309,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 25
-    AdventureId: stormforge-reach-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -442,8 +440,7 @@ MonoBehaviour:
     WildPool: []
     Level: 51
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-5
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -481,8 +478,7 @@ MonoBehaviour:
     WildPool: []
     Level: 25
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -526,9 +522,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 52
-    AdventureId: stormforge-reach-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -565,7 +560,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2207,8 +2202,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2779,9 +2773,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2943,9 +2936,8 @@ MonoBehaviour:
       Level: 29
     WildPool: []
     Level: 45
-    AdventureId: stormforge-reach-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 1
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3487,9 +3479,8 @@ MonoBehaviour:
       Level: 29
     WildPool: []
     Level: 46
-    AdventureId: stormforge-reach-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3761,7 +3752,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: stormforge-reach-star-5
+    AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-stormforge-reach-inquiry-tram-current
     Strategy: 0
@@ -4233,8 +4224,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-local-station-lamp-offer
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4309,8 +4299,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-inquiry-tram-current
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-4
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4347,8 +4336,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: stormforge-reach-local-loading-arm-offer
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5447,8 +5435,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 44f61d1fb6d73f6499aa8549f78c32ef, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5485,8 +5472,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5523,8 +5509,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5561,8 +5546,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: eeb7a07cb0eeed943aa6d594cb8dc61a, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5599,8 +5583,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 16b3e003a8df1964e8fce72e032e2d36, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5676,8 +5659,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: b8e2e4735fa4beb4f849e35e78052e3c, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -5714,8 +5696,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 860e95753797f46479ff3058b8d2c537, type: 2}
     Level: 49
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-stormforge-reach-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

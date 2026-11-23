@@ -182,7 +182,7 @@ namespace Aevareth.Editor
                 node.TrainerMonster == null || (node.TrainerMonster != guardian && node.TrainerMonster.Type != MonsterType.Common) ||
                 (node.TrainerTeam != null && node.TrainerTeam.Length != 0) || node.Legendary ||
                 node.PrerequisiteNodeIds == null || node.PrerequisiteNodeIds.Length == 0 ||
-                string.IsNullOrEmpty(node.RequiredStoryFlag) || node.AdventureRequiredFlags == null || node.AdventureRequiredFlags.Length == 0)
+                string.IsNullOrEmpty(node.RequiredStoryFlag)) // its main-story gates were cleared with the deleted story
                 throw new InvalidOperationException("The existing balanced guardian, story gates and single-monster encounter must remain configured.");
             if ((map.EncounterPool != null && map.EncounterPool.Contains(guardian)) || map.Nodes.Any(candidate =>
                     candidate != null && candidate.Trigger == NodeTrigger.Wild && candidate.WildPool != null && candidate.WildPool.Contains(guardian)))

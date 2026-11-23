@@ -48,8 +48,8 @@ namespace Aevareth.Adventure
             foreach (var chapter in catalog?.Chapters ?? Array.Empty<RealmChapter>())
             {
                 if (chapter == null || chapter.MapId != mapId) continue;
-                if (chapter.MainActivityIds == null || chapter.MainActivityIds.Length == 0) return false;
-                foreach (string id in chapter.MainActivityIds)
+                // A chapter without an authored main story has nothing left to complete.
+                foreach (string id in chapter.MainActivityIds ?? Array.Empty<string>())
                     if (!IsAdventureComplete(id)) return false;
                 chapterComplete = true;
                 break;
@@ -146,35 +146,11 @@ namespace Aevareth.Adventure
             // Empty exploration is a presentation mode, not a destructive save migration.
             if(!ExplorationContent)return true;
             const string marker="adventure-system-initialized";
-            const string investigations = "local-investigations-introduced";
-            if(Progress.HasStoryFlag(marker)&&Progress.HasStoryFlag(FallingStarStory.MigratedFlag)&&Progress.HasStoryFlag(investigations)
-                && !NeedsResolvedMeadowCredit(Progress))return true;
+            if(Progress.HasStoryFlag(marker))return true;
             var updated=Progress.Copy();
-            if(!updated.HasStoryFlag(marker))
-            {
-                updated.GrantStoryFlag(marker);
-                if(!PostgameRules.IsLegacy(updated))updated.GrantStoryFlag(AdventureFlags.Initialized);
-            }
-            // One-time, flags only: a world the player already beat counts as finished in the new story. No reward is granted again.
-            FallingStarStory.Migrate(updated);
-            LocalAdventure.CreditEarlierInvestigations(updated);
-            CreditResolvedMeadow(updated);
-            updated.GrantStoryFlag(investigations);
+            updated.GrantStoryFlag(marker);
+            if(!PostgameRules.IsLegacy(updated))updated.GrantStoryFlag(AdventureFlags.Initialized);
             return CommitCommerce(updated);
-        }
-
-        // Earlier saves may have resolved this finite individual before its new chapter existed.
-        // Wait for the spring so the Journal shows the chapter in order. Its earlier payout stands.
-        private static bool NeedsResolvedMeadowCredit(WorldProgress progress) =>
-            progress.HasCompleted("verdant-reach", "wild-meadow") &&
-            progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-2")) &&
-            !progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-3"));
-
-        private static void CreditResolvedMeadow(WorldProgress progress)
-        {
-            if (!NeedsResolvedMeadowCredit(progress)) return;
-            progress.GrantStoryFlag(AdventureFlags.Done("verdant-reach-star-3"));
-            progress.GrantStoryFlag(AdventureFlags.Choice("verdant-reach-star-3", FallingStarStory.VictoryChoice));
         }
         public AdventureActivity GetAdventureActivity(MapDefinition map,MapNodeDefinition node)
         {
@@ -273,7 +249,6 @@ namespace Aevareth.Adventure
             if(_adventureMaps.TryGetValue(activity.MapId??string.Empty,out var sourceMap))
             {var node=AdventureNode(sourceMap,activity.NodeId);if(node!=null)updated.Complete(sourceMap,node);}
             updated.GrantStoryFlag(AdventureFlags.Done(activityId));updated.GrantStoryFlag(AdventureFlags.Choice(activityId,choiceId));
-            if (activityId == "verdant-reach-star-2") CreditResolvedMeadow(updated);
             if (job != null && activityId == job.ActivityIds[job.ActivityIds.Length - 1])
             {
                 updated.RemoveStoryFlag(LocalJobActiveFlag(job.Id));

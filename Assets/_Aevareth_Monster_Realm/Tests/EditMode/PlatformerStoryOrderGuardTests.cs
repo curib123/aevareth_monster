@@ -11,26 +11,6 @@ namespace Aevareth.Tests.EditMode
     /// </summary>
     public sealed class PlatformerStoryOrderGuardTests
     {
-        [Test]
-        public void NewPlayerCannotSkipDirectlyToVerdantGuardianOrShrine()
-        {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(
-                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
-            Assert.That(map, Is.Not.Null);
-            var session = new WorldSession();
-            var guardian = System.Array.Find(map.Nodes, node => node.Id == "guardian");
-            var shrine = System.Array.Find(map.Nodes, node => node.Id == "shrine");
-            var sentinel = System.Array.Find(map.Nodes, node => node.Id == "sentinel");
-            Assert.That(guardian, Is.Not.Null);
-            Assert.That(shrine, Is.Not.Null);
-            Assert.That(sentinel, Is.Not.Null);
-            Assert.That(session.CanReachPlatformerLocation(map, guardian, out _), Is.False);
-            Assert.That(session.CanReachPlatformerLocation(map, shrine, out _), Is.False);
-            Assert.That(session.CanReachPlatformerLocation(map, sentinel, out _), Is.False);
-            Assert.That(session.TryBeginPlatformerTravel(map, guardian.Id), Is.False);
-            Assert.That(session.Progress.HasCompleted(map.Id, guardian.Id), Is.False);
-            Assert.That(session.Progress.HasCompleted(map.Id, shrine.Id), Is.False);
-        }
 
         [Test]
         public void NavigationIsReadOnlyAndCannotUnlockFarStoryMilestones()

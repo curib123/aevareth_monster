@@ -1,6 +1,0 @@
-﻿Use your built-in image generation tool to create ONE raster image asset for a 2D anime-fantasy monster-collection mobile game, then save it as a PNG.
-Style: painterly anime-fantasy game prop in the same family as reference image 1 (rich saturated colors, crisp clean silhouette, soft rim light, fine hand-painted detail). It will sit on a side-scrolling game road, in front of a painted background, so it must read clearly on any background.
-Output rules: genuinely transparent background (real alpha channel); no ground plane, no cast shadow, no glow halo outside the object, no backdrop, no checkerboard, no text or letters; keep a small empty margin (at least 4 percent) around the object so nothing is clipped. Do not create any other files.
-Asset: a barrier of dark star-blight vines that blocks a forest path.
-Subject: a dense, arch-shaped tangle of thorny near-black violet vines with sharp thorns, glowing magenta-violet veins and a few dark crystal spikes, as if the dark star's power twisted the plants. Wide, tall, solid-looking barrier, canvas 1024x1024, tangle fills about 90 percent of the width, wider root-like base with a flat bottom edge so it can stand on the ground.
-Save the final image as C:\aev-art-work\out\star-blight-vines.png (copy it from wherever the image tool saved it). Reply with only the final path and size.

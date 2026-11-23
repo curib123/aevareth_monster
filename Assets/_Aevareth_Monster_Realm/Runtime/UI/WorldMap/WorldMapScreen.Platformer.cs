@@ -326,8 +326,7 @@ namespace Aevareth.UI
             {
 #if AEVARETH_ADVENTURE_PROFILE
                 var progress = _session.Progress;
-                Core.AdventurePlaytestProfile.Record(progress.HasStoryFlag(AdventureFlags.Done("verdant-reach-star-1")) ? "course" : "course-before-lira",
-                    progress.GetCurrentNodeId(_currentMap.Id), 0, progress);
+                Core.AdventurePlaytestProfile.Record("course", progress.GetCurrentNodeId(_currentMap.Id), 0, progress);
 #endif
                 if (returningFromBattle && TryGetPlatformerLocation(out string worldId, out string locationId) &&
                     _session.TryConsumeBattleReturnPosition(worldId, locationId, out Vector2 position))

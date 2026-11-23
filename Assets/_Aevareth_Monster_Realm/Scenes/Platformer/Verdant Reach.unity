@@ -7659,7 +7659,7 @@ MonoBehaviour:
     Seconds: 5
     Interval: 3.5
     WingBeat: 5
-    BeginsAfterStep: verdant-reach-star-6
+    BeginsAfterStep: 
     Motion: 0
     Anchor: {fileID: 0}
     Radius: {x: 1.1, y: 0.45}
@@ -7674,7 +7674,7 @@ MonoBehaviour:
     Seconds: 6.6
     Interval: 4.7
     WingBeat: 10
-    BeginsAfterStep: verdant-reach-star-2
+    BeginsAfterStep: 
     Motion: 0
     Anchor: {fileID: 0}
     Radius: {x: 1.1, y: 0.45}

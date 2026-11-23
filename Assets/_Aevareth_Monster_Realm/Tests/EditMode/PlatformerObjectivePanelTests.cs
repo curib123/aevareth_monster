@@ -10,43 +10,6 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class PlatformerObjectivePanelTests
     {
-        [Test]
-        public void PanelUsesCurrentWorldAndRefreshesFromSavedStoryProgress()
-        {
-            var root = new GameObject("Objective test");
-            var map = ScriptableObject.CreateInstance<MapDefinition>();
-            try
-            {
-                map.DisplayName = "Verdant Reach";
-                var session = new WorldSession();
-                var owner = root.AddComponent<WorldMapScreen>();
-                SetField(owner, "_currentMap", map);
-                SetField(owner, "_session", session);
-                var panel = root.AddComponent<PlatformerObjectivePanel>();
-                var worldName = new GameObject("World name").AddComponent<Text>();
-                var objective = new GameObject("Objective").AddComponent<Text>();
-                worldName.transform.SetParent(root.transform);
-                objective.transform.SetParent(root.transform);
-                SetField(panel, "_worldName", worldName);
-                SetField(panel, "_objective", objective);
-
-                panel.Bind(owner);
-                Assert.That(worldName.text, Is.EqualTo("Verdant Reach"));
-                Assert.That(objective.text, Is.EqualTo("Meet Lira at the village edge."));
-
-                var grant = typeof(WorldProgress).GetMethod("GrantStoryFlag", BindingFlags.Instance | BindingFlags.NonPublic);
-                foreach (var beat in FallingStarStory.Find("verdant-reach").Beats.Take(5))
-                    grant.Invoke(session.Progress, new object[] { AdventureFlags.Done(beat.Id) });
-                panel.Refresh();
-                Assert.That(objective.text, Does.Contain("Crown Guardian"));
-                Assert.That(objective.text, Does.Not.Contain("Lira"));
-            }
-            finally
-            {
-                Object.DestroyImmediate(root);
-                Object.DestroyImmediate(map);
-            }
-        }
 
         [Test]
         public void ObjectiveCompactsGenericJournalClueWithoutDroppingOtherDirections()

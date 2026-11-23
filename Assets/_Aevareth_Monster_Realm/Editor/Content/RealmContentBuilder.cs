@@ -93,11 +93,10 @@ namespace Aevareth.Editor
             if(EditorUtility.IsPersistent(map))ValidateEnvironment();
             int world=Array.IndexOf(RealmAdventureContent.WorldIds,map.Id);
             if(world<0)throw new ArgumentException("Only the ten canonical worlds may be extended.");
-            // The Falling Star owns each world's main road. This earlier builder would rebind the retired main acts, restore the lantern
-            // gates and wire the guardian to steps that no longer exist, so it refuses rather than undo the saved story.
-            if(catalog.FindActivity(FallingStarStory.BeatId(map.Id,1))!=null)
-                throw new InvalidOperationException(map.Id+": the Falling Star story owns the main road. Use Tools/Aevareth/Story/Apply Falling Star Story And Courses instead of the earlier realm builder.");
             RealmChapter chapter=catalog.Chapters.Single(c=>c.MapId==map.Id);
+            // The earlier Concord main road is retired until a new story is authored; rebinding it would restore its gates and acts.
+            if(chapter.MainActivityIds==null||chapter.MainActivityIds.Length==0)
+                throw new InvalidOperationException(map.Id+": no main story is authored, and the retired Concord road is not rebound.");
             map.AdventureChapter=chapter.Title;map.EstimatedMinHours=chapter.MinHours;map.EstimatedMaxHours=chapter.MaxHours;
             var nodes=map.Nodes.ToList();var routes=map.FieldRoutes.ToList();
             // Rebuilding is idempotent: existing authored activity nodes are rebound, never replaced or duplicated.

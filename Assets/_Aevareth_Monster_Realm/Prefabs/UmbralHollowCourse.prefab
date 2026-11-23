@@ -10842,7 +10842,7 @@ MonoBehaviour:
     Seconds: 5.84
     Interval: 3.5
     WingBeat: 10
-    BeginsAfterStep: umbral-hollow-star-6
+    BeginsAfterStep: 
     Motion: 0
     Anchor: {fileID: 0}
     Radius: {x: 1.1, y: 0.45}

@@ -129,7 +129,6 @@ namespace Aevareth.Editor
                         NeighborNodeIds = new[] { milestone }, WildPool = new[] { commons[n % commons.Length] },
                         Level = n == 0 ? Math.Max(2, GameBalance.Current.CampaignMinimum(index)) : gate.Level,
                         RewardCoins = 12 + index * 3, CaptureResistance = 1f };
-                    PlatformerCoursePacing.SetFirstClearGate(FallingStarStory.Find(map.Id), node);
                     AddExplorationNode(map, node);
                     float preferred = n < ExistingOptionalWildlifeCount ?
                         (n == 0 ? 3.5f : n == 3 ? Mathf.Lerp(west + 18f, -12f, .5f) : Mathf.Lerp(18f, east - 20f, .2f + n * .23f)) :

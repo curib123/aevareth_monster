@@ -12,49 +12,6 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private static readonly string[] InvestigationWorlds = RealmAdventureContent.WorldIds.Skip(4).ToArray();
-
-        [UnityTest, Timeout(300000)]
-        public IEnumerator RegionalInvestigationsRequireThePlayersDecisionAtTheSavedSite(
-            [ValueSource(nameof(InvestigationWorlds))] string worldId)
-        {
-            ValidationSession.RequireSafeStorage();
-            var chapter = FallingStarStory.Find(worldId);
-            var flags = chapter.Beats.Take(4).Select(beat => AdventureFlags.Done(beat.Id))
-                .Concat(new[] { AdventureFlags.Initialized, FallingStarStory.MigratedFlag, "adventure-system-initialized" });
-            string quoted = string.Join(",", flags.Select(flag => "\"" + flag + "\""));
-            System.IO.File.WriteAllText(WorldPath, "{\"version\":15,\"currentMapId\":\"" + worldId +
-                "\",\"currentNodes\":[{\"mapId\":\"" + worldId + "\",\"nodeId\":\"arrival\"}],\"storyFlags\":[" + quoted + "]}");
-            yield return OpenMap();
-            var map = CurrentMapScreen().CurrentMap;
-            var session = AppRoot.Instance.World;
-            var dialogue = SceneComponent<StoryDialogueView>();
-            foreach (var task in LocalAdventure.Investigations(chapter.Index))
-            {
-                string id = task.Id(worldId);
-                var activity = RealmAdventureCatalog.Load().FindActivity(id);
-                Assert.That(ExplorationGuidance.Destination(session, map)?.Id, Is.EqualTo(task.SiteNode));
-                yield return ReachCourseLocation(map.Nodes.Single(n => n.Id == task.SiteNode));
-                var actions = dialogue.GetComponentsInChildren<UnityEngine.UI.Button>(true)
-                    .Where(b => b.name.StartsWith("Investigation Action ")).OrderBy(b => b.name).ToArray();
-                Assert.That(actions.Length, Is.EqualTo(2));
-                for (int taps = 0; taps < 28 && !actions[0].gameObject.activeInHierarchy; taps++)
-                {
-                    yield return new WaitForSecondsRealtime(.15f);
-                    yield return Click(dialogue);
-                }
-                Assert.That(actions.All(b => b.gameObject.activeInHierarchy), Is.True, id);
-                int correct = System.Array.FindIndex(activity.Choices, choice => choice.Correct);
-                yield return Click(actions[1 - correct]);
-                Assert.That(new WorldSession(WorldPath).IsAdventureComplete(id), Is.False, "Wrong intervention saved progress at " + id);
-                Assert.That(session.LastError, Is.EqualTo(activity.Choices[1 - correct].Response));
-                yield return Click(actions[correct]);
-                Assert.That(new WorldSession(WorldPath).IsAdventureComplete(id), Is.True, id);
-                yield return FinishStorySection();
-                yield return WaitFor(() => !CurrentMapScreen().IsModalOpen, "The next investigation is accessible after the response.");
-            }
-            Assert.That(ExplorationGuidance.Destination(session, map)?.Id, Is.EqualTo(chapter.Beats[4].NodeId));
-        }
 
         [UnityTest] public IEnumerator PlatformerNotificationsUseDialogueAndWaitForTheCurrentConversation()
         {

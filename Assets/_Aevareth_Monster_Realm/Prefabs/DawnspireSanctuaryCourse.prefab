@@ -88094,7 +88094,7 @@ MonoBehaviour:
     Seconds: 5.72
     Interval: 3.5
     WingBeat: 10
-    BeginsAfterStep: dawnspire-sanctuary-star-6
+    BeginsAfterStep: 
     Motion: 0
     Anchor: {fileID: 0}
     Radius: {x: 1.1, y: 0.45}

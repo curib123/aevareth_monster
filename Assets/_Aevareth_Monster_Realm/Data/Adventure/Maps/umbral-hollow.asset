@@ -113,8 +113,7 @@ MonoBehaviour:
     WildPool: []
     Level: 57
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -316,9 +315,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 57
-    AdventureId: umbral-hollow-star-7
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-6
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -453,8 +451,7 @@ MonoBehaviour:
     WildPool: []
     Level: 81
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-3
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -492,8 +489,7 @@ MonoBehaviour:
     WildPool: []
     Level: 57
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-5
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -537,9 +533,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 82
-    AdventureId: umbral-hollow-star-6
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-5
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -576,7 +571,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-star-1
+    AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
@@ -2220,8 +2215,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-7
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2906,9 +2900,8 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-star-2
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -2991,8 +2984,7 @@ MonoBehaviour:
     WildPool: []
     Level: 74
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-5
+    AdventureRequiredFlags: []
     Strategy: 2
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3074,9 +3066,8 @@ MonoBehaviour:
       Level: 45
     WildPool: []
     Level: 75
-    AdventureId: umbral-hollow-star-4
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-3
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 4
     DifficultyTier: 2
     CaptureResistance: 1
@@ -3734,9 +3725,8 @@ MonoBehaviour:
       Level: 45
     WildPool: []
     Level: 76
-    AdventureId: umbral-hollow-star-3
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-2
+    AdventureId: 
+    AdventureRequiredFlags: []
     Strategy: 3
     DifficultyTier: 2
     CaptureResistance: 1
@@ -4356,7 +4346,7 @@ MonoBehaviour:
     TrainerTeam: []
     WildPool: []
     Level: 1
-    AdventureId: umbral-hollow-star-5
+    AdventureId: 
     AdventureRequiredFlags:
     - adventure-complete-umbral-hollow-inquiry-safe-lights
     Strategy: 0
@@ -4601,8 +4591,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: umbral-hollow-local-watch-lamp-offer
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4677,8 +4666,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: umbral-hollow-inquiry-safe-lights
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-4
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4828,8 +4816,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: umbral-hollow-local-choir-bell-offer
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -4942,8 +4929,7 @@ MonoBehaviour:
     WildPool: []
     Level: 1
     AdventureId: umbral-hollow-local-refuge-door-offer
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6044,8 +6030,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 373cac7bacec59048a8f4a98f40648dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6082,8 +6067,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6120,8 +6104,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-1
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6158,8 +6141,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6196,8 +6178,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2e42d8aa23710c249a679d31859eff73, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6272,8 +6253,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d6a83509b5e37b64da80bd8e6209aca3, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6310,8 +6290,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1
@@ -6348,8 +6327,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5692b1278d5b5d4428b4ef00eb2fb358, type: 2}
     Level: 79
     AdventureId: 
-    AdventureRequiredFlags:
-    - adventure-complete-umbral-hollow-star-2
+    AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 1

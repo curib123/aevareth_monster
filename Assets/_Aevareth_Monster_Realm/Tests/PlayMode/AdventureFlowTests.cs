@@ -1935,24 +1935,16 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Encounter, Is.SameAs(encounter));
         }
 
+        // No main story is authored: satisfy only the prerequisites the node itself still lists, keeping HP, XP and items as tested.
         private static void PrepareBattleFixtureStory(WorldSession session, MapDefinition map, MapNodeDefinition node)
         {
             if (PostgameRules.IsLegacy(session.Progress)) return;
-            var story = FallingStarStory.Find(map.Id);
-            Assert.That(story, Is.Not.Null, map.Id);
-            string[] order = LocalAdventure.ChapterOrder(story);
-            int lastPrerequisite = Array.IndexOf(order, node.AdventureId) - 1;
-            var requiredFlags = new HashSet<string>(node.AdventureRequiredFlags ?? Array.Empty<string>());
-            for (int i = 0; i < order.Length; i++)
-                if (requiredFlags.Contains(AdventureFlags.Done(order[i]))) lastPrerequisite = Math.Max(lastPrerequisite, i);
-
-            var completed = order.Take(lastPrerequisite + 1).Where(id => !session.IsAdventureComplete(id)).ToArray();
-            if (completed.Length == 0) return;
+            var missing = (node.AdventureRequiredFlags ?? Array.Empty<string>()).Where(flag => !session.Progress.HasStoryFlag(flag)).ToArray();
+            if (missing.Length == 0) return;
             ValidationSession.RequireSafeStorage();
-            // Model a checkpoint after these story steps while retaining the exact HP, XP and item stock under test.
             var grant = typeof(WorldProgress).GetMethod("GrantStoryFlag", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-            foreach (string id in completed)
-                grant.Invoke(session.Progress, new object[] { AdventureFlags.Done(id) });
+            foreach (string flag in missing)
+                grant.Invoke(session.Progress, new object[] { flag });
             Assert.That(session.Save(), Is.True, session.LastError);
         }
 
