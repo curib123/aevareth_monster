@@ -58,8 +58,12 @@ namespace Aevareth.Editor
                     AssetDatabase.CreateAsset(map, AdditionalMapPath(map.Id));
                     var climate = PlatformerClimateAuthoring.EnsureAdditionalPrefab(AdditionalClimates[i]);
                     AuthorAdditionalCourse(map, climate);
-                    SaveCourseScene(AdditionalScenePath(map.Id), AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(map.Id)));
                 }
+                // Single-scene saves unload unsaved objects, so they wait until every map is a saved asset.
+                foreach (var map in maps)
+                    SaveAdditionalCourseScene(AdditionalScenePath(map.Id), AssetDatabase.LoadAssetAtPath<GameObject>(AdditionalPrefabPath(map.Id)));
+                // Those scene switches unloaded the in-memory map objects; bind the saved assets instead.
+                maps = AdditionalWorldIds.Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id))).ToArray();
                 var astral = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath("astral-reverie"));
                 var exit = astral.Nodes.Single(node => node.Id == "world-passage");
                 exit.TargetWorldId = maps[0].Id; exit.TargetNodeId = "arrival";
@@ -240,7 +244,8 @@ namespace Aevareth.Editor
                 CampaignReference(course.GetComponent<PlatformerRespawn>(), "_player", body);
                 follow.transform.localPosition = new Vector3(8f, 4f, -10f);
                 var camera = new SerializedObject(follow);
-                camera.FindProperty("_bounds").rectValue = new Rect(0f, -5f, 376f, 18f);
+                // Half a unit deeper than campaign courses: flat empty courses still need far cover on 9:24 lenses.
+                camera.FindProperty("_bounds").rectValue = new Rect(0f, -5.5f, 376f, 18.5f);
                 camera.FindProperty("_offset").vector2Value = new Vector2(0f, 4f);
                 camera.FindProperty("_startBoundaryArtwork").objectReferenceValue = null;
                 camera.FindProperty("_endBoundaryArtwork").objectReferenceValue = null;
@@ -273,6 +278,8 @@ namespace Aevareth.Editor
                 targets.arraySize = passages.Length;
                 for (int i = 0; i < passages.Length; i++) targets.GetArrayElementAtIndex(i).objectReferenceValue = passages[i];
                 controlsData.ApplyModifiedPropertiesWithoutUndo();
+                // The same tallest-lens far coverage the campaign courses received.
+                MonsterStageSizingAuthoring.AuthorWorldFarCoverage(course);
                 PlaceFirstRespawn(course, map.Id);
                 AuthorCourseBoundaries(course, map.Id);
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(climate, follow.transform);
@@ -287,13 +294,23 @@ namespace Aevareth.Editor
                 if (objective != null)
                 {
                     var data = new SerializedObject(objective);
-                    ((Text)data.FindProperty("_worldName").objectReferenceValue).text = map.DisplayName;
-                    ((Text)data.FindProperty("_objective").objectReferenceValue).text = string.Empty;
+                    if (data.FindProperty("_worldName").objectReferenceValue is Text title) title.text = map.DisplayName;
+                    // The exploration reset removed the objective line from the template; empty courses have none.
+                    if (data.FindProperty("_objective").objectReferenceValue is Text objectiveText) objectiveText.text = string.Empty;
                 }
                 VerifyAdditionalCourse(course, map);
                 if (PrefabUtility.SaveAsPrefabAsset(course, AdditionalPrefabPath(map.Id)) == null) throw new InvalidOperationException("Could not save course: " + map.Id);
             }
             finally { if (course != null) Object.DestroyImmediate(course); EditorSceneManager.ClosePreviewScene(preview); }
+        }
+
+        // Batch mode refuses additive NewScene beside its untitled scene, so the course scene is the single loaded scene.
+        private static void SaveAdditionalCourseScene(string path, GameObject prefab)
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+            instance.SetActive(false);
+            if (!EditorSceneManager.SaveScene(scene, path)) throw new InvalidOperationException("Could not save " + path);
         }
 
         private static void CalibrateAdditionalTerrain(GameObject course, MapDefinition map)

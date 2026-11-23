@@ -616,3 +616,21 @@ MonoBehaviour:
         y: 0.23828125
         width: 0.86328125
         height: 0.52734375
+  - WorldId: terra-crown-badlands
+    DisplayName: Terra Crown Badlands
+    Background: {fileID: -1646483418, guid: d510257fadbd0a141a1fdcd1b721e812, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: dragonspire-aerie
+    DisplayName: Dragonspire Aerie
+    Background: {fileID: 1320585561, guid: 8169e9949b19cb9409a864d9b426ba3c, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: mythveil-gardens
+    DisplayName: Mythveil Gardens
+    Background: {fileID: -528909349, guid: b1aef2907d2495044a8eb96ee65a70f3, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []

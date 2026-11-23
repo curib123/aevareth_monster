@@ -1,0 +1,137 @@
+{
+ "id": "dragonspire-aerie",
+ "environment_row_boundaries_from_top": [
+  342,
+  683
+ ],
+ "kit_cells": [
+  {
+   "name": "Platform",
+   "x": 8,
+   "y": 219,
+   "width": 372,
+   "height": 162
+  },
+  {
+   "name": "Terrain",
+   "x": 387,
+   "y": 73,
+   "width": 366,
+   "height": 374
+  },
+  {
+   "name": "Landmark",
+   "x": 774,
+   "y": 7,
+   "width": 374,
+   "height": 477
+  },
+  {
+   "name": "Decoration",
+   "x": 1171,
+   "y": 147,
+   "width": 347,
+   "height": 291
+  },
+  {
+   "name": "NpcChibi",
+   "x": 42,
+   "y": 526,
+   "width": 301,
+   "height": 491
+  },
+  {
+   "name": "TrainerChibi",
+   "x": 451,
+   "y": 515,
+   "width": 281,
+   "height": 502
+  },
+  {
+   "name": "NpcPortrait",
+   "x": 772,
+   "y": 509,
+   "width": 375,
+   "height": 501
+  },
+  {
+   "name": "TrainerPortrait",
+   "x": 1160,
+   "y": 504,
+   "width": 368,
+   "height": 506
+  }
+ ],
+ "cast_cells": [
+  {
+   "name": "SupportChibi1",
+   "x": 55,
+   "y": 4,
+   "width": 286,
+   "height": 480
+  },
+  {
+   "name": "SupportChibi2",
+   "x": 445,
+   "y": 3,
+   "width": 238,
+   "height": 481
+  },
+  {
+   "name": "SupportChibi3",
+   "x": 811,
+   "y": 2,
+   "width": 278,
+   "height": 483
+  },
+  {
+   "name": "SupportChibi4",
+   "x": 1189,
+   "y": 18,
+   "width": 300,
+   "height": 466
+  },
+  {
+   "name": "SupportPortrait1",
+   "x": 1,
+   "y": 502,
+   "width": 386,
+   "height": 522
+  },
+  {
+   "name": "SupportPortrait2",
+   "x": 389,
+   "y": 502,
+   "width": 378,
+   "height": 522
+  },
+  {
+   "name": "SupportPortrait3",
+   "x": 767,
+   "y": 504,
+   "width": 385,
+   "height": 520
+  },
+  {
+   "name": "SupportPortrait4",
+   "x": 1152,
+   "y": 509,
+   "width": 384,
+   "height": 515
+  }
+ ],
+ "platform_walking_edge_y_from_top": 246.0,
+ "terrain_walking_edge_y_from_top": 92.0,
+ "battle": {
+  "width": 941,
+  "height": 1672,
+  "player_contact_from_top": {
+   "x": 282.0,
+   "y": 1321.0
+  },
+  "enemy_contact_from_top": {
+   "x": 649.0,
+   "y": 853.0
+  }
+ }
+}

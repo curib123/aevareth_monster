@@ -1,0 +1,454 @@
+fileFormatVersion: 2
+guid: 8ead2cd64eb34d648ba13a5107197d30
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7755207886314378769
+    second: dragonspire-aerie-kit_0
+  - first:
+      213: 3739382626596558180
+    second: dragonspire-aerie-kit_1
+  - first:
+      213: 1716278237127769317
+    second: dragonspire-aerie-kit_2
+  - first:
+      213: 3665887117020967111
+    second: dragonspire-aerie-kit_3
+  - first:
+      213: -2358861787736079345
+    second: dragonspire-aerie-kit_4
+  - first:
+      213: 4345142045436942239
+    second: dragonspire-aerie-kit_5
+  - first:
+      213: 6598983373389674671
+    second: dragonspire-aerie-kit_6
+  - first:
+      213: 5889410869984191704
+    second: dragonspire-aerie-kit_7
+  - first:
+      213: -6078016156957655072
+    second: dragonspire-aerie-kit_8
+  - first:
+      213: -2500347377806616242
+    second: dragonspire-aerie-kit_9
+  - first:
+      213: 2850127603763755276
+    second: dragonspire-aerie-kit_10
+  - first:
+      213: 3759156304086303653
+    second: dragonspire-aerie-kit_11
+  - first:
+      213: 7936747576572658683
+    second: dragonspire-aerie-kit_12
+  - first:
+      213: -3930391422240104599
+    second: dragonspire-aerie-kit_13
+  - first:
+      213: 6596799413058222426
+    second: dragonspire-aerie-kit_14
+  - first:
+      213: 1639294769504343256
+    second: dragonspire-aerie-kit_15
+  - first:
+      213: 7943110331105850041
+    second: dragonspire-aerie-kit_16
+  - first:
+      213: 7365782820330766590
+    second: dragonspire-aerie-kit_17
+  - first:
+      213: 2022265476639575757
+    second: dragonspire-aerie-kit_18
+  - first:
+      213: 4350176196974960005
+    second: dragonspire-aerie-kit_19
+  - first:
+      213: -3240276094496838193
+    second: dragonspire-aerie-kit_20
+  - first:
+      213: 8360438807151387404
+    second: dragonspire-aerie-kit_21
+  - first:
+      213: -8688419688169142964
+    second: dragonspire-aerie-kit_22
+  - first:
+      213: 717202592793036208
+    second: dragonspire-aerie-kit_23
+  - first:
+      213: 1791453460374852748
+    second: dragonspire-aerie-kit_24
+  - first:
+      213: -2354148457288043861
+    second: dragonspire-aerie-kit_25
+  - first:
+      213: -4494635874749641472
+    second: dragonspire-aerie-kit_26
+  - first:
+      213: 3372664590099222838
+    second: dragonspire-aerie-kit_27
+  - first:
+      213: -3631347518717056648
+    second: dragonspire-aerie-kit_28
+  - first:
+      213: -4875825467670000634
+    second: dragonspire-aerie-kit_29
+  - first:
+      213: 368224591630950512
+    second: dragonspire-aerie-kit_30
+  - first:
+      213: -5397728693422117659
+    second: dragonspire-aerie-kit_31
+  - first:
+      213: 9109247077593849690
+    second: dragonspire-aerie-kit_32
+  - first:
+      213: 6982124092109399175
+    second: dragonspire-aerie-kit_33
+  - first:
+      213: -5017135059667462834
+    second: dragonspire-aerie-kit_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 644
+        width: 369
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b9c23d290a7a3c4b8a02928663c5669
+      internalID: 1486447597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 578
+        width: 363
+        height: 371
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39e1a42dbfc33674cb75c580dbdaf038
+      internalID: -1952712675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 542
+        width: 371
+        height: 473
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecf3edf79327fc94d819129b6b2ec89a
+      internalID: 910878208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 587
+        width: 345
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76caaef1a6cc5774d811815697348b16
+      internalID: -1485109719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 9
+        width: 297
+        height: 488
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90dfe58ee2d105b4094d387344e57e91
+      internalID: 1129544455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 9
+        width: 278
+        height: 499
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cff433939c30c9d4b9e41e02a7e5a43a
+      internalID: 562460904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 15
+        width: 371
+        height: 498
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f97c4c6f5e4c79439f8e951c1136157
+      internalID: -1410172436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 15
+        width: 364
+        height: 504
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81d14372998103b4bad3b5a1a9e19ede
+      internalID: -191879724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 478d11b5a65f7dd48a2653e160a3bb37
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -1485109719
+      Landmark: 910878208
+      NpcChibi: 1129544455
+      NpcPortrait: -1410172436
+      Platform: 1486447597
+      Terrain: -1952712675
+      TrainerChibi: 562460904
+      TrainerPortrait: -191879724
+      dragonspire-aerie-kit_0: -7755207886314378769
+      dragonspire-aerie-kit_1: 3739382626596558180
+      dragonspire-aerie-kit_10: 2850127603763755276
+      dragonspire-aerie-kit_11: 3759156304086303653
+      dragonspire-aerie-kit_12: 7936747576572658683
+      dragonspire-aerie-kit_13: -3930391422240104599
+      dragonspire-aerie-kit_14: 6596799413058222426
+      dragonspire-aerie-kit_15: 1639294769504343256
+      dragonspire-aerie-kit_16: 7943110331105850041
+      dragonspire-aerie-kit_17: 7365782820330766590
+      dragonspire-aerie-kit_18: 2022265476639575757
+      dragonspire-aerie-kit_19: 4350176196974960005
+      dragonspire-aerie-kit_2: 1716278237127769317
+      dragonspire-aerie-kit_20: -3240276094496838193
+      dragonspire-aerie-kit_21: 8360438807151387404
+      dragonspire-aerie-kit_22: -8688419688169142964
+      dragonspire-aerie-kit_23: 717202592793036208
+      dragonspire-aerie-kit_24: 1791453460374852748
+      dragonspire-aerie-kit_25: -2354148457288043861
+      dragonspire-aerie-kit_26: -4494635874749641472
+      dragonspire-aerie-kit_27: 3372664590099222838
+      dragonspire-aerie-kit_28: -3631347518717056648
+      dragonspire-aerie-kit_29: -4875825467670000634
+      dragonspire-aerie-kit_3: 3665887117020967111
+      dragonspire-aerie-kit_30: 368224591630950512
+      dragonspire-aerie-kit_31: -5397728693422117659
+      dragonspire-aerie-kit_32: 9109247077593849690
+      dragonspire-aerie-kit_33: 6982124092109399175
+      dragonspire-aerie-kit_34: -5017135059667462834
+      dragonspire-aerie-kit_4: -2358861787736079345
+      dragonspire-aerie-kit_5: 4345142045436942239
+      dragonspire-aerie-kit_6: 6598983373389674671
+      dragonspire-aerie-kit_7: 5889410869984191704
+      dragonspire-aerie-kit_8: -6078016156957655072
+      dragonspire-aerie-kit_9: -2500347377806616242
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

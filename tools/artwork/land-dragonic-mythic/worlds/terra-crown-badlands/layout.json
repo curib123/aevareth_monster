@@ -1,0 +1,137 @@
+{
+ "id": "terra-crown-badlands",
+ "environment_row_boundaries_from_top": [
+  342,
+  683
+ ],
+ "kit_cells": [
+  {
+   "name": "Platform",
+   "x": 8,
+   "y": 218,
+   "width": 358,
+   "height": 178
+  },
+  {
+   "name": "Terrain",
+   "x": 377,
+   "y": 78,
+   "width": 370,
+   "height": 360
+  },
+  {
+   "name": "Landmark",
+   "x": 767,
+   "y": 10,
+   "width": 395,
+   "height": 440
+  },
+  {
+   "name": "Decoration",
+   "x": 1183,
+   "y": 130,
+   "width": 347,
+   "height": 290
+  },
+  {
+   "name": "NpcChibi",
+   "x": 29,
+   "y": 514,
+   "width": 309,
+   "height": 501
+  },
+  {
+   "name": "TrainerChibi",
+   "x": 422,
+   "y": 505,
+   "width": 294,
+   "height": 510
+  },
+  {
+   "name": "NpcPortrait",
+   "x": 769,
+   "y": 510,
+   "width": 368,
+   "height": 500
+  },
+  {
+   "name": "TrainerPortrait",
+   "x": 1160,
+   "y": 494,
+   "width": 370,
+   "height": 516
+  }
+ ],
+ "cast_cells": [
+  {
+   "name": "SupportChibi1",
+   "x": 88,
+   "y": 8,
+   "width": 205,
+   "height": 493
+  },
+  {
+   "name": "SupportChibi2",
+   "x": 439,
+   "y": 0,
+   "width": 267,
+   "height": 501
+  },
+  {
+   "name": "SupportChibi3",
+   "x": 812,
+   "y": 6,
+   "width": 289,
+   "height": 496
+  },
+  {
+   "name": "SupportChibi4",
+   "x": 1220,
+   "y": 0,
+   "width": 263,
+   "height": 502
+  },
+  {
+   "name": "SupportPortrait1",
+   "x": 3,
+   "y": 511,
+   "width": 377,
+   "height": 507
+  },
+  {
+   "name": "SupportPortrait2",
+   "x": 381,
+   "y": 511,
+   "width": 383,
+   "height": 507
+  },
+  {
+   "name": "SupportPortrait3",
+   "x": 764,
+   "y": 513,
+   "width": 387,
+   "height": 505
+  },
+  {
+   "name": "SupportPortrait4",
+   "x": 1151,
+   "y": 511,
+   "width": 382,
+   "height": 507
+  }
+ ],
+ "platform_walking_edge_y_from_top": 245.0,
+ "terrain_walking_edge_y_from_top": 127.0,
+ "battle": {
+  "width": 941,
+  "height": 1672,
+  "player_contact_from_top": {
+   "x": 282.0,
+   "y": 1321.0
+  },
+  "enemy_contact_from_top": {
+   "x": 649.0,
+   "y": 853.0
+  }
+ }
+}

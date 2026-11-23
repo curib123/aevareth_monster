@@ -1,0 +1,590 @@
+fileFormatVersion: 2
+guid: 3e915414f63644b40bb9faf90224ddb8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8823413187993877774
+    second: terra-crown-badlands-kit_0
+  - first:
+      213: -736727921228688726
+    second: terra-crown-badlands-kit_1
+  - first:
+      213: -6025539767514299057
+    second: terra-crown-badlands-kit_2
+  - first:
+      213: -8366569694149738194
+    second: terra-crown-badlands-kit_3
+  - first:
+      213: -7473302840035794340
+    second: terra-crown-badlands-kit_4
+  - first:
+      213: -6111670980026589541
+    second: terra-crown-badlands-kit_5
+  - first:
+      213: -5037037241508067506
+    second: terra-crown-badlands-kit_6
+  - first:
+      213: -8054910081320433283
+    second: terra-crown-badlands-kit_7
+  - first:
+      213: -3642927332783704576
+    second: terra-crown-badlands-kit_8
+  - first:
+      213: 8918532979386053015
+    second: terra-crown-badlands-kit_9
+  - first:
+      213: 9087870605556173988
+    second: terra-crown-badlands-kit_10
+  - first:
+      213: -7006546830164014955
+    second: terra-crown-badlands-kit_11
+  - first:
+      213: 5813887218398632421
+    second: terra-crown-badlands-kit_12
+  - first:
+      213: 3871228876471126556
+    second: terra-crown-badlands-kit_13
+  - first:
+      213: -6584367928814836245
+    second: terra-crown-badlands-kit_14
+  - first:
+      213: -693957527935085258
+    second: terra-crown-badlands-kit_15
+  - first:
+      213: 7116739616665586099
+    second: terra-crown-badlands-kit_16
+  - first:
+      213: 5143664240720865355
+    second: terra-crown-badlands-kit_17
+  - first:
+      213: -4481208069060295675
+    second: terra-crown-badlands-kit_18
+  - first:
+      213: -8419670048240012088
+    second: terra-crown-badlands-kit_19
+  - first:
+      213: 2243233770869133359
+    second: terra-crown-badlands-kit_20
+  - first:
+      213: 1107314026031808227
+    second: terra-crown-badlands-kit_21
+  - first:
+      213: 4963336062522468455
+    second: terra-crown-badlands-kit_22
+  - first:
+      213: 6354097532762737854
+    second: terra-crown-badlands-kit_23
+  - first:
+      213: -92627055281463535
+    second: terra-crown-badlands-kit_24
+  - first:
+      213: 2318737869316049694
+    second: terra-crown-badlands-kit_25
+  - first:
+      213: -4918385419178265262
+    second: terra-crown-badlands-kit_26
+  - first:
+      213: -4995372495647150512
+    second: terra-crown-badlands-kit_27
+  - first:
+      213: -1171139817044825186
+    second: terra-crown-badlands-kit_28
+  - first:
+      213: 8460888290287520614
+    second: terra-crown-badlands-kit_29
+  - first:
+      213: -661371598276869863
+    second: terra-crown-badlands-kit_30
+  - first:
+      213: 4378596433922983850
+    second: terra-crown-badlands-kit_31
+  - first:
+      213: -6773115892654600247
+    second: terra-crown-badlands-kit_32
+  - first:
+      213: 8806968264034726218
+    second: terra-crown-badlands-kit_33
+  - first:
+      213: 3827730825655467396
+    second: terra-crown-badlands-kit_34
+  - first:
+      213: 7764482944704777655
+    second: terra-crown-badlands-kit_35
+  - first:
+      213: 1087454256318933773
+    second: terra-crown-badlands-kit_36
+  - first:
+      213: 3583511904770290204
+    second: terra-crown-badlands-kit_37
+  - first:
+      213: -2666053952101828018
+    second: terra-crown-badlands-kit_38
+  - first:
+      213: -5587589330262368324
+    second: terra-crown-badlands-kit_39
+  - first:
+      213: -2348380450882722724
+    second: terra-crown-badlands-kit_40
+  - first:
+      213: -8186944137401131673
+    second: terra-crown-badlands-kit_41
+  - first:
+      213: -1702858400460986372
+    second: terra-crown-badlands-kit_42
+  - first:
+      213: 8758673009769178010
+    second: terra-crown-badlands-kit_43
+  - first:
+      213: -1792994724307657082
+    second: terra-crown-badlands-kit_44
+  - first:
+      213: 5783333676371057666
+    second: terra-crown-badlands-kit_45
+  - first:
+      213: 4321098003277215828
+    second: terra-crown-badlands-kit_46
+  - first:
+      213: 2499091123363714364
+    second: terra-crown-badlands-kit_47
+  - first:
+      213: 8377082295871464362
+    second: terra-crown-badlands-kit_48
+  - first:
+      213: -7554664332263766209
+    second: terra-crown-badlands-kit_49
+  - first:
+      213: -428503485422955864
+    second: terra-crown-badlands-kit_50
+  - first:
+      213: -420369701236929613
+    second: terra-crown-badlands-kit_51
+  - first:
+      213: 1989113983711736837
+    second: terra-crown-badlands-kit_52
+  - first:
+      213: -2941484057782098419
+    second: terra-crown-badlands-kit_53
+  - first:
+      213: 5714766255026355647
+    second: terra-crown-badlands-kit_54
+  - first:
+      213: 574270307954283256
+    second: terra-crown-badlands-kit_55
+  - first:
+      213: -3754110712919318930
+    second: terra-crown-badlands-kit_56
+  - first:
+      213: -3893573799277401861
+    second: terra-crown-badlands-kit_57
+  - first:
+      213: 7996812914783907046
+    second: terra-crown-badlands-kit_58
+  - first:
+      213: -7084493949173391079
+    second: terra-crown-badlands-kit_59
+  - first:
+      213: -3989374434905647157
+    second: terra-crown-badlands-kit_60
+  - first:
+      213: 8121466617482155314
+    second: terra-crown-badlands-kit_61
+  - first:
+      213: 7888031781517636219
+    second: terra-crown-badlands-kit_62
+  - first:
+      213: -3692996773411257920
+    second: terra-crown-badlands-kit_63
+  - first:
+      213: 5784891635721303666
+    second: terra-crown-badlands-kit_64
+  - first:
+      213: 2439741734643708968
+    second: terra-crown-badlands-kit_65
+  - first:
+      213: 712067263132087420
+    second: terra-crown-badlands-kit_66
+  - first:
+      213: 39103321185578277
+    second: terra-crown-badlands-kit_67
+  - first:
+      213: 1749350268157281946
+    second: terra-crown-badlands-kit_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 70
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Platform
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 630
+        width: 354
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5baceb9736d8a4886c206d12e5e415
+      internalID: -733594205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrain
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 588
+        width: 366
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3bea09a59c0e494aba4cd69c97a36d7
+      internalID: -1775721387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Landmark
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 575
+        width: 392
+        height: 438
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b8c4dc4fd16554459b38ffe981ab020
+      internalID: 1919161719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoration
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 606
+        width: 344
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4c8797d10ff0d04aaeb06a3c653944b
+      internalID: -263856356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcChibi
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 10
+        width: 307
+        height: 498
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f9d5fab1ed0b5b45b587ba6ae97980d
+      internalID: 716580581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerChibi
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 10
+        width: 290
+        height: 508
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52cd8a92681c003439a5a46068552910
+      internalID: -1959513842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcPortrait
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 15
+        width: 366
+        height: 497
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05cd1ecd65be83845818d488822f878d
+      internalID: -1178056409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainerPortrait
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 15
+        width: 366
+        height: 514
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4fe933e6480cdc4dbe1a16886d0ab2e
+      internalID: 1434228928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 82860e52a6471964f84cd9d8136f42ea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoration: -263856356
+      Landmark: 1919161719
+      NpcChibi: 716580581
+      NpcPortrait: -1178056409
+      Platform: -733594205
+      Terrain: -1775721387
+      TrainerChibi: -1959513842
+      TrainerPortrait: 1434228928
+      terra-crown-badlands-kit_0: 8823413187993877774
+      terra-crown-badlands-kit_1: -736727921228688726
+      terra-crown-badlands-kit_10: 9087870605556173988
+      terra-crown-badlands-kit_11: -7006546830164014955
+      terra-crown-badlands-kit_12: 5813887218398632421
+      terra-crown-badlands-kit_13: 3871228876471126556
+      terra-crown-badlands-kit_14: -6584367928814836245
+      terra-crown-badlands-kit_15: -693957527935085258
+      terra-crown-badlands-kit_16: 7116739616665586099
+      terra-crown-badlands-kit_17: 5143664240720865355
+      terra-crown-badlands-kit_18: -4481208069060295675
+      terra-crown-badlands-kit_19: -8419670048240012088
+      terra-crown-badlands-kit_2: -6025539767514299057
+      terra-crown-badlands-kit_20: 2243233770869133359
+      terra-crown-badlands-kit_21: 1107314026031808227
+      terra-crown-badlands-kit_22: 4963336062522468455
+      terra-crown-badlands-kit_23: 6354097532762737854
+      terra-crown-badlands-kit_24: -92627055281463535
+      terra-crown-badlands-kit_25: 2318737869316049694
+      terra-crown-badlands-kit_26: -4918385419178265262
+      terra-crown-badlands-kit_27: -4995372495647150512
+      terra-crown-badlands-kit_28: -1171139817044825186
+      terra-crown-badlands-kit_29: 8460888290287520614
+      terra-crown-badlands-kit_3: -8366569694149738194
+      terra-crown-badlands-kit_30: -661371598276869863
+      terra-crown-badlands-kit_31: 4378596433922983850
+      terra-crown-badlands-kit_32: -6773115892654600247
+      terra-crown-badlands-kit_33: 8806968264034726218
+      terra-crown-badlands-kit_34: 3827730825655467396
+      terra-crown-badlands-kit_35: 7764482944704777655
+      terra-crown-badlands-kit_36: 1087454256318933773
+      terra-crown-badlands-kit_37: 3583511904770290204
+      terra-crown-badlands-kit_38: -2666053952101828018
+      terra-crown-badlands-kit_39: -5587589330262368324
+      terra-crown-badlands-kit_4: -7473302840035794340
+      terra-crown-badlands-kit_40: -2348380450882722724
+      terra-crown-badlands-kit_41: -8186944137401131673
+      terra-crown-badlands-kit_42: -1702858400460986372
+      terra-crown-badlands-kit_43: 8758673009769178010
+      terra-crown-badlands-kit_44: -1792994724307657082
+      terra-crown-badlands-kit_45: 5783333676371057666
+      terra-crown-badlands-kit_46: 4321098003277215828
+      terra-crown-badlands-kit_47: 2499091123363714364
+      terra-crown-badlands-kit_48: 8377082295871464362
+      terra-crown-badlands-kit_49: -7554664332263766209
+      terra-crown-badlands-kit_5: -6111670980026589541
+      terra-crown-badlands-kit_50: -428503485422955864
+      terra-crown-badlands-kit_51: -420369701236929613
+      terra-crown-badlands-kit_52: 1989113983711736837
+      terra-crown-badlands-kit_53: -2941484057782098419
+      terra-crown-badlands-kit_54: 5714766255026355647
+      terra-crown-badlands-kit_55: 574270307954283256
+      terra-crown-badlands-kit_56: -3754110712919318930
+      terra-crown-badlands-kit_57: -3893573799277401861
+      terra-crown-badlands-kit_58: 7996812914783907046
+      terra-crown-badlands-kit_59: -7084493949173391079
+      terra-crown-badlands-kit_6: -5037037241508067506
+      terra-crown-badlands-kit_60: -3989374434905647157
+      terra-crown-badlands-kit_61: 8121466617482155314
+      terra-crown-badlands-kit_62: 7888031781517636219
+      terra-crown-badlands-kit_63: -3692996773411257920
+      terra-crown-badlands-kit_64: 5784891635721303666
+      terra-crown-badlands-kit_65: 2439741734643708968
+      terra-crown-badlands-kit_66: 712067263132087420
+      terra-crown-badlands-kit_67: 39103321185578277
+      terra-crown-badlands-kit_68: 1749350268157281946
+      terra-crown-badlands-kit_7: -8054910081320433283
+      terra-crown-badlands-kit_8: -3642927332783704576
+      terra-crown-badlands-kit_9: 8918532979386053015
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -4785,33 +4785,55 @@ MonoBehaviour:
   - Element: 0
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 1
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 2
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 3
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 4
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 5
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 6
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 7
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 8
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
   - Element: 9
     Player: {x: 285, y: 805}
     Enemy: {x: 835, y: 1265}
+    PaintingContacts: 0
+  - Element: 10
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 11
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
+  - Element: 12
+    Player: {x: 323.6557, y: 403.0622}
+    Enemy: {x: 744.8672, y: 940.47845}
+    PaintingContacts: 1
   _enemyHealthPanel: {fileID: 198835908}
   _playerHealthPanel: {fileID: 1996009514}
   _healthPanelWidth: 720

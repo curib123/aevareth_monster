@@ -122,7 +122,7 @@ namespace Aevareth.Editor
             return Mathf.Ceil((required - .0001f) * 20f) / 20f;
         }
 
-        private static int AuthorWorldFarCoverage(GameObject course)
+        internal static int AuthorWorldFarCoverage(GameObject course)
         {
             var camera = course.GetComponent<PlatformerAdventureView>()?.CourseCamera;
             var follow = camera != null ? camera.GetComponent<PlatformerCamera>() : null;
