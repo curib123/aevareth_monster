@@ -193,3 +193,9 @@ python tools/godmon/apply_rebrand.py --apply --brand --logo "C:\path\godmon-titl
 ```
 
 The replacement PNG must have real alpha transparency. Keep the old logo filename and .meta so existing onboarding and loading prefab bindings remain intact. Review other baked artwork, old scene text, Unity PlayerPrefs/save paths and build profiles locally. Do not release or merge until native EditMode, PlayMode, actual title previews, save compatibility and Android package upgrade checks pass. The previous title asset is an LFS pointer in the connected repository; no binary replacement or native Unity validation has been performed by this branch.
+
+## Branch implementation status
+
+The 80 MonsterDefinition display names and descriptions, 400 art manifest form names/titles, all 25 map subtitles/descriptions and Origin Realm display-name references are now applied directly on this branch. The PlayerSettings product label uses `Godmon - Monsters of the Gods` and explicitly pins the prior documented Android identifier, `com.DefaultCompany.aevareth_monster`. The OS label uses a hyphen to avoid a colon in filesystem names; the artwork/public title remains `Godmon: Monsters of the Gods`.
+
+**Release blockers:** Unity is not available in the connected repository environment. The product name change may affect desktop persistent data and PlayerPrefs paths, and the documented Android identifier must be verified against the installed production APK before release. Export/back up existing saves and test the upgrade in a disposable checkout/device. The existing LFS title PNG still needs local replacement and visual verification. The story brief and in-game descriptions are authored; active scenario quests, NPC dialogue and encounters are not yet implemented or enabled. Do not merge this branch before the remaining authoring and native compatibility checks.
