@@ -1,0 +1,655 @@
+{
+  "title": "Godmon: Monsters of the Gods",
+  "productName": "Godmon - Monsters of the Gods",
+  "legacyAndroidIdentifier": "com.DefaultCompany.aevareth_monster",
+  "tagline": "Capture. Evolve. Ascend beyond the gods.",
+  "lore": "The gods once bound the elemental realms in a single covenant. When that covenant shattered, divine power took creature form. These Godmon are the gods' living avatars, not reproductions of any modern franchise. A mortal bearer must restore the balance by earning the trust of divine companions, uncovering the truth of the old war, and choosing the terms of a new covenant.",
+  "forms": [
+    "",
+    " Awakened",
+    " Ascendant",
+    " Divine",
+    " Transcendent"
+  ],
+  "formTitles": [
+    " Vessel",
+    " Awakening",
+    " Ascension",
+    " Final Form",
+    " Ultimate Form"
+  ],
+  "families": [
+    {
+      "id": "aerogryph",
+      "name": "Horus",
+      "domain": "Sky Watcher",
+      "description": "A winged avatar of the falcon god, Horus watches the high passes and guides lost travelers through the clouds."
+    },
+    {
+      "id": "bronzeling",
+      "name": "Zephyrus",
+      "domain": "West Wind",
+      "description": "Zephyrus carries the gentle west wind in bronze-feathered wings, scattering signs of spring across the mountains."
+    },
+    {
+      "id": "galesaker",
+      "name": "Boreas",
+      "domain": "North Wind",
+      "description": "Boreas commands the fierce north wind; his talons clear dangerous gales from the mountain paths."
+    },
+    {
+      "id": "skydart",
+      "name": "Notus",
+      "domain": "South Wind",
+      "description": "Notus races ahead of southern storms, carrying rain clouds toward thirsty valleys."
+    },
+    {
+      "id": "zephmoth",
+      "name": "Aura",
+      "domain": "Living Breeze",
+      "description": "Aura takes a delicate winged form whose quiet currents can shelter an entire grove from a gale."
+    },
+    {
+      "id": "zephyrlynx",
+      "name": "Shu",
+      "domain": "Pillar of Air",
+      "description": "Shu embodies the air separating earth and sky. His swift avatar keeps the mountain currents steady."
+    },
+    {
+      "id": "garuvia",
+      "name": "Vayu",
+      "domain": "Breath of Life",
+      "description": "Vayu awakens as a skybird whose wingbeats carry the breath of life, guarding the realm from suffocating stillness."
+    },
+    {
+      "id": "galewarden",
+      "name": "Aeolus",
+      "domain": "Keeper of Winds",
+      "description": "Aeolus guards the wind vaults, testing whether a bearer can wield a storm without destroying what it sustains."
+    },
+    {
+      "id": "duskmink",
+      "name": "Mafdet",
+      "domain": "Silent Protector",
+      "description": "Mafdet stalks the shadowed paths as a feline protector, turning darkness against those who prey on the helpless."
+    },
+    {
+      "id": "noctyra",
+      "name": "Anubis",
+      "domain": "Guide of Souls",
+      "description": "Anubis wears bone armor and channels violet soul-fire, guiding wandering spirits away from the fractures between worlds."
+    },
+    {
+      "id": "shadillo",
+      "name": "Osiris",
+      "domain": "Lord of Renewal",
+      "description": "Osiris manifests in spectral armor, protecting the passage of souls and restoring order to the ruins of the fallen covenant."
+    },
+    {
+      "id": "twilup",
+      "name": "Wepwawet",
+      "domain": "Opener of Ways",
+      "description": "Wepwawet is a wolf-like divine pathfinder whose spectral howl opens safe roads through the dark."
+    },
+    {
+      "id": "vesperbat",
+      "name": "Erebus",
+      "domain": "Primordial Darkness",
+      "description": "Erebus takes a draconic form, drawing upon the darkness that existed before the first dawn."
+    },
+    {
+      "id": "umbracat",
+      "name": "Nyx",
+      "domain": "Night Incarnate",
+      "description": "Nyx carries the quiet of primordial night in her violet fur, concealing frightened travelers from danger."
+    },
+    {
+      "id": "sphyris",
+      "name": "Hades",
+      "domain": "Underworld Sovereign",
+      "description": "Hades manifests as a horned, shadow-winged ruler, protecting the boundary between the living realms and the forgotten dead."
+    },
+    {
+      "id": "duskwarden",
+      "name": "Hel",
+      "domain": "Keeper of the Departed",
+      "description": "Hel guards the twilight crossing, keeping the living and the dead safe from the unraveling worlds."
+    },
+    {
+      "id": "coilfin",
+      "name": "Tlaloc",
+      "domain": "Rainstorm",
+      "description": "Tlaloc channels charged stormwater through a sinuous aquatic form, calling rain to replenish the highlands."
+    },
+    {
+      "id": "sparkit",
+      "name": "Perun",
+      "domain": "Thunder Oak",
+      "description": "Perun shelters lightning in a small, restless body; his growing power echoes thunder shaking sacred oak groves."
+    },
+    {
+      "id": "stormkid",
+      "name": "Thor",
+      "domain": "Thunder Guardian",
+      "description": "Thor takes a horned storm-beast form, channeling thunder through his horns to protect those who cannot defend themselves."
+    },
+    {
+      "id": "tempestral",
+      "name": "Zeus",
+      "domain": "Storm Sovereign",
+      "description": "Zeus rides the storm winds in an electric-winged avatar, commanding lightning and defending the oath of the heavens."
+    },
+    {
+      "id": "voltalet",
+      "name": "Indra",
+      "domain": "Lightning King",
+      "description": "Indra stores the force of a thunderbolt in his luminous body, breaking storm barriers to release life-giving rain."
+    },
+    {
+      "id": "voltusk",
+      "name": "Taranis",
+      "domain": "Thunder Wheel",
+      "description": "Taranis channels rolling thunder through a bristling beast; each charged stride echoes the celestial wheel."
+    },
+    {
+      "id": "raijun",
+      "name": "Raijin",
+      "domain": "Thunder Drums",
+      "description": "Raijin manifests as a lightning-cloaked beast whose rhythmic bursts echo thunder drums across the realm."
+    },
+    {
+      "id": "stormwarden",
+      "name": "Shango",
+      "domain": "Thunder Judgment",
+      "description": "Shango guards the storm covenant, testing restraint, courage and the responsible use of divine power."
+    },
+    {
+      "id": "broncalf",
+      "name": "Agni",
+      "domain": "Sacred Flame",
+      "description": "Agni takes a furnace-horned form, carrying the sacred flame that renews the realm without consuming its living heart."
+    },
+    {
+      "id": "emberlyn",
+      "name": "Sekhmet",
+      "domain": "Solar Fury",
+      "description": "Sekhmet awakens as a flame-maned feline avatar, balancing the destructive heat of the sun with its power to heal."
+    },
+    {
+      "id": "flampio",
+      "name": "Pele",
+      "domain": "Volcanic Heart",
+      "description": "Pele carries volcanic fire in a spirited beast form, shaping new ground wherever ancient lava cools."
+    },
+    {
+      "id": "glovik",
+      "name": "Kagutsuchi",
+      "domain": "Born of Fire",
+      "description": "Kagutsuchi embodies fire itself, learning to contain its dangerous heat as his divine bond deepens."
+    },
+    {
+      "id": "pyrekit",
+      "name": "Hestia",
+      "domain": "Hearth Keeper",
+      "description": "Hestia kindles a protective flame in her foxlike avatar, keeping refuge fires alight when mountains grow cold."
+    },
+    {
+      "id": "cindrake",
+      "name": "Atar",
+      "domain": "Purifying Fire",
+      "description": "Atar manifests as an ember-mane fox-dragon whose fire exposes corruption within the covenant seals."
+    },
+    {
+      "id": "fengyra",
+      "name": "Zhurong",
+      "domain": "Fire Herald",
+      "description": "Zhurong appears in a vermilion firebird vessel, carrying controlled flame across the skies to keep the peaks in balance."
+    },
+    {
+      "id": "emberwarden",
+      "name": "Hephaestus",
+      "domain": "Divine Forge",
+      "description": "Hephaestus guards the furnace sanctum, shaping the fire needed to repair the fractured divine relics."
+    },
+    {
+      "id": "frosthind",
+      "name": "Skadi",
+      "domain": "Winter Hunt",
+      "description": "Skadi takes an antlered frost-beast form, tracking disturbances across winter paths and shielding allies from the cold."
+    },
+    {
+      "id": "frostpin",
+      "name": "Khione",
+      "domain": "Falling Snow",
+      "description": "Khione embodies fresh snowfall, gathering snow into protective crystal layers around her small avatar."
+    },
+    {
+      "id": "rimecalf",
+      "name": "Ymir",
+      "domain": "Primordial Frost",
+      "description": "Ymir is a primordial frost vessel carrying the ancient cold from which the first winter lands arose."
+    },
+    {
+      "id": "rimeursa",
+      "name": "Morana",
+      "domain": "Winter's End",
+      "description": "Morana manifests as a powerful ice bear, keeping the land in winter sleep until the promise of renewal returns."
+    },
+    {
+      "id": "snowlet",
+      "name": "Ullr",
+      "domain": "Snow Hunter",
+      "description": "Ullr travels silently through snowy ravines, leaving crystalline tracks that help travelers navigate the frozen wilderness."
+    },
+    {
+      "id": "frostling",
+      "name": "Cailleach",
+      "domain": "Winter Shaper",
+      "description": "The Cailleach shapes winter storms through a frost-hare vessel, gathering sheltering snow around mountain refuges."
+    },
+    {
+      "id": "skadyr",
+      "name": "Kuraokami",
+      "domain": "Snow Dragon",
+      "description": "Kuraokami brings snow and mountain waters through a crystalline antlered avatar, keeping frozen springs alive."
+    },
+    {
+      "id": "glacierwarden",
+      "name": "Itztlacoliuhqui",
+      "domain": "Frost Judgment",
+      "description": "Itztlacoliuhqui protects the glacier seal, embodying frost and the consequences of breaking an ancient oath."
+    },
+    {
+      "id": "barkskip",
+      "name": "Cernunnos",
+      "domain": "Antlered Wilds",
+      "description": "Cernunnos embodies the forest in a woodland stag whose growing antlers become a living crown of branches."
+    },
+    {
+      "id": "bramblekin",
+      "name": "Demeter",
+      "domain": "Harvest Cycle",
+      "description": "Demeter's vine-serpent avatar carries the cycle of growth and harvest, returning fertility to damaged soil."
+    },
+    {
+      "id": "leafkit",
+      "name": "Persephone",
+      "domain": "Spring's Return",
+      "description": "Persephone takes a leaf-winged spirit form, bringing renewed life to dormant groves with each divine awakening."
+    },
+    {
+      "id": "mosshellet",
+      "name": "Heket",
+      "domain": "Life Springs",
+      "description": "Heket manifests as a moss-covered frog whose luminous breath awakens life along the forest's sacred pools."
+    },
+    {
+      "id": "tuskroot",
+      "name": "Pan",
+      "domain": "Wild Heart",
+      "description": "Pan inhabits a fern-scaled woodland beast whose wild energy protects forest creatures and hidden paths."
+    },
+    {
+      "id": "mosswhisp",
+      "name": "Freyr",
+      "domain": "Fertile Grove",
+      "description": "Freyr carries warmth and fertility within a woodland wisp, encouraging shoots to rise where the ancient forest has withered."
+    },
+    {
+      "id": "kodorei",
+      "name": "Flora",
+      "domain": "Bloom Sovereign",
+      "description": "Flora manifests as a crowned flowering spirit, restoring Verdant Reach through the living power of spring."
+    },
+    {
+      "id": "oakwarden",
+      "name": "Silvanus",
+      "domain": "Forest Covenant",
+      "description": "Silvanus guards the deepest forest, teaching that the strength of nature is entrusted to protectors rather than owned."
+    },
+    {
+      "id": "auram",
+      "name": "Ra",
+      "domain": "Solar Radiance",
+      "description": "Ra shines through a golden-fleeced vessel, carrying the sun's renewing radiance into places where divine light has dimmed."
+    },
+    {
+      "id": "dayfoal",
+      "name": "Eos",
+      "domain": "Dawn's Promise",
+      "description": "Eos travels as a radiant foal, scattering the first light of dawn across the sleeping world."
+    },
+    {
+      "id": "glimbug",
+      "name": "Ushas",
+      "domain": "First Light",
+      "description": "Ushas appears as a luminous insect whose gentle glow marks the return of light after each night."
+    },
+    {
+      "id": "lumink",
+      "name": "Baldr",
+      "domain": "Radiant Grace",
+      "description": "Baldr shines through a gentle creature whose warmth encourages fellowship and resists the corruption of the broken covenant."
+    },
+    {
+      "id": "prismwyr",
+      "name": "Apollo",
+      "domain": "Light and Clarity",
+      "description": "Apollo manifests as a prism-scaled dragon that refracts sunlight into brilliant arcs, revealing hidden fractures and illusions."
+    },
+    {
+      "id": "aurapaca",
+      "name": "Mithra",
+      "domain": "Sacred Oath",
+      "description": "Mithra carries the light of sworn promises in a golden-fleeced vessel and strengthens the bonds between allies."
+    },
+    {
+      "id": "simuriel",
+      "name": "Amaterasu",
+      "domain": "Heavenly Sun",
+      "description": "Amaterasu awakens in a radiant bird avatar, guiding the return of sunlight whenever the realm is plunged into darkness."
+    },
+    {
+      "id": "dawnwarden",
+      "name": "Lugh",
+      "domain": "Radiant Mastery",
+      "description": "Lugh guards the Dawnspire covenant, testing whether a bearer can unite skill, wisdom and radiant power in service of others."
+    },
+    {
+      "id": "hoardlet",
+      "name": "Nergal",
+      "domain": "Plague Fire",
+      "description": "Nergal takes a venomous hoard-drake form, containing corrupting disease and searing the blight that escapes the broken seals."
+    },
+    {
+      "id": "mirecoil",
+      "name": "Wadjet",
+      "domain": "Venom Sentinel",
+      "description": "Wadjet appears as a venomous serpent avatar, guarding marsh pathways with controlled poison and unwavering vigilance."
+    },
+    {
+      "id": "stinglet",
+      "name": "Serket",
+      "domain": "Scorpion Guardian",
+      "description": "Serket channels both venom and protection through a scorpion avatar, sheltering travelers from the dangers of the marsh."
+    },
+    {
+      "id": "toxitoad",
+      "name": "Asclepius",
+      "domain": "Poison and Remedy",
+      "description": "Asclepius manifests as a toxic amphibian vessel, transforming carefully controlled venom into the promise of recovery."
+    },
+    {
+      "id": "venslug",
+      "name": "Namtar",
+      "domain": "Blight Keeper",
+      "description": "Namtar embodies the threat of disease in a slow marsh creature, gathering miasma so it cannot spread beyond the wetlands."
+    },
+    {
+      "id": "venomink",
+      "name": "Eir",
+      "domain": "Healing Venom",
+      "description": "Eir takes a bright-marked marsh beast form whose knowledge of poisons helps contain toxins and protect allies."
+    },
+    {
+      "id": "naginara",
+      "name": "Manasa",
+      "domain": "Serpent Protector",
+      "description": "Manasa manifests as a jeweled serpent, mastering venom and guarding those who journey through poisonous wetlands."
+    },
+    {
+      "id": "thornwarden",
+      "name": "Dhanvantari",
+      "domain": "Antidote Guardian",
+      "description": "Dhanvantari watches the marsh's sacred antidote springs, testing the difference between wielding poison and spreading needless harm."
+    },
+    {
+      "id": "lunabun",
+      "name": "Chang'e",
+      "domain": "Lunar Dreams",
+      "description": "Chang'e manifests as a crescent-marked lunar rabbit, carrying tranquil moonlight and memories hidden in dreams."
+    },
+    {
+      "id": "mistfoal",
+      "name": "Odin",
+      "domain": "Hidden Wisdom",
+      "description": "Odin awakens in a rune-marked steed vessel, reading hidden possibilities and seeking knowledge across shattered realms."
+    },
+    {
+      "id": "orblet",
+      "name": "Thoth",
+      "domain": "Mind Scribe",
+      "description": "Thoth takes an orbiting psychic vessel, recording forgotten thoughts and deciphering echoes of the ancient covenant."
+    },
+    {
+      "id": "riddlekit",
+      "name": "Hermes",
+      "domain": "Clever Paths",
+      "description": "Hermes manifests as a quick-witted psychic trickster, revealing hidden roads and unraveling illusions through clever questions."
+    },
+    {
+      "id": "somni",
+      "name": "Hypnos",
+      "domain": "Restful Mind",
+      "description": "Hypnos carries the peace of sleep in a gentle psychic creature, quieting troubled thoughts without stealing another being's will."
+    },
+    {
+      "id": "somnibun",
+      "name": "Morpheus",
+      "domain": "Dream Weaver",
+      "description": "Morpheus takes a star-marked rabbit avatar whose dream shapes reveal fears and hopes concealed in the mind."
+    },
+    {
+      "id": "quetzelle",
+      "name": "Athena",
+      "domain": "Strategic Wisdom",
+      "description": "Athena manifests through a psychic vessel, guiding thoughtful choices and defending the realm against deceptive visions."
+    },
+    {
+      "id": "mindwarden",
+      "name": "Mnemosyne",
+      "domain": "Memory Guardian",
+      "description": "Mnemosyne protects the astral archive, preserving the memories needed to understand why the divine covenant fractured."
+    },
+    {
+      "id": "aquafin",
+      "name": "Njord",
+      "domain": "Safe Waters",
+      "description": "Njord takes a bright-finned aquatic vessel, calming currents and guiding vessels safely between elemental shores."
+    },
+    {
+      "id": "mantarill",
+      "name": "Tethys",
+      "domain": "Nurturing Sea",
+      "description": "Tethys drifts through the deep in a broad-finned avatar, sustaining the waters and sheltering the creatures that depend on them."
+    },
+    {
+      "id": "rillkit",
+      "name": "Amphitrite",
+      "domain": "Tidal Grace",
+      "description": "Amphitrite manifests as a playful aquatic beast, restoring the rhythm of rivers and tides through her growing divine bond."
+    },
+    {
+      "id": "ringcoil",
+      "name": "Aegir",
+      "domain": "Ocean Depths",
+      "description": "Aegir takes a great sea-serpent form, gathering the power of the deep and defending the boundaries of the ocean realm."
+    },
+    {
+      "id": "tideclaw",
+      "name": "Triton",
+      "domain": "Ocean Herald",
+      "description": "Triton awakens in a reef-armored creature, commanding tide currents and signaling safe passage through coastal storms."
+    },
+    {
+      "id": "tidepup",
+      "name": "Nereus",
+      "domain": "Gentle Current",
+      "description": "Nereus manifests as a sea-otter vessel, guiding lost swimmers through tranquil currents and sharing the old wisdom of the ocean."
+    },
+    {
+      "id": "selendra",
+      "name": "Poseidon",
+      "domain": "Ocean Sovereign",
+      "description": "Poseidon manifests as a crowned sea dragon. His ultimate vessel wields a trident to restore balance to the raging tides."
+    },
+    {
+      "id": "abysswarden",
+      "name": "Varuna",
+      "domain": "Ocean Covenant",
+      "description": "Varuna guards the deep-water seal, testing whether a divine bearer will uphold the oaths that keep the waters in balance."
+    }
+  ],
+  "worlds": [
+    {
+      "id": "verdant-reach",
+      "subtitle": "The First Covenant",
+      "description": "A dying grove awakens when the player bonds with a divine avatar. Learn movement, capture, combat and the meaning of a covenant.",
+      "scenario": "Recover the seed seal; choose to nurture the grove or claim its power."
+    },
+    {
+      "id": "tideglass-coast",
+      "subtitle": "The Broken Tide",
+      "description": "Divine currents have become dangerous as the ocean seal fractures. Poseidon's realm holds a clue to the first betrayal.",
+      "scenario": "Rescue stranded travelers and reconcile the shore and deep-water factions."
+    },
+    {
+      "id": "emberfall-peaks",
+      "subtitle": "The Living Forge",
+      "description": "A sacred forge cannot contain the growing fire. The player learns that the seals were forged to restrain divine conflict.",
+      "scenario": "Cool endangered refuges and obtain the forge's testimony."
+    },
+    {
+      "id": "zephyr-heights",
+      "subtitle": "The Silenced Sky",
+      "description": "The winds carry warnings from vanished gods, but mountain settlements are isolated by violent gales.",
+      "scenario": "Reconnect the sky routes and decide whether to release or restrain the trapped winds."
+    },
+    {
+      "id": "stormforge-reach",
+      "subtitle": "The Oath of Thunder",
+      "description": "The storm covenant breaks after rival factions seize divine lightning. Thor and Zeus represent distinct approaches to power.",
+      "scenario": "Protect the settlements; settle the dispute over control of the storm seal."
+    },
+    {
+      "id": "frostveil-expanse",
+      "subtitle": "The Frozen Memory",
+      "description": "Ancient memories lie beneath the frost, preserved since the divine war.",
+      "scenario": "Recover a witness from the ice and decide whether a dangerous truth should be revealed."
+    },
+    {
+      "id": "dawnspire-sanctuary",
+      "subtitle": "The Crown of Light",
+      "description": "Radiance reveals evidence of an ancient betrayal but conceals the role of its own rulers.",
+      "scenario": "Expose the hidden testimony; choose justice or reconciliation."
+    },
+    {
+      "id": "umbral-hollow",
+      "subtitle": "The Shadow Witness",
+      "description": "The shadow court holds the memories erased by the luminous rulers. Hades guards the passage rather than causing the fracture.",
+      "scenario": "Free the trapped memories and determine whether to trust the shadow court."
+    },
+    {
+      "id": "venomfen-marsh",
+      "subtitle": "The Venom Remedy",
+      "description": "A divine blight poisons the marsh. The same venom can restore the wounded seal when used with care.",
+      "scenario": "Prepare an antidote and choose how the knowledge should be shared."
+    },
+    {
+      "id": "astral-reverie",
+      "subtitle": "The Dream Archive",
+      "description": "The dream archive reveals that a covenant made without mortal consent destabilized the realms.",
+      "scenario": "Recover the complete memory and decide which truths the next covenant must acknowledge."
+    },
+    {
+      "id": "terra-crown-badlands",
+      "subtitle": "The Earth Remembers",
+      "description": "Ancient stone records the cost of divine wars. Sandstorms expose ruins and buried promises.",
+      "scenario": "Protect the settlements and reconstruct the stone testimony."
+    },
+    {
+      "id": "dragonspire-aerie",
+      "subtitle": "The Dragon Oath",
+      "description": "Dragonic divine powers guard the oldest surviving promise between the elemental worlds.",
+      "scenario": "Earn the draconic court's trust and recover its part of the covenant."
+    },
+    {
+      "id": "mythveil-gardens",
+      "subtitle": "The Unwritten Myth",
+      "description": "Forgotten stories take living form as the gods struggle to preserve their identities.",
+      "scenario": "Choose which memories to restore without erasing the identities of others."
+    },
+    {
+      "id": "emberfrost-rift",
+      "subtitle": "The Opposing Flames",
+      "description": "Fire and ice must coexist to stabilize their shared seal. Rival keepers mistake each other for the enemy.",
+      "scenario": "Reconcile the two currents without sacrificing either elemental identity."
+    },
+    {
+      "id": "steelcrest-citadel",
+      "subtitle": "The Divine Smiths",
+      "description": "The metal citadel preserves the craft required to repair the covenant's damaged structure.",
+      "scenario": "Recover the original forge design; determine who may wield it."
+    },
+    {
+      "id": "sapphire-spires",
+      "subtitle": "The Crystal Record",
+      "description": "Crystals hold conflicting testimonies of the first divine war.",
+      "scenario": "Find the unaltered record and preserve it against competing factions."
+    },
+    {
+      "id": "prismtide-lagoon",
+      "subtitle": "The Reflected Ocean",
+      "description": "The confluence of water and crystal reflects possible futures of the repaired covenant.",
+      "scenario": "Discover the cost of competing outcomes and recover the lagoon seal."
+    },
+    {
+      "id": "cedarheart-grove",
+      "subtitle": "The Ancient Roots",
+      "description": "The oldest living wood links many realms through a shared memory of their creation.",
+      "scenario": "Heal severed roots and uncover the first freely chosen divine bond."
+    },
+    {
+      "id": "stormroot-wilds",
+      "subtitle": "The Living Storm",
+      "description": "Lightning and wood create a fragile living network linking the distant realms.",
+      "scenario": "Reconnect the network and stabilize both its living and storm currents."
+    },
+    {
+      "id": "clearpane-terraces",
+      "subtitle": "The Shattered Truth",
+      "description": "Glass reveals multiple perspectives on the divine war, but none is complete in isolation.",
+      "scenario": "Assemble the fragments of the original promise and expose a concealed manipulation."
+    },
+    {
+      "id": "neonvault-sanctum",
+      "subtitle": "The Constructed God",
+      "description": "Ancient mechanisms imitate divine power, raising questions of identity and the freedom of artificial life.",
+      "scenario": "Investigate the vault and decide whether its conscious creations deserve independent choices."
+    },
+    {
+      "id": "twinfold-confluence",
+      "subtitle": "The Covenant Reforged",
+      "description": "Opposing elemental powers converge. The collected testimonies reveal how a new covenant could hold.",
+      "scenario": "Assemble a freely chosen alliance rather than forcing a single faction to prevail."
+    },
+    {
+      "id": "psionic-crystal-nexus",
+      "subtitle": "The Final Memory",
+      "description": "Psychic and crystal powers reveal the final missing truth: the original covenant attempted to control every divine avatar.",
+      "scenario": "Confront the memory of the first betrayal and resolve the player's prior choices."
+    },
+    {
+      "id": "eclipse-eternum",
+      "subtitle": "The Eclipse Covenant",
+      "description": "Light and darkness meet at the center of the fracture. The player's alliances determine how the final covenant is made.",
+      "scenario": "Resolve the central conflict through unity, stewardship or dominion; consequences reflect the player's choices."
+    },
+    {
+      "id": "aevareth-origin-realm",
+      "subtitle": "The Origin Beyond",
+      "description": "An endless convergence forms after the main conflict, preserving the consequences of the new covenant.",
+      "scenario": "Postgame exploration and optional divine trials; no mandatory campaign ending or new monster pool is implied."
+    }
+  ]
+}
