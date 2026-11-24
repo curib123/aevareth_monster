@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: sapphire-spires
   DisplayName: Sapphire Spires
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Crystal Record'
+  Description: 'Crystals hold conflicting testimonies of the first divine war.'
   RequiredWorldId: clearpane-terraces
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

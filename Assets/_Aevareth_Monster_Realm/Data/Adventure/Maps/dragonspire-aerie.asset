@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: dragonspire-aerie
   DisplayName: Dragonspire Aerie
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Dragon Oath'
+  Description: 'Dragonic divine powers guard the oldest surviving promise between the elemental worlds.'
   RequiredWorldId: astral-reverie
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

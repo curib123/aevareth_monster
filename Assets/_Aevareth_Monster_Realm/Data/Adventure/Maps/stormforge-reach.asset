@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: stormforge-reach
   DisplayName: Stormforge Reach
-  Subtitle: WORLD V  /  THE LIGHTNING WE SHARE
-  Description: Climb copper causeways and storm conductor towers where a broken circuit
-    has left the forge city in darkness.
+  Subtitle: 'The Oath of Thunder'
+  Description: 'The storm covenant breaks after rival factions seize divine lightning. Thor and Zeus represent distinct approaches to power.'
   RequiredWorldId: frostveil-expanse
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

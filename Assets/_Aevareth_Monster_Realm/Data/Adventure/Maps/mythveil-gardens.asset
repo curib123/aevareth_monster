@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: mythveil-gardens
   DisplayName: Mythveil Gardens
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Unwritten Myth'
+  Description: 'Forgotten stories take living form as the gods struggle to preserve their identities.'
   RequiredWorldId: dragonspire-aerie
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

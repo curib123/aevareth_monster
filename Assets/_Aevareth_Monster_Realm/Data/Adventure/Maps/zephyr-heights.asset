@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: zephyr-heights
   DisplayName: Zephyr Heights
-  Subtitle: WORLD IV  /  A PROMISE ON THE WIND
-  Description: Follow windborne terraces and rope bridges between soaring monasteries
-    to return a lost song to the sky bells.
+  Subtitle: 'The Silenced Sky'
+  Description: 'The winds carry warnings from vanished gods, but mountain settlements are isolated by violent gales.'
   RequiredWorldId: emberfall-peaks
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

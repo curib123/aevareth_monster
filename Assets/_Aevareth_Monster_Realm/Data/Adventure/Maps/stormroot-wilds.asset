@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: stormroot-wilds
   DisplayName: Stormroot Wilds
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Living Storm'
+  Description: 'Lightning and wood create a fragile living network linking the distant realms.'
   RequiredWorldId: prismtide-lagoon
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

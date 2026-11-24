@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: prismtide-lagoon
   DisplayName: Prismtide Lagoon
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Reflected Ocean'
+  Description: 'The confluence of water and crystal reflects possible futures of the repaired covenant.'
   RequiredWorldId: emberfrost-rift
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

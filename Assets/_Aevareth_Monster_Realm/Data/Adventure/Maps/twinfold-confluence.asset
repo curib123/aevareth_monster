@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: twinfold-confluence
   DisplayName: Twinfold Confluence
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Covenant Reforged'
+  Description: 'Opposing elemental powers converge. The collected testimonies reveal how a new covenant could hold.'
   RequiredWorldId: stormroot-wilds
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

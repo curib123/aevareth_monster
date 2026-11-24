@@ -701,7 +701,7 @@ MonoBehaviour:
     Npcs: []
     Monsters: []
   - WorldId: aevareth-origin-realm
-    DisplayName: 'Aevareth: Origin Realm'
+    DisplayName: 'Godmon: Origin Realm'
     Background: {fileID: 1735740403, guid: 424c8199a7c67854d95b582b770230c6, type: 3}
     HideCharacters: 1
     Npcs: []

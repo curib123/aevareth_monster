@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: venomfen-marsh
   DisplayName: Venomfen Marsh
-  Subtitle: WORLD IX  /  THE LIVING BALANCE
-  Description: Thread fungal wetlands, stilt villages and reed boardwalks to heal
-    a marsh where medicine and venom have fallen out of balance.
+  Subtitle: 'The Venom Remedy'
+  Description: 'A divine blight poisons the marsh. The same venom can restore the wounded seal when used with care.'
   RequiredWorldId: stormforge-reach
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

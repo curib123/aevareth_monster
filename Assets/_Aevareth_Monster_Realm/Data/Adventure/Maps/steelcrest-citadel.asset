@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: steelcrest-citadel
   DisplayName: Steelcrest Citadel
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Divine Smiths'
+  Description: 'The metal citadel preserves the craft required to repair the covenant''s damaged structure.'
   RequiredWorldId: venomfen-marsh
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: emberfrost-rift
   DisplayName: Emberfrost Rift
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Opposing Flames'
+  Description: 'Fire and ice must coexist to stabilize their shared seal. Rival keepers mistake each other for the enemy.'
   RequiredWorldId: mythveil-gardens
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

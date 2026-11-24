@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: eclipse-eternum
   DisplayName: Eclipse Eternum
-  Subtitle: Radiant sanctuaries and shadow beneath an eclipse.
-  Description:
+  Subtitle: 'The Eclipse Covenant'
+  Description: 'Light and darkness meet at the center of the fracture. The player''s alliances determine how the final covenant is made.'
   RequiredWorldId: psionic-crystal-nexus
   RequiredWorldNodeId: campaign-completion
   CampaignCompletionNodeId: campaign-completion
@@ -161,7 +161,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: 'Aevareth: Origin Realm'
+    Title: 'Godmon: Origin Realm'
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6

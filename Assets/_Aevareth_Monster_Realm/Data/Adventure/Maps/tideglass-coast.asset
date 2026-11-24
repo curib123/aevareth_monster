@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: tideglass-coast
   DisplayName: Tideglass Coast
-  Subtitle: WORLD II  /  SONG OF THE TIDES
-  Description: Cross pearlwater shoals, hear the tidekeepers' stories and reach the
-    crown above the coast.
+  Subtitle: 'The Broken Tide'
+  Description: 'Divine currents have become dangerous as the ocean seal fractures. Poseidon''s realm holds a clue to the first betrayal.'
   RequiredWorldId: terra-crown-badlands
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: sigil-passage

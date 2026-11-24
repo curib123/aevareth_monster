@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: cedarheart-grove
   DisplayName: Cedarheart Grove
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Ancient Roots'
+  Description: 'The oldest living wood links many realms through a shared memory of their creation.'
   RequiredWorldId: zephyr-heights
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

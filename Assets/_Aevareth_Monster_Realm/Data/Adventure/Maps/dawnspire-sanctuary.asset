@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: dawnspire-sanctuary
   DisplayName: Dawnspire Sanctuary
-  Subtitle: WORLD VII  /  THE OPEN GARDEN
-  Description: Wander sunlit marble gardens, aqueduct cloisters and mirror pools
-    to open a sanctuary whose doors have stood closed.
+  Subtitle: 'The Crown of Light'
+  Description: 'Radiance reveals evidence of an ancient betrayal but conceals the role of its own rulers.'
   RequiredWorldId: neonvault-sanctum
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: aevareth-origin-realm
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: aevareth-origin-realm
-  DisplayName: 'Aevareth: Origin Realm'
-  Subtitle: Ancient formations join converging elemental lands.
-  Description:
+  DisplayName: 'Godmon: Origin Realm'
+  Subtitle: 'The Origin Beyond'
+  Description: 'An endless convergence forms after the main conflict, preserving the consequences of the new covenant.'
   RequiredWorldId: eclipse-eternum
   RequiredWorldNodeId: campaign-completion
   CampaignCompletionNodeId:

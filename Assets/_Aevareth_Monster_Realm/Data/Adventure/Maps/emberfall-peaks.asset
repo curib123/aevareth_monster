@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: emberfall-peaks
   DisplayName: Emberfall Peaks
-  Subtitle: WORLD III  /  THE HEARTH THAT ENDURES
-  Description: Wind through basalt switchbacks, cross the caldera's stone bridges
-    and rekindle the mountain's shared hearth.
+  Subtitle: 'The Living Forge'
+  Description: 'A sacred forge cannot contain the growing fire. The player learns that the seals were forged to restrain divine conflict.'
   RequiredWorldId: tideglass-coast
   RequiredWorldNodeId: sigil-passage
   CampaignCompletionNodeId: world-passage

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: psionic-crystal-nexus
   DisplayName: Psionic Crystal Nexus
-  Subtitle: Floating crystals in a field of shifting gravity.
-  Description:
+  Subtitle: 'The Final Memory'
+  Description: 'Psychic and crystal powers reveal the final missing truth: the original covenant attempted to control every divine avatar.'
   RequiredWorldId: twinfold-confluence
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: campaign-completion

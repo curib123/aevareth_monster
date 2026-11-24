@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: neonvault-sanctum
   DisplayName: Neonvault Sanctum
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Constructed God'
+  Description: 'Ancient mechanisms imitate divine power, raising questions of identity and the freedom of artificial life.'
   RequiredWorldId: sapphire-spires
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

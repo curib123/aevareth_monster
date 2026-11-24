@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: astral-reverie
   DisplayName: Astral Reverie
-  Subtitle: WORLD X  /  THE DREAM OF CONCORD
-  Description: Cross dreamlike observatories, impossible star bridges and floating
-    libraries to bring the ten realms' promises home.
+  Subtitle: 'The Dream Archive'
+  Description: 'The dream archive reveals that a covenant made without mortal consent destabilized the realms.'
   RequiredWorldId: umbral-hollow
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: frostveil-expanse
   DisplayName: Frostveil Expanse
-  Subtitle: WORLD VI  /  MEMORY BENEATH THE ICE
-  Description: Travel glacial fjords, timber shelters and blue ice caverns to awaken
-    the memory held by the winter aurora.
+  Subtitle: 'The Frozen Memory'
+  Description: 'Ancient memories lie beneath the frost, preserved since the divine war.'
   RequiredWorldId: cedarheart-grove
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

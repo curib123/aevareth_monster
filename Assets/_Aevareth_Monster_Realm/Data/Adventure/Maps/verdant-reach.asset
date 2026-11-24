@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: verdant-reach
   DisplayName: Verdant Reach
-  Subtitle: WORLD I  /  THE AWAKENING GROVE
-  Description: Follow ancient forest paths, meet the grove's keepers and awaken its
-    forgotten shrine.
+  Subtitle: 'The First Covenant'
+  Description: 'A dying grove awakens when the player bonds with a divine avatar. Learn movement, capture, combat and the meaning of a covenant.'
   RequiredWorldId: 
   RequiredWorldNodeId: 
   CampaignCompletionNodeId: world-passage

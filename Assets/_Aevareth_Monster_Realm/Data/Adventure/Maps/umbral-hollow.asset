@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: umbral-hollow
   DisplayName: Umbral Hollow
-  Subtitle: WORLD VIII  /  A LANTERN IN THE DEEP
-  Description: Descend moonless cathedral terraces and lantern catacombs to return
-    a name to the patient watch beneath the mountain.
+  Subtitle: 'The Shadow Witness'
+  Description: 'The shadow court holds the memories erased by the luminous rulers. Hades guards the passage rather than causing the fracture.'
   RequiredWorldId: dawnspire-sanctuary
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage

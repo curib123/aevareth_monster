@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
   Id: clearpane-terraces
   DisplayName: Clearpane Terraces
-  Subtitle: 
-  Description: 
+  Subtitle: 'The Shattered Truth'
+  Description: 'Glass reveals multiple perspectives on the divine war, but none is complete in isolation.'
   RequiredWorldId: steelcrest-citadel
   RequiredWorldNodeId: world-passage
   CampaignCompletionNodeId: world-passage
