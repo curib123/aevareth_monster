@@ -95,15 +95,15 @@ namespace Aevareth.Adventure
             Number=number;Monster=monster;Discovered=discovered;Owned=owned;
             HabitatSummary=discovered?(string.Join(" · ",habitats)):string.Empty;
             CompanionLevel=owned?progress.GetMonsterLevel(Id):1;
-            CompanionStage=owned?progress.GetMonsterStage(monster):monster.GetEvolutionStage(1);
+            CompanionStage=owned?progress.GetMonsterStage(monster):monster.GetCompanionEvolutionStage(1);
             var forms=new List<MonsterCodexForm>();
             if(discovered)
             {
-                // Derive milestones through the authoritative stage function rather than another threshold table.
+                // Companion milestones include a Guardian's produced forms without changing its boss form.
                 int stage=0;
                 for(int level=1;level<=MonsterGrowth.MaxLevel;level++)
-                    if(monster.GetEvolutionStage(level)>stage)
-                    {stage=monster.GetEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForLevel(level),monster.GetBackForLevel(level),stage==1||owned&&(level<=CompanionLevel||stage==CompanionStage)));}
+                    if(monster.GetCompanionEvolutionStage(level)>stage)
+                    {stage=monster.GetCompanionEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForStage(stage),monster.GetBackForStage(stage),stage==1||owned&&(level<=CompanionLevel||stage==CompanionStage)));}
             }
             Forms=forms.AsReadOnly();
             var skills=new List<BattleSkill>();

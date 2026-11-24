@@ -32,7 +32,7 @@ namespace Aevareth.UI
             {
                 _panel.SetCodexLibraryCard(true);
                 _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.Discovered,false,"No. "+entry.Number.ToString("000")+" · "+state,
-                    entry.Owned?entry.CompanionStage:0);
+                    entry.CompanionStage);
                 _panel.HideHealth();
             }
             else

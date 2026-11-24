@@ -216,7 +216,7 @@ namespace Aevareth.UI
             foreach(var panel in _equippedPanels)if(panel!=null){panel.gameObject.SetActive(_entry.Owned&&(_monsterPresentation==null?!growth:skills));var button=panel.GetComponent<Button>();if(button!=null)button.interactable=skills&&!string.IsNullOrEmpty(_pendingMonsterSkill);}
             if(!_entry.Discovered)
             {
-                Art(_monsterArt,_entry.Monster.GetFrontForLevel(1),Vector2.zero,Vector2.one);_monsterArt.color=Color.black;
+                Art(_monsterArt,_entry.Monster.GetFrontForStage(_entry.CompanionStage),Vector2.zero,Vector2.one);_monsterArt.color=Color.black;
                 _formLabel.text="An unwritten chapter";
                 _detailBody.text="Encounter this creature during exploration to reveal its name, produced forms and field notes. Browsing never counts as a sighting.";
                 if(_stats!=null)_stats.text="Stats and skills unknown";

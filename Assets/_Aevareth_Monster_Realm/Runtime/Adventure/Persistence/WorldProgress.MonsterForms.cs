@@ -14,14 +14,14 @@ namespace Aevareth.Adventure
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
             int currentLevel = MonsterGrowth.ClampLevel(level ?? GetMonsterLevel(monster.Id));
-            int eligibleStage = monster.GetEvolutionStage(currentLevel);
-            if (monster.Type == MonsterType.AncientGuardian || monster.LockedEvolutionStage > 0 || string.IsNullOrEmpty(monster.Id) ||
-                !_monsterForms.TryGetValue(monster.Id, out var anchor)) return eligibleStage;
+            if ((monster.Type != MonsterType.AncientGuardian && monster.LockedEvolutionStage > 0) || string.IsNullOrEmpty(monster.Id) ||
+                !_monsterForms.TryGetValue(monster.Id, out var anchor)) return monster.GetEvolutionStage(currentLevel);
+            int eligibleStage = monster.GetCompanionEvolutionStage(currentLevel);
 
             // A captured form keeps its identity; each later earned level can advance at most one form.
             int stage = Math.Max(anchor.stage, Math.Min(eligibleStage,
                 anchor.stage + Math.Max(0, currentLevel - anchor.level)));
-            return monster.ResolveEvolutionStage(currentLevel, stage);
+            return monster.ResolveCompanionEvolutionStage(currentLevel, stage);
         }
 
         internal void SetCapturedMonsterForm(MonsterDefinition monster, int stage, int actualAcquiredLevel)
@@ -31,7 +31,7 @@ namespace Aevareth.Adventure
             if (_monsterForms.ContainsKey(monster.Id)) return;
             if (actualAcquiredLevel < 1 || actualAcquiredLevel > MonsterGrowth.MaxLevel)
                 throw new ArgumentOutOfRangeException(nameof(actualAcquiredLevel));
-            stage = monster.ResolveEvolutionStage(actualAcquiredLevel, stage);
+            stage = monster.ResolveCompanionEvolutionStage(actualAcquiredLevel, stage);
             _monsterForms.Add(monster.Id, new MonsterFormAnchor
                 { monsterId = monster.Id, stage = stage, level = actualAcquiredLevel });
         }

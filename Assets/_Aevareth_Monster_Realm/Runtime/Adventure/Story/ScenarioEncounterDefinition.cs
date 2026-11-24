@@ -19,7 +19,7 @@ namespace Aevareth.Adventure
         public MonsterDefinition Monster;
         public ScenarioEncounterRespawnPolicy RespawnPolicy;
         public string CaptureOpportunityId;
-        [UnityEngine.Tooltip("Explicitly award an eligible Ancient Guardian companion after this boss victory.")]
+        [UnityEngine.HideInInspector, UnityEngine.Tooltip("Legacy guardian-team assertion. Defeated Ancient Guardians are now awarded automatically after boss victories.")]
         public bool GrantGuardianCompanion;
     }
 

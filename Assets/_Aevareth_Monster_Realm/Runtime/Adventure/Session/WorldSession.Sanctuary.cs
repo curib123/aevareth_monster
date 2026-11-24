@@ -73,6 +73,7 @@ namespace Aevareth.Adventure
             assigned.PendingItemBattle=MakeBattleCheckpoint(pending);
             if(!assigned.PendingItemBattle.IsValid)throw new InvalidOperationException("This encounter cannot be checkpointed safely.");
             if(!TrySave(assigned,battleCheckpoint:true))throw new InvalidOperationException(LastError);
+            LastGuardianRewards=Array.Empty<MonsterDefinition>();
             Progress=assigned;_committedItemBattle=null;_activeBattleEncounter=Encounter;_activeBattle=pending;return pending;
         }
 

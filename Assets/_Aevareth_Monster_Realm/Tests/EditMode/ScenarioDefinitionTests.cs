@@ -394,6 +394,43 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void GuardianBossTeamMayUseAnySlotWithoutAnAcquisitionOptIn(bool legacyGuardianAssertion)
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var lead = ScriptableObject.CreateInstance<MonsterDefinition>();
+            var guardian = ScriptableObject.CreateInstance<MonsterDefinition>();
+            try
+            {
+                map.Id = World;
+                lead.Id = "team-lead";
+                guardian.Id = "team-guardian";
+                guardian.Type = MonsterType.AncientGuardian;
+                guardian.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
+                var node = new MapNodeDefinition { Id = "guardian", Trigger = NodeTrigger.Boss,
+                    ScenarioEncounterId = "guardian-team", TrainerTeam = new[]
+                    {
+                        new TrainerTeamMember { Monster = lead, Level = 10 },
+                        new TrainerTeamMember { Monster = guardian, Level = 20 }
+                    } };
+                map.Nodes = new[] { node };
+                _world.ScenarioEncounters = new[] { new ScenarioEncounterDefinition
+                {
+                    Id = node.ScenarioEncounterId, WorldId = World, LocationId = node.Id,
+                    GrantGuardianCompanion = legacyGuardianAssertion
+                } };
+                Invalidate();
+                Assert.That(ScenarioValidation.Validate(_catalog, new[] { map }, new[] { lead, guardian }), Is.Empty);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(map);
+                UnityEngine.Object.DestroyImmediate(lead);
+                UnityEngine.Object.DestroyImmediate(guardian);
+            }
+        }
+
         [Test]
         public void ExplicitWorldCompletionDoesNotRequireMutuallyExclusiveMainQuestsToBothFinish()
         {
