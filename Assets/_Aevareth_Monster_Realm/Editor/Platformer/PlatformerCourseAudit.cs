@@ -18,7 +18,8 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/Prefabs/";
 
-        public static readonly string[] WorldIds = PostgameRules.WorldIds.Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
+        public static readonly string[] WorldIds = PostgameRules.WorldIds.Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds)
+            .Concat(PlatformerWorldSceneAuthoring.ConvergenceWorldIds).ToArray();
 
         public static readonly string[] CoursePrefabs =
         {
@@ -26,9 +27,10 @@ namespace Aevareth.Editor
             "StormforgeReachCourse.prefab", "FrostveilExpanseCourse.prefab", "DawnspireSanctuaryCourse.prefab",
             "UmbralHollowCourse.prefab", "VenomfenMarshCourse.prefab", "AstralReverieCourse.prefab",
             "TerraCrownBadlandsCourse.prefab", "DragonspireAerieCourse.prefab", "MythveilGardensCourse.prefab",
-            "SteelcrestCitadelCourse.prefab", "SapphireSpiresCourse.prefab", "CedarheartGroveCourse.prefab", "ClearpaneTerracesCourse.prefab",
-            "NeonvaultSanctumCourse.prefab", "TwinfoldConfluenceCourse.prefab", "EmberfrostRiftCourse.prefab", "StormrootWildsCourse.prefab",
-            "PrismtideLagoonCourse.prefab"
+            "EmberfrostRiftCourse.prefab", "SteelcrestCitadelCourse.prefab", "SapphireSpiresCourse.prefab", "PrismtideLagoonCourse.prefab",
+            "CedarheartGroveCourse.prefab", "StormrootWildsCourse.prefab", "ClearpaneTerracesCourse.prefab", "NeonvaultSanctumCourse.prefab",
+            "TwinfoldConfluenceCourse.prefab", "PsionicCrystalNexusCourse.prefab", "EclipseEternumCourse.prefab",
+            "AevarethOriginRealmCourse.prefab"
         };
 
         [MenuItem("Tools/Aevareth/Platformer/Audit Story Courses (Read Only)")]

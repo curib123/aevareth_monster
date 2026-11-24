@@ -38,7 +38,7 @@ namespace Aevareth.Editor
                     Debug.Log("AMBIENT_FLIGHTS_PRESERVED: " + id);
                     continue;
                 }
-                string path = CampaignRoot + "Prefabs/" + (id == "tideglass-coast" ? "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course") + ".prefab";
+                string path = CampaignRoot + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[Array.IndexOf(PlatformerCourseAudit.WorldIds, id)];
                 var course = PrefabUtility.LoadPrefabContents(path);
                 try
                 {

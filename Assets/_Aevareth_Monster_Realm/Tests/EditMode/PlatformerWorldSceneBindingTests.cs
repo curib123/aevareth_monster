@@ -189,7 +189,7 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/" + worldId + ".asset");
-            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + map.DisplayName + ".unity");
+            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + map.DisplayName.Replace(":", "") + ".unity");
             try
             {
                 var course = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
