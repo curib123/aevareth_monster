@@ -474,4 +474,268 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: ad654230a75a4b51a4494664b3464987, type: 3}
     IsPrism: 1
     PrismElement: 18
+  - Id: evolution-relic-verdant-reach
+    DisplayName: Verdant Heartseed
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 93022e6d830948b1a3aed7cac32bb126, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-terra-crown-badlands
+    DisplayName: Terra Geode
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 0f8cd8eb5aa449fcb480297693fb627e, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-tideglass-coast
+    DisplayName: Tidal Pearl
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 6cd54ed168bb435ab912be6bd82dbaf2, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-emberfall-peaks
+    DisplayName: Emberheart
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 73da66296de04872b2c9930d5133cee4, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-zephyr-heights
+    DisplayName: Zephyr Plume
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 0e960bb7e50c482f8e826f1396aca69e, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-cedarheart-grove
+    DisplayName: Cedarheart Amber
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: c2f53110e06a454fbfef1638ab1a039a, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-frostveil-expanse
+    DisplayName: Frostveil Crystal
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: be5ddd921c144e289d0ce948825cbbac, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-stormforge-reach
+    DisplayName: Stormforge Core
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 1cc46d4b0d1b4f59bedc00482a638a63, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-venomfen-marsh
+    DisplayName: Venomfen Essence
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: c46d461198594e42a4fcaa0c85aa07f1, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-steelcrest-citadel
+    DisplayName: Steelcrest Seal
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 22c6ec1c6f7d4bdb93cfffafd52a82e5, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-clearpane-terraces
+    DisplayName: Clearpane Tear
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 930dde60b1ac4b23a931037f29213590, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-sapphire-spires
+    DisplayName: Sapphire Cluster
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 063bad79ba7741b49bc6fdee205d30c8, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-neonvault-sanctum
+    DisplayName: Neonvault Circuit
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: ad654230a75a4b51a4494664b3464987, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-dawnspire-sanctuary
+    DisplayName: Dawnspire Sunseal
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: b43c04edc8634fdda2cd73066b2f7a21, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-umbral-hollow
+    DisplayName: Umbral Moonstone
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: cff31f365efe487eba60b85f366d2592, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-astral-reverie
+    DisplayName: Astral Orb
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 4432beb531274fa0b5c3161be17644da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-dragonspire-aerie
+    DisplayName: Dragonspire Scale
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 203dd0c5f3f74e0a82c78f9740f959a9, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-mythveil-gardens
+    DisplayName: Mythveil Lotus
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: e77ac054dd0f4ceb8b73cde48aede80a, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-emberfrost-rift
+    DisplayName: Emberfrost Twin Core
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-prismtide-lagoon
+    DisplayName: Prismtide Pearl
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-stormroot-wilds
+    DisplayName: Stormroot Heart
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-twinfold-confluence
+    DisplayName: Twinfold Nexus
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-psionic-crystal-nexus
+    DisplayName: Psionic Crystal Nexus
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
+  - Id: evolution-relic-eclipse-eternum
+    DisplayName: Eclipse Eternum Seal
+    Description: Use on a matching Stage 4 companion to unlock its ultimate evolution.
+    Price: 500
+    PriceCurrency: 0
+    Effect: 12
+    Percent: 1
+    DurationTurns: 0
+    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    IsPrism: 0
+    PrismElement: 0
   _monsterPrice: 250

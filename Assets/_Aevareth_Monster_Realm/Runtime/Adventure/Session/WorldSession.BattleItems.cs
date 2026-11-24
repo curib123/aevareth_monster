@@ -158,9 +158,9 @@ namespace Aevareth.Adventure
                 ? saved.state.enemyTeam!=null&&saved.state.enemyTeam.Length>0?saved.state.enemyTeam[0].stage:saved.state.enemyStage
                 : 0;
             if(savedStage!=0&&(!enemy.HasEvolutionStage(savedStage)||
-                node.Trigger==NodeTrigger.Wild&&savedStage>enemy.GetEvolutionStage(encounterLevel)))
+                node.Trigger==NodeTrigger.Wild&&!enemy.CanRestoreWildEvolutionStage(encounterLevel,savedStage)))
                 return CommerceFail("The saved battle's opponent form is unavailable. Your save is preserved.");
-            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
+            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage,restoringSavedForm:true);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
             if(!IsValidPendingEncounter()){Encounter=previous;return CommerceFail("The saved battle's encounter is unavailable. Your save is preserved.");}

@@ -164,7 +164,7 @@ namespace Aevareth.UI
                 bool available=overview&&i<_entry.Forms.Count&&(!_gilded||_entry.Discovered);_forms[i].gameObject.SetActive(available);
                 if(!available)continue;
                 var label=_forms[i].GetComponentInChildren<Text>();
-                label.text=(_entry.Forms[i].Stage==5?"Essence":"Stage "+_entry.Forms[i].Stage)+"\nLv. "+_entry.Forms[i].Level;
+                label.text=_entry.Forms[i].RequiresRelic ? "Ultimate\nRelic" : (_entry.Forms[i].Stage==4?"Final":"Stage "+_entry.Forms[i].Stage)+"\nLv. "+_entry.Forms[i].Level;
                 label.color=_gilded?(i==_form?new Color(.48f,.32f,.10f):new Color(.063f,.173f,.188f)):(i==_form?new Color(.98f,.81f,.4f):new Color(.94f,.9f,.79f));
                 _forms[i].interactable=true;
                 if(i<_monsterFormArt.Length&&_monsterFormArt[i]!=null)
@@ -234,11 +234,11 @@ namespace Aevareth.UI
                 var backLabel=_backArt.GetComponentInChildren<Text>(true);
                 if(backLabel!=null)backLabel.text=_back?"View front":"View back";
             }
-            _formLabel.text=_monsterPresentation!=null?"Evolution Stage":(form.Stage==5?"Stage 5 \u00b7 Essence":"Stage "+form.Stage)+" \u00b7 Unlocks at Lv. "+form.Level;
+            _formLabel.text=form.RequiresRelic ? "Ultimate · Relic evolution" : _monsterPresentation!=null?"Evolution Stage":(form.Stage==4?"Stage 4 · Final":"Stage "+form.Stage)+" · Unlocks at Lv. "+form.Level;
             bool showHabitat=overview&&form.Unlocked&&_monsterHabitatPanel!=null&&_monsterHabitat!=null&&!string.IsNullOrEmpty(_entry.HabitatSummary);
             if(_monsterHabitat!=null)_monsterHabitat.text=showHabitat?_entry.HabitatSummary:string.Empty;
             if(_monsterHabitatPanel!=null)_monsterHabitatPanel.gameObject.SetActive(showHabitat);
-            _detailBody.text=!form.Unlocked?"Reach Lv. "+form.Level+" with this companion to reveal this evolution.":"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
+            _detailBody.text=!form.Unlocked?(form.RequiresRelic?"Use the matching elemental evolution relic on a Stage 4 companion.":"Reach Lv. "+form.Level+" with this companion to reveal this evolution."):"FIELD NOTES\n"+PassiveRules.Description(_entry.Monster.Passive)+
                 (showHabitat||string.IsNullOrEmpty(_entry.HabitatSummary)?string.Empty:"\nHabitat: "+_entry.HabitatSummary+".");
             _detailBody.text+="\n\n"+ElementMatchupText.ForElement(_entry.Monster.Element);
             MonsterStats stats=_entry.Owned?_entry.CompanionStats:MonsterStats.For(_entry.Monster,form.Level);

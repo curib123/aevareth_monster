@@ -60,7 +60,7 @@ namespace Aevareth.Adventure
                 if (monster == null) return false;
                 level = saved.state.enemyLevel;
                 stage = saved.state.formVersion == 1 ? saved.state.enemyStage : monster.GetEvolutionStage(level);
-                if (monster.HasEvolutionStage(stage) && stage <= monster.GetEvolutionStage(level)) return true;
+                if (monster.CanRestoreWildEvolutionStage(level, stage)) return true;
                 monster = null;
                 level = stage = 0;
                 return false;
