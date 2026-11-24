@@ -18949,7 +18949,7 @@
     },
     {
       "id": "kodorei",
-      "name": "Sylvaria",
+      "name": "Titania – Queen of the Fairies",
       "element": "land",
       "type": "Legendary",
       "identitySource": "User-supplied Fairy God Dryad Evolution Line(3).png (2026-11-24)",
@@ -18959,7 +18959,7 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Sylvaria",
+          "name": "Titania – Queen of the Fairies",
           "title": "Fairy Bud",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
@@ -19175,7 +19175,7 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Sylvaria Archdryad",
+          "name": "Titania Archdryad",
           "title": "Archdryad of Life",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
@@ -19247,7 +19247,7 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Sylvaria Verdant Divinity",
+          "name": "Titania Verdant Divinity",
           "title": "Verdant Divinity",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
@@ -26740,7 +26740,7 @@
     },
     {
       "id": "sphyris",
-      "name": "Lucifer",
+      "name": "Lucifer – King of Hell",
       "element": "dark",
       "type": "Legendary",
       "identitySource": "User-supplied Legendary Devil Evolution Line (2026-11-24)",
@@ -26750,7 +26750,7 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Lucifer",
+          "name": "Lucifer – King of Hell",
           "title": "Fallen Imp",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/front.png",

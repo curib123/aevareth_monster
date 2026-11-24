@@ -70,7 +70,7 @@ wildlife slots belong to Venomfen's medicine landing job. Accepting, abandoning
 and resuming the job affects only those slots. The saved `Exploration Adventure`
 branches use regional platform artwork, supported shelves and low obstacles.
 Verdant Reach keeps the whole first-clear route, its four treasure boxes and
-the hidden Kodorei refuge on one horizontal road. The old canopy walks and
+Titania's hidden refuge on one horizontal road. The old canopy walks and
 climbing vines remain scenery. Four later optional wildlife habitats,
 `roaming-wild-5` through `roaming-wild-8`, have active one-way steps leading
 to supported shelf checkpoints. All four can be passed on the road.
@@ -259,14 +259,14 @@ the pre-change baseline. No Android device validation was performed.
 
 | World | Final Ancient Guardian | Hidden Legendary |
 | --- | --- | --- |
-| Verdant Reach | Oakwarden | Kodorei |
+| Verdant Reach | Oakwarden | Titania – Queen of the Fairies |
 | Tideglass Coast | Abysswarden | Selendra |
 | Emberfall Peaks | Emberwarden | Fengyra |
 | Zephyr Heights | Galewarden | Garuvia |
 | Stormforge Reach | Stormwarden | Raijun |
 | Frostveil Expanse | Glacierwarden | Skadyr |
 | Dawnspire Sanctuary | Dawnwarden | Simuriel |
-| Umbral Hollow | Duskwarden | Sphyris |
+| Umbral Hollow | Duskwarden | Lucifer – King of Hell |
 | Venomfen Marsh | Thornwarden | Naginara |
 | Astral Reverie | Mindwarden | Quetzelle |
 
@@ -283,8 +283,8 @@ canonical completion can provide the current Guardian reward after the battle.
 See [guardian companion rewards](guardian-companion-rewards.md).
 
 Each hidden Legendary is optional and requires the existing `wild-ruins`
-milestone. Successor refuges require elevated exploration; Verdant's Kodorei
-refuge is found by walking the ground road. Legendary encounter and acquisition levels remain one.
+milestone. Successor refuges require elevated exploration. Players can find
+Titania's refuge by walking the ground road. Legendary encounter and acquisition levels remain one.
 The matching elemental Prism can capture a living Legendary at 1% maximum HP or less, rounded up to at least 1 HP. Ancient Guardians cannot be Prism-captured.
 Existing postgame native-species investigations remain separate and unchanged.
 
