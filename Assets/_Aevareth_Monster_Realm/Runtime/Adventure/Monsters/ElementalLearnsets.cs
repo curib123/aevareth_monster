@@ -38,6 +38,14 @@ namespace Aevareth.Adventure
             return progression == null || progression.SequenceEqual(Order(element, progression));
         }
 
+        /// <summary>New elements without admitted skills retain the compatible arsenal authored on their definition.</summary>
+        public static MapElement PrimaryLearnsetElement(MonsterDefinition monster)
+        {
+            if (monster == null) throw new ArgumentNullException(nameof(monster));
+            if (BattleSkills.NativeLearnset(monster.Element).Count > 0) return monster.Element;
+            return monster.SkillProgression?.Select(BattleSkills.Find).FirstOrDefault(skill => skill != null && skill.DealsDamage)?.Element ?? monster.Element;
+        }
+
         /// <summary>
         /// Explicit Editor authoring: retain the family's native arsenal and draft roughly one foreign move per three native
         /// moves. The family ID and authoring seed make the draft repeatable. Saved assets own the result; reads never reroll.
@@ -46,8 +54,9 @@ namespace Aevareth.Adventure
         public static string[] Randomize(MonsterDefinition monster, int authoringSeed)
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
-            var native = Order(monster.Element, monster.SkillProgression).Select(BattleSkills.Find)
-                .Where(s => s != null && s.Element == monster.Element)
+            MapElement primary = PrimaryLearnsetElement(monster);
+            var native = Order(primary, monster.SkillProgression).Select(BattleSkills.Find)
+                .Where(s => s != null && s.Element == primary)
                 .OrderBy(s => s.UnlockLevel).ThenBy(s => s.Id, StringComparer.Ordinal).ToList();
             if (!native.Any(s => s.Type == SkillType.Attack)) throw new ArgumentException("A family needs a native attacking starter.");
             var random = new Random(SkillLearning.Seed(authoringSeed, monster.Id));
@@ -57,7 +66,7 @@ namespace Aevareth.Adventure
             for (int i = 0; i < quota; i++)
             {
                 bool support = selected.Count(s => s.Type != SkillType.Attack) < 2 && i == quota - 1 && random.Next(3) == 0;
-                var candidates = BattleSkills.All.Where(s => s.Element != monster.Element && !foreignElements.Contains(s.Element) &&
+                var candidates = BattleSkills.All.Where(s => s.Element != primary && !foreignElements.Contains(s.Element) &&
                     (support ? s.Type != SkillType.Attack : s.Type == SkillType.Attack) &&
                     (i == 0 ? s.UnlockLevel <= 35 : s.UnlockLevel >= 15)).OrderBy(s => s.Id, StringComparer.Ordinal).ToArray();
                 if (candidates.Length == 0) continue;
@@ -67,7 +76,7 @@ namespace Aevareth.Adventure
             var starter = native.First(s => s.Type == SkillType.Attack);
             // A random tie-break within an unlock tier varies families while native moves win equal-tier priority.
             var ordered = selected.Where(s => s != starter).Select(s => new { Skill = s, Tie = random.Next() })
-                .OrderBy(s => s.Skill.UnlockLevel).ThenBy(s => s.Skill.Element != monster.Element).ThenBy(s => s.Tie)
+                .OrderBy(s => s.Skill.UnlockLevel).ThenBy(s => s.Skill.Element != primary).ThenBy(s => s.Tie)
                 .Select(s => s.Skill.Id);
             return new[] { starter.Id }.Concat(ordered).ToArray();
         }
