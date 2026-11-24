@@ -3,7 +3,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -162,6 +164,123 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.LastError, Is.Not.Empty);
             Assert.That(session.Save(), Is.False);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(document));
+        }
+
+        [TestCase(22)]
+        [TestCase(23)]
+        public void ReachingTheAuthoredConvergenceMilestoneCompletesTheChapterWithoutAnEvent(int index)
+        {
+            WriteFinishes(index);
+            var session = Open();
+            var map = _worlds[index];
+            Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+            var ownerObject = new GameObject("Convergence owner");
+            ownerObject.SetActive(false);
+            try
+            {
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(WorldMapScreen).GetField("_session", fields).SetValue(owner, session);
+                typeof(WorldMapScreen).GetField("_currentMap", fields).SetValue(owner, map);
+                Assert.That(owner.TryEnterPlatformerLocation("arrival"), Is.True);
+                Assert.That(session.IsWorldCompleted(map), Is.False, "Entering the world is not chapter completion.");
+                Assert.That(session.HasNodeEvent(map, CompletionNode(map)), Is.False, "The exploration reset stays quiet.");
+                Assert.That(owner.TryEnterPlatformerLocation(map.CampaignCompletionNodeId, null, out bool interaction), Is.True);
+                Assert.That(interaction, Is.False);
+                Assert.That(session.IsWorldCompleted(map), Is.True);
+                Assert.That(Open().IsWorldUnlocked(_worlds[index + 1]), Is.True);
+                Assert.That(owner.TryEnterPlatformerLocation(map.CampaignCompletionNodeId), Is.True, "A restored milestone is safe to revisit.");
+            }
+            finally { Object.DestroyImmediate(ownerObject); }
+        }
+
+        [Test]
+        public void EndlessGateCommitsDepthAndLandingTogetherAndPreservesThemWhenSavingFails()
+        {
+            WriteFinishes(24);
+            var session = Open();
+            var origin = _worlds[24];
+            var gate = origin.Nodes.Single(node => node.Id == "convergence-gate");
+            Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+            Assert.That(session.TryUsePortal(origin, gate, origin), Is.False, "Only the authored platformer gate loops within a world.");
+            Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.True, session.LastError);
+            session = Open();
+            Assert.That(session.Progress.Endless.Depth, Is.EqualTo(1));
+            Assert.That(session.Progress.Endless.RunSeed, Is.EqualTo(SkillLearning.Seed(735, origin.Id)));
+            Assert.That(session.Progress.Endless.CheckpointId, Is.EqualTo("arrival"));
+            Assert.That(session.Progress.GetCurrentNodeId(origin.Id), Is.EqualTo("arrival"));
+            Assert.That(session.IsWorldCompleted(origin), Is.False);
+            var ownerObject = new GameObject("Endless gate owner");
+            ownerObject.SetActive(false);
+            try
+            {
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(WorldMapScreen).GetField("_session", fields).SetValue(owner, session);
+                typeof(WorldMapScreen).GetField("_currentMap", fields).SetValue(owner, origin);
+                typeof(WorldMapScreen).GetField("_maps", fields).SetValue(owner, _worlds);
+                var serialized = new SerializedObject(owner);
+                var courses = serialized.FindProperty("_courseScenes");
+                courses.arraySize = 1;
+                var course = courses.GetArrayElementAtIndex(0);
+                course.FindPropertyRelative("Map").objectReferenceValue = origin;
+                course.FindPropertyRelative("Template").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(
+                    "Assets/_Aevareth_Monster_Realm/Prefabs/AevarethOriginRealmCourse.prefab").GetComponent<PlatformerAdventureView>();
+                course.FindPropertyRelative("ScenePath").stringValue = "Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Aevareth Origin Realm.unity";
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                var arguments = new object[] { origin.Id, gate.Id, null, null };
+                Assert.That(typeof(WorldMapScreen).GetMethod("TryDescribePlatformerPassage", fields).Invoke(owner, arguments), Is.True);
+                Assert.That(arguments[2], Is.EqualTo("Convergence 2"));
+                Assert.That(arguments[3].ToString(), Is.EqualTo("Ready"));
+            }
+            finally { Object.DestroyImmediate(ownerObject); }
+            string saved = File.ReadAllText(_path);
+            var before = session.Progress;
+            File.Delete(_path);
+            Directory.CreateDirectory(_path);
+            Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.False);
+            Assert.That(session.Progress, Is.SameAs(before));
+            Assert.That(session.Progress.Endless.Depth, Is.EqualTo(1));
+            Directory.Delete(_path);
+            File.WriteAllText(_path, saved);
+            Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.True, session.LastError);
+            session = Open();
+            Assert.That(session.Progress.Endless.Depth, Is.EqualTo(2));
+            Assert.That(session.Progress.Endless.BestDepth, Is.EqualTo(2));
+            Assert.That(session.Progress.Endless.RunSeed, Is.EqualTo(before.Endless.RunSeed));
+            Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+            Assert.That(Open().Progress.Endless.Depth, Is.EqualTo(2), "Home or Atlas continuation does not advance a run.");
+        }
+
+        [Test]
+        public void EndlessGateRejectsAnUnfinishedCampaignAndDepthOverflowWithoutChangingTheSave()
+        {
+            var origin = _worlds[24];
+            var gate = origin.Nodes.Single(node => node.Id == "convergence-gate");
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"" + origin.Id + "\"}");
+            var session = Open();
+            string saved = File.ReadAllText(_path);
+            Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.False);
+            Assert.That(session.Progress.Endless, Is.Null);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+            WriteFinishes(24);
+            session = Open();
+            Assert.That(session.TryEnterWorld(origin), Is.True, session.LastError);
+            Assert.That(Invoke(session, "TrySaveEndlessCheckpoint", origin, 91, int.MaxValue - 1, "arrival"), Is.True);
+            Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.True, session.LastError);
+            Assert.That(session.Progress.Endless.Depth, Is.EqualTo(int.MaxValue));
+            saved = File.ReadAllText(_path);
+            Assert.That(Invoke(session, "TryUsePortal", origin, gate, origin, true), Is.False);
+            Assert.That(session.Progress.Endless.BestDepth, Is.EqualTo(int.MaxValue));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+        }
+
+        private void WriteFinishes(int count)
+        {
+            string finishes = string.Join(",", _worlds.Take(count).Select(map =>
+                "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
+            File.WriteAllText(_path, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"skillSeed\":735,\"completedNodes\":[" + finishes + "]}");
         }
 
         private WorldSession Open() => new WorldSession(_path) { ExplorationContent = false };

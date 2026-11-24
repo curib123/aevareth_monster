@@ -92,6 +92,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Prismtide Lagoon.unity
     guid: 278ab821c1f4d38429ccb89722557596
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Psionic Crystal Nexus.unity
+    guid: dcd35120ad282d5488d158aa835c5d2d
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Eclipse Eternum.unity
+    guid: 18743ea9a698e8b4ea4b05356a869230
+  - enabled: 1
+    path: Assets/_Aevareth_Monster_Realm/Scenes/Platformer/Aevareth Origin Realm.unity
+    guid: 8e1901c0fd378594684cc2d61bed9864
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -76,17 +76,73 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator AtlasInspectsConvergenceWorldsAndEndlessWithoutWritingProgress() =>
-            InspectConvergenceWorlds(unlocked: false);
+            InspectLockedConvergenceWorlds();
 
-        [UnityTest]
-        public IEnumerator AtlasShowsUnlockedConvergenceArtWhileCoursesAreUnavailable()
+        [UnityTest, Timeout(600000)]
+        public IEnumerator UnlockedConvergenceCoursesEnterReenterAndContinueFromHome()
         {
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"completedNodes\":[" +
                 "\"twinfold-confluence/world-passage\",\"psionic-crystal-nexus/campaign-completion\",\"eclipse-eternum/campaign-completion\"]}");
-            yield return InspectConvergenceWorlds(unlocked: true);
+            yield return LoadScene(MapPath);
+            var loaded = new HashSet<PlatformerAdventureView>();
+            foreach (string id in new[] { "psionic-crystal-nexus", "eclipse-eternum", "aevareth-origin-realm" })
+            {
+                var map = WorldMaps().Single(candidate => candidate.Id == id);
+                Assert.That(AppRoot.Instance.World.IsWorldUnlocked(map), Is.True);
+                Assert.That(CurrentMapScreen().CanEnterPlatformerWorld(map), Is.True);
+                yield return EnterWorld(id);
+                var course = ActiveCampaignCourse();
+                Assert.That(loaded.Add(course), Is.True, "Each convergence world loads its own saved course.");
+                AssertCampaignCourseBindings(course, map);
+                var motor = course.GetComponentInChildren<PlatformerMotor>();
+                yield return WaitFor(() => motor.Grounded, id + " arrival must settle.");
+                Vector2 checkpoint = CampaignCheckpoint(course, id, "arrival");
+                Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, checkpoint), Is.LessThan(.2f));
+                yield return ChooseCampaignDestination(course, "Adventure");
+                yield return EnterWorld(id);
+                Assert.That(ActiveCampaignCourse(), Is.SameAs(course), "Atlas re-entry keeps this world's cached course.");
+                yield return WaitFor(() => motor.Grounded, id + " re-entry must settle.");
+                Assert.That(Vector2.Distance(CampaignPlayerBody(motor).position, checkpoint), Is.LessThan(.2f));
+                yield return ChooseCampaignDestination(course, "Home");
+                yield return WaitForScene(HomePath);
+                Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(id));
+                yield return Click(FindButton("ExploreButton"));
+                yield return WaitForScene(MapPath);
+                yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CurrentMap.Id == id,
+                    "Home continues the saved convergence course.", 90f);
+                var resumed = ActiveCampaignCourse();
+                AssertCampaignCourseBindings(resumed, CurrentMapScreen().CurrentMap);
+                var resumedMotor = resumed.GetComponentInChildren<PlatformerMotor>();
+                yield return WaitFor(() => resumedMotor.Grounded, id + " Home checkpoint must settle.");
+                Assert.That(Vector2.Distance(CampaignPlayerBody(resumedMotor).position, checkpoint), Is.LessThan(.2f));
+                Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(id), Is.EqualTo("arrival"));
+                yield return ChooseCampaignDestination(resumed, "Adventure");
+            }
         }
 
-        private IEnumerator InspectConvergenceWorlds(bool unlocked)
+        [UnityTest, Timeout(240000)]
+        public IEnumerator HomePreservesAnUnsupportedConvergenceCheckpointOnTheAtlas()
+        {
+            const string id = "eclipse-eternum", checkpoint = "future-unauthored-checkpoint";
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"currentMapId\":\"" + id +
+                "\",\"currentNodes\":[{\"mapId\":\"" + id + "\",\"nodeId\":\"" + checkpoint + "\",\"facing\":0}]," +
+                "\"completedNodes\":[\"twinfold-confluence/world-passage\",\"psionic-crystal-nexus/campaign-completion\"]}");
+            yield return LoadScene(HomePath);
+            string saved = File.ReadAllText(WorldPath);
+            yield return Click(FindButton("ExploreButton"));
+            yield return WaitForScene(MapPath);
+            var screen = CurrentMapScreen();
+            Assert.That(screen.CurrentMap.Id, Is.EqualTo(id));
+            Assert.That(screen.IsWorldSelectionOpen, Is.True);
+            Assert.That(screen.IsPlatformerOpen, Is.False);
+            Assert.That(screen.CanEnterPlatformerWorld(screen.CurrentMap), Is.False);
+            Assert.That(screen.SelectWorld(id), Is.False);
+            yield return null;
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(id), Is.EqualTo(checkpoint));
+        }
+
+        private IEnumerator InspectLockedConvergenceWorlds()
         {
             yield return LoadScene(MapPath);
             string saved = File.ReadAllText(WorldPath), profile = File.ReadAllText(ProfilePath);
@@ -111,17 +167,16 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(atlas.InspectedMap, Is.SameAs(map));
                 Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(map.DisplayName));
                 Assert.That(status.isActiveAndEnabled, Is.True);
-                Assert.That(status.text, Is.EqualTo(label + (unlocked ? " · Course unavailable" : " · Locked")));
+                Assert.That(status.text, Is.EqualTo(label + " · Locked"));
                 Assert.That(description.isActiveAndEnabled, Is.True);
                 Assert.That(description.text, Is.EqualTo(map.Subtitle).And.Not.Empty);
                 Assert.That(previewWell.activeInHierarchy, Is.False);
                 var continent = continents.Single(candidate => candidate.Map == map);
                 Assert.That(continent.Artwork, Is.SameAs(map.MapArt));
-                Assert.That(continent.GetComponent<Image>().color, Is.EqualTo(unlocked ? Color.white : Color.black));
+                Assert.That(continent.GetComponent<Image>().color, Is.EqualTo(Color.black));
                 Assert.That(screen.IsWorldSelectionOpen, Is.True);
                 Assert.That(screen.IsSelectingWorld || screen.IsPlatformerOpen, Is.False);
                 Assert.That(atlas.AvatarPosition, Is.EqualTo(avatar));
-                if (unlocked) yield return CaptureAtlasIfRequested("atlas-" + id);
             }
 
             atlas.Inspect(WorldMaps().Single(map => map.Id == "verdant-reach"));

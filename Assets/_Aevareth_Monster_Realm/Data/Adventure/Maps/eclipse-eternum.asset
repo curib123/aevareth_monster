@@ -25,8 +25,8 @@ MonoBehaviour:
   ConvergingElements: 0600000007000000
   Accent: {r: 0.9, g: 0.63, b: 0.33, a: 1}
   MapArt: {fileID: 21300000, guid: 235d7f07400045f0a2ec5495d3a487e4, type: 3}
-  ExplorationArt: {fileID: 21300000, guid: 235d7f07400045f0a2ec5495d3a487e4, type: 3}
-  BattleArt: {fileID: 0}
+  ExplorationArt: {fileID: -769440536, guid: cd0f7f180e27a9f45a85557b1fec536b, type: 3}
+  BattleArt: {fileID: 21300000, guid: d9507bb7e869c224ba7fa70f10922414, type: 3}
   MapSize: {x: 0, y: 0}
   FieldSize: {x: 0, y: 0}
   CommonWildBaseHpCap: 0
@@ -42,7 +42,11 @@ MonoBehaviour:
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
-    NeighborNodeIds: []
+    NeighborNodeIds:
+    - campaign-completion
+    - passage-back
+    - world-passage
+    - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
     RewardCoins: 0
@@ -62,6 +66,7 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    WildEvolutionStageWeights:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId:
     Level: 5
@@ -72,14 +77,18 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: campaign-completion
-    Title: Chapter completion
+    Title: Eclipse Seal
     Position: {x: 0.9, y: 0.5}
     FieldPosition: {x: 0.9, y: 0.5}
     Trigger: 0
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
-    NeighborNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - passage-back
+    - world-passage
+    - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
     RewardCoins: 0
@@ -99,6 +108,7 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    WildEvolutionStageWeights:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId:
     Level: 5
@@ -116,7 +126,11 @@ MonoBehaviour:
     IsStory: 0
     HideUntilUnlocked: 0
     PrerequisiteNodeIds: []
-    NeighborNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - campaign-completion
+    - world-passage
+    - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
     RewardCoins: 0
@@ -129,13 +143,14 @@ MonoBehaviour:
     GrantedStoryFlag:
     StoryPhases: []
     TargetWorldId: psionic-crystal-nexus
-    TargetNodeId: arrival
+    TargetNodeId: passage-next-landing
     Speaker:
     Portrait: {fileID: 0}
     Dialogue:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    WildEvolutionStageWeights:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId:
     Level: 5
@@ -154,7 +169,11 @@ MonoBehaviour:
     HideUntilUnlocked: 0
     PrerequisiteNodeIds:
     - campaign-completion
-    NeighborNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - campaign-completion
+    - passage-back
+    - passage-next-landing
     AllowReplay: 1
     PracticeReserve: 0
     RewardCoins: 0
@@ -174,6 +193,49 @@ MonoBehaviour:
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
     WildPool: []
+    WildEvolutionStageWeights:
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 5
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: passage-next-landing
+    Title: Passage landing
+    Position: {x: 0.96, y: 0.5}
+    FieldPosition: {x: 0.96, y: 0.5}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds:
+    - arrival
+    - campaign-completion
+    - passage-back
+    - world-passage
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId:
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    WildEvolutionStageWeights:
     FixedMonster: {fileID: 0}
     ScenarioEncounterId:
     Level: 5

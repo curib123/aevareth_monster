@@ -143,7 +143,7 @@ namespace Aevareth.UI
                 case "umbral-hollow": return "bgm_world_umbral_hollow";
                 case "venomfen-marsh": return "bgm_world_venomfen_marsh";
                 case "astral-reverie": return "bgm_world_astral_reverie";
-                // shortcut: reuse calm recordings until the three new worlds have reviewed original loops.
+                // shortcut: reuse calm recordings until these worlds have reviewed original loops.
                 case "terra-crown-badlands": return "bgm_world_emberfall_peaks";
                 case "dragonspire-aerie": return "bgm_world_stormforge_reach";
                 case "mythveil-gardens": return "bgm_world_dawnspire_sanctuary";
@@ -156,6 +156,9 @@ namespace Aevareth.UI
                 case "emberfrost-rift": return "bgm_world_emberfall_peaks";
                 case "stormroot-wilds": return "bgm_world_venomfen_marsh";
                 case "prismtide-lagoon": return "bgm_world_tideglass_coast";
+                case "psionic-crystal-nexus": return "bgm_world_astral_reverie";
+                case "eclipse-eternum": return "bgm_world_umbral_hollow";
+                case "aevareth-origin-realm": return "bgm_world_zephyr_heights";
                 default: return "bgm_atlas_ten_seals";
             }
         }

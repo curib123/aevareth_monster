@@ -227,7 +227,9 @@ namespace Aevareth.UI
             var node = FindNode(locationId);
             if (node == null || node.Trigger != NodeTrigger.Portal) return false;
             var destination = PassageDestination(node);
-            title = destination != null ? "To " + destination.DisplayName :
+            bool convergence = destination == _currentMap && _currentMap.IsEndless && node.Id == "convergence-gate";
+            title = convergence ? "Convergence " + ((long)(_session.Progress.Endless?.Depth ?? 0) + 1) :
+                destination != null ? "To " + destination.DisplayName :
                 string.IsNullOrWhiteSpace(node.Title) ? "Passage" : node.Title;
             if (destination == null) return true;
             if (_passageInTransit == node) status = PassageStatus.Crossing;
@@ -668,6 +670,16 @@ namespace Aevareth.UI
                     RefreshPresentation();
                 }
                 if (Application.isPlaying) _lastNodeCommandFrame = Time.frameCount;
+                if (node.Trigger == NodeTrigger.None && node.Id == _currentMap.CampaignCompletionNodeId &&
+                    !_session.ScenariosEnabled && !_session.Progress.HasCompleted(_currentMap.Id, node.Id))
+                {
+                    if (!_session.CompleteNode(_currentMap, node))
+                    {
+                        ShowFeedback(_session.LastError);
+                        return false;
+                    }
+                    RefreshPresentation();
+                }
                 var activity = _session.GetAdventureActivity(_currentMap, node);
                 bool wildEncounter = node.Trigger == NodeTrigger.Wild && _session.HasNodeEvent(_currentMap, node);
                 if (activity?.Kind == AdventureKind.Camp || wildEncounter ||

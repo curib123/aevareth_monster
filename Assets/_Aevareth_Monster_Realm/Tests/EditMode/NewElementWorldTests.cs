@@ -32,7 +32,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true).Select(item => item.Map.Id), Is.EquivalentTo(markers.Select(node => node.Map.Id)));
                 Assert.That(view.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(3900f), "The second new row must stay inside the scroll content.");
                 var registry = new SerializedObject(owner).FindProperty("_courseScenes");
-                Assert.That(registry.arraySize, Is.EqualTo(22));
+                Assert.That(registry.arraySize, Is.EqualTo(RealmAdventureCatalog.Load().Worlds.Length));
                 for (int i = 0; i < Ids.Length; i++)
                 {
                     var entry = Enumerable.Range(0, registry.arraySize).Select(registry.GetArrayElementAtIndex)

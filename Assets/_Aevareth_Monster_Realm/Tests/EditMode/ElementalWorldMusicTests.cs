@@ -63,6 +63,22 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(MusicContextResolver.WorldCue(pair.Value.Map), Is.EqualTo(pair.Key), pair.Value.Map);
         }
 
+        [TestCase("psionic-crystal-nexus", "bgm_world_astral_reverie")]
+        [TestCase("eclipse-eternum", "bgm_world_umbral_hollow")]
+        [TestCase("aevareth-origin-realm", "bgm_world_zephyr_heights")]
+        public void ConvergenceFieldsUseExistingCalmLoops(string mapId, string expectedCue)
+        {
+            var context = MusicContextResolver.Resolve(new MusicContextResolver.Snapshot
+                { SceneName = "World Map", FieldVisible = true, SavedMapId = mapId }, null);
+            Assert.That(context.CueId, Is.EqualTo(expectedCue));
+            using (var catalog = GameMusicCatalog.Load())
+            {
+                var cue = catalog.Find(context.CueId);
+                Assert.That(cue, Is.Not.Null);
+                Assert.That(cue.loop, Is.True);
+            }
+        }
+
         [Test] public void EachFieldIsACalmLoopMasteredToCharacterCreationsLevelWithItsBriefsMeter()
         {
             using (var catalog = GameMusicCatalog.Load())

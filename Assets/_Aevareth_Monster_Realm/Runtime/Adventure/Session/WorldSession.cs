@@ -561,9 +561,16 @@ namespace Aevareth.Adventure
             ValidateNode(source, node);
             ValidateMap(destination);
             arrival = null;
-            if (node.Trigger != NodeTrigger.Portal || node.TargetWorldId != destination.Id || source.Id == destination.Id)
+            bool convergence = IsEndlessConvergencePassage(source, node, destination, fromPlatformer);
+            if (node.Trigger != NodeTrigger.Portal || node.TargetWorldId != destination.Id || source.Id == destination.Id && !convergence)
             {
                 error = "This passage has no valid destination.";
+                return false;
+            }
+            if (convergence && (!CampaignCompleted || Progress.Endless?.Depth == int.MaxValue))
+            {
+                error = !CampaignCompleted ? "Complete the final chapter before continuing convergence." :
+                    "This convergence has reached its saved depth limit.";
                 return false;
             }
             if (Progress.CurrentMapId != source.Id || (!fromPlatformer && GetCurrentNode(source) != node))
@@ -622,6 +629,8 @@ namespace Aevareth.Adventure
             updated.ClearWildDepletion(source.Id);
             updated.SetCurrentMap(destination.Id);
             updated.SetCurrentNode(destination.Id, arrival.Id);
+            if (IsEndlessConvergencePassage(source, node, destination, fromPlatformer))
+                AdvanceEndlessConvergence(updated, source, arrival.Id);
             if (!TrySave(updated)) return false;
             Progress = updated;
             return true;

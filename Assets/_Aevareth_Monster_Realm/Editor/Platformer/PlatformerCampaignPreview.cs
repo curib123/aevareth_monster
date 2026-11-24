@@ -55,8 +55,8 @@ namespace Aevareth.Editor
                 var owner = atlas.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldMapScreen>(true)).Single();
                 var entries = new SerializedObject(owner).FindProperty("_courseScenes");
                 var catalog = RealmAdventureCatalog.Load();
-                if (catalog == null || entries.arraySize != RealmAdventureContent.WorldIds.Length)
-                    throw new InvalidOperationException("All ten authored campaign courses and their canonical story catalog are required.");
+                if (catalog == null || entries.arraySize == 0)
+                    throw new InvalidOperationException("Registered authored courses and their canonical story catalog are required.");
                 foreach (string worldId in worlds)
                 {
                     var matches = Enumerable.Range(0, entries.arraySize).Select(entries.GetArrayElementAtIndex)
@@ -110,10 +110,10 @@ namespace Aevareth.Editor
         private static string[] SelectWorlds(string requested)
         {
             if (string.IsNullOrWhiteSpace(requested)) return RealmAdventureContent.WorldIds;
-            string world = requested.Trim();
-            if (!RealmAdventureContent.WorldIds.Contains(world))
-                throw new InvalidOperationException("Select a canonical campaign world for preview capture: " + world);
-            return new[] { world };
+            var worlds = requested.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries).Distinct().ToArray();
+            if (worlds.Any(id => !RealmAdventureCatalog.Load().Worlds.Any(map => map.Id == id)))
+                throw new InvalidOperationException("Select registered campaign worlds for preview capture: " + requested);
+            return worlds;
         }
 
         private static string[] SelectLabels(string requested)
@@ -131,7 +131,7 @@ namespace Aevareth.Editor
         {
             string id = label;
             if (label == "boundary-start") id = "arrival";
-            else if (label == "boundary-end") id = map.Id == "tideglass-coast" ? "sigil-passage" : "world-passage";
+            else if (label == "boundary-end") id = map.IsEndless ? "convergence-gate" : map.Id == "tideglass-coast" ? "sigil-passage" : "world-passage";
             else if (label == "main")
             {
                 var chapter = catalog.Chapters.Single(item => item.MapId == map.Id);

@@ -547,11 +547,13 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.IsWorldUnlocked(destination), Is.True);
         }
 
-        [UnityTest, Timeout(240000)]
-        public IEnumerator TwinfoldPassageSavesChapter22WithoutLoadingTheUnfinishedWorld()
+        [UnityTest, Timeout(600000)]
+        public IEnumerator FinalCoursesCompleteTheCampaignAndResumeAnEndlessConvergence()
         {
+            var earlier = RealmAdventureCatalog.Load().Worlds.Take(21);
+            string completions = string.Join(",", earlier.Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
             System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
-                ",\"currentMapId\":\"twinfold-confluence\",\"completedNodes\":[\"stormroot-wilds/world-passage\"]}");
+                ",\"currentMapId\":\"twinfold-confluence\",\"completedNodes\":[" + completions + "]}");
             yield return OpenMap();
             var screen = CurrentMapScreen();
             var session = AppRoot.Instance.World;
@@ -559,26 +561,107 @@ namespace Aevareth.Tests.PlayMode
             var next = WorldMaps().Single(map => map.Id == "psionic-crystal-nexus");
             Assert.That(source.Id, Is.EqualTo("twinfold-confluence"));
             Assert.That(session.IsWorldUnlocked(next), Is.False);
-            Assert.That(screen.CanEnterPlatformerWorld(next), Is.False);
+            Assert.That(screen.CanEnterPlatformerWorld(next), Is.True);
             var course = ActiveCampaignCourse();
             var passage = CoursePassage(course, source, next);
             Assert.That(passage.TryTap(), Is.False, "The course finish requires the player to be near the passage.");
             yield return PlacePlayerAtPassage(course, passage);
             Assert.That(session.IsWorldCompleted(source), Is.False, "Standing at the passage does not finish the chapter.");
-            yield return WaitFor(() => PassageLabel(passage).Contains("Tap / click to complete"),
-                "The authored passage offers completion while the next course is unavailable.");
+            yield return WaitFor(() => PassageLabel(passage).Contains("Tap / click to travel"),
+                "The authored passage offers travel into the completed Nexus course.");
             yield return TapCoursePassage(course, passage, touch: true);
-            yield return WaitFor(() => session.IsWorldCompleted(source), "The passage commits the chapter finish in place.");
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == next && !screen.IsSelectingWorld,
+                "The passage commits Chapter 22 and opens the saved Nexus course.", 90f);
+            Assert.That(session.IsWorldCompleted(source), Is.True);
             Assert.That(session.IsWorldUnlocked(next), Is.True);
             Assert.That(screen.IsSelectingWorld, Is.False);
-            Assert.That(screen.CurrentMap, Is.SameAs(source));
-            Assert.That(ActiveCampaignCourse(), Is.SameAs(course));
+            Assert.That(course.gameObject.activeInHierarchy, Is.False);
+            AssertCampaignCourseBindings(ActiveCampaignCourse(), next);
+            AssertPassageLanding(ActiveCampaignCourse(), next, "arrival");
             var restored = new WorldSession(WorldPath);
-            Assert.That(restored.Progress.CurrentMapId, Is.EqualTo(source.Id));
+            Assert.That(restored.Progress.CurrentMapId, Is.EqualTo(next.Id));
             Assert.That(restored.Progress.GetCurrentNodeId(source.Id), Is.EqualTo(source.CampaignCompletionNodeId));
             Assert.That(restored.IsWorldCompleted(source), Is.True);
             Assert.That(restored.IsWorldUnlocked(next), Is.True);
             Assert.That(restored.CampaignCompleted, Is.False);
+
+            foreach (string id in new[] { "psionic-crystal-nexus", "eclipse-eternum" })
+            {
+                var map = screen.CurrentMap;
+                Assert.That(map.Id, Is.EqualTo(id));
+                var active = ActiveCampaignCourse();
+                var worlds = RealmAdventureCatalog.Load().Worlds;
+                var destination = worlds[System.Array.IndexOf(worlds, map) + 1];
+                Assert.That(session.IsWorldCompleted(map), Is.False);
+                Assert.That(session.IsWorldUnlocked(destination), Is.False);
+                var milestone = active.GetComponentsInChildren<PlatformerStoryPoint>(true)
+                    .Single(point => point.Matches(id, map.CampaignCompletionNodeId));
+                Assert.That(milestone.RestoreCheckpoint(), Is.True);
+                var body = CampaignPlayerBody(active.GetComponentInChildren<PlatformerMotor>());
+                body.position = new Vector2(milestone.transform.position.x, body.position.y);
+                body.transform.position = new Vector3(body.position.x, body.position.y, body.transform.position.z);
+                Physics2D.SyncTransforms();
+                yield return new WaitForFixedUpdate();
+                yield return WaitFor(() => session.IsWorldCompleted(map), "Walking into the saved milestone completes " + map.DisplayName);
+                Assert.That(session.IsWorldUnlocked(destination), Is.True);
+                if (screen.IsWorldUnlockOpen) yield return Click(FindButton("WorldUnlockSkipButton"));
+                yield return WaitFor(() => !screen.IsModalOpen, "The milestone leaves the course ready for its forward passage.");
+                Assert.That(session.CampaignCompleted, Is.EqualTo(id == "eclipse-eternum"));
+                var forward = CoursePassage(active, map, destination);
+                yield return PlacePlayerAtPassage(active, forward);
+                yield return TapCoursePassage(active, forward, touch: false);
+                yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == destination && !screen.IsSelectingWorld,
+                    "The completed chapter travels to " + destination.DisplayName, 90f);
+                AssertCampaignCourseBindings(ActiveCampaignCourse(), destination);
+                AssertPassageLanding(ActiveCampaignCourse(), destination, "arrival");
+            }
+
+            var origin = screen.CurrentMap;
+            Assert.That(origin.Id, Is.EqualTo("aevareth-origin-realm"));
+            var originCourse = ActiveCampaignCourse();
+            Assert.That(session.IsWorldCompleted(origin), Is.False, "The endless world has no campaign completion state.");
+            var gate = CoursePassage(originCourse, origin, origin);
+            yield return PlacePlayerAtPassage(originCourse, gate);
+            Assert.That(session.Progress.Endless?.Depth ?? 0, Is.Zero, "Approaching the gate does not advance the run.");
+            yield return TapCoursePassage(originCourse, gate, touch: true);
+            yield return WaitFor(() => screen.IsPlatformerOpen && !screen.IsSelectingWorld && (session.Progress.Endless?.Depth ?? 0) == 1,
+                "The Origin gate reopens its own saved course at the next convergence.", 90f);
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(originCourse));
+            AssertPassageLanding(originCourse, origin, "arrival");
+            Assert.That(session.Progress.Endless.BestDepth, Is.EqualTo(1));
+            int seed = session.Progress.Endless.RunSeed;
+            Assert.That(seed, Is.GreaterThan(0));
+            var eclipse = WorldMaps().Single(map => map.Id == "eclipse-eternum");
+            var returnPassage = CoursePassage(originCourse, origin, eclipse);
+            yield return PlacePlayerAtPassage(originCourse, returnPassage);
+            yield return TapCoursePassage(originCourse, returnPassage, touch: false);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == eclipse && !screen.IsSelectingWorld,
+                "Origin's back passage returns to the authored Eclipse landing.", 90f);
+            var eclipseCourse = ActiveCampaignCourse();
+            AssertPassageLanding(eclipseCourse, eclipse, "passage-next-landing");
+            var originPassage = CoursePassage(eclipseCourse, eclipse, origin);
+            yield return PlacePlayerAtPassage(eclipseCourse, originPassage);
+            yield return TapCoursePassage(eclipseCourse, originPassage, touch: false);
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap == origin && !screen.IsSelectingWorld,
+                "The unlocked endless course can be entered again.", 90f);
+            Assert.That(session.Progress.Endless.Depth, Is.EqualTo(1));
+            yield return ChooseCampaignDestination(ActiveCampaignCourse(), "Home");
+            yield return WaitForScene(HomePath);
+            yield return Click(FindButton("ExploreButton"));
+            yield return WaitForScene(MapPath);
+            yield return WaitFor(() => CurrentMapScreen().IsPlatformerOpen && CurrentMapScreen().CurrentMap.Id == origin.Id,
+                "Home continues the saved Origin convergence.", 90f);
+            var continued = ActiveCampaignCourse();
+            AssertPassageLanding(continued, CurrentMapScreen().CurrentMap, "arrival");
+            var resumed = new WorldSession(WorldPath);
+            Assert.That(resumed.CampaignCompleted, Is.True);
+            Assert.That(resumed.Progress.Endless.Depth, Is.EqualTo(1));
+            Assert.That(resumed.Progress.Endless.BestDepth, Is.EqualTo(1));
+            Assert.That(resumed.Progress.Endless.RunSeed, Is.EqualTo(seed));
+            yield return ChooseCampaignDestination(continued, "Adventure");
+            yield return EnterWorld(origin.Id);
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(continued));
+            Assert.That(AppRoot.Instance.World.Progress.Endless.Depth, Is.EqualTo(1));
         }
 
         private static PlatformerStoryPoint CoursePassage(PlatformerAdventureView course, MapDefinition map, MapDefinition destination)

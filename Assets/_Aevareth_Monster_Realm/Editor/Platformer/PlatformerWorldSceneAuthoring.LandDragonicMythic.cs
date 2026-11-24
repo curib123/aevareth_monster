@@ -222,7 +222,8 @@ namespace Aevareth.Editor
                             throw new InvalidOperationException("Unexpected Atlas course registry size.");
                         if (officialOrder.Length > 0)
                         {
-                            var authoredIds = PostgameRules.WorldIds.Concat(AdditionalWorldIds).ToArray();
+                            var authoredIds = PostgameRules.WorldIds.Concat(AdditionalWorldIds).Concat(ConvergenceWorldIds.Where(id =>
+                                AssetDatabase.LoadAssetAtPath<GameObject>(ConvergencePrefab(Array.IndexOf(ConvergenceWorldIds, id))) != null)).ToArray();
                             var registered = Enumerable.Range(0, registry.arraySize).Select(i =>
                                 (registry.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id);
                             if (!registered.SequenceEqual(officialOrder.Where(authoredIds.Contains)))

@@ -498,7 +498,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(roots.SelectMany(r => r.GetComponentsInChildren<PlatformerAdventureView>(true)), Is.Empty);
                 var fields = new SerializedObject(owner);
                 var entries = fields.FindProperty("_courseScenes");
-                Assert.That(entries.arraySize, Is.EqualTo(WorldIds.Length));
+                Assert.That(entries.arraySize, Is.EqualTo(RealmAdventureCatalog.Load().Worlds.Length));
                 var worldIds = new System.Collections.Generic.HashSet<string>();
                 var templates = new System.Collections.Generic.HashSet<string>();
                 var scenes = new System.Collections.Generic.HashSet<string>();
@@ -518,7 +518,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(scenes.Add(path), Is.True, map.Id + " must own an independent course scene.");
                     Assert.That(EditorBuildSettings.scenes.Any(item => item.enabled && item.path == path), Is.True, path);
                 }
-                Assert.That(worldIds, Is.EquivalentTo(WorldIds));
+                Assert.That(worldIds, Is.EquivalentTo(RealmAdventureCatalog.Load().Worlds.Select(map => map.Id)));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

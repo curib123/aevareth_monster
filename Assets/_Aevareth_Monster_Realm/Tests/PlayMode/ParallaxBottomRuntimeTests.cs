@@ -28,8 +28,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator AdditionalWorldBasesReachEveryPortraitBottomDuringTravelAndCameraHeightChanges()
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a closed, scoped batch Editor.");
-            var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+            var maps = RealmAdventureCatalog.Load().Worlds.Take(22)
                 .Where(map => !RealmAdventureContent.WorldIds.Contains(map.Id)).ToArray();
             Assert.That(maps.Length, Is.EqualTo(12));
             foreach (var map in maps)

@@ -108,6 +108,19 @@ namespace Aevareth.Adventure
             SnapshotWorldUnlockHistory(Progress, updated, map.Id, node.Id);
         }
 
+        private bool IsEndlessConvergencePassage(MapDefinition source, MapNodeDefinition node,
+            MapDefinition destination, bool fromPlatformer) =>
+            fromPlatformer && ReferenceEquals(source, destination) && source.IsEndless &&
+            CampaignWorldIndex(source) >= 0 && node.Id == "convergence-gate" && node.TargetNodeId == "arrival";
+
+        private void AdvanceEndlessConvergence(WorldProgress updated, MapDefinition map, string checkpointId)
+        {
+            var previous = Progress.Endless;
+            int depth = (previous?.Depth ?? 0) + 1;
+            updated.Endless = new EndlessProgress(previous?.RunSeed ?? SkillLearning.Seed(Progress.SkillSeed, map.Id),
+                depth, Math.Max(previous?.BestDepth ?? 0, depth), checkpointId);
+        }
+
         internal bool TrySaveEndlessCheckpoint(MapDefinition map, int runSeed, int depth, string checkpointId)
         {
             if (map == null || !map.IsEndless || CampaignWorldIndex(map) < 0 || !CampaignCompleted ||

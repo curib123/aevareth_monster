@@ -111,7 +111,7 @@ namespace Aevareth.Tests.EditMode
                     }
                     var courses = data.FindProperty("_courseScenes");
                     if (courses != null && courses.isArray)
-                        Assert.That(Enumerable.Range(0, courses.arraySize).Select(i => ((MapDefinition)courses.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue).Id), Is.EqualTo(Order.Take(22)));
+                        Assert.That(Enumerable.Range(0, courses.arraySize).Select(i => ((MapDefinition)courses.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue).Id), Is.EqualTo(Order));
                 }
                 Assert.That(lists, Is.GreaterThan(0));
             }

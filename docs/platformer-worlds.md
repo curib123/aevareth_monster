@@ -1,10 +1,15 @@
 # Platformer worlds and story ownership
 
-The World Map remains the Atlas and navigation owner. All ten worlds have an
+The World Map remains the Atlas and navigation owner. All 25 worlds have an
 independent saved course scene, template, Inspector-assigned map and enabled
 Build Settings path in the `WorldMapScreen` course registry. Each course binds
 to that owner after loading and supports every canonical map location. Unknown
 saved checkpoints remain untouched and return to the Atlas.
+
+The final three courses, chapter milestones and Origin's repeatable convergence
+gate are described in [world progression](world-progression.md). The earlier
+story and encounter inventories below describe retained content; the current
+[exploration reset](exploration-reset.md) remains active.
 
 Saved scenes and prefabs own fixed environments, platforms, artwork, particles,
 parallax tiles, character sockets, HUD and controls. Runtime presenters bind

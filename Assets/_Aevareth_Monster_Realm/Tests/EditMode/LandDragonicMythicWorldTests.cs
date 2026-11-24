@@ -41,7 +41,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(view.Scroll.content.GetComponentsInChildren<MapRouteGraphic>(true).Length, Is.EqualTo(markers.Length - 1));
                 Assert.That(view.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(2600f));
                 var registry = new SerializedObject(owner).FindProperty("_courseScenes");
-                Assert.That(registry.arraySize, Is.EqualTo(22));
+                Assert.That(registry.arraySize, Is.EqualTo(RealmAdventureCatalog.Load().Worlds.Length));
                 for (int i = 0; i < 3; i++)
                 {
                     var entry = Enumerable.Range(0, registry.arraySize).Select(registry.GetArrayElementAtIndex)
@@ -166,15 +166,14 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void PassagesConnectBothWaysAndTheFinalEasternExitLeadsOnToTheNextChapter()
         {
-            var astral = Map("astral-reverie").Nodes.Single(node => node.Id == "world-passage");
-            Assert.That(astral.TargetWorldId, Is.EqualTo(NewIds[0])); Assert.That(astral.TargetNodeId, Is.EqualTo("arrival"));
             for (int i = 0; i < NewIds.Length; i++)
             {
                 var map = Map(NewIds[i]);
+                int chapter = Array.IndexOf(AtlasStorySequenceTests.Order, map.Id);
                 var back = map.Nodes.Single(node => node.Id == "passage-back");
-                Assert.That(back.TargetWorldId, Is.EqualTo(i == 0 ? "astral-reverie" : NewIds[i - 1]));
+                Assert.That(back.TargetWorldId, Is.EqualTo(AtlasStorySequenceTests.Order[chapter - 1]));
                 var next = map.Nodes.Single(node => node.Id == "world-passage");
-                Assert.That(next.TargetWorldId, Is.EqualTo(i == 2 ? PlatformerWorldSceneAuthoring.NewElementWorlds.Ids[0] : NewIds[i + 1]));
+                Assert.That(next.TargetWorldId, Is.EqualTo(AtlasStorySequenceTests.Order[chapter + 1]));
                 foreach (var node in new[] { back, next }) Assert.That(Map(node.TargetWorldId).Nodes.Any(target => target.Id == node.TargetNodeId), Is.True);
             }
         }
@@ -234,10 +233,11 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void ExistingCourseScenesAndAssetGuidsArePreserved()
         {
-            var paths = PlatformerCourseAudit.WorldIds.Select(id => Root + "Scenes/Platformer/" + Map(id).DisplayName + ".unity")
+            var existingWorldIds = PostgameRules.WorldIds.Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
+            var paths = existingWorldIds.Select(id => Root + "Scenes/Platformer/" + Map(id).DisplayName + ".unity")
                 .SelectMany(path => new[] { path, path + ".meta" })
-                .Concat(PlatformerCourseAudit.CoursePrefabs.Select(file => Root + "Prefabs/" + file + ".meta"))
-                .Concat(PlatformerCourseAudit.WorldIds.Select(id => Root + "Data/Adventure/Maps/" + id + ".asset.meta"))
+                .Concat(PlatformerCourseAudit.CoursePrefabs.Take(existingWorldIds.Length).Select(file => Root + "Prefabs/" + file + ".meta"))
+                .Concat(existingWorldIds.Select(id => Root + "Data/Adventure/Maps/" + id + ".asset.meta"))
                 .OrderBy(path => path, StringComparer.Ordinal).ToArray();
             string Hash(byte[] bytes)
             {

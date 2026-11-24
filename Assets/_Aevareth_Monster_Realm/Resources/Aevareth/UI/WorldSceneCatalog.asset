@@ -688,3 +688,21 @@ MonoBehaviour:
     HideCharacters: 1
     Npcs: []
     Monsters: []
+  - WorldId: psionic-crystal-nexus
+    DisplayName: Psionic Crystal Nexus
+    Background: {fileID: 560643155, guid: dd1743f3f31de484898e7a39f7b3a2a9, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: eclipse-eternum
+    DisplayName: Eclipse Eternum
+    Background: {fileID: -769440536, guid: cd0f7f180e27a9f45a85557b1fec536b, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
+  - WorldId: aevareth-origin-realm
+    DisplayName: 'Aevareth: Origin Realm'
+    Background: {fileID: 1735740403, guid: 424c8199a7c67854d95b582b770230c6, type: 3}
+    HideCharacters: 1
+    Npcs: []
+    Monsters: []
