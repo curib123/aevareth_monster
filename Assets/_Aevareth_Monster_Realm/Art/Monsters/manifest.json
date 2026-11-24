@@ -28,7 +28,7 @@
   "monsters": [
     {
       "id": "aerogryph",
-      "name": "Aerogryph",
+      "name": "Horus",
       "element": "air",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -37,8 +37,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Aerogryph",
-          "title": "Breeze Chick",
+          "name": "Horus",
+          "title": "Sky Watcher Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_1/front.png",
@@ -109,8 +109,8 @@
         },
         {
           "stage": 2,
-          "name": "Galeclaw",
-          "title": "Gust Prowler",
+          "name": "Horus Awakened",
+          "title": "Sky Watcher Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_2/front.png",
@@ -181,8 +181,8 @@
         },
         {
           "stage": 3,
-          "name": "Ventorix",
-          "title": "Sky Sentinel",
+          "name": "Horus Ascendant",
+          "title": "Sky Watcher Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_3/front.png",
@@ -253,8 +253,8 @@
         },
         {
           "stage": 4,
-          "name": "Stormcrest",
-          "title": "Tempest Guardian",
+          "name": "Horus Divine",
+          "title": "Sky Watcher Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_4/front.png",
@@ -325,8 +325,8 @@
         },
         {
           "stage": 5,
-          "name": "Caeloryn",
-          "title": "Sovereign of the Open Sky",
+          "name": "Horus Transcendent",
+          "title": "Sky Watcher Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aerogryph/stage_5/front.png",
@@ -399,7 +399,7 @@
     },
     {
       "id": "bronzeling",
-      "name": "Bronzeling",
+      "name": "Zephyrus",
       "element": "air",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -408,8 +408,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Bronzeling",
-          "title": "Bronze Chick",
+          "name": "Zephyrus",
+          "title": "West Wind Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_1/front.png",
@@ -480,8 +480,8 @@
         },
         {
           "stage": 2,
-          "name": "Aerobill",
-          "title": "Gust Bill",
+          "name": "Zephyrus Awakened",
+          "title": "West Wind Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_2/front.png",
@@ -552,8 +552,8 @@
         },
         {
           "stage": 3,
-          "name": "Stymphane",
-          "title": "Sky Sentinel",
+          "name": "Zephyrus Ascendant",
+          "title": "West Wind Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_3/front.png",
@@ -624,8 +624,8 @@
         },
         {
           "stage": 4,
-          "name": "Galebron",
-          "title": "Bronze Gale Guardian",
+          "name": "Zephyrus Divine",
+          "title": "West Wind Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_4/front.png",
@@ -696,8 +696,8 @@
         },
         {
           "stage": 5,
-          "name": "Aerokhal",
-          "title": "Sovereign of the Whistling Sky",
+          "name": "Zephyrus Transcendent",
+          "title": "West Wind Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bronzeling/stage_5/front.png",
@@ -770,7 +770,7 @@
     },
     {
       "id": "galesaker",
-      "name": "Galesaker",
+      "name": "Boreas",
       "element": "air",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -779,8 +779,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Galesaker",
-          "title": "Cloud Chick",
+          "name": "Boreas",
+          "title": "North Wind Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_1/front.png",
@@ -851,8 +851,8 @@
         },
         {
           "stage": 2,
-          "name": "Cloudtalon",
-          "title": "Breeze Hunter",
+          "name": "Boreas Awakened",
+          "title": "North Wind Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_2/front.png",
@@ -923,8 +923,8 @@
         },
         {
           "stage": 3,
-          "name": "Vedraven",
-          "title": "Wind Sentinel",
+          "name": "Boreas Ascendant",
+          "title": "North Wind Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_3/front.png",
@@ -995,8 +995,8 @@
         },
         {
           "stage": 4,
-          "name": "Skyveyr",
-          "title": "Canopy Guardian",
+          "name": "Boreas Divine",
+          "title": "North Wind Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_4/front.png",
@@ -1067,8 +1067,8 @@
         },
         {
           "stage": 5,
-          "name": "Windfolnir",
-          "title": "Sovereign of the Highest Bough",
+          "name": "Boreas Transcendent",
+          "title": "North Wind Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_5/front.png",
@@ -1141,7 +1141,7 @@
     },
     {
       "id": "skydart",
-      "name": "Skydart",
+      "name": "Notus",
       "element": "air",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -1150,8 +1150,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Skydart",
-          "title": "Swift Chick",
+          "name": "Notus",
+          "title": "South Wind Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_1/front.png",
@@ -1222,8 +1222,8 @@
         },
         {
           "stage": 2,
-          "name": "Breezwing",
-          "title": "Breeze Scout",
+          "name": "Notus Awakened",
+          "title": "South Wind Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_2/front.png",
@@ -1294,8 +1294,8 @@
         },
         {
           "stage": 3,
-          "name": "Windlance",
-          "title": "Wind Hunter",
+          "name": "Notus Ascendant",
+          "title": "South Wind Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_3/front.png",
@@ -1366,8 +1366,8 @@
         },
         {
           "stage": 4,
-          "name": "Caelistrike",
-          "title": "Sky Specialist",
+          "name": "Notus Divine",
+          "title": "South Wind Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_4/front.png",
@@ -1438,8 +1438,8 @@
         },
         {
           "stage": 5,
-          "name": "Skydart Stage 5",
-          "title": "Stage 5",
+          "name": "Notus Transcendent",
+          "title": "South Wind Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skydart/stage_5/front.png",
@@ -1512,7 +1512,7 @@
     },
     {
       "id": "zephmoth",
-      "name": "Zephmoth",
+      "name": "Aura",
       "element": "air",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -1521,8 +1521,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Zephmoth",
-          "title": "Breeze Moth",
+          "name": "Aura",
+          "title": "Living Breeze Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_1/front.png",
@@ -1593,8 +1593,8 @@
         },
         {
           "stage": 2,
-          "name": "Silkgale",
-          "title": "Silken Glider",
+          "name": "Aura Awakened",
+          "title": "Living Breeze Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_2/front.png",
@@ -1665,8 +1665,8 @@
         },
         {
           "stage": 3,
-          "name": "Aerolume",
-          "title": "Crescent Gale",
+          "name": "Aura Ascendant",
+          "title": "Living Breeze Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_3/front.png",
@@ -1737,8 +1737,8 @@
         },
         {
           "stage": 4,
-          "name": "Zephmoth Stage 4",
-          "title": "Stage 4",
+          "name": "Aura Divine",
+          "title": "Living Breeze Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_4/front.png",
@@ -1809,8 +1809,8 @@
         },
         {
           "stage": 5,
-          "name": "Zephmoth Stage 5",
-          "title": "Stage 5",
+          "name": "Aura Transcendent",
+          "title": "Living Breeze Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephmoth/stage_5/front.png",
@@ -1883,7 +1883,7 @@
     },
     {
       "id": "duskmink",
-      "name": "Duskmew",
+      "name": "Mafdet",
       "element": "dark",
       "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
@@ -1892,8 +1892,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Duskmew",
-          "title": "Shadow Kit",
+          "name": "Mafdet",
+          "title": "Silent Protector Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_1/front.png",
@@ -1964,8 +1964,8 @@
         },
         {
           "stage": 2,
-          "name": "Duskriven",
-          "title": "Gloom Prowler",
+          "name": "Mafdet Awakened",
+          "title": "Silent Protector Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_2/front.png",
@@ -2036,8 +2036,8 @@
         },
         {
           "stage": 3,
-          "name": "Nyxfang",
-          "title": "Midnight Stalker",
+          "name": "Mafdet Ascendant",
+          "title": "Silent Protector Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_3/front.png",
@@ -2108,8 +2108,8 @@
         },
         {
           "stage": 4,
-          "name": "Umbralyx",
-          "title": "Eclipse Sentinel",
+          "name": "Mafdet Divine",
+          "title": "Silent Protector Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_4/front.png",
@@ -2180,8 +2180,8 @@
         },
         {
           "stage": 5,
-          "name": "Eclipsyra",
-          "title": "Sovereign of the Violet Veil",
+          "name": "Mafdet Transcendent",
+          "title": "Silent Protector Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_5/front.png",
@@ -2254,7 +2254,7 @@
     },
     {
       "id": "noctyra",
-      "name": "Hexbone",
+      "name": "Anubis",
       "element": "dark",
       "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
@@ -2263,8 +2263,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Hexbone",
-          "title": "Bone Familiar",
+          "name": "Anubis",
+          "title": "Guide of Souls Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_1/front.png",
@@ -2335,8 +2335,8 @@
         },
         {
           "stage": 2,
-          "name": "Hexwisp",
-          "title": "Hex Apprentice",
+          "name": "Anubis Awakened",
+          "title": "Guide of Souls Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_2/front.png",
@@ -2407,8 +2407,8 @@
         },
         {
           "stage": 3,
-          "name": "Gravehex",
-          "title": "Skull Staff Adept",
+          "name": "Anubis Ascendant",
+          "title": "Guide of Souls Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_3/front.png",
@@ -2479,8 +2479,8 @@
         },
         {
           "stage": 4,
-          "name": "Ossimancer",
-          "title": "Grave Archmage",
+          "name": "Anubis Divine",
+          "title": "Guide of Souls Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_4/front.png",
@@ -2551,8 +2551,8 @@
         },
         {
           "stage": 5,
-          "name": "Necrovoid",
-          "title": "Eternal Soul Sovereign",
+          "name": "Anubis Transcendent",
+          "title": "Guide of Souls Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_5/front.png",
@@ -2625,7 +2625,7 @@
     },
     {
       "id": "shadillo",
-      "name": "Wraithhelm",
+      "name": "Osiris",
       "element": "dark",
       "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
@@ -2634,8 +2634,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Wraithhelm",
-          "title": "Haunted Helm",
+          "name": "Osiris",
+          "title": "Lord of Renewal Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_1/front.png",
@@ -2706,8 +2706,8 @@
         },
         {
           "stage": 2,
-          "name": "Shadeguard",
-          "title": "Phantom Squire",
+          "name": "Osiris Awakened",
+          "title": "Lord of Renewal Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_2/front.png",
@@ -2778,8 +2778,8 @@
         },
         {
           "stage": 3,
-          "name": "Grimblade",
-          "title": "Spectral Blade",
+          "name": "Osiris Ascendant",
+          "title": "Lord of Renewal Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_3/front.png",
@@ -2850,8 +2850,8 @@
         },
         {
           "stage": 4,
-          "name": "Wraithmarshal",
-          "title": "Wraith Commander",
+          "name": "Osiris Divine",
+          "title": "Lord of Renewal Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_4/front.png",
@@ -2922,8 +2922,8 @@
         },
         {
           "stage": 5,
-          "name": "Ebonreign",
-          "title": "Crown of the Abyss",
+          "name": "Osiris Transcendent",
+          "title": "Lord of Renewal Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_5/front.png",
@@ -2996,7 +2996,7 @@
     },
     {
       "id": "twilup",
-      "name": "Vargloom",
+      "name": "Wepwawet",
       "element": "dark",
       "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
@@ -3005,8 +3005,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Vargloom",
-          "title": "Gloom Cub",
+          "name": "Wepwawet",
+          "title": "Opener of Ways Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_1/front.png",
@@ -3077,8 +3077,8 @@
         },
         {
           "stage": 2,
-          "name": "Gloomfang",
-          "title": "Moon Stalker",
+          "name": "Wepwawet Awakened",
+          "title": "Opener of Ways Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_2/front.png",
@@ -3149,8 +3149,8 @@
         },
         {
           "stage": 3,
-          "name": "Vargclaw",
-          "title": "Shadow Ripper",
+          "name": "Wepwawet Ascendant",
+          "title": "Opener of Ways Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_3/front.png",
@@ -3221,8 +3221,8 @@
         },
         {
           "stage": 4,
-          "name": "Noctivarg",
-          "title": "Night Alpha",
+          "name": "Wepwawet Divine",
+          "title": "Opener of Ways Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_4/front.png",
@@ -3293,8 +3293,8 @@
         },
         {
           "stage": 5,
-          "name": "Eclipsehowl",
-          "title": "Eclipse Fenrir",
+          "name": "Wepwawet Transcendent",
+          "title": "Opener of Ways Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_5/front.png",
@@ -3367,7 +3367,7 @@
     },
     {
       "id": "vesperbat",
-      "name": "Nyxdrake",
+      "name": "Erebus",
       "element": "dark",
       "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
@@ -3376,8 +3376,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Nyxdrake",
-          "title": "Shadow Hatchling",
+          "name": "Erebus",
+          "title": "Primordial Darkness Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_1/front.png",
@@ -3448,8 +3448,8 @@
         },
         {
           "stage": 2,
-          "name": "Gloamwyrm",
-          "title": "Dusk Wyrm",
+          "name": "Erebus Awakened",
+          "title": "Primordial Darkness Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_2/front.png",
@@ -3520,8 +3520,8 @@
         },
         {
           "stage": 3,
-          "name": "Dreadrake",
-          "title": "Abyss Drake",
+          "name": "Erebus Ascendant",
+          "title": "Primordial Darkness Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_3/front.png",
@@ -3592,8 +3592,8 @@
         },
         {
           "stage": 4,
-          "name": "Umbravyrn",
-          "title": "Obsidian Dragon",
+          "name": "Erebus Divine",
+          "title": "Primordial Darkness Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_4/front.png",
@@ -3664,8 +3664,8 @@
         },
         {
           "stage": 5,
-          "name": "Nyxaroth",
-          "title": "Sovereign of the Void",
+          "name": "Erebus Transcendent",
+          "title": "Primordial Darkness Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_5/front.png",
@@ -3738,7 +3738,7 @@
     },
     {
       "id": "coilfin",
-      "name": "Coilfin",
+      "name": "Tlaloc",
       "element": "electric",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -3747,8 +3747,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Coilfin",
-          "title": "Current Fry",
+          "name": "Tlaloc",
+          "title": "Rainstorm Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_1/front.png",
@@ -3819,8 +3819,8 @@
         },
         {
           "stage": 2,
-          "name": "Arcglide",
-          "title": "Arc Swimmer",
+          "name": "Tlaloc Awakened",
+          "title": "Rainstorm Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_2/front.png",
@@ -3891,8 +3891,8 @@
         },
         {
           "stage": 3,
-          "name": "Stormknife",
-          "title": "Storm Knife",
+          "name": "Tlaloc Ascendant",
+          "title": "Rainstorm Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_3/front.png",
@@ -3963,8 +3963,8 @@
         },
         {
           "stage": 4,
-          "name": "Voltrifin",
-          "title": "Current Master",
+          "name": "Tlaloc Divine",
+          "title": "Rainstorm Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_4/front.png",
@@ -4035,8 +4035,8 @@
         },
         {
           "stage": 5,
-          "name": "Coilfin Stage 5",
-          "title": "Stage 5",
+          "name": "Tlaloc Transcendent",
+          "title": "Rainstorm Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/coilfin/stage_5/front.png",
@@ -4109,7 +4109,7 @@
     },
     {
       "id": "sparkit",
-      "name": "Sparkit",
+      "name": "Perun",
       "element": "electric",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -4118,8 +4118,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Sparkit",
-          "title": "Spark Pup",
+          "name": "Perun",
+          "title": "Thunder Oak Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_1/front.png",
@@ -4190,8 +4190,8 @@
         },
         {
           "stage": 2,
-          "name": "Volthop",
-          "title": "Voltage Hopper",
+          "name": "Perun Awakened",
+          "title": "Thunder Oak Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_2/front.png",
@@ -4262,8 +4262,8 @@
         },
         {
           "stage": 3,
-          "name": "Galvanroo",
-          "title": "Thunderbound",
+          "name": "Perun Ascendant",
+          "title": "Thunder Oak Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_3/front.png",
@@ -4334,8 +4334,8 @@
         },
         {
           "stage": 4,
-          "name": "Sparkit Stage 4",
-          "title": "Stage 4",
+          "name": "Perun Divine",
+          "title": "Thunder Oak Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_4/front.png",
@@ -4406,8 +4406,8 @@
         },
         {
           "stage": 5,
-          "name": "Sparkit Stage 5",
-          "title": "Stage 5",
+          "name": "Perun Transcendent",
+          "title": "Thunder Oak Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sparkit/stage_5/front.png",
@@ -4480,7 +4480,7 @@
     },
     {
       "id": "stormkid",
-      "name": "Stormkid",
+      "name": "Thor",
       "element": "electric",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -4489,8 +4489,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Stormkid",
-          "title": "Spark Kid",
+          "name": "Thor",
+          "title": "Thunder Guardian Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_1/front.png",
@@ -4561,8 +4561,8 @@
         },
         {
           "stage": 2,
-          "name": "Arckapra",
-          "title": "Arc Leaper",
+          "name": "Thor Awakened",
+          "title": "Thunder Guardian Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_2/front.png",
@@ -4633,8 +4633,8 @@
         },
         {
           "stage": 3,
-          "name": "Thundrhorn",
-          "title": "Thunder Sentinel",
+          "name": "Thor Ascendant",
+          "title": "Thunder Guardian Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_3/front.png",
@@ -4705,8 +4705,8 @@
         },
         {
           "stage": 4,
-          "name": "Mjolcapra",
-          "title": "Storm Hoof Guardian",
+          "name": "Thor Divine",
+          "title": "Thunder Guardian Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_4/front.png",
@@ -4777,8 +4777,8 @@
         },
         {
           "stage": 5,
-          "name": "Tempestang",
-          "title": "Sovereign of the Thunder Road",
+          "name": "Thor Transcendent",
+          "title": "Thunder Guardian Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormkid/stage_5/front.png",
@@ -4851,7 +4851,7 @@
     },
     {
       "id": "tempestral",
-      "name": "Tempestral",
+      "name": "Zeus",
       "element": "electric",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -4860,8 +4860,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Tempestral",
-          "title": "Spark Whelp",
+          "name": "Zeus",
+          "title": "Storm Sovereign Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_1/front.png",
@@ -4932,8 +4932,8 @@
         },
         {
           "stage": 2,
-          "name": "Sparkalon",
-          "title": "Thunder Glider",
+          "name": "Zeus Awakened",
+          "title": "Storm Sovereign Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_2/front.png",
@@ -5004,8 +5004,8 @@
         },
         {
           "stage": 3,
-          "name": "Fulmirax",
-          "title": "Storm Sentinel",
+          "name": "Zeus Ascendant",
+          "title": "Storm Sovereign Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_3/front.png",
@@ -5076,8 +5076,8 @@
         },
         {
           "stage": 4,
-          "name": "Stormvyr",
-          "title": "Thunder Guardian",
+          "name": "Zeus Divine",
+          "title": "Storm Sovereign Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_4/front.png",
@@ -5148,8 +5148,8 @@
         },
         {
           "stage": 5,
-          "name": "Tempestyr",
-          "title": "Sovereign of the Living Storm",
+          "name": "Zeus Transcendent",
+          "title": "Storm Sovereign Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tempestral/stage_5/front.png",
@@ -5222,7 +5222,7 @@
     },
     {
       "id": "voltalet",
-      "name": "Voltalet",
+      "name": "Indra",
       "element": "electric",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -5231,8 +5231,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Voltalet",
-          "title": "Spark Eaglet",
+          "name": "Indra",
+          "title": "Lightning King Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_1/front.png",
@@ -5303,8 +5303,8 @@
         },
         {
           "stage": 2,
-          "name": "Sparkeon",
-          "title": "Bolt Hunter",
+          "name": "Indra Awakened",
+          "title": "Lightning King Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_2/front.png",
@@ -5375,8 +5375,8 @@
         },
         {
           "stage": 3,
-          "name": "Aetovolt",
-          "title": "Storm Sentinel",
+          "name": "Indra Ascendant",
+          "title": "Lightning King Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_3/front.png",
@@ -5447,8 +5447,8 @@
         },
         {
           "stage": 4,
-          "name": "Fulguregal",
-          "title": "Thunder Herald",
+          "name": "Indra Divine",
+          "title": "Lightning King Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_4/front.png",
@@ -5519,8 +5519,8 @@
         },
         {
           "stage": 5,
-          "name": "Zephyreign",
-          "title": "Sovereign of the Crowned Storm",
+          "name": "Indra Transcendent",
+          "title": "Lightning King Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltalet/stage_5/front.png",
@@ -5593,7 +5593,7 @@
     },
     {
       "id": "broncalf",
-      "name": "Broncalf",
+      "name": "Agni",
       "element": "fire",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -5602,8 +5602,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Broncalf",
-          "title": "Forge Calf",
+          "name": "Agni",
+          "title": "Sacred Flame Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
@@ -5674,8 +5674,8 @@
         },
         {
           "stage": 2,
-          "name": "Furnox",
-          "title": "Ember Charger",
+          "name": "Agni Awakened",
+          "title": "Sacred Flame Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
@@ -5746,8 +5746,8 @@
         },
         {
           "stage": 3,
-          "name": "Cindertaur",
-          "title": "Furnace Sentinel",
+          "name": "Agni Ascendant",
+          "title": "Sacred Flame Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
@@ -5818,8 +5818,8 @@
         },
         {
           "stage": 4,
-          "name": "Vulcauro",
-          "title": "Bronze Guardian",
+          "name": "Agni Divine",
+          "title": "Sacred Flame Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
@@ -5890,8 +5890,8 @@
         },
         {
           "stage": 5,
-          "name": "Aethebron",
-          "title": "Sovereign of the Living Forge",
+          "name": "Agni Transcendent",
+          "title": "Sacred Flame Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
@@ -5964,7 +5964,7 @@
     },
     {
       "id": "emberlyn",
-      "name": "Emberlyn",
+      "name": "Sekhmet",
       "element": "fire",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -5973,8 +5973,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Emberlyn",
-          "title": "Ember Kit",
+          "name": "Sekhmet",
+          "title": "Solar Fury Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
@@ -6045,8 +6045,8 @@
         },
         {
           "stage": 2,
-          "name": "Searkit",
-          "title": "Searing Pouncer",
+          "name": "Sekhmet Awakened",
+          "title": "Solar Fury Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
@@ -6117,8 +6117,8 @@
         },
         {
           "stage": 3,
-          "name": "Flarelyn",
-          "title": "Blaze Sentinel",
+          "name": "Sekhmet Ascendant",
+          "title": "Solar Fury Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
@@ -6189,8 +6189,8 @@
         },
         {
           "stage": 4,
-          "name": "Pyrocar",
-          "title": "Inferno Guardian",
+          "name": "Sekhmet Divine",
+          "title": "Solar Fury Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
@@ -6261,8 +6261,8 @@
         },
         {
           "stage": 5,
-          "name": "Solcarion",
-          "title": "Sovereign of the Golden Cinder",
+          "name": "Sekhmet Transcendent",
+          "title": "Solar Fury Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
@@ -6335,7 +6335,7 @@
     },
     {
       "id": "flampio",
-      "name": "Flampio",
+      "name": "Pele",
       "element": "fire",
       "identitySource": "docs/monster-restructure/strict-battle-reference.png",
       "finalStage": 5,
@@ -6344,8 +6344,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Flampio",
-          "title": "Ember Cub",
+          "name": "Pele",
+          "title": "Volcanic Heart Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
@@ -6416,8 +6416,8 @@
         },
         {
           "stage": 2,
-          "name": "Pyrox",
-          "title": "Flame Pup",
+          "name": "Pele Awakened",
+          "title": "Volcanic Heart Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
@@ -6488,8 +6488,8 @@
         },
         {
           "stage": 3,
-          "name": "Infernix",
-          "title": "Blazing Stalker",
+          "name": "Pele Ascendant",
+          "title": "Volcanic Heart Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
@@ -6560,8 +6560,8 @@
         },
         {
           "stage": 4,
-          "name": "Valorion",
-          "title": "Inferno Guardian",
+          "name": "Pele Divine",
+          "title": "Volcanic Heart Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
@@ -6632,8 +6632,8 @@
         },
         {
           "stage": 5,
-          "name": "Solaris",
-          "title": "Eternal Flame",
+          "name": "Pele Transcendent",
+          "title": "Volcanic Heart Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
@@ -6706,7 +6706,7 @@
     },
     {
       "id": "glovik",
-      "name": "Glovik",
+      "name": "Kagutsuchi",
       "element": "fire",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -6715,8 +6715,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Glovik",
-          "title": "Ember Chick",
+          "name": "Kagutsuchi",
+          "title": "Born of Fire Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
@@ -6787,8 +6787,8 @@
         },
         {
           "stage": 2,
-          "name": "Embercrest",
-          "title": "Flare Caller",
+          "name": "Kagutsuchi Awakened",
+          "title": "Born of Fire Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
@@ -6859,8 +6859,8 @@
         },
         {
           "stage": 3,
-          "name": "Pyrochante",
-          "title": "Dawn Sentinel",
+          "name": "Kagutsuchi Ascendant",
+          "title": "Born of Fire Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
@@ -6931,8 +6931,8 @@
         },
         {
           "stage": 4,
-          "name": "Cindervard",
-          "title": "Cinder Herald",
+          "name": "Kagutsuchi Divine",
+          "title": "Born of Fire Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
@@ -7003,8 +7003,8 @@
         },
         {
           "stage": 5,
-          "name": "Ragnarokar",
-          "title": "Sovereign of the Last Dawn",
+          "name": "Kagutsuchi Transcendent",
+          "title": "Born of Fire Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
@@ -7077,7 +7077,7 @@
     },
     {
       "id": "pyrekit",
-      "name": "Pyrekit",
+      "name": "Hestia",
       "element": "fire",
       "identitySource": "docs/poster-monsters/designs.json",
       "finalStage": 5,
@@ -7086,8 +7086,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Pyrekit",
-          "title": "Little Spark",
+          "name": "Hestia",
+          "title": "Hearth Keeper Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
@@ -7158,8 +7158,8 @@
         },
         {
           "stage": 2,
-          "name": "Flaruff",
-          "title": "Flame Scout",
+          "name": "Hestia Awakened",
+          "title": "Hearth Keeper Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
@@ -7230,8 +7230,8 @@
         },
         {
           "stage": 3,
-          "name": "Cindervulp",
-          "title": "Ember Prowler",
+          "name": "Hestia Ascendant",
+          "title": "Hearth Keeper Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
@@ -7302,8 +7302,8 @@
         },
         {
           "stage": 4,
-          "name": "Ignarion",
-          "title": "Blaze Guardian",
+          "name": "Hestia Divine",
+          "title": "Hearth Keeper Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
@@ -7374,8 +7374,8 @@
         },
         {
           "stage": 5,
-          "name": "Solvyr",
-          "title": "Sovereign of the Dawnfire",
+          "name": "Hestia Transcendent",
+          "title": "Hearth Keeper Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
@@ -7448,7 +7448,7 @@
     },
     {
       "id": "frosthind",
-      "name": "Frosthind",
+      "name": "Skadi",
       "element": "ice",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -7457,8 +7457,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Frosthind",
-          "title": "Snow Fawn",
+          "name": "Skadi",
+          "title": "Winter Hunt Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_1/front.png",
@@ -7529,8 +7529,8 @@
         },
         {
           "stage": 2,
-          "name": "Glacerin",
-          "title": "Rime Runner",
+          "name": "Skadi Awakened",
+          "title": "Winter Hunt Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_2/front.png",
@@ -7601,8 +7601,8 @@
         },
         {
           "stage": 3,
-          "name": "Keryniva",
-          "title": "Frost Sentinel",
+          "name": "Skadi Ascendant",
+          "title": "Winter Hunt Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_3/front.png",
@@ -7673,8 +7673,8 @@
         },
         {
           "stage": 4,
-          "name": "Aurorhind",
-          "title": "Golden Winter Guardian",
+          "name": "Skadi Divine",
+          "title": "Winter Hunt Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_4/front.png",
@@ -7745,8 +7745,8 @@
         },
         {
           "stage": 5,
-          "name": "Crysohart",
-          "title": "Sovereign of the Silent Snows",
+          "name": "Skadi Transcendent",
+          "title": "Winter Hunt Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frosthind/stage_5/front.png",
@@ -7819,7 +7819,7 @@
     },
     {
       "id": "frostpin",
-      "name": "Frostpin",
+      "name": "Khione",
       "element": "ice",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -7828,8 +7828,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Frostpin",
-          "title": "Snow Chick",
+          "name": "Khione",
+          "title": "Falling Snow Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_1/front.png",
@@ -7900,8 +7900,8 @@
         },
         {
           "stage": 2,
-          "name": "Icewaddle",
-          "title": "Ice Walker",
+          "name": "Khione Awakened",
+          "title": "Falling Snow Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_2/front.png",
@@ -7972,8 +7972,8 @@
         },
         {
           "stage": 3,
-          "name": "Glacipenn",
-          "title": "Glacier Diver",
+          "name": "Khione Ascendant",
+          "title": "Falling Snow Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_3/front.png",
@@ -8044,8 +8044,8 @@
         },
         {
           "stage": 4,
-          "name": "Frostpin Stage 4",
-          "title": "Stage 4",
+          "name": "Khione Divine",
+          "title": "Falling Snow Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_4/front.png",
@@ -8116,8 +8116,8 @@
         },
         {
           "stage": 5,
-          "name": "Frostpin Stage 5",
-          "title": "Stage 5",
+          "name": "Khione Transcendent",
+          "title": "Falling Snow Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostpin/stage_5/front.png",
@@ -8190,7 +8190,7 @@
     },
     {
       "id": "rimecalf",
-      "name": "Rimecalf",
+      "name": "Ymir",
       "element": "ice",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -8199,8 +8199,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Rimecalf",
-          "title": "Rime Calf",
+          "name": "Ymir",
+          "title": "Primordial Frost Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_1/front.png",
@@ -8271,8 +8271,8 @@
         },
         {
           "stage": 2,
-          "name": "Frostudder",
-          "title": "Salt Grazer",
+          "name": "Ymir Awakened",
+          "title": "Primordial Frost Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_2/front.png",
@@ -8343,8 +8343,8 @@
         },
         {
           "stage": 3,
-          "name": "Nivabosk",
-          "title": "Glacier Sentinel",
+          "name": "Ymir Ascendant",
+          "title": "Primordial Frost Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_3/front.png",
@@ -8415,8 +8415,8 @@
         },
         {
           "stage": 4,
-          "name": "Audhumorn",
-          "title": "Primordial Guardian",
+          "name": "Ymir Divine",
+          "title": "Primordial Frost Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_4/front.png",
@@ -8487,8 +8487,8 @@
         },
         {
           "stage": 5,
-          "name": "Primafrost",
-          "title": "Sovereign of the First Winter",
+          "name": "Ymir Transcendent",
+          "title": "Primordial Frost Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimecalf/stage_5/front.png",
@@ -8561,7 +8561,7 @@
     },
     {
       "id": "rimeursa",
-      "name": "Rimeursa",
+      "name": "Morana",
       "element": "ice",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -8570,8 +8570,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Rimeursa",
-          "title": "Snow Cub",
+          "name": "Morana",
+          "title": "Winter's End Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_1/front.png",
@@ -8642,8 +8642,8 @@
         },
         {
           "stage": 2,
-          "name": "Frostcub",
-          "title": "Frost Wanderer",
+          "name": "Morana Awakened",
+          "title": "Winter's End Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_2/front.png",
@@ -8714,8 +8714,8 @@
         },
         {
           "stage": 3,
-          "name": "Glacibear",
-          "title": "Glacier Sentinel",
+          "name": "Morana Ascendant",
+          "title": "Winter's End Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_3/front.png",
@@ -8786,8 +8786,8 @@
         },
         {
           "stage": 4,
-          "name": "Borealorn",
-          "title": "Aurora Guardian",
+          "name": "Morana Divine",
+          "title": "Winter's End Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_4/front.png",
@@ -8858,8 +8858,8 @@
         },
         {
           "stage": 5,
-          "name": "Arcturion",
-          "title": "Sovereign of the Frozen North",
+          "name": "Morana Transcendent",
+          "title": "Winter's End Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rimeursa/stage_5/front.png",
@@ -8932,7 +8932,7 @@
     },
     {
       "id": "snowlet",
-      "name": "Snowlet",
+      "name": "Ullr",
       "element": "ice",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -8941,8 +8941,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Snowlet",
-          "title": "Snow Cub",
+          "name": "Ullr",
+          "title": "Snow Hunter Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_1/front.png",
@@ -9013,8 +9013,8 @@
         },
         {
           "stage": 2,
-          "name": "Rimeprowler",
-          "title": "Rime Scout",
+          "name": "Ullr Awakened",
+          "title": "Snow Hunter Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_2/front.png",
@@ -9085,8 +9085,8 @@
         },
         {
           "stage": 3,
-          "name": "Frostlynx",
-          "title": "Frost Prowler",
+          "name": "Ullr Ascendant",
+          "title": "Snow Hunter Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_3/front.png",
@@ -9157,8 +9157,8 @@
         },
         {
           "stage": 4,
-          "name": "Borealynx",
-          "title": "Alpine Guardian",
+          "name": "Ullr Divine",
+          "title": "Snow Hunter Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_4/front.png",
@@ -9229,8 +9229,8 @@
         },
         {
           "stage": 5,
-          "name": "Snowlet Stage 5",
-          "title": "Stage 5",
+          "name": "Ullr Transcendent",
+          "title": "Snow Hunter Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/snowlet/stage_5/front.png",
@@ -9303,7 +9303,7 @@
     },
     {
       "id": "barkskip",
-      "name": "Fawnleaf",
+      "name": "Cernunnos",
       "element": "land",
       "identitySource": "User-supplied Forest Stag Evolution Lineup-5.png (2026-11-24)",
       "finalStage": 5,
@@ -9312,8 +9312,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Fawnleaf",
-          "title": "Forest Fawn",
+          "name": "Cernunnos",
+          "title": "Antlered Wilds Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
@@ -9384,8 +9384,8 @@
         },
         {
           "stage": 2,
-          "name": "Briarhart",
-          "title": "Briar Antlers",
+          "name": "Cernunnos Awakened",
+          "title": "Antlered Wilds Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
@@ -9456,8 +9456,8 @@
         },
         {
           "stage": 3,
-          "name": "Bloomstag",
-          "title": "Bloom Stag",
+          "name": "Cernunnos Ascendant",
+          "title": "Antlered Wilds Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
@@ -9528,8 +9528,8 @@
         },
         {
           "stage": 4,
-          "name": "Sylvanhart",
-          "title": "Grove Monarch",
+          "name": "Cernunnos Divine",
+          "title": "Antlered Wilds Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
@@ -9600,8 +9600,8 @@
         },
         {
           "stage": 5,
-          "name": "Cervalyth",
-          "title": "Ancient Forest Crown",
+          "name": "Cernunnos Transcendent",
+          "title": "Antlered Wilds Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
@@ -9674,7 +9674,7 @@
     },
     {
       "id": "bramblekin",
-      "name": "Vineslink",
+      "name": "Demeter",
       "element": "land",
       "identitySource": "User-supplied Neon Forest Serpent Evolution Lineup-2.png (2026-11-24)",
       "finalStage": 5,
@@ -9683,8 +9683,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Vineslink",
-          "title": "Vine Hatchling",
+          "name": "Demeter",
+          "title": "Harvest Cycle Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
@@ -9755,8 +9755,8 @@
         },
         {
           "stage": 2,
-          "name": "Coilbud",
-          "title": "Leaf Coil",
+          "name": "Demeter Awakened",
+          "title": "Harvest Cycle Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
@@ -9827,8 +9827,8 @@
         },
         {
           "stage": 3,
-          "name": "Thorncoil",
-          "title": "Briar Serpent",
+          "name": "Demeter Ascendant",
+          "title": "Harvest Cycle Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
@@ -9899,8 +9899,8 @@
         },
         {
           "stage": 4,
-          "name": "Sylvaserp",
-          "title": "Canopy Serpent",
+          "name": "Demeter Divine",
+          "title": "Harvest Cycle Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
@@ -9971,8 +9971,8 @@
         },
         {
           "stage": 5,
-          "name": "Viridra",
-          "title": "Emerald Worldcoil",
+          "name": "Demeter Transcendent",
+          "title": "Harvest Cycle Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
@@ -10045,7 +10045,7 @@
     },
     {
       "id": "leafkit",
-      "name": "Flutterleaf",
+      "name": "Persephone",
       "element": "land",
       "identitySource": "User-supplied Forest Spirit Evolution Lineup-4.png (2026-11-24)",
       "finalStage": 5,
@@ -10054,8 +10054,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Flutterleaf",
-          "title": "Leaf Spirit",
+          "name": "Persephone",
+          "title": "Spring's Return Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
@@ -10126,8 +10126,8 @@
         },
         {
           "stage": 2,
-          "name": "Budwing",
-          "title": "Bud Glider",
+          "name": "Persephone Awakened",
+          "title": "Spring's Return Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
@@ -10198,8 +10198,8 @@
         },
         {
           "stage": 3,
-          "name": "Sylphbloom",
-          "title": "Forest Sylph",
+          "name": "Persephone Ascendant",
+          "title": "Spring's Return Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
@@ -10270,8 +10270,8 @@
         },
         {
           "stage": 4,
-          "name": "Verdantwing",
-          "title": "Canopy Monarch",
+          "name": "Persephone Divine",
+          "title": "Spring's Return Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
@@ -10342,8 +10342,8 @@
         },
         {
           "stage": 5,
-          "name": "Sylvarion",
-          "title": "Sovereign of Verdure",
+          "name": "Persephone Transcendent",
+          "title": "Spring's Return Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
@@ -10416,7 +10416,7 @@
     },
     {
       "id": "mosshellet",
-      "name": "Mosskip",
+      "name": "Heket",
       "element": "land",
       "identitySource": "User-supplied Frog Guardian Evolution Lineup-1.png (2026-11-24)",
       "finalStage": 5,
@@ -10425,8 +10425,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Mosskip",
-          "title": "Leaf Hopper",
+          "name": "Heket",
+          "title": "Life Springs Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
@@ -10497,8 +10497,8 @@
         },
         {
           "stage": 2,
-          "name": "Budtoad",
-          "title": "Bud Toad",
+          "name": "Heket Awakened",
+          "title": "Life Springs Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
@@ -10569,8 +10569,8 @@
         },
         {
           "stage": 3,
-          "name": "Bloomcroak",
-          "title": "Lotus Croaker",
+          "name": "Heket Ascendant",
+          "title": "Life Springs Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
@@ -10641,8 +10641,8 @@
         },
         {
           "stage": 4,
-          "name": "Groveback",
-          "title": "Living Grove",
+          "name": "Heket Divine",
+          "title": "Life Springs Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
@@ -10713,8 +10713,8 @@
         },
         {
           "stage": 5,
-          "name": "Verdantoad",
-          "title": "Evergreen Titan",
+          "name": "Heket Transcendent",
+          "title": "Life Springs Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
@@ -10787,7 +10787,7 @@
     },
     {
       "id": "tuskroot",
-      "name": "Sproutscale",
+      "name": "Pan",
       "element": "land",
       "identitySource": "User-supplied Nature Lizard Evolution Lineup-3.png (2026-11-24)",
       "finalStage": 5,
@@ -10796,8 +10796,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Sproutscale",
-          "title": "Leaf Lizard",
+          "name": "Pan",
+          "title": "Wild Heart Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
@@ -10868,8 +10868,8 @@
         },
         {
           "stage": 2,
-          "name": "Fernscale",
-          "title": "Fern Prowler",
+          "name": "Pan Awakened",
+          "title": "Wild Heart Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
@@ -10940,8 +10940,8 @@
         },
         {
           "stage": 3,
-          "name": "Briarlisk",
-          "title": "Briar Basilisk",
+          "name": "Pan Ascendant",
+          "title": "Wild Heart Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
@@ -11012,8 +11012,8 @@
         },
         {
           "stage": 4,
-          "name": "Grovebasilisk",
-          "title": "Grove Basilisk",
+          "name": "Pan Divine",
+          "title": "Wild Heart Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
@@ -11084,8 +11084,8 @@
         },
         {
           "stage": 5,
-          "name": "Sylvadrake",
-          "title": "Verdant Colossus",
+          "name": "Pan Transcendent",
+          "title": "Wild Heart Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
@@ -11158,7 +11158,7 @@
     },
     {
       "id": "auram",
-      "name": "Auram",
+      "name": "Ra",
       "element": "light",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -11167,8 +11167,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Auram",
-          "title": "Golden Lamb",
+          "name": "Ra",
+          "title": "Solar Radiance Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_1/front.png",
@@ -11239,8 +11239,8 @@
         },
         {
           "stage": 2,
-          "name": "Gildleece",
-          "title": "Gleam Grazer",
+          "name": "Ra Awakened",
+          "title": "Solar Radiance Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_2/front.png",
@@ -11311,8 +11311,8 @@
         },
         {
           "stage": 3,
-          "name": "Chrysolamb",
-          "title": "Fleece Sentinel",
+          "name": "Ra Ascendant",
+          "title": "Solar Radiance Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_3/front.png",
@@ -11383,8 +11383,8 @@
         },
         {
           "stage": 4,
-          "name": "Helioram",
-          "title": "Radiant Ram Guardian",
+          "name": "Ra Divine",
+          "title": "Solar Radiance Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_4/front.png",
@@ -11455,8 +11455,8 @@
         },
         {
           "stage": 5,
-          "name": "Aureomnos",
-          "title": "Sovereign of the Golden Fleece",
+          "name": "Ra Transcendent",
+          "title": "Solar Radiance Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/auram/stage_5/front.png",
@@ -11529,7 +11529,7 @@
     },
     {
       "id": "dayfoal",
-      "name": "Dayfoal",
+      "name": "Eos",
       "element": "light",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -11538,8 +11538,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Dayfoal",
-          "title": "Dawn Foal",
+          "name": "Eos",
+          "title": "Dawn's Promise Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_1/front.png",
@@ -11610,8 +11610,8 @@
         },
         {
           "stage": 2,
-          "name": "Dawnstride",
-          "title": "Firstlight Runner",
+          "name": "Eos Awakened",
+          "title": "Dawn's Promise Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_2/front.png",
@@ -11682,8 +11682,8 @@
         },
         {
           "stage": 3,
-          "name": "Solfax",
-          "title": "Day Sentinel",
+          "name": "Eos Ascendant",
+          "title": "Dawn's Promise Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_3/front.png",
@@ -11754,8 +11754,8 @@
         },
         {
           "stage": 4,
-          "name": "Daymane",
-          "title": "Sunmane Guardian",
+          "name": "Eos Divine",
+          "title": "Dawn's Promise Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_4/front.png",
@@ -11826,8 +11826,8 @@
         },
         {
           "stage": 5,
-          "name": "Skinfaryth",
-          "title": "Sovereign of the Unbroken Dawn",
+          "name": "Eos Transcendent",
+          "title": "Dawn's Promise Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dayfoal/stage_5/front.png",
@@ -11900,7 +11900,7 @@
     },
     {
       "id": "glimbug",
-      "name": "Glimbug",
+      "name": "Ushas",
       "element": "light",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -11909,8 +11909,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Glimbug",
-          "title": "Little Lantern",
+          "name": "Ushas",
+          "title": "First Light Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_1/front.png",
@@ -11981,8 +11981,8 @@
         },
         {
           "stage": 2,
-          "name": "Luminsect",
-          "title": "Gleam Scout",
+          "name": "Ushas Awakened",
+          "title": "First Light Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_2/front.png",
@@ -12053,8 +12053,8 @@
         },
         {
           "stage": 3,
-          "name": "Aurabeetle",
-          "title": "Lantern Guardian",
+          "name": "Ushas Ascendant",
+          "title": "First Light Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_3/front.png",
@@ -12125,8 +12125,8 @@
         },
         {
           "stage": 4,
-          "name": "Glimbug Stage 4",
-          "title": "Stage 4",
+          "name": "Ushas Divine",
+          "title": "First Light Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_4/front.png",
@@ -12197,8 +12197,8 @@
         },
         {
           "stage": 5,
-          "name": "Glimbug Stage 5",
-          "title": "Stage 5",
+          "name": "Ushas Transcendent",
+          "title": "First Light Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glimbug/stage_5/front.png",
@@ -12271,7 +12271,7 @@
     },
     {
       "id": "lumink",
-      "name": "Lumink",
+      "name": "Baldr",
       "element": "light",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -12280,8 +12280,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Lumink",
-          "title": "Gleam Kit",
+          "name": "Baldr",
+          "title": "Radiant Grace Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_1/front.png",
@@ -12352,8 +12352,8 @@
         },
         {
           "stage": 2,
-          "name": "Gleamink",
-          "title": "Dawn Scout",
+          "name": "Baldr Awakened",
+          "title": "Radiant Grace Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_2/front.png",
@@ -12424,8 +12424,8 @@
         },
         {
           "stage": 3,
-          "name": "Auravell",
-          "title": "Radiant Prowler",
+          "name": "Baldr Ascendant",
+          "title": "Radiant Grace Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_3/front.png",
@@ -12496,8 +12496,8 @@
         },
         {
           "stage": 4,
-          "name": "Solermine",
-          "title": "Dawn Guardian",
+          "name": "Baldr Divine",
+          "title": "Radiant Grace Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_4/front.png",
@@ -12568,8 +12568,8 @@
         },
         {
           "stage": 5,
-          "name": "Lumink Stage 5",
-          "title": "Stage 5",
+          "name": "Baldr Transcendent",
+          "title": "Radiant Grace Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lumink/stage_5/front.png",
@@ -12642,7 +12642,7 @@
     },
     {
       "id": "prismwyr",
-      "name": "Prismwyr",
+      "name": "Apollo",
       "element": "light",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -12651,8 +12651,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Prismwyr",
-          "title": "Prism Hatchling",
+          "name": "Apollo",
+          "title": "Light and Clarity Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_1/front.png",
@@ -12723,8 +12723,8 @@
         },
         {
           "stage": 2,
-          "name": "Gleamdrake",
-          "title": "Gleam Drake",
+          "name": "Apollo Awakened",
+          "title": "Light and Clarity Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_2/front.png",
@@ -12795,8 +12795,8 @@
         },
         {
           "stage": 3,
-          "name": "Spectryx",
-          "title": "Radiant Sentinel",
+          "name": "Apollo Ascendant",
+          "title": "Light and Clarity Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_3/front.png",
@@ -12867,8 +12867,8 @@
         },
         {
           "stage": 4,
-          "name": "Auracryst",
-          "title": "Crystal Guardian",
+          "name": "Apollo Divine",
+          "title": "Light and Clarity Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_4/front.png",
@@ -12939,8 +12939,8 @@
         },
         {
           "stage": 5,
-          "name": "Prismalith",
-          "title": "Sovereign of the First Light",
+          "name": "Apollo Transcendent",
+          "title": "Light and Clarity Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismwyr/stage_5/front.png",
@@ -13013,7 +13013,7 @@
     },
     {
       "id": "hoardlet",
-      "name": "Hoardlet",
+      "name": "Nergal",
       "element": "poison",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -13022,8 +13022,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Hoardlet",
-          "title": "Venom Hatchling",
+          "name": "Nergal",
+          "title": "Plague Fire Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_1/front.png",
@@ -13094,8 +13094,8 @@
         },
         {
           "stage": 2,
-          "name": "Gloomscale",
-          "title": "Toxic Prowler",
+          "name": "Nergal Awakened",
+          "title": "Plague Fire Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_2/front.png",
@@ -13166,8 +13166,8 @@
         },
         {
           "stage": 3,
-          "name": "Fafnoryx",
-          "title": "Hoard Sentinel",
+          "name": "Nergal Ascendant",
+          "title": "Plague Fire Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_3/front.png",
@@ -13238,8 +13238,8 @@
         },
         {
           "stage": 4,
-          "name": "Vaultdrake",
-          "title": "Venom Vault Guardian",
+          "name": "Nergal Divine",
+          "title": "Plague Fire Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_4/front.png",
@@ -13310,8 +13310,8 @@
         },
         {
           "stage": 5,
-          "name": "Avarith",
-          "title": "Sovereign of the Cursed Gold",
+          "name": "Nergal Transcendent",
+          "title": "Plague Fire Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/hoardlet/stage_5/front.png",
@@ -13384,7 +13384,7 @@
     },
     {
       "id": "mirecoil",
-      "name": "Mirecoil",
+      "name": "Wadjet",
       "element": "poison",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -13393,8 +13393,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Mirecoil",
-          "title": "Marsh Nymph",
+          "name": "Wadjet",
+          "title": "Venom Sentinel Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_1/front.png",
@@ -13465,8 +13465,8 @@
         },
         {
           "stage": 2,
-          "name": "Venenewt",
-          "title": "Venom Newt",
+          "name": "Wadjet Awakened",
+          "title": "Venom Sentinel Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_2/front.png",
@@ -13537,8 +13537,8 @@
         },
         {
           "stage": 3,
-          "name": "Miaserp",
-          "title": "Mire Sentinel",
+          "name": "Wadjet Ascendant",
+          "title": "Venom Sentinel Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_3/front.png",
@@ -13609,8 +13609,8 @@
         },
         {
           "stage": 4,
-          "name": "Bogwyrm",
-          "title": "Miasma Guardian",
+          "name": "Wadjet Divine",
+          "title": "Venom Sentinel Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_4/front.png",
@@ -13681,8 +13681,8 @@
         },
         {
           "stage": 5,
-          "name": "Viridra",
-          "title": "Sovereign of the Silent Marsh",
+          "name": "Wadjet Transcendent",
+          "title": "Venom Sentinel Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mirecoil/stage_5/front.png",
@@ -13755,7 +13755,7 @@
     },
     {
       "id": "stinglet",
-      "name": "Stinglet",
+      "name": "Serket",
       "element": "poison",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -13764,8 +13764,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Stinglet",
-          "title": "Venom Nymph",
+          "name": "Serket",
+          "title": "Scorpion Guardian Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_1/front.png",
@@ -13836,8 +13836,8 @@
         },
         {
           "stage": 2,
-          "name": "Acriven",
-          "title": "Mire Pincer",
+          "name": "Serket Awakened",
+          "title": "Scorpion Guardian Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_2/front.png",
@@ -13908,8 +13908,8 @@
         },
         {
           "stage": 3,
-          "name": "Scorpivex",
-          "title": "Poison Sentinel",
+          "name": "Serket Ascendant",
+          "title": "Scorpion Guardian Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_3/front.png",
@@ -13980,8 +13980,8 @@
         },
         {
           "stage": 4,
-          "name": "Orionsting",
-          "title": "Astral Sting Guardian",
+          "name": "Serket Divine",
+          "title": "Scorpion Guardian Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_4/front.png",
@@ -14052,8 +14052,8 @@
         },
         {
           "stage": 5,
-          "name": "Scorpiarch",
-          "title": "Sovereign of the Emerald Venom",
+          "name": "Serket Transcendent",
+          "title": "Scorpion Guardian Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stinglet/stage_5/front.png",
@@ -14126,7 +14126,7 @@
     },
     {
       "id": "toxitoad",
-      "name": "Toxitoad",
+      "name": "Asclepius",
       "element": "poison",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -14135,8 +14135,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Toxitoad",
-          "title": "Jade Froglet",
+          "name": "Asclepius",
+          "title": "Poison and Remedy Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_1/front.png",
@@ -14207,8 +14207,8 @@
         },
         {
           "stage": 2,
-          "name": "Venumper",
-          "title": "Venom Hopper",
+          "name": "Asclepius Awakened",
+          "title": "Poison and Remedy Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_2/front.png",
@@ -14279,8 +14279,8 @@
         },
         {
           "stage": 3,
-          "name": "Viridart",
-          "title": "Dart Guardian",
+          "name": "Asclepius Ascendant",
+          "title": "Poison and Remedy Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_3/front.png",
@@ -14351,8 +14351,8 @@
         },
         {
           "stage": 4,
-          "name": "Toxitoad Stage 4",
-          "title": "Stage 4",
+          "name": "Asclepius Divine",
+          "title": "Poison and Remedy Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_4/front.png",
@@ -14423,8 +14423,8 @@
         },
         {
           "stage": 5,
-          "name": "Toxitoad Stage 5",
-          "title": "Stage 5",
+          "name": "Asclepius Transcendent",
+          "title": "Poison and Remedy Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/toxitoad/stage_5/front.png",
@@ -14497,7 +14497,7 @@
     },
     {
       "id": "venslug",
-      "name": "Venslug",
+      "name": "Namtar",
       "element": "poison",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -14506,8 +14506,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Venslug",
-          "title": "Venomlet",
+          "name": "Namtar",
+          "title": "Blight Keeper Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_1/front.png",
@@ -14578,8 +14578,8 @@
         },
         {
           "stage": 2,
-          "name": "Miasmoll",
-          "title": "Toxin Crawler",
+          "name": "Namtar Awakened",
+          "title": "Blight Keeper Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_2/front.png",
@@ -14650,8 +14650,8 @@
         },
         {
           "stage": 3,
-          "name": "Venudra",
-          "title": "Reef Specialist",
+          "name": "Namtar Ascendant",
+          "title": "Blight Keeper Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_3/front.png",
@@ -14722,8 +14722,8 @@
         },
         {
           "stage": 4,
-          "name": "Toxibranch",
-          "title": "Venom Veil",
+          "name": "Namtar Divine",
+          "title": "Blight Keeper Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_4/front.png",
@@ -14794,8 +14794,8 @@
         },
         {
           "stage": 5,
-          "name": "Venslug Stage 5",
-          "title": "Stage 5",
+          "name": "Namtar Transcendent",
+          "title": "Blight Keeper Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venslug/stage_5/front.png",
@@ -14868,7 +14868,7 @@
     },
     {
       "id": "lunabun",
-      "name": "Lunabun",
+      "name": "Chang'e",
       "element": "psychic",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -14877,8 +14877,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Lunabun",
-          "title": "Dream Kit",
+          "name": "Chang'e",
+          "title": "Lunar Dreams Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_1/front.png",
@@ -14949,8 +14949,8 @@
         },
         {
           "stage": 2,
-          "name": "Crescentle",
-          "title": "Moon Hopper",
+          "name": "Chang'e Awakened",
+          "title": "Lunar Dreams Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_2/front.png",
@@ -15021,8 +15021,8 @@
         },
         {
           "stage": 3,
-          "name": "Jackalune",
-          "title": "Astral Sentinel",
+          "name": "Chang'e Ascendant",
+          "title": "Lunar Dreams Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_3/front.png",
@@ -15093,8 +15093,8 @@
         },
         {
           "stage": 4,
-          "name": "Astralop",
-          "title": "Dream Guardian",
+          "name": "Chang'e Divine",
+          "title": "Lunar Dreams Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_4/front.png",
@@ -15165,8 +15165,8 @@
         },
         {
           "stage": 5,
-          "name": "Selunarch",
-          "title": "Sovereign of the Moonlit Mind",
+          "name": "Chang'e Transcendent",
+          "title": "Lunar Dreams Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_5/front.png",
@@ -15239,7 +15239,7 @@
     },
     {
       "id": "mistfoal",
-      "name": "Mistfoal",
+      "name": "Odin",
       "element": "psychic",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -15248,8 +15248,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Mistfoal",
-          "title": "Mist Foal",
+          "name": "Odin",
+          "title": "Hidden Wisdom Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_1/front.png",
@@ -15320,8 +15320,8 @@
         },
         {
           "stage": 2,
-          "name": "Runetrot",
-          "title": "Rune Trotter",
+          "name": "Odin Awakened",
+          "title": "Hidden Wisdom Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_2/front.png",
@@ -15392,8 +15392,8 @@
         },
         {
           "stage": 3,
-          "name": "Sleipvyr",
-          "title": "Veil Sentinel",
+          "name": "Odin Ascendant",
+          "title": "Hidden Wisdom Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_3/front.png",
@@ -15464,8 +15464,8 @@
         },
         {
           "stage": 4,
-          "name": "Odinstep",
-          "title": "Dreamroad Guardian",
+          "name": "Odin Divine",
+          "title": "Hidden Wisdom Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_4/front.png",
@@ -15536,8 +15536,8 @@
         },
         {
           "stage": 5,
-          "name": "Veilnir",
-          "title": "Sovereign of the Eightfold Path",
+          "name": "Odin Transcendent",
+          "title": "Hidden Wisdom Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_5/front.png",
@@ -15610,7 +15610,7 @@
     },
     {
       "id": "orblet",
-      "name": "Orblet",
+      "name": "Thoth",
       "element": "psychic",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -15619,8 +15619,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Orblet",
-          "title": "Dreamlet",
+          "name": "Thoth",
+          "title": "Mind Scribe Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_1/front.png",
@@ -15691,8 +15691,8 @@
         },
         {
           "stage": 2,
-          "name": "Mindmantle",
-          "title": "Mind Glider",
+          "name": "Thoth Awakened",
+          "title": "Mind Scribe Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_2/front.png",
@@ -15763,8 +15763,8 @@
         },
         {
           "stage": 3,
-          "name": "Seercuttle",
-          "title": "Pattern Seer",
+          "name": "Thoth Ascendant",
+          "title": "Mind Scribe Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_3/front.png",
@@ -15835,8 +15835,8 @@
         },
         {
           "stage": 4,
-          "name": "Astracuttle",
-          "title": "Reverie Master",
+          "name": "Thoth Divine",
+          "title": "Mind Scribe Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_4/front.png",
@@ -15907,8 +15907,8 @@
         },
         {
           "stage": 5,
-          "name": "Orblet Stage 5",
-          "title": "Stage 5",
+          "name": "Thoth Transcendent",
+          "title": "Mind Scribe Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/orblet/stage_5/front.png",
@@ -15981,7 +15981,7 @@
     },
     {
       "id": "riddlekit",
-      "name": "Riddlekit",
+      "name": "Hermes",
       "element": "psychic",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -15990,8 +15990,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Riddlekit",
-          "title": "Riddle Kit",
+          "name": "Hermes",
+          "title": "Clever Paths Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_1/front.png",
@@ -16062,8 +16062,8 @@
         },
         {
           "stage": 2,
-          "name": "Dreamvulp",
-          "title": "Dream Dodger",
+          "name": "Hermes Awakened",
+          "title": "Clever Paths Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_2/front.png",
@@ -16134,8 +16134,8 @@
         },
         {
           "stage": 3,
-          "name": "Teumivox",
-          "title": "Paradox Sentinel",
+          "name": "Hermes Ascendant",
+          "title": "Clever Paths Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_3/front.png",
@@ -16206,8 +16206,8 @@
         },
         {
           "stage": 4,
-          "name": "Paradoxa",
-          "title": "Mindmaze Guardian",
+          "name": "Hermes Divine",
+          "title": "Clever Paths Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_4/front.png",
@@ -16278,8 +16278,8 @@
         },
         {
           "stage": 5,
-          "name": "Enigmara",
-          "title": "Sovereign of the Unending Chase",
+          "name": "Hermes Transcendent",
+          "title": "Clever Paths Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/riddlekit/stage_5/front.png",
@@ -16352,7 +16352,7 @@
     },
     {
       "id": "somni",
-      "name": "Somni",
+      "name": "Hypnos",
       "element": "psychic",
       "identitySource": "docs/element-roster/designs.json",
       "finalStage": 5,
@@ -16361,8 +16361,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Somni",
-          "title": "Dream Calf",
+          "name": "Hypnos",
+          "title": "Restful Mind Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_1/front.png",
@@ -16433,8 +16433,8 @@
         },
         {
           "stage": 2,
-          "name": "Reverapir",
-          "title": "Reverie Wanderer",
+          "name": "Hypnos Awakened",
+          "title": "Restful Mind Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_2/front.png",
@@ -16505,8 +16505,8 @@
         },
         {
           "stage": 3,
-          "name": "Oneirant",
-          "title": "Dream Guardian",
+          "name": "Hypnos Ascendant",
+          "title": "Restful Mind Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_3/front.png",
@@ -16577,8 +16577,8 @@
         },
         {
           "stage": 4,
-          "name": "Somni Stage 4",
-          "title": "Stage 4",
+          "name": "Hypnos Divine",
+          "title": "Restful Mind Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_4/front.png",
@@ -16649,8 +16649,8 @@
         },
         {
           "stage": 5,
-          "name": "Somni Stage 5",
-          "title": "Stage 5",
+          "name": "Hypnos Transcendent",
+          "title": "Restful Mind Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somni/stage_5/front.png",
@@ -16723,7 +16723,7 @@
     },
     {
       "id": "aquafin",
-      "name": "Aquafin",
+      "name": "Njord",
       "element": "water",
       "identitySource": "docs/monster-restructure/strict-battle-reference.png",
       "finalStage": 5,
@@ -16732,8 +16732,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Aquafin",
-          "title": "Baby Tide",
+          "name": "Njord",
+          "title": "Safe Waters Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
@@ -16804,8 +16804,8 @@
         },
         {
           "stage": 2,
-          "name": "Aquariel",
-          "title": "Wave Dancer",
+          "name": "Njord Awakened",
+          "title": "Safe Waters Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
@@ -16876,8 +16876,8 @@
         },
         {
           "stage": 3,
-          "name": "Tidalyn",
-          "title": "Tidal Sentinel",
+          "name": "Njord Ascendant",
+          "title": "Safe Waters Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
@@ -16948,8 +16948,8 @@
         },
         {
           "stage": 4,
-          "name": "Thaloryx",
-          "title": "Abyssal Monarch",
+          "name": "Njord Divine",
+          "title": "Safe Waters Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
@@ -17020,8 +17020,8 @@
         },
         {
           "stage": 5,
-          "name": "Aqualith",
-          "title": "Sovereign of the Eternal Sea",
+          "name": "Njord Transcendent",
+          "title": "Safe Waters Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
@@ -17094,7 +17094,7 @@
     },
     {
       "id": "mantarill",
-      "name": "Mantarill",
+      "name": "Tethys",
       "element": "water",
       "identitySource": "docs/new-monsters/designs.json",
       "finalStage": 5,
@@ -17103,8 +17103,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Mantarill",
-          "title": "Ripple Pup",
+          "name": "Tethys",
+          "title": "Nurturing Sea Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
@@ -17175,8 +17175,8 @@
         },
         {
           "stage": 2,
-          "name": "Ripplara",
-          "title": "Reef Glider",
+          "name": "Tethys Awakened",
+          "title": "Nurturing Sea Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
@@ -17247,8 +17247,8 @@
         },
         {
           "stage": 3,
-          "name": "Pelaglide",
-          "title": "Current Sentinel",
+          "name": "Tethys Ascendant",
+          "title": "Nurturing Sea Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
@@ -17319,8 +17319,8 @@
         },
         {
           "stage": 4,
-          "name": "Abyssara",
-          "title": "Abyssal Guardian",
+          "name": "Tethys Divine",
+          "title": "Nurturing Sea Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
@@ -17391,8 +17391,8 @@
         },
         {
           "stage": 5,
-          "name": "Oceanveil",
-          "title": "Sovereign of the Ocean Veil",
+          "name": "Tethys Transcendent",
+          "title": "Nurturing Sea Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
@@ -17465,7 +17465,7 @@
     },
     {
       "id": "rillkit",
-      "name": "Rillkit",
+      "name": "Amphitrite",
       "element": "water",
       "identitySource": "docs/poster-monsters/designs.json",
       "finalStage": 5,
@@ -17474,8 +17474,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Rillkit",
-          "title": "Little Ripple",
+          "name": "Amphitrite",
+          "title": "Tidal Grace Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
@@ -17546,8 +17546,8 @@
         },
         {
           "stage": 2,
-          "name": "Brookruff",
-          "title": "Brook Scout",
+          "name": "Amphitrite Awakened",
+          "title": "Tidal Grace Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
@@ -17618,8 +17618,8 @@
         },
         {
           "stage": 3,
-          "name": "Aquavulp",
-          "title": "Current Prowler",
+          "name": "Amphitrite Ascendant",
+          "title": "Tidal Grace Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
@@ -17690,8 +17690,8 @@
         },
         {
           "stage": 4,
-          "name": "Torravyn",
-          "title": "Torrent Guardian",
+          "name": "Amphitrite Divine",
+          "title": "Tidal Grace Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
@@ -17762,8 +17762,8 @@
         },
         {
           "stage": 5,
-          "name": "Ocealune",
-          "title": "Sovereign of the Moonlit Tide",
+          "name": "Amphitrite Transcendent",
+          "title": "Tidal Grace Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
@@ -17836,7 +17836,7 @@
     },
     {
       "id": "ringcoil",
-      "name": "Ringcoil",
+      "name": "Aegir",
       "element": "water",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -17845,8 +17845,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Ringcoil",
-          "title": "Ring Hatchling",
+          "name": "Aegir",
+          "title": "Ocean Depths Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
@@ -17917,8 +17917,8 @@
         },
         {
           "stage": 2,
-          "name": "Brineserp",
-          "title": "Brine Wanderer",
+          "name": "Aegir Awakened",
+          "title": "Ocean Depths Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
@@ -17989,8 +17989,8 @@
         },
         {
           "stage": 3,
-          "name": "Oceanasp",
-          "title": "Sea Sentinel",
+          "name": "Aegir Ascendant",
+          "title": "Ocean Depths Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
@@ -18061,8 +18061,8 @@
         },
         {
           "stage": 4,
-          "name": "Midgardryn",
-          "title": "Horizon Guardian",
+          "name": "Aegir Divine",
+          "title": "Ocean Depths Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
@@ -18133,8 +18133,8 @@
         },
         {
           "stage": 5,
-          "name": "Worldcoil",
-          "title": "Sovereign of the Encircling Sea",
+          "name": "Aegir Transcendent",
+          "title": "Ocean Depths Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
@@ -18207,7 +18207,7 @@
     },
     {
       "id": "tideclaw",
-      "name": "Tideclaw",
+      "name": "Triton",
       "element": "water",
       "identitySource": "docs/mythic-monsters/designs.json",
       "finalStage": 5,
@@ -18216,8 +18216,8 @@
       "stages": [
         {
           "stage": 1,
-          "name": "Tideclaw",
-          "title": "Tide Crab",
+          "name": "Triton",
+          "title": "Ocean Herald Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
@@ -18288,8 +18288,8 @@
         },
         {
           "stage": 2,
-          "name": "Reefcarc",
-          "title": "Reef Scuttler",
+          "name": "Triton Awakened",
+          "title": "Ocean Herald Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
@@ -18360,8 +18360,8 @@
         },
         {
           "stage": 3,
-          "name": "Aquacrust",
-          "title": "Current Sentinel",
+          "name": "Triton Ascendant",
+          "title": "Ocean Herald Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
@@ -18432,8 +18432,8 @@
         },
         {
           "stage": 4,
-          "name": "Talasscar",
-          "title": "Tidal Guardian",
+          "name": "Triton Divine",
+          "title": "Ocean Herald Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
@@ -18504,8 +18504,8 @@
         },
         {
           "stage": 5,
-          "name": "Carcinarch",
-          "title": "Sovereign of the Sheltering Reef",
+          "name": "Triton Transcendent",
+          "title": "Ocean Herald Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
@@ -18578,7 +18578,7 @@
     },
     {
       "id": "mosswhisp",
-      "name": "Mosswhisp",
+      "name": "Freyr",
       "element": "land",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp",
@@ -18588,8 +18588,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Mosswhisp",
-          "title": "Stage 1",
+          "name": "Freyr",
+          "title": "Fertile Grove Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_1/front.png",
@@ -18660,8 +18660,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Mosswhisp",
-          "title": "Stage 2",
+          "name": "Freyr Awakened",
+          "title": "Fertile Grove Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_2/front.png",
@@ -18732,8 +18732,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Mosswhisp",
-          "title": "Stage 3",
+          "name": "Freyr Ascendant",
+          "title": "Fertile Grove Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_3/front.png",
@@ -18804,8 +18804,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Mosswhisp",
-          "title": "Stage 4",
+          "name": "Freyr Divine",
+          "title": "Fertile Grove Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_4/front.png",
@@ -18876,8 +18876,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Mosswhisp",
-          "title": "Stage 5",
+          "name": "Freyr Transcendent",
+          "title": "Fertile Grove Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosswhisp/stage_5/front.png",
@@ -18949,7 +18949,7 @@
     },
     {
       "id": "kodorei",
-      "name": "Titania – Queen of the Fairies",
+      "name": "Flora",
       "element": "land",
       "type": "Legendary",
       "identitySource": "User-supplied Fairy God Dryad Evolution Line(3).png (2026-11-24)",
@@ -18959,8 +18959,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Titania – Queen of the Fairies",
-          "title": "Fairy Bud",
+          "name": "Flora",
+          "title": "Bloom Sovereign Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
@@ -19031,8 +19031,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Floravelle",
-          "title": "Blossom Fairy",
+          "name": "Flora Awakened",
+          "title": "Bloom Sovereign Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
@@ -19103,8 +19103,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Dryalith",
-          "title": "Forest Dryad",
+          "name": "Flora Ascendant",
+          "title": "Bloom Sovereign Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
@@ -19175,8 +19175,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Titania Archdryad",
-          "title": "Archdryad of Life",
+          "name": "Flora Divine",
+          "title": "Bloom Sovereign Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
@@ -19247,8 +19247,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Titania Verdant Divinity",
-          "title": "Verdant Divinity",
+          "name": "Flora Transcendent",
+          "title": "Bloom Sovereign Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
@@ -19320,7 +19320,7 @@
     },
     {
       "id": "oakwarden",
-      "name": "Oakwarden",
+      "name": "Silvanus",
       "element": "land",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden",
@@ -19330,8 +19330,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Oakwarden",
-          "title": "Stage 1",
+          "name": "Silvanus",
+          "title": "Forest Covenant Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
@@ -19402,8 +19402,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Oakwarden",
-          "title": "Stage 2",
+          "name": "Silvanus Awakened",
+          "title": "Forest Covenant Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
@@ -19474,8 +19474,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Oakwarden",
-          "title": "Stage 3",
+          "name": "Silvanus Ascendant",
+          "title": "Forest Covenant Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
@@ -19546,8 +19546,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Oakwarden",
-          "title": "Stage 4",
+          "name": "Silvanus Divine",
+          "title": "Forest Covenant Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
@@ -19618,8 +19618,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Oakwarden",
-          "title": "Stage 5",
+          "name": "Silvanus Transcendent",
+          "title": "Forest Covenant Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
@@ -19691,7 +19691,7 @@
     },
     {
       "id": "tidepup",
-      "name": "Tidepup",
+      "name": "Nereus",
       "element": "water",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup",
@@ -19701,8 +19701,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Tidepup",
-          "title": "Stage 1",
+          "name": "Nereus",
+          "title": "Gentle Current Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_1/front.png",
@@ -19773,8 +19773,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Tidepup",
-          "title": "Stage 2",
+          "name": "Nereus Awakened",
+          "title": "Gentle Current Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_2/front.png",
@@ -19845,8 +19845,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Tidepup",
-          "title": "Stage 3",
+          "name": "Nereus Ascendant",
+          "title": "Gentle Current Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_3/front.png",
@@ -19917,8 +19917,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Tidepup",
-          "title": "Stage 4",
+          "name": "Nereus Divine",
+          "title": "Gentle Current Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_4/front.png",
@@ -19989,8 +19989,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Tidepup",
-          "title": "Stage 5",
+          "name": "Nereus Transcendent",
+          "title": "Gentle Current Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tidepup/stage_5/front.png",
@@ -20062,7 +20062,7 @@
     },
     {
       "id": "selendra",
-      "name": "Poseidon – God of Ocean",
+      "name": "Poseidon",
       "element": "water",
       "type": "Legendary",
       "identitySource": "User-supplied Poseidon Sea God Evolution Lineup.png (2026-11-24)",
@@ -20072,8 +20072,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 1",
+          "name": "Poseidon",
+          "title": "Ocean Sovereign Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
@@ -20144,8 +20144,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 2",
+          "name": "Poseidon Awakened",
+          "title": "Ocean Sovereign Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
@@ -20216,8 +20216,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 3",
+          "name": "Poseidon Ascendant",
+          "title": "Ocean Sovereign Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
@@ -20288,8 +20288,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 4",
+          "name": "Poseidon Divine",
+          "title": "Ocean Sovereign Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
@@ -20360,8 +20360,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 5",
+          "name": "Poseidon Transcendent",
+          "title": "Ocean Sovereign Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
@@ -20433,7 +20433,7 @@
     },
     {
       "id": "abysswarden",
-      "name": "Abysswarden",
+      "name": "Varuna",
       "element": "water",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden",
@@ -20443,8 +20443,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Abysswarden",
-          "title": "Stage 1",
+          "name": "Varuna",
+          "title": "Ocean Covenant Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
@@ -20515,8 +20515,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Abysswarden",
-          "title": "Stage 2",
+          "name": "Varuna Awakened",
+          "title": "Ocean Covenant Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
@@ -20587,8 +20587,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Abysswarden",
-          "title": "Stage 3",
+          "name": "Varuna Ascendant",
+          "title": "Ocean Covenant Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
@@ -20659,8 +20659,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Abysswarden",
-          "title": "Stage 4",
+          "name": "Varuna Divine",
+          "title": "Ocean Covenant Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
@@ -20731,8 +20731,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Abysswarden",
-          "title": "Stage 5",
+          "name": "Varuna Transcendent",
+          "title": "Ocean Covenant Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
@@ -20804,7 +20804,7 @@
     },
     {
       "id": "cindrake",
-      "name": "Cindrake",
+      "name": "Atar",
       "element": "fire",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake",
@@ -20814,8 +20814,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Cindrake",
-          "title": "Stage 1",
+          "name": "Atar",
+          "title": "Purifying Fire Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_1/front.png",
@@ -20886,8 +20886,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Cindrake",
-          "title": "Stage 2",
+          "name": "Atar Awakened",
+          "title": "Purifying Fire Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_2/front.png",
@@ -20958,8 +20958,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Cindrake",
-          "title": "Stage 3",
+          "name": "Atar Ascendant",
+          "title": "Purifying Fire Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_3/front.png",
@@ -21030,8 +21030,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Cindrake",
-          "title": "Stage 4",
+          "name": "Atar Divine",
+          "title": "Purifying Fire Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_4/front.png",
@@ -21102,8 +21102,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Cindrake",
-          "title": "Stage 5",
+          "name": "Atar Transcendent",
+          "title": "Purifying Fire Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/cindrake/stage_5/front.png",
@@ -21175,7 +21175,7 @@
     },
     {
       "id": "fengyra",
-      "name": "Fengyra",
+      "name": "Zhurong",
       "element": "fire",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra",
@@ -21185,8 +21185,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Fengyra",
-          "title": "Stage 1",
+          "name": "Zhurong",
+          "title": "Fire Herald Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
@@ -21257,8 +21257,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Fengyra",
-          "title": "Stage 2",
+          "name": "Zhurong Awakened",
+          "title": "Fire Herald Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
@@ -21329,8 +21329,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Fengyra",
-          "title": "Stage 3",
+          "name": "Zhurong Ascendant",
+          "title": "Fire Herald Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
@@ -21401,8 +21401,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Fengyra",
-          "title": "Stage 4",
+          "name": "Zhurong Divine",
+          "title": "Fire Herald Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
@@ -21473,8 +21473,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Fengyra",
-          "title": "Stage 5",
+          "name": "Zhurong Transcendent",
+          "title": "Fire Herald Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
@@ -21546,7 +21546,7 @@
     },
     {
       "id": "emberwarden",
-      "name": "Emberwarden",
+      "name": "Hephaestus",
       "element": "fire",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden",
@@ -21556,8 +21556,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Emberwarden",
-          "title": "Stage 1",
+          "name": "Hephaestus",
+          "title": "Divine Forge Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
@@ -21628,8 +21628,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Emberwarden",
-          "title": "Stage 2",
+          "name": "Hephaestus Awakened",
+          "title": "Divine Forge Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
@@ -21700,8 +21700,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Emberwarden",
-          "title": "Stage 3",
+          "name": "Hephaestus Ascendant",
+          "title": "Divine Forge Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
@@ -21772,8 +21772,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Emberwarden",
-          "title": "Stage 4",
+          "name": "Hephaestus Divine",
+          "title": "Divine Forge Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
@@ -21844,8 +21844,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Emberwarden",
-          "title": "Stage 5",
+          "name": "Hephaestus Transcendent",
+          "title": "Divine Forge Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
@@ -21917,7 +21917,7 @@
     },
     {
       "id": "zephyrlynx",
-      "name": "Zephyrlynx",
+      "name": "Shu",
       "element": "air",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx",
@@ -21927,8 +21927,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Zephyrlynx",
-          "title": "Stage 1",
+          "name": "Shu",
+          "title": "Pillar of Air Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_1/front.png",
@@ -21999,8 +21999,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Zephyrlynx",
-          "title": "Stage 2",
+          "name": "Shu Awakened",
+          "title": "Pillar of Air Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_2/front.png",
@@ -22071,8 +22071,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Zephyrlynx",
-          "title": "Stage 3",
+          "name": "Shu Ascendant",
+          "title": "Pillar of Air Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_3/front.png",
@@ -22143,8 +22143,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Zephyrlynx",
-          "title": "Stage 4",
+          "name": "Shu Divine",
+          "title": "Pillar of Air Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_4/front.png",
@@ -22215,8 +22215,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Zephyrlynx",
-          "title": "Stage 5",
+          "name": "Shu Transcendent",
+          "title": "Pillar of Air Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/zephyrlynx/stage_5/front.png",
@@ -22288,7 +22288,7 @@
     },
     {
       "id": "garuvia",
-      "name": "Garuvia",
+      "name": "Vayu",
       "element": "air",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia",
@@ -22298,8 +22298,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Garuvia",
-          "title": "Stage 1",
+          "name": "Vayu",
+          "title": "Breath of Life Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_1/front.png",
@@ -22370,8 +22370,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Garuvia",
-          "title": "Stage 2",
+          "name": "Vayu Awakened",
+          "title": "Breath of Life Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_2/front.png",
@@ -22442,8 +22442,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Garuvia",
-          "title": "Stage 3",
+          "name": "Vayu Ascendant",
+          "title": "Breath of Life Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_3/front.png",
@@ -22514,8 +22514,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Garuvia",
-          "title": "Stage 4",
+          "name": "Vayu Divine",
+          "title": "Breath of Life Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_4/front.png",
@@ -22586,8 +22586,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Garuvia",
-          "title": "Stage 5",
+          "name": "Vayu Transcendent",
+          "title": "Breath of Life Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/garuvia/stage_5/front.png",
@@ -22659,7 +22659,7 @@
     },
     {
       "id": "galewarden",
-      "name": "Galewarden",
+      "name": "Aeolus",
       "element": "air",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden",
@@ -22669,8 +22669,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Galewarden",
-          "title": "Stage 1",
+          "name": "Aeolus",
+          "title": "Keeper of Winds Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_1/front.png",
@@ -22741,8 +22741,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Galewarden",
-          "title": "Stage 2",
+          "name": "Aeolus Awakened",
+          "title": "Keeper of Winds Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_2/front.png",
@@ -22813,8 +22813,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Galewarden",
-          "title": "Stage 3",
+          "name": "Aeolus Ascendant",
+          "title": "Keeper of Winds Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_3/front.png",
@@ -22885,8 +22885,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Galewarden",
-          "title": "Stage 4",
+          "name": "Aeolus Divine",
+          "title": "Keeper of Winds Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_4/front.png",
@@ -22957,8 +22957,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Galewarden",
-          "title": "Stage 5",
+          "name": "Aeolus Transcendent",
+          "title": "Keeper of Winds Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/front.png",
@@ -23030,7 +23030,7 @@
     },
     {
       "id": "voltusk",
-      "name": "Voltusk",
+      "name": "Taranis",
       "element": "electric",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk",
@@ -23040,8 +23040,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Voltusk",
-          "title": "Stage 1",
+          "name": "Taranis",
+          "title": "Thunder Wheel Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_1/front.png",
@@ -23112,8 +23112,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Voltusk",
-          "title": "Stage 2",
+          "name": "Taranis Awakened",
+          "title": "Thunder Wheel Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_2/front.png",
@@ -23184,8 +23184,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Voltusk",
-          "title": "Stage 3",
+          "name": "Taranis Ascendant",
+          "title": "Thunder Wheel Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_3/front.png",
@@ -23256,8 +23256,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Voltusk",
-          "title": "Stage 4",
+          "name": "Taranis Divine",
+          "title": "Thunder Wheel Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_4/front.png",
@@ -23328,8 +23328,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Voltusk",
-          "title": "Stage 5",
+          "name": "Taranis Transcendent",
+          "title": "Thunder Wheel Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/voltusk/stage_5/front.png",
@@ -23401,7 +23401,7 @@
     },
     {
       "id": "raijun",
-      "name": "Raijun",
+      "name": "Raijin",
       "element": "electric",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun",
@@ -23411,8 +23411,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Raijun",
-          "title": "Stage 1",
+          "name": "Raijin",
+          "title": "Thunder Drums Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_1/front.png",
@@ -23483,8 +23483,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Raijun",
-          "title": "Stage 2",
+          "name": "Raijin Awakened",
+          "title": "Thunder Drums Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_2/front.png",
@@ -23555,8 +23555,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Raijun",
-          "title": "Stage 3",
+          "name": "Raijin Ascendant",
+          "title": "Thunder Drums Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_3/front.png",
@@ -23627,8 +23627,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Raijun",
-          "title": "Stage 4",
+          "name": "Raijin Divine",
+          "title": "Thunder Drums Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_4/front.png",
@@ -23699,8 +23699,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Raijun",
-          "title": "Stage 5",
+          "name": "Raijin Transcendent",
+          "title": "Thunder Drums Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/raijun/stage_5/front.png",
@@ -23772,7 +23772,7 @@
     },
     {
       "id": "stormwarden",
-      "name": "Stormwarden",
+      "name": "Shango",
       "element": "electric",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden",
@@ -23782,8 +23782,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Stormwarden",
-          "title": "Stage 1",
+          "name": "Shango",
+          "title": "Thunder Judgment Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_1/front.png",
@@ -23854,8 +23854,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Stormwarden",
-          "title": "Stage 2",
+          "name": "Shango Awakened",
+          "title": "Thunder Judgment Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_2/front.png",
@@ -23926,8 +23926,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Stormwarden",
-          "title": "Stage 3",
+          "name": "Shango Ascendant",
+          "title": "Thunder Judgment Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_3/front.png",
@@ -23998,8 +23998,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Stormwarden",
-          "title": "Stage 4",
+          "name": "Shango Divine",
+          "title": "Thunder Judgment Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_4/front.png",
@@ -24070,8 +24070,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Stormwarden",
-          "title": "Stage 5",
+          "name": "Shango Transcendent",
+          "title": "Thunder Judgment Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_5/front.png",
@@ -24143,7 +24143,7 @@
     },
     {
       "id": "frostling",
-      "name": "Frostling",
+      "name": "Cailleach",
       "element": "ice",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling",
@@ -24153,8 +24153,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Frostling",
-          "title": "Stage 1",
+          "name": "Cailleach",
+          "title": "Winter Shaper Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_1/front.png",
@@ -24225,8 +24225,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Frostling",
-          "title": "Stage 2",
+          "name": "Cailleach Awakened",
+          "title": "Winter Shaper Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_2/front.png",
@@ -24297,8 +24297,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Frostling",
-          "title": "Stage 3",
+          "name": "Cailleach Ascendant",
+          "title": "Winter Shaper Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_3/front.png",
@@ -24369,8 +24369,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Frostling",
-          "title": "Stage 4",
+          "name": "Cailleach Divine",
+          "title": "Winter Shaper Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_4/front.png",
@@ -24441,8 +24441,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Frostling",
-          "title": "Stage 5",
+          "name": "Cailleach Transcendent",
+          "title": "Winter Shaper Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/frostling/stage_5/front.png",
@@ -24514,7 +24514,7 @@
     },
     {
       "id": "skadyr",
-      "name": "Skadyr",
+      "name": "Kuraokami",
       "element": "ice",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr",
@@ -24524,8 +24524,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Skadyr",
-          "title": "Stage 1",
+          "name": "Kuraokami",
+          "title": "Snow Dragon Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_1/front.png",
@@ -24596,8 +24596,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Skadyr",
-          "title": "Stage 2",
+          "name": "Kuraokami Awakened",
+          "title": "Snow Dragon Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_2/front.png",
@@ -24668,8 +24668,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Skadyr",
-          "title": "Stage 3",
+          "name": "Kuraokami Ascendant",
+          "title": "Snow Dragon Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_3/front.png",
@@ -24740,8 +24740,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Skadyr",
-          "title": "Stage 4",
+          "name": "Kuraokami Divine",
+          "title": "Snow Dragon Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_4/front.png",
@@ -24812,8 +24812,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Skadyr",
-          "title": "Stage 5",
+          "name": "Kuraokami Transcendent",
+          "title": "Snow Dragon Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/skadyr/stage_5/front.png",
@@ -24885,7 +24885,7 @@
     },
     {
       "id": "glacierwarden",
-      "name": "Glacierwarden",
+      "name": "Itztlacoliuhqui",
       "element": "ice",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden",
@@ -24895,8 +24895,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Glacierwarden",
-          "title": "Stage 1",
+          "name": "Itztlacoliuhqui",
+          "title": "Frost Judgment Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_1/front.png",
@@ -24967,8 +24967,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Glacierwarden",
-          "title": "Stage 2",
+          "name": "Itztlacoliuhqui Awakened",
+          "title": "Frost Judgment Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_2/front.png",
@@ -25039,8 +25039,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Glacierwarden",
-          "title": "Stage 3",
+          "name": "Itztlacoliuhqui Ascendant",
+          "title": "Frost Judgment Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_3/front.png",
@@ -25111,8 +25111,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Glacierwarden",
-          "title": "Stage 4",
+          "name": "Itztlacoliuhqui Divine",
+          "title": "Frost Judgment Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_4/front.png",
@@ -25183,8 +25183,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Glacierwarden",
-          "title": "Stage 5",
+          "name": "Itztlacoliuhqui Transcendent",
+          "title": "Frost Judgment Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/front.png",
@@ -25256,7 +25256,7 @@
     },
     {
       "id": "aurapaca",
-      "name": "Aurapaca",
+      "name": "Mithra",
       "element": "light",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca",
@@ -25266,8 +25266,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Aurapaca",
-          "title": "Stage 1",
+          "name": "Mithra",
+          "title": "Sacred Oath Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_1/front.png",
@@ -25338,8 +25338,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Aurapaca",
-          "title": "Stage 2",
+          "name": "Mithra Awakened",
+          "title": "Sacred Oath Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_2/front.png",
@@ -25410,8 +25410,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Aurapaca",
-          "title": "Stage 3",
+          "name": "Mithra Ascendant",
+          "title": "Sacred Oath Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_3/front.png",
@@ -25482,8 +25482,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Aurapaca",
-          "title": "Stage 4",
+          "name": "Mithra Divine",
+          "title": "Sacred Oath Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_4/front.png",
@@ -25554,8 +25554,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Aurapaca",
-          "title": "Stage 5",
+          "name": "Mithra Transcendent",
+          "title": "Sacred Oath Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aurapaca/stage_5/front.png",
@@ -25627,7 +25627,7 @@
     },
     {
       "id": "simuriel",
-      "name": "Simuriel",
+      "name": "Amaterasu",
       "element": "light",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel",
@@ -25637,8 +25637,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Simuriel",
-          "title": "Stage 1",
+          "name": "Amaterasu",
+          "title": "Heavenly Sun Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_1/front.png",
@@ -25709,8 +25709,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Simuriel",
-          "title": "Stage 2",
+          "name": "Amaterasu Awakened",
+          "title": "Heavenly Sun Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_2/front.png",
@@ -25781,8 +25781,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Simuriel",
-          "title": "Stage 3",
+          "name": "Amaterasu Ascendant",
+          "title": "Heavenly Sun Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_3/front.png",
@@ -25853,8 +25853,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Simuriel",
-          "title": "Stage 4",
+          "name": "Amaterasu Divine",
+          "title": "Heavenly Sun Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_4/front.png",
@@ -25925,8 +25925,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Simuriel",
-          "title": "Stage 5",
+          "name": "Amaterasu Transcendent",
+          "title": "Heavenly Sun Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/simuriel/stage_5/front.png",
@@ -25998,7 +25998,7 @@
     },
     {
       "id": "dawnwarden",
-      "name": "Dawnwarden",
+      "name": "Lugh",
       "element": "light",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden",
@@ -26008,8 +26008,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Dawnwarden",
-          "title": "Stage 1",
+          "name": "Lugh",
+          "title": "Radiant Mastery Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_1/front.png",
@@ -26080,8 +26080,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Dawnwarden",
-          "title": "Stage 2",
+          "name": "Lugh Awakened",
+          "title": "Radiant Mastery Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_2/front.png",
@@ -26152,8 +26152,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Dawnwarden",
-          "title": "Stage 3",
+          "name": "Lugh Ascendant",
+          "title": "Radiant Mastery Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_3/front.png",
@@ -26224,8 +26224,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Dawnwarden",
-          "title": "Stage 4",
+          "name": "Lugh Divine",
+          "title": "Radiant Mastery Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_4/front.png",
@@ -26296,8 +26296,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Dawnwarden",
-          "title": "Stage 5",
+          "name": "Lugh Transcendent",
+          "title": "Radiant Mastery Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/front.png",
@@ -26369,7 +26369,7 @@
     },
     {
       "id": "umbracat",
-      "name": "Umbracat",
+      "name": "Nyx",
       "element": "dark",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat",
@@ -26379,8 +26379,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Umbracat",
-          "title": "Stage 1",
+          "name": "Nyx",
+          "title": "Night Incarnate Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_1/front.png",
@@ -26451,8 +26451,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Umbracat",
-          "title": "Stage 2",
+          "name": "Nyx Awakened",
+          "title": "Night Incarnate Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_2/front.png",
@@ -26523,8 +26523,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Umbracat",
-          "title": "Stage 3",
+          "name": "Nyx Ascendant",
+          "title": "Night Incarnate Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_3/front.png",
@@ -26595,8 +26595,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Umbracat",
-          "title": "Stage 4",
+          "name": "Nyx Divine",
+          "title": "Night Incarnate Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_4/front.png",
@@ -26667,8 +26667,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Umbracat",
-          "title": "Stage 5",
+          "name": "Nyx Transcendent",
+          "title": "Night Incarnate Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbracat/stage_5/front.png",
@@ -26740,7 +26740,7 @@
     },
     {
       "id": "sphyris",
-      "name": "Lucifer – King of Hell",
+      "name": "Hades",
       "element": "dark",
       "type": "Legendary",
       "identitySource": "User-supplied Legendary Devil Evolution Line (2026-11-24)",
@@ -26750,8 +26750,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Lucifer – King of Hell",
-          "title": "Fallen Imp",
+          "name": "Hades",
+          "title": "Underworld Sovereign Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/front.png",
@@ -26822,8 +26822,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Lucifang",
-          "title": "Abyssal Fiend",
+          "name": "Hades Awakened",
+          "title": "Underworld Sovereign Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_2/front.png",
@@ -26894,8 +26894,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Lucivern",
-          "title": "Winged Archdevil",
+          "name": "Hades Ascendant",
+          "title": "Underworld Sovereign Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_3/front.png",
@@ -26966,8 +26966,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Lucifer Dreadlord",
-          "title": "Final Evolution",
+          "name": "Hades Divine",
+          "title": "Underworld Sovereign Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_4/front.png",
@@ -27038,8 +27038,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Lucifer Eclipse Sovereign",
-          "title": "Ultimate Evolution",
+          "name": "Hades Transcendent",
+          "title": "Underworld Sovereign Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_5/front.png",
@@ -27111,7 +27111,7 @@
     },
     {
       "id": "duskwarden",
-      "name": "Duskwarden",
+      "name": "Hel",
       "element": "dark",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden",
@@ -27121,8 +27121,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Duskwarden",
-          "title": "Stage 1",
+          "name": "Hel",
+          "title": "Keeper of the Departed Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_1/front.png",
@@ -27193,8 +27193,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Duskwarden",
-          "title": "Stage 2",
+          "name": "Hel Awakened",
+          "title": "Keeper of the Departed Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_2/front.png",
@@ -27265,8 +27265,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Duskwarden",
-          "title": "Stage 3",
+          "name": "Hel Ascendant",
+          "title": "Keeper of the Departed Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_3/front.png",
@@ -27337,8 +27337,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Duskwarden",
-          "title": "Stage 4",
+          "name": "Hel Divine",
+          "title": "Keeper of the Departed Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_4/front.png",
@@ -27409,8 +27409,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Duskwarden",
-          "title": "Stage 5",
+          "name": "Hel Transcendent",
+          "title": "Keeper of the Departed Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/front.png",
@@ -27482,7 +27482,7 @@
     },
     {
       "id": "venomink",
-      "name": "Venomink",
+      "name": "Eir",
       "element": "poison",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink",
@@ -27492,8 +27492,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Venomink",
-          "title": "Stage 1",
+          "name": "Eir",
+          "title": "Healing Venom Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_1/front.png",
@@ -27564,8 +27564,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Venomink",
-          "title": "Stage 2",
+          "name": "Eir Awakened",
+          "title": "Healing Venom Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_2/front.png",
@@ -27636,8 +27636,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Venomink",
-          "title": "Stage 3",
+          "name": "Eir Ascendant",
+          "title": "Healing Venom Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_3/front.png",
@@ -27708,8 +27708,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Venomink",
-          "title": "Stage 4",
+          "name": "Eir Divine",
+          "title": "Healing Venom Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_4/front.png",
@@ -27780,8 +27780,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Venomink",
-          "title": "Stage 5",
+          "name": "Eir Transcendent",
+          "title": "Healing Venom Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/venomink/stage_5/front.png",
@@ -27853,7 +27853,7 @@
     },
     {
       "id": "naginara",
-      "name": "Naginara",
+      "name": "Manasa",
       "element": "poison",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara",
@@ -27863,8 +27863,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Naginara",
-          "title": "Stage 1",
+          "name": "Manasa",
+          "title": "Serpent Protector Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_1/front.png",
@@ -27935,8 +27935,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Naginara",
-          "title": "Stage 2",
+          "name": "Manasa Awakened",
+          "title": "Serpent Protector Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_2/front.png",
@@ -28007,8 +28007,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Naginara",
-          "title": "Stage 3",
+          "name": "Manasa Ascendant",
+          "title": "Serpent Protector Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_3/front.png",
@@ -28079,8 +28079,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Naginara",
-          "title": "Stage 4",
+          "name": "Manasa Divine",
+          "title": "Serpent Protector Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_4/front.png",
@@ -28151,8 +28151,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Naginara",
-          "title": "Stage 5",
+          "name": "Manasa Transcendent",
+          "title": "Serpent Protector Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/naginara/stage_5/front.png",
@@ -28224,7 +28224,7 @@
     },
     {
       "id": "thornwarden",
-      "name": "Thornwarden",
+      "name": "Dhanvantari",
       "element": "poison",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden",
@@ -28234,8 +28234,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Thornwarden",
-          "title": "Stage 1",
+          "name": "Dhanvantari",
+          "title": "Antidote Guardian Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_1/front.png",
@@ -28306,8 +28306,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Thornwarden",
-          "title": "Stage 2",
+          "name": "Dhanvantari Awakened",
+          "title": "Antidote Guardian Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_2/front.png",
@@ -28378,8 +28378,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Thornwarden",
-          "title": "Stage 3",
+          "name": "Dhanvantari Ascendant",
+          "title": "Antidote Guardian Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_3/front.png",
@@ -28450,8 +28450,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Thornwarden",
-          "title": "Stage 4",
+          "name": "Dhanvantari Divine",
+          "title": "Antidote Guardian Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_4/front.png",
@@ -28522,8 +28522,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Thornwarden",
-          "title": "Stage 5",
+          "name": "Dhanvantari Transcendent",
+          "title": "Antidote Guardian Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_5/front.png",
@@ -28595,7 +28595,7 @@
     },
     {
       "id": "somnibun",
-      "name": "Somnibun",
+      "name": "Morpheus",
       "element": "psychic",
       "type": "Rare",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun",
@@ -28605,8 +28605,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Somnibun",
-          "title": "Stage 1",
+          "name": "Morpheus",
+          "title": "Dream Weaver Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_1/front.png",
@@ -28677,8 +28677,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Somnibun",
-          "title": "Stage 2",
+          "name": "Morpheus Awakened",
+          "title": "Dream Weaver Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_2/front.png",
@@ -28749,8 +28749,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Somnibun",
-          "title": "Stage 3",
+          "name": "Morpheus Ascendant",
+          "title": "Dream Weaver Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_3/front.png",
@@ -28821,8 +28821,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Somnibun",
-          "title": "Stage 4",
+          "name": "Morpheus Divine",
+          "title": "Dream Weaver Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_4/front.png",
@@ -28893,8 +28893,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Somnibun",
-          "title": "Stage 5",
+          "name": "Morpheus Transcendent",
+          "title": "Dream Weaver Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/somnibun/stage_5/front.png",
@@ -28966,7 +28966,7 @@
     },
     {
       "id": "quetzelle",
-      "name": "Quetzelle",
+      "name": "Athena",
       "element": "psychic",
       "type": "Legendary",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle",
@@ -28976,8 +28976,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Quetzelle",
-          "title": "Stage 1",
+          "name": "Athena",
+          "title": "Strategic Wisdom Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_1/front.png",
@@ -29048,8 +29048,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Quetzelle",
-          "title": "Stage 2",
+          "name": "Athena Awakened",
+          "title": "Strategic Wisdom Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_2/front.png",
@@ -29120,8 +29120,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Quetzelle",
-          "title": "Stage 3",
+          "name": "Athena Ascendant",
+          "title": "Strategic Wisdom Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_3/front.png",
@@ -29192,8 +29192,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Quetzelle",
-          "title": "Stage 4",
+          "name": "Athena Divine",
+          "title": "Strategic Wisdom Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_4/front.png",
@@ -29264,8 +29264,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Quetzelle",
-          "title": "Stage 5",
+          "name": "Athena Transcendent",
+          "title": "Strategic Wisdom Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/quetzelle/stage_5/front.png",
@@ -29337,7 +29337,7 @@
     },
     {
       "id": "mindwarden",
-      "name": "Mindwarden",
+      "name": "Mnemosyne",
       "element": "psychic",
       "type": "Ancient/Guardian",
       "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden",
@@ -29347,8 +29347,8 @@
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Mindwarden",
-          "title": "Stage 1",
+          "name": "Mnemosyne",
+          "title": "Memory Guardian Vessel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_1/front.png",
@@ -29419,8 +29419,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Mindwarden",
-          "title": "Stage 2",
+          "name": "Mnemosyne Awakened",
+          "title": "Memory Guardian Awakening",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_2/front.png",
@@ -29491,8 +29491,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Mindwarden",
-          "title": "Stage 3",
+          "name": "Mnemosyne Ascendant",
+          "title": "Memory Guardian Ascension",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_3/front.png",
@@ -29563,8 +29563,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Mindwarden",
-          "title": "Stage 4",
+          "name": "Mnemosyne Divine",
+          "title": "Memory Guardian Final Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_4/front.png",
@@ -29635,8 +29635,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Mindwarden",
-          "title": "Stage 5",
+          "name": "Mnemosyne Transcendent",
+          "title": "Memory Guardian Ultimate Form",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_5/front.png",
