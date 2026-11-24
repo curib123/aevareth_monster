@@ -45,7 +45,8 @@ namespace Aevareth.Adventure
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
                 GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, Encounter.Enemy, Encounter.Level),
-                Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true);
+                Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true,
+                playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage);
             var party = new List<BattlePartyMember>();
             AddBattlePartyMember(party, monster, assigned);
             foreach (var member in ready) if (member.Id != monster.Id) AddBattlePartyMember(party, member, assigned);
@@ -62,7 +63,8 @@ namespace Aevareth.Adventure
                     int skillSeed = i == 0 ? pending.EnemySkillSeed : TrainerMemberSeed(seed, member.Monster.Id, i);
                     enemies.Add(new BattleEnemyMember(member.Monster, member.Level,
                         GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, member.Monster, member.Level),
-                        skillSeed, Encounter.Node.Strategy, pending.DifficultyTier));
+                        skillSeed, Encounter.Node.Strategy, pending.DifficultyTier,
+                        stage:i == 0 ? Encounter.Stage : member.Monster.ResolveEvolutionStage(member.Level)));
                 }
                 pending.ConfigureTrainerTeam(enemies);
             }
@@ -77,7 +79,8 @@ namespace Aevareth.Adventure
         private static void AddBattlePartyMember(List<BattlePartyMember> party, MonsterDefinition monster, WorldProgress progress)
         {
             party.Add(new BattlePartyMember(monster, progress.GetMonsterLevel(monster.Id), progress.GetMonsterHp(monster),
-                progress.GetMonsterStats(monster), progress.GetEquippedSkills(monster), progress.GetBattleSkillUses(monster)));
+                progress.GetMonsterStats(monster), progress.GetEquippedSkills(monster), progress.GetBattleSkillUses(monster),
+                stage:progress.GetMonsterStage(monster)));
         }
 
         private static int TrainerMemberSeed(int battleSeed,string monsterId,int slot) =>

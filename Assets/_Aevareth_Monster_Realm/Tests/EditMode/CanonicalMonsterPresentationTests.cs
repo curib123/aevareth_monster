@@ -1,4 +1,6 @@
+using System.Reflection;
 using Aevareth.Adventure;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -92,6 +94,41 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_monster.MaxHp, Is.EqualTo(81));
             Assert.That(_monster.Attack, Is.EqualTo(13));
             Assert.That(_monster.Defence, Is.EqualTo(8));
+        }
+
+        [Test] public void BattleLayoutKeepsExplicitLowFormsAtHighLevelsAndLegacyPreviewDefaults()
+        {
+            _monster.EvolutionFront[1] = _legacy;
+            var first = MonsterBattlePresentation.Grounded;
+            first.CastPoint = new Vector2(.12f, .7f);
+            var second = MonsterBattlePresentation.Grounded;
+            second.CastPoint = new Vector2(.72f, .3f);
+            second.DefaultFacing = MonsterFacing.Right;
+            _monster.BattlePresentation = new[] { first, second, MonsterBattlePresentation.Grounded,
+                MonsterBattlePresentation.Grounded, MonsterBattlePresentation.Grounded };
+            var root = new GameObject("Explicit form layout", typeof(RectTransform), typeof(BattleStageLayout));
+            try
+            {
+                var layout = root.GetComponent<BattleStageLayout>();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var enemySprite = typeof(BattleStageLayout).GetField("_enemySprite", flags);
+                var playerSprite = typeof(BattleStageLayout).GetField("_playerSprite", flags);
+                var enemyPresentation = typeof(BattleStageLayout).GetField("_enemyPresentation", flags);
+                var playerPresentation = typeof(BattleStageLayout).GetField("_playerPresentation", flags);
+                layout.Configure(null, _monster, _monster, 80, 80, enemyStage: 1, playerStage: 2);
+                Assert.That(enemySprite.GetValue(layout), Is.SameAs(_canonical));
+                Assert.That(playerSprite.GetValue(layout), Is.SameAs(_legacy));
+                Assert.That(((MonsterBattlePresentation)enemyPresentation.GetValue(layout)).CastPoint, Is.EqualTo(first.CastPoint));
+                Assert.That(((MonsterBattlePresentation)playerPresentation.GetValue(layout)).CastPoint, Is.EqualTo(second.CastPoint));
+                Assert.That(((MonsterBattlePresentation)playerPresentation.GetValue(layout)).DefaultFacing, Is.EqualTo(MonsterFacing.Right));
+
+                layout.Configure(null, _monster, _monster, 80, 80);
+                Assert.That(playerSprite.GetValue(layout), Is.SameAs(_canonical));
+                Assert.That(((MonsterBattlePresentation)enemyPresentation.GetValue(layout)).CastPoint,
+                    Is.EqualTo(MonsterBattlePresentation.Grounded.CastPoint));
+                Assert.That(_monster.GetEvolutionStage(80), Is.EqualTo(5), "Presentation must not mutate the shared definition.");
+            }
+            finally { Object.DestroyImmediate(root); }
         }
 
         [Test] public void InvalidOrMissingPresentationUsesAFiniteGroundedFallback()

@@ -739,7 +739,7 @@ namespace Aevareth.UI
                     : "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,
-                    Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
+                    Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                     Text = introduction } },
                     () => FinishEncounterDialogue(encounter), cancelled: () => CancelEncounterDialogue(encounter));
                 _session.RecordEncounterSeen();
@@ -766,7 +766,7 @@ namespace Aevareth.UI
             _battleRecoveryRequired = false;
             var card = new DialogueLine {
                 Speaker = boss ? encounter.Node.Title : "A trainer awaits",
-                Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
+                Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                 Text = encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
                     (boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() };
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
@@ -801,7 +801,7 @@ namespace Aevareth.UI
                     " Prism at 1% of its maximum HP or less (round up).";
             if (!encounter.IsTrainer && definition?.RespawnPolicy == ScenarioEncounterRespawnPolicy.RetryUntilCaptured)
                 introduction += "\nIf it faints, return to this encounter to try again.";
-            conversation.Add(new DialogueLine { Speaker = enemyName, Portrait = encounter.Enemy.GetFrontForLevel(encounter.Level),
+            conversation.Add(new DialogueLine { Speaker = enemyName, Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                 Text = introduction });
             string player = AppRoot.Instance != null ? AppRoot.Instance.Profile.CharacterName : "Traveler";
             if (string.IsNullOrWhiteSpace(player)) player = "Traveler";
@@ -820,7 +820,7 @@ namespace Aevareth.UI
             var node = encounter.Node;
             if (string.IsNullOrWhiteSpace(node.Dialogue) || string.IsNullOrWhiteSpace(node.Speaker) ||
                 _session.GetAdventureActivity(encounter.Map, node) == null) return Array.Empty<DialogueLine>();
-            var front = encounter.Enemy.GetFrontForLevel(encounter.Level);
+            var front = encounter.Enemy.GetFrontForStage(encounter.Stage);
             var authored = _storyDialogue.Resolve("node/" + encounter.Map.Id + "/" + node.Id + "/base", node.Speaker, node.Portrait, node.Dialogue);
             var words = new DialogueLine[authored.Length];
             for (int i = 0; i < authored.Length; i++)

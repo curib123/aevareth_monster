@@ -12,7 +12,8 @@ namespace Aevareth.Adventure
     {
         private const int ExperienceCurveSaveVersion = 16;
         private const int CampaignFoundationSaveVersion = 18;
-        public const int CurrentSaveVersion = CampaignFoundationSaveVersion;
+        private const int MonsterFormSaveVersion = 19;
+        public const int CurrentSaveVersion = MonsterFormSaveVersion;
 
         [Serializable]
         private sealed class ProgressData
@@ -29,6 +30,8 @@ namespace Aevareth.Adventure
             public string activeMonsterId;
             public string[] equippedMonsterIds;
             public ExperienceData[] monsterExperience;
+            public MonsterFormAnchor[] monsterForms;
+            public WildEncounterGenerationData[] wildEncounterGenerations;
             public HealthData[] monsterHealth;
             public string[] farmSlots;
             public AllocationData[] statAllocations;
@@ -174,7 +177,10 @@ namespace Aevareth.Adventure
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
                     (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience, maximumExperience))) ||
                     (data.version >= 17 && !WorldProgress.ValidScenarioSave(data.scenarios)) ||
-                    (data.version >= CampaignFoundationSaveVersion && !EndlessProgress.ValidSave(data.endless)))
+                    (data.version >= CampaignFoundationSaveVersion && !EndlessProgress.ValidSave(data.endless)) ||
+                    (data.version >= MonsterFormSaveVersion &&
+                        (!ValidMonsterForms(data.monsterForms, data.monsterExperience, sourceCurve) ||
+                         !ValidWildEncounterGenerations(data.wildEncounterGenerations))))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -213,7 +219,9 @@ namespace Aevareth.Adventure
                     data.version >= 14 ? data.equippedMonsterIds : null,
                     data.version >= 15 ? data.crystals : 0,
                     data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
-                    ReadPendingProgression(data, legacyExperience, sourceCurve));
+                    ReadPendingProgression(data, legacyExperience, sourceCurve),
+                    data.version >= MonsterFormSaveVersion ? data.monsterForms : null,
+                    data.version >= MonsterFormSaveVersion ? data.wildEncounterGenerations : null);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if (data.version >= 17) Progress.InitializeScenarios(data.scenarios);
                 if (data.version < 17) MigratePermanentRewardClaims(Progress);
@@ -521,8 +529,8 @@ namespace Aevareth.Adventure
             if (node.FixedMonster != null) return node.FixedMonster;
             MonsterDefinition[] pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
             if (node.PracticeReserve && Progress.HasCompleted(map.Id, node.Id)) pool = map.EncounterPool;
-            if (node.IsFiniteWild || node.PracticeReserve && !Progress.HasCompleted(map.Id, node.Id))
-                seed = SkillLearning.Seed(Progress.SkillSeed, WorldProgress.NodeKey(map.Id, node.Id));
+            // All views and retries resolve the same individual, independent of a screen's transient seed.
+            seed = WildEncounterSeed(map, node, "species");
             if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
             foreach (MonsterDefinition monster in pool)
                 if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
@@ -833,6 +841,11 @@ namespace Aevareth.Adventure
                 return NodeVisitResult.Locked;
             }
 
+            if (node.Trigger == NodeTrigger.Wild && !node.HasValidWildEvolutionWeights)
+            {
+                LastError = "This habitat has invalid evolution stage weights.";
+                return NodeVisitResult.Locked;
+            }
             LastError = _loadError ?? string.Empty;
             if (ScenariosEnabled) return VisitScenarioNode(map, node);
             switch (node.Trigger)
@@ -852,7 +865,7 @@ namespace Aevareth.Adventure
                     Encounter = new EncounterContext(map, node, trainerTeam[0].Monster, trainerTeam[0].Level);
                     return NodeVisitResult.Battle;
                 case NodeTrigger.Wild:
-                    var wildEncounter = new EncounterContext(map, node, GetWildPreview(map, node, seed));
+                    var wildEncounter = CreateWildEncounter(map, node, GetWildPreview(map, node, seed));
                     if (HiddenLegendary(node) != null && !RecordHiddenLegendaryDiscovery(wildEncounter.Enemy))
                         return NodeVisitResult.Locked;
                     Encounter = wildEncounter;
@@ -1035,8 +1048,13 @@ namespace Aevareth.Adventure
                 bool newlyCaptured = updated.Capture(Encounter.Enemy.Id);
                 if (newlyCaptured &&
                     Encounter.Enemy.Id != Encounter.CompanionId && Encounter.Enemy.Id != Encounter.StarterId)
-                    updated.InitializeMonsterExperience(Encounter.Enemy.Id,
-                        Encounter.Enemy.ResolveAcquiredLevel(Encounter.Level));
+                {
+                    bool hasProgress = updated.MonsterExperience.ContainsKey(Encounter.Enemy.Id);
+                    int acquiredLevel = Encounter.Enemy.ResolveAcquiredLevel(Encounter.Level);
+                    updated.InitializeMonsterExperience(Encounter.Enemy.Id, acquiredLevel);
+                    if (!hasProgress) updated.SetCapturedMonsterForm(Encounter.Enemy,
+                        battle != null ? battle.EnemyStage : Encounter.Stage, acquiredLevel);
+                }
             }
             if (captured && Encounter.Enemy.Id != Encounter.StarterId && !WasCaptured(Encounter.Enemy.Id))
             {
@@ -1066,6 +1084,8 @@ namespace Aevareth.Adventure
             if(scenarioEncounter == null && !ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
             if (victory && !captured && !legendaryRewardEarned && rewardAllowed)
                 AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
+            if (victory && !Encounter.IsTrainer)
+                updated.AdvanceWildEncounterGeneration(Encounter.Map.Id, Encounter.Node.Id);
             if (!TrySave(updated, battleCheckpoint: battle != null))
                 return false;
 
@@ -1214,6 +1234,8 @@ namespace Aevareth.Adventure
                     activeMonsterId = progress.ActiveMonsterId,
                     equippedMonsterIds = ToArray(progress.EquippedMonsterIds),
                     monsterExperience = ToExperience(progress.MonsterExperience),
+                    monsterForms = new List<MonsterFormAnchor>(progress.MonsterForms).ToArray(),
+                    wildEncounterGenerations = new List<WildEncounterGenerationData>(progress.WildEncounterGenerations).ToArray(),
                     monsterHealth = ToHealth(progress),
                     farmSlots = progress.CopyFarmSlots(),
                     statAllocations = ToAllocations(progress),
@@ -1352,6 +1374,33 @@ namespace Aevareth.Adventure
             var unique = new HashSet<string>(StringComparer.Ordinal);
             foreach (string id in ids)
                 if (!ValidMonsterId(id) || !unique.Add(id)) return false;
+            return true;
+        }
+
+        private static bool ValidMonsterForms(MonsterFormAnchor[] records, ExperienceData[] experience,
+            ExperienceCurveProfile sourceCurve)
+        {
+            if (records == null) return true;
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var record in records)
+            {
+                if (record == null || !ValidMonsterId(record.monsterId) || !ids.Add(record.monsterId) ||
+                    record.stage < 1 || record.stage > 5 || record.level < 1 || record.level > MonsterGrowth.MaxLevel)
+                    return false;
+                var saved = Array.Find(experience ?? Array.Empty<ExperienceData>(), value => value.monsterId == record.monsterId);
+                if (record.level > sourceCurve.LevelFromExperience(saved?.experience ?? 0)) return false;
+            }
+            return true;
+        }
+
+        private static bool ValidWildEncounterGenerations(WildEncounterGenerationData[] records)
+        {
+            if (records == null) return true;
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var record in records)
+                if (record == null || !ValidMonsterId(record.mapId) || !ValidMonsterId(record.nodeId) ||
+                    record.generation < 0 || !keys.Add(WorldProgress.NodeKey(record.mapId, record.nodeId)))
+                    return false;
             return true;
         }
 

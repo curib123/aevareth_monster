@@ -70,19 +70,23 @@ namespace Aevareth.UI
             var player = _battle.PlayerMonster;
             var enemy = _battle.EnemyMonster;
             if (player == null || enemy == null) return;
-            bool playerChanged = _playerMonster != player || _presentedPlayerIndex != _battle.ActivePlayerIndex || _presentedPlayerLevel != _battle.PlayerLevel;
-            bool enemyChanged = _presentedEnemy != enemy || _presentedEnemyIndex != _battle.ActiveEnemyIndex || _presentedEnemyLevel != _battle.EnemyLevel;
+            bool playerChanged = _playerMonster != player || _presentedPlayerIndex != _battle.ActivePlayerIndex ||
+                _presentedPlayerLevel != _battle.PlayerLevel || _presentedPlayerStage != _battle.PlayerStage;
+            bool enemyChanged = _presentedEnemy != enemy || _presentedEnemyIndex != _battle.ActiveEnemyIndex ||
+                _presentedEnemyLevel != _battle.EnemyLevel || _presentedEnemyStage != _battle.EnemyStage;
             if (!playerChanged && !enemyChanged) return;
             _playerMonster = player; _presentedEnemy = enemy;
             _presentedPlayerIndex = _battle.ActivePlayerIndex; _presentedPlayerLevel = _battle.PlayerLevel;
             _presentedEnemyIndex = _battle.ActiveEnemyIndex; _presentedEnemyLevel = _battle.EnemyLevel;
-            SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
-            SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
+            _presentedPlayerStage = _battle.PlayerStage; _presentedEnemyStage = _battle.EnemyStage;
+            SetArt(_playerArt, player.GetBackForStage(_battle.PlayerStage));
+            SetArt(_enemyArt, enemy.GetFrontForStage(_battle.EnemyStage));
             SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
             SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
             if (_stageLayout != null)
             {
-                _stageLayout.Configure(_encounter?.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
+                _stageLayout.Configure(_encounter?.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel,
+                    _battle.EnemyStage, _battle.PlayerStage);
                 if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
                 if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             }
@@ -90,5 +94,6 @@ namespace Aevareth.UI
         }
         private MonsterDefinition _presentedEnemy;
         private int _presentedPlayerIndex = -1, _presentedPlayerLevel = -1, _presentedEnemyIndex = -1, _presentedEnemyLevel = -1;
+        private int _presentedPlayerStage = -1, _presentedEnemyStage = -1;
     }
 }

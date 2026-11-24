@@ -33,7 +33,7 @@ namespace Aevareth.Adventure
             if (before == null || after == null) throw new ArgumentNullException(nameof(before));
             var skills = after.FindSkillUnlocks(monster, before.GetMonsterLevel(monster.Id), before.GetMonsterStats(monster));
             return new MonsterProgressionRecord(monster, before.GetMonsterExperience(monster.Id),
-                after.GetMonsterExperience(monster.Id), after.GetAllocation(monster.Id), skills);
+                after.GetMonsterExperience(monster.Id), after.GetAllocation(monster.Id), skills, progress: after);
         }
 
         internal static MonsterProgressionRecord Restore(MonsterDefinition monster, WorldProgress progress,
@@ -46,7 +46,7 @@ namespace Aevareth.Adventure
                 if (SkillLearning.UnlockLevel(monster, skill) > 0) skills.Add(skill);
             }
             return new MonsterProgressionRecord(monster, pending.beforeExperience, pending.afterExperience,
-                progress.GetAllocation(monster.Id), skills, pending.evolutionStages)
+                progress.GetAllocation(monster.Id), skills, pending.evolutionStages, progress)
                 { GrowthPresented = pending.growthPresented };
         }
 
@@ -55,7 +55,8 @@ namespace Aevareth.Adventure
         /// moved outside the receipt's level range by an update. Unpresentable parts would otherwise never be
         /// acknowledged and would block the companion's skill changes and release forever.
         /// </summary>
-        internal static bool DiscardUnpresentable(MonsterDefinition monster, PendingMonsterProgression pending)
+        internal static bool DiscardUnpresentable(MonsterDefinition monster, PendingMonsterProgression pending,
+            WorldProgress progress = null)
         {
             int beforeLevel = MonsterGrowth.LevelFromExperience(pending.beforeExperience);
             int afterLevel = MonsterGrowth.LevelFromExperience(pending.afterExperience);
@@ -71,10 +72,12 @@ namespace Aevareth.Adventure
             changed |= pending.evolutionStages.RemoveAll(stage =>
             {
                 for (int level = beforeLevel + 1; level <= afterLevel; level++)
-                    if (monster.GetEvolutionStage(level) == stage && monster.GetEvolutionStage(level - 1) < stage) return false;
+                    if (StageForLevel(level) == stage && StageForLevel(level - 1) < stage) return false;
                 return true;
             }) > 0;
             return changed;
+
+            int StageForLevel(int level) => progress?.GetMonsterStage(monster, level) ?? monster.GetEvolutionStage(level);
         }
 
         /// <summary>Read-only authoring sample using exactly the same thresholds and stats as saved receipts.</summary>
@@ -97,14 +100,15 @@ namespace Aevareth.Adventure
         }
 
         private MonsterProgressionRecord(MonsterDefinition monster, int before, int after,
-            StatAllocation allocation, List<BattleSkill> skills, List<int> pendingStages = null)
+            StatAllocation allocation, List<BattleSkill> skills, List<int> pendingStages = null,
+            WorldProgress progress = null)
         {
             if (monster == null) throw new ArgumentNullException(nameof(monster));
             BeforeExperience = Math.Max(0, Math.Min(MonsterGrowth.MaxExperience, before));
             AfterExperience = Math.Max(BeforeExperience, Math.Min(MonsterGrowth.MaxExperience, after));
             MonsterId = monster.Id; DisplayName = monster.DisplayName; Element = monster.Element;
-            InitialStage = monster.GetEvolutionStage(BeforeLevel); FinalStage = monster.GetEvolutionStage(FinalLevel);
-            BeforePortrait = monster.GetFrontForLevel(BeforeLevel); AfterPortrait = monster.GetFrontForLevel(FinalLevel);
+            InitialStage = StageForLevel(BeforeLevel); FinalStage = StageForLevel(FinalLevel);
+            BeforePortrait = monster.GetFrontForStage(InitialStage); AfterPortrait = monster.GetFrontForStage(FinalStage);
             BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation);
             AfterStats = MonsterStats.For(monster, FinalLevel, allocation);
             int forms = Math.Max(1, monster.EvolutionFront?.Length ?? 1);
@@ -124,12 +128,14 @@ namespace Aevareth.Adventure
                 int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
                 levels.Add(new ProgressionLevelStep(level - 1, level, MonsterStats.For(monster, level - 1, allocation),
                     stats, points, unlocked.AsReadOnly()));
-                int stage = monster.GetEvolutionStage(level), beforeStage = monster.GetEvolutionStage(level - 1);
+                int stage = StageForLevel(level), beforeStage = StageForLevel(level - 1);
                 if (stage > beforeStage && (pendingStages == null || pendingStages.Contains(stage)))
-                    evolutions.Add(new ProgressionEvolutionStep(beforeStage, stage, level, monster.GetFrontForLevel(level - 1),
-                        monster.GetFrontForLevel(level), MonsterStats.For(monster, level - 1, allocation), stats));
+                    evolutions.Add(new ProgressionEvolutionStep(beforeStage, stage, level, monster.GetFrontForStage(beforeStage),
+                        monster.GetFrontForStage(stage), MonsterStats.For(monster, level - 1, allocation), stats));
             }
             Levels = levels.AsReadOnly(); Evolutions = evolutions.AsReadOnly();
+
+            int StageForLevel(int level) => progress?.GetMonsterStage(monster, level) ?? monster.GetEvolutionStage(level);
         }
     }
 

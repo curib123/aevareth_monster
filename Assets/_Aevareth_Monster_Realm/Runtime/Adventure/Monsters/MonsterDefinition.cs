@@ -134,31 +134,77 @@ namespace Aevareth.Adventure
             if (LockedEvolutionStage > 0) return Mathf.Clamp(LockedEvolutionStage, 1, 5);
             return MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0));
         }
-        public Sprite GetFrontForLevel(int level)
+
+        public bool HasEvolutionStage(int stage)
         {
-            int index = GetEvolutionStage(level) - 1;
+            if (stage < 1 || stage > 5) return false;
+            if (Type == MonsterType.AncientGuardian || LockedEvolutionStage > 0)
+                return stage == GetEvolutionStage(1);
+            return stage <= Mathf.Max(1, EvolutionFront?.Length ?? 0);
+        }
+
+        /// <summary>Zero retains legacy level-derived presentation; explicit forms never change combat level.</summary>
+        public int ResolveEvolutionStage(int level, int stage = 0)
+        {
+            if (stage == 0) return GetEvolutionStage(level);
+            if (!HasEvolutionStage(stage)) throw new ArgumentOutOfRangeException(nameof(stage), "This monster does not support the requested evolution form.");
+            return stage;
+        }
+
+        public int RollWildEvolutionStage(int level, int seed, int[] stageWeights = null)
+        {
+            int maximum = GetEvolutionStage(level);
+            if (Type == MonsterType.AncientGuardian || LockedEvolutionStage > 0) return maximum;
+            int[] weights = stageWeights != null && stageWeights.Length > 0 ? stageWeights : GameBalance.Current.WildEvolutionStageWeights;
+            if (!GameBalance.ValidWildEvolutionWeights(weights))
+                throw new InvalidOperationException("Wild evolution weights need five non-negative entries and a positive first-stage weight.");
+            int total = 0;
+            for (int stage = 1; stage <= maximum; stage++) total += weights[stage - 1];
+            int roll = new System.Random(seed).Next(total);
+            for (int stage = 1; stage <= maximum; stage++)
+            {
+                roll -= weights[stage - 1];
+                if (roll < 0) return stage;
+            }
+            return maximum;
+        }
+
+        public Sprite GetFrontForLevel(int level) => GetFrontForStage(GetEvolutionStage(level));
+
+        public Sprite GetFrontForStage(int stage)
+        {
+            int index = ResolveEvolutionStage(1, stage) - 1;
             return EvolutionFront != null && index < EvolutionFront.Length && EvolutionFront[index] != null ? EvolutionFront[index] : Front;
         }
         public Sprite GetCanonicalForLevel(int level) => GetFrontForLevel(level);
+        public Sprite GetCanonicalForStage(int stage) => GetFrontForStage(stage);
 
         // Keep unadmitted artwork usable until its canonical sprite and metadata arrive together.
-        public Sprite GetBackForLevel(int level)
+        public Sprite GetBackForLevel(int level) => GetBackForStage(GetEvolutionStage(level));
+
+        public Sprite GetBackForStage(int stage)
         {
-            int index = GetEvolutionStage(level) - 1;
+            int index = ResolveEvolutionStage(1, stage) - 1;
             if (BattlePresentation != null && index < BattlePresentation.Length && BattlePresentation[index].IsValid)
-                return GetCanonicalForLevel(level);
+                return GetCanonicalForStage(stage);
             return EvolutionBack != null && index < EvolutionBack.Length && EvolutionBack[index] != null
-                ? EvolutionBack[index] : Back != null ? Back : GetCanonicalForLevel(level);
+                ? EvolutionBack[index] : Back != null ? Back : GetCanonicalForStage(stage);
         }
 
-        public MonsterBattlePresentation GetBattlePresentationForLevel(int level)
+        public MonsterBattlePresentation GetBattlePresentationForLevel(int level) =>
+            GetBattlePresentationForStage(GetEvolutionStage(level));
+
+        public MonsterBattlePresentation GetBattlePresentationForStage(int stage)
         {
-            int index = GetEvolutionStage(level) - 1;
+            int index = ResolveEvolutionStage(1, stage) - 1;
             return BattlePresentation != null && index < BattlePresentation.Length && BattlePresentation[index].IsValid
                 ? BattlePresentation[index] : MonsterBattlePresentation.Grounded;
         }
 
         public bool ShouldFlipForLevel(int level, bool faceRight) =>
             (GetBattlePresentationForLevel(level).DefaultFacing == MonsterFacing.Right) != faceRight;
+
+        public bool ShouldFlipForStage(int stage, bool faceRight) =>
+            (GetBattlePresentationForStage(stage).DefaultFacing == MonsterFacing.Right) != faceRight;
     }
 }

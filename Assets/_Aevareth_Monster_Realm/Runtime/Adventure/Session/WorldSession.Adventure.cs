@@ -282,15 +282,21 @@ namespace Aevareth.Adventure
             MapDefinition map=null;if(maps!=null)foreach(var candidate in maps)if(candidate!=null&&candidate.Id==challenge.MapId){map=candidate;break;}
             var node=AdventureNode(map,challenge.NodeId);if(map==null||node==null||!IsWorldUnlocked(map)||!IsUnlocked(map,node))return CommerceFail("This challenge's world or location is unavailable.");
             var active=GetBattleReadyMonster(starterId,monsters);if(active==null||!CanBattleWith(active.Id,starterId,monsters))return CommerceFail("An awake, healthy equipped companion is required for this challenge.");
+            _adventureCatalog=catalog;
             MonsterDefinition enemy=node.TrainerMonster;
             int? enemyLevel=null;
-            if(node.Trigger==NodeTrigger.Wild)enemy=node.WildPool!=null&&node.WildPool.Length>0?node.WildPool[0]:map.EncounterPool!=null&&map.EncounterPool.Length>0?map.EncounterPool[0]:null;
+            if(node.Trigger==NodeTrigger.Wild)
+            {
+                if(!node.HasValidWildEvolutionWeights)return CommerceFail("This habitat has invalid evolution stage weights.");
+                enemy=GetWildPreview(map,node,0);
+            }
             else if(node.Trigger==NodeTrigger.Trainer||node.Trigger==NodeTrigger.Boss)
             {if(!node.TryGetTrainerTeam(out var trainerTeam,out string trainerError))return CommerceFail(trainerError);enemy=trainerTeam[0].Monster;enemyLevel=trainerTeam[0].Level;}
-            if(enemy==null||(node.Trigger!=NodeTrigger.Wild&&node.Trigger!=NodeTrigger.Trainer&&node.Trigger!=NodeTrigger.Boss))return CommerceFail("This challenge needs a configured encounter.");
+            if(enemy==null||!enemy.HasValidLevelPolicy||(node.Trigger!=NodeTrigger.Wild&&node.Trigger!=NodeTrigger.Trainer&&node.Trigger!=NodeTrigger.Boss))return CommerceFail("This challenge needs a configured encounter.");
+            var encounter=node.Trigger==NodeTrigger.Wild?CreateWildEncounter(map,node,enemy):new EncounterContext(map,node,enemy,enemyLevel);
             var updated=Progress.Copy();updated.SetCurrentMap(map.Id);updated.SetCurrentNode(map.Id,node.Id);
             if(!CommitCommerce(updated))return false;
-            _adventureCatalog=catalog;_adventureMaps[map.Id]=map;Encounter=new EncounterContext(map,node,enemy,enemyLevel);Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
+            _adventureMaps[map.Id]=map;Encounter=encounter;Encounter.BindCompanion(active.Id,starterId);Encounter.CompanionDefinition=active;return true;
         }
         public bool TryClaimCodexRewards(CommerceCatalog commerce,string starterId,MonsterDefinition[] monsters,string transactionId)
         {

@@ -43,7 +43,7 @@ namespace Aevareth.UI
         public Button Button => _button;
         public MapElement Element => _element;
 
-        public void Show(MonsterDefinition monster, int level, bool discovered, bool selected, string condition = null)
+        public void Show(MonsterDefinition monster, int level, bool discovered, bool selected, string condition = null, int stage = 0)
         {
             bool visible = discovered && monster != null;
             _gildedDiscovered=visible;
@@ -64,7 +64,7 @@ namespace Aevareth.UI
             Color accent = MapElementGraphic.ElementColor(_element);
             _elementGlyph.color = accent;
             accent.a = visible ? .48f : .16f; _sigilGlyph.color = accent;
-            _portrait.sprite = monster != null ? (visible ? monster.GetFrontForLevel(Mathf.Max(1, level)) : monster.Front) : null;
+            _portrait.sprite = monster != null ? (visible ? monster.GetFrontForStage(monster.ResolveEvolutionStage(Mathf.Max(1, level), stage)) : monster.Front) : null;
             _portrait.color = visible ? Color.white : Color.black;
             _portrait.enabled = _portrait.sprite != null;
             if (_gilded) RefreshGildedVisibility();

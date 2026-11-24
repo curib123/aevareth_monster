@@ -283,7 +283,7 @@ namespace Aevareth.UI
             DisplayedStage = evolution.Stage; StageLabel();
             Art(_portrait, evolution.AfterPortrait);
             SetPhase(ProgressionPhase.EvolutionComplete, "Evolution Complete!");
-            Set(_skills, "Form bonus: 5 stat points · " + record.FreeStatPoints + " total available");
+            Set(_skills, record.FreeStatPoints + " stat points available");
             _advanceRequested = false;
             if (_advance != null && !_fastForward) CommerceUi.Focus(_advance);
             float elapsed = 0f;
@@ -586,7 +586,7 @@ namespace Aevareth.UI
             SetPhase(phase, phase == ProgressionPhase.EvolutionComplete ? "Evolution Complete!" : phase == ProgressionPhase.Evolution ? "Your monster is evolving!" :
                 phase == ProgressionPhase.LevelUp ? "LEVEL UP!" : phase == ProgressionPhase.SkillChoice ? "CHOOSE A SKILL SLOT" :
                 IsSkillPhase(phase) ? "NEW SKILL UNLOCKED!" : "EXPERIENCE GAINED");
-            if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.DisplayName+" · "+StageName(record.FinalStage)+"\nForm bonus included in "+record.FreeStatPoints+" available points"); }
+            if (phase == ProgressionPhase.EvolutionComplete) { DisplayedStage=record.FinalStage; SetExp(record.AfterExperience,record.FinalLevel,true); Art(_portrait,record.AfterPortrait); StageLabel(); Set(_skills,record.DisplayName+" · "+StageName(record.FinalStage)+"\n"+record.FreeStatPoints+" stat points available"); }
             else if (phase == ProgressionPhase.Evolution) { Art(_afterPortrait,record.AfterPortrait); if(_afterPortrait!=null)_afterPortrait.gameObject.SetActive(true); EvolutionFrame(record.Element,progress); }
             else if (phase == ProgressionPhase.LevelUp) CelebrateLevel(record.Element, progress);
             else if (IsSkillPhase(phase))

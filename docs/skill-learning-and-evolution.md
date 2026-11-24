@@ -1,6 +1,6 @@
 # Skill learning and evolution presentation
 
-Companions unlock skills at their authored learnset levels and evolve at their existing stage levels. This page describes how those events reach the player, how loadout changes are paid for, and what survives a reload. Save version 16 converts existing EXP to the current curve while preserving each companion's level and progress toward the next level.
+Companions unlock skills at their authored learnset levels. Legacy companions evolve at their existing stage levels; new wild captures retain their encountered form and can advance one form per later earned level within those thresholds. See [wild evolution stages](wild-evolution-stages.md) for the form rule and schema 19. This page describes how those events reach the player, how loadout changes are paid for, and what survives a reload. Save version 16 converts existing EXP to the current curve while preserving each companion's level and progress toward the next level.
 
 ## Skill states
 

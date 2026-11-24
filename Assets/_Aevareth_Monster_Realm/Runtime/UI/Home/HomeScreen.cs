@@ -278,10 +278,10 @@ namespace Aevareth.UI
             {
                 starter = string.IsNullOrWhiteSpace(active.DisplayName) ? active.Id : active.DisplayName;
                 if (TryGetComponent<HomeHubScreen>(out _))
-                    starterSprite = active.GetFrontForLevel(root.World.Progress.GetMonsterLevel(active.Id));
+                    starterSprite = active.GetFrontForStage(root.World.Progress.GetMonsterStage(active));
                 // The original chosen companion retains its sanctuary portrait.
                 else if (active.Id != profile.StarterId || starterSprite == null)
-                    starterSprite = active.Front;
+                    starterSprite = active.GetFrontForStage(root.World.Progress.GetMonsterStage(active));
             }
             if (_identityLabel != null) _identityLabel.text = profile.HasCharacterDetails
                 ? $"{character} · Age {profile.CharacterAge}" : "Your next chapter starts here.";

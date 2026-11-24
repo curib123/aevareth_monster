@@ -342,7 +342,12 @@ namespace Aevareth.UI
             if (reward.Crystals > 0) AddReward(reward.Crystals + " Crystals");
             if (reward.Tickets > 0) AddReward(reward.Tickets + (reward.Tickets == 1 ? " Draw Ticket" : " Draw Tickets"));
             Sprite artwork = item?.Icon;
-            if (monster != null) artwork = monster.GetFrontForLevel(Mathf.Max(1, reward.MonsterLevel));
+            if (monster != null)
+            {
+                bool owned = _session != null && (_starter == monster.Id || _session.Progress.CapturedMonsterIds.Contains(monster.Id));
+                int stage = owned ? _session.Progress.GetMonsterStage(monster) : monster.GetEvolutionStage(Mathf.Max(1, reward.MonsterLevel));
+                artwork = monster.GetFrontForStage(stage);
+            }
             else if (artwork == null && reward.Tickets > 0) artwork = ticket?.Icon;
             else if (artwork == null && reward.Coins > 0) artwork = _theme.Coin;
             else if (artwork == null && reward.Crystals > 0) artwork = _theme.Crystal;

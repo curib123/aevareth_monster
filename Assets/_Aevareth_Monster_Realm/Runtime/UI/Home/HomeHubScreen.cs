@@ -198,8 +198,8 @@ namespace Aevareth.UI
             if (_heroSleepZzz != null) _heroSleepZzz.enabled = _heroSleeping || _heroSleep.Blend > .01f;
             if (_hero != null && active != null)
             {
-                int level = world.Progress.GetMonsterLevel(active.Id);
-                _hero.sprite = _heroSleep.VisualSleeping ? active.GetBackForLevel(level) : active.GetFrontForLevel(level);
+                int stage = world.Progress.GetMonsterStage(active);
+                _hero.sprite = _heroSleep.VisualSleeping ? active.GetBackForStage(stage) : active.GetFrontForStage(stage);
                 _hero.enabled = _hero.sprite != null;
             }
             if (_coins != null) _coins.text = world != null ? world.Progress.Coins.ToString() : "0";

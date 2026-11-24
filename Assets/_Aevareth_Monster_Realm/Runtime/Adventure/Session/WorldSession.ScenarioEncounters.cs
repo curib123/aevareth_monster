@@ -118,7 +118,8 @@ namespace Aevareth.Adventure
                 { CommerceFail("This training counter has reached its supported limit."); return NodeVisitResult.Locked; }
             }
             if (enemy.Type == MonsterType.Legendary && !RecordHiddenLegendaryDiscovery(enemy)) return NodeVisitResult.Locked;
-            Encounter = new EncounterContext(map, node, enemy, level, occurrence);
+            Encounter = node.Trigger == NodeTrigger.Wild ? CreateWildEncounter(map, node, enemy, occurrence) :
+                new EncounterContext(map, node, enemy, level, occurrence);
             return NodeVisitResult.Battle;
         }
 

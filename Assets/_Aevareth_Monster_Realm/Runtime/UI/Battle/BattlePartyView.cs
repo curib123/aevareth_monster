@@ -78,7 +78,7 @@ namespace Aevareth.UI
                 slot.Button.interactable = available;
                 if (slot.Portrait != null)
                 {
-                    slot.Portrait.sprite = member.Definition != null ? member.Definition.GetFrontForLevel(member.Level) : null;
+                    slot.Portrait.sprite = member.Definition != null ? member.Definition.GetFrontForStage(member.Stage) : null;
                     slot.Portrait.enabled = slot.Portrait.sprite != null;
                     FitPortrait(slot);
                 }

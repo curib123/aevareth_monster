@@ -54,13 +54,15 @@ namespace Aevareth.UI
             }
             _motionPortrait.localRotation = _baseRotation;
             _zzz.rectTransform.anchoredPosition = _zzzPosition;
-            if (_panel != null) { _panel.SetHomeCollectionCard(true); _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false); }
+            if (_panel != null) { _panel.SetHomeCollectionCard(true); _panel.Show(monster, session.Progress.GetMonsterLevel(monster.Id), true, false,
+                stage: session.Progress.GetMonsterStage(monster)); }
             Refresh(); if (_hpFill != null) _hpFill.fillAmount = _fillTarget;
         }
         public void Refresh()
         {
             if (_session == null || _monster == null) return;
             int level = _session.Progress.GetMonsterLevel(_monster.Id);
+            int stage = _session.Progress.GetMonsterStage(_monster);
             int hp = _session.Progress.GetMonsterHp(_monster), maximum = _session.Progress.GetMonsterStats(_monster).MaxHp;
             bool inBattle = _session.IsMonsterInBattle(_monster.Id);
             _sleeping = _session.IsMonsterSleeping(_monster);
@@ -81,17 +83,17 @@ namespace Aevareth.UI
                 // Show clears health for shared details; only rebind that static presentation when it changes.
                 if (_shownPanelLevel != level || _shownPanelCondition != condition)
                 {
-                    _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + condition);
+                    _panel.Show(_monster, level, true, _selected, "Lv. " + level + " · " + condition, stage);
                     _shownPanelLevel = level; _shownPanelCondition = condition;
                 }
-                _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
+                _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForStage(stage) : _monster.GetFrontForStage(stage);
                 _portrait.enabled = _portrait.sprite != null;
                 // Health layout fits the actual front/back sprite, after the sleep-facing swap.
                 _panel.SetHealth(hp, maximum, eta);
             }
             else
             {
-                _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForLevel(level) : _monster.GetFrontForLevel(level);
+                _portrait.sprite = _sleep.VisualSleeping ? _monster.GetBackForStage(stage) : _monster.GetFrontForStage(stage);
                 _portrait.enabled = _portrait.sprite != null;
                 MonsterSilhouetteLayout.FitInRect(_portrait, _portrait.sprite, new Rect(0, 0, 1, 1),
                     _portraitSlot.Resolve(_portrait.rectTransform), MonsterSizeContext.Card);

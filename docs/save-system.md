@@ -51,7 +51,7 @@ documents. New optional fields may be added without changing `format`; a higher
 Validation order (nothing live is touched until all pass): file exists, size
 <= 8 MB, is JSON, supported format, matching environment, base64, checksum,
 `JourneyProfileStore` accepts the profile (all legacy versions), `WorldSession`
-accepts the world document (versions 1-17). Failures are classified
+accepts the world document (versions 1-19). Failures are classified
 (`SaveProblem`) with path-free messages.
 
 ## Transactions and recovery
@@ -96,6 +96,17 @@ without inventing erased story choices or paying retired rewards again. See
 If atomic replacement is unsupported, the world session now refuses the write and retains the
 previous document rather than overwriting it with a non-atomic copy. Profile and portable-save
 fallback paths retain their earlier behavior and require their existing native regression checks.
+
+## Wild and captured forms (world schema 19)
+
+`monsterForms` saves each new wild companion's captured stage and acquired-level anchor.
+`wildEncounterGenerations` saves the resolved-individual count for each world/node. These
+collections participate in the existing candidate-state copy, atomic write and portable save
+flows. A failed capture/result save publishes neither the form nor the next generation.
+Versions 1–18 continue to derive companion forms from level unless a new capture adds an
+anchor. Pending battle snapshots add explicit forms under `formVersion = 1`; legacy snapshots
+retain level-derived compatibility. See [wild evolution stages](wild-evolution-stages.md) for
+generation, progression, validation and the native test gate.
 
 ## Home tutorial progress
 

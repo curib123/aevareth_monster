@@ -83,6 +83,8 @@ namespace Aevareth.Adventure
         [Tooltip("Crystals granted once for a world's first full completion (its guardian defeated and its story concluded).")]
         public int WorldCompletionCrystalReward=20;
         public int EvolutionTwo=10,EvolutionThree=20,EvolutionFour=40,EvolutionFive=80;
+        [Tooltip("Wild form weights for stages 1 to 5. Stages above the individual's level are excluded. Habitat overrides live on the map node.")]
+        public int[] WildEvolutionStageWeights = { 10, 15, 20, 25, 30 };
         public bool IsValid => HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
@@ -116,7 +118,15 @@ namespace Aevareth.Adventure
             ChampionChallengeCrystalReward>=0&&ChampionChallengeCrystalReward<=1000&&LegendaryChallengeCrystalReward>=ChampionChallengeCrystalReward&&LegendaryChallengeCrystalReward<=1000&&
             SuperbossChallengeCrystalReward>=LegendaryChallengeCrystalReward&&SuperbossChallengeCrystalReward<=1000&&
             WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
-            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100;
+            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100&&
+            ValidWildEvolutionWeights(WildEvolutionStageWeights);
+
+        public static bool ValidWildEvolutionWeights(int[] weights)
+        {
+            if (weights == null || weights.Length != 5 || weights[0] <= 0) return false;
+            foreach (int weight in weights) if (weight < 0 || weight > 10000) return false;
+            return true;
+        }
         public int CampaignMinimum(int world)=>CampaignMinimumLevels[Math.Max(0,Math.Min(9,world))];
         public int CampaignMaximum(int world)=>CampaignMaximumLevels[Math.Max(0,Math.Min(9,world))];
         public int GuardianReadyLevel(int world) => Math.Max(1, CampaignMaximum(world) - (world == 0 ? 1 : GuardianReadyGap));

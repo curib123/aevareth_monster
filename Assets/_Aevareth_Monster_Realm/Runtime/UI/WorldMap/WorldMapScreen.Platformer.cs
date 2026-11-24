@@ -537,6 +537,16 @@ namespace Aevareth.UI
         public bool IsPlatformerCreatureLocation(string worldId, string locationId) =>
             _currentMap != null && _currentMap.Id == worldId && FindNode(locationId)?.Trigger == NodeTrigger.Wild;
 
+        /// <summary>Uses the same saved wild individual as battle entry without changing encounter state.</summary>
+        public bool TryGetPlatformerMonsterPresentation(string worldId, string locationId,
+            out MonsterDefinition monster, out int level, out int stage)
+        {
+            monster = null;
+            level = stage = 0;
+            return _session != null && _currentMap != null && _currentMap.Id == worldId &&
+                _session.TryGetWildEncounterPreview(_currentMap, FindNode(locationId), out monster, out level, out stage);
+        }
+
         public bool TryGetPlatformerLocation(out string worldId, out string locationId)
         {
             worldId = _currentMap != null ? _currentMap.Id : null;

@@ -205,14 +205,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EvolutionSummaryStopsAtTheProducedStageCountAndShowsPassiveDetails()
+        public void GrowthSummaryStopsAtTheProducedStageBudgetAndShowsPassiveDetails()
         {
             _monster.EvolutionFront = new Sprite[2];
             WorldSession session = SessionAtLevel(10);
             _view.Open(session, _monster.Id, new[] { _monster }, _monster.Id, null, null);
             Assert.That(Text("TrainingEvolution").text, Does.Contain("10"));
             Assert.That(Text("TrainingEvolution").text, Does.Not.Contain("Lv. 20"));
-            Assert.That(Text("TrainingEvolution").text, Does.Contain("Final"));
+            Assert.That(Text("TrainingEvolution").text, Does.Contain("+5 points").And.Contain("Each new level"));
+            Assert.That(Text("TrainingEvolution").text, Does.Not.Contain("Every new form"));
             Assert.That(Text("TrainingPassive").text, Does.Contain(PassiveRules.Description(_monster.Passive)));
         }
 

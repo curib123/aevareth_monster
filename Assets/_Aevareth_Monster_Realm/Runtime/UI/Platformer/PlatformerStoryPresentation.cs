@@ -309,10 +309,73 @@ namespace Aevareth.UI
                 bool show = _available[i];
                 string identity = ActorIdentity(i);
                 if (show && identity.Length > 0) show = _nearest[identity] == i;
+                if (show && (stateChanged || !actor.Visual.activeSelf)) RefreshWildArtwork(actor, _scenarioSpawns[i]);
                 if (actor.Visual.activeSelf != show) actor.Visual.SetActive(show);
                 bool enableTrigger = _needsTrigger[i] && (scenarioActor ? show : !_available[i] || show);
                 if (actor.Trigger != null && actor.Trigger.enabled != enableTrigger) actor.Trigger.enabled = enableTrigger;
             }
+        }
+
+        private void RefreshWildArtwork(Actor actor, ScenarioSpawnDefinition spawn)
+        {
+            string location = spawn != null ? spawn.LocationId : actor.LocationId;
+            if (!_owner.TryGetPlatformerMonsterPresentation(actor.WorldId, location, out var monster, out _, out int stage) &&
+                (spawn != null || string.IsNullOrEmpty(actor.AlternativeLocationId) ||
+                !_owner.TryGetPlatformerMonsterPresentation(actor.WorldId, actor.AlternativeLocationId, out monster, out _, out stage))) return;
+            var sprite = monster.GetCanonicalForStage(stage);
+            var policy = MonsterStageSizing.Load();
+            if (sprite == null || policy == null) return;
+            var parts = Artwork(actor.Visual);
+            SpriteRenderer body = null;
+            foreach (var renderer in parts.Sprites)
+            {
+                if (!policy.TryGetForm(renderer.sprite, out _)) continue;
+                // Encounter sockets own one monster body. Leave props, residents and composite artwork intact.
+                if (body != null) return;
+                body = renderer;
+            }
+            if (body == null || body.sprite == sprite || body.drawMode != SpriteDrawMode.Simple ||
+                body.GetComponentInChildren<Collider2D>(true) != null) return;
+
+            policy.TryGetForm(body.sprite, out var previous);
+            bool faceRight = (previous.Monster.GetBattlePresentationForStage(previous.Stage).DefaultFacing == MonsterFacing.Right) != body.flipX;
+            Vector3 ground = body.transform.TransformPoint(WildGroundPoint(body, policy));
+            body.sprite = sprite;
+            body.flipX = monster.ShouldFlipForStage(stage, faceRight);
+            Vector2 fullSize = policy.FitSpriteSize(sprite, new Rect(0, 0, 1, 1),
+                policy.WorldReferenceSize * policy.MaximumScale, MonsterSizeContext.World);
+            Vector3 worldScale = body.transform.lossyScale;
+            Bounds bounds = sprite.bounds;
+            if (bounds.size.x > 0f && bounds.size.y > 0f && Mathf.Abs(worldScale.x) > .000001f && Mathf.Abs(worldScale.y) > .000001f)
+            {
+                Vector3 local = body.transform.localScale;
+                body.transform.localScale = new Vector3(local.x * fullSize.x / (bounds.size.x * Mathf.Abs(worldScale.x)),
+                    local.y * fullSize.y / (bounds.size.y * Mathf.Abs(worldScale.y)), local.z);
+            }
+            body.transform.position += ground - body.transform.TransformPoint(WildGroundPoint(body, policy));
+            // Keep the authored caption styling and shadow offset while allowing a larger rolled form.
+            var label = actor.Visual.transform.Find("Location Label");
+            Rect visible = policy.VisibleBounds(sprite, new Rect(0, 0, 1, 1));
+            float top = float.NegativeInfinity;
+            foreach (Vector2 corner in new[] { visible.min, visible.max,
+                new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
+                top = Mathf.Max(top, body.transform.TransformPoint(WildSpritePoint(body, corner)).y);
+            float rise = label != null ? top + .15f - label.position.y : 0f;
+            if (rise > 0f)
+                foreach (var caption in parts.Labels) caption.transform.position += Vector3.up * rise;
+        }
+
+        private static Vector3 WildGroundPoint(SpriteRenderer renderer, MonsterStageSizing policy)
+        {
+            Rect visible = policy.VisibleBounds(renderer.sprite, new Rect(0, 0, 1, 1));
+            return WildSpritePoint(renderer, policy.GroundContact(renderer.sprite, visible));
+        }
+
+        private static Vector3 WildSpritePoint(SpriteRenderer renderer, Vector2 point)
+        {
+            Bounds bounds = renderer.sprite.bounds;
+            return new Vector3((bounds.min.x + bounds.size.x * point.x) * (renderer.flipX ? -1f : 1f),
+                (bounds.min.y + bounds.size.y * point.y) * (renderer.flipY ? -1f : 1f), 0f);
         }
 
         private bool IsScenarioPrimary(int index) => _scenarioSpawns[index]?.Role == ScenarioSpawnRole.PrimaryNpc;
