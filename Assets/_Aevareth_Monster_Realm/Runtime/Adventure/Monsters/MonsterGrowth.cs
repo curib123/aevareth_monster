@@ -15,6 +15,12 @@ namespace Aevareth.Adventure
 
         public static int EvolutionStageForLevel(int level, int stageCount = 5)
         {
+            return Math.Min(4, LegacyEvolutionStageForLevel(level, stageCount));
+        }
+
+        // Preserve the historical training budget and already-earned legacy forms.
+        internal static int LegacyEvolutionStageForLevel(int level, int stageCount = 5)
+        {
             int value = ClampLevel(level);
             var rules=GameBalance.Current;
             int stage = value >= rules.EvolutionFive ? 5 : value >= rules.EvolutionFour ? 4 : value >= rules.EvolutionThree ? 3 : value >= rules.EvolutionTwo ? 2 : 1;
@@ -22,7 +28,7 @@ namespace Aevareth.Adventure
         }
 
         public static int PointBudget(int level, int stageCount = 5) => ClampLevel(level) - 1 +
-            5 * (EvolutionStageForLevel(level, stageCount) - 1);
+            5 * (LegacyEvolutionStageForLevel(level, stageCount) - 1);
 
         public static int ExperienceForLevel(int level)
         {

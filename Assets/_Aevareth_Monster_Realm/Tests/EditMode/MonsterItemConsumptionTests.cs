@@ -180,6 +180,44 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_path).Progress.GetItemCount(Berry), Is.EqualTo(1));
         }
 
+        [Test]
+        public void UltimateEvolutionRequiresMatchingRelicAndPersistsExactlyOnce()
+        {
+            string relic = ItemIds.EvolutionRelicFor(_hero);
+            const string wrong = "evolution-relic-umbral-hollow";
+            Assert.That(_items.FindItem(relic)?.Effect, Is.EqualTo(ItemEffect.UltimateEvolution));
+            var early = Load(relic, MonsterGrowth.ExperienceForLevel(20));
+            Assert.That(Use(early, relic, "too-early"), Is.False);
+            Assert.That(early.Progress.GetItemCount(relic), Is.EqualTo(2));
+            var session = Load(relic, MonsterGrowth.MaxExperience, additionalItem: wrong);
+            Assert.That(session.Progress.GetMonsterStage(_hero), Is.EqualTo(4));
+            Assert.That(Use(session, wrong, "wrong-element"), Is.False);
+            Assert.That(session.Progress.GetItemCount(wrong), Is.EqualTo(1));
+            Assert.That(Use(session, relic, "unlock-ultimate"), Is.True, session.LastError);
+            var reopened = new WorldSession(_path);
+            Assert.That(reopened.Progress.GetMonsterStage(_hero), Is.EqualTo(5));
+            Assert.That(reopened.Progress.GetMonsterExperience(HeroId), Is.EqualTo(MonsterGrowth.MaxExperience));
+            Assert.That(reopened.Progress.GetItemCount(relic), Is.EqualTo(1));
+            Assert.That(Use(reopened, relic, "unlock-ultimate"), Is.True, reopened.LastError);
+            Assert.That(Use(reopened, relic, "repeat-ultimate"), Is.False);
+            Assert.That(reopened.Progress.GetItemCount(relic), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void UltimateEvolutionSaveFailureKeepsRelicAndStageFour()
+        {
+            string relic = ItemIds.EvolutionRelicFor(_hero);
+            var session = Load(relic, MonsterGrowth.ExperienceForLevel(40));
+            Assert.That(session.Progress.GetMonsterStage(_hero), Is.EqualTo(4));
+            File.Delete(_path); Directory.CreateDirectory(_path);
+            Assert.That(Use(session, relic, "retry-ultimate"), Is.False);
+            Assert.That(session.Progress.GetItemCount(relic), Is.EqualTo(2));
+            Assert.That(session.Progress.GetMonsterStage(_hero), Is.EqualTo(4));
+            Directory.Delete(_path);
+            Assert.That(Use(session, relic, "retry-ultimate"), Is.True, session.LastError);
+            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_hero), Is.EqualTo(5));
+        }
+
         private WorldSession Load(string itemId, int experience, int hp = 7, string extra = "", string additionalItem = null)
         {
             string inventory = "{\"itemId\":\"" + itemId + "\",\"count\":2}";

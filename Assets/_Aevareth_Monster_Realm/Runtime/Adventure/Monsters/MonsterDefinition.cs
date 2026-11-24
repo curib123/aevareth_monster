@@ -56,6 +56,8 @@ namespace Aevareth.Adventure
         public string DisplayName;
         [TextArea(2, 4)] public string FamilyDescription;
         public MapElement Element;
+        [Tooltip("For a Hybrid family, the exact fusion-world relic ID. Single-element families use their element automatically.")]
+        public string UltimateRelicId;
         [Tooltip("Skill IDs in learning order: level 1, then every five levels through level 100.")]
         public string[] SkillProgression = System.Array.Empty<string>();
         [Tooltip("Optional unlock level for each skill above: level 1 or a multiple of five through 100. Empty retains legacy slot-based levels.")]
@@ -134,6 +136,12 @@ namespace Aevareth.Adventure
             if (LockedEvolutionStage > 0) return Mathf.Clamp(LockedEvolutionStage, 1, 5);
             return MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0));
         }
+
+        public bool CanUltimateEvolve => (Type == MonsterType.AncientGuardian || LockedEvolutionStage == 0) &&
+            EvolutionFront != null && EvolutionFront.Length >= 5 && EvolutionFront[4] != null;
+
+        internal bool CanRestoreWildEvolutionStage(int level, int stage) => HasEvolutionStage(stage) &&
+            (stage <= GetEvolutionStage(level) || stage == 5 && MonsterGrowth.LegacyEvolutionStageForLevel(level) == 5);
 
         public bool HasEvolutionStage(int stage)
         {

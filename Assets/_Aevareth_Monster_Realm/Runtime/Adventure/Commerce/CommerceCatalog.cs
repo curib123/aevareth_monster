@@ -68,6 +68,7 @@ namespace Aevareth.Adventure
             };
             var products=new List<ItemDefinition>(catalog._items);
             foreach(var element in Elements.All)products.Add(new ItemDefinition{Id=ItemIds.Prism(element),DisplayName=Elements.DisplayName(element)+" Prism",Description="Attempt to capture a wild monster, with a higher chance against "+Elements.DisplayName(element)+" monsters.",Price=GameBalance.Current.PrismPrice,Effect=ItemEffect.Capture,Percent=1,IsPrism=true,PrismElement=element});
+            products.AddRange(ItemIds.CreateEvolutionRelics());
             catalog._items=products.ToArray();
             return catalog;
         }

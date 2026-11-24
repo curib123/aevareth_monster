@@ -18,7 +18,7 @@ namespace Aevareth.Adventure
         public bool IsTrainer => Node.Trigger == NodeTrigger.Trainer || Node.Trigger == NodeTrigger.Boss;
 
         internal EncounterContext(MapDefinition map, MapNodeDefinition node, MonsterDefinition enemy,int? savedLevel=null,
-            string scenarioOccurrenceId=null, int savedStage=0)
+            string scenarioOccurrenceId=null, int savedStage=0, bool restoringSavedForm=false)
         {
             Map = map;
             Node = node;
@@ -28,7 +28,8 @@ namespace Aevareth.Adventure
             Level = savedLevel.HasValue ? MonsterGrowth.ClampLevel(savedLevel.Value) :
                 enemy != null ? enemy.ResolveEncounterLevel(node.Level) : MonsterGrowth.ClampLevel(node.Level);
             Stage = enemy != null ? enemy.ResolveEvolutionStage(Level, savedStage) : 1;
-            if (enemy != null && node.Trigger == NodeTrigger.Wild && Stage > enemy.GetEvolutionStage(Level))
+            if (enemy != null && node.Trigger == NodeTrigger.Wild && Stage > enemy.GetEvolutionStage(Level) &&
+                !(restoringSavedForm && enemy.CanRestoreWildEvolutionStage(Level, Stage)))
                 throw new ArgumentOutOfRangeException(nameof(savedStage), "A wild form must be eligible at its encounter level.");
         }
 

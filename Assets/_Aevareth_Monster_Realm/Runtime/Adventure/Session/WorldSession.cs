@@ -14,7 +14,8 @@ namespace Aevareth.Adventure
         private const int CampaignFoundationSaveVersion = 18;
         private const int MonsterFormSaveVersion = 19;
         private const int GuardianCompanionSaveVersion = 20;
-        public const int CurrentSaveVersion = GuardianCompanionSaveVersion;
+        private const int UltimateEvolutionSaveVersion = 21;
+        public const int CurrentSaveVersion = UltimateEvolutionSaveVersion;
 
         [Serializable]
         private sealed class ProgressData
@@ -199,6 +200,26 @@ namespace Aevareth.Adventure
                         experience.Add(new KeyValuePair<string, int>(record.monsterId,
                             legacyExperience ? MonsterGrowth.MigrateLegacyExperience(record.experience) :
                             curveChanged ? MonsterGrowth.MigrateExperience(record.experience, sourceCurve, GameBalance.Current.ExperienceCurve) : record.experience));
+                // Saves created under the former automatic fifth-form rule keep already-earned forms.
+                if (data.version < UltimateEvolutionSaveVersion)
+                {
+                    var forms = new Dictionary<string, MonsterFormAnchor>(StringComparer.Ordinal);
+                    if (data.version >= MonsterFormSaveVersion && data.monsterForms != null)
+                        foreach (var form in data.monsterForms) forms.Add(form.monsterId, form.Copy());
+                    foreach (var record in experience)
+                    {
+                        int level = MonsterGrowth.LevelFromExperience(record.Value);
+                        int unlockLevel = GameBalance.Current.EvolutionFive;
+                        if (forms.TryGetValue(record.Key, out var anchor))
+                        {
+                            if (anchor.stage == 5) continue;
+                            unlockLevel = Math.Max(unlockLevel, anchor.level + 5 - anchor.stage);
+                        }
+                        if (level >= unlockLevel)
+                            forms[record.Key] = new MonsterFormAnchor { monsterId = record.Key, stage = 5, level = unlockLevel };
+                    }
+                    data.monsterForms = new List<MonsterFormAnchor>(forms.Values).ToArray();
+                }
                 Progress = new WorldProgress(data.currentMapId,
                     data.completedNodes ?? Array.Empty<string>(), data.storyFlags ?? Array.Empty<string>(),
                     data.capturedMonsterIds ?? Array.Empty<string>(), data.version >= 2 ? data.coins : 0, positions,
@@ -221,7 +242,7 @@ namespace Aevareth.Adventure
                     data.version >= 15 ? data.crystals : 0,
                     data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
                     ReadPendingProgression(data, legacyExperience, sourceCurve),
-                    data.version >= MonsterFormSaveVersion ? data.monsterForms : null,
+                    data.monsterForms,
                     data.version >= MonsterFormSaveVersion ? data.wildEncounterGenerations : null);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if (data.version >= 17) Progress.InitializeScenarios(data.scenarios);

@@ -110,7 +110,7 @@ namespace Aevareth.UI
                 Bind(_slotButtons[i], () => Equip(slot));
             }
             BuildRows(); Refresh(); ShowTab(false);
-            SetStatus(_monster != null ? (_commercePresentation ? "" : "Each level earns a point. Each new form earns five more.") :
+            SetStatus(_monster != null ? (_commercePresentation ? "" : "Each level earns a point. Growth milestones earn five more.") :
                 "This companion is unavailable. Return to your collection.", _monster == null);
             ApplyCommerceTraining(); ApplyLayout(); Focus(_close);
         }
@@ -421,6 +421,7 @@ namespace Aevareth.UI
             for (int i = 1; i < count; i++)
                 text.Append("Lv. ").Append(levels[i - 1]).Append(" · +5 points")
                     .Append(level >= levels[i - 1] ? " · Reached" : " · Ahead").Append('\n');
+            if (monster.CanUltimateEvolve) text.Append("Stage 4 · Final evolution\nStage 5 · Matching evolution relic required\n");
             text.Append("Each new level also grants one point.");
             return text.ToString();
         }
