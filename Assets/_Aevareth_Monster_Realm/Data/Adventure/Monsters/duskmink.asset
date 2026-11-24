@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: duskmink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskmink
-  DisplayName: Duskmew
-  FamilyDescription: A small shadow familiar with violet crystal armor and a swirling plume of dark energy. Its ultimate form unfurls arcane wings.
+  DisplayName: 'Mafdet'
+  FamilyDescription: 'Mafdet stalks the shadowed paths as a feline protector, turning darkness against those who prey on the helpless.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: flampio
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flampio
-  DisplayName: Flampio
-  FamilyDescription: Flampios are spirited companions whose flames glow brightest
-    during play. At rest, they gather close like a circle of embers.
+  DisplayName: 'Pele'
+  FamilyDescription: 'Pele carries volcanic fire in a spirited beast form, shaping new ground wherever ancient lava cools.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

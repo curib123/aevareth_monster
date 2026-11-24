@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: quetzelle
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: quetzelle
-  DisplayName: Quetzelle
-  FamilyDescription: A young feathered serpent inspired by Mesoamerican quetzalcoatl
-    folklore, with iridescent turquoise plumage, associated with the psychic realm.
+  DisplayName: 'Athena'
+  FamilyDescription: 'Athena manifests through a psychic vessel, guiding thoughtful choices and defending the realm against deceptive visions.'
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil

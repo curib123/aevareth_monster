@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: zephyrlynx
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: zephyrlynx
-  DisplayName: Zephyrlynx
-  FamilyDescription: A playful cloud-feathered lynx cub with pale teal winglike ears,
-    associated with the air realm.
+  DisplayName: 'Shu'
+  FamilyDescription: 'Shu embodies the air separating earth and sky. His swift avatar keeps the mountain currents steady.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

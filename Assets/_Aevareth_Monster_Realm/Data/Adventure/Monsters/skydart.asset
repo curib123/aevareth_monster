@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: skydart
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: skydart
-  DisplayName: Skydart
-  FamilyDescription: Quick and curious, Skydarts weave through mountain winds. Their
-    playful flights are often the first sign of a changing breeze.
+  DisplayName: 'Notus'
+  FamilyDescription: 'Notus races ahead of southern storms, carrying rain clouds toward thirsty valleys.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

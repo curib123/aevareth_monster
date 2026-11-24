@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: somni
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: somni
-  DisplayName: Somni
-  FamilyDescription: Somnis seek out peaceful resting places. Their calm presence
-    makes a quiet glade feel even more serene.
+  DisplayName: 'Hypnos'
+  FamilyDescription: 'Hypnos carries the peace of sleep in a gentle psychic creature, quieting troubled thoughts without stealing another being''s will.'
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil

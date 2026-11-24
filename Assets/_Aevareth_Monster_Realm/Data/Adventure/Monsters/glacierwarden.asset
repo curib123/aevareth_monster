@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: glacierwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glacierwarden
-  DisplayName: Glacierwarden
-  FamilyDescription: A polar bear cub in sapphire ice crystal armor with a snowflake
-    crown, associated with the ice realm.
+  DisplayName: 'Itztlacoliuhqui'
+  FamilyDescription: 'Itztlacoliuhqui protects the glacier seal, embodying frost and the consequences of breaking an ancient oath.'
   Element: 5
   SkillProgression:
   - ice-glacier-needle

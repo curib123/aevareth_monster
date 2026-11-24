@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: duskwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskwarden
-  DisplayName: Duskwarden
-  FamilyDescription: A noble dark wolf pup with obsidian-silver armor and luminous
-    violet eyes, associated with the dark realm.
+  DisplayName: 'Hel'
+  FamilyDescription: 'Hel guards the twilight crossing, keeping the living and the dead safe from the unraveling worlds.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

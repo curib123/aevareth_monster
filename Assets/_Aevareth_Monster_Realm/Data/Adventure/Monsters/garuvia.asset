@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: garuvia
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: garuvia
-  DisplayName: Garuvia
-  FamilyDescription: A noble golden skybird inspired by South Asian garuda folklore,
-    with flowing white plumage, associated with the air realm.
+  DisplayName: 'Vayu'
+  FamilyDescription: 'Vayu awakens as a skybird whose wingbeats carry the breath of life, guarding the realm from suffocating stillness.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

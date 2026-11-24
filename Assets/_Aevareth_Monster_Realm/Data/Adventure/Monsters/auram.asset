@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: auram
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: auram
-  DisplayName: Auram
-  FamilyDescription: Aurams gather in sunny clearings, their golden fleece glowing
-    softly as they follow one another through the grass.
+  DisplayName: 'Ra'
+  FamilyDescription: 'Ra shines through a golden-fleeced vessel, carrying the sun''s renewing radiance into places where divine light has dimmed.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

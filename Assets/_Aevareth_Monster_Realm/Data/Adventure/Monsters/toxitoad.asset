@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: toxitoad
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: toxitoad
-  DisplayName: Toxitoad
-  FamilyDescription: Toxitoads settle beside quiet pools, watching the marsh with
-    bright eyes from beneath broad leaves.
+  DisplayName: 'Asclepius'
+  FamilyDescription: 'Asclepius manifests as a toxic amphibian vessel, transforming carefully controlled venom into the promise of recovery.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

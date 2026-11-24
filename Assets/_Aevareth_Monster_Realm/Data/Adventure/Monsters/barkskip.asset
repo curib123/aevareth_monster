@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: barkskip
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
-  DisplayName: Fawnleaf
-  FamilyDescription: A woodland stag whose branch antlers bloom into an ancient living crown.
+  DisplayName: 'Cernunnos'
+  FamilyDescription: 'Cernunnos embodies the forest in a woodland stag whose growing antlers become a living crown of branches.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: frosthind
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frosthind
-  DisplayName: Frosthind
-  FamilyDescription: Frosthinds move quietly across snowy ground, leaving graceful
-    tracks that wind between sheltered groves.
+  DisplayName: 'Skadi'
+  FamilyDescription: 'Skadi takes an antlered frost-beast form, tracking disturbances across winter paths and shielding allies from the cold.'
   Element: 5
   SkillProgression:
   - ice-glacier-needle

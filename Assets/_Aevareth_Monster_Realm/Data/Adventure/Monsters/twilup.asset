@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: twilup
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: twilup
-  DisplayName: Vargloom
-  FamilyDescription: A wolf-like shadow beast whose violet mane and ivory armor grow into the formidable form of a howling night alpha.
+  DisplayName: 'Wepwawet'
+  FamilyDescription: 'Wepwawet is a wolf-like divine pathfinder whose spectral howl opens safe roads through the dark.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

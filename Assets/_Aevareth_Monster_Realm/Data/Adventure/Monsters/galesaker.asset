@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: galesaker
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: galesaker
-  DisplayName: Galesaker
-  FamilyDescription: Galesakers watch the sky from high perches, setting out together
-    when the clouds begin to race across the horizon.
+  DisplayName: 'Boreas'
+  FamilyDescription: 'Boreas commands the fierce north wind; his talons clear dangerous gales from the mountain paths.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

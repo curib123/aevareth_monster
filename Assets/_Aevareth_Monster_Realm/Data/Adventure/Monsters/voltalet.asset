@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: voltalet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltalet
-  DisplayName: Voltalet
-  FamilyDescription: Voltalets watch over the highlands from lofty perches, their
-    bright feathers catching the light before a storm.
+  DisplayName: 'Indra'
+  FamilyDescription: 'Indra stores the force of a thunderbolt in his luminous body, breaking storm barriers to release life-giving rain.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

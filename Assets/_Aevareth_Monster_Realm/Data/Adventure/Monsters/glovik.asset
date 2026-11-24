@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: glovik
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glovik
-  DisplayName: Glovik
-  FamilyDescription: Gloviks hop between warm stones, chirping to one another as
-    the evening air cools around them.
+  DisplayName: 'Kagutsuchi'
+  FamilyDescription: 'Kagutsuchi embodies fire itself, learning to contain its dangerous heat as his divine bond deepens.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

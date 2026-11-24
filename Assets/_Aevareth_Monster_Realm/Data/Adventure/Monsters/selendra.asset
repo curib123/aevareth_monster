@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: selendra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: selendra
-  DisplayName: Poseidon – God of Ocean
-  FamilyDescription: A gold-crowned sea dragon that commands the tides. Its ultimate form wields a trident.
+  DisplayName: 'Poseidon'
+  FamilyDescription: 'Poseidon manifests as a crowned sea dragon. His ultimate vessel wields a trident to restore balance to the raging tides.'
   Element: 1
   SkillProgression:
   - water-pressure-needle

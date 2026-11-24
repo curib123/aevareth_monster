@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: bramblekin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
-  DisplayName: Vineslink
-  FamilyDescription: A coiling forest serpent whose leaf scales and flowering vines channel the living energy of Verdant Reach.
+  DisplayName: 'Demeter'
+  FamilyDescription: 'Demeter''s vine-serpent avatar carries the cycle of growth and harvest, returning fertility to damaged soil.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

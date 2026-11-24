@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: zephmoth
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: zephmoth
-  DisplayName: Zephmoth
-  FamilyDescription: Zephmoths drift among highland flowers at dusk, riding gentle
-    currents from one sheltered blossom to the next.
+  DisplayName: 'Aura'
+  FamilyDescription: 'Aura takes a delicate winged form whose quiet currents can shelter an entire grove from a gale.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: dawnwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dawnwarden
-  DisplayName: Dawnwarden
-  FamilyDescription: A white lion cub with ivory and golden sun armor and a radiant
-    mane, associated with the light realm.
+  DisplayName: 'Lugh'
+  FamilyDescription: 'Lugh guards the Dawnspire covenant, testing whether a bearer can unite skill, wisdom and radiant power in service of others.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: tempestral
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tempestral
-  DisplayName: Tempestral
-  FamilyDescription: Tempestrals face the wind with fearless curiosity, gathering
-    close to watch the great storms roll across the sky.
+  DisplayName: 'Zeus'
+  FamilyDescription: 'Zeus rides the storm winds in an electric-winged avatar, commanding lightning and defending the oath of the heavens.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

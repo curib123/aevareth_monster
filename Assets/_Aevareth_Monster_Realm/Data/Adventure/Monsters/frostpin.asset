@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: frostpin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostpin
-  DisplayName: Frostpin
-  FamilyDescription: Frostpins huddle together against the cold, then tumble into
-    the snow to play when the wind grows still.
+  DisplayName: 'Khione'
+  FamilyDescription: 'Khione embodies fresh snowfall, gathering snow into protective crystal layers around her small avatar.'
   Element: 5
   SkillProgression:
   - ice-glacier-needle

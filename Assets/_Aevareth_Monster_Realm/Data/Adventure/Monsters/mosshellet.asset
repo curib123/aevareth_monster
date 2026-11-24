@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: mosshellet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosshellet
-  DisplayName: Mosskip
-  FamilyDescription: A mossy forest frog whose flowering leaf mantle develops into a towering miniature grove.
+  DisplayName: 'Heket'
+  FamilyDescription: 'Heket manifests as a moss-covered frog whose luminous breath awakens life along the forest''s sacred pools.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

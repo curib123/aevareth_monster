@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: prismwyr
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: prismwyr
-  DisplayName: Prismwyr
-  FamilyDescription: Prismwyrs curl up in places filled with light, watching colors
-    shimmer across their scales as the day passes.
+  DisplayName: 'Apollo'
+  FamilyDescription: 'Apollo manifests as a prism-scaled dragon that refracts sunlight into brilliant arcs, revealing hidden fractures and illusions.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

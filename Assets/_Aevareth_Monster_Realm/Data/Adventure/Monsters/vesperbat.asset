@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: vesperbat
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: vesperbat
-  DisplayName: Nyxdrake
-  FamilyDescription: A shadow dragon with ivory horns and violet fire that grows from a small hatchling into an immense winged wyrm.
+  DisplayName: 'Erebus'
+  FamilyDescription: 'Erebus takes a draconic form, drawing upon the darkness that existed before the first dawn.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

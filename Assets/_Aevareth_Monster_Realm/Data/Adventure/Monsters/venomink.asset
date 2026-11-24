@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: venomink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venomink
-  DisplayName: Venomink
-  FamilyDescription: A curious little marten with amethyst fur, orchid petals and
-    gently glowing purple markings, associated with the poison realm.
+  DisplayName: 'Eir'
+  FamilyDescription: 'Eir takes a bright-marked marsh beast form whose knowledge of poisons helps contain toxins and protect allies.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

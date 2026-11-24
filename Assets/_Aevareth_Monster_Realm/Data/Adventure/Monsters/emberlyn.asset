@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: emberlyn
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberlyn
-  DisplayName: Emberlyn
-  FamilyDescription: Emberlyns curl up in warm hollows and share their warmth with
-    the companions they trust.
+  DisplayName: 'Sekhmet'
+  FamilyDescription: 'Sekhmet awakens as a flame-maned feline avatar, balancing the destructive heat of the sun with its power to heal.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

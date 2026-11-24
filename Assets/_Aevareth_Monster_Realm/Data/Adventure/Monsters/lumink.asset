@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: lumink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: lumink
-  DisplayName: Lumink
-  FamilyDescription: Luminks are gentle, inquisitive creatures that seek out warm
-    patches of sunlight and welcoming company.
+  DisplayName: 'Baldr'
+  FamilyDescription: 'Baldr shines through a gentle creature whose warmth encourages fellowship and resists the corruption of the broken covenant.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

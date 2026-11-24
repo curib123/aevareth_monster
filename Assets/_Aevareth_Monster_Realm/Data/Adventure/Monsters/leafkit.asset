@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: leafkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: leafkit
-  DisplayName: Flutterleaf
-  FamilyDescription: A gentle woodland spirit with luminous leaf wings that grow into a majestic canopy of green light.
+  DisplayName: 'Persephone'
+  FamilyDescription: 'Persephone takes a leaf-winged spirit form, bringing renewed life to dormant groves with each divine awakening.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

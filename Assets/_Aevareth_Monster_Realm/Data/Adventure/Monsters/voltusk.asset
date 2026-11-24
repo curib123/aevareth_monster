@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: voltusk
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: voltusk
-  DisplayName: Voltusk
-  FamilyDescription: A cheerful wild boar piglet with golden lightning quills and
-    violet spark markings, associated with the electric realm.
+  DisplayName: 'Taranis'
+  FamilyDescription: 'Taranis channels rolling thunder through a bristling beast; each charged stride echoes the celestial wheel.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

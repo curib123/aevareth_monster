@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: riddlekit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: riddlekit
-  DisplayName: Riddlekit
-  FamilyDescription: Riddlekits are curious and clever, watching travelers closely
-    before darting away to find another hiding place.
+  DisplayName: 'Hermes'
+  FamilyDescription: 'Hermes manifests as a quick-witted psychic trickster, revealing hidden roads and unraveling illusions through clever questions.'
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil

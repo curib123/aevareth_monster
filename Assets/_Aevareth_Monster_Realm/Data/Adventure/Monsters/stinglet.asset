@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: stinglet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stinglet
-  DisplayName: Stinglet
-  FamilyDescription: Stinglets make their homes among the marsh plants, keeping to
-    sheltered leaves while they grow.
+  DisplayName: 'Serket'
+  FamilyDescription: 'Serket channels both venom and protection through a scorpion avatar, sheltering travelers from the dangers of the marsh.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: glimbug
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glimbug
-  DisplayName: Glimbug
-  FamilyDescription: Glimbugs drift through the evening air like tiny lanterns, gathering
-    wherever the light begins to fade.
+  DisplayName: 'Ushas'
+  FamilyDescription: 'Ushas appears as a luminous insect whose gentle glow marks the return of light after each night.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

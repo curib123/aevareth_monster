@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: aerogryph
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aerogryph
-  DisplayName: Aerogryph
-  FamilyDescription: Young Aerogryphs follow rising breezes above the cliffs, learning
-    the paths their elders trace through the clouds.
+  DisplayName: 'Horus'
+  FamilyDescription: 'A winged avatar of the falcon god, Horus watches the high passes and guides lost travelers through the clouds.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

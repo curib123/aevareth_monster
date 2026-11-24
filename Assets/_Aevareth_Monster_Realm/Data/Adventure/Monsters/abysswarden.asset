@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: abysswarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: abysswarden
-  DisplayName: Abysswarden
-  FamilyDescription: A noble armored sea turtle with a sapphire shell and coral crown,
-    associated with the water realm.
+  DisplayName: 'Varuna'
+  FamilyDescription: 'Varuna guards the deep-water seal, testing whether a divine bearer will uphold the oaths that keep the waters in balance.'
   Element: 1
   SkillProgression:
   - water-pressure-needle

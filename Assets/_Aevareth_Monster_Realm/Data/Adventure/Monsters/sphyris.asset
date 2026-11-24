@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: sphyris
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sphyris
-  DisplayName: Lucifer – King of Hell
-  FamilyDescription: A fallen archdevil born of violet shadowfire. Its horned, winged forms culminate in a sovereign of the eclipse.
+  DisplayName: 'Hades'
+  FamilyDescription: 'Hades manifests as a horned, shadow-winged ruler, protecting the boundary between the living realms and the forgotten dead.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

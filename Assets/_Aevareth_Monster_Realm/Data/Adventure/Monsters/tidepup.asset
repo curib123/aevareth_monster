@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: tidepup
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tidepup
-  DisplayName: Tidepup
-  FamilyDescription: A cheerful sea-otter pup with turquoise fin ears and pearl shell
-    ornaments, associated with the water realm.
+  DisplayName: 'Nereus'
+  FamilyDescription: 'Nereus manifests as a sea-otter vessel, guiding lost swimmers through tranquil currents and sharing the old wisdom of the ocean.'
   Element: 1
   SkillProgression:
   - water-pressure-needle

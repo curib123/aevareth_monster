@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: dayfoal
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dayfoal
-  DisplayName: Dayfoal
-  FamilyDescription: Dayfoals greet the morning with bright, eager steps, running
-    across sunlit fields as the mist lifts.
+  DisplayName: 'Eos'
+  FamilyDescription: 'Eos travels as a radiant foal, scattering the first light of dawn across the sleeping world.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

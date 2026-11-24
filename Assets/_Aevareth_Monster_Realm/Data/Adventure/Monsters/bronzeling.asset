@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: bronzeling
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bronzeling
-  DisplayName: Bronzeling
-  FamilyDescription: Bronzelings gather where warm winds meet rocky heights. Their
-    bright feathers gleam like old bronze in the morning sun.
+  DisplayName: 'Zephyrus'
+  FamilyDescription: 'Zephyrus carries the gentle west wind in bronze-feathered wings, scattering signs of spring across the mountains.'
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: snowlet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: snowlet
-  DisplayName: Snowlet
-  FamilyDescription: Snowlets are playful little wanderers, peeking from snowy hollows
-    before scampering after their friends.
+  DisplayName: 'Ullr'
+  FamilyDescription: 'Ullr travels silently through snowy ravines, leaving crystalline tracks that help travelers navigate the frozen wilderness.'
   Element: 5
   SkillProgression:
   - ice-glacier-needle

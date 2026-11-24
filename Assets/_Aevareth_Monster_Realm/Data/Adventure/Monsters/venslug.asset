@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: venslug
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: venslug
-  DisplayName: Venslug
-  FamilyDescription: Venslugs glide slowly over damp stones and moss, leaving faint
-    winding trails through the marsh.
+  DisplayName: 'Namtar'
+  FamilyDescription: 'Namtar embodies the threat of disease in a slow marsh creature, gathering miasma so it cannot spread beyond the wetlands.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

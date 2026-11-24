@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: frostling
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: frostling
-  DisplayName: Frostling
-  FamilyDescription: A little arctic hare with crystalline ice ears and soft pale
-    blue fur, associated with the ice realm.
+  DisplayName: 'Cailleach'
+  FamilyDescription: 'The Cailleach shapes winter storms through a frost-hare vessel, gathering sheltering snow around mountain refuges.'
   Element: 5
   SkillProgression:
   - ice-glacier-needle

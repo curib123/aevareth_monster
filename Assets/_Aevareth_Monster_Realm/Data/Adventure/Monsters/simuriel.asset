@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: simuriel
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: simuriel
-  DisplayName: Simuriel
-  FamilyDescription: A young resplendent ivory and gold bird inspired by Persian
-    simurgh folklore, with gentle eyes, associated with the light realm.
+  DisplayName: 'Amaterasu'
+  FamilyDescription: 'Amaterasu awakens in a radiant bird avatar, guiding the return of sunlight whenever the realm is plunged into darkness.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray

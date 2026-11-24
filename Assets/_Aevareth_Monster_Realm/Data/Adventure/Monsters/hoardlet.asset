@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: hoardlet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: hoardlet
-  DisplayName: Hoardlet
-  FamilyDescription: Hoardlets keep small treasures in sheltered nooks, carefully
-    guarding the curious objects they find on their travels.
+  DisplayName: 'Nergal'
+  FamilyDescription: 'Nergal takes a venomous hoard-drake form, containing corrupting disease and searing the blight that escapes the broken seals.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

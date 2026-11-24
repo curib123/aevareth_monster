@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: emberwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberwarden
-  DisplayName: Emberwarden
-  FamilyDescription: A proud lion cub with obsidian mane, glowing magma armor and
-    crown, associated with the fire realm.
+  DisplayName: 'Hephaestus'
+  FamilyDescription: 'Hephaestus guards the furnace sanctum, shaping the fire needed to repair the fractured divine relics.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

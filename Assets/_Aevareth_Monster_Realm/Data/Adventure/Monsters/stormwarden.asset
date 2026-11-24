@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: stormwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stormwarden
-  DisplayName: Stormwarden
-  FamilyDescription: An armored ram with luminous golden lightning horns and a cobalt
-    mane, associated with the electric realm.
+  DisplayName: 'Shango'
+  FamilyDescription: 'Shango guards the storm covenant, testing restraint, courage and the responsible use of divine power.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: rimeursa
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rimeursa
-  DisplayName: Rimeursa
-  FamilyDescription: Rimeursas make cozy dens among snow-covered rocks. The young
-    are fond of rolling through fresh drifts.
+  DisplayName: 'Morana'
+  FamilyDescription: 'Morana manifests as a powerful ice bear, keeping the land in winter sleep until the promise of renewal returns.'
   Element: 5
   SkillProgression:
   - ice-glacier-needle

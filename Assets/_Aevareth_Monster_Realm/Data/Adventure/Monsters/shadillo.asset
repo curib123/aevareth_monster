@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: shadillo
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shadillo
-  DisplayName: Wraithhelm
-  FamilyDescription: A haunted suit of armor animated by dark magic, growing from a floating helmet into a spectral knight wielding an enormous blade.
+  DisplayName: 'Osiris'
+  FamilyDescription: 'Osiris manifests in spectral armor, protecting the passage of souls and restoring order to the ruins of the fallen covenant.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

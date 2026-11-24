@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: mirecoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mirecoil
-  DisplayName: Mirecoil
-  FamilyDescription: Mirecoils move patiently through marsh reeds, their winding
-    trails disappearing into the mist above the water.
+  DisplayName: 'Wadjet'
+  FamilyDescription: 'Wadjet appears as a venomous serpent avatar, guarding marsh pathways with controlled poison and unwavering vigilance.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: stormkid
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stormkid
-  DisplayName: Stormkid
-  FamilyDescription: Stormkids love open ground and restless skies. Their lively
-    leaps often accompany the rumble of distant thunder.
+  DisplayName: 'Thor'
+  FamilyDescription: 'Thor takes a horned storm-beast form, channeling thunder through his horns to protect those who cannot defend themselves.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

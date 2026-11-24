@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: mindwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mindwarden
-  DisplayName: Mindwarden
-  FamilyDescription: A noble owl with crystal-lilac armor, luminous third-eye motif
-    and floating runic feathers, associated with the psychic realm.
+  DisplayName: 'Mnemosyne'
+  FamilyDescription: 'Mnemosyne protects the astral archive, preserving the memories needed to understand why the divine covenant fractured.'
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil

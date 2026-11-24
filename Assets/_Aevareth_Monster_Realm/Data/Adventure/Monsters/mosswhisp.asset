@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: mosswhisp
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosswhisp
-  DisplayName: Mosswhisp
-  FamilyDescription: A gentle woodland wisp with mossy details, associated with the
-    land realm.
+  DisplayName: 'Freyr'
+  FamilyDescription: 'Freyr carries warmth and fertility within a woodland wisp, encouraging shoots to rise where the ancient forest has withered.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: mistfoal
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mistfoal
-  DisplayName: Mistfoal
-  FamilyDescription: Mistfoals appear through banks of morning mist, walking softly
-    until the world around them comes into view.
+  DisplayName: 'Odin'
+  FamilyDescription: 'Odin awakens in a rune-marked steed vessel, reading hidden possibilities and seeking knowledge across shattered realms.'
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil

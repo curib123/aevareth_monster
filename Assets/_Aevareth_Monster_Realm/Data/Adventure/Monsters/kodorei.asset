@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: kodorei
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: kodorei
-  DisplayName: Titania – Queen of the Fairies
-  FamilyDescription: A legendary fairy dryad whose flowering crown and luminous leaf wings embody the ancient life of Verdant Reach.
+  DisplayName: 'Flora'
+  FamilyDescription: 'Flora manifests as a crowned flowering spirit, restoring Verdant Reach through the living power of spring.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

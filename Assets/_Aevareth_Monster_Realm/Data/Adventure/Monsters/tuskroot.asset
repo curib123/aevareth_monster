@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: tuskroot
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tuskroot
-  DisplayName: Sproutscale
-  FamilyDescription: A leaf-scaled lizard that grows flowering branches and a crown of living forest armor.
+  DisplayName: 'Pan'
+  FamilyDescription: 'Pan inhabits a fern-scaled woodland beast whose wild energy protects forest creatures and hidden paths.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

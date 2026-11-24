@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: raijun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: raijun
-  DisplayName: Raijun
-  FamilyDescription: A young thunder-beast inspired by Japanese raiju folklore, a
-    little wolf with sapphire lightning tufts, associated with the electric realm.
+  DisplayName: 'Raijin'
+  FamilyDescription: 'Raijin manifests as a lightning-cloaked beast whose rhythmic bursts echo thunder drums across the realm.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

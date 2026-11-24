@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: noctyra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: noctyra
-  DisplayName: Hexbone
-  FamilyDescription: A bone-armored sorcerer that channels violet soul fire through crystals, skulls and a spectral staff.
+  DisplayName: 'Anubis'
+  FamilyDescription: 'Anubis wears bone armor and channels violet soul-fire, guiding wandering spirits away from the fractures between worlds.'
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

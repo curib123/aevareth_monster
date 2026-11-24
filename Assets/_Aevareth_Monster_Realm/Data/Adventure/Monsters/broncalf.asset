@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: broncalf
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: broncalf
-  DisplayName: Broncalf
-  FamilyDescription: Broncalves rest on sun-warmed stone and explore the foothills
-    in small groups, their coats glowing like banked embers.
+  DisplayName: 'Agni'
+  FamilyDescription: 'Agni takes a furnace-horned form, carrying the sacred flame that renews the realm without consuming its living heart.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

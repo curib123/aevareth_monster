@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: somnibun
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: somnibun
-  DisplayName: Somnibun
-  FamilyDescription: A dreamy little rabbit with lilac fur, floating star-shaped
-    crystals and a crescent forehead mark, associated with the psychic realm.
+  DisplayName: 'Morpheus'
+  FamilyDescription: 'Morpheus takes a star-marked rabbit avatar whose dream shapes reveal fears and hopes concealed in the mind.'
   Element: 9
   SkillProgression:
   - psychic-psyshard-sigil

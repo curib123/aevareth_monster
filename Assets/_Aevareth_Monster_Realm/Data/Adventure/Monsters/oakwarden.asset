@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: oakwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: oakwarden
-  DisplayName: Oakwarden
-  FamilyDescription: A noble forest guardian cub with living oakwood armor and a
-    luminous emerald acorn crest, associated with the land realm.
+  DisplayName: 'Silvanus'
+  FamilyDescription: 'Silvanus guards the deepest forest, teaching that the strength of nature is entrusted to protectors rather than owned.'
   Element: 0
   SkillProgression:
   - grass-leaf-dart

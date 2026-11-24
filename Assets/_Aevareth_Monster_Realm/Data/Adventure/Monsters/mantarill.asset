@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: mantarill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mantarill
-  DisplayName: Mantarill
-  FamilyDescription: Mantarills glide through calm coastal waters, gathering near
-    the surface when sunlight reaches the waves.
+  DisplayName: 'Tethys'
+  FamilyDescription: 'Tethys drifts through the deep in a broad-finned avatar, sustaining the waters and sheltering the creatures that depend on them.'
   Element: 1
   SkillProgression:
   - water-pressure-needle

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: sparkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: sparkit
-  DisplayName: Sparkit
-  FamilyDescription: Inquisitive Sparkits play wherever storms have passed. Tiny
-    sparks dance around them when their excitement grows.
+  DisplayName: 'Perun'
+  FamilyDescription: 'Perun shelters lightning in a small, restless body; his growing power echoes thunder shaking sacred oak groves.'
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

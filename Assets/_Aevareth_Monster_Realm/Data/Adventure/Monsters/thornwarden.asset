@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: thornwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thornwarden
-  DisplayName: Thornwarden
-  FamilyDescription: An armored horned lizard with amethyst crystals and an ornate
-    violet thorn crest, associated with the poison realm.
+  DisplayName: 'Dhanvantari'
+  FamilyDescription: 'Dhanvantari watches the marsh''s sacred antidote springs, testing the difference between wielding poison and spreading needless harm.'
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

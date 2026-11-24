@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: ringcoil
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: ringcoil
-  DisplayName: Ringcoil
-  FamilyDescription: Ringcoils curl around smooth stones in the shallows, watching
-    the water pass in gentle circles.
+  DisplayName: 'Aegir'
+  FamilyDescription: 'Aegir takes a great sea-serpent form, gathering the power of the deep and defending the boundaries of the ocean realm.'
   Element: 1
   SkillProgression:
   - water-pressure-needle

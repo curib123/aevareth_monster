@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: pyrekit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: pyrekit
-  DisplayName: Pyrekit
-  FamilyDescription: Pyrekits are drawn to warmth and light. Their little flames
-    flicker with every curious step into the wider world.
+  DisplayName: 'Hestia'
+  FamilyDescription: 'Hestia kindles a protective flame in her foxlike avatar, keeping refuge fires alight when mountains grow cold.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: fengyra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: fengyra
-  DisplayName: Fengyra
-  FamilyDescription: A young vermilion phoenix inspired by Chinese fenghuang folklore,
-    with an elegant fire-feather crest, associated with the fire realm.
+  DisplayName: 'Zhurong'
+  FamilyDescription: 'Zhurong appears in a vermilion firebird vessel, carrying controlled flame across the skies to keep the peaks in balance.'
   Element: 2
   SkillProgression:
   - fire-cinder-brand

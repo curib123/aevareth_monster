@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: rillkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rillkit
-  DisplayName: Rillkit
-  FamilyDescription: Rillkits love lively streams, chasing little ripples and resting
-    beside the water when their play is done.
+  DisplayName: 'Amphitrite'
+  FamilyDescription: 'Amphitrite manifests as a playful aquatic beast, restoring the rhythm of rivers and tides through her growing divine bond.'
   Element: 1
   SkillProgression:
   - water-pressure-needle

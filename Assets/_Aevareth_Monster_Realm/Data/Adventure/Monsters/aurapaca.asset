@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: aurapaca
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aurapaca
-  DisplayName: Aurapaca
-  FamilyDescription: A baby alpaca with a warm luminous golden fleece and tiny radiant
-    halo, associated with the light realm.
+  DisplayName: 'Mithra'
+  FamilyDescription: 'Mithra carries the light of sworn promises in a golden-fleeced vessel and strengthens the bonds between allies.'
   Element: 6
   SkillProgression:
   - light-sunpierce-ray
