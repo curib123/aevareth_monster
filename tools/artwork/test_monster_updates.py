@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -82,6 +83,30 @@ class ReviewedUpdateTests(unittest.TestCase):
         with self.assertRaisesRegex(batches.ValidationError, "Missing generated"):
             self.prepare()
         self.assertFalse(self.output.exists())
+
+    def test_new_land_family_preserves_the_original_and_uses_distinct_terra_key(self):
+        mapping = json.loads(self.mapping_path.read_text())
+        family = mapping["families"][0]
+        source = self.root / "inputs/Land/Common/Fixture.png"
+        source.parent.mkdir(parents=True)
+        shutil.copyfile(family["sourcePath"], source)
+        shutil.copytree(self.staging / "Water", self.staging / "Land")
+        family.update(familyId="new-fixture", gameElement="Land", elementEnum=10, isNewFamily=True,
+                      definitionPath=f"{batches.DEFINITIONS}/new-fixture.asset", sourcePath=str(source),
+                      sourceRelativePath="Land/Common/Fixture.png", sourceElementFolder="Land")
+        for stage in family["stages"]:
+            stage["targetSpritePath"] = f"{batches.ART}/new-fixture/stage_{stage['stage']}/front.png"
+            review_path = self.staging / "Land/Fixture" / f"stage-{stage['stage']}.review.json"
+            review = json.loads(review_path.read_text())
+            review["sourceRelativePath"] = family["sourceRelativePath"]
+            review_path.write_text(json.dumps(review))
+        self.mapping_path.write_text(json.dumps(mapping))
+        self.prepare()
+        prepared = json.loads((self.output / "canonical-manifest.json").read_text())
+        self.assertEqual(["fixture", "new-fixture"], [family["id"] for family in prepared["monsters"]])
+        self.assertEqual("water", prepared["monsters"][0]["element"])
+        self.assertEqual("terra", prepared["monsters"][1]["element"])
+        self.assertFalse((self.root / batches.DEFINITIONS / "new-fixture.asset").exists())
 
     def test_tampered_pixels_and_missing_visual_reviews_are_rejected(self):
         review_path = self.staging / "Water/Fixture/stage-3.review.json"

@@ -69,6 +69,10 @@ def prepare(root, mapping_path, staging_path, output_path):
         batches.require(family["monsterType"] in ("Common", "Legendary"), "Only Common/Legendary updates are admitted")
         source_relative = Path(family["sourceRelativePath"])
         batches.require(not source_relative.is_absolute() and ".." not in source_relative.parts, "Unsafe source path")
+        batches.require(len(source_relative.parts) == 3 and source_relative.parts[0] == family["sourceElementFolder"] and
+                        source_relative.parts[1] == family["monsterType"] and
+                        ("Grass" if source_relative.parts[0] == "Nature" else source_relative.parts[0]) == element,
+                        "Source element/classification does not match its target")
         source = Path(family["sourcePath"])
         batches.require(source.resolve() == (Path(mapping["inputRoot"]) / source_relative).resolve(),
                         "Source is outside its audited element/category mapping")
