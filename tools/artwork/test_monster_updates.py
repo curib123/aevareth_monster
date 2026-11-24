@@ -1,0 +1,121 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from PIL import Image, ImageDraw
+
+import monster_batches as batches
+import monster_updates as updates
+
+
+class ReviewedUpdateTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.staging = self.root / "staging"
+        self.output = self.root / "tools/artwork/monster-batches/updates/fixture"
+        self.mapping_path = self.root / "mapping.json"
+        source = self.root / "inputs/Water/Common/Fixture.png"
+        source.parent.mkdir(parents=True)
+        Image.new("RGBA", (20, 20), (20, 40, 80, 255)).save(source)
+        definition = self.root / batches.DEFINITIONS / "fixture.asset"
+        definition.parent.mkdir(parents=True)
+        refs, entries, stages = [], [], []
+        for stage in range(1, 6):
+            path = f"{batches.ART}/fixture/stage_{stage}/front.png"
+            original = self.root / path
+            original.parent.mkdir(parents=True)
+            self.image(original, stage)
+            guid = f"{stage:032x}"
+            Path(str(original) + ".meta").write_text(f"guid: {guid}\nTextureImporter:\n  spriteMode: 1\n")
+            refs.append(f"  - {{fileID: 21300000, guid: {guid}, type: 3}}\n")
+            entries.append(dict(stage=stage, name="Original", artistNote="retain", inspection=dict(canonical=dict(width=1024, height=1024))))
+            stages.append(dict(stage=stage, name=f"Updated {stage}", title="Reviewed fixture", targetSpritePath=path))
+            generated = self.staging / "Water/Fixture" / f"stage-{stage}.png"
+            generated.parent.mkdir(parents=True, exist_ok=True)
+            self.image(generated, stage + 10)
+            self.review(generated, stage)
+            generated.with_suffix(".prompt.txt").write_text("Synthetic test artwork; no production visual certification.")
+        definition.write_text("  Id: fixture\n  Element: 1\n  Type: 0\n  EvolutionFront:\n" + "".join(refs))
+        Path(str(definition) + ".meta").write_text("guid: " + "f" * 32 + "\n")
+        canonical = dict(production={}, unknownMetadata="retain", monsters=[dict(id="fixture", name="Original", element="water", stages=entries)])
+        (self.root / batches.ART / "manifest.json").write_text(json.dumps(canonical))
+        family = dict(familyId="fixture", gameElement="Water", elementEnum=1, monsterType="Common", sourcePath=str(source),
+                      sourceRelativePath="Water/Common/Fixture.png", sourceElementFolder="Water", sourceSha256=batches.digest(source),
+                      isNewFamily=False, definitionPath=definition.relative_to(self.root).as_posix(), displayName="Updated",
+                      preserveDefinitionGuid="f" * 32, sourceSpecies="fixture creature", stages=stages)
+        self.mapping_path.write_text(json.dumps(dict(inputRoot=str(self.root / "inputs"), families=[family])))
+
+    @staticmethod
+    def image(path, seed):
+        image = Image.new("RGBA", (1024, 1024))
+        ImageDraw.Draw(image).rectangle((100 + seed, 150, 850, 900 - seed), fill=(seed, 60, 120, 255))
+        image.save(path)
+
+    @staticmethod
+    def review(image, stage):
+        review = dict(sourceRelativePath="Water/Common/Fixture.png", stage=stage, approved=True, reviewer="synthetic fixture",
+                      notes="Fixture flags only; this does not approve real monster artwork.", width=1024, height=1024,
+                      sha256=batches.digest(image), **{flag: True for flag in updates.REVIEW_FLAGS})
+        image.with_suffix(".review.json").write_text(json.dumps(review))
+
+    def prepare(self):
+        return updates.prepare(self.root, self.mapping_path, self.staging, self.output)
+
+    def test_preparation_preserves_assets_metadata_and_accepted_pixel_bytes(self):
+        before = {path: path.read_bytes() for path in (self.root / "Assets").rglob("*") if path.is_file()}
+        plan = self.prepare()
+        self.assertEqual(1, len(plan["families"]))
+        for path, original in before.items():
+            self.assertEqual(original, path.read_bytes())
+        prepared = json.loads((self.output / "canonical-manifest.json").read_text())
+        self.assertEqual("retain", prepared["unknownMetadata"])
+        self.assertEqual("retain", prepared["monsters"][0]["stages"][0]["artistNote"])
+        for stage in plan["families"][0]["stages"]:
+            self.assertEqual((self.staging / "Water/Fixture" / f"stage-{stage['stage']}.png").read_bytes(),
+                             (self.root / stage["acceptedPath"]).read_bytes())
+
+    def test_missing_stage_blocks_the_whole_update_without_creating_output(self):
+        (self.staging / "Water/Fixture/stage-5.png").unlink()
+        with self.assertRaisesRegex(batches.ValidationError, "Missing generated"):
+            self.prepare()
+        self.assertFalse(self.output.exists())
+
+    def test_tampered_pixels_and_missing_visual_reviews_are_rejected(self):
+        review_path = self.staging / "Water/Fixture/stage-3.review.json"
+        review = json.loads(review_path.read_text())
+        review["anatomyReviewed"] = False
+        review_path.write_text(json.dumps(review))
+        with self.assertRaisesRegex(batches.ValidationError, "Full visual approval"):
+            self.prepare()
+        self.assertFalse(self.output.exists())
+        review["anatomyReviewed"] = True
+        review["sha256"] = "0" * 64
+        review_path.write_text(json.dumps(review))
+        with self.assertRaisesRegex(batches.ValidationError, "exact pixels"):
+            self.prepare()
+
+    def test_opaque_undersized_and_clipped_images_fail_native_quality_gate(self):
+        path = self.root / "invalid.png"
+        for size, box, message in (((1024, 1024), None, "transparent"), ((512, 512), (64, 64, 400, 400), "HD"),
+                                   ((1024, 1024), (0, 50, 800, 900), "clipped")):
+            with self.subTest(size=size, box=box):
+                image = Image.new("RGBA", size, (60, 60, 60, 255) if box is None else (0, 0, 0, 0))
+                if box:
+                    ImageDraw.Draw(image).rectangle(box, fill=(30, 60, 90, 255))
+                image.save(path)
+                with self.assertRaisesRegex(batches.ValidationError, message):
+                    updates.inspect_pixels(path)
+
+    def test_existing_receipts_and_unsafe_targets_are_never_overwritten(self):
+        self.output.mkdir(parents=True)
+        with self.assertRaisesRegex(batches.ValidationError, "existing update receipt"):
+            self.prepare()
+        with self.assertRaisesRegex(batches.ValidationError, "outside|under"):
+            updates.prepare(self.root, self.mapping_path, self.staging, self.root / "Assets/output")
+
+
+if __name__ == "__main__":
+    unittest.main()
