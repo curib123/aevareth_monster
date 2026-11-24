@@ -65,17 +65,17 @@ namespace Aevareth.Adventure
             }
             return true;
         }
-        private bool MainStoryComplete
+        private bool LegacyStoryComplete
         {
             get
             {
-                if (!PostgameRules.MainAdventureComplete(Progress)) return false;
+                if (!PostgameRules.LegacyAdventureComplete(Progress)) return false;
                 foreach (string worldId in PostgameRules.WorldIds)
                     if (!HasCompletedWorldStory(worldId)) return false;
                 return true;
             }
         }
-        public bool PostgameUnlocked=>MainStoryComplete&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
+        public bool PostgameUnlocked=>LegacyStoryComplete&&Progress.HasStoryFlag(AdventureFlags.EpilogueDone);
         public bool IsAdventureComplete(string id)=>!string.IsNullOrWhiteSpace(id)&&
             (id.StartsWith("scenario:",StringComparison.Ordinal)?IsScenarioActivityComplete(id):Progress.HasStoryFlag(AdventureFlags.Done(id)));
 
@@ -265,7 +265,7 @@ namespace Aevareth.Adventure
 #endif
             _adventureResponse=choice.Response;RecoveryRevision++;return true;
         }
-        public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&MainStoryComplete&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;
+        public bool CanBeginEpilogue(RealmAdventureCatalog catalog)=>catalog!=null&&LegacyStoryComplete&&!Progress.HasStoryFlag(AdventureFlags.EpilogueDone)&&!HasPendingBattle&&Encounter==null&&!IsTravelling;
         public bool TryCompleteEpilogue(RealmAdventureCatalog catalog,string transactionId)
         {
             if(PostgameUnlocked)return true;
@@ -316,7 +316,8 @@ namespace Aevareth.Adventure
         private string AdventureNodeLockedReason(MapDefinition map,MapNodeDefinition node)
         {
             if(map==null||node==null)return string.Empty;_adventureMaps[map.Id]=map;
-            if (Progress.HasStoryFlag(AdventureFlags.Initialized) && !PostgameRules.IsLegacy(Progress) &&
+            if ((CampaignWorldIndex(map) < 0 || !string.IsNullOrEmpty(map.CampaignGuardianNodeId)) &&
+                Progress.HasStoryFlag(AdventureFlags.Initialized) && !PostgameRules.IsLegacy(Progress) &&
                 AdventureCatalog != null && !AdventureCatalog.IsWorldStoryValid(map.Id))
                 return "This realm's story is unavailable. Your progress is preserved.";
             if(IsRetiredAdventureNode(map,node))return string.Empty;
@@ -327,8 +328,6 @@ namespace Aevareth.Adventure
                 if(!PostgameRules.HasFlags(Progress,node.AdventureRequiredFlags))return "Follow this realm's journal clues and complete the required investigations first.";
             return string.Empty;
         }
-        // The Lanterns thread no longer gates any world: each world opens when the one before it is finished (guardian and story).
-        private string AdventureWorldLockedReason(MapDefinition map)=>string.Empty;
         private bool ApplyAdventureBattleResult(WorldProgress updated,EncounterContext encounter,BattleState battle,bool victory,bool captured)
         {
             if(!victory||encounter==null)return true;
@@ -371,8 +370,8 @@ namespace Aevareth.Adventure
                 if(catalog?.Challenges!=null)foreach(var c in catalog.Challenges)if(c!=null&&c.TowerFloor>0&&!IsAdventureComplete(c.Id))return "The Concord endures · "+c.Title+" awaits in the Battle Tower. Champion and legendary investigations are available in your Journal.";
                 return "The Concord endures · challenge the remaining champions, complete legendary investigations and meet the optional Concord superboss.";
             }
-            if(MainStoryComplete)return "Ten voices, one home · gather at Home to hear the Concord epilogue with your companions.";
-            if(PostgameRules.MainAdventureComplete(Progress))return "Complete the remaining world stories and required quests before the Concord Homecoming.";
+            if(LegacyStoryComplete)return "Ten voices, one home · gather at Home to hear the Concord epilogue with your companions.";
+            if(PostgameRules.LegacyAdventureComplete(Progress))return "Complete the remaining world stories and required quests before the Concord Homecoming.";
             if(Progress.HasStoryFlag(AdventureFlags.Initialized)&&catalog?.Chapters!=null)
                 foreach(var chapter in catalog.Chapters)if(chapter!=null&&chapter.MapId==Progress.CurrentMapId&&chapter.MainActivityIds!=null)
                     foreach(string id in chapter.MainActivityIds)if(!IsAdventureComplete(id)){var activity=catalog.FindActivity(id);if(activity!=null)return CampaignJournal.StopObjective(chapter,activity);}

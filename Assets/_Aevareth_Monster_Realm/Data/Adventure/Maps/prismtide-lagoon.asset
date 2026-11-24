@@ -16,9 +16,13 @@ MonoBehaviour:
   DisplayName: Prismtide Lagoon
   Subtitle: 
   Description: 
-  RequiredWorldId: sapphire-spires
-  RequiredWorldNodeId: 
+  RequiredWorldId: emberfrost-rift
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId:
+  IsEndless: 0
   Element: 17
+  ConvergingElements:
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
   MapArt: {fileID: 21300000, guid: 54ccbb709ea921345a735b90b0ffbfc4, type: 3}
   ExplorationArt: {fileID: -1812566906, guid: 535d634e9eefa014fabd7fcb445b3131, type: 3}
@@ -71,7 +75,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Sapphire Spires
+    Title: Emberfrost Rift
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,7 +97,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: sapphire-spires
+    TargetWorldId: emberfrost-rift
     TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
@@ -151,7 +155,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Cedarheart Grove
+    Title: Stormroot Wilds
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +177,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: cedarheart-grove
+    TargetWorldId: stormroot-wilds
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

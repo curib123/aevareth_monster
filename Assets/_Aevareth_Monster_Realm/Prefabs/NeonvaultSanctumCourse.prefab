@@ -13795,7 +13795,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2007444836187302854}
-  m_Text: Clearpane Terraces
+  m_Text: Sapphire Spires
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -23380,7 +23380,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3987038434413016152}
-  m_Text: Clearpane Terraces
+  m_Text: Sapphire Spires
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -44755,7 +44755,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7222544628729238428}
-  m_Text: Twinfold Confluence
+  m_Text: Dawnspire Sanctuary
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -58397,7 +58397,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9086683985265152023}
-  m_Text: Twinfold Confluence
+  m_Text: Dawnspire Sanctuary
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

@@ -16,11 +16,10 @@ namespace Aevareth.Tests.EditMode
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private static readonly string[] Ids = PlatformerWorldSceneAuthoring.NewElementWorlds.Ids;
         private static readonly string[] Names = PlatformerWorldSceneAuthoring.NewElementWorlds.Names;
-        private static readonly string[] Earlier = { "terra-crown-badlands", "dragonspire-aerie", "mythveil-gardens" };
         private static MapDefinition Map(string id) => AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
 
         [Test]
-        public void AtlasAppendsTheNineWorldsAfterTheEarlierThirteenWithoutMovingThem()
+        public void AtlasKeepsTheNineWorldsAndTheirRegisteredCourses()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/World Map/World Map.unity");
             try
@@ -29,14 +28,17 @@ namespace Aevareth.Tests.EditMode
                 var view = owner.GetComponentInChildren<WorldSelectionView>(true);
                 var nodes = new SerializedObject(view).FindProperty("_nodes");
                 var markers = Enumerable.Range(0, nodes.arraySize).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
-                Assert.That(markers.Select(node => node.Map.Id), Is.EqualTo(PostgameRules.WorldIds.Concat(Earlier).Concat(Ids)));
-                Assert.That(markers.Skip(13).Select(node => node.Position), Is.EqualTo(PlatformerWorldSceneAuthoring.NewElementWorlds.Markers));
+                Assert.That(markers.Select(node => node.Map.Id), Is.SupersetOf(Ids));
                 Assert.That(view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true).Select(item => item.Map.Id), Is.EquivalentTo(markers.Select(node => node.Map.Id)));
                 Assert.That(view.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(3900f), "The second new row must stay inside the scroll content.");
                 var registry = new SerializedObject(owner).FindProperty("_courseScenes");
                 Assert.That(registry.arraySize, Is.EqualTo(22));
                 for (int i = 0; i < Ids.Length; i++)
-                    Assert.That(registry.GetArrayElementAtIndex(13 + i).FindPropertyRelative("ScenePath").stringValue, Is.EqualTo(Root + "Scenes/Platformer/" + Names[i] + ".unity"));
+                {
+                    var entry = Enumerable.Range(0, registry.arraySize).Select(registry.GetArrayElementAtIndex)
+                        .Single(item => item.FindPropertyRelative("Map").objectReferenceValue == Map(Ids[i]));
+                    Assert.That(entry.FindPropertyRelative("ScenePath").stringValue, Is.EqualTo(Root + "Scenes/Platformer/" + Names[i] + ".unity"));
+                }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -53,7 +55,6 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Element, Is.EqualTo(elements[i]), Ids[i]);
                 Assert.That(map.MapArt != null && map.ExplorationArt != null && map.BattleArt != null, Is.True, Ids[i]);
                 Assert.That(map.EncounterPool, Is.Empty, "Monsters arrive later; the courses stay empty.");
-                Assert.That(map.RequiredWorldId, Is.EqualTo(i == 0 ? "mythveil-gardens" : Ids[i - 1]), "Chapters unlock in story order.");
                 Assert.That(map.Nodes.All(node => !node.IsStory && string.IsNullOrEmpty(node.QuestId) && string.IsNullOrEmpty(node.AdventureId)), Is.True, Ids[i]);
                 string path = Root + "Scenes/Platformer/" + Names[i] + ".unity";
                 Assert.That(EditorBuildSettings.scenes.Count(scene => scene.enabled && scene.path == path), Is.EqualTo(1), path);
@@ -62,17 +63,16 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void PassagesChainFromMythveilThroughAllNineAndBack()
+        public void ExistingCoursePassagesKeepARealLandingInTheApprovedSequence()
         {
-            var mythveil = Map("mythveil-gardens").Nodes.Single(node => node.Id == "world-passage");
-            Assert.That(mythveil.TargetWorldId, Is.EqualTo(Ids[0])); Assert.That(mythveil.TargetNodeId, Is.EqualTo("arrival"));
-            for (int i = 0; i < Ids.Length; i++)
+            foreach (string id in Ids)
             {
-                var map = Map(Ids[i]);
+                int index = System.Array.IndexOf(AtlasStorySequenceTests.Order, id);
+                var map = Map(id);
                 var back = map.Nodes.Single(node => node.Id == "passage-back");
                 var next = map.Nodes.Single(node => node.Id == "world-passage");
-                Assert.That(back.TargetWorldId, Is.EqualTo(i == 0 ? "mythveil-gardens" : Ids[i - 1]));
-                Assert.That(next.TargetWorldId, Is.EqualTo(i == Ids.Length - 1 ? Ids[i - 1] : Ids[i + 1]));
+                Assert.That(back.TargetWorldId, Is.EqualTo(AtlasStorySequenceTests.Order[index - 1]));
+                Assert.That(next.TargetWorldId, Is.EqualTo(AtlasStorySequenceTests.Order[index + 1]));
                 foreach (var node in new[] { back, next }) Assert.That(Map(node.TargetWorldId).Nodes.Any(target => target.Id == node.TargetNodeId), Is.True, node.Id);
             }
         }

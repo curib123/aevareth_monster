@@ -17,9 +17,13 @@ MonoBehaviour:
   Subtitle: WORLD VII  /  THE OPEN GARDEN
   Description: Wander sunlit marble gardens, aqueduct cloisters and mirror pools
     to open a sanctuary whose doors have stood closed.
-  RequiredWorldId: frostveil-expanse
-  RequiredWorldNodeId: guardian
+  RequiredWorldId: neonvault-sanctum
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 6
+  ConvergingElements:
   Accent: {r: 1, g: 0.91, b: 0.58, a: 1}
   MapArt: {fileID: 21300000, guid: 7e2006778046f5c4992418fbdcf2dafd, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 7e2006778046f5c4992418fbdcf2dafd, type: 3}
@@ -2143,7 +2147,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Neonvault Sanctum
     Position: {x: 0.10268229, y: 0.13193063}
     FieldPosition: {x: 0.10268229, y: 0.13193063}
     Trigger: 6
@@ -2163,8 +2167,8 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: frostveil-expanse
-    TargetNodeId: arrival
+    TargetWorldId: neonvault-sanctum
+    TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
@@ -2179,7 +2183,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Umbral Hollow
     Position: {x: 0.60037535, y: 0.8697292}
     FieldPosition: {x: 0.60037535, y: 0.8697292}
     Trigger: 6

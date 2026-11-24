@@ -12,7 +12,13 @@ namespace Aevareth.Adventure
         [TextArea] public string Description;
         public string RequiredWorldId;
         public string RequiredWorldNodeId;
+        [Tooltip("Saved location that completes this campaign chapter. Endless worlds leave this empty.")]
+        public string CampaignCompletionNodeId;
+        [Tooltip("Optional guardian milestone for the retained exploration content.")]
+        public string CampaignGuardianNodeId;
+        public bool IsEndless;
         public MapElement Element;
+        public MapElement[] ConvergingElements = Array.Empty<MapElement>();
         public Color Accent = Color.cyan;
         public Sprite MapArt;
         public Sprite ExplorationArt;

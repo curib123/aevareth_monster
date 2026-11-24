@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.Editor;
@@ -12,64 +11,90 @@ using UnityEngine.UI;
 
 namespace Aevareth.Tests.EditMode
 {
-    /// <summary>One story order across the Atlas: numbered chapters on a serpentine road, chained unlocks and passages.</summary>
     public sealed class AtlasStorySequenceTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] Order = AtlasStorySequenceAuthoring.StoryOrder;
+        internal static readonly string[] Order =
+        {
+            "verdant-reach", "terra-crown-badlands", "tideglass-coast", "emberfall-peaks", "zephyr-heights",
+            "cedarheart-grove", "frostveil-expanse", "stormforge-reach", "venomfen-marsh",
+            "steelcrest-citadel", "clearpane-terraces", "sapphire-spires", "neonvault-sanctum",
+            "dawnspire-sanctuary", "umbral-hollow", "astral-reverie", "dragonspire-aerie", "mythveil-gardens",
+            "emberfrost-rift", "prismtide-lagoon", "stormroot-wilds", "twinfold-confluence",
+            "psionic-crystal-nexus", "eclipse-eternum", "aevareth-origin-realm",
+        };
         private static MapDefinition Map(string id) => AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
 
         [Test]
-        public void StoryOrderKeepsTheCampaignThenPlacesEachHybridAfterTheElementsItFuses()
+        public void PublishedSequenceContainsEveryWorldOnceAndEndsTheCampaignAtEclipse()
         {
-            Assert.That(Order.Take(10), Is.EqualTo(PostgameRules.WorldIds), "The Falling Star chapters stay first and in order.");
-            Assert.That(Order, Has.Length.EqualTo(22)); Assert.That(Order, Is.Unique);
-            int Chapter(string id) => Array.IndexOf(Order, id);
-            Assert.That(Chapter("emberfrost-rift"), Is.GreaterThan(Math.Max(Chapter("emberfall-peaks"), Chapter("frostveil-expanse"))));
-            Assert.That(Chapter("prismtide-lagoon"), Is.GreaterThan(Math.Max(Chapter("sapphire-spires"), Chapter("tideglass-coast"))));
-            Assert.That(Chapter("stormroot-wilds"), Is.GreaterThan(Math.Max(Chapter("cedarheart-grove"), Chapter("stormforge-reach"))));
-            Assert.That(Order.Last(), Is.EqualTo("twinfold-confluence"), "The general fusion closes the journey.");
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            Assert.That(worlds.Select(map => map.Id), Is.EqualTo(Order));
+            Assert.That(AtlasStorySequenceAuthoring.StoryOrder, Is.EqualTo(Order));
+            Assert.That(AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)).Id), Is.EquivalentTo(Order));
+            var elements = new[]
+            {
+                MapElement.Grass, MapElement.Land, MapElement.Water, MapElement.Fire, MapElement.Air,
+                MapElement.Wood, MapElement.Ice, MapElement.Electric, MapElement.Poison,
+                MapElement.Metal, MapElement.Glass, MapElement.Crystal, MapElement.Tech,
+                MapElement.Light, MapElement.Dark, MapElement.Psychic, MapElement.Dragonic, MapElement.Mythic,
+            };
+            Assert.That(worlds.Take(18).Select(map => map.Element), Is.EqualTo(elements));
+            Assert.That(worlds.Skip(18).Take(6).Select(map => map.Element), Is.All.EqualTo(MapElement.Hybrid));
+            Assert.That(Map("psionic-crystal-nexus").ConvergingElements, Is.EqualTo(new[] { MapElement.Psychic, MapElement.Crystal }));
+            Assert.That(Map("eclipse-eternum").ConvergingElements, Is.EqualTo(new[] { MapElement.Light, MapElement.Dark }));
+            Assert.That(Map("aevareth-origin-realm").ConvergingElements, Is.EquivalentTo(elements));
+            Assert.That(worlds.Where(map => map.IsEndless).Select(map => map.Id), Is.EqualTo(new[] { Order.Last() }));
+            Assert.That(Map(Order.Last()).CampaignCompletionNodeId, Is.Empty);
         }
 
         [Test]
-        public void AtlasShowsNumberedChaptersOnAContinuousRoad()
+        public void AtlasShows24NumberedChaptersAndAnEndlessMarkerOnTheSavedRoad()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/World Map/World Map.unity");
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
-                var nodes = new SerializedObject(view).FindProperty("_nodes");
-                var markers = Enumerable.Range(0, nodes.arraySize).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
+                var nodeArray = new SerializedObject(view).FindProperty("_nodes");
+                var markers = Enumerable.Range(0, nodeArray.arraySize).Select(i => (WorldSelectionNodeView)nodeArray.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
                 Assert.That(markers.Select(node => node.Map.Id), Is.EqualTo(Order));
                 var content = view.Scroll.content;
                 var continents = content.GetComponentsInChildren<AtlasContinent>(true);
+                Assert.That(continents.Select(island => island.Map.Id), Is.EquivalentTo(Order));
                 for (int i = 0; i < markers.Length; i++)
                 {
                     Assert.That(markers[i].Position, Is.EqualTo(AtlasStorySequenceAuthoring.Position(i)), Order[i]);
-                    if (i > 0) Assert.That(Vector2.Distance(markers[i].Position, markers[i - 1].Position), Is.LessThanOrEqualTo(700.01f), "Chapter " + (i + 1) + " sits beside the previous one.");
+                    if (i > 0) Assert.That(Vector2.Distance(markers[i].Position, markers[i - 1].Position), Is.LessThanOrEqualTo(700.01f), Order[i]);
                     var badge = markers[i].transform.Find("World Island Visual/" + AtlasStorySequenceAuthoring.BadgeName);
                     Assert.That(badge, Is.Not.Null, Order[i]);
-                    Assert.That(badge.GetComponentInChildren<Text>(true).text, Is.EqualTo((i + 1).ToString()));
-                    Assert.That(badge.GetComponent<Image>().raycastTarget, Is.False, "The badge never blocks the marker button.");
-                    var island = (RectTransform)continents.Single(item => item.Map.Id == Order[i]).transform;
-                    Assert.That(Vector2.Distance(island.anchoredPosition, markers[i].Position), Is.LessThan(350f), Order[i] + " continent follows its marker.");
-                    float bottom = markers[i].Position.y + 255f, right = markers[i].Position.x + 335f;
-                    Assert.That(bottom <= content.rect.height && right <= content.rect.width, Is.True, Order[i] + " stays inside the scroll content.");
+                    Assert.That(badge.GetComponentInChildren<Text>(true).text, Is.EqualTo(markers[i].Map.IsEndless ? "Endless" : (i + 1).ToString()));
+                    Assert.That(badge.GetComponent<Image>().raycastTarget, Is.False);
+                    var island = continents.Single(item => item.Map.Id == Order[i]);
+                    Assert.That(Vector2.Distance(((RectTransform)island.transform).anchoredPosition, markers[i].Position), Is.LessThan(350f), Order[i]);
+                    Assert.That(markers[i].Position.y + 255f <= content.rect.height && markers[i].Position.x + 335f <= content.rect.width, Is.True, Order[i]);
+                    if (i < 22) continue;
+                    var art = AssetDatabase.LoadAssetAtPath<Sprite>(Root + "Art/Worlds/Atlas/Continents/" + Order[i] + ".png");
+                    Assert.That(art, Is.Not.Null, Order[i]);
+                    Assert.That(markers[i].Map.MapArt, Is.SameAs(art));
+                    Assert.That(island.GetComponent<Image>().sprite, Is.SameAs(art));
                 }
-                for (int k = 1; k < markers.Length; k++)
+                var trails = content.GetComponentsInChildren<MapRouteGraphic>(true);
+                Assert.That(trails, Has.Length.EqualTo(markers.Length - 1));
+                for (int i = 1; i < markers.Length; i++)
                 {
-                    var trail = new SerializedObject(content.GetComponentsInChildren<MapRouteGraphic>(true).Single(item => item.name == "Golden World Trail " + k));
-                    Assert.That(trail.FindProperty("_from").vector2Value, Is.EqualTo(markers[k - 1].Position + new Vector2(96f, -88f)), "trail " + k);
-                    Assert.That(trail.FindProperty("_to").vector2Value, Is.EqualTo(markers[k].Position + new Vector2(96f, -88f)), "trail " + k);
+                    var trail = new SerializedObject(trails.Single(item => item.name == "Golden World Trail " + i));
+                    var offset = new Vector2(96f, -88f);
+                    Assert.That(trail.FindProperty("_from").vector2Value, Is.EqualTo(markers[i - 1].Position + offset), "trail " + i);
+                    Assert.That(trail.FindProperty("_to").vector2Value, Is.EqualTo(markers[i].Position + offset), "trail " + i);
                 }
-                Assert.That(content.GetComponentsInChildren<MapRouteGraphic>(true), Has.Length.EqualTo(markers.Length - 1));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         [TestCase("World Map/World Map")]
         [TestCase("Home/Home")]
-        public void EverySavedWorldListFollowsTheStoryOrder(string name)
+        public void SavedConsumersFollowTheSequenceAndOnlyExistingCoursesAreRegistered(string name)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + name + ".unity");
             try
@@ -86,53 +111,36 @@ namespace Aevareth.Tests.EditMode
                     }
                     var courses = data.FindProperty("_courseScenes");
                     if (courses != null && courses.isArray)
-                        Assert.That(Enumerable.Range(0, courses.arraySize).Select(i => ((MapDefinition)courses.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue).Id), Is.EqualTo(Order));
+                        Assert.That(Enumerable.Range(0, courses.arraySize).Select(i => ((MapDefinition)courses.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue).Id), Is.EqualTo(Order.Take(22)));
                 }
                 Assert.That(lists, Is.GreaterThan(0));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
-            var catalog = AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(WorldSceneBackdropAuthoring.CatalogPath);
-            Assert.That(catalog.Entries.Skip(11).Select(entry => entry.WorldId), Is.EqualTo(Order.Skip(10)), "Added chapters follow the campaign backdrops in story order.");
         }
 
         [Test]
-        public void EachLaterChapterRequiresTheOneBeforeAndPassagesFollowTheRoad()
+        public void ChapterMilestonesUnlockTheNextWorldAndExistingPassagesHaveRealLandings()
         {
+            Assert.That(Map(Order[0]).RequiredWorldId, Is.Empty);
             for (int i = 1; i < Order.Length; i++)
             {
                 var map = Map(Order[i]);
-                Assert.That(map.RequiredWorldId, Is.EqualTo(Order[i - 1]), Order[i] + " unlocks after chapter " + i);
-                // Campaign worlds name their forward passage differently (Tideglass uses its sigil passage).
-                var next = Map(Order[i - 1]).Nodes.Where(node => node.Trigger == NodeTrigger.Portal && node.TargetWorldId == Order[i]).ToArray();
-                Assert.That(next, Is.Not.Empty, Order[i - 1] + " leads on to chapter " + (i + 1));
-                if (i - 1 >= 9) Assert.That(next.Single().Title, Is.EqualTo(map.DisplayName), "From Astral on, a passage is titled by its destination.");
-                if (i >= 10) Assert.That(map.Nodes.Single(node => node.Id == "passage-back").TargetWorldId, Is.EqualTo(Order[i - 1]));
+                var previous = Map(Order[i - 1]);
+                Assert.That(map.RequiredWorldId, Is.EqualTo(previous.Id), map.Id);
+                Assert.That(map.RequiredWorldNodeId, Is.EqualTo(previous.CampaignCompletionNodeId), map.Id);
+                Assert.That(previous.Nodes.Count(node => node.Id == previous.CampaignCompletionNodeId), Is.EqualTo(1), previous.Id);
+                var passage = previous.Nodes.Single(node => node.Id == (i <= 22 ? previous.CampaignCompletionNodeId : "world-passage"));
+                Assert.That(passage.Trigger, Is.EqualTo(NodeTrigger.Portal), previous.Id);
+                Assert.That(passage.TargetWorldId, Is.EqualTo(map.Id), previous.Id);
+                Assert.That(passage.TargetNodeId, Is.EqualTo("arrival"), previous.Id);
+                Assert.That(map.Nodes.Count(node => node.Id == "arrival"), Is.EqualTo(1), map.Id);
+                foreach (var back in map.Nodes.Where(node => node.Trigger == NodeTrigger.Portal &&
+                    (node.Id == "passage-back" || node.Id == "return-passage" || map.Id == "tideglass-coast" && node.Id == "world-passage")))
+                {
+                    Assert.That(back.TargetWorldId, Is.EqualTo(previous.Id), map.Id);
+                    Assert.That(previous.Nodes.Count(node => node.Id == back.TargetNodeId), Is.EqualTo(1), map.Id);
+                }
             }
-        }
-
-        [Test]
-        public void AtlasRevealsOneChapterAtATimeAsTheJourneyReachesEachWorld()
-        {
-            string directory = Path.Combine(Path.GetTempPath(), "aevareth-sequence-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(directory);
-            try
-            {
-                var session = new WorldSession(Path.Combine(directory, "world-progress.json")) { ExplorationContent = false };
-                var verdant = Map(Order[0]); var tideglass = Map(Order[1]); var emberfall = Map(Order[2]);
-                Assert.That(session.IsWorldUnlocked(verdant), Is.True, "A new journey opens chapter 1.");
-                Assert.That(session.IsWorldUnlocked(tideglass), Is.False, "Chapter 2 waits until chapter 1 is reached.");
-                Assert.That(session.TryEnterWorld(tideglass), Is.False, "A locked chapter cannot be entered from the Atlas.");
-                Assert.That(session.TryEnterWorld(verdant), Is.True, session.LastError);
-                Assert.That(session.IsWorldUnlocked(tideglass), Is.True);
-                Assert.That(session.IsWorldUnlocked(emberfall), Is.False, "Chapters are never skipped.");
-                Assert.That(session.TryEnterWorld(tideglass), Is.True, session.LastError);
-                Assert.That(session.IsWorldUnlocked(emberfall), Is.True);
-                Assert.That(session.IsWorldUnlocked(verdant), Is.True, "Reached chapters stay open.");
-                var terra = Map(Order[10]); var dragonspire = Map(Order[11]);
-                Assert.That(session.IsWorldUnlocked(terra), Is.False);
-                Assert.That(session.IsWorldUnlocked(dragonspire), Is.False);
-            }
-            finally { Directory.Delete(directory, true); }
         }
     }
 }

@@ -14938,7 +14938,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2229933165842804639}
-  m_Text: Astral Reverie
+  m_Text: Verdant Reach
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -16927,7 +16927,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2496259707415736411}
-  m_Text: Astral Reverie
+  m_Text: Verdant Reach
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -30402,7 +30402,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5324386363360858810}
-  m_Text: Dragonspire Aerie
+  m_Text: Tideglass Coast
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -45160,7 +45160,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7343567279990016658}
-  m_Text: Dragonspire Aerie
+  m_Text: Tideglass Coast
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

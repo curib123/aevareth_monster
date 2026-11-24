@@ -16,9 +16,13 @@ MonoBehaviour:
   DisplayName: Clearpane Terraces
   Subtitle: 
   Description: 
-  RequiredWorldId: stormroot-wilds
-  RequiredWorldNodeId: 
+  RequiredWorldId: steelcrest-citadel
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId:
+  IsEndless: 0
   Element: 16
+  ConvergingElements:
   Accent: {r: 0.22, g: 0.76, b: 0.7, a: 1}
   MapArt: {fileID: 21300000, guid: 7483a3bf043b2724fad6caa84aca6a63, type: 3}
   ExplorationArt: {fileID: 77130228, guid: b2838728103f9e14ab08b627e2d6e034, type: 3}
@@ -71,7 +75,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Stormroot Wilds
+    Title: Steelcrest Citadel
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,7 +97,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: stormroot-wilds
+    TargetWorldId: steelcrest-citadel
     TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
@@ -151,7 +155,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Neonvault Sanctum
+    Title: Sapphire Spires
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +177,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: neonvault-sanctum
+    TargetWorldId: sapphire-spires
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

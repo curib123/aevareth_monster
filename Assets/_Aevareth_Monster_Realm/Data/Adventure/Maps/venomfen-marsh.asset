@@ -17,9 +17,13 @@ MonoBehaviour:
   Subtitle: WORLD IX  /  THE LIVING BALANCE
   Description: Thread fungal wetlands, stilt villages and reed boardwalks to heal
     a marsh where medicine and venom have fallen out of balance.
-  RequiredWorldId: umbral-hollow
-  RequiredWorldNodeId: guardian
+  RequiredWorldId: stormforge-reach
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 8
+  ConvergingElements:
   Accent: {r: 0.71, g: 0.86, b: 0.3, a: 1}
   MapArt: {fileID: 21300000, guid: 7e58e274672561243a317d3009f315ab, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 7e58e274672561243a317d3009f315ab, type: 3}
@@ -2146,7 +2150,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Stormforge Reach
     Position: {x: 0.4289375, y: 0.14361139}
     FieldPosition: {x: 0.4289375, y: 0.14361139}
     Trigger: 6
@@ -2166,7 +2170,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: umbral-hollow
+    TargetWorldId: stormforge-reach
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}
@@ -2182,7 +2186,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Steelcrest Citadel
     Position: {x: 0.6833377, y: 0.90296793}
     FieldPosition: {x: 0.6833377, y: 0.90296793}
     Trigger: 6
@@ -2202,7 +2206,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: astral-reverie
+    TargetWorldId: steelcrest-citadel
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

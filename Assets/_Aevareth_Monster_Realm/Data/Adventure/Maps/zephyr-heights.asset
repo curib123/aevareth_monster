@@ -18,8 +18,12 @@ MonoBehaviour:
   Description: Follow windborne terraces and rope bridges between soaring monasteries
     to return a lost song to the sky bells.
   RequiredWorldId: emberfall-peaks
-  RequiredWorldNodeId: guardian
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 3
+  ConvergingElements:
   Accent: {r: 0.54, g: 0.93, b: 0.86, a: 1}
   MapArt: {fileID: 21300000, guid: 5ea0d0fed87477c4c8a4392b2e5d43fc, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 5ea0d0fed87477c4c8a4392b2e5d43fc, type: 3}
@@ -2135,7 +2139,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Emberfall Peaks
     Position: {x: 0.54861766, y: 0.042198982}
     FieldPosition: {x: 0.54861766, y: 0.042198982}
     Trigger: 6
@@ -2171,7 +2175,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Cedarheart Grove
     Position: {x: 0.35017973, y: 0.9094686}
     FieldPosition: {x: 0.35017973, y: 0.9094686}
     Trigger: 6
@@ -2191,7 +2195,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: stormforge-reach
+    TargetWorldId: cedarheart-grove
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

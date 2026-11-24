@@ -75,6 +75,63 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator AtlasInspectsConvergenceWorldsAndEndlessWithoutWritingProgress() =>
+            InspectConvergenceWorlds(unlocked: false);
+
+        [UnityTest]
+        public IEnumerator AtlasShowsUnlockedConvergenceArtWhileCoursesAreUnavailable()
+        {
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"completedNodes\":[" +
+                "\"twinfold-confluence/world-passage\",\"psionic-crystal-nexus/campaign-completion\",\"eclipse-eternum/campaign-completion\"]}");
+            yield return InspectConvergenceWorlds(unlocked: true);
+        }
+
+        private IEnumerator InspectConvergenceWorlds(bool unlocked)
+        {
+            yield return LoadScene(MapPath);
+            string saved = File.ReadAllText(WorldPath), profile = File.ReadAllText(ProfilePath);
+            var atlas = SceneComponent<WorldSelectionView>();
+            var screen = CurrentMapScreen();
+            Vector2 avatar = atlas.AvatarPosition;
+            var description = FindText("WorldDescription");
+            var status = FindText("WorldStatus");
+            var previewWell = FindImage("WorldMonsterPortrait0").transform.parent.gameObject;
+            var continents = atlas.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
+            foreach (var (id, label) in new[]
+            {
+                ("psionic-crystal-nexus", "Psychic + Crystal"),
+                ("eclipse-eternum", "Light + Dark"),
+                ("aevareth-origin-realm", "Endless World")
+            })
+            {
+                var map = WorldMaps().Single(candidate => candidate.Id == id);
+                atlas.FocusRealm(map);
+                yield return Click(atlas.GetNode(map).Button);
+
+                Assert.That(atlas.InspectedMap, Is.SameAs(map));
+                Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(map.DisplayName));
+                Assert.That(status.isActiveAndEnabled, Is.True);
+                Assert.That(status.text, Is.EqualTo(label + (unlocked ? " · Course unavailable" : " · Locked")));
+                Assert.That(description.isActiveAndEnabled, Is.True);
+                Assert.That(description.text, Is.EqualTo(map.Subtitle).And.Not.Empty);
+                Assert.That(previewWell.activeInHierarchy, Is.False);
+                var continent = continents.Single(candidate => candidate.Map == map);
+                Assert.That(continent.Artwork, Is.SameAs(map.MapArt));
+                Assert.That(continent.GetComponent<Image>().color, Is.EqualTo(unlocked ? Color.white : Color.black));
+                Assert.That(screen.IsWorldSelectionOpen, Is.True);
+                Assert.That(screen.IsSelectingWorld || screen.IsPlatformerOpen, Is.False);
+                Assert.That(atlas.AvatarPosition, Is.EqualTo(avatar));
+                if (unlocked) yield return CaptureAtlasIfRequested("atlas-" + id);
+            }
+
+            atlas.Inspect(WorldMaps().Single(map => map.Id == "verdant-reach"));
+            Assert.That(description.isActiveAndEnabled, Is.False);
+            Assert.That(previewWell.activeInHierarchy, Is.True);
+            Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(saved));
+            Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
+        }
+
+        [UnityTest]
         public IEnumerator WorldAtlasCodexPreservesTheManuallyPannedCameraWithoutUtilityButtons()
         {
             _keyboard=InputSystem.AddDevice<Keyboard>();
@@ -163,7 +220,7 @@ namespace Aevareth.Tests.PlayMode
             yield return LoadScene(MapPath);
             string initialSave=File.ReadAllText(WorldPath);
             WorldSelectionView atlas=SceneComponent<WorldSelectionView>();
-            MapDefinition locked=WorldMaps()[1];
+            MapDefinition locked=RealmAdventureCatalog.Load().Worlds[1];
             atlas.FocusRealm(locked);
             Vector2 camera=atlas.Scroll.content.anchoredPosition;
             camera.x=60-atlas.GetNode(locked).Position.x*atlas.Scroll.content.localScale.x;
@@ -202,7 +259,7 @@ namespace Aevareth.Tests.PlayMode
             float authoredVolume = ReadUnlockField<float>(reveal, "_audioVolume");
             float gain = ReadUnlockField<float>(reveal, "_sfxGain");
             Assert.That(audio.volume, Is.EqualTo(authoredVolume * gain * .4f).Within(.001f));
-            var target=WorldMaps().Single(map=>map.Id=="tideglass-coast");
+            var target=WorldMaps().Single(map=>map.Id=="terra-crown-badlands");
             var atlasIsland=Resources.FindObjectsOfTypeAll<AtlasContinent>().Single(c=>c.gameObject.scene==SceneManager.GetActiveScene()&&c.Map==target);
             Assert.That(island.enabled,Is.True);
             Assert.That(island.sprite,Is.SameAs(atlasIsland.Artwork),"The reveal must use the selected continent's actual Atlas artwork.");

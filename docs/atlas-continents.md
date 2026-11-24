@@ -6,7 +6,7 @@ screen controls as the existing owners. `World Selection Islands` contains an
 continent prefab are non-interactive, so pointer and touch input still reach the
 existing Atlas controls.
 
-The sky and ten continent images in
+The sky and continent images in
 `Assets/_Aevareth_Monster_Realm/Art/Worlds/Atlas/Continents/` were generated for
 this Atlas. Each continent is a separate, transparent-edged Sprite; its matching
 prefab is in `Prefabs/UI/AtlasContinents/`. Treat the source image and its Unity
@@ -44,61 +44,24 @@ prefab beneath `Atlas Continent Artwork`; set its position and size, and enlarge
 the existing scroll content's `RectTransform` bounds if necessary. Add and
 configure a corresponding existing-style world marker as a direct child of
 `World Selection Islands`, then assign it in the `WorldSelectionView` node
-array and add the same map to the `WorldMapScreen` maps array. Preserve existing
-world IDs, references, and positions while extending these arrays.
+array and add the same map to the `WorldMapScreen` maps array. Preserve existing world IDs and references while extending these arrays.
 
-The visual is discovered when the Atlas opens; adding it does not itself unlock
-or make a course playable. Story prerequisites remain on the map and in
-`WorldSession`, and `WorldMapScreen` checks authored platformer course and saved
-checkpoint coverage before travel. All ten campaign worlds now have authored
-playable courses; entry still requires the predecessor story and guardian.
-Test a future world's unlock, marker,
-scroll bounds, checkpoint recovery and course entry before making it available.
-
-## Element world batches
-
-The Atlas has 22 entries: the ten campaign worlds, then two additive batches of
-empty element worlds authored by `PlatformerWorldSceneAuthoring`
-(`WorldBatch` definitions in `PlatformerWorldSceneAuthoring.LandDragonicMythic.cs`):
-
-| Batch | Menu tool | Worlds (element) |
-| --- | --- | --- |
-| Land, Dragonic, Mythic | `Tools/Aevareth/Platformer/Author Land Dragonic Mythic Worlds` | Terra Crown Badlands (Land), Dragonspire Aerie (Dragonic), Mythveil Gardens (Mythic) |
-| New elements | `Tools/Aevareth/Platformer/Author New Element Worlds` | Emberfrost Rift (Hybrid), Steelcrest Citadel (Metal), Sapphire Spires (Crystal), Prismtide Lagoon (Hybrid), Cedarheart Grove (Wood), Stormroot Wilds (Hybrid), Clearpane Terraces (Glass), Neonvault Sanctum (Tech), Twinfold Confluence (Hybrid) |
-
-Each batch appends after the previous one, relinks the previous last world's
-passage to its first world, and is idempotent when complete.
+The visual is discovered when the Atlas opens. The saved map identifies the
+world, and `WorldSession` determines whether its predecessor is complete.
+`WorldMapScreen` checks the authored course and saved checkpoint before
+travel. Unfinished worlds can be inspected from the Atlas.
 
 ## Story order
 
-Every world is one numbered chapter in a single order:
-`AtlasStorySequenceAuthoring.StoryOrder` (the ten Falling Star worlds, then each
-batch in its listed order). Hybrid fusions follow the worlds of the elements
-they fuse (Emberfrost after Emberfall and Frostveil, Prismtide after Tideglass
-and Sapphire, Stormroot after Stormforge and Cedarheart); Twinfold closes the
-journey.
+The [world progression foundation](world-progression.md) lists the official
+24 chapters and the Endless World. The `Worlds` array in
+`RealmAdventureCatalog.asset` owns the ordering. The explicit
+`Tools/Aevareth/Atlas/Apply Story Sequence` operation follows that array to
+place markers and continents on the five-column serpentine route, connect the
+trails, save the badges and synchronize maps and passage labels. The Origin
+Realm marker has an Endless badge and its details identify it as the Endless
+World.
 
-| Chapters | Worlds |
-| --- | --- |
-| 1-10 | Verdant Reach, Tideglass Coast, Emberfall Peaks, Zephyr Heights, Stormforge Reach, Frostveil Expanse, Dawnspire Sanctuary, Umbral Hollow, Venomfen Marsh, Astral Reverie |
-| 11-22 | Terra Crown Badlands, Dragonspire Aerie, Mythveil Gardens, Emberfrost Rift, Steelcrest Citadel, Sapphire Spires, Prismtide Lagoon, Cedarheart Grove, Stormroot Wilds, Clearpane Terraces, Neonvault Sanctum, Twinfold Confluence |
-
-`Tools/Aevareth/Atlas/Apply Story Sequence` (batch Editor with
-`AEVARETH_TEST_SESSION`) places the markers on a serpentine road of five per
-row, moves each continent with its marker, redraws the golden trails between
-consecutive chapters, adds a numbered chapter plate beside each element plate,
-orders every saved world list, chains `RequiredWorldId` and the passages, and
-orders the added backdrop rows. It edits saved owners in place, keeps GUIDs, and
-makes no writes when the sequence is already applied.
-
-Unlocking follows the same order. With empty courses (`ExplorationContent`
-off), a chapter opens once the previous chapter has been reached, so a new
-journey starts with chapter 1 and the Atlas reveals one more chapter each time
-the player arrives in a new world; worlds already reached stay open. With story
-content on, the campaign keeps its guardian and story requirements, and the
-added chapters will need their own story before that mode applies to them. Run it in a closed batch Editor with
-`AEVARETH_TEST_SESSION`. Artwork, prompts and measured `layout.json` files are
+Sources and measured layouts for the existing platformer expansions are
 under `tools/artwork/land-dragonic-mythic/worlds/` and
-`tools/artwork/metal-crystal-wood-glass-hybrid-tech/worlds/`. The courses have
-no encounters, story or monsters yet; add those to the course and map before
-making a world's content available.
+`tools/artwork/metal-crystal-wood-glass-hybrid-tech/worlds/`.

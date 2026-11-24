@@ -17,9 +17,13 @@ MonoBehaviour:
   Subtitle: WORLD V  /  THE LIGHTNING WE SHARE
   Description: Climb copper causeways and storm conductor towers where a broken circuit
     has left the forge city in darkness.
-  RequiredWorldId: zephyr-heights
-  RequiredWorldNodeId: guardian
+  RequiredWorldId: frostveil-expanse
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 4
+  ConvergingElements:
   Accent: {r: 1, g: 0.86, b: 0.25, a: 1}
   MapArt: {fileID: 21300000, guid: ffa9469e7f296ab4b8f184d71109d16c, type: 3}
   ExplorationArt: {fileID: 21300000, guid: ffa9469e7f296ab4b8f184d71109d16c, type: 3}
@@ -2136,7 +2140,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Frostveil Expanse
     Position: {x: 0.628191, y: 0.06631588}
     FieldPosition: {x: 0.628191, y: 0.06631588}
     Trigger: 6
@@ -2156,7 +2160,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: zephyr-heights
+    TargetWorldId: frostveil-expanse
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}
@@ -2172,7 +2176,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Venomfen Marsh
     Position: {x: 0.536039, y: 0.8922394}
     FieldPosition: {x: 0.536039, y: 0.8922394}
     Trigger: 6
@@ -2192,7 +2196,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: frostveil-expanse
+    TargetWorldId: venomfen-marsh
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

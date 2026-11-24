@@ -17,8 +17,12 @@ MonoBehaviour:
   Subtitle: 
   Description: 
   RequiredWorldId: dragonspire-aerie
-  RequiredWorldNodeId: 
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId:
+  IsEndless: 0
   Element: 12
+  ConvergingElements:
   Accent: {r: 0.92, g: 0.69, b: 0.78, a: 1}
   MapArt: {fileID: 21300000, guid: 5a08ae6fb6e455842bb9119215a1f5d9, type: 3}
   ExplorationArt: {fileID: -528909349, guid: b1aef2907d2495044a8eb96ee65a70f3, type: 3}

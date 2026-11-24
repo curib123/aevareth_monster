@@ -98,30 +98,32 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator WorldSelectionStartsWithTenWorldStatesAndReadOnlyHoverFocusPreviews()
+        public IEnumerator WorldSelectionStartsWith25WorldStatesAndReadOnlyHoverFocusPreviews()
         {
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return LoadScene(MapPath);
             string initializedSave = File.ReadAllText(WorldPath);
             WorldMapScreen screen = CurrentMapScreen();
-            MapDefinition[] maps = WorldMaps();
+            MapDefinition[] maps = RealmAdventureCatalog.Load().Worlds;
             Assert.That(screen.IsWorldSelectionOpen, Is.True);
             Assert.That(screen.IsPlatformerOpen || screen.IsSelectingWorld, Is.False);
-            Assert.That(maps, Has.Length.EqualTo(10));
+            Assert.That(maps, Has.Length.EqualTo(25));
             Assert.That(WorldNodeStatus(maps[0]), Is.EqualTo("CURRENT"));
             Assert.That(WorldNodeStatus(maps[1]), Is.EqualTo("LOCKED"));
             Assert.That(AppRoot.Instance.World.Progress.CurrentMapId, Is.Empty);
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(initializedSave));
             EventSystem.current.SetSelectedGameObject(FindButton("WorldNode_" + maps[0].Id).gameObject);
-            yield return PressCollectionKey(Key.DownArrow);
+            yield return PressCollectionKey(Key.RightArrow);
             Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
             Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
             yield return Hover(FindButton("WorldNode_" + maps[1].Id));
             Assert.That(FindText("WorldDescriptionTitle").text, Is.EqualTo(maps[1].DisplayName));
             Assert.That(FindText("WorldDescription").text, Is.EqualTo(maps[1].Description));
+            var tideglass = maps.Single(map => map.Id == "tideglass-coast");
+            yield return Hover(FindButton("WorldNode_" + tideglass.Id));
             for (int index = 0; index < 5; index++)
             {
-                Assert.That(FindImage("WorldMonsterPortrait" + index).sprite, Is.SameAs(maps[1].EncounterPool[index].Front));
+                Assert.That(FindImage("WorldMonsterPortrait" + index).sprite, Is.SameAs(tideglass.EncounterPool[index].Front));
                 Assert.That(FindImage("WorldMonsterPortrait" + index).color, Is.EqualTo(Color.black));
                 Assert.That(FindText("WorldMonsterName" + index).text, Is.EqualTo("???"));
             }
@@ -143,14 +145,15 @@ namespace Aevareth.Tests.PlayMode
             _keyboard = InputSystem.AddDevice<Keyboard>();
             yield return LoadScene(MapPath);
             string initializedSave = File.ReadAllText(WorldPath);
-            MapDefinition[] maps = WorldMaps();
+            MapDefinition[] maps = RealmAdventureCatalog.Load().Worlds;
             WorldSelectionView selection = SceneComponent<WorldSelectionView>();
             Vector2 before = selection.Scroll.content.anchoredPosition;
             EventSystem.current.SetSelectedGameObject(FindButton("WorldNode_" + maps[0].Id).gameObject);
-            yield return PressCollectionKey(Key.UpArrow);
-            Assert.That(selection.InspectedMap, Is.SameAs(maps[9]));
+            for (int row = 0; row < 4; row++) yield return PressCollectionKey(Key.UpArrow);
+            for (int column = 0; column < 4; column++) yield return PressCollectionKey(Key.RightArrow);
+            Assert.That(selection.InspectedMap, Is.SameAs(maps.Last()));
             Assert.That(Vector2.Distance(before, selection.Scroll.content.anchoredPosition), Is.GreaterThan(1f));
-            var target = (RectTransform)FindButton("WorldNode_" + maps[9].Id).transform;
+            var target = (RectTransform)FindButton("WorldNode_" + maps.Last().Id).transform;
             Assert.That(selection.Scroll.viewport.rect.Contains(selection.Scroll.viewport.InverseTransformPoint(
                 target.TransformPoint(target.rect.center))), Is.True);
             yield return PressCollectionKey(Key.Enter);
@@ -1909,8 +1912,12 @@ namespace Aevareth.Tests.PlayMode
             // These presentation checks start from a saved battle checkpoint. The live-course tests exercise walking and quest rewards.
             CurrentMapScreen().OpenWorldSelection();
             var session = AppRoot.Instance.World;
-            foreach (var earlier in WorldMaps().TakeWhile(candidate => candidate != map))
-                CompleteFixtureNode(earlier, earlier.Nodes.Single(candidate => candidate.Trigger == NodeTrigger.Boss), new HashSet<string>());
+            foreach (var earlier in RealmAdventureCatalog.Load().Worlds.TakeWhile(candidate => candidate != map))
+            {
+                string milestone = string.IsNullOrEmpty(earlier.CampaignGuardianNodeId)
+                    ? earlier.CampaignCompletionNodeId : earlier.CampaignGuardianNodeId;
+                CompleteFixtureNode(earlier, earlier.Nodes.Single(candidate => candidate.Id == milestone), new HashSet<string>());
+            }
             session.SelectMap(map);
             Assert.That(session.Progress.CurrentMapId, Is.EqualTo(map.Id), session.LastError);
             PrepareBattleFixtureStory(session, map, node);

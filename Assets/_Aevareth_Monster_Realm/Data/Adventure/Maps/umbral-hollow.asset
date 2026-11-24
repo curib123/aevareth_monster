@@ -18,8 +18,12 @@ MonoBehaviour:
   Description: Descend moonless cathedral terraces and lantern catacombs to return
     a name to the patient watch beneath the mountain.
   RequiredWorldId: dawnspire-sanctuary
-  RequiredWorldNodeId: guardian
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 7
+  ConvergingElements:
   Accent: {r: 0.67, g: 0.52, b: 0.91, a: 1}
   MapArt: {fileID: 21300000, guid: 30a48b33083a52d4fbf4a14df3dc3b56, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 30a48b33083a52d4fbf4a14df3dc3b56, type: 3}
@@ -2149,7 +2153,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Dawnspire Sanctuary
     Position: {x: 0.54874563, y: 0.037794862}
     FieldPosition: {x: 0.54874563, y: 0.037794862}
     Trigger: 6
@@ -2185,7 +2189,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Astral Reverie
     Position: {x: 0.5707037, y: 0.8978006}
     FieldPosition: {x: 0.5707037, y: 0.8978006}
     Trigger: 6
@@ -2205,7 +2209,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: venomfen-marsh
+    TargetWorldId: astral-reverie
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

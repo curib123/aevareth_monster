@@ -25,7 +25,7 @@ namespace Aevareth.UI
         private readonly HashSet<string> _loadingCourses = new HashSet<string>(StringComparer.Ordinal);
         private MapNodeDefinition _passageInTransit;
 
-        internal enum PassageStatus { Ready, Locked, Unavailable, Crossing }
+        internal enum PassageStatus { Ready, Finish, Locked, Unavailable, Crossing }
 
         [SerializeField] private int _platformerCanvasSortingOrder = 100;
         private PlatformerAdventureView _platformerView;
@@ -231,14 +231,23 @@ namespace Aevareth.UI
                 string.IsNullOrWhiteSpace(node.Title) ? "Passage" : node.Title;
             if (destination == null) return true;
             if (_passageInTransit == node) status = PassageStatus.Crossing;
+            else if (_session.TryGetPortalArrival(_currentMap, node, destination, true, out var arrival, out _))
+            {
+                if (CanEnterThroughPassage(destination, arrival.Id)) status = PassageStatus.Ready;
+                else if (CanFinishWithoutPassage(destination, node))
+                {
+                    title = "Complete " + _currentMap.DisplayName;
+                    status = PassageStatus.Finish;
+                }
+            }
             else if (!_session.IsWorldUnlocked(destination) ||
                 !_session.Progress.HasCompleted(worldId, locationId) && !_session.CanReachPlatformerLocation(_currentMap, node, out _))
                 status = PassageStatus.Locked;
-            else if (_session.TryGetPortalArrival(_currentMap, node, destination, true, out var arrival, out _) &&
-                CanEnterThroughPassage(destination, arrival.Id))
-                status = PassageStatus.Ready;
             return true;
         }
+
+        private bool CanFinishWithoutPassage(MapDefinition destination, MapNodeDefinition node) =>
+            FindCourseScene(destination) == null && _session.CanCompleteCampaignPassage(_currentMap, node);
 
         internal bool TryUsePlatformerPassage(string worldId, string locationId)
         {
@@ -259,8 +268,20 @@ namespace Aevareth.UI
             }
             if (!CanEnterThroughPassage(destination, arrival.Id))
             {
-                ShowFeedback(destination.DisplayName + " does not have an available landing for this passage.");
-                return false;
+                if (!CanFinishWithoutPassage(destination, node))
+                {
+                    ShowFeedback(destination.DisplayName + " does not have an available landing for this passage.");
+                    return false;
+                }
+                if (!_session.TryCompleteCampaignPassage(_currentMap, node))
+                {
+                    ShowFeedback(_session.LastError);
+                    return false;
+                }
+                _lastNodeCommandFrame = Time.frameCount;
+                RefreshPresentation();
+                if (!IsWorldUnlockOpen) ShowFeedback(_currentMap.DisplayName + " completed.");
+                return true;
             }
             _lastNodeCommandFrame = Time.frameCount;
             _passageInTransit = node;

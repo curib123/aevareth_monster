@@ -27621,7 +27621,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4262986018554736376}
-  m_Text: Cedarheart Grove
+  m_Text: Prismtide Lagoon
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -39549,7 +39549,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5610760066552184072}
-  m_Text: Clearpane Terraces
+  m_Text: Twinfold Confluence
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -43559,7 +43559,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6274029282138390301}
-  m_Text: Cedarheart Grove
+  m_Text: Prismtide Lagoon
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -55999,7 +55999,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8615312322800726333}
-  m_Text: Clearpane Terraces
+  m_Text: Twinfold Confluence
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

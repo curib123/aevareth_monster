@@ -17,9 +17,13 @@ MonoBehaviour:
   Subtitle: WORLD X  /  THE DREAM OF CONCORD
   Description: Cross dreamlike observatories, impossible star bridges and floating
     libraries to bring the ten realms' promises home.
-  RequiredWorldId: venomfen-marsh
-  RequiredWorldNodeId: guardian
+  RequiredWorldId: umbral-hollow
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 9
+  ConvergingElements:
   Accent: {r: 0.88, g: 0.61, b: 1, a: 1}
   MapArt: {fileID: 21300000, guid: 839fef15d9f1cb34ea64d252d8af2554, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 839fef15d9f1cb34ea64d252d8af2554, type: 3}
@@ -2260,7 +2264,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Umbral Hollow
     Position: {x: 0.32339224, y: 0.14557296}
     FieldPosition: {x: 0.32339224, y: 0.14557296}
     Trigger: 6
@@ -2280,7 +2284,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: venomfen-marsh
+    TargetWorldId: umbral-hollow
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}
@@ -2298,7 +2302,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Terra Crown Badlands
+    Title: Dragonspire Aerie
     Position: {x: 0.6318147, y: 0.8545343}
     FieldPosition: {x: 0.6318147, y: 0.8545343}
     Trigger: 6
@@ -2318,7 +2322,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: concord-homecoming
     StoryPhases: []
-    TargetWorldId: terra-crown-badlands
+    TargetWorldId: dragonspire-aerie
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

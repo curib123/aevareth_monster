@@ -11,7 +11,8 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         private const int ExperienceCurveSaveVersion = 16;
-        public const int CurrentSaveVersion = 17;
+        private const int CampaignFoundationSaveVersion = 18;
+        public const int CurrentSaveVersion = CampaignFoundationSaveVersion;
 
         [Serializable]
         private sealed class ProgressData
@@ -47,6 +48,7 @@ namespace Aevareth.Adventure
             public int crystals;
             public ScenarioSaveData scenarios;
             public ExperienceCurveProfile experienceCurve;
+            public EndlessProgress endless;
         }
 
         [Serializable]
@@ -171,7 +173,8 @@ namespace Aevareth.Adventure
                     (data.version >= 12 && !ValidCommerce(data.inventory,data.commerceTransactions,data.commerceClaims,ReadPendingItemBattle(data))) ||
                     (data.version >= 14 && (!ValidEquippedParty(data.equippedMonsterIds) || !ValidPeriodic(data.periodicRewards))) ||
                     (data.version >= 15 && (data.crystals < 0 || !ValidPendingProgression(data.pendingProgression, data.monsterExperience, maximumExperience))) ||
-                    (data.version >= 17 && !WorldProgress.ValidScenarioSave(data.scenarios)))
+                    (data.version >= 17 && !WorldProgress.ValidScenarioSave(data.scenarios)) ||
+                    (data.version >= CampaignFoundationSaveVersion && !EndlessProgress.ValidSave(data.endless)))
                     throw new InvalidDataException("The world progress format is invalid or unsupported.");
 
                 var positions = new List<KeyValuePair<string, string>>();
@@ -215,6 +218,8 @@ namespace Aevareth.Adventure
                 if (data.version >= 17) Progress.InitializeScenarios(data.scenarios);
                 if (data.version < 17) MigratePermanentRewardClaims(Progress);
                 if(data.version<=12)Progress.GrantStoryFlag("realm-expansion-legacy-cohort");
+                if (data.version < CampaignFoundationSaveVersion) MigrateCampaignAccess(Progress);
+                else if (data.endless != null && data.endless.RunSeed > 0) Progress.Endless = data.endless;
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidDataException || exception is IOException ||
                                               exception is UnauthorizedAccessException)
@@ -550,7 +555,9 @@ namespace Aevareth.Adventure
             }
             if (!CanReachPlatformerLocation(source, node, out error)) return false;
             error = GetWorldLockedReason(destination);
-            if (error.Length > 0) return false;
+            if (error.Length > 0 && !(fromPlatformer && CampaignPredecessor(destination) == source &&
+                CanCompleteCampaignPassage(source, node))) return false;
+            error = string.Empty;
 
             string remembered = fromPlatformer ? Progress.GetCurrentNodeId(destination.Id) : null;
             if (!string.IsNullOrEmpty(remembered) && FindNode(destination, remembered) == null)
@@ -580,6 +587,8 @@ namespace Aevareth.Adventure
             var phase = GetActiveStoryPhase(source, node);
             if (ScenariosEnabled) updated.CompleteScenarioLocation(source.Id, node.Id);
             else if (ExplorationContent) CompleteConfiguredNode(updated, source, node);
+            if (fromPlatformer && CanCompleteCampaignPassage(source, node))
+                RecordCampaignCompletion(updated, source, node);
             if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
             if (fromPlatformer)
             {
@@ -601,11 +610,11 @@ namespace Aevareth.Adventure
         }
 
         // Standing in a world, holding a saved checkpoint there or having completed any of its locations.
-        private bool HasReachedWorld(string mapId)
+        private static bool HasReachedWorld(WorldProgress progress, string mapId)
         {
-            if (Progress.CurrentMapId == mapId || !string.IsNullOrEmpty(Progress.GetCurrentNodeId(mapId))) return true;
+            if (progress.CurrentMapId == mapId || !string.IsNullOrEmpty(progress.GetCurrentNodeId(mapId))) return true;
             string prefix = WorldProgress.NodeKey(mapId, string.Empty);
-            foreach (string completed in Progress.CompletedNodes)
+            foreach (string completed in progress.CompletedNodes)
                 if (completed.StartsWith(prefix, StringComparison.Ordinal)) return true;
             return false;
         }
@@ -613,14 +622,12 @@ namespace Aevareth.Adventure
         public string GetWorldLockedReason(MapDefinition map)
         {
             ValidateMap(map);
+            if (TryGetCampaignLockedReason(map, Progress, out string reason)) return reason;
             if (ScenariosEnabled) return Progress.IsScenarioWorldUnlocked(map.Id) ? string.Empty : "Complete the earlier world's main quest to unlock this world.";
-            if (string.IsNullOrWhiteSpace(map.RequiredWorldId) || HasReachedWorld(map.Id))
+            if (string.IsNullOrWhiteSpace(map.RequiredWorldId) || HasReachedWorld(Progress, map.Id))
                 return string.Empty;
-            // Empty courses have no guardians to defeat: the next chapter opens once its predecessor has been reached,
-            // so the Atlas reveals the story order one step at a time.
             if (!ExplorationContent)
-                return HasReachedWorld(map.RequiredWorldId) ? string.Empty : "Reach the previous world to unlock this one.";
-            string adventureWorldReason=AdventureWorldLockedReason(map);if(adventureWorldReason.Length>0)return adventureWorldReason;
+                return HasReachedWorld(Progress, map.RequiredWorldId) ? string.Empty : "Reach the previous world to unlock this one.";
             string requiredNode = string.IsNullOrWhiteSpace(map.RequiredWorldNodeId)
                 ? "guardian" : map.RequiredWorldNodeId;
             if (Progress.HasCompleted(map.RequiredWorldId, requiredNode) && HasCompletedWorldStory(map.RequiredWorldId))
@@ -634,6 +641,7 @@ namespace Aevareth.Adventure
         public bool IsWorldCompleted(MapDefinition map)
         {
             ValidateMap(map);
+            if (CampaignWorldIndex(map) >= 0) return IsCampaignWorldCompleted(map, Progress);
             if (ScenariosEnabled) return Progress.IsScenarioWorldCompleted(map.Id);
             if (map.Nodes != null)
                 foreach (MapNodeDefinition node in map.Nodes)
@@ -857,6 +865,9 @@ namespace Aevareth.Adventure
         public bool CompleteNode(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            bool campaignMilestone = node.Id == map.CampaignCompletionNodeId && CampaignWorldIndex(map) >= 0;
+            if (campaignMilestone && (Progress.CurrentMapId != map.Id || GetCurrentNode(map) != node || node.Trigger == NodeTrigger.Portal))
+                return CommerceFail("Reach the current chapter's completion location.");
             if (ScenariosEnabled && node.Trigger != NodeTrigger.None && node.Trigger != NodeTrigger.Portal)
                 return CommerceFail("Complete the current scenario action to resolve this location.");
             if (!IsWorldUnlocked(map) ||
@@ -879,6 +890,8 @@ namespace Aevareth.Adventure
             bool newChestReward = node.Trigger == NodeTrigger.Treasure && !Progress.HasCompleted(map.Id, node.Id);
             if (ScenariosEnabled) updated.CompleteScenarioLocation(map.Id, node.Id);
             else CompleteConfiguredNode(updated, map, node);
+            if (campaignMilestone && !ScenariosEnabled && !Progress.HasCompleted(map.Id, node.Id))
+                RecordCampaignCompletion(updated, map, node);
             if (newChestReward) AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.ExplorationChest);
             if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
             if (!TrySave(updated))
@@ -1219,6 +1232,7 @@ namespace Aevareth.Adventure
                     periodicRewards = ToPeriodicData(progress.Periodic),
                     crystals = progress.Crystals,
                     scenarios = progress.ExportScenarios(),
+                    endless = progress.Endless,
                     experienceCurve = _sessionExperienceCurve.Copy()
                 };
                 using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write,

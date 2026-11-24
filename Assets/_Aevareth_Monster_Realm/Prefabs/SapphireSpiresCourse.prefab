@@ -16848,7 +16848,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2191039735935575990}
-  m_Text: Prismtide Lagoon
+  m_Text: Neonvault Sanctum
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -43154,7 +43154,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5815451122562857985}
-  m_Text: Prismtide Lagoon
+  m_Text: Neonvault Sanctum
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -45164,7 +45164,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6147406756653769807}
-  m_Text: Steelcrest Citadel
+  m_Text: Clearpane Terraces
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -45670,7 +45670,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6230395529822621998}
-  m_Text: Steelcrest Citadel
+  m_Text: Clearpane Terraces
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

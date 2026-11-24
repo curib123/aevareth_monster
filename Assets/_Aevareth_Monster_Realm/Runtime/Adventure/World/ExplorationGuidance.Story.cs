@@ -69,17 +69,18 @@ namespace Aevareth.Adventure
                     var main = _session.FirstUnfinishedMainActivity(_map.Id);
                     if (main != null) return ResolveNode(Find(main.NodeId));
                 }
-                if (Array.IndexOf(PostgameRules.WorldIds, _map.Id) < 0) return null;
+                var scenarioCatalog = _session.ScenarioCatalog;
+                int currentIndex = scenarioCatalog?.CampaignChapterIndex(_map.Id) ?? -1;
+                if (currentIndex < 0) return null;
                 if (!CampaignJournal.TryGetDestinationFor(_session, out string world, out string nodeId) || world == "home") return null;
                 if (world == _map.Id) return ResolveNode(Find(nodeId));
-                int targetIndex = Array.IndexOf(PostgameRules.WorldIds, world);
-                int currentIndex = Array.IndexOf(PostgameRules.WorldIds, _map.Id);
+                int targetIndex = scenarioCatalog.CampaignChapterIndex(world);
                 MapNodeDefinition passage = null;
                 foreach (var node in _map.Nodes)
                 {
                     if (node == null || node.Trigger != NodeTrigger.Portal) continue;
                     if (node.TargetWorldId == world) { passage = node; break; }
-                    int index = Array.IndexOf(PostgameRules.WorldIds, node.TargetWorldId);
+                    int index = scenarioCatalog.CampaignChapterIndex(node.TargetWorldId);
                     if (index >= 0 && (targetIndex > currentIndex ? index > currentIndex : index < currentIndex)) passage = node;
                 }
                 return ResolveNode(passage);

@@ -1171,7 +1171,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361128659828744392}
-  m_Text: Neonvault Sanctum
+  m_Text: Psionic Crystal Nexus
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -16453,7 +16453,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2390438634208246209}
-  m_Text: Neonvault Sanctum
+  m_Text: Stormroot Wilds
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -32858,7 +32858,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4612263137325643070}
-  m_Text: Neonvault Sanctum
+  m_Text: Stormroot Wilds
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -44063,7 +44063,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6736621657685310116}
-  m_Text: Neonvault Sanctum
+  m_Text: Psionic Crystal Nexus
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

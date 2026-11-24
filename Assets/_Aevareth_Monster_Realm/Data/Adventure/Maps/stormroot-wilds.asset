@@ -16,9 +16,13 @@ MonoBehaviour:
   DisplayName: Stormroot Wilds
   Subtitle: 
   Description: 
-  RequiredWorldId: cedarheart-grove
-  RequiredWorldNodeId: 
+  RequiredWorldId: prismtide-lagoon
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId:
+  IsEndless: 0
   Element: 17
+  ConvergingElements:
   Accent: {r: 0.9, g: 0.28, b: 0.42, a: 1}
   MapArt: {fileID: 21300000, guid: 48a77b909453bc840a7960a70bc5f1b9, type: 3}
   ExplorationArt: {fileID: -2016482914, guid: b764b3c8cefd7b245b7b2789cdd5a4d6, type: 3}
@@ -71,7 +75,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Cedarheart Grove
+    Title: Prismtide Lagoon
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,7 +97,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: cedarheart-grove
+    TargetWorldId: prismtide-lagoon
     TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
@@ -151,7 +155,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Clearpane Terraces
+    Title: Twinfold Confluence
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +177,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: clearpane-terraces
+    TargetWorldId: twinfold-confluence
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

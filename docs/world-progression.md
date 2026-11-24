@@ -1,0 +1,51 @@
+# World progression
+
+`RealmAdventureCatalog.asset` holds the ordered `Worlds` list for the Atlas and campaign. A world's position in that list determines its chapter number. The 24 campaign maps declare their completion locations in `MapDefinition`. The last entry declares itself endless and has no campaign completion location.
+
+| Entry | Phase | World | Element |
+| --- | --- | --- | --- |
+| 1 | Elemental Foundations | Verdant Reach | Grass |
+| 2 | Elemental Foundations | Terra Crown Badlands | Land |
+| 3 | Elemental Foundations | Tideglass Coast | Water |
+| 4 | Elemental Foundations | Emberfall Peaks | Fire |
+| 5 | Elemental Foundations | Zephyr Heights | Air |
+| 6 | Elemental Specialization | Cedarheart Grove | Wood |
+| 7 | Elemental Specialization | Frostveil Expanse | Ice |
+| 8 | Elemental Specialization | Stormforge Reach | Electric |
+| 9 | Elemental Specialization | Venomfen Marsh | Poison |
+| 10 | Advanced Elements | Steelcrest Citadel | Metal |
+| 11 | Advanced Elements | Clearpane Terraces | Glass |
+| 12 | Advanced Elements | Sapphire Spires | Crystal |
+| 13 | Advanced Elements | Neonvault Sanctum | Tech |
+| 14 | Supernatural Forces | Dawnspire Sanctuary | Light |
+| 15 | Supernatural Forces | Umbral Hollow | Dark |
+| 16 | Supernatural Forces | Astral Reverie | Psychic |
+| 17 | Ancient Powers | Dragonspire Aerie | Dragonic |
+| 18 | Ancient Powers | Mythveil Gardens | Mythic |
+| 19 | Elemental Fusion | Emberfrost Rift | Hybrid |
+| 20 | Elemental Fusion | Prismtide Lagoon | Hybrid |
+| 21 | Elemental Fusion | Stormroot Wilds | Hybrid |
+| 22 | Elemental Fusion | Twinfold Confluence | Hybrid |
+| 23 | Greater Elemental Convergence | Psionic Crystal Nexus | Advanced Hybrid · Psychic + Crystal |
+| 24 | Greater Elemental Convergence | Eclipse Eternum | Advanced Hybrid · Light + Dark |
+| Endless World | Endless Convergence | Aevareth: Origin Realm | All 18 individual elements |
+
+## Campaign and travel
+
+Verdant Reach opens on a fresh save. Finishing a chapter unlocks its successor. On a playable course, using the forward passage records completion and changes worlds in the existing travel transaction. The original Guardian gates still apply when that exploration mode is enabled. Returning to earlier worlds uses their existing saved course checkpoints. Arrival alone never completes a chapter.
+
+An Atlas unlock and a playable course are separate conditions. Psionic Crystal Nexus (`psionic-crystal-nexus`), Eclipse Eternum (`eclipse-eternum`) and Aevareth: Origin Realm (`aevareth-origin-realm`) have saved map definitions, elemental configuration, Atlas art and markers. Each awaits its own course. Twinfold Confluence's existing passage can save Chapter 22's finish and unlock Psionic Crystal Nexus while keeping the player on Twinfold. Eclipse Eternum's completion milestone will record the campaign ending and open Origin Realm when Chapter 24 is playable.
+
+Save progress uses stable world and location IDs. Existing visits, earned milestones, checkpoints and retained story state survive the reorder. The retired campaign's postgame records remain separate from the Eclipse Eternum milestone. The future narrative can use the authored completion points in Chapters 23 and 24 when those courses are built.
+
+## Endless World
+
+Origin Realm is a post-campaign entry. Its saved world configuration includes all 18 individual elements, and future encounter sets can also draw from existing Hybrid combinations. Its progression record belongs to `WorldProgress` and is saved through the existing offline save pipeline. Its checkpoint and records are independent of campaign completion and can be resumed through the same save. Origin Realm has no final completion state.
+
+Future exploration, elemental challenges and repeatable trainer, wild, boss and Guardian encounters can draw on the existing map, encounter and battle systems. Repeatable content can use the endless checkpoint and records for deterministic resume, personal bests, achievements and milestone reward claims. Use encounter composition and bounded challenge modifiers for difficulty. Keep `MonsterGrowth.MaxLevel` and owned-monster stats independent of endless rank so all elements remain viable.
+
+The Atlas foundations use distinct floating continents. Psionic Crystal Nexus has inverted crystal formations and psychic orbits. Eclipse Eternum pairs a radiant sanctuary with a shadow landscape beneath an eclipse. Origin Realm connects contrasting elemental terrains around an ancient stone ring. The three transparent sprites were generated with the built-in image tool from those briefs in the existing painted isometric Atlas style and are saved in `Art/Worlds/Atlas/Continents/`.
+
+## Authoring
+
+Use `Tools/Aevareth/Atlas/Apply Story Sequence` in a closed batch Editor with an explicit `AEVARETH_TEST_SESSION`. It projects the catalog order onto the saved maps, scenes, badges, trails and passage labels. Register a new course only when its saved scene and checkpoint bindings are ready. Run `AtlasStorySequenceTests` and the relevant journey tests after changing the sequence, course availability or completion milestones.

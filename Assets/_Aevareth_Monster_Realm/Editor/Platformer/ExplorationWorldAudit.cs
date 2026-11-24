@@ -201,22 +201,25 @@ namespace Aevareth.Editor
             sb.Append("]");
 
             // ---- world transitions ----------------------------------------------------------------------------------------
-            int worldIndex = Array.IndexOf(PlatformerCourseAudit.WorldIds, worldId);
-            string expectedRequired = worldIndex > 0 ? PlatformerCourseAudit.WorldIds[worldIndex - 1] : string.Empty; // one story order (AtlasStorySequenceAuthoring)
+            var worldOrder = catalog.Worlds;
+            int worldIndex = Array.IndexOf(worldOrder, map);
+            if (worldIndex < 0) Add("transition", "the world is missing from the adventure catalog");
+            string expectedRequired = worldIndex > 0 ? worldOrder[worldIndex - 1].Id : string.Empty;
             if ((map.RequiredWorldId ?? string.Empty) != expectedRequired)
                 Add("transition", "the world requires '" + map.RequiredWorldId + "' but the unlock order says '" + expectedRequired + "'");
             bool leadsOn = false;
             foreach (var node in map.Nodes)
             {
                 if (node == null || node.Trigger != NodeTrigger.Portal) continue;
-                int target = Array.IndexOf(PlatformerCourseAudit.WorldIds, node.TargetWorldId);
+                int target = Array.FindIndex(worldOrder, world => world != null && world.Id == node.TargetWorldId);
                 if (target < 0) { Add("transition", "portal " + node.Id + " leads to unknown world '" + node.TargetWorldId + "'"); continue; }
-                var targetMap = LoadMap(node.TargetWorldId);
+                var targetMap = worldOrder[target];
                 if (!string.IsNullOrEmpty(node.TargetNodeId) && (targetMap == null || !targetMap.Nodes.Any(n => n != null && n.Id == node.TargetNodeId)))
                     Add("transition", "portal " + node.Id + " arrives at unknown location '" + node.TargetNodeId + "' of " + node.TargetWorldId);
                 if (target == worldIndex + 1) leadsOn = true;
             }
-            if (worldIndex >= 0 && worldIndex < PlatformerCourseAudit.WorldIds.Length - 1 && !leadsOn) Add("transition", "no portal leads on to " + PlatformerCourseAudit.WorldIds[worldIndex + 1]);
+            if (worldIndex >= 0 && worldIndex < worldOrder.Length - 1 && !leadsOn)
+                Add("transition", "no portal leads on to " + worldOrder[worldIndex + 1].Id);
 
             // ---- dialogue -------------------------------------------------------------------------------------------------
             var dialogue = Resources.Load<StoryDialogueCatalog>(StoryDialogueCatalog.ResourcePath);

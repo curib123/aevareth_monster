@@ -43233,7 +43233,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6864929203397635801}
-  m_Text: Steelcrest Citadel
+  m_Text: Prismtide Lagoon
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -57459,7 +57459,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8738214996719857239}
-  m_Text: Steelcrest Citadel
+  m_Text: Prismtide Lagoon
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

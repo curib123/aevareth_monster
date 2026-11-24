@@ -58,15 +58,15 @@ namespace Aevareth.Adventure
             {
                 if (quest == null || !quest.Enabled || quest.Kind != ScenarioQuestKind.Main ||
                     progress.GetScenarioStatus(quest.Id) != ScenarioQuestStatus.Inactive ||
-                    !progress.IsScenarioWorldUnlocked(quest.WorldId) || !ScenarioConditions.Evaluate(quest.Prerequisites, progress, _recoveryStarter)) continue;
+                    !IsScenarioWorldAvailable(progress, quest.WorldId) || !ScenarioConditions.Evaluate(quest.Prerequisites, progress, _recoveryStarter)) continue;
                 if (next == null || CompareScenarioOrder(quest, next) < 0) next = quest;
             }
             return next;
         }
 
-        private static int CompareScenarioOrder(ScenarioQuestDefinition first, ScenarioQuestDefinition second)
+        private int CompareScenarioOrder(ScenarioQuestDefinition first, ScenarioQuestDefinition second)
         {
-            int world = Array.IndexOf(PostgameRules.WorldIds, first.WorldId).CompareTo(Array.IndexOf(PostgameRules.WorldIds, second.WorldId));
+            int world = ScenarioCatalog.CampaignChapterIndex(first.WorldId).CompareTo(ScenarioCatalog.CampaignChapterIndex(second.WorldId));
             if (world != 0) return world;
             int order = first.Order.CompareTo(second.Order);
             return order != 0 ? order : string.CompareOrdinal(first.Id, second.Id);
@@ -116,7 +116,7 @@ namespace Aevareth.Adventure
             if (!ScenarioCommandReady()) return false;
             var quest = ScenarioCatalog.FindScenario(questId);
             if (quest == null || !quest.Enabled || Progress.GetScenarioStatus(questId) != ScenarioQuestStatus.Inactive ||
-                !Progress.IsScenarioWorldUnlocked(quest.WorldId) || !ScenarioConditions.Evaluate(quest.Prerequisites, Progress, _recoveryStarter))
+                !IsScenarioWorldAvailable(Progress, quest.WorldId) || !ScenarioConditions.Evaluate(quest.Prerequisites, Progress, _recoveryStarter))
                 return CommerceFail("This quest is not available.");
             if (quest.Kind == ScenarioQuestKind.Main && (!string.IsNullOrEmpty(Progress.MainScenarioId) || NextMainScenario(Progress)?.Id != questId))
                 return CommerceFail("Continue the active main quest first.");
@@ -138,7 +138,7 @@ namespace Aevareth.Adventure
             if (!ScenariosEnabled || IsTravelling || Encounter != null || HasPendingBattle) return false;
             var quest = ScenarioCatalog.FindScenario(questId);
             if (quest == null || !quest.Enabled || Progress.GetScenarioStatus(questId) != ScenarioQuestStatus.Inactive ||
-                !Progress.IsScenarioWorldUnlocked(quest.WorldId) || !ScenarioConditions.Evaluate(quest.Prerequisites, Progress, _recoveryStarter)) return false;
+                !IsScenarioWorldAvailable(Progress, quest.WorldId) || !ScenarioConditions.Evaluate(quest.Prerequisites, Progress, _recoveryStarter)) return false;
             var entry = quest.FindNode(quest.EntryNodeId);
             if (entry == null || HasPriorScenarioCapture(Progress, entry) && !entry.AcceptPriorAcquisition) return false;
             return quest.Kind == ScenarioQuestKind.Main
@@ -195,7 +195,7 @@ namespace Aevareth.Adventure
             if (quest == null || node == null || node.Id != expectedNodeId) return CommerceFail("This action belongs to an earlier quest step.");
             if (node.Kind == ScenarioNodeKind.Encounter || node.Kind == ScenarioNodeKind.Complete)
                 return CommerceFail("This step is completed by its authoritative outcome.");
-            if (Progress.CurrentMapId != quest.WorldId || !Progress.IsScenarioWorldUnlocked(quest.WorldId) ||
+            if (Progress.CurrentMapId != quest.WorldId || !IsScenarioWorldAvailable(Progress, quest.WorldId) ||
                 !string.IsNullOrEmpty(node.LocationId) && Progress.GetCurrentNodeId(quest.WorldId) != node.LocationId)
                 return CommerceFail("Reach this quest's location first.");
             var updated = Progress.Copy();

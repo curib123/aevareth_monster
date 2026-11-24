@@ -9,6 +9,8 @@ namespace Aevareth.Adventure
     public sealed class RealmAdventureCatalog : ScriptableObject
     {
         public const string ResourcePath = "Aevareth/Adventure/RealmAdventureCatalog";
+        [Tooltip("Official Atlas order. Campaign chapters precede the endless world.")]
+        public MapDefinition[] Worlds = Array.Empty<MapDefinition>();
         [Tooltip("Explicit opt-in for the new scenario definitions. Existing empty exploration stays empty until enabled.")]
         public bool ScenariosEnabled;
         public int Revision { get; private set; }
@@ -237,6 +239,14 @@ namespace Aevareth.Adventure
         }
 
         public static RealmAdventureCatalog Load() => Resources.Load<RealmAdventureCatalog>(ResourcePath);
+
+        internal int CampaignChapterIndex(string worldId) => Worlds?.Length > 0
+            ? Array.FindIndex(Worlds, map => map != null && !map.IsEndless && map.Id == worldId)
+            : Array.IndexOf(PostgameRules.WorldIds, worldId);
+
+        internal static bool IsKnownCampaignWorld(string worldId) =>
+            (Load()?.CampaignChapterIndex(worldId) ?? Array.IndexOf(PostgameRules.WorldIds, worldId)) >= 0;
+
         public AdventureActivity FindActivity(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;

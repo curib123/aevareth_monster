@@ -18,8 +18,12 @@ MonoBehaviour:
   Description: Wind through basalt switchbacks, cross the caldera's stone bridges
     and rekindle the mountain's shared hearth.
   RequiredWorldId: tideglass-coast
-  RequiredWorldNodeId: guardian
+  RequiredWorldNodeId: sigil-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 2
+  ConvergingElements:
   Accent: {r: 1, g: 0.43, b: 0.2, a: 1}
   MapArt: {fileID: 21300000, guid: e8f50c00c1083e74e864fe1e2590192c, type: 3}
   ExplorationArt: {fileID: 21300000, guid: e8f50c00c1083e74e864fe1e2590192c, type: 3}
@@ -2134,7 +2138,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Tideglass Coast
     Position: {x: 0.5588327, y: 0.09929699}
     FieldPosition: {x: 0.5588327, y: 0.09929699}
     Trigger: 6
@@ -2170,7 +2174,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Zephyr Heights
     Position: {x: 0.506697, y: 0.8884566}
     FieldPosition: {x: 0.506697, y: 0.8884566}
     Trigger: 6

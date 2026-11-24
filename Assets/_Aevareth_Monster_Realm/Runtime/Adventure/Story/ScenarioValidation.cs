@@ -30,7 +30,7 @@ namespace Aevareth.Adventure
                 foreach (var reward in world.ScenarioRewards ?? Array.Empty<ScenarioReward>())
                     if (reward != null)
                     {
-                        CheckUnlockOrder(world.WorldId, reward.WorldUnlocks, "Reward " + reward.Id, errors);
+                        CheckUnlockOrder(catalog, world.WorldId, reward.WorldUnlocks, "Reward " + reward.Id, errors);
                         CheckWorldCompletions(world.WorldId, reward.WorldCompletions, "Reward " + reward.Id, errors);
                     }
                 foreach (var ending in world.ScenarioEndings ?? Array.Empty<ScenarioEndingDefinition>())
@@ -190,7 +190,7 @@ namespace Aevareth.Adventure
                 CheckReward(node.RewardId, source, catalog, errors, quest.WorldId,
                     HasGuaranteedBattleContext(node) || node.Kind == ScenarioNodeKind.Complete && TerminalHasBattleContext(quest, node));
                 CheckEffects(node.GrantedFlags, node.WorldUnlockIds, node.CounterEffects, source, errors);
-                CheckUnlockOrder(quest.WorldId, node.WorldUnlockIds, source, errors);
+                CheckUnlockOrder(catalog, quest.WorldId, node.WorldUnlockIds, source, errors);
                 CheckWorldCompletions(quest.WorldId, node.WorldCompletionIds, source, errors);
                 if (!string.IsNullOrEmpty(node.ActorId))
                 {
@@ -226,7 +226,7 @@ namespace Aevareth.Adventure
                     if (edge == null) continue;
                     CheckRequirements(edge.Conditions, source + "/" + edge.Id, catalog, monsters, commerce, errors);
                     CheckEffects(edge.GrantedFlags, edge.WorldUnlockIds, edge.CounterEffects, source + "/" + edge.Id, errors);
-                    CheckUnlockOrder(quest.WorldId, edge.WorldUnlockIds, source + "/" + edge.Id, errors);
+                    CheckUnlockOrder(catalog, quest.WorldId, edge.WorldUnlockIds, source + "/" + edge.Id, errors);
                     CheckWorldCompletions(quest.WorldId, edge.WorldCompletionIds, source + "/" + edge.Id, errors);
                     CheckReward(edge.RewardId, source + "/" + edge.Id, catalog, errors, quest.WorldId, HasGuaranteedBattleContext(node));
                     if (node.Kind == ScenarioNodeKind.Choice && string.IsNullOrWhiteSpace(edge.ChoiceText)) errors.Add(source + " has an unlabeled choice.");
@@ -391,7 +391,7 @@ namespace Aevareth.Adventure
         }
 
         private static void CheckWorld(string worldId, string owner, List<string> errors)
-        { if (string.IsNullOrWhiteSpace(worldId) || Array.IndexOf(PostgameRules.WorldIds, worldId) < 0) errors.Add(owner + " references an unknown elemental world."); }
+        { if (!RealmAdventureCatalog.IsKnownCampaignWorld(worldId)) errors.Add(owner + " references an unknown campaign world."); }
         private static void CheckReward(string rewardId, string owner, RealmAdventureCatalog catalog, List<string> errors,
             string sourceWorld = null, bool battleContext = false)
         {
@@ -400,7 +400,7 @@ namespace Aevareth.Adventure
             if (reward == null) errors.Add(owner + " references an unknown reward " + rewardId + ".");
             else
             {
-                if (sourceWorld != null) CheckUnlockOrder(sourceWorld, reward.WorldUnlocks, owner, errors);
+                if (sourceWorld != null) CheckUnlockOrder(catalog, sourceWorld, reward.WorldUnlocks, owner, errors);
                 CheckWorldCompletions(sourceWorld, reward.WorldCompletions, owner, errors);
                 if (reward.MonsterExperience > 0 && reward.ExperienceMode == RewardMonsterExperienceMode.Contributors && !battleContext)
                     errors.Add(owner + " uses a contribution EXP reward without a guaranteed battle result.");
@@ -426,12 +426,12 @@ namespace Aevareth.Adventure
         }
         private static bool HasGuaranteedBattleContext(ScenarioNode node) => node.Kind == ScenarioNodeKind.Encounter &&
             !(node.EncounterGoal == ScenarioEncounterGoal.Capture && node.AcceptPriorAcquisition);
-        private static void CheckUnlockOrder(string sourceWorld, string[] unlocks, string owner, List<string> errors)
+        private static void CheckUnlockOrder(RealmAdventureCatalog catalog, string sourceWorld, string[] unlocks, string owner, List<string> errors)
         {
-            int sourceIndex = Array.IndexOf(PostgameRules.WorldIds, sourceWorld);
+            int sourceIndex = catalog.CampaignChapterIndex(sourceWorld);
             if (sourceIndex < 0) return;
             foreach (string world in unlocks ?? Array.Empty<string>())
-                if (Array.IndexOf(PostgameRules.WorldIds, world) > sourceIndex + 1) errors.Add(owner + " skips the canonical world unlock order.");
+                if (catalog.CampaignChapterIndex(world) > sourceIndex + 1) errors.Add(owner + " skips the canonical world unlock order.");
         }
         private static void CheckEffects(string[] flags, string[] worlds, ScenarioCounterEffect[] counters, string owner, List<string> errors)
         {

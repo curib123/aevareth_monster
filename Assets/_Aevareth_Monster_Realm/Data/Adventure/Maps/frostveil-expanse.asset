@@ -17,9 +17,13 @@ MonoBehaviour:
   Subtitle: WORLD VI  /  MEMORY BENEATH THE ICE
   Description: Travel glacial fjords, timber shelters and blue ice caverns to awaken
     the memory held by the winter aurora.
-  RequiredWorldId: stormforge-reach
-  RequiredWorldNodeId: guardian
+  RequiredWorldId: cedarheart-grove
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 5
+  ConvergingElements:
   Accent: {r: 0.61, g: 0.87, b: 1, a: 1}
   MapArt: {fileID: 21300000, guid: 1e45764563717b24c8ce55b87e46b263, type: 3}
   ExplorationArt: {fileID: 21300000, guid: 1e45764563717b24c8ce55b87e46b263, type: 3}
@@ -2141,7 +2145,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: return-passage
-    Title: Lantern Road Back
+    Title: Cedarheart Grove
     Position: {x: 0.43909746, y: 0.16183327}
     FieldPosition: {x: 0.43909746, y: 0.16183327}
     Trigger: 6
@@ -2161,8 +2165,8 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: stormforge-reach
-    TargetNodeId: arrival
+    TargetWorldId: cedarheart-grove
+    TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to the previous realm.
@@ -2177,7 +2181,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: The Next Sigil Road
+    Title: Stormforge Reach
     Position: {x: 0.46034724, y: 0.90113896}
     FieldPosition: {x: 0.46034724, y: 0.90113896}
     Trigger: 6
@@ -2197,7 +2201,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: dawnspire-sanctuary
+    TargetWorldId: stormforge-reach
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

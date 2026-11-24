@@ -198,15 +198,31 @@ namespace Aevareth.UI
             if (_gildedGuideGlyph != null && _gildedElements != null && (int)map.Element < _gildedElements.Length)
             { _gildedGuideGlyph.sprite = _gildedElements[(int)map.Element]; _gildedGuideGlyph.color = MapElementGraphic.ElementColor(map.Element); }
             if (_title != null) _title.text = map.DisplayName;
-            if (_description != null) _description.text = string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
+            bool showsConvergenceGuide = _gilded && (map.IsEndless || map.ConvergingElements?.Length > 1) &&
+                (map.EncounterPool == null || map.EncounterPool.Length == 0);
+            if (_description != null)
+            {
+                if (_gilded) _description.gameObject.SetActive(showsConvergenceGuide);
+                _description.text = showsConvergenceGuide || string.IsNullOrWhiteSpace(map.Description) ? map.Subtitle : map.Description;
+            }
             bool unlocked = IsUnlocked(map);
             bool ready = _owner != null && _owner.CanEnterPlatformerWorld(map);
-            if (_status != null) _status.text = unlocked ? (!ready ? "COURSE UNAVAILABLE" : _session != null && _session.IsWorldCompleted(map) ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
-                _current != null && _current.Id == map.Id ? "YOUR CURRENT WORLD" : "AVAILABLE TO EXPLORE") : LockedReason(map);
-            if (_gilded && _status != null)
-                _status.text = Elements.DisplayName(map.Element) + " · " + (!unlocked ? "Locked" : !ready ? "Course unavailable" :
-                    _session != null && _session.IsWorldCompleted(map) ? "Completed" :
-                    _current != null && _current.Id == map.Id ? "Current realm" : "Available");
+            if (_status != null)
+            {
+                bool completed = unlocked && !map.IsEndless && _session != null && _session.IsWorldCompleted(map);
+                bool current = _current != null && _current.Id == map.Id;
+                if (_gilded)
+                {
+                    string element = map.IsEndless ? "Endless World" : map.ConvergingElements?.Length > 1
+                        ? string.Join(" + ", Array.ConvertAll(map.ConvergingElements, Elements.DisplayName))
+                        : Elements.DisplayName(map.Element);
+                    string status = !unlocked ? "Locked" : !ready ? "Course unavailable" : completed ? "Completed" : current ? "Current realm" : "Available";
+                    _status.text = element + " · " + status;
+                }
+                else
+                    _status.text = !unlocked ? LockedReason(map) : !ready ? "COURSE UNAVAILABLE" : completed ? "WORLD COMPLETED  /  RETURN TO EXPLORE" :
+                        current ? "YOUR CURRENT WORLD" : "AVAILABLE TO EXPLORE";
+            }
             if (_enterButton != null)
             {
                 _enterButton.interactable = unlocked && ready && _available;
@@ -221,6 +237,7 @@ namespace Aevareth.UI
                 if (seen) discovered++;
                 if (_portraits[i] != null)
                 {
+                    if (_gilded) _portraits[i].transform.parent.gameObject.SetActive(!showsConvergenceGuide);
                     _portraits[i].sprite = monster != null ? monster.Front : null;
                     _portraits[i].enabled = monster != null && monster.Front != null;
                     _portraits[i].color = seen ? Color.white : Color.black;

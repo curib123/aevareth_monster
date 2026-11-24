@@ -24,7 +24,7 @@ namespace Aevareth.Tests.EditMode
         private static string Prefab(int index) => Root + "Prefabs/" + Names[index].Replace(" ", "") + "Course.prefab";
 
         [Test]
-        public void AtlasHasThirteenOrderedMarkersAndKeepsTheTenOriginalPlacements()
+        public void AtlasKeepsTheThreeWorldsAndTheirRegisteredCourses()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/World Map/World Map.unity");
             try
@@ -33,8 +33,7 @@ namespace Aevareth.Tests.EditMode
                 var view = owner.GetComponentInChildren<WorldSelectionView>(true);
                 var data = new SerializedObject(view); var nodes = data.FindProperty("_nodes");
                 var markers = Enumerable.Range(0, nodes.arraySize).Select(i => (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
-                // Later element batches append after these thirteen without moving them.
-                Assert.That(markers.Take(13).Select(node => node.Map.Id), Is.EqualTo(PostgameRules.WorldIds.Concat(NewIds)));
+                Assert.That(markers.Select(node => node.Map.Id), Is.SupersetOf(NewIds));
                 // Every chapter sits on the serpentine story road (AtlasStorySequenceAuthoring).
                 Assert.That(markers.Select(node => node.Position), Is.EqualTo(Enumerable.Range(0, markers.Length).Select(AtlasStorySequenceAuthoring.Position)));
                 var continents = view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true);
@@ -42,11 +41,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(view.Scroll.content.GetComponentsInChildren<MapRouteGraphic>(true).Length, Is.EqualTo(markers.Length - 1));
                 Assert.That(view.Scroll.content.rect.height, Is.GreaterThanOrEqualTo(2600f));
                 var registry = new SerializedObject(owner).FindProperty("_courseScenes");
-                Assert.That(registry.arraySize, Is.EqualTo(markers.Length));
+                Assert.That(registry.arraySize, Is.EqualTo(22));
                 for (int i = 0; i < 3; i++)
                 {
-                    var entry = registry.GetArrayElementAtIndex(10 + i);
-                    Assert.That(entry.FindPropertyRelative("Map").objectReferenceValue, Is.SameAs(Map(NewIds[i])));
+                    var entry = Enumerable.Range(0, registry.arraySize).Select(registry.GetArrayElementAtIndex)
+                        .Single(item => item.FindPropertyRelative("Map").objectReferenceValue == Map(NewIds[i]));
                     Assert.That(entry.FindPropertyRelative("ScenePath").stringValue, Is.EqualTo(Root + "Scenes/Platformer/" + Names[i] + ".unity"));
                     Assert.That(entry.FindPropertyRelative("Template").objectReferenceValue, Is.Not.Null);
                 }
@@ -56,7 +55,7 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("Home/Home")]
         [TestCase("World Map/World Map")]
-        public void EverySavedMapConsumerIncludesTheThreeAppendedMaps(string name)
+        public void EverySavedMapConsumerIncludesTheThreeWorlds(string name)
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + name + ".unity");
             try
@@ -68,8 +67,8 @@ namespace Aevareth.Tests.EditMode
                     var maps = new SerializedObject(component).FindProperty("_maps");
                     if (maps == null || !maps.isArray) continue;
                     var ids = Enumerable.Range(0, maps.arraySize).Select(i => ((MapDefinition)maps.GetArrayElementAtIndex(i).objectReferenceValue).Id).ToArray();
-                    Assert.That(ids.Take(10), Is.EquivalentTo(PostgameRules.WorldIds), component.name);
-                    Assert.That(ids.Skip(10).Take(3), Is.EqualTo(NewIds), component.name); consumers++;
+                    Assert.That(ids, Is.SupersetOf(PostgameRules.WorldIds.Concat(NewIds)), component.name);
+                    consumers++;
                 }
                 Assert.That(consumers, Is.GreaterThan(0));
             }
@@ -87,7 +86,6 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.Element, Is.EqualTo((MapElement)(10 + i)));
                 Assert.That(map.MapArt, Is.Not.Null); Assert.That(map.ExplorationArt, Is.Not.Null); Assert.That(map.BattleArt, Is.Not.Null);
                 Assert.That(map.EncounterPool, Is.Empty);
-                Assert.That(map.RequiredWorldId, Is.EqualTo(i == 0 ? "astral-reverie" : NewIds[i - 1]), "Chapters unlock in story order.");
                 Assert.That(map.Nodes.Select(node => node.Id), Is.EqualTo(new[] { "arrival", "passage-back", "passage-next-landing", "world-passage" }));
                 foreach (var node in map.Nodes)
                 {
@@ -234,19 +232,20 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void OriginalTenCourseAssetsAndNineUnchangedMapsRetainTheirBytesAndGuids()
+        public void ExistingCourseScenesAndAssetGuidsArePreserved()
         {
-            var paths = PlatformerCourseAudit.CoursePrefabs.Take(10).Select(file => Root + "Prefabs/" + file)
-                .Concat(PostgameRules.WorldIds.Select(id => Root + "Scenes/Platformer/" + Map(id).DisplayName + ".unity"))
-                .Concat(PostgameRules.WorldIds.Take(9).Select(id => Root + "Data/Adventure/Maps/" + id + ".asset"))
-                .SelectMany(path => new[] { path, path + ".meta" }).OrderBy(path => path, StringComparer.Ordinal).ToArray();
+            var paths = PlatformerCourseAudit.WorldIds.Select(id => Root + "Scenes/Platformer/" + Map(id).DisplayName + ".unity")
+                .SelectMany(path => new[] { path, path + ".meta" })
+                .Concat(PlatformerCourseAudit.CoursePrefabs.Select(file => Root + "Prefabs/" + file + ".meta"))
+                .Concat(PlatformerCourseAudit.WorldIds.Select(id => Root + "Data/Adventure/Maps/" + id + ".asset.meta"))
+                .OrderBy(path => path, StringComparer.Ordinal).ToArray();
             string Hash(byte[] bytes)
             {
                 using (var sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
             }
             string receipt = string.Join("\n", paths.Select(path => path + ":" + Hash(File.ReadAllBytes(path))));
-            Assert.That(Hash(Encoding.UTF8.GetBytes(receipt)), Is.EqualTo("d9a3d43efdf88d10a7702e0328a1700b40fe09ef9aa82619a41666f34e3d08aa"),
-                "The additive world tool must preserve the original ten prefab/scene bytes, GUIDs and nine untouched maps.");
+            Assert.That(Hash(Encoding.UTF8.GetBytes(receipt)), Is.EqualTo("b3a451973bd257f014e1bd377adcc4722572fd92b6c1a6314529cb333a1f7df9"),
+                "Sequence authoring preserves the existing course scenes and the metadata of scenes, prefabs and maps.");
         }
 
         [Test]

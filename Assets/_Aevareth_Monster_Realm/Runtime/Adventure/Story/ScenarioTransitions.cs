@@ -53,9 +53,9 @@ namespace Aevareth.Adventure
             foreach (string flag in flags ?? Array.Empty<string>())
                 if (!WorldProgress.ValidScenarioId(flag)) { error = "A story effect has an invalid flag."; return false; }
             foreach (string world in worlds ?? Array.Empty<string>())
-                if (Array.IndexOf(PostgameRules.WorldIds, world) < 0) { error = "A story effect unlocks an unknown world."; return false; }
+                if (!RealmAdventureCatalog.IsKnownCampaignWorld(world)) { error = "A story effect unlocks an unknown world."; return false; }
             foreach (string world in completedWorlds ?? Array.Empty<string>())
-                if (Array.IndexOf(PostgameRules.WorldIds, world) < 0) { error = "A story effect completes an unknown world."; return false; }
+                if (!RealmAdventureCatalog.IsKnownCampaignWorld(world)) { error = "A story effect completes an unknown world."; return false; }
             foreach (var effect in counters ?? Array.Empty<ScenarioCounterEffect>())
                 if (effect == null || !ScenarioValidation.ValidId(effect.Id) || effect.Amount == 0)
                 { error = "A story effect has an invalid counter."; return false; }

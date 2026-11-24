@@ -39,8 +39,9 @@ namespace Aevareth.Tests.PlayMode
             Time.timeScale = 1f;
             try
             {
-                var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
-                    .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+                var courses = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToHashSet();
+                var maps = RealmAdventureCatalog.Load().Worlds
+                    .Where(map => courses.Contains(Root + "Scenes/Platformer/" + map.DisplayName + ".unity")).ToArray();
                 Assert.That(maps.Length, Is.EqualTo(22));
                 foreach (var map in maps)
                 {

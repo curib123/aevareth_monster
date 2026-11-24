@@ -370,7 +370,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator UnlockedTideglassCanBeEnteredFromTheAtlasWithoutUnlockingEmberfall()
+        public IEnumerator UnlockedTerraCanBeEnteredFromTheAtlasWithoutUnlockingTideglass()
         {
             yield return OpenMap(legacyRoute: true);
             var screen = CurrentMapScreen();
@@ -382,25 +382,25 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             if (screen.IsWorldUnlockOpen) { yield return Click(FindButton("WorldUnlockSkipButton")); yield return null; }
             var maps = WorldMaps();
+            var terra = maps.Single(map => map.Id == "terra-crown-badlands");
             var tideglass = maps.Single(map => map.Id == "tideglass-coast");
-            var emberfall = maps.Single(map => map.Id == "emberfall-peaks");
-            Assert.That(world.IsWorldUnlocked(tideglass), Is.True);
+            Assert.That(world.IsWorldUnlocked(terra), Is.True);
             Assert.That(world.Progress.CurrentMapId, Is.EqualTo(verdant.Id));
             screen.ShowWorldMap();
-            yield return EnterWorld(tideglass.Id);
-            AssertCampaignCourseBindings(ActiveCampaignCourse(), tideglass);
-            Assert.That(world.IsWorldCompleted(tideglass), Is.False);
-            Assert.That(world.IsWorldUnlocked(emberfall), Is.False);
-            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(tideglass.Id));
+            yield return EnterWorld(terra.Id);
+            AssertCampaignCourseBindings(ActiveCampaignCourse(), terra);
+            Assert.That(world.IsWorldCompleted(terra), Is.False);
+            Assert.That(world.IsWorldUnlocked(tideglass), Is.False);
+            Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(terra.Id));
             world.RequestExplorationReturn();
             yield return LoadScene(MapPath);
             screen = CurrentMapScreen();
-            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap.Id == tideglass.Id,
-                "The saved Tideglass entry must reopen without changing its checkpoint.");
+            yield return WaitFor(() => screen.IsPlatformerOpen && screen.CurrentMap.Id == terra.Id,
+                "The saved Terra entry must reopen without changing its checkpoint.");
             Assert.That(Resources.FindObjectsOfTypeAll<PlatformerAdventureView>().Any(view =>
                 view.gameObject.scene == SceneManager.GetActiveScene() && view.SupportsLocation(verdant.Id, "arrival")), Is.False,
-                "Resuming Tideglass must not require loading Verdant's independent course.");
-            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(emberfall), Is.False);
+                "Resuming Terra must not require loading Verdant's independent course.");
+            Assert.That(AppRoot.Instance.World.IsWorldUnlocked(tideglass), Is.False);
             screen.ShowWorldMap();
             yield return EnterWorld(verdant.Id);
             Assert.That(screen.CurrentMap.Id, Is.EqualTo(verdant.Id));
@@ -413,7 +413,7 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
             var source = screen.CurrentMap;
-            var destination = WorldMaps().Single(map => map.Id == "tideglass-coast");
+            var destination = WorldMaps().Single(map => map.Id == "terra-crown-badlands");
             var sourceCourse = ActiveCampaignCourse();
             var outward = CoursePassage(sourceCourse, source, destination);
             yield return UnlockPassageDestination(source, destination);
@@ -446,7 +446,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(world.Progress.HasCompleted(source.Id, "guardian"), Is.True);
             AssertPassageLanding(destinationCourse, destination, "arrival");
             Assert.That(new WorldSession(WorldPath).Progress.CurrentMapId, Is.EqualTo(destination.Id));
-            Assert.That(world.IsWorldUnlocked(WorldMaps().Single(map => map.Id == "emberfall-peaks")), Is.False);
+            Assert.That(world.IsWorldUnlocked(WorldMaps().Single(map => map.Id == "tideglass-coast")), Is.False);
 
             var back = CoursePassage(destinationCourse, destination, source);
             yield return PlacePlayerAtPassage(destinationCourse, back);
@@ -458,7 +458,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(ActiveCampaignCourse(), Is.SameAs(sourceCourse));
             AssertCampaignCourseBindings(sourceCourse, source);
             AssertPassageLanding(sourceCourse, source, "world-passage");
-            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(destination.Id), Is.EqualTo("world-passage"));
+            Assert.That(new WorldSession(WorldPath).Progress.GetCurrentNodeId(destination.Id), Is.EqualTo("passage-back"));
             RequirePassageArtwork(outward);
             yield return new WaitForFixedUpdate();
             Assert.That(screen.IsSelectingWorld, Is.False, "Landing inside the return trigger cannot send the player back.");
@@ -471,7 +471,7 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
             var source = screen.CurrentMap;
-            var destination = WorldMaps().Single(map => map.Id == "tideglass-coast");
+            var destination = WorldMaps().Single(map => map.Id == "terra-crown-badlands");
             Assert.That(world.IsWorldUnlocked(destination), Is.False);
             var course = ActiveCampaignCourse();
             var point = CoursePassage(course, source, destination);
@@ -498,7 +498,7 @@ namespace Aevareth.Tests.PlayMode
             var screen = CurrentMapScreen();
             var world = AppRoot.Instance.World;
             var source = screen.CurrentMap;
-            var destination = WorldMaps().Single(map => map.Id == "tideglass-coast");
+            var destination = WorldMaps().Single(map => map.Id == "terra-crown-badlands");
             yield return UnlockPassageDestination(source, destination);
             var course = ActiveCampaignCourse();
             var point = CoursePassage(course, source, destination);
@@ -545,6 +545,40 @@ namespace Aevareth.Tests.PlayMode
             yield return WaitFor(() => screen.IsPlatformerOpen && !screen.IsModalOpen,
                 "The unlocked passage remains in the current course.");
             Assert.That(world.IsWorldUnlocked(destination), Is.True);
+        }
+
+        [UnityTest, Timeout(240000)]
+        public IEnumerator TwinfoldPassageSavesChapter22WithoutLoadingTheUnfinishedWorld()
+        {
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"twinfold-confluence\",\"completedNodes\":[\"stormroot-wilds/world-passage\"]}");
+            yield return OpenMap();
+            var screen = CurrentMapScreen();
+            var session = AppRoot.Instance.World;
+            var source = screen.CurrentMap;
+            var next = WorldMaps().Single(map => map.Id == "psionic-crystal-nexus");
+            Assert.That(source.Id, Is.EqualTo("twinfold-confluence"));
+            Assert.That(session.IsWorldUnlocked(next), Is.False);
+            Assert.That(screen.CanEnterPlatformerWorld(next), Is.False);
+            var course = ActiveCampaignCourse();
+            var passage = CoursePassage(course, source, next);
+            Assert.That(passage.TryTap(), Is.False, "The course finish requires the player to be near the passage.");
+            yield return PlacePlayerAtPassage(course, passage);
+            Assert.That(session.IsWorldCompleted(source), Is.False, "Standing at the passage does not finish the chapter.");
+            yield return WaitFor(() => PassageLabel(passage).Contains("Tap / click to complete"),
+                "The authored passage offers completion while the next course is unavailable.");
+            yield return TapCoursePassage(course, passage, touch: true);
+            yield return WaitFor(() => session.IsWorldCompleted(source), "The passage commits the chapter finish in place.");
+            Assert.That(session.IsWorldUnlocked(next), Is.True);
+            Assert.That(screen.IsSelectingWorld, Is.False);
+            Assert.That(screen.CurrentMap, Is.SameAs(source));
+            Assert.That(ActiveCampaignCourse(), Is.SameAs(course));
+            var restored = new WorldSession(WorldPath);
+            Assert.That(restored.Progress.CurrentMapId, Is.EqualTo(source.Id));
+            Assert.That(restored.Progress.GetCurrentNodeId(source.Id), Is.EqualTo(source.CampaignCompletionNodeId));
+            Assert.That(restored.IsWorldCompleted(source), Is.True);
+            Assert.That(restored.IsWorldUnlocked(next), Is.True);
+            Assert.That(restored.CampaignCompleted, Is.False);
         }
 
         private static PlatformerStoryPoint CoursePassage(PlatformerAdventureView course, MapDefinition map, MapDefinition destination)

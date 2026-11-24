@@ -30767,7 +30767,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5102233036688636866}
-  m_Text: Prismtide Lagoon
+  m_Text: Zephyr Heights
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -35091,7 +35091,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6077992729593871679}
-  m_Text: Stormroot Wilds
+  m_Text: Frostveil Expanse
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -36374,7 +36374,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6350757248121742350}
-  m_Text: Stormroot Wilds
+  m_Text: Frostveil Expanse
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -57774,7 +57774,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8965571055880618252}
-  m_Text: Prismtide Lagoon
+  m_Text: Zephyr Heights
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

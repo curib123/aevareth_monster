@@ -2757,7 +2757,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 682148476625394917}
-  m_Text: Sapphire Spires
+  m_Text: Clearpane Terraces
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -9557,7 +9557,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1202069019093465972}
-  m_Text: Sapphire Spires
+  m_Text: Clearpane Terraces
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -46012,7 +46012,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6576807707715379134}
-  m_Text: Emberfrost Rift
+  m_Text: Venomfen Marsh
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -47615,7 +47615,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6898433687434368363}
-  m_Text: Emberfrost Rift
+  m_Text: Venomfen Marsh
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

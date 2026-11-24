@@ -13,10 +13,9 @@ using Object = UnityEngine.Object;
 namespace Aevareth.Editor
 {
     /// <summary>
-    /// One story order for all Atlas worlds: a serpentine road of numbered chapters, saved map lists in that order, and each
-    /// later world unlocking after its predecessor with passages that follow it. Edits saved owners in place; GUIDs survive.
+    /// Projects the adventure catalog's order onto saved Atlas, course and map bindings.
     /// </summary>
-    public static class AtlasStorySequenceAuthoring
+    public static partial class AtlasStorySequenceAuthoring
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string AtlasScene = Root + "Scenes/World Map/World Map.unity";
@@ -26,8 +25,7 @@ namespace Aevareth.Editor
         private static readonly Vector2 TrailOffset = new Vector2(96f, -88f);
         private static readonly Color TrailColor = new Color(1f, .82f, .43f);
 
-        /// <summary>The ten Falling Star worlds, then every additive element batch in its authored order.</summary>
-        public static string[] StoryOrder => PostgameRules.WorldIds.Concat(PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
+        public static string[] StoryOrder => RealmAdventureCatalog.Load().Worlds.Select(map => map.Id).ToArray();
 
         /// <summary>Serpentine road: rows of five, alternating direction, so each chapter sits beside the next.</summary>
         public static Vector2 Position(int index)
@@ -45,39 +43,55 @@ namespace Aevareth.Editor
             if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
                 throw new InvalidOperationException("Use a closed batch Editor with an explicit AEVARETH_TEST_SESSION.");
             PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            string[] order = StoryOrder;
-            var maps = order.Select(Map).ToArray();
-            for (int i = 0; i < maps.Length; i++)
-                if (maps[i] == null || maps[i].Id != order[i]) throw new InvalidOperationException("Missing story map: " + order[i]);
+            var catalog = RealmAdventureCatalog.Load();
+            if (catalog == null) throw new InvalidOperationException("Missing adventure catalog.");
+            var maps = catalog.Worlds;
+            ValidateCatalog(maps);
+            string[] order = maps.Select(map => map.Id).ToArray();
             int changed = 0;
-            for (int i = PostgameRules.WorldIds.Length; i < maps.Length; i++) changed += ChainMap(maps, i);
-            changed += ChainMap(maps, PostgameRules.WorldIds.Length - 1);
+            for (int i = 0; i < maps.Length; i++) changed += ChainMap(maps, i);
             AssetDatabase.SaveAssets();
-            for (int i = PostgameRules.WorldIds.Length; i < maps.Length; i++) changed += SyncPassageLabels(maps[i]);
-            changed += OrderCatalog(order);
-            changed += EditScene(AtlasScene, scene => OrderMapLists(scene, order) + SequenceAtlas(scene, order));
-            changed += EditScene(HomeScene, scene => OrderMapLists(scene, order));
+            changed += EditScene(AtlasScene, scene =>
+            {
+                var view = Components(scene).OfType<WorldSelectionView>().Single();
+                int edits = AppendFoundationMarkers(view, maps);
+                edits += OrderMapLists(scene, maps);
+                edits += SequenceAtlas(view, order);
+                edits += AtlasMarkerAuthoring.StyleFoundationGuide(view);
+                return edits;
+            });
+            changed += EditScene(HomeScene, scene => OrderMapLists(scene, maps));
+            changed += SyncCourseLabels();
             AssetDatabase.SaveAssets();
             Validate();
-            Debug.Log("ATLAS_STORY_SEQUENCE: " + order.Length + " chapters; " + (changed == 0 ? "no writes" : changed + " saved changes") + ".");
+            Debug.Log("ATLAS_STORY_SEQUENCE: " + order.Length + " worlds; " + (changed == 0 ? "no writes" : changed + " saved changes") + ".");
         }
 
         // Later chapters unlock after their predecessor; passages lead back to it and on to the next chapter.
         private static int ChainMap(MapDefinition[] maps, int index)
         {
             var map = maps[index];
+            var previous = index > 0 ? maps[index - 1] : null;
+            var next = index + 1 < maps.Length ? maps[index + 1] : null;
+            string requiredWorld = previous != null ? previous.Id : string.Empty;
+            string requiredNode = previous != null ? previous.CampaignCompletionNodeId : string.Empty;
             int changed = 0;
-            if (index >= PostgameRules.WorldIds.Length)
+            if (map.RequiredWorldId != requiredWorld || map.RequiredWorldNodeId != requiredNode)
             {
-                string required = maps[index - 1].Id;
-                if (map.RequiredWorldId != required || !string.IsNullOrEmpty(map.RequiredWorldNodeId))
-                { map.RequiredWorldId = required; map.RequiredWorldNodeId = string.Empty; changed++; }
-                var back = map.Nodes.Single(node => node.Id == "passage-back");
-                changed += Link(back, maps[index - 1], index == PostgameRules.WorldIds.Length ? "world-passage" : "passage-next-landing");
+                map.RequiredWorldId = requiredWorld;
+                map.RequiredWorldNodeId = requiredNode;
+                changed++;
             }
-            var next = map.Nodes.Single(node => node.Id == "world-passage");
-            bool last = index == maps.Length - 1;
-            changed += Link(next, last ? maps[index - 1] : maps[index + 1], last ? "passage-next-landing" : "arrival");
+            var forward = map.Nodes.SingleOrDefault(node => node.Trigger == NodeTrigger.Portal &&
+                (node.Id == map.CampaignCompletionNodeId || map.CampaignCompletionNodeId == "campaign-completion" && node.Id == "world-passage"));
+            var back = map.Nodes.SingleOrDefault(node => node.Trigger == NodeTrigger.Portal && node != forward);
+            if (back != null && previous != null)
+            {
+                string landing = previous.Nodes.Any(node => node.Id == "passage-next-landing") ? "passage-next-landing" :
+                    back.Id == "passage-back" && previous.CampaignCompletionNodeId != "campaign-completion" ? previous.CampaignCompletionNodeId : "arrival";
+                changed += Link(back, previous, landing);
+            }
+            if (forward != null && next != null) changed += Link(forward, next, "arrival");
             if (changed > 0) EditorUtility.SetDirty(map);
             return changed;
         }
@@ -92,36 +106,48 @@ namespace Aevareth.Editor
         }
 
         // Runtime refreshes passage labels from the map; keep the saved defaults truthful for the Inspector.
-        private static int SyncPassageLabels(MapDefinition map)
+        private static int SyncCourseLabels()
         {
-            string path = Root + "Prefabs/" + map.DisplayName.Replace(" ", "") + "Course.prefab";
-            int changed = 0;
-            using (var scope = new PrefabUtility.EditPrefabContentsScope(path))
+            var scene = EditorSceneManager.OpenPreviewScene(AtlasScene);
+            var courses = new List<(MapDefinition map, string prefabPath)>();
+            try
             {
-                foreach (var point in scope.prefabContentsRoot.GetComponentsInChildren<PlatformerStoryPoint>(true))
+                var owner = Components(scene).OfType<WorldMapScreen>().Single();
+                var registry = new SerializedObject(owner).FindProperty("_courseScenes");
+                for (int i = 0; i < registry.arraySize; i++)
+                {
+                    var entry = registry.GetArrayElementAtIndex(i);
+                    var map = (MapDefinition)entry.FindPropertyRelative("Map").objectReferenceValue;
+                    string path = AssetDatabase.GetAssetPath(entry.FindPropertyRelative("Template").objectReferenceValue);
+                    if (map == null || string.IsNullOrEmpty(path)) throw new InvalidOperationException("Incomplete saved course binding.");
+                    courses.Add((map, path));
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+            return courses.Sum(entry => SyncPassageLabels(entry.map, entry.prefabPath));
+        }
+
+        private static int SyncPassageLabels(MapDefinition map, string path)
+        {
+            int changed = 0;
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                foreach (var point in root.GetComponentsInChildren<PlatformerStoryPoint>(true))
                 {
                     var fields = new SerializedObject(point);
                     if (!fields.FindProperty("_passage").boolValue) continue;
-                    var node = map.Nodes.Single(item => point.Matches(map.Id, item.Id));
+                    var node = map.Nodes.SingleOrDefault(item => item.Trigger == NodeTrigger.Portal && point.Matches(map.Id, item.Id));
+                    if (node == null) throw new InvalidOperationException("Unknown course passage: " + map.Id + "/" + point.name);
                     foreach (string name in new[] { "_passageLabel", "_passageLabelShadow" })
                         if (fields.FindProperty(name).objectReferenceValue is TextMesh label && label.text != node.Title)
                         { label.text = node.Title; changed++; }
                 }
+                if (changed > 0 && PrefabUtility.SaveAsPrefabAsset(root, path) == null)
+                    throw new InvalidOperationException("Could not save passage labels in " + path);
             }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
             return changed;
-        }
-
-        private static int OrderCatalog(string[] order)
-        {
-            var catalog = AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(WorldSceneBackdropAuthoring.CatalogPath);
-            // The campaign backdrops keep their authored rotation; the added chapters follow the story order after them.
-            var added = PlatformerWorldSceneAuthoring.AdditionalWorldIds;
-            var ordered = catalog.Entries.Where(entry => !added.Contains(entry.WorldId))
-                .Concat(added.Select(id => catalog.Entries.Single(entry => entry.WorldId == id))).ToArray();
-            if (ordered.SequenceEqual(catalog.Entries)) return 0;
-            catalog.Entries = ordered;
-            EditorUtility.SetDirty(catalog);
-            return 1;
         }
 
         private static int EditScene(string path, Func<UnityEngine.SceneManagement.Scene, int> edit)
@@ -144,18 +170,23 @@ namespace Aevareth.Editor
             scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)).Where(component => component != null);
 
         // Every saved list of worlds follows the story order, so "next world" logic and the Atlas agree.
-        private static int OrderMapLists(UnityEngine.SceneManagement.Scene scene, string[] order)
+        private static int OrderMapLists(UnityEngine.SceneManagement.Scene scene, MapDefinition[] maps)
         {
             int changed = 0;
+            var order = maps.Select(map => map.Id).ToArray();
             foreach (var component in Components(scene))
             {
                 var data = new SerializedObject(component);
-                var maps = data.FindProperty("_maps");
-                if (maps != null && maps.isArray && maps.arraySize > 0 && maps.GetArrayElementAtIndex(0).propertyType == SerializedPropertyType.ObjectReference)
-                    changed += Reorder(maps, order, item => (item.objectReferenceValue as MapDefinition)?.Id);
-                var courses = data.FindProperty("_courseScenes");
-                if (courses != null && courses.isArray)
-                    changed += Reorder(courses, order, item => (item.FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id);
+                var mapList = data.FindProperty("_maps");
+                if (mapList != null && mapList.isArray && mapList.arraySize > 0 && mapList.GetArrayElementAtIndex(0).propertyType == SerializedPropertyType.ObjectReference)
+                    changed += BindMapList(mapList, maps, order);
+                var courseList = data.FindProperty("_courseScenes");
+                if (courseList != null && courseList.isArray)
+                {
+                    string Id(SerializedProperty item) => (item.FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id;
+                    var registered = SavedIds(courseList, Id);
+                    changed += Reorder(courseList, order.Where(registered.Contains).ToArray(), Id);
+                }
                 var nodes = component is WorldSelectionView ? data.FindProperty("_nodes") : null;
                 if (nodes != null)
                     changed += Reorder(nodes, order, item => (item.objectReferenceValue as WorldSelectionNodeView)?.Map?.Id);
@@ -166,7 +197,7 @@ namespace Aevareth.Editor
 
         private static int Reorder(SerializedProperty array, string[] order, Func<SerializedProperty, string> id)
         {
-            var current = Enumerable.Range(0, array.arraySize).Select(i => id(array.GetArrayElementAtIndex(i))).ToList();
+            var current = SavedIds(array, id).ToList();
             if (!current.OrderBy(item => item, StringComparer.Ordinal).SequenceEqual(order.OrderBy(item => item, StringComparer.Ordinal)))
                 throw new InvalidOperationException("Preserve an unexpected world list: " + array.serializedObject.targetObject.name + "/" + array.propertyPath);
             int moves = 0;
@@ -181,9 +212,11 @@ namespace Aevareth.Editor
             return moves;
         }
 
-        private static int SequenceAtlas(UnityEngine.SceneManagement.Scene scene, string[] order)
+        private static string[] SavedIds(SerializedProperty array, Func<SerializedProperty, string> id) =>
+            Enumerable.Range(0, array.arraySize).Select(i => id(array.GetArrayElementAtIndex(i))).ToArray();
+
+        private static int SequenceAtlas(WorldSelectionView view, string[] order)
         {
-            var view = Components(scene).OfType<WorldSelectionView>().Single();
             var content = view.Scroll.content;
             var nodes = order.Select(id => content.GetComponentsInChildren<WorldSelectionNodeView>(true).Single(node => node.Map.Id == id)).ToArray();
             var continents = content.GetComponentsInChildren<AtlasContinent>(true);
@@ -244,35 +277,41 @@ namespace Aevareth.Editor
             }
             var text = badge.GetComponentInChildren<Text>(true);
             // Gilded markers hide the element plate, so the number sits on the medallion's upper-left rim at a readable size.
-            Vector2 size = new Vector2(72f, 56f), position = new Vector2(-82f, 72f);
-            if (badge.sizeDelta != size || badge.anchoredPosition != position || badge.anchorMin != new Vector2(.5f, .5f) || text.fontSize != 40)
+            bool endless = node.Map.IsEndless;
+            Vector2 size = new Vector2(endless ? 136f : 72f, 56f), position = new Vector2(-82f, 72f);
+            int fontSize = endless ? 28 : 40;
+            if (badge.sizeDelta != size || badge.anchoredPosition != position || badge.anchorMin != new Vector2(.5f, .5f) || text.fontSize != fontSize)
             {
                 badge.anchorMin = badge.anchorMax = new Vector2(.5f, .5f);
-                badge.sizeDelta = size; badge.anchoredPosition = position; text.fontSize = 40;
+                badge.sizeDelta = size; badge.anchoredPosition = position; text.fontSize = fontSize;
                 EditorUtility.SetDirty(badge); EditorUtility.SetDirty(text); changed++;
             }
-            if (text.text != chapter.ToString()) { text.text = chapter.ToString(); EditorUtility.SetDirty(text); changed++; }
+            string caption = endless ? "Endless" : chapter.ToString();
+            if (text.text != caption) { text.text = caption; EditorUtility.SetDirty(text); changed++; }
             return changed;
         }
 
         public static void Validate()
         {
-            string[] order = StoryOrder;
-            var maps = order.Select(Map).ToArray();
-            for (int i = PostgameRules.WorldIds.Length; i < maps.Length; i++)
-                if (maps[i].RequiredWorldId != order[i - 1]) throw new InvalidOperationException("Unchained story world: " + order[i]);
+            var maps = RealmAdventureCatalog.Load().Worlds;
+            ValidateCatalog(maps);
+            for (int i = 0; i < maps.Length; i++)
+                if (maps[i].RequiredWorldId != (i == 0 ? string.Empty : maps[i - 1].Id) ||
+                    maps[i].RequiredWorldNodeId != (i == 0 ? string.Empty : maps[i - 1].CampaignCompletionNodeId))
+                    throw new InvalidOperationException("Unchained story world: " + maps[i].Id);
             var scene = EditorSceneManager.OpenPreviewScene(AtlasScene);
             try
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<WorldSelectionView>(true)).Single();
                 var nodes = new SerializedObject(view).FindProperty("_nodes");
-                for (int i = 0; i < order.Length; i++)
+                if (nodes.arraySize != maps.Length) throw new InvalidOperationException("Unexpected Atlas marker count.");
+                for (int i = 0; i < maps.Length; i++)
                 {
                     var node = (WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue;
-                    if (node.Map.Id != order[i] || node.Position != Position(i)) throw new InvalidOperationException("Atlas chapter out of order: " + (i + 1));
+                    if (node == null || node.Map != maps[i] || node.Position != Position(i)) throw new InvalidOperationException("Atlas world out of order: " + maps[i].Id);
                     var badge = node.transform.Find("World Island Visual/" + BadgeName);
-                    if (badge == null || badge.GetComponentInChildren<Text>(true).text != (i + 1).ToString())
-                        throw new InvalidOperationException("Missing chapter badge: " + (i + 1));
+                    if (badge == null || badge.GetComponentInChildren<Text>(true).text != (maps[i].IsEndless ? "Endless" : (i + 1).ToString()))
+                        throw new InvalidOperationException("Missing world badge: " + maps[i].Id);
                 }
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

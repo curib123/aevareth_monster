@@ -17,9 +17,13 @@ MonoBehaviour:
   Subtitle: WORLD II  /  SONG OF THE TIDES
   Description: Cross pearlwater shoals, hear the tidekeepers' stories and reach the
     crown above the coast.
-  RequiredWorldId: verdant-reach
-  RequiredWorldNodeId: guardian
+  RequiredWorldId: terra-crown-badlands
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: sigil-passage
+  CampaignGuardianNodeId: guardian
+  IsEndless: 0
   Element: 1
+  ConvergingElements:
   Accent: {r: 0.24, g: 0.82, b: 1, a: 1}
   MapArt: {fileID: 21300000, guid: fe0a56add94e3c540a5e820a6f3bf733, type: 3}
   ExplorationArt: {fileID: 21300000, guid: fe0a56add94e3c540a5e820a6f3bf733, type: 3}
@@ -878,7 +882,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Passage to Verdant
+    Title: Terra Crown Badlands
     Position: {x: 0.12221041, y: 0.8983254}
     FieldPosition: {x: 0.12221041, y: 0.8983254}
     Trigger: 6
@@ -898,8 +902,8 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: verdant-reach
-    TargetNodeId: 
+    TargetWorldId: terra-crown-badlands
+    TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: Return along the lantern road to Verdant Reach.
@@ -1662,7 +1666,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: sigil-passage
-    Title: The Road to Emberfall
+    Title: Emberfall Peaks
     Position: {x: 0.88597006, y: 0.8866133}
     FieldPosition: {x: 0.88597006, y: 0.8866133}
     Trigger: 6

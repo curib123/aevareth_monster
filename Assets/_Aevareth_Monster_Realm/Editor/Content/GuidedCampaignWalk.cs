@@ -84,7 +84,7 @@ namespace Aevareth.Editor
             world.SelectMap(maps[0]);
             var visits = new Dictionary<string, int>();
             string lastMap = null;
-            for (int step = 0; step < 1500 && !PostgameRules.MainAdventureComplete(world.Progress); step++)
+            for (int step = 0; step < 1500 && !PostgameRules.LegacyAdventureComplete(world.Progress); step++)
             {
                 var map = maps.Single(m => m.Id == world.Progress.CurrentMapId);
                 // The walk goes where the arrow and the question mark point: the real location of the active step, reached on foot.
@@ -128,7 +128,7 @@ namespace Aevareth.Editor
                 if (checkpointPath != null) world = Reload(world, checkpointPath, catalog, commerce, monsters, maps, journey);
                 if (observe != null && stops[stops.Count - 1].Event) observe(world, map, next, "after");
             }
-            if (!PostgameRules.MainAdventureComplete(world.Progress))
+            if (!PostgameRules.LegacyAdventureComplete(world.Progress))
                 throw new InvalidOperationException("The guided journey ended before the Falling Star was restored: " + world.GetQuestObjective());
             journey.World = world;
             return journey;

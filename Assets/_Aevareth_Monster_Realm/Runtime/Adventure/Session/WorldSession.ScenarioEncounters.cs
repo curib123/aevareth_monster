@@ -17,7 +17,7 @@ namespace Aevareth.Adventure
 
         private bool ScenarioSpawnEligible(ScenarioSpawnDefinition spawn, string worldId)
         {
-            if (spawn == null || !spawn.Enabled || spawn.WorldId != worldId || !Progress.IsScenarioWorldUnlocked(worldId) ||
+            if (spawn == null || !spawn.Enabled || spawn.WorldId != worldId || !IsScenarioWorldAvailable(Progress, worldId) ||
                 !ScenarioScopeAvailable(spawn.QuestId, spawn.StageId, spawn.Requirements)) return false;
             if (spawn.Role == ScenarioSpawnRole.PrimaryNpc && spawn.QuestId != Progress.MainScenarioId) return false;
             if (!string.IsNullOrEmpty(spawn.EncounterId))
@@ -51,7 +51,7 @@ namespace Aevareth.Adventure
 
         private bool ScenarioEncounterAvailable(ScenarioEncounterDefinition definition)
         {
-            if (!ScenariosEnabled || definition == null || !definition.Enabled || !Progress.IsScenarioWorldUnlocked(definition.WorldId) ||
+            if (!ScenariosEnabled || definition == null || !definition.Enabled || !IsScenarioWorldAvailable(Progress, definition.WorldId) ||
                 !ScenarioEncounterScopeAvailable(definition)) return false;
             if (definition.Monster != null && !definition.Monster.HasValidLevelPolicy) return false;
             bool claimedSpecies = definition.Monster != null && definition.Monster.Type == MonsterType.Legendary && HasClaimedHiddenLegendary(definition.Monster);

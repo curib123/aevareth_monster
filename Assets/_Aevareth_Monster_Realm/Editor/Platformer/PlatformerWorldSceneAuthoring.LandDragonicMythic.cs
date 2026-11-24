@@ -170,6 +170,10 @@ namespace Aevareth.Editor
             if (existing != 0 && existing != paths.Length)
                 throw new InvalidOperationException("Partial/conflicting " + batch.Name + " authoring outputs. Preserve them and repair/restore the interrupted operation before retrying: " + string.Join(", ", paths.Where(File.Exists)));
             bool complete = existing == paths.Length;
+            var worldOrder = RealmAdventureCatalog.Load()?.Worlds;
+            string[] officialOrder = worldOrder?.Select(map => map.Id).ToArray() ?? Array.Empty<string>();
+            if (officialOrder.Length > 0 && !complete)
+                throw new InvalidOperationException("Restore the missing authored courses before running a historical world batch.");
             var allMaps = AssetDatabase.FindAssets("t:MapDefinition").Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             foreach (string id in batch.Ids)
                 if (allMaps.Count(map => map != null && map.Id == id) != (complete ? 1 : 0))
@@ -201,7 +205,7 @@ namespace Aevareth.Editor
                         if (component == null) continue;
                         var maps = new SerializedObject(component).FindProperty("_maps");
                         if (maps == null || !maps.isArray) continue;
-                        RequireAdditionalMapArray(batch, maps, complete); arrays++;
+                        RequireAdditionalMapArray(batch, maps, complete, officialOrder); arrays++;
                     }
                     if (arrays == 0) throw new InvalidOperationException("Missing saved map consumers: " + path);
                     if (path == ScenePath)
@@ -210,21 +214,32 @@ namespace Aevareth.Editor
                         var view = owner.GetComponentInChildren<WorldSelectionView>(true);
                         var nodes = new SerializedObject(view).FindProperty("_nodes");
                         string[] ids = Enumerable.Range(0, nodes.arraySize).Select(i => ((WorldSelectionNodeView)nodes.GetArrayElementAtIndex(i).objectReferenceValue)?.Map?.Id).ToArray();
-                        if (!ExpectedOrder(batch, ids, complete)) throw new InvalidOperationException("Unexpected Atlas marker order/duplicates.");
+                        if (!ExpectedOrder(batch, ids, complete, officialOrder)) throw new InvalidOperationException("Unexpected Atlas marker order/duplicates.");
                         if (view.Scroll?.content?.Find("Atlas Continent Artwork") == null || view.Scroll.content.GetComponentsInChildren<AtlasContinent>(true).Length != nodes.arraySize)
                             throw new InvalidOperationException("Preserve the existing continent layer and its one-to-one map bindings.");
                         var registry = new SerializedObject(owner).FindProperty("_courseScenes");
-                        if (registry.arraySize != nodes.arraySize) throw new InvalidOperationException("Unexpected Atlas course registry size.");
+                        if (officialOrder.Length == 0 && registry.arraySize != nodes.arraySize)
+                            throw new InvalidOperationException("Unexpected Atlas course registry size.");
+                        if (officialOrder.Length > 0)
+                        {
+                            var authoredIds = PostgameRules.WorldIds.Concat(AdditionalWorldIds).ToArray();
+                            var registered = Enumerable.Range(0, registry.arraySize).Select(i =>
+                                (registry.GetArrayElementAtIndex(i).FindPropertyRelative("Map").objectReferenceValue as MapDefinition)?.Id);
+                            if (!registered.SequenceEqual(officialOrder.Where(authoredIds.Contains)))
+                                throw new InvalidOperationException("Unexpected Atlas course registry order.");
+                        }
                     }
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
             var back = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(batch.BackWorld));
             var exit = back.Nodes.Single(node => node.Id == "world-passage");
-            bool linked = exit.TargetWorldId == batch.Ids[0] && exit.TargetNodeId == "arrival";
+            int index = Array.IndexOf(officialOrder, back.Id);
+            string successor = index >= 0 && index + 1 < officialOrder.Length ? officialOrder[index + 1] : batch.Ids[0];
+            bool linked = exit.TargetWorldId == successor && exit.TargetNodeId == "arrival";
             bool original = exit.TargetWorldId == batch.BackWorldOriginalTarget && exit.TargetNodeId == batch.BackWorldOriginalNode;
             if (exit.Trigger != NodeTrigger.Portal || !(complete ? linked : original) || EditorUtility.IsDirty(back))
-                throw new InvalidOperationException("Preserve the unexpected/dirty final passage of " + batch.BackWorld + "; expected its original target or the reviewed " + batch.Ids[0] + " connection.");
+                throw new InvalidOperationException("Preserve the unexpected/dirty final passage of " + batch.BackWorld + "; expected its original target or the reviewed " + successor + " connection.");
             var catalog = AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(WorldSceneBackdropAuthoring.CatalogPath);
             if (catalog == null || EditorUtility.IsDirty(catalog) || catalog.Entries.Count(entry => batch.Ids.Contains(entry.WorldId)) != (complete ? batch.Ids.Length : 0))
                 throw new InvalidOperationException("Unexpected/dirty backdrop catalog entries.");
@@ -245,8 +260,9 @@ namespace Aevareth.Editor
         }
 
         // Canonical ten (any order), then earlier batches, then this batch when complete, then only later batches (in order).
-        private static bool ExpectedOrder(WorldBatch batch, string[] ids, bool complete)
+        private static bool ExpectedOrder(WorldBatch batch, string[] ids, bool complete, string[] officialOrder)
         {
+            if (officialOrder.Length > 0) return ids.SequenceEqual(officialOrder);
             if (ids.Length < 10 || !ids.Take(10).OrderBy(id => id).SequenceEqual(PostgameRules.WorldIds.OrderBy(id => id))) return false;
             var earlier = EarlierBatchIds(batch);
             if (!ids.Skip(10).Take(earlier.Length).SequenceEqual(earlier)) return false;
@@ -257,10 +273,10 @@ namespace Aevareth.Editor
             return later.SequenceEqual(LaterBatchIds(batch).Take(later.Length));
         }
 
-        private static void RequireAdditionalMapArray(WorldBatch batch, SerializedProperty maps, bool complete)
+        private static void RequireAdditionalMapArray(WorldBatch batch, SerializedProperty maps, bool complete, string[] officialOrder)
         {
             var values = Enumerable.Range(0, maps.arraySize).Select(i => (maps.GetArrayElementAtIndex(i).objectReferenceValue as MapDefinition)?.Id).ToArray();
-            if (!ExpectedOrder(batch, values, complete))
+            if (!ExpectedOrder(batch, values, complete, officialOrder))
                 throw new InvalidOperationException("Preserve unexpected map list: " + maps.serializedObject.targetObject.name + "/" + maps.propertyPath);
         }
 
@@ -426,7 +442,7 @@ namespace Aevareth.Editor
                     if (component == null) continue;
                     var fields = new SerializedObject(component); var array = fields.FindProperty("_maps");
                     if (array == null || !array.isArray) continue;
-                    RequireAdditionalMapArray(batch, array, false);
+                    RequireAdditionalMapArray(batch, array, false, Array.Empty<string>());
                     array.arraySize = count;
                     for (int i = 0; i < maps.Length; i++) array.GetArrayElementAtIndex(batch.Prior + i).objectReferenceValue = maps[i];
                     fields.ApplyModifiedPropertiesWithoutUndo();

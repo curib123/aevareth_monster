@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79eaf9cd296e4b6b9adb20c57c0e4bca, type: 3}
+  m_Name: psionic-crystal-nexus
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MapDefinition
+  Id: psionic-crystal-nexus
+  DisplayName: Psionic Crystal Nexus
+  Subtitle: Floating crystals in a field of shifting gravity.
+  Description:
+  RequiredWorldId: twinfold-confluence
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: campaign-completion
+  CampaignGuardianNodeId:
+  IsEndless: 0
+  Element: 17
+  ConvergingElements: 090000000e000000
+  Accent: {r: 0.66, g: 0.47, b: 0.96, a: 1}
+  MapArt: {fileID: 21300000, guid: a775e1e84ea84497ba5edd74e48a9298, type: 3}
+  ExplorationArt: {fileID: 21300000, guid: a775e1e84ea84497ba5edd74e48a9298, type: 3}
+  BattleArt: {fileID: 0}
+  MapSize: {x: 0, y: 0}
+  FieldSize: {x: 0, y: 0}
+  CommonWildBaseHpCap: 0
+  CommonWildOffencePercent: 100
+  ChallengeBudgets: []
+  EncounterPool: []
+  Nodes:
+  - Id: arrival
+    Title: Arrival
+    Position: {x: 0.05, y: 0.5}
+    FieldPosition: {x: 0.05, y: 0.5}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId:
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 5
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: campaign-completion
+    Title: Chapter completion
+    Position: {x: 0.9, y: 0.5}
+    FieldPosition: {x: 0.9, y: 0.5}
+    Trigger: 0
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId:
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId:
+    TargetNodeId:
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 5
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: passage-back
+    Title: Twinfold Confluence
+    Position: {x: 0.02, y: 0.5}
+    FieldPosition: {x: 0.02, y: 0.5}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId:
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId: twinfold-confluence
+    TargetNodeId: passage-next-landing
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 5
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  - Id: world-passage
+    Title: Eclipse Eternum
+    Position: {x: 0.98, y: 0.5}
+    FieldPosition: {x: 0.98, y: 0.5}
+    Trigger: 6
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds:
+    - campaign-completion
+    NeighborNodeIds: []
+    AllowReplay: 1
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId:
+    QuestId:
+    RequiredStoryFlag:
+    GrantedStoryFlag:
+    StoryPhases: []
+    TargetWorldId: eclipse-eternum
+    TargetNodeId: arrival
+    Speaker:
+    Portrait: {fileID: 0}
+    Dialogue:
+    TrainerMonster: {fileID: 0}
+    TrainerTeam: []
+    WildPool: []
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId:
+    Level: 5
+    AdventureId:
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
+  Routes: []
+  FieldRoutes: []
+  AdventureChapter:
+  EstimatedMinHours: 0
+  EstimatedMaxHours: 0

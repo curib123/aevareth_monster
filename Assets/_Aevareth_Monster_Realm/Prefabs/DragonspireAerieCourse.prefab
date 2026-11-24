@@ -274,7 +274,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 91323229289090553}
-  m_Text: Terra Crown Badlands
+  m_Text: Astral Reverie
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -4360,7 +4360,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 845319659441172166}
-  m_Text: Terra Crown Badlands
+  m_Text: Astral Reverie
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

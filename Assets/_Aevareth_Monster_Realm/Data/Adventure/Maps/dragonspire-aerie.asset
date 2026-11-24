@@ -16,9 +16,13 @@ MonoBehaviour:
   DisplayName: Dragonspire Aerie
   Subtitle: 
   Description: 
-  RequiredWorldId: terra-crown-badlands
-  RequiredWorldNodeId: 
+  RequiredWorldId: astral-reverie
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId:
+  IsEndless: 0
   Element: 11
+  ConvergingElements:
   Accent: {r: 0.24, g: 0.67, b: 0.49, a: 1}
   MapArt: {fileID: 21300000, guid: dc132d84a23ef7245ac1d2809a4d874e, type: 3}
   ExplorationArt: {fileID: 1320585561, guid: 8169e9949b19cb9409a864d9b426ba3c, type: 3}
@@ -71,7 +75,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Terra Crown Badlands
+    Title: Astral Reverie
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,8 +97,8 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: terra-crown-badlands
-    TargetNodeId: passage-next-landing
+    TargetWorldId: astral-reverie
+    TargetNodeId: world-passage
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 

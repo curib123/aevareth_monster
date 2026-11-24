@@ -16,9 +16,13 @@ MonoBehaviour:
   DisplayName: Sapphire Spires
   Subtitle: 
   Description: 
-  RequiredWorldId: steelcrest-citadel
-  RequiredWorldNodeId: 
+  RequiredWorldId: clearpane-terraces
+  RequiredWorldNodeId: world-passage
+  CampaignCompletionNodeId: world-passage
+  CampaignGuardianNodeId:
+  IsEndless: 0
   Element: 14
+  ConvergingElements:
   Accent: {r: 0.4, g: 0.5, b: 0.98, a: 1}
   MapArt: {fileID: 21300000, guid: 2cb9e367024bc45418dadf996d694478, type: 3}
   ExplorationArt: {fileID: 560643155, guid: dd1743f3f31de484898e7a39f7b3a2a9, type: 3}
@@ -71,7 +75,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: passage-back
-    Title: Steelcrest Citadel
+    Title: Clearpane Terraces
     Position: {x: 0.01, y: 0.5}
     FieldPosition: {x: 0.01, y: 0.5}
     Trigger: 6
@@ -93,7 +97,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: steelcrest-citadel
+    TargetWorldId: clearpane-terraces
     TargetNodeId: passage-next-landing
     Speaker: 
     Portrait: {fileID: 0}
@@ -151,7 +155,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: world-passage
-    Title: Prismtide Lagoon
+    Title: Neonvault Sanctum
     Position: {x: 0.98, y: 0.5}
     FieldPosition: {x: 0.98, y: 0.5}
     Trigger: 6
@@ -173,7 +177,7 @@ MonoBehaviour:
     RequiredStoryFlag: 
     GrantedStoryFlag: 
     StoryPhases: []
-    TargetWorldId: prismtide-lagoon
+    TargetWorldId: neonvault-sanctum
     TargetNodeId: arrival
     Speaker: 
     Portrait: {fileID: 0}

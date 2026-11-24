@@ -152,7 +152,7 @@ namespace Aevareth.Editor
                     ShopPurchasesAllowed = _allowShopPurchases,
                     StartingPrisms = _commerce.Items.Where(item => item.IsPrism).Sum(item => _session.Progress.GetItemCount(item.Id))
                 };
-                for (int step = 0; step < 400 && !PostgameRules.MainAdventureComplete(_session.Progress); step++)
+                for (int step = 0; step < 400 && !PostgameRules.LegacyAdventureComplete(_session.Progress); step++)
                 {
                     var map = _maps.Single(candidate => candidate.Id == _session.Progress.CurrentMapId);
                     if (_map != map) BeginWorld(map);
@@ -196,7 +196,7 @@ namespace Aevareth.Editor
                     }
                 }
                 FinishWorld();
-                report.Completed = PostgameRules.MainAdventureComplete(_session.Progress);
+                report.Completed = PostgameRules.LegacyAdventureComplete(_session.Progress);
                 if (!report.Completed && report.Blocker == null) report.Blocker = "The journey exceeded its decision limit.";
                 report.Worlds = _worlds.ToArray();
                 return report;

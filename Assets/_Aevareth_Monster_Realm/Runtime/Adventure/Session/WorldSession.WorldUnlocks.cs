@@ -11,17 +11,25 @@ namespace Aevareth.Adventure
 
         private static string WorldUnlockSeenFlag(MapDefinition map) => "atlas-unlock-seen-" + map.Id;
 
-        private bool HasEarnedWorldUnlock(MapDefinition map)
-            => map != null && !string.IsNullOrWhiteSpace(map.RequiredWorldId) &&
-               Progress.HasStoryFlag(WorldUnlockEarnedFlag(map.RequiredWorldId,
-                   string.IsNullOrWhiteSpace(map.RequiredWorldNodeId) ? "guardian" : map.RequiredWorldNodeId));
+        private bool TryGetEarnedWorldUnlock(MapDefinition map, out string sourceId, out string nodeId)
+        {
+            var source = map != null ? CampaignPredecessor(map) : null;
+            sourceId = source != null ? source.Id : map?.RequiredWorldId;
+            nodeId = source != null ? source.CampaignCompletionNodeId : map?.RequiredWorldNodeId;
+            if (string.IsNullOrWhiteSpace(sourceId)) return false;
+            if (string.IsNullOrWhiteSpace(nodeId)) nodeId = "guardian";
+            if (Progress.HasStoryFlag(WorldUnlockEarnedFlag(sourceId, nodeId))) return true;
+            nodeId = source?.CampaignGuardianNodeId;
+            return !string.IsNullOrWhiteSpace(nodeId) && Progress.HasStoryFlag(WorldUnlockEarnedFlag(sourceId, nodeId));
+        }
 
         /// <summary>Read-only pending presentation, in campaign order. Browsing never writes a save.</summary>
         public MapDefinition PendingWorldUnlock(IReadOnlyList<MapDefinition> maps)
         {
             if (maps == null) return null;
             foreach (MapDefinition map in maps)
-                if (HasEarnedWorldUnlock(map) && !WasVisitedBeforeWorldUnlock(map) &&
+                if (TryGetEarnedWorldUnlock(map, out string sourceId, out string nodeId) &&
+                    !Progress.HasStoryFlag(PriorWorldVisitFlag(sourceId, nodeId, map.Id)) &&
                     !Progress.HasStoryFlag(WorldUnlockSeenFlag(map)) && IsWorldUnlocked(map))
                     return map;
             return null;
@@ -29,12 +37,6 @@ namespace Aevareth.Adventure
 
         private static string PriorWorldVisitFlag(string sourceId,string nodeId,string destinationId)
             => "atlas-prior-visit-"+sourceId+"-"+nodeId+"-"+destinationId;
-
-        private bool WasVisitedBeforeWorldUnlock(MapDefinition map)
-        {
-            string node=string.IsNullOrWhiteSpace(map.RequiredWorldNodeId) ? "guardian" : map.RequiredWorldNodeId;
-            return Progress.HasStoryFlag(PriorWorldVisitFlag(map.RequiredWorldId,node,map.Id));
-        }
 
         private static void SnapshotWorldUnlockHistory(WorldProgress previous,WorldProgress updated,string sourceId,string nodeId)
         {
@@ -54,7 +56,7 @@ namespace Aevareth.Adventure
         /// <summary>Finish and Skip both acknowledge only the presentation, leaving location and rewards intact.</summary>
         public bool TryAcknowledgeWorldUnlock(MapDefinition map)
         {
-            if (!HasEarnedWorldUnlock(map) || !IsWorldUnlocked(map))
+            if (!TryGetEarnedWorldUnlock(map, out _, out _) || !IsWorldUnlocked(map))
             { LastError = "This realm has no earned unlock to acknowledge."; return false; }
             if (Progress.HasStoryFlag(WorldUnlockSeenFlag(map))) return true;
             if (Encounter != null || IsTravelling)

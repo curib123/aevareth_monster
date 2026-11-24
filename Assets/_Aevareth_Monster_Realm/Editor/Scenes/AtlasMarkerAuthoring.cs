@@ -56,5 +56,24 @@ namespace Aevareth.Editor
             fields.FindProperty("_guidanceGlow").objectReferenceValue = glow;
             fields.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        internal static int StyleFoundationGuide(WorldSelectionView view)
+        {
+            var fields = new SerializedObject(view);
+            if (!(fields.FindProperty("_description").objectReferenceValue is Text description))
+                throw new InvalidOperationException("Preserve the authored Atlas guide description.");
+            var rect = description.rectTransform;
+            Vector2 min = new Vector2(.07f, .20f), max = new Vector2(.93f, .62f);
+            if (rect.anchorMin == min && rect.anchorMax == max && rect.offsetMin == Vector2.zero && rect.offsetMax == Vector2.zero &&
+                description.alignment == TextAnchor.MiddleCenter && description.fontSize == 30 && description.color == GildedArtBuilder.Ink)
+                return 0;
+
+            SanctuaryUi.Region(rect, min.x, min.y, max.x, max.y);
+            GildedArtBuilder.Format(description, 30);
+            description.alignment = TextAnchor.MiddleCenter;
+            EditorUtility.SetDirty(rect);
+            EditorUtility.SetDirty(description);
+            return 1;
+        }
     }
 }

@@ -66,10 +66,11 @@ namespace Aevareth.UI
             string hint = status == WorldMapScreen.PassageStatus.Crossing ? "Entering..." :
                 status == WorldMapScreen.PassageStatus.Locked ? "Locked" :
                 status == WorldMapScreen.PassageStatus.Unavailable ? "Unavailable" :
-                near ? "Tap / click to travel" : string.Empty;
+                !near ? string.Empty : status == WorldMapScreen.PassageStatus.Finish ? "Tap / click to complete" : "Tap / click to travel";
             string text = destination + (hint.Length > 0 ? "\n" + hint : string.Empty);
             _passageLabel.text = text;
-            _passageLabel.color = status == WorldMapScreen.PassageStatus.Ready || status == WorldMapScreen.PassageStatus.Crossing ?
+            _passageLabel.color = status == WorldMapScreen.PassageStatus.Ready || status == WorldMapScreen.PassageStatus.Finish ||
+                status == WorldMapScreen.PassageStatus.Crossing ?
                 _passageReadyColor : _passageLockedColor;
             if (_passageLabelShadow != null) _passageLabelShadow.text = text;
         }
@@ -102,6 +103,7 @@ namespace Aevareth.UI
             if (!_passage) return TryActivate(true);
             if (_tapArtwork == null || !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy ||
                 _owner == null || !_owner.TryUsePlatformerPassage(_worldId, _locationId)) return false;
+            if (!_owner.IsTravelling) _respawn?.SetCheckpoint(_checkpoint);
             _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
             return true;
         }

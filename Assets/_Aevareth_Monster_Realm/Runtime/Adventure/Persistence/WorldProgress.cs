@@ -24,6 +24,7 @@ namespace Aevareth.Adventure
             new Dictionary<string, PendingMonsterProgression>(StringComparer.Ordinal);
 
         public string CurrentMapId { get; private set; }
+        public EndlessProgress Endless { get; internal set; }
         public IReadOnlyCollection<string> CompletedNodes { get; }
         public IReadOnlyCollection<string> StoryFlags { get; }
         public IReadOnlyCollection<string> CapturedMonsterIds { get; }
@@ -204,6 +205,7 @@ namespace Aevareth.Adventure
                 _fixedSkillSlots,PendingProgression.Values);
             copy.Periodic = Periodic.Clone();
             copy.InitializeScenarios(ExportScenarios());
+            copy.Endless = Endless;
             return copy;
         }
 
@@ -283,6 +285,8 @@ namespace Aevareth.Adventure
             if (!string.IsNullOrWhiteSpace(node.GrantedStoryFlag))
                 GrantStoryFlag(node.GrantedStoryFlag);
         }
+
+        internal void RecordCompletedNode(string mapId, string nodeId) => AddUnique(_completedNodes, NodeKey(mapId, nodeId));
 
         /// <summary>Forgets completed stops, positions, depleted wildlife and every story flag except <paramref name="keptFlags"/>.</summary>
         internal void ClearExplorationProgress(string[] keptFlags)
