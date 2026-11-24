@@ -8,14 +8,16 @@ namespace Aevareth.Adventure
     {
         public MonsterDefinition Definition { get; }
         public int Level { get; }
+        public int Stage { get; }
         public int CurrentHp { get; }
         public MonsterStats Stats { get; }
         public IReadOnlyList<BattleSkill> Skills { get; }
         public IReadOnlyDictionary<string, int> RemainingUses { get; }
 
         public BattlePartyMember(MonsterDefinition definition, int level, int currentHp, MonsterStats stats,
-            IReadOnlyList<BattleSkill> skills, IReadOnlyDictionary<string, int> remainingUses = null)
-        { Definition = definition; Level = level; CurrentHp = currentHp; Stats = stats; Skills = skills; RemainingUses = remainingUses; }
+            IReadOnlyList<BattleSkill> skills, IReadOnlyDictionary<string, int> remainingUses = null, int stage = 0)
+        { Definition = definition; Level = level; Stage = definition != null ? definition.ResolveEvolutionStage(level, stage) : 0;
+            CurrentHp = currentHp; Stats = stats; Skills = skills; RemainingUses = remainingUses; }
     }
 
     /// <summary>Read-only live battle information for a party-selection presentation.</summary>
@@ -24,6 +26,7 @@ namespace Aevareth.Adventure
         public MonsterDefinition Definition { get; }
         public string Id => Definition != null ? Definition.Id : string.Empty;
         public int Level { get; }
+        public int Stage { get; }
         public int Hp { get; }
         public int MaxHp { get; }
         public int Energy { get; }
@@ -32,8 +35,8 @@ namespace Aevareth.Adventure
         public bool IsActive { get; }
         public bool IsDefeated => Hp <= 0;
         internal BattlePartyMemberView(MonsterDefinition definition, int level, int hp, int maxHp, int energy,
-            int shield, string status, bool active)
-        { Definition = definition; Level = level; Hp = hp; MaxHp = maxHp; Energy = energy; Shield = shield; Status = status; IsActive = active; }
+            int shield, string status, bool active, int stage)
+        { Definition = definition; Level = level; Stage = stage; Hp = hp; MaxHp = maxHp; Energy = energy; Shield = shield; Status = status; IsActive = active; }
     }
 
     /// <summary>Actual battle outcomes, not elapsed turns or switches.</summary>
@@ -55,14 +58,14 @@ namespace Aevareth.Adventure
         private sealed class PartyFighter
         {
             internal MonsterDefinition Definition;
-            internal int Level;
+            internal int Level, Stage;
             internal Fighter Fighter;
             internal IReadOnlyList<BattleSkill> Skills;
             internal Dictionary<string, int> Uses;
             internal int DamageDealt, DamageToShield, DamageReceived, ShieldAbsorbed, HealingPerformed, SupportActions, MeaningfulActions, SupportMask;
 
             internal PartyFighter Copy() => new PartyFighter {
-                Definition = Definition, Level = Level, Fighter = CopyFighter(Fighter), Skills = Skills,
+                Definition = Definition, Level = Level, Stage = Stage, Fighter = CopyFighter(Fighter), Skills = Skills,
                 Uses = new Dictionary<string, int>(Uses, StringComparer.Ordinal),
                 DamageDealt = DamageDealt, DamageToShield = DamageToShield,
                 DamageReceived = DamageReceived, ShieldAbsorbed = ShieldAbsorbed, HealingPerformed = HealingPerformed,
@@ -91,10 +94,10 @@ namespace Aevareth.Adventure
             if (index < 0 || index >= PlayerPartyCount) throw new ArgumentOutOfRangeException(nameof(index));
             if (_playerParty == null)
                 return new BattlePartyMemberView(_playerDefinition, PlayerLevel, PlayerHp, PlayerMaxHp,
-                    PlayerEnergy, PlayerShield, PlayerStatusSummary, true);
+                    PlayerEnergy, PlayerShield, PlayerStatusSummary, true, PlayerStage);
             var slot = _playerParty[index];
             return new BattlePartyMemberView(slot.Definition, slot.Level, slot.Fighter.Hp, slot.Fighter.Stats.MaxHp,
-                slot.Fighter.Energy, slot.Fighter.Shield, StatusSummary(slot.Fighter), index == ActivePlayerIndex);
+                slot.Fighter.Energy, slot.Fighter.Shield, StatusSummary(slot.Fighter), index == ActivePlayerIndex, slot.Stage);
         }
 
         public IReadOnlyList<BattleSkill> GetPartySkills(int index)
@@ -129,11 +132,11 @@ namespace Aevareth.Adventure
                 ValidateMonster(member.Definition, nameof(members));
                 if (i == 0)
                 {
-                    if (member.Definition.Id != _playerDefinition.Id || member.Level != PlayerLevel || member.CurrentHp != PlayerHp ||
+                    if (member.Definition.Id != _playerDefinition.Id || member.Level != PlayerLevel || member.Stage != PlayerStage || member.CurrentHp != PlayerHp ||
                         member.Stats.MaxHp != _player.Stats.MaxHp || member.Stats.Offence != _player.Stats.Offence ||
                         member.Stats.Defence != _player.Stats.Defence || member.Stats.CriticalChance != _player.Stats.CriticalChance)
                         throw new ArgumentException("The party lead must match the current battle fighter.", nameof(members));
-                    slots.Add(new PartyFighter { Definition = _playerDefinition, Level = PlayerLevel, Fighter = _player,
+                    slots.Add(new PartyFighter { Definition = _playerDefinition, Level = PlayerLevel, Stage = PlayerStage, Fighter = _player,
                         Skills = Skills, Uses = _playerUses });
                     continue;
                 }
@@ -147,7 +150,7 @@ namespace Aevareth.Adventure
                     if (count < 0 || count > skill.MaxUses) throw new ArgumentOutOfRangeException(nameof(members));
                     uses.Add(skill.Id, count);
                 }
-                slots.Add(new PartyFighter { Definition = member.Definition, Level = member.Level, Fighter = fighter,
+                slots.Add(new PartyFighter { Definition = member.Definition, Level = member.Level, Stage = member.Stage, Fighter = fighter,
                     Skills = skills, Uses = uses });
             }
             _playerParty = slots;
@@ -213,7 +216,7 @@ namespace Aevareth.Adventure
         private void ActivatePartyFighter(int index)
         {
             var slot = _playerParty[index];
-            ActivePlayerIndex = index; _playerDefinition = slot.Definition; PlayerLevel = slot.Level;
+            ActivePlayerIndex = index; _playerDefinition = slot.Definition; PlayerLevel = slot.Level; PlayerStage = slot.Stage;
             _player = slot.Fighter; Skills = slot.Skills; _playerUses = slot.Uses;
         }
     }

@@ -82,6 +82,7 @@ namespace Aevareth.Adventure
         public string DisplayName=>Discovered?(string.IsNullOrEmpty(Monster.DisplayName)?Id:Monster.DisplayName):"Unknown creature";
         public string HabitatSummary { get; }
         public int CompanionLevel { get; }
+        public int CompanionStage { get; }
         public IReadOnlyList<MonsterCodexForm> Forms { get; }
         public IReadOnlyList<BattleSkill> KnownSkills { get; }
         public IReadOnlyList<BattleSkill> EquippedSkills { get; }
@@ -94,6 +95,7 @@ namespace Aevareth.Adventure
             Number=number;Monster=monster;Discovered=discovered;Owned=owned;
             HabitatSummary=discovered?(string.Join(" · ",habitats)):string.Empty;
             CompanionLevel=owned?progress.GetMonsterLevel(Id):1;
+            CompanionStage=owned?progress.GetMonsterStage(monster):monster.GetEvolutionStage(1);
             var forms=new List<MonsterCodexForm>();
             if(discovered)
             {
@@ -101,7 +103,7 @@ namespace Aevareth.Adventure
                 int stage=0;
                 for(int level=1;level<=MonsterGrowth.MaxLevel;level++)
                     if(monster.GetEvolutionStage(level)>stage)
-                    {stage=monster.GetEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForLevel(level),monster.GetBackForLevel(level),stage==1||owned&&level<=CompanionLevel));}
+                    {stage=monster.GetEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForLevel(level),monster.GetBackForLevel(level),stage==1||owned&&(level<=CompanionLevel||stage==CompanionStage)));}
             }
             Forms=forms.AsReadOnly();
             var skills=new List<BattleSkill>();

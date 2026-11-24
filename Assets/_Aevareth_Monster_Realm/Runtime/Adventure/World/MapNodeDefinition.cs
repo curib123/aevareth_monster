@@ -80,6 +80,10 @@ namespace Aevareth.Adventure
         [Tooltip("Optional ordered team for a trainer or guardian. Empty uses the existing trainer monster and level.")]
         public TrainerTeamMember[] TrainerTeam = Array.Empty<TrainerTeamMember>();
         public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
+        [Tooltip("Optional weights for wild stages 1 to 5. Empty uses GameBalance; stages above each monster's level are excluded.")]
+        public int[] WildEvolutionStageWeights = Array.Empty<int>();
+        public bool HasValidWildEvolutionWeights => WildEvolutionStageWeights == null || WildEvolutionStageWeights.Length == 0 ||
+            GameBalance.ValidWildEvolutionWeights(WildEvolutionStageWeights);
         [Tooltip("Optional fixed wild species. Empty preserves legacy pool selection.")]
         public MonsterDefinition FixedMonster;
         [Tooltip("Optional scenario encounter id. A missing or invalid referenced definition must not fall back to a random pool.")]

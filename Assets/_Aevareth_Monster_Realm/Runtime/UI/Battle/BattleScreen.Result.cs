@@ -97,11 +97,12 @@ namespace Aevareth.UI
             if (resultMonster != null && _world != null)
             {
                 int level = _world.Progress.GetMonsterLevel(resultMonster.Id);
+                int stage = _world.Progress.GetMonsterStage(resultMonster);
                 SetText(_resultMonsterName, resultMonster.DisplayName);
                 SetResultExperience(_world.Progress.GetMonsterExperience(resultMonster.Id), level);
                 if (_resultMonsterArt != null)
                 {
-                    _resultMonsterArt.sprite = defeat ? resultMonster.GetBackForLevel(level) : resultMonster.GetFrontForLevel(level);
+                    _resultMonsterArt.sprite = defeat ? resultMonster.GetBackForStage(stage) : resultMonster.GetFrontForStage(stage);
                     _resultMonsterArt.enabled = _resultMonsterArt.sprite != null;
                     FitResultMonsterArt();
                 }
@@ -142,20 +143,20 @@ namespace Aevareth.UI
             StopCaptureResult();
             if (_resultCard != null) _resultCard.SetActive(false);
             _captureResultCard.SetActive(true);
-            BindCaptureResult(_encounter.Enemy, _battle.EnemyLevel, _captureUsedPrism);
+            BindCaptureResult(_encounter.Enemy, _battle.EnemyLevel, _captureUsedPrism, _battle.EnemyStage);
             Canvas.ForceUpdateCanvases();
             FitMonsterArt(_captureResultMonster, _captureResultArtViewport, _captureMonsterFit);
             _captureReturnSequence = StartCoroutine(ReturnAfterCapture());
         }
 
-        private void BindCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism)
+        private void BindCaptureResult(MonsterDefinition monster, int level, ItemDefinition prism, int stage = 0)
         {
             Sprite background = _resultArtTheme != null ? _resultArtTheme.Background((int)monster.Element) : null;
             if (background == null && _resultArtTheme != null) background = _resultArtTheme.Terrace;
             if (_captureResultBackground != null)
             { _captureResultBackground.sprite = background; _captureResultBackground.enabled = background != null; }
             if (_captureResultMonster != null)
-            { _captureResultMonster.sprite = monster.GetFrontForLevel(level); _captureResultMonster.enabled = _captureResultMonster.sprite != null; }
+            { _captureResultMonster.sprite = monster.GetFrontForStage(monster.ResolveEvolutionStage(level, stage)); _captureResultMonster.enabled = _captureResultMonster.sprite != null; }
             if (_captureResultPrism != null)
             { _captureResultPrism.sprite = prism?.Icon; _captureResultPrism.enabled = _captureResultPrism.sprite != null; }
             SetText(_captureResultMonsterName, monster.DisplayName.ToUpperInvariant());

@@ -89,7 +89,7 @@ namespace Aevareth.UI
             _identityDetails.text=identityDetails;
             string savedStarter=profile!=null?profile.StarterId:_starter;
             MonsterDefinition first=null;foreach(var m in _monsters)if(m!=null&&m.Id==savedStarter){first=m;break;}
-            _firstBondArt.sprite=first?.GetFrontForLevel(1);_firstBondArt.enabled=_firstBondArt.sprite!=null;
+            _firstBondArt.sprite=first!=null?first.GetFrontForStage(_session.Progress.GetMonsterStage(first)):null;_firstBondArt.enabled=_firstBondArt.sprite!=null;
             FitFirstBond();
             _firstBondName.text=first?.DisplayName??"First bond";
             FocusClose();

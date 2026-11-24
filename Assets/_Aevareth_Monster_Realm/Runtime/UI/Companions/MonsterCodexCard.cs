@@ -31,7 +31,8 @@ namespace Aevareth.UI
             if(_panel!=null)
             {
                 _panel.SetCodexLibraryCard(true);
-                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.Discovered,false,"No. "+entry.Number.ToString("000")+" · "+state);
+                _panel.Show(entry.Monster,entry.Owned?entry.CompanionLevel:1,entry.Discovered,false,"No. "+entry.Number.ToString("000")+" · "+state,
+                    entry.Owned?entry.CompanionStage:0);
                 _panel.HideHealth();
             }
             else
@@ -39,6 +40,11 @@ namespace Aevareth.UI
                 if(_number!=null)_number.text=entry.Number.ToString("000")+"  /  "+Elements.DisplayName(entry.Monster.Element).ToUpperInvariant();
                 if(_name!=null)_name.text=entry.DisplayName;
                 if(_state!=null)_state.text=state;
+                if(_art!=null)
+                {
+                    _art.sprite=entry.Discovered?entry.Monster.GetFrontForStage(entry.CompanionStage):entry.Monster.Front;
+                    _art.enabled=_art.sprite!=null;_art.color=entry.Discovered?Color.white:Color.black;
+                }
                 AevarethUiSkin.ApplyCodexState(_button, Elements.AssetKey(entry.Monster.Element), entry.Owned, entry.Discovered);
             }
             _clicked=()=>selected(entry);_button.onClick.AddListener(_clicked);

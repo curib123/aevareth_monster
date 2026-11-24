@@ -291,15 +291,16 @@ namespace Aevareth.UI
         {
             MonsterDefinition monster = row.Monster;
             int level = _session.Progress.GetMonsterLevel(monster.Id);
+            int stage = _session.Progress.GetMonsterStage(monster);
             int experience = _session.Progress.GetMonsterExperience(monster.Id);
             MonsterStats stats = _session.Progress.GetMonsterStats(monster);
             Image portrait = row.Button.transform.Find("Portrait").GetComponent<Image>();
-            portrait.sprite = _session.IsMonsterSleeping(monster) ? monster.GetBackForLevel(level) : monster.GetFrontForLevel(level);
+            portrait.sprite = _session.IsMonsterSleeping(monster) ? monster.GetBackForStage(stage) : monster.GetFrontForStage(stage);
             portrait.enabled = portrait.sprite != null;
             FitRowPortrait(row, portrait);
             row.Button.transform.Find("Name").GetComponent<Text>().text = DisplayName(monster) + "  Lv. " + level;
             Text element = row.Button.transform.Find("Element").GetComponent<Text>();
-            element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + monster.GetEvolutionStage(level);
+            element.text = Elements.DisplayName(monster.Element).ToUpperInvariant() + "  ·  STAGE " + stage;
             element.color = ElementColor(monster.Element);
             row.Button.transform.Find("Stats").GetComponent<Text>().text =
                 "HP " + _session.Progress.GetMonsterHp(monster) + "/" + stats.MaxHp + "  OFF " + stats.Offence + "  DEF " + stats.Defence + "\n" +

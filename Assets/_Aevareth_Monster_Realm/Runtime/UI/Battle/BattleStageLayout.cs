@@ -101,16 +101,19 @@ namespace Aevareth.UI
             _visibleRectLookup = null;
         }
 
-        public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, int enemyLevel = 1, int playerLevel = 1)
+        public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, int enemyLevel = 1, int playerLevel = 1,
+            int enemyStage = 0, int playerStage = 0)
         {
             _map = map;
-            _enemySprite = enemy != null ? enemy.GetCanonicalForLevel(enemyLevel) : null;
+            enemyStage = enemy != null ? enemy.ResolveEvolutionStage(enemyLevel, enemyStage) : 1;
+            playerStage = player != null ? player.ResolveEvolutionStage(playerLevel, playerStage) : 1;
+            _enemySprite = enemy != null ? enemy.GetCanonicalForStage(enemyStage) : null;
             _playerSprite = player != null ? (_playerVisual != null && _playerVisual.Renderer != null
-                ? player.GetCanonicalForLevel(playerLevel) : player.GetBackForLevel(playerLevel)) : null;
-            _enemyPresentation = enemy != null ? enemy.GetBattlePresentationForLevel(enemyLevel) : MonsterBattlePresentation.Grounded;
-            _playerPresentation = player != null ? player.GetBattlePresentationForLevel(playerLevel) : MonsterBattlePresentation.Grounded;
-            if (_enemyVisual != null) _enemyVisual.SetFacing(enemy != null && enemy.ShouldFlipForLevel(enemyLevel, false));
-            if (_playerVisual != null) _playerVisual.SetFacing(player != null && player.ShouldFlipForLevel(playerLevel, true));
+                ? player.GetCanonicalForStage(playerStage) : player.GetBackForStage(playerStage)) : null;
+            _enemyPresentation = enemy != null ? enemy.GetBattlePresentationForStage(enemyStage) : MonsterBattlePresentation.Grounded;
+            _playerPresentation = player != null ? player.GetBattlePresentationForStage(playerStage) : MonsterBattlePresentation.Grounded;
+            if (_enemyVisual != null) _enemyVisual.SetFacing(enemy != null && enemy.ShouldFlipForStage(enemyStage, false));
+            if (_playerVisual != null) _playerVisual.SetFacing(player != null && player.ShouldFlipForStage(playerStage, true));
             _configured = true;
             _lastLayoutSize = Vector2.zero;
             ApplyResponsiveLayout();

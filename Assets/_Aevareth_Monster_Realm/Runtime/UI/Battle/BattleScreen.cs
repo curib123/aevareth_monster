@@ -274,11 +274,12 @@ namespace Aevareth.UI
             // a map preview is opened. A failed write is retried with the battle result.
             _world.RecordEncounterSeen();
             PreparePresentation(_encounter.Map);
-            SetArt(_enemyArt, enemy.GetFrontForLevel(_battle.EnemyLevel));
-            SetArt(_playerArt, player.GetBackForLevel(_battle.PlayerLevel));
+            SetArt(_enemyArt, enemy.GetFrontForStage(_battle.EnemyStage));
+            SetArt(_playerArt, player.GetBackForStage(_battle.PlayerStage));
             SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel);
             SetFighterIdentity(_playerHealthPanel, _playerName, _playerElementIcon, player, _battle.PlayerLevel);
-            if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel);
+            if (_stageLayout != null) _stageLayout.Configure(_encounter.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel,
+                _battle.EnemyStage, _battle.PlayerStage);
             // Configure fits each visible silhouette and moves its pivot to the feet.
             if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;
             if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
@@ -1378,8 +1379,10 @@ namespace Aevareth.UI
                 int attackGain = attack - previous.Offence;
                 stats = $"LEVEL UP!  HP {hp} (+{hpGain})    OFF {attack} (+{attackGain})";
             }
-            if (player.GetEvolutionStage(level) > player.GetEvolutionStage(previousLevel))
-                stats = $"EVOLVED TO STAGE {player.GetEvolutionStage(level)}!  HP {hp}    OFF {attack}";
+            int stage = _world != null ? _world.Progress.GetMonsterStage(player, level) : player.GetEvolutionStage(level);
+            int previousStage = _world != null ? _world.Progress.GetMonsterStage(player, previousLevel) : player.GetEvolutionStage(previousLevel);
+            if (stage > previousStage)
+                stats = $"EVOLVED TO STAGE {stage}!  HP {hp}    OFF {attack}";
             int stageCount = Math.Max(1, player.EvolutionFront?.Length ?? 0);
             int points = Math.Max(0, MonsterGrowth.PointBudget(level, stageCount) - MonsterGrowth.PointBudget(previousLevel, stageCount));
             string pointsText = points == 1 ? "stat point earned" : "stat points earned";

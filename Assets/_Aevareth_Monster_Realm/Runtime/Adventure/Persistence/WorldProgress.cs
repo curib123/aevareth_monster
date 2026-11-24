@@ -58,12 +58,15 @@ namespace Aevareth.Adventure
             IEnumerable<string> commerceClaims = null, ItemBattleCheckpoint pendingItemBattle = null,
             IEnumerable<string> equippedMonsterIds = null, int crystals = 0,
             IEnumerable<string> fixedSkillSlots = null,
-            IEnumerable<PendingMonsterProgression> pendingProgression = null)
+            IEnumerable<PendingMonsterProgression> pendingProgression = null,
+            IEnumerable<MonsterFormAnchor> monsterForms = null,
+            IEnumerable<WildEncounterGenerationData> wildEncounterGenerations = null)
         {
             CurrentMapId = currentMapId ?? string.Empty;
             InitializeSanctuary(monsterHealth, farmSlots);
             if (monsterRecovery != null) foreach (var record in monsterRecovery) _monsterRecovery.Add(record.MonsterId, record);
             InitializeTraining(statAllocations, learnedSkills, equippedSkills, fixedSkillSlots);
+            InitializeMonsterForms(monsterForms, wildEncounterGenerations);
             if (pendingProgression != null)
                 foreach (var pending in pendingProgression) PendingProgression.Add(pending.monsterId, pending.Copy());
             InitializeSkillUses(skillUses);
@@ -202,7 +205,7 @@ namespace Aevareth.Adventure
                 _currentNodes, ActiveMonsterId, _monsterExperience, _seenMonsterIds, _facings, _depletedWildNodes,
                 _monsterHealth, _farmSlots, _statAllocations, _learnedSkills, _equippedSkills, _skillUses.Values, _skillSeed, _monsterSkillSeeds, _monsterRecovery.Values,
                 _inventory,_commerceTransactions,_commerceClaims,PendingItemBattle,_equippedMonsterIds,Crystals,
-                _fixedSkillSlots,PendingProgression.Values);
+                _fixedSkillSlots,PendingProgression.Values,MonsterForms,WildEncounterGenerations);
             copy.Periodic = Periodic.Clone();
             copy.InitializeScenarios(ExportScenarios());
             copy.Endless = Endless;
@@ -256,8 +259,8 @@ namespace Aevareth.Adventure
             if (!presentGrowth) return;
             for (int level = beforeLevel + 1; level <= afterLevel; level++)
             {
-                int stage = monster.GetEvolutionStage(level);
-                if (stage > monster.GetEvolutionStage(level - 1)) pending.evolutionStages.Add(stage);
+                int stage = GetMonsterStage(monster, level);
+                if (stage > GetMonsterStage(monster, level - 1)) pending.evolutionStages.Add(stage);
             }
             if (pending.IsEmpty) return;
             PendingProgression[id] = pending;

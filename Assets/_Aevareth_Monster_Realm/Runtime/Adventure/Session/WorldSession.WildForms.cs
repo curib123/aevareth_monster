@@ -1,0 +1,84 @@
+using System;
+using System.Globalization;
+
+namespace Aevareth.Adventure
+{
+    public sealed partial class WorldSession
+    {
+        // Presentation reads do not create spawns or consume combat randomness. A resolved individual
+        // advances its saved generation in the same transaction as its battle result.
+        private int WildEncounterSeed(MapDefinition map, MapNodeDefinition node, string purpose)
+        {
+            string location = WorldProgress.NodeKey(map.Id, node.Id);
+            var definition = ScenarioEncounterFor(map, node);
+            int generation = Progress.GetWildEncounterGeneration(map.Id, node.Id);
+            if (purpose == "species" && definition == null && generation == 0 &&
+                (node.IsFiniteWild || node.PracticeReserve && !Progress.HasCompleted(map.Id, node.Id)))
+                return SkillLearning.Seed(Progress.SkillSeed, location);
+            // Training attempts advance their scenario occurrence at battle start. The same individual
+            // remains after retreat or defeat, so only a successfully resolved generation changes its roll.
+            if (definition != null) location += "/scenario/" + Uri.EscapeDataString(definition.Id);
+            return SkillLearning.Seed(Progress.SkillSeed, location + "/wild/" +
+                generation.ToString(CultureInfo.InvariantCulture) + "/" + purpose);
+        }
+
+        private EncounterContext CreateWildEncounter(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster,
+            string scenarioOccurrenceId = null)
+        {
+            if (monster == null || !monster.HasValidLevelPolicy || !node.HasValidWildEvolutionWeights)
+                throw new InvalidOperationException("The wild encounter needs a valid monster, level policy and evolution weights.");
+            int level = monster.ResolveEncounterLevel(node.Level);
+            int stage = monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
+            return new EncounterContext(map, node, monster, level, scenarioOccurrenceId, stage);
+        }
+
+        /// <summary>Read-only form and level for one saved wild individual; battle entry uses the same identity.</summary>
+        public bool TryGetWildEncounterPreview(MapDefinition map, MapNodeDefinition node,
+            out MonsterDefinition monster, out int level, out int stage)
+        {
+            monster = null;
+            level = stage = 0;
+            if (map == null || node == null || node.Trigger != NodeTrigger.Wild) return false;
+            if (Encounter != null && Encounter.Map.Id == map.Id && Encounter.Node.Id == node.Id)
+            {
+                monster = Encounter.Enemy;
+                level = Encounter.Level;
+                stage = Encounter.Stage;
+                return monster != null;
+            }
+            var saved = Progress.PendingItemBattle;
+            if (saved != null && saved.mapId == map.Id && saved.nodeId == node.Id)
+            {
+                if (!saved.IsValid || saved.state.trainer) return false;
+                monster = FindWildPreviewMonster(_battleCollectionCatalog, saved.enemyId) ??
+                    FindWildPreviewMonster(_recoveryCatalog, saved.enemyId);
+                var scenarioMonster = ScenarioEncounterFor(map, node)?.Monster;
+                if (monster == null && scenarioMonster != null && scenarioMonster.Id == saved.enemyId) monster = scenarioMonster;
+                if (monster == null && node.FixedMonster != null && node.FixedMonster.Id == saved.enemyId) monster = node.FixedMonster;
+                monster = monster ?? FindWildPreviewMonster(node.WildPool, saved.enemyId) ??
+                    FindWildPreviewMonster(map.EncounterPool, saved.enemyId);
+                if (monster == null) return false;
+                level = saved.state.enemyLevel;
+                stage = saved.state.formVersion == 1 ? saved.state.enemyStage : monster.GetEvolutionStage(level);
+                if (monster.HasEvolutionStage(stage) && stage <= monster.GetEvolutionStage(level)) return true;
+                monster = null;
+                level = stage = 0;
+                return false;
+            }
+            if (!node.HasValidWildEvolutionWeights || !HasNodeEvent(map, node)) return false;
+            monster = GetWildPreview(map, node, WildEncounterSeed(map, node, "species"));
+            if (monster == null || !monster.HasValidLevelPolicy) return false;
+            level = monster.ResolveEncounterLevel(node.Level);
+            stage = monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
+            return true;
+        }
+
+        private static MonsterDefinition FindWildPreviewMonster(MonsterDefinition[] monsters, string id)
+        {
+            if (monsters != null)
+                foreach (var monster in monsters)
+                    if (monster != null && monster.Id == id) return monster;
+            return null;
+        }
+    }
+}

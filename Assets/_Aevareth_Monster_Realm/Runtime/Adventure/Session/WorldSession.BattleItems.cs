@@ -106,7 +106,7 @@ namespace Aevareth.Adventure
                     progress.SetSkillSpent(monster.Id,skill,skill.MaxUses-battle.GetPartySkillUses(index,slot));
                 }
                 int maximum=progress.GetMonsterStats(monster).MaxHp;
-                bool evolved=finished&&monster.GetEvolutionStage(progress.GetMonsterLevel(monster.Id))!=monster.GetEvolutionStage(Progress.GetMonsterLevel(monster.Id));
+                bool evolved=finished&&progress.GetMonsterStage(monster)!=Progress.GetMonsterStage(monster);
                 if(member.Hp<=0)
                 {
                     progress.SetMonsterHp(monster.Id,0);
@@ -132,6 +132,8 @@ namespace Aevareth.Adventure
             MonsterDefinition companion=OwnedCommerceMonster(saved.companionId,starterId,monsters);
             if(map==null||node==null||enemy==null||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
+            if(saved.state.formVersion==1 && Progress.GetMonsterStage(companion)!=saved.state.playerStage)
+                return CommerceFail("The saved battle's companion form changed. Your save is preserved.");
             int encounterLevel=saved.state.enemyLevel;
             if(saved.state.version==3&&saved.state.trainer&&!ValidateSavedTrainerTeam(map,node,enemy,saved,out encounterLevel))
                 return CommerceFail("The saved trainer team is unavailable or changed. Your save is preserved.");
@@ -146,12 +148,19 @@ namespace Aevareth.Adventure
                 foreach(var entry in saved.state.playerParty)
                 {
                     var member=OwnedCommerceMonster(entry.monsterId,starterId,monsters);
-                    if(member==null||!equipped.Remove(entry.monsterId)||Progress.GetMonsterLevel(member.Id)!=entry.level)
+                    if(member==null||!equipped.Remove(entry.monsterId)||Progress.GetMonsterLevel(member.Id)!=entry.level||
+                        saved.state.formVersion==1&&Progress.GetMonsterStage(member)!=entry.stage)
                         return CommerceFail("A saved battle companion is unavailable. Your save is preserved.");
                 }
             }
             _battleCollectionCatalog=monsters;
-            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
+            int savedStage=saved.state.formVersion==1
+                ? saved.state.enemyTeam!=null&&saved.state.enemyTeam.Length>0?saved.state.enemyTeam[0].stage:saved.state.enemyStage
+                : 0;
+            if(savedStage!=0&&(!enemy.HasEvolutionStage(savedStage)||
+                node.Trigger==NodeTrigger.Wild&&savedStage>enemy.GetEvolutionStage(encounterLevel)))
+                return CommerceFail("The saved battle's opponent form is unavailable. Your save is preserved.");
+            var encounter=new EncounterContext(map,node,enemy,encounterLevel,saved.scenarioOccurrenceId,savedStage);encounter.InstanceId=string.IsNullOrEmpty(saved.encounterId)?"legacy-"+SkillLearning.Seed(saved.state.seed,saved.mapId+"/"+saved.nodeId):saved.encounterId;encounter.BindCompanion(companion.Id,starterId);encounter.CompanionDefinition=companion;
             if(encounter.IsTrainer!=saved.state.trainer)return CommerceFail("The saved battle's encounter rules changed. Your save is preserved.");
             EncounterContext previous=Encounter;Encounter=encounter;
             if(!IsValidPendingEncounter()){Encounter=previous;return CommerceFail("The saved battle's encounter is unavailable. Your save is preserved.");}

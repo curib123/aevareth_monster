@@ -30,7 +30,7 @@ namespace Aevareth.Adventure
             {
                 var monster = Array.Find(catalog, candidate => candidate != null && candidate.Id == pending.monsterId);
                 if (monster == null) continue;
-                MonsterProgressionRecord.DiscardUnpresentable(monster, pending);
+                MonsterProgressionRecord.DiscardUnpresentable(monster, pending, Progress);
                 if (pending.IsEmpty) { discarded.Add(pending.monsterId); continue; }
                 records.Add(MonsterProgressionRecord.Restore(monster, Progress, pending));
             }

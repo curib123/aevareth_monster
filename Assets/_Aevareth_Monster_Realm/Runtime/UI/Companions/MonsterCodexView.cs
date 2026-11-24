@@ -276,7 +276,7 @@ namespace Aevareth.UI
             if(_partyNotice!=null)_partyNotice.text=string.Empty;
             ResetSkillLearning();
             _entry=entry;_form=0;_back=false;_returnCard=null;_monsterTab=0;
-            if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Level<=entry.CompanionLevel)_form=i;
+            if(entry.Owned)for(int i=0;i<entry.Forms.Count;i++)if(entry.Forms[i].Stage==entry.CompanionStage){_form=i;break;}
             foreach(var card in _cards)
             {
                 bool selected=card.gameObject.activeSelf&&card.gameObject.name=="CodexEntry_"+entry.Id;

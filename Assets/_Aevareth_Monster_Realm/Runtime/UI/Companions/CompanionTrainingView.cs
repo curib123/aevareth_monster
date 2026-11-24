@@ -312,12 +312,13 @@ namespace Aevareth.UI
             MonsterStats stats = progress.GetMonsterStats(_monster);
             StatAllocation allocation = progress.GetAllocation(_monster.Id);
             int level = progress.GetMonsterLevel(_monster.Id);
+            int stage = progress.GetMonsterStage(_monster);
             int free = progress.GetFreeStatPoints(_monster);
             _title.text = string.IsNullOrWhiteSpace(_monster.DisplayName) ? _monster.Id : _monster.DisplayName;
             _identity.text = Elements.DisplayName(_monster.Element).ToUpperInvariant() + "  ·  LEVEL " + level +
-                "  ·  FORM " + _monster.GetEvolutionStage(level);
+                "  ·  FORM " + stage;
             AevarethUiSkin.ApplyElementLabel(_identity, Elements.AssetKey(_monster.Element));
-            _portrait.sprite = _monster.GetFrontForLevel(level); _portrait.enabled = _portrait.sprite != null;
+            _portrait.sprite = _monster.GetFrontForStage(stage); _portrait.enabled = _portrait.sprite != null;
             FitLegacyPortrait();
             RefreshCommerceTraining();
             _points.text = free + (free == 1 ? " POINT AVAILABLE" : " POINTS AVAILABLE");
@@ -335,7 +336,7 @@ namespace Aevareth.UI
                 var hint=row!=null?row.Find("TrainingStatHint"+i)?.GetComponent<Text>():null;
                 if(hint!=null)hint.text=NextStatPointHint((MonsterStat)i);
             }
-            _evolution.text = EvolutionSummary(_monster, level);
+            _evolution.text = GrowthMilestoneSummary(_monster, level);
             _passive.text = "COMPANION PASSIVE\n" + PassiveRules.Description(_monster.Passive);
             if(_elementMatchups!=null)_elementMatchups.text=ElementMatchupText.ForElement(_monster.Element);
 
@@ -411,15 +412,16 @@ namespace Aevareth.UI
             return delta==0?"+0 now":(delta>0?"+":string.Empty)+delta;
         }
 
-        private static string EvolutionSummary(MonsterDefinition monster, int level)
+        private static string GrowthMilestoneSummary(MonsterDefinition monster, int level)
         {
             int count = Mathf.Clamp(monster.EvolutionFront?.Length ?? 1, 1, 5);
-            int[] levels = { 10, 20, 40, 80 };
-            var text = new StringBuilder("EVOLUTION MILESTONES\n");
+            var balance = GameBalance.Current;
+            int[] levels = { balance.EvolutionTwo, balance.EvolutionThree, balance.EvolutionFour, balance.EvolutionFive };
+            var text = new StringBuilder("GROWTH MILESTONES\n");
             for (int i = 1; i < count; i++)
-                text.Append("Form ").Append(i + 1).Append(" · Lv. ").Append(levels[i - 1])
+                text.Append("Lv. ").Append(levels[i - 1]).Append(" · +5 points")
                     .Append(level >= levels[i - 1] ? " · Reached" : " · Ahead").Append('\n');
-            text.Append("Final produced form: ").Append(count).Append(". Every new form grants five points.");
+            text.Append("Each new level also grants one point.");
             return text.ToString();
         }
 

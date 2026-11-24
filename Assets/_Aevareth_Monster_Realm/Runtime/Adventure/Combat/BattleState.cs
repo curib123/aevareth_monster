@@ -25,6 +25,8 @@ namespace Aevareth.Adventure
         public int EnemyMaxHp => _enemy.Stats.MaxHp;
         public int PlayerLevel { get; private set; }
         public int EnemyLevel { get; private set; }
+        public int PlayerStage { get; private set; }
+        public int EnemyStage { get; private set; }
         public int EnemySkillSeed { get; private set; }
         public EnemyStrategy Strategy { get; private set; }
         public int DifficultyTier { get; private set; }
@@ -91,12 +93,14 @@ namespace Aevareth.Adventure
         public BattleState(MonsterDefinition player, MonsterDefinition enemy, bool isTrainer, int seed,
             int playerLevel, int enemyLevel, int? currentHp = null, MonsterStats? playerStats = null,
             IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null, int? enemySkillSeed = null,
-            MonsterStats? enemyStats=null,EnemyStrategy strategy=EnemyStrategy.Balanced,int difficultyTier=0,float captureResistance=1,bool legendary=false,CombatRuleSnapshot combatRules=null,bool inventoryCaptureOnly=false,IReadOnlyList<BattleSkill> enemyEquipment=null)
-            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,legendary,combatRules,inventoryCaptureOnly,enemyEquipment,false) { }
+            MonsterStats? enemyStats=null,EnemyStrategy strategy=EnemyStrategy.Balanced,int difficultyTier=0,float captureResistance=1,bool legendary=false,CombatRuleSnapshot combatRules=null,bool inventoryCaptureOnly=false,IReadOnlyList<BattleSkill> enemyEquipment=null,
+            int playerStage=0,int enemyStage=0)
+            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,legendary,combatRules,inventoryCaptureOnly,enemyEquipment,false,false,playerStage,enemyStage) { }
 
         private BattleState(MonsterDefinition player,MonsterDefinition enemy,bool isTrainer,int seed,int playerLevel,int enemyLevel,
             int? currentHp,MonsterStats? playerStats,IReadOnlyList<BattleSkill> equippedSkills,IReadOnlyDictionary<string,int> remainingUses,int? enemySkillSeed,
-            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,bool legendary,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint,bool labEquipment=false)
+            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,bool legendary,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint,bool labEquipment=false,
+            int playerStage=0,int enemyStage=0)
         {
             ValidateMonster(player, nameof(player));
             ValidateMonster(enemy, nameof(enemy));
@@ -107,6 +111,10 @@ namespace Aevareth.Adventure
             _enemyDefinition = enemy;
             PlayerLevel = MonsterGrowth.ClampLevel(playerLevel);
             EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
+            PlayerStage = player.ResolveEvolutionStage(PlayerLevel, playerStage);
+            EnemyStage = enemy.ResolveEvolutionStage(EnemyLevel, enemyStage);
+            if (!isTrainer && EnemyStage > enemy.GetEvolutionStage(EnemyLevel))
+                throw new ArgumentOutOfRangeException(nameof(enemyStage), "A wild form must be eligible at its encounter level.");
             _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules);
             Strategy=strategy;DifficultyTier=Math.Max(0,Math.Min(5,difficultyTier));EnemyRarity=Math.Max(0,Math.Min(2,enemy.Rarity));
             CaptureResistance=float.IsNaN(captureResistance)||float.IsInfinity(captureResistance)?1:Math.Max(0,Math.Min(3,captureResistance));Legendary=legendary;
