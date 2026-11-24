@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: vesperbat
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: vesperbat
-  DisplayName: Vesperbat
-  FamilyDescription: Vesperbats leave their sheltered roosts at dusk, their small
-    wings tracing familiar routes beneath the evening sky.
+  DisplayName: Nyxdrake
+  FamilyDescription: A shadow dragon with ivory horns and violet fire that grows from a small hatchling into an immense winged wyrm.
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

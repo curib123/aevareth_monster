@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: shadillo
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shadillo
-  DisplayName: Shadillo
-  FamilyDescription: Shadillos curl up in sheltered hollows by day and wander the
-    dim woodland paths when the world grows quiet.
+  DisplayName: Wraithhelm
+  FamilyDescription: A haunted suit of armor animated by dark magic, growing from a floating helmet into a spectral knight wielding an enormous blade.
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

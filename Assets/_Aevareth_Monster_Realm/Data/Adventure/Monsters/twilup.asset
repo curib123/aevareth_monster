@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: twilup
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: twilup
-  DisplayName: Twilup
-  FamilyDescription: Twilups are often seen together in the twilight, bounding between
-    patches of shadow as they explore.
+  DisplayName: Vargloom
+  FamilyDescription: A wolf-like shadow beast whose violet mane and ivory armor grow into the formidable form of a howling night alpha.
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread
