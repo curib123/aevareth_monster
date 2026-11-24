@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: bramblekin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
-  DisplayName: Bramblekin
-  FamilyDescription: Bramblekin shelter among tangled vines and young trees, stepping
-    carefully through the quiet green undergrowth.
+  DisplayName: Vineslink
+  FamilyDescription: A coiling forest serpent whose leaf scales and flowering vines channel the living energy of Verdant Reach.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

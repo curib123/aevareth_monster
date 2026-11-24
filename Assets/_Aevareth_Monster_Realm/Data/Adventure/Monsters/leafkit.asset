@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: leafkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: leafkit
-  DisplayName: Leafkit
-  FamilyDescription: Leafkits make their homes among the forest lanterns. Their gentle
-    glow guides travelers through Verdant Reach.
+  DisplayName: Flutterleaf
+  FamilyDescription: A gentle woodland spirit with luminous leaf wings that grow into a majestic canopy of green light.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

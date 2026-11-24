@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: kodorei
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: kodorei
-  DisplayName: Kodorei
-  FamilyDescription: A tiny woodland spirit deer inspired by Japanese kodama folklore,
-    with bark markings and pale sakura blossoms, associated with the land realm.
+  DisplayName: Sylvaria
+  FamilyDescription: A legendary fairy dryad whose flowering crown and luminous leaf wings embody the ancient life of Verdant Reach.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

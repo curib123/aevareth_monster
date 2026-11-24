@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: barkskip
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
-  DisplayName: Barkskip
-  FamilyDescription: Barkskips collect fallen acorns and dash among the roots, making
-    the forest floor their playground.
+  DisplayName: Fawnleaf
+  FamilyDescription: A woodland stag whose branch antlers bloom into an ancient living crown.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

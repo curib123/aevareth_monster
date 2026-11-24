@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: mosshellet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosshellet
-  DisplayName: Mosshellet
-  FamilyDescription: Mosshellets favor damp, peaceful places where soft moss grows
-    over stones and fallen branches.
+  DisplayName: Mosskip
+  FamilyDescription: A mossy forest frog whose flowering leaf mantle develops into a towering miniature grove.
   Element: 0
   SkillProgression:
   - grass-leaf-dart
