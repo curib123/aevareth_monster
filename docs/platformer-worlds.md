@@ -271,12 +271,16 @@ the pre-change baseline. No Android device validation was performed.
 | Astral Reverie | Mindwarden | Quetzelle |
 
 Canonical Ancient Guardians occupy the existing final `guardian` node at its
-authored battle level and permanent fifth form. Authoritative victory awards
-the Guardian once at level one. Collection capacity is checked before battle;
-the reward and victory share the existing save transaction. A completed node
-remains available for an unclaimed canonical Guardian reward. Known original
-species in older checkpointed Guardian battles resume as saved without rewriting
-the checkpoint; completing that battle leaves the canonical reward available.
+authored battle level and fifth battle form. Authoritative victory awards each
+unique defeated Guardian once at level one, Stage 1, with its authored starting
+stats. The owned companion then follows normal growth; previously trained
+Guardians keep their progress. Collection capacity is checked before battle;
+the reward and victory share the existing save transaction. Completed canonical
+nodes also provide missing rewards at safe adventure initialization, deferring
+grants when the collection is full. Known original species in older checkpointed
+Guardian battles resume as saved without rewriting the checkpoint. Their saved
+canonical completion can provide the current Guardian reward after the battle.
+See [guardian companion rewards](guardian-companion-rewards.md).
 
 Each hidden Legendary is optional and requires the existing `wild-ruins`
 milestone. Successor refuges require elevated exploration; Verdant's Kodorei

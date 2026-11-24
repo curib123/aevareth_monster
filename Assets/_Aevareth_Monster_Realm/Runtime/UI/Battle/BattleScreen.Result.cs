@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Text;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEngine;
@@ -80,7 +81,7 @@ namespace Aevareth.UI
                 SetResultNotice(_world.LastError);
                 return;
             }
-            SetResultNotice(LegendaryRetryNotice);
+            SetResultNotice(CommittedVictoryNotice);
             RefreshResultStats(_progressionController != null && _progressionController.IsPlaying
                 ? _progressionController.DisplayedLevel : (int?)null);
         }
@@ -121,7 +122,31 @@ namespace Aevareth.UI
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
                 defeat ? "Return Home to recover." :
-                _battle == null ? _resultDescription?.text ?? string.Empty : LegendaryRetryNotice);
+                _battle == null ? _resultDescription?.text ?? string.Empty : CommittedVictoryNotice);
+        }
+
+        private string CommittedVictoryNotice
+        {
+            get
+            {
+                if (!_resolved || _saveFailed || _world == null || _battle?.Victory != true) return string.Empty;
+                var notice = new StringBuilder();
+                foreach (var guardian in _world.LastGuardianRewards)
+                {
+                    if (guardian == null) continue;
+                    if (notice.Length > 0) notice.Append('\n');
+                    notice.Append(string.IsNullOrWhiteSpace(guardian.DisplayName) ? guardian.Id : guardian.DisplayName)
+                        .Append(" joined · Lv. ").Append(_world.Progress.GetMonsterLevel(guardian.Id))
+                        .Append(" · Stage ").Append(_world.Progress.GetMonsterStage(guardian));
+                }
+                string retry = LegendaryRetryNotice;
+                if (!string.IsNullOrEmpty(retry))
+                {
+                    if (notice.Length > 0) notice.Append('\n');
+                    notice.Append(retry);
+                }
+                return notice.ToString();
+            }
         }
 
         private string LegendaryRetryNotice => _battle?.Victory == true && _encounter != null &&

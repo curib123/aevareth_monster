@@ -20,8 +20,10 @@ from Stage 1 through that monster's maximum eligible stage. The default mileston
 | 80–100 | Stages 1–5 |
 
 Families stop at their produced form count. `LockedEvolutionStage` and Ancient Guardian
-overrides retain their fixed forms. An authored fixed encounter level is applied before the
-form cap; the world's suggested level cannot bypass a species' actual level policy.
+overrides retain their fixed encounter forms. Newly earned guardian companions use the separate
+[Stage 1 victory reward rule](guardian-companion-rewards.md). An authored fixed encounter level
+is applied before the form cap; the world's suggested level cannot bypass a species' actual
+level policy.
 
 `GameBalance.WildEvolutionStageWeights` contains five weights, initially `10, 15, 20, 25, 30`.
 At level 80 and above these are 10%, 15%, 20%, 25% and 30%. At level 40, Stage 5 is excluded;

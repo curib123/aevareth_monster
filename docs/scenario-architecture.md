@@ -136,7 +136,7 @@ executable synthetic definitions. Place matching definitions in the same existin
 | Decision node | `Id=decision`, `Kind=Choice`, `LocationId=sample-landing`; transitions `route-a` and `route-b` both lead to `rejoin`, but grant different flags/counter effects |
 | Primary NPC | `Id=sample-guide`, `Role=PrimaryNpc`, `QuestId=sample-main`, `StageId=decision`, `WorldId=verdant-reach`, `LocationId=sample-landing`, explicit identity and priority |
 | Wild encounter | `Id=sample-wild`, explicit `Monster` asset, `QuestId=sample-main`, matching encounter stage/location, `RespawnPolicy=Once` |
-| Guardian | Existing map node `Trigger=Boss`, explicit trainer team and levels; encounter backlink and optional `GrantGuardianCompanion=true` |
+| Guardian | Existing map node `Trigger=Boss`, explicit trainer team and levels; encounter backlink; defeated Ancient Guardians are awarded automatically |
 | Legendary | Explicit Legendary monster asset, `RespawnPolicy=RetryUntilCaptured`, `CaptureOpportunityId=sample-secret`; quest node `EncounterGoal=Capture` |
 | Reward bundle | `Id=sample-reward`, configured coins/items/player EXP/monster EXP, achievements and unlocks; optional explicit world completion |
 | Ending | Stable ID/group, `Enabled=true`, conditions requiring the appropriate terminal quest/choice, priority, optional fallback and reward |
@@ -197,10 +197,14 @@ the existing battle checkpoint, and reloading requires its original valid defini
 Changing that content incompatibly preserves the checkpoint and reports an error.
 
 New scenario battles record location completion without running retained node flags, boss Prism
-grants or legacy story callbacks. Configure those rewards explicitly. Guardian companion
-acquisition is a deliberate `GrantGuardianCompanion` opt-in using the existing acquisition and
-capacity rules. Battle EXP, capture checks, skills, recovery and animation presentation remain in
-the existing combat owners.
+grants or legacy story callbacks. Configure those rewards explicitly. Every Ancient Guardian in
+a successfully defeated Boss team grants its one-time companion reward, including non-leading
+members. Newly earned guardians start at level 1, Stage 1, with normal authored starting stats.
+The hidden serialized `GrantGuardianCompanion` field remains a legacy team assertion; false no
+longer disables this reward. Capacity checks reserve room for all unique team rewards before
+battle, and the rewards commit with victory. See [guardian companion rewards](guardian-companion-rewards.md).
+Battle EXP, capture checks, skills, recovery and animation presentation remain in the existing
+combat owners.
 
 ## Rewards and progression
 
@@ -273,10 +277,11 @@ Legacy fallback remains available only for retained adventure content. A shared 
 guarantee the lead companion reaches the milestone target.
 
 `MonsterDefinition` has separate encounter/acquisition policies: legacy behavior, authored/encounter
-level, or configured fixed override. Legacy assets retain their original Legendary level-one and
-Guardian acquisition behavior. New definitions can deliberately configure a high-level Legendary
-battle independently of its acquired level. Capture HP eligibility, matching Prisms and Ancient
-Guardian capture restrictions remain in the existing battle rules.
+level, or configured fixed override. Legacy assets retain their original Legendary level-one
+acquisition behavior. New definitions can deliberately configure a high-level Legendary battle
+independently of its acquired level. New guardian victory rewards always start at level 1,
+regardless of an encounter or acquisition-level override. Capture HP eligibility, matching Prisms
+and Ancient Guardian capture restrictions remain in the existing battle rules.
 
 ## Save schema 17
 

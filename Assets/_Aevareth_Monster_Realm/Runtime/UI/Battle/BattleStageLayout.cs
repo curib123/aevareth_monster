@@ -106,7 +106,7 @@ namespace Aevareth.UI
         {
             _map = map;
             enemyStage = enemy != null ? enemy.ResolveEvolutionStage(enemyLevel, enemyStage) : 1;
-            playerStage = player != null ? player.ResolveEvolutionStage(playerLevel, playerStage) : 1;
+            playerStage = player != null ? player.ResolveCompanionEvolutionStage(playerLevel, playerStage) : 1;
             _enemySprite = enemy != null ? enemy.GetCanonicalForStage(enemyStage) : null;
             _playerSprite = player != null ? (_playerVisual != null && _playerVisual.Renderer != null
                 ? player.GetCanonicalForStage(playerStage) : player.GetBackForStage(playerStage)) : null;

@@ -141,6 +141,7 @@ namespace Aevareth.Adventure
             }
             if(HasPendingBattle||Encounter!=null||IsTravelling)return true;
             var active=GetActiveMonster(starterId,monsters);if(active==null)return CommerceFail("Your saved first bond needs its original monster definition.");
+            if(!TryReconcileGuardianRewards(starterId,monsters,maps))return false;
             if(!TryInitializePrisms(commerce,active.Element))return false;
             if(ScenariosEnabled)return TryInitializeScenarios();
             // Empty exploration is a presentation mode, not a destructive save migration.

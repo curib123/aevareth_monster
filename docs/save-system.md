@@ -51,7 +51,7 @@ documents. New optional fields may be added without changing `format`; a higher
 Validation order (nothing live is touched until all pass): file exists, size
 <= 8 MB, is JSON, supported format, matching environment, base64, checksum,
 `JourneyProfileStore` accepts the profile (all legacy versions), `WorldSession`
-accepts the world document (versions 1-19). Failures are classified
+accepts the world document (versions 1-20). Failures are classified
 (`SaveProblem`) with path-free messages.
 
 ## Transactions and recovery
@@ -107,6 +107,22 @@ Versions 1–18 continue to derive companion forms from level unless a new captu
 anchor. Pending battle snapshots add explicit forms under `formVersion = 1`; legacy snapshots
 retain level-derived compatibility. See [wild evolution stages](wild-evolution-stages.md) for
 generation, progression, validation and the native test gate.
+
+## Guardian companions (world schema 20)
+
+New guardian victory rewards reuse `monsterForms` with a Stage 1, level-1 anchor, while guardian
+opponents retain their forced fifth form. The schema advances to 20 even though the field shape
+is unchanged: older clients must reject these saves instead of silently restoring a newly earned
+companion to Stage 5 or rejecting its low-form player battle checkpoint. Versions 1–19 remain
+readable; existing unanchored guardians retain Stage 5 and their earned training.
+
+Guardian ownership, form, starting skills, recovery state and `guardian-monster:<species>` claim
+commit with the successful battle result. A failed save publishes none of the candidate rewards.
+The permanent claim prevents duplicate rewards after replay, reload or releasing the companion.
+At safe adventure initialization, completed canonical guardian nodes can supply missing rewards.
+Capacity-blocked or ambiguous retained-progress records are deferred without consuming a claim.
+See [guardian companion rewards](guardian-companion-rewards.md) for the entitlement and migration
+rules.
 
 ## Home tutorial progress
 

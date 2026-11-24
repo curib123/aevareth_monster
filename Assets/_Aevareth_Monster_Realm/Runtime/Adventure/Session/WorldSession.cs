@@ -13,7 +13,8 @@ namespace Aevareth.Adventure
         private const int ExperienceCurveSaveVersion = 16;
         private const int CampaignFoundationSaveVersion = 18;
         private const int MonsterFormSaveVersion = 19;
-        public const int CurrentSaveVersion = MonsterFormSaveVersion;
+        private const int GuardianCompanionSaveVersion = 20;
+        public const int CurrentSaveVersion = GuardianCompanionSaveVersion;
 
         [Serializable]
         private sealed class ProgressData
@@ -326,14 +327,7 @@ namespace Aevareth.Adventure
                 return false;
             }
             _battleCollectionCatalog = catalog;
-            if (IsGuardianReward(Encounter.Node, Encounter.Enemy) &&
-                !Progress.HasCommerceClaim(GuardianClaim(Encounter.Enemy)) && !WasCaptured(Encounter.Enemy.Id))
-            {
-                string capacity = CollectionCapacityError(Encounter.Enemy, starterId, catalog);
-                if (capacity.Length > 0) { LastError = capacity + " Free a slot before challenging this guardian."; return false; }
-                if (Progress.GetMonsterExperience(Encounter.Enemy.Id) > 0 || Progress.GetAllocation(Encounter.Enemy.Id).Total > 0)
-                { LastError = "Existing guardian progress needs recovery before this challenge."; return false; }
-            }
+            if (!CanReceiveEncounterGuardians(starterId, catalog)) return false;
             if (!string.IsNullOrEmpty(Encounter.CompanionId))
             {
                 if (Encounter.CompanionId == monsterId)
@@ -969,6 +963,7 @@ namespace Aevareth.Adventure
             }
 
             WorldProgress updated = prepared ?? Progress.Copy();
+            var guardianRewards = new List<MonsterDefinition>();
             updated.SetCurrentMap(Encounter.Map.Id);
             updated.PendingItemBattle = null;
             updated.SetCurrentNode(Encounter.Map.Id, Encounter.Node.Id);
@@ -1020,26 +1015,7 @@ namespace Aevareth.Adventure
                         if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Definition, shares[i]);
                 }
             }
-            if (victory && battle != null && battle.Victory && (scenarioEncounter == null || scenarioEncounter.GrantGuardianCompanion) && IsGuardianReward(Encounter.Node, Encounter.Enemy))
-            {
-                string claim = GuardianClaim(Encounter.Enemy);
-                if (!updated.HasCommerceClaim(claim))
-                {
-                    if (!WasCaptured(Encounter.Enemy.Id) && Encounter.Enemy.Id != Encounter.StarterId)
-                    {
-                        string capacity = CollectionCapacityError(Encounter.Enemy, Encounter.StarterId, _battleCollectionCatalog);
-                        if (capacity.Length > 0) { LastError = capacity; return false; }
-                        updated.Capture(Encounter.Enemy.Id);
-                        updated.InitializeMonsterExperience(Encounter.Enemy.Id, Encounter.Enemy.ResolveAcquiredLevel(Encounter.Level));
-                        if (!updated.HasRandomSkills(Encounter.Enemy.Id))
-                            updated.SetSkillSeed(Encounter.Enemy.Id, SkillLearning.Seed(updated.SkillSeed, Encounter.Enemy.Id));
-                        updated.MaterializeSkills(Encounter.Enemy);
-                        updated.SetMonsterHp(Encounter.Enemy.Id, updated.GetMonsterStats(Encounter.Enemy).MaxHp);
-                        updated.ReconcileRecovery(Encounter.Enemy, RecoveryNow);
-                    }
-                    updated.ClaimCommerce(claim);
-                }
-            }
+            if (victory && battle != null && battle.Victory && !GrantDefeatedGuardians(updated, battle, guardianRewards)) return false;
             if (captured)
             {
                 // Any successful capture ends the first-capture lesson's target, in this same atomic save.
@@ -1093,6 +1069,7 @@ namespace Aevareth.Adventure
             if (battle != null) RecoveryRevision++;
             if (completedBeat != null) _pendingStoryChanges.Add(completedBeat);
             LastBattleProgression = progression.AsReadOnly();
+            LastGuardianRewards = guardianRewards.AsReadOnly();
             Encounter = null;
             return true;
         }
@@ -1145,18 +1122,6 @@ namespace Aevareth.Adventure
             Progress = updated;
             return true;
         }
-
-        public bool HasUnclaimedGuardianReward(MapNodeDefinition node) =>
-            node != null && IsGuardianReward(node, node.TrainerMonster) &&
-            !Progress.HasCommerceClaim(GuardianClaim(node.TrainerMonster));
-
-        private static bool IsGuardianReward(MapNodeDefinition node, MonsterDefinition monster) =>
-            node != null && node.Trigger == NodeTrigger.Boss && monster != null &&
-            monster.Type == MonsterType.AncientGuardian && ValidMonsterId(monster.Id) &&
-            (monster.AcquisitionMethods & MonsterAcquisitionMethods.GuardianVictory) != 0 &&
-            ValidCommerceToken(GuardianClaim(monster));
-
-        private static string GuardianClaim(MonsterDefinition monster) => "guardian-monster:" + monster.Id;
 
         private bool IsValidPendingEncounter()
         {

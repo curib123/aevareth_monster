@@ -96,13 +96,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void LockedSpeciesAndGuardiansRetainTheirForcedForms()
+        public void LockedSpeciesKeepForcedFormsWhileGuardianAnchorsUseCompanionForms()
         {
             var session = Write(Fixture(90, 1, 90));
             _monster.LockedEvolutionStage = 3;
             Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(3));
             _monster.Type = MonsterType.AncientGuardian;
-            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(5));
+            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(1));
+            Assert.That(_monster.GetEvolutionStage(90), Is.EqualTo(5), "The guardian encounter keeps its forced form.");
         }
 
         [Test]

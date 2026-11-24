@@ -42,7 +42,14 @@ namespace Aevareth.UI
         {
             _catalog=RealmAdventureCatalog.Load();_commerce=CommerceCatalog.Load();
             if(_home!=null&&Session!=null&&!Session.HasPendingBattle&&_catalog!=null&&_commerce!=null)
-                if(!Session.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters,_maps))_home.ReportRecoveryError(Session.LastError);
+            {
+                var session=Session;var previous=session.Progress;
+                bool initialized=session.TryInitializeAdventure(_catalog,_commerce,Starter,_monsters,_maps);
+                string error=session.LastError;
+                // Home may have bound before the historical Guardian rewards were committed.
+                if(!ReferenceEquals(previous,session.Progress))_home.RefreshParty();
+                if(!initialized)_home.ReportRecoveryError(error);
+            }
         }
         private bool ResourcesReady()
         {if(_catalog==null)_catalog=RealmAdventureCatalog.Load();if(_commerce==null)_commerce=CommerceCatalog.Load();return _catalog!=null&&_commerce!=null;}

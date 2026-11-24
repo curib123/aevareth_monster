@@ -101,11 +101,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(receipt.Evolutions, Is.Empty);
                 Assert.That(receipt.PointsEarned, Is.EqualTo(MonsterGrowth.PointBudget(10, 5)));
                 var entry = new MonsterCodexIndex(new[] { _monster }, null, new WorldProgress(), _monster.Id).Entries[0];
-                Assert.That(entry.Forms.Count, Is.EqualTo(1));
-                Assert.That(entry.Forms[0].Stage, Is.EqualTo(5));
-                Assert.That(entry.Forms[0].Unlocked, Is.True);
-                Assert.That(entry.Forms[0].Front, Is.SameAs(front));
-                Assert.That(entry.Forms[0].Back, Is.SameAs(expectedBack));
+                Assert.That(entry.CompanionStage, Is.EqualTo(5), "An unanchored legacy Guardian keeps its owned form.");
+                Assert.That(entry.Forms.Count, Is.EqualTo(5));
+                Assert.That(entry.Forms[4].Stage, Is.EqualTo(5));
+                Assert.That(entry.Forms[4].Unlocked, Is.True);
+                Assert.That(entry.Forms[4].Front, Is.SameAs(front));
+                Assert.That(entry.Forms[4].Back, Is.SameAs(expectedBack));
             }
             finally { Object.DestroyImmediate(front); Object.DestroyImmediate(back); Object.DestroyImmediate(texture); }
         }

@@ -91,7 +91,7 @@ namespace Aevareth.Adventure
         public EncounterLevelPolicy EncounterLevelRule;
         [Tooltip("Legacy preserves existing acquisition rules. Encounter keeps the battle level; Fixed uses AcquiredLevelOverride.")]
         public AcquisitionLevelPolicy AcquiredLevelRule;
-        [Tooltip("Zero follows level-based forms. Guardians always use stage five.")]
+        [Tooltip("Zero follows level-based forms. Guardian opponents use stage five; newly earned companions grow from their saved first form.")]
         [Range(0, 5)] public int LockedEvolutionStage;
 
         public int ResolveEncounterLevel(int authoredLevel)
@@ -151,6 +151,24 @@ namespace Aevareth.Adventure
             return stage;
         }
 
+        public int GetCompanionEvolutionStage(int level) => Type == MonsterType.AncientGuardian
+            ? MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0))
+            : GetEvolutionStage(level);
+
+        // Legacy guardians may use Front for their fifth form without an evolution array.
+        public bool HasCompanionEvolutionStage(int stage) => Type == MonsterType.AncientGuardian
+            ? stage >= 1 && stage <= 5 && (stage == 5 || stage <= Mathf.Max(1, EvolutionFront?.Length ?? 0))
+            : HasEvolutionStage(stage);
+
+        /// <summary>Explicit guardian companion forms can grow; zero preserves legacy fifth-form checkpoints.</summary>
+        public int ResolveCompanionEvolutionStage(int level, int stage = 0)
+        {
+            if (stage == 0) return GetEvolutionStage(level);
+            if (!HasCompanionEvolutionStage(stage))
+                throw new ArgumentOutOfRangeException(nameof(stage), "This companion does not support the requested evolution form.");
+            return stage;
+        }
+
         public int RollWildEvolutionStage(int level, int seed, int[] stageWeights = null)
         {
             int maximum = GetEvolutionStage(level);
@@ -173,7 +191,7 @@ namespace Aevareth.Adventure
 
         public Sprite GetFrontForStage(int stage)
         {
-            int index = ResolveEvolutionStage(1, stage) - 1;
+            int index = ResolveCompanionEvolutionStage(1, stage) - 1;
             return EvolutionFront != null && index < EvolutionFront.Length && EvolutionFront[index] != null ? EvolutionFront[index] : Front;
         }
         public Sprite GetCanonicalForLevel(int level) => GetFrontForLevel(level);
@@ -184,7 +202,7 @@ namespace Aevareth.Adventure
 
         public Sprite GetBackForStage(int stage)
         {
-            int index = ResolveEvolutionStage(1, stage) - 1;
+            int index = ResolveCompanionEvolutionStage(1, stage) - 1;
             if (BattlePresentation != null && index < BattlePresentation.Length && BattlePresentation[index].IsValid)
                 return GetCanonicalForStage(stage);
             return EvolutionBack != null && index < EvolutionBack.Length && EvolutionBack[index] != null
@@ -196,7 +214,7 @@ namespace Aevareth.Adventure
 
         public MonsterBattlePresentation GetBattlePresentationForStage(int stage)
         {
-            int index = ResolveEvolutionStage(1, stage) - 1;
+            int index = ResolveCompanionEvolutionStage(1, stage) - 1;
             return BattlePresentation != null && index < BattlePresentation.Length && BattlePresentation[index].IsValid
                 ? BattlePresentation[index] : MonsterBattlePresentation.Grounded;
         }

@@ -111,7 +111,7 @@ namespace Aevareth.Adventure
             _enemyDefinition = enemy;
             PlayerLevel = MonsterGrowth.ClampLevel(playerLevel);
             EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
-            PlayerStage = player.ResolveEvolutionStage(PlayerLevel, playerStage);
+            PlayerStage = player.ResolveCompanionEvolutionStage(PlayerLevel, playerStage);
             EnemyStage = enemy.ResolveEvolutionStage(EnemyLevel, enemyStage);
             if (!isTrainer && EnemyStage > enemy.GetEvolutionStage(EnemyLevel))
                 throw new ArgumentOutOfRangeException(nameof(enemyStage), "A wild form must be eligible at its encounter level.");

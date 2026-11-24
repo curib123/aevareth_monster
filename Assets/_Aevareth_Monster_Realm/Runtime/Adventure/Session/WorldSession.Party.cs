@@ -155,13 +155,17 @@ namespace Aevareth.Adventure
         }
 
         /// <summary>Evaluate acquisition without changing ownership or consuming resources.</summary>
-        public string CollectionCapacityError(MonsterDefinition candidate, string starterId, MonsterDefinition[] catalog)
+        public string CollectionCapacityError(MonsterDefinition candidate, string starterId, MonsterDefinition[] catalog) =>
+            CollectionCapacityError(candidate, starterId, catalog, Progress);
+
+        private static string CollectionCapacityError(MonsterDefinition candidate, string starterId,
+            MonsterDefinition[] catalog, WorldProgress progress)
         {
             if (candidate == null || !ValidMonsterId(candidate.Id) || !Elements.IsValid(candidate.Element))
                 return "This companion is unavailable.";
             var ids = new HashSet<string>(StringComparer.Ordinal);
             if (ValidMonsterId(starterId)) ids.Add(starterId);
-            foreach (string id in Progress.CapturedMonsterIds) ids.Add(id);
+            foreach (string id in progress.CapturedMonsterIds) ids.Add(id);
             if (ids.Contains(candidate.Id)) return string.Empty;
             if (ids.Count >= CollectionCapacity) return "Your monster collection is full.";
             var byId = new Dictionary<string, MonsterDefinition>(StringComparer.Ordinal);

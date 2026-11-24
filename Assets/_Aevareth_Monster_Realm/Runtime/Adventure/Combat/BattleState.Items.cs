@@ -485,7 +485,7 @@ namespace Aevareth.Adventure
                 var skills=SavedSkills(saved.moves,definition,saved.level,saved.stats.Stats);var uses=new Dictionary<string,int>(StringComparer.Ordinal);
                 foreach(var skill in skills)uses.Add(skill.Id,skill.MaxUses);
                 RestoreMoves(saved.moves,skills,uses);
-                battle._playerParty.Add(new PartyFighter{Definition=definition,Level=saved.level,Stage=definition.ResolveEvolutionStage(saved.level,saved.stage),Fighter=fighter,Skills=skills,Uses=uses,
+                battle._playerParty.Add(new PartyFighter{Definition=definition,Level=saved.level,Stage=definition.ResolveCompanionEvolutionStage(saved.level,saved.stage),Fighter=fighter,Skills=skills,Uses=uses,
                     DamageDealt=saved.damageDealt,DamageToShield=saved.damageToShield,DamageReceived=saved.damageReceived,ShieldAbsorbed=saved.shieldAbsorbed,HealingPerformed=saved.healingPerformed,
                     SupportActions=saved.supportActions,MeaningfulActions=saved.meaningfulActions,SupportMask=saved.supportMask});
             }

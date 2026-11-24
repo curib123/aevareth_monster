@@ -120,9 +120,8 @@ namespace Aevareth.Adventure
                         errors.Add(owner + ": " + teamError);
                     if (encounter.GrantGuardianCompanion &&
                         (node.Trigger != NodeTrigger.Boss || !node.TryGetTrainerTeam(out var guardianTeam, out _) ||
-                         guardianTeam[0].Monster.Type != MonsterType.AncientGuardian ||
-                         (guardianTeam[0].Monster.AcquisitionMethods & MonsterAcquisitionMethods.GuardianVictory) == 0))
-                        errors.Add(owner + " can grant a guardian companion only from a Boss whose first team member is an eligible Ancient Guardian.");
+                         !Array.Exists(guardianTeam, member => member.Monster.Type == MonsterType.AncientGuardian)))
+                        errors.Add(owner + " can declare a guardian companion only for a Boss team containing an eligible Ancient Guardian.");
                 }
                 if (encounter.Monster != null && monsters != null && Array.Find(monsters, m => m != null && m.Id == encounter.Monster.Id) == null)
                     errors.Add(owner + " references a monster outside the catalog.");

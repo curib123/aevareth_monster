@@ -16,7 +16,7 @@ namespace Aevareth.Adventure
 
         public BattlePartyMember(MonsterDefinition definition, int level, int currentHp, MonsterStats stats,
             IReadOnlyList<BattleSkill> skills, IReadOnlyDictionary<string, int> remainingUses = null, int stage = 0)
-        { Definition = definition; Level = level; Stage = definition != null ? definition.ResolveEvolutionStage(level, stage) : 0;
+        { Definition = definition; Level = level; Stage = definition != null ? definition.ResolveCompanionEvolutionStage(level, stage) : 0;
             CurrentHp = currentHp; Stats = stats; Skills = skills; RemainingUses = remainingUses; }
     }
 
