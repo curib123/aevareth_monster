@@ -149,7 +149,9 @@ namespace Aevareth.Editor
                         if (existing.Any(monster => monster == null) || !new HashSet<MonsterDefinition>(existing).SetEquals(prior.Values)) continue;
                         int first = array.arraySize; array.arraySize += additions.Count;
                         for (int index = 0; index < additions.Count; index++) array.GetArrayElementAtIndex(first + index).objectReferenceValue = additions[index];
-                        changed |= data.ApplyModifiedPropertiesWithoutUndo();
+                        if (!data.ApplyModifiedPropertiesWithoutUndo()) continue;
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(owner);
+                        changed = true;
                     }
                 }
                 return changed;
