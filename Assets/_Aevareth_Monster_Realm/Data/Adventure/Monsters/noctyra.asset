@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: noctyra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: noctyra
-  DisplayName: Noctyra
-  FamilyDescription: Noctyras keep watch from shadowed branches. Their soft calls
-    pass through the trees when evening settles.
+  DisplayName: Hexbone
+  FamilyDescription: A bone-armored sorcerer that channels violet soul fire through crystals, skulls and a spectral staff.
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread

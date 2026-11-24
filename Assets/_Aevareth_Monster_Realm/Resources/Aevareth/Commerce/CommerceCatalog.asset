@@ -482,7 +482,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 93022e6d830948b1a3aed7cac32bb126, type: 3}
+    Icon: {fileID: 21300000, guid: f870017292db52988765bfad15d60952, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-terra-crown-badlands
@@ -493,7 +493,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 0f8cd8eb5aa449fcb480297693fb627e, type: 3}
+    Icon: {fileID: 21300000, guid: 8ba2fa57d42b52fb9dfa9a600e4c6ce7, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-tideglass-coast
@@ -504,7 +504,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 6cd54ed168bb435ab912be6bd82dbaf2, type: 3}
+    Icon: {fileID: 21300000, guid: 634a841cfcae54b8906a231aa5f6f3f0, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-emberfall-peaks
@@ -515,7 +515,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 73da66296de04872b2c9930d5133cee4, type: 3}
+    Icon: {fileID: 21300000, guid: dca3c227919e52f1bb9e032e08722891, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-zephyr-heights
@@ -526,7 +526,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 0e960bb7e50c482f8e826f1396aca69e, type: 3}
+    Icon: {fileID: 21300000, guid: 815a1f3b7e6e5e39a9c81bec0b8597f5, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-cedarheart-grove
@@ -537,7 +537,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: c2f53110e06a454fbfef1638ab1a039a, type: 3}
+    Icon: {fileID: 21300000, guid: 907837b168435356904b6fdcadc2a786, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-frostveil-expanse
@@ -548,7 +548,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: be5ddd921c144e289d0ce948825cbbac, type: 3}
+    Icon: {fileID: 21300000, guid: f2eb4205fd2759f99953725c0b78564d, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-stormforge-reach
@@ -559,7 +559,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 1cc46d4b0d1b4f59bedc00482a638a63, type: 3}
+    Icon: {fileID: 21300000, guid: 635a71eac2d05c24a993516bb1b181f9, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-venomfen-marsh
@@ -570,7 +570,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: c46d461198594e42a4fcaa0c85aa07f1, type: 3}
+    Icon: {fileID: 21300000, guid: f9c41b007b7b521b9812eb8d3c527f25, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-steelcrest-citadel
@@ -581,7 +581,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 22c6ec1c6f7d4bdb93cfffafd52a82e5, type: 3}
+    Icon: {fileID: 21300000, guid: 90dab819fdeb50d48ca14f15514000c9, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-clearpane-terraces
@@ -592,7 +592,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 930dde60b1ac4b23a931037f29213590, type: 3}
+    Icon: {fileID: 21300000, guid: 6ffe88e7a34e5d51b8f3be31d14f3bcc, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-sapphire-spires
@@ -603,7 +603,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 063bad79ba7741b49bc6fdee205d30c8, type: 3}
+    Icon: {fileID: 21300000, guid: d90bd11ef56f513b958a8c9bb951c596, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-neonvault-sanctum
@@ -614,7 +614,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: ad654230a75a4b51a4494664b3464987, type: 3}
+    Icon: {fileID: 21300000, guid: f3d031d6cb0e51e69c5364bff640ef47, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-dawnspire-sanctuary
@@ -625,7 +625,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: b43c04edc8634fdda2cd73066b2f7a21, type: 3}
+    Icon: {fileID: 21300000, guid: 1766e3bc784459beb8cdd11fff476576, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-umbral-hollow
@@ -636,7 +636,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: cff31f365efe487eba60b85f366d2592, type: 3}
+    Icon: {fileID: 21300000, guid: a1f70ee758d45e15bf5c62cc22e7b93a, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-astral-reverie
@@ -647,7 +647,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 4432beb531274fa0b5c3161be17644da, type: 3}
+    Icon: {fileID: 21300000, guid: fdfd433751f85ca1acc39774f634b548, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-dragonspire-aerie
@@ -658,7 +658,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 203dd0c5f3f74e0a82c78f9740f959a9, type: 3}
+    Icon: {fileID: 21300000, guid: 940e5b004ee65dffb6f7d3f7f02ca411, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-mythveil-gardens
@@ -669,7 +669,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: e77ac054dd0f4ceb8b73cde48aede80a, type: 3}
+    Icon: {fileID: 21300000, guid: d912a0e247445ac58f712eab46f66c1b, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-emberfrost-rift
@@ -680,7 +680,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    Icon: {fileID: 21300000, guid: 30fdcf2edc0a5e54a2736ad57670c295, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-prismtide-lagoon
@@ -691,7 +691,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    Icon: {fileID: 21300000, guid: 54b1e8e83aae51bda67a3b3103d1a66d, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-stormroot-wilds
@@ -702,7 +702,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    Icon: {fileID: 21300000, guid: dc320cd8c1345a10ba459c5a8f8c2256, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-twinfold-confluence
@@ -713,7 +713,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    Icon: {fileID: 21300000, guid: 75fb77e024b65a0089a6ef18c09d60d1, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-psionic-crystal-nexus
@@ -724,7 +724,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    Icon: {fileID: 21300000, guid: 6f2f5cf459205623ba5e4ac45b601a3b, type: 3}
     IsPrism: 0
     PrismElement: 0
   - Id: evolution-relic-eclipse-eternum
@@ -735,7 +735,7 @@ MonoBehaviour:
     Effect: 12
     Percent: 1
     DurationTurns: 0
-    Icon: {fileID: 21300000, guid: 28204641e5614bbaaafb1640d5b461da, type: 3}
+    Icon: {fileID: 21300000, guid: 7cf9a05b9d83531d8746c55cce5dad45, type: 3}
     IsPrism: 0
     PrismElement: 0
   _monsterPrice: 250

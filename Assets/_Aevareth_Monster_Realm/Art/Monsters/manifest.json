@@ -1883,17 +1883,17 @@
     },
     {
       "id": "duskmink",
-      "name": "Duskmink",
+      "name": "Duskmew",
       "element": "dark",
-      "identitySource": "docs/element-roster/designs.json",
+      "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/duskmink/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Duskmink",
-          "title": "Dusk Kit",
+          "name": "Duskmew",
+          "title": "Shadow Kit",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_1/front.png",
@@ -1910,16 +1910,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.753179,
+              "transparentFraction": 0.650541,
               "visibleBounds": [
-                83,
-                266,
-                675,
-                768
+                57,
+                226,
+                710,
+                797
               ],
-              "sha256": "64beec5c4e585e8684b28ed448d8ca924c0129e103c7c015c20f78597dce29f1",
+              "sha256": "4f1a5b27768b8afd3240618cdb0f21152f4605a4ccc0e84be02c16e56d5b0d12",
               "spriteName": "Duskmink_Stage01"
             },
             "back": {
@@ -1929,16 +1929,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.753179,
+              "transparentFraction": 0.650541,
               "visibleBounds": [
-                83,
-                266,
-                675,
-                768
+                57,
+                226,
+                710,
+                797
               ],
-              "sha256": "64beec5c4e585e8684b28ed448d8ca924c0129e103c7c015c20f78597dce29f1",
+              "sha256": "4f1a5b27768b8afd3240618cdb0f21152f4605a4ccc0e84be02c16e56d5b0d12",
               "spriteName": "Duskmink_Stage01"
             },
             "canonical": {
@@ -1948,24 +1948,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.753179,
+              "transparentFraction": 0.650541,
               "visibleBounds": [
-                83,
-                266,
-                675,
-                768
+                57,
+                226,
+                710,
+                797
               ],
-              "sha256": "64beec5c4e585e8684b28ed448d8ca924c0129e103c7c015c20f78597dce29f1",
+              "sha256": "4f1a5b27768b8afd3240618cdb0f21152f4605a4ccc0e84be02c16e56d5b0d12",
               "spriteName": "Duskmink_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Umbramink",
-          "title": "Shadow Scout",
+          "name": "Duskriven",
+          "title": "Gloom Prowler",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_2/front.png",
@@ -1982,16 +1982,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.797933,
+              "transparentFraction": 0.61732,
               "visibleBounds": [
-                74,
-                342,
-                703,
-                745
+                54,
+                228,
+                712,
+                795
               ],
-              "sha256": "a0c121c67e7adf4f9bd520a9d79a85d373e2b68e09cc03c9da501d70324649d6",
+              "sha256": "be8685af4db5a4afdfdc16f7e0d574289287f600c26c379e11d84a6e7e3454ce",
               "spriteName": "Duskmink_Stage02"
             },
             "back": {
@@ -2001,16 +2001,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.797933,
+              "transparentFraction": 0.61732,
               "visibleBounds": [
-                74,
-                342,
-                703,
-                745
+                54,
+                228,
+                712,
+                795
               ],
-              "sha256": "a0c121c67e7adf4f9bd520a9d79a85d373e2b68e09cc03c9da501d70324649d6",
+              "sha256": "be8685af4db5a4afdfdc16f7e0d574289287f600c26c379e11d84a6e7e3454ce",
               "spriteName": "Duskmink_Stage02"
             },
             "canonical": {
@@ -2020,24 +2020,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.797933,
+              "transparentFraction": 0.61732,
               "visibleBounds": [
-                74,
-                342,
-                703,
-                745
+                54,
+                228,
+                712,
+                795
               ],
-              "sha256": "a0c121c67e7adf4f9bd520a9d79a85d373e2b68e09cc03c9da501d70324649d6",
+              "sha256": "be8685af4db5a4afdfdc16f7e0d574289287f600c26c379e11d84a6e7e3454ce",
               "spriteName": "Duskmink_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Nyxmarten",
-          "title": "Twilight Prowler",
+          "name": "Nyxfang",
+          "title": "Midnight Stalker",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_3/front.png",
@@ -2054,16 +2054,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.733906,
+              "transparentFraction": 0.588753,
               "visibleBounds": [
-                42,
-                284,
-                720,
-                762
+                53,
+                209,
+                714,
+                814
               ],
-              "sha256": "b8e4017c04550f663dc0633ffebc1bd31771d0895d31904aa32456e3869dbb6a",
+              "sha256": "655111e8fd9d1b2c09d12964c0124d15ae0e99acf418cb05dee098e04331a6c5",
               "spriteName": "Duskmink_Stage03"
             },
             "back": {
@@ -2073,16 +2073,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.733906,
+              "transparentFraction": 0.588753,
               "visibleBounds": [
-                42,
-                284,
-                720,
-                762
+                53,
+                209,
+                714,
+                814
               ],
-              "sha256": "b8e4017c04550f663dc0633ffebc1bd31771d0895d31904aa32456e3869dbb6a",
+              "sha256": "655111e8fd9d1b2c09d12964c0124d15ae0e99acf418cb05dee098e04331a6c5",
               "spriteName": "Duskmink_Stage03"
             },
             "canonical": {
@@ -2092,24 +2092,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.733906,
+              "transparentFraction": 0.588753,
               "visibleBounds": [
-                42,
-                284,
-                720,
-                762
+                53,
+                209,
+                714,
+                814
               ],
-              "sha256": "b8e4017c04550f663dc0633ffebc1bd31771d0895d31904aa32456e3869dbb6a",
+              "sha256": "655111e8fd9d1b2c09d12964c0124d15ae0e99acf418cb05dee098e04331a6c5",
               "spriteName": "Duskmink_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Duskmink Stage 4",
-          "title": "Stage 4",
+          "name": "Umbralyx",
+          "title": "Eclipse Sentinel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_4/front.png",
@@ -2126,16 +2126,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.671237,
+              "transparentFraction": 0.597314,
               "visibleBounds": [
-                48,
-                257,
-                719,
-                789
+                52,
+                206,
+                716,
+                819
               ],
-              "sha256": "45d9985cbabe1b8bbba519725fb0f25e6440032641ec0b30a4a7b0d0fd8d40cb",
+              "sha256": "d3fa389cd780aeb26e547a519d7eee78dcc6d26b18e51cf990ede0856be389f8",
               "spriteName": "Duskmink_Stage04"
             },
             "back": {
@@ -2145,16 +2145,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.671237,
+              "transparentFraction": 0.597314,
               "visibleBounds": [
-                48,
-                257,
-                719,
-                789
+                52,
+                206,
+                716,
+                819
               ],
-              "sha256": "45d9985cbabe1b8bbba519725fb0f25e6440032641ec0b30a4a7b0d0fd8d40cb",
+              "sha256": "d3fa389cd780aeb26e547a519d7eee78dcc6d26b18e51cf990ede0856be389f8",
               "spriteName": "Duskmink_Stage04"
             },
             "canonical": {
@@ -2164,24 +2164,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.671237,
+              "transparentFraction": 0.597314,
               "visibleBounds": [
-                48,
-                257,
-                719,
-                789
+                52,
+                206,
+                716,
+                819
               ],
-              "sha256": "45d9985cbabe1b8bbba519725fb0f25e6440032641ec0b30a4a7b0d0fd8d40cb",
+              "sha256": "d3fa389cd780aeb26e547a519d7eee78dcc6d26b18e51cf990ede0856be389f8",
               "spriteName": "Duskmink_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Duskmink Stage 5",
-          "title": "Stage 5",
+          "name": "Eclipsyra",
+          "title": "Sovereign of the Violet Veil",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskmink/stage_5/front.png",
@@ -2198,16 +2198,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.677504,
+              "transparentFraction": 0.644286,
               "visibleBounds": [
-                46,
-                256,
-                713,
-                772
+                50,
+                268,
+                718,
+                757
               ],
-              "sha256": "9e317a11e9cea6bc0ac06733363e05ee1f450d187aae5e78c46afb3b60c4a9e6",
+              "sha256": "7cd7526cd4e49365bf4c9cfb268042eb3279bbcad44857e1ac6df3c955437097",
               "spriteName": "Duskmink_Stage05"
             },
             "back": {
@@ -2217,16 +2217,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.677504,
+              "transparentFraction": 0.644286,
               "visibleBounds": [
-                46,
-                256,
-                713,
-                772
+                50,
+                268,
+                718,
+                757
               ],
-              "sha256": "9e317a11e9cea6bc0ac06733363e05ee1f450d187aae5e78c46afb3b60c4a9e6",
+              "sha256": "7cd7526cd4e49365bf4c9cfb268042eb3279bbcad44857e1ac6df3c955437097",
               "spriteName": "Duskmink_Stage05"
             },
             "canonical": {
@@ -2236,16 +2236,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.677504,
+              "transparentFraction": 0.644286,
               "visibleBounds": [
-                46,
-                256,
-                713,
-                772
+                50,
+                268,
+                718,
+                757
               ],
-              "sha256": "9e317a11e9cea6bc0ac06733363e05ee1f450d187aae5e78c46afb3b60c4a9e6",
+              "sha256": "7cd7526cd4e49365bf4c9cfb268042eb3279bbcad44857e1ac6df3c955437097",
               "spriteName": "Duskmink_Stage05"
             }
           }
@@ -2254,17 +2254,17 @@
     },
     {
       "id": "noctyra",
-      "name": "Noctyra",
+      "name": "Hexbone",
       "element": "dark",
-      "identitySource": "docs/new-monsters/designs.json",
+      "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/noctyra/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Noctyra",
-          "title": "Dusk Owlet",
+          "name": "Hexbone",
+          "title": "Bone Familiar",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_1/front.png",
@@ -2281,16 +2281,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.760335,
+              "transparentFraction": 0.531503,
               "visibleBounds": [
-                118,
-                256,
-                654,
-                801
+                61,
+                169,
+                707,
+                856
               ],
-              "sha256": "492ce1e287ac724a4dba055868ffe893833d906fb606461a79fbcc6bb108195c",
+              "sha256": "84ed099c8f60e5c28dfcf89b2a0d09bb8d0cfdbb4712f7188655ec468540a118",
               "spriteName": "Noctyra_Stage01"
             },
             "back": {
@@ -2300,16 +2300,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.760335,
+              "transparentFraction": 0.531503,
               "visibleBounds": [
-                118,
-                256,
-                654,
-                801
+                61,
+                169,
+                707,
+                856
               ],
-              "sha256": "492ce1e287ac724a4dba055868ffe893833d906fb606461a79fbcc6bb108195c",
+              "sha256": "84ed099c8f60e5c28dfcf89b2a0d09bb8d0cfdbb4712f7188655ec468540a118",
               "spriteName": "Noctyra_Stage01"
             },
             "canonical": {
@@ -2319,24 +2319,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.760335,
+              "transparentFraction": 0.531503,
               "visibleBounds": [
-                118,
-                256,
-                654,
-                801
+                61,
+                169,
+                707,
+                856
               ],
-              "sha256": "492ce1e287ac724a4dba055868ffe893833d906fb606461a79fbcc6bb108195c",
+              "sha256": "84ed099c8f60e5c28dfcf89b2a0d09bb8d0cfdbb4712f7188655ec468540a118",
               "spriteName": "Noctyra_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Dusklit",
-          "title": "Twilight Glider",
+          "name": "Hexwisp",
+          "title": "Hex Apprentice",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_2/front.png",
@@ -2353,16 +2353,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.73059,
+              "transparentFraction": 0.538558,
               "visibleBounds": [
-                106,
-                214,
-                677,
-                819
+                56,
+                200,
+                713,
+                822
               ],
-              "sha256": "056ca9c546248dfe0dfeba24da1d1e6ed65eeee2f4698d97b014197d480d7e14",
+              "sha256": "1b6f54c9c49c3e2492ced51f47e4a9aedb104b690e4eeedea61798561a322a91",
               "spriteName": "Noctyra_Stage02"
             },
             "back": {
@@ -2372,16 +2372,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.73059,
+              "transparentFraction": 0.538558,
               "visibleBounds": [
-                106,
-                214,
-                677,
-                819
+                56,
+                200,
+                713,
+                822
               ],
-              "sha256": "056ca9c546248dfe0dfeba24da1d1e6ed65eeee2f4698d97b014197d480d7e14",
+              "sha256": "1b6f54c9c49c3e2492ced51f47e4a9aedb104b690e4eeedea61798561a322a91",
               "spriteName": "Noctyra_Stage02"
             },
             "canonical": {
@@ -2391,24 +2391,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.73059,
+              "transparentFraction": 0.538558,
               "visibleBounds": [
-                106,
-                214,
-                677,
-                819
+                56,
+                200,
+                713,
+                822
               ],
-              "sha256": "056ca9c546248dfe0dfeba24da1d1e6ed65eeee2f4698d97b014197d480d7e14",
+              "sha256": "1b6f54c9c49c3e2492ced51f47e4a9aedb104b690e4eeedea61798561a322a91",
               "spriteName": "Noctyra_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Umbraven",
-          "title": "Night Sentinel",
+          "name": "Gravehex",
+          "title": "Skull Staff Adept",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_3/front.png",
@@ -2425,16 +2425,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.697316,
+              "transparentFraction": 0.516412,
               "visibleBounds": [
-                77,
-                236,
-                703,
-                807
+                53,
+                180,
+                714,
+                844
               ],
-              "sha256": "f47dfe8104a8f042345d77aee71db2f9a75f8ee8bbf9275037b94c6a3a30c41f",
+              "sha256": "55a3730b18c42bf76d09bd2a19b5091a706cc9adb7deaaea83174bd88a76afec",
               "spriteName": "Noctyra_Stage03"
             },
             "back": {
@@ -2444,16 +2444,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.697316,
+              "transparentFraction": 0.516412,
               "visibleBounds": [
-                77,
-                236,
-                703,
-                807
+                53,
+                180,
+                714,
+                844
               ],
-              "sha256": "f47dfe8104a8f042345d77aee71db2f9a75f8ee8bbf9275037b94c6a3a30c41f",
+              "sha256": "55a3730b18c42bf76d09bd2a19b5091a706cc9adb7deaaea83174bd88a76afec",
               "spriteName": "Noctyra_Stage03"
             },
             "canonical": {
@@ -2463,24 +2463,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.697316,
+              "transparentFraction": 0.516412,
               "visibleBounds": [
-                77,
-                236,
-                703,
-                807
+                53,
+                180,
+                714,
+                844
               ],
-              "sha256": "f47dfe8104a8f042345d77aee71db2f9a75f8ee8bbf9275037b94c6a3a30c41f",
+              "sha256": "55a3730b18c42bf76d09bd2a19b5091a706cc9adb7deaaea83174bd88a76afec",
               "spriteName": "Noctyra_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Eclipsowl",
-          "title": "Eclipse Guardian",
+          "name": "Ossimancer",
+          "title": "Grave Archmage",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_4/front.png",
@@ -2497,16 +2497,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.712126,
+              "transparentFraction": 0.468115,
               "visibleBounds": [
-                103,
-                218,
-                711,
-                812
+                69,
+                130,
+                699,
+                895
               ],
-              "sha256": "f56b1f06ca51f355d1bd91b8b14ceeb833824e9fbe83689cf435f7135933ea27",
+              "sha256": "784371c0035e4279dbad1bcbbecf4a6aae37dbd29e7778b1f3c78264f672e1ec",
               "spriteName": "Noctyra_Stage04"
             },
             "back": {
@@ -2516,16 +2516,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.712126,
+              "transparentFraction": 0.468115,
               "visibleBounds": [
-                103,
-                218,
-                711,
-                812
+                69,
+                130,
+                699,
+                895
               ],
-              "sha256": "f56b1f06ca51f355d1bd91b8b14ceeb833824e9fbe83689cf435f7135933ea27",
+              "sha256": "784371c0035e4279dbad1bcbbecf4a6aae37dbd29e7778b1f3c78264f672e1ec",
               "spriteName": "Noctyra_Stage04"
             },
             "canonical": {
@@ -2535,24 +2535,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.712126,
+              "transparentFraction": 0.468115,
               "visibleBounds": [
-                103,
-                218,
-                711,
-                812
+                69,
+                130,
+                699,
+                895
               ],
-              "sha256": "f56b1f06ca51f355d1bd91b8b14ceeb833824e9fbe83689cf435f7135933ea27",
+              "sha256": "784371c0035e4279dbad1bcbbecf4a6aae37dbd29e7778b1f3c78264f672e1ec",
               "spriteName": "Noctyra_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Nyctara",
-          "title": "Sovereign of the Velvet Night",
+          "name": "Necrovoid",
+          "title": "Eternal Soul Sovereign",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/noctyra/stage_5/front.png",
@@ -2569,16 +2569,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.65264,
+              "transparentFraction": 0.493881,
               "visibleBounds": [
-                63,
-                216,
-                705,
-                813
+                49,
+                164,
+                719,
+                859
               ],
-              "sha256": "0f75dc4beb8aaf1ae2d91953a40a9d4600647ab785258cccaba5ef07407a9c9a",
+              "sha256": "1952ca6b2f0e4429b1120d25e72273336c8f4731623459e06325708eaa4875f5",
               "spriteName": "Noctyra_Stage05"
             },
             "back": {
@@ -2588,16 +2588,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.65264,
+              "transparentFraction": 0.493881,
               "visibleBounds": [
-                63,
-                216,
-                705,
-                813
+                49,
+                164,
+                719,
+                859
               ],
-              "sha256": "0f75dc4beb8aaf1ae2d91953a40a9d4600647ab785258cccaba5ef07407a9c9a",
+              "sha256": "1952ca6b2f0e4429b1120d25e72273336c8f4731623459e06325708eaa4875f5",
               "spriteName": "Noctyra_Stage05"
             },
             "canonical": {
@@ -2607,16 +2607,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.65264,
+              "transparentFraction": 0.493881,
               "visibleBounds": [
-                63,
-                216,
-                705,
-                813
+                49,
+                164,
+                719,
+                859
               ],
-              "sha256": "0f75dc4beb8aaf1ae2d91953a40a9d4600647ab785258cccaba5ef07407a9c9a",
+              "sha256": "1952ca6b2f0e4429b1120d25e72273336c8f4731623459e06325708eaa4875f5",
               "spriteName": "Noctyra_Stage05"
             }
           }
@@ -2625,17 +2625,17 @@
     },
     {
       "id": "shadillo",
-      "name": "Shadillo",
+      "name": "Wraithhelm",
       "element": "dark",
-      "identitySource": "docs/element-roster/designs.json",
+      "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/shadillo/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Shadillo",
-          "title": "Gloam Pup",
+          "name": "Wraithhelm",
+          "title": "Haunted Helm",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_1/front.png",
@@ -2652,16 +2652,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.766698,
+              "transparentFraction": 0.438488,
               "visibleBounds": [
-                55,
-                291,
-                684,
-                771
+                94,
+                138,
+                673,
+                884
               ],
-              "sha256": "46b59797dea9818f841a1682e4d16f3f9580ef4f2052f93d37bc118844ac9faa",
+              "sha256": "f51db4fd0fc35e456f99be9a18d2fcde822523b8a8cceac2dbf3bde4f0b61a20",
               "spriteName": "Shadillo_Stage01"
             },
             "back": {
@@ -2671,16 +2671,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.766698,
+              "transparentFraction": 0.438488,
               "visibleBounds": [
-                55,
-                291,
-                684,
-                771
+                94,
+                138,
+                673,
+                884
               ],
-              "sha256": "46b59797dea9818f841a1682e4d16f3f9580ef4f2052f93d37bc118844ac9faa",
+              "sha256": "f51db4fd0fc35e456f99be9a18d2fcde822523b8a8cceac2dbf3bde4f0b61a20",
               "spriteName": "Shadillo_Stage01"
             },
             "canonical": {
@@ -2690,24 +2690,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.766698,
+              "transparentFraction": 0.438488,
               "visibleBounds": [
-                55,
-                291,
-                684,
-                771
+                94,
+                138,
+                673,
+                884
               ],
-              "sha256": "46b59797dea9818f841a1682e4d16f3f9580ef4f2052f93d37bc118844ac9faa",
+              "sha256": "f51db4fd0fc35e456f99be9a18d2fcde822523b8a8cceac2dbf3bde4f0b61a20",
               "spriteName": "Shadillo_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Gloamscale",
-          "title": "Scale Scout",
+          "name": "Shadeguard",
+          "title": "Phantom Squire",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_2/front.png",
@@ -2724,16 +2724,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.767067,
+              "transparentFraction": 0.430599,
               "visibleBounds": [
-                45,
-                272,
-                698,
-                754
+                57,
+                151,
+                707,
+                871
               ],
-              "sha256": "f7704bb6bcc04164cefb93a42c79ebafa48b5601c0d3bf2962133e19574e1f68",
+              "sha256": "1d0e2c877885d57e4ac76ad000dee62934d4122bfa25c6550e25deba4da60abb",
               "spriteName": "Shadillo_Stage02"
             },
             "back": {
@@ -2743,16 +2743,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.767067,
+              "transparentFraction": 0.430599,
               "visibleBounds": [
-                45,
-                272,
-                698,
-                754
+                57,
+                151,
+                707,
+                871
               ],
-              "sha256": "f7704bb6bcc04164cefb93a42c79ebafa48b5601c0d3bf2962133e19574e1f68",
+              "sha256": "1d0e2c877885d57e4ac76ad000dee62934d4122bfa25c6550e25deba4da60abb",
               "spriteName": "Shadillo_Stage02"
             },
             "canonical": {
@@ -2762,24 +2762,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.767067,
+              "transparentFraction": 0.430599,
               "visibleBounds": [
-                45,
-                272,
-                698,
-                754
+                57,
+                151,
+                707,
+                871
               ],
-              "sha256": "f7704bb6bcc04164cefb93a42c79ebafa48b5601c0d3bf2962133e19574e1f68",
+              "sha256": "1d0e2c877885d57e4ac76ad000dee62934d4122bfa25c6550e25deba4da60abb",
               "spriteName": "Shadillo_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Umbradillo",
-          "title": "Shadow Shield",
+          "name": "Grimblade",
+          "title": "Spectral Blade",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_3/front.png",
@@ -2798,14 +2798,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.694642,
+              "transparentFraction": 0.45261,
               "visibleBounds": [
-                35,
-                242,
-                725,
-                782
+                52,
+                167,
+                714,
+                857
               ],
-              "sha256": "e4226eac47bbc2e3ceb7ad3dc04ba65f6378f83294c76a53d3be024d32f7e796",
+              "sha256": "c1c6ae0c61e3ebb5e2fe44183d2b764030715e7d7b0542fae5246fadaf31a14b",
               "spriteName": "Shadillo_Stage03"
             },
             "back": {
@@ -2817,14 +2817,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.694642,
+              "transparentFraction": 0.45261,
               "visibleBounds": [
-                35,
-                242,
-                725,
-                782
+                52,
+                167,
+                714,
+                857
               ],
-              "sha256": "e4226eac47bbc2e3ceb7ad3dc04ba65f6378f83294c76a53d3be024d32f7e796",
+              "sha256": "c1c6ae0c61e3ebb5e2fe44183d2b764030715e7d7b0542fae5246fadaf31a14b",
               "spriteName": "Shadillo_Stage03"
             },
             "canonical": {
@@ -2836,22 +2836,22 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.694642,
+              "transparentFraction": 0.45261,
               "visibleBounds": [
-                35,
-                242,
-                725,
-                782
+                52,
+                167,
+                714,
+                857
               ],
-              "sha256": "e4226eac47bbc2e3ceb7ad3dc04ba65f6378f83294c76a53d3be024d32f7e796",
+              "sha256": "c1c6ae0c61e3ebb5e2fe44183d2b764030715e7d7b0542fae5246fadaf31a14b",
               "spriteName": "Shadillo_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Shadillo Stage 4",
-          "title": "Stage 4",
+          "name": "Wraithmarshal",
+          "title": "Wraith Commander",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_4/front.png",
@@ -2868,16 +2868,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.724173,
+              "transparentFraction": 0.371379,
               "visibleBounds": [
-                40,
-                252,
-                727,
-                771
+                54,
+                129,
+                714,
+                895
               ],
-              "sha256": "441180c79592edd0e27ca126240f63b5f2b2b3060e76f5c3d4949ec6bbefc99f",
+              "sha256": "b9e0d6771b6c477e074903c4511471c399ff3d3f064420b116fc1ae472b837a8",
               "spriteName": "Shadillo_Stage04"
             },
             "back": {
@@ -2887,16 +2887,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.724173,
+              "transparentFraction": 0.371379,
               "visibleBounds": [
-                40,
-                252,
-                727,
-                771
+                54,
+                129,
+                714,
+                895
               ],
-              "sha256": "441180c79592edd0e27ca126240f63b5f2b2b3060e76f5c3d4949ec6bbefc99f",
+              "sha256": "b9e0d6771b6c477e074903c4511471c399ff3d3f064420b116fc1ae472b837a8",
               "spriteName": "Shadillo_Stage04"
             },
             "canonical": {
@@ -2906,24 +2906,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.724173,
+              "transparentFraction": 0.371379,
               "visibleBounds": [
-                40,
-                252,
-                727,
-                771
+                54,
+                129,
+                714,
+                895
               ],
-              "sha256": "441180c79592edd0e27ca126240f63b5f2b2b3060e76f5c3d4949ec6bbefc99f",
+              "sha256": "b9e0d6771b6c477e074903c4511471c399ff3d3f064420b116fc1ae472b837a8",
               "spriteName": "Shadillo_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Shadillo Stage 5",
-          "title": "Stage 5",
+          "name": "Ebonreign",
+          "title": "Crown of the Abyss",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shadillo/stage_5/front.png",
@@ -2940,16 +2940,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.741823,
+              "transparentFraction": 0.369062,
               "visibleBounds": [
-                49,
-                252,
-                704,
-                786
+                63,
+                127,
+                711,
+                896
               ],
-              "sha256": "3cf2254a3bbeb090102fcb43f28e1157b0f8ef55640d71fc635cfc75a9025e14",
+              "sha256": "bed78748622e5ba336df3c2703570602e0878dbf90df65e47632b41cf3661329",
               "spriteName": "Shadillo_Stage05"
             },
             "back": {
@@ -2959,16 +2959,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.741823,
+              "transparentFraction": 0.369062,
               "visibleBounds": [
-                49,
-                252,
-                704,
-                786
+                63,
+                127,
+                711,
+                896
               ],
-              "sha256": "3cf2254a3bbeb090102fcb43f28e1157b0f8ef55640d71fc635cfc75a9025e14",
+              "sha256": "bed78748622e5ba336df3c2703570602e0878dbf90df65e47632b41cf3661329",
               "spriteName": "Shadillo_Stage05"
             },
             "canonical": {
@@ -2978,16 +2978,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.741823,
+              "transparentFraction": 0.369062,
               "visibleBounds": [
-                49,
-                252,
-                704,
-                786
+                63,
+                127,
+                711,
+                896
               ],
-              "sha256": "3cf2254a3bbeb090102fcb43f28e1157b0f8ef55640d71fc635cfc75a9025e14",
+              "sha256": "bed78748622e5ba336df3c2703570602e0878dbf90df65e47632b41cf3661329",
               "spriteName": "Shadillo_Stage05"
             }
           }
@@ -2996,17 +2996,17 @@
     },
     {
       "id": "twilup",
-      "name": "Twilup",
+      "name": "Vargloom",
       "element": "dark",
-      "identitySource": "docs/mythic-monsters/designs.json",
+      "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/twilup/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Twilup",
-          "title": "Twin Pup",
+          "name": "Vargloom",
+          "title": "Gloom Cub",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_1/front.png",
@@ -3023,16 +3023,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.746292,
+              "transparentFraction": 0.40846,
               "visibleBounds": [
-                65,
-                281,
-                703,
-                742
+                60,
+                140,
+                706,
+                881
               ],
-              "sha256": "f9d1d1d52f5ef241a616853aba65992451528958c9b9ce1d961ec7c14166742b",
+              "sha256": "6926902811aa83eebd78c258427c1f276718b206d878f1f6313894492f36bfab",
               "spriteName": "Twilup_Stage01"
             },
             "back": {
@@ -3042,16 +3042,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.746292,
+              "transparentFraction": 0.40846,
               "visibleBounds": [
-                65,
-                281,
-                703,
-                742
+                60,
+                140,
+                706,
+                881
               ],
-              "sha256": "f9d1d1d52f5ef241a616853aba65992451528958c9b9ce1d961ec7c14166742b",
+              "sha256": "6926902811aa83eebd78c258427c1f276718b206d878f1f6313894492f36bfab",
               "spriteName": "Twilup_Stage01"
             },
             "canonical": {
@@ -3061,24 +3061,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.746292,
+              "transparentFraction": 0.40846,
               "visibleBounds": [
-                65,
-                281,
-                703,
-                742
+                60,
+                140,
+                706,
+                881
               ],
-              "sha256": "f9d1d1d52f5ef241a616853aba65992451528958c9b9ce1d961ec7c14166742b",
+              "sha256": "6926902811aa83eebd78c258427c1f276718b206d878f1f6313894492f36bfab",
               "spriteName": "Twilup_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Duohowl",
-          "title": "Dusk Howler",
+          "name": "Gloomfang",
+          "title": "Moon Stalker",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_2/front.png",
@@ -3095,16 +3095,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.705809,
+              "transparentFraction": 0.485936,
               "visibleBounds": [
-                33,
-                238,
-                723,
-                784
+                55,
+                177,
+                713,
+                847
               ],
-              "sha256": "7f0be3eaa24891a2dc99c8fca95d9031089d8afa8a2dd2b1865916ac5991a114",
+              "sha256": "0ffd04ab9610cec2facf40b1108b9806a2d1332d8d264f26f5a1231c49a5522c",
               "spriteName": "Twilup_Stage02"
             },
             "back": {
@@ -3114,16 +3114,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.705809,
+              "transparentFraction": 0.485936,
               "visibleBounds": [
-                33,
-                238,
-                723,
-                784
+                55,
+                177,
+                713,
+                847
               ],
-              "sha256": "7f0be3eaa24891a2dc99c8fca95d9031089d8afa8a2dd2b1865916ac5991a114",
+              "sha256": "0ffd04ab9610cec2facf40b1108b9806a2d1332d8d264f26f5a1231c49a5522c",
               "spriteName": "Twilup_Stage02"
             },
             "canonical": {
@@ -3133,24 +3133,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.705809,
+              "transparentFraction": 0.485936,
               "visibleBounds": [
-                33,
-                238,
-                723,
-                784
+                55,
+                177,
+                713,
+                847
               ],
-              "sha256": "7f0be3eaa24891a2dc99c8fca95d9031089d8afa8a2dd2b1865916ac5991a114",
+              "sha256": "0ffd04ab9610cec2facf40b1108b9806a2d1332d8d264f26f5a1231c49a5522c",
               "spriteName": "Twilup_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Orthroven",
-          "title": "Gate Sentinel",
+          "name": "Vargclaw",
+          "title": "Shadow Ripper",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_3/front.png",
@@ -3167,16 +3167,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.708726,
+              "transparentFraction": 0.533666,
               "visibleBounds": [
-                64,
-                255,
-                688,
-                770
+                52,
+                180,
+                716,
+                844
               ],
-              "sha256": "6eaa32d6c0bcdce0eb18fc3a2a39f0411e1bc34e7d3ef204440fb654aee1b19b",
+              "sha256": "c4cb3e475a6ec7081c2d3e0c49fdc2d2a9686eb148df671913241524d38de543",
               "spriteName": "Twilup_Stage03"
             },
             "back": {
@@ -3186,16 +3186,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.708726,
+              "transparentFraction": 0.533666,
               "visibleBounds": [
-                64,
-                255,
-                688,
-                770
+                52,
+                180,
+                716,
+                844
               ],
-              "sha256": "6eaa32d6c0bcdce0eb18fc3a2a39f0411e1bc34e7d3ef204440fb654aee1b19b",
+              "sha256": "c4cb3e475a6ec7081c2d3e0c49fdc2d2a9686eb148df671913241524d38de543",
               "spriteName": "Twilup_Stage03"
             },
             "canonical": {
@@ -3205,24 +3205,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.708726,
+              "transparentFraction": 0.533666,
               "visibleBounds": [
-                64,
-                255,
-                688,
-                770
+                52,
+                180,
+                716,
+                844
               ],
-              "sha256": "6eaa32d6c0bcdce0eb18fc3a2a39f0411e1bc34e7d3ef204440fb654aee1b19b",
+              "sha256": "c4cb3e475a6ec7081c2d3e0c49fdc2d2a9686eb148df671913241524d38de543",
               "spriteName": "Twilup_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Nightwarden",
-          "title": "Twilight Guardian",
+          "name": "Noctivarg",
+          "title": "Night Alpha",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_4/front.png",
@@ -3239,16 +3239,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.735803,
+              "transparentFraction": 0.495799,
               "visibleBounds": [
-                67,
-                263,
-                672,
-                784
+                51,
+                180,
+                717,
+                844
               ],
-              "sha256": "a54120399af90258047a4f732ed62e273b56a6968e455dfc874f3827e4a59514",
+              "sha256": "465500699957d298ed0d8850aa17666bcd84ff71b9de3ec26293ff2156b14871",
               "spriteName": "Twilup_Stage04"
             },
             "back": {
@@ -3258,16 +3258,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.735803,
+              "transparentFraction": 0.495799,
               "visibleBounds": [
-                67,
-                263,
-                672,
-                784
+                51,
+                180,
+                717,
+                844
               ],
-              "sha256": "a54120399af90258047a4f732ed62e273b56a6968e455dfc874f3827e4a59514",
+              "sha256": "465500699957d298ed0d8850aa17666bcd84ff71b9de3ec26293ff2156b14871",
               "spriteName": "Twilup_Stage04"
             },
             "canonical": {
@@ -3277,24 +3277,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.735803,
+              "transparentFraction": 0.495799,
               "visibleBounds": [
-                67,
-                263,
-                672,
-                784
+                51,
+                180,
+                717,
+                844
               ],
-              "sha256": "a54120399af90258047a4f732ed62e273b56a6968e455dfc874f3827e4a59514",
+              "sha256": "465500699957d298ed0d8850aa17666bcd84ff71b9de3ec26293ff2156b14871",
               "spriteName": "Twilup_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Umbrothros",
-          "title": "Sovereign of the Twin Shadows",
+          "name": "Eclipsehowl",
+          "title": "Eclipse Fenrir",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/twilup/stage_5/front.png",
@@ -3311,16 +3311,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.691846,
+              "transparentFraction": 0.436076,
               "visibleBounds": [
-                44,
-                231,
-                641,
-                769
+                50,
+                155,
+                719,
+                869
               ],
-              "sha256": "5b6e8f48df5b65d84ec4bc56b08247b336d1264f82a95a374cd5e522f15a5a58",
+              "sha256": "548c8ca5aeee255106d6194ea94c4c59015f73b526b5812bd80d1e6dbe833c75",
               "spriteName": "Twilup_Stage05"
             },
             "back": {
@@ -3330,16 +3330,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.691846,
+              "transparentFraction": 0.436076,
               "visibleBounds": [
-                44,
-                231,
-                641,
-                769
+                50,
+                155,
+                719,
+                869
               ],
-              "sha256": "5b6e8f48df5b65d84ec4bc56b08247b336d1264f82a95a374cd5e522f15a5a58",
+              "sha256": "548c8ca5aeee255106d6194ea94c4c59015f73b526b5812bd80d1e6dbe833c75",
               "spriteName": "Twilup_Stage05"
             },
             "canonical": {
@@ -3349,16 +3349,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.691846,
+              "transparentFraction": 0.436076,
               "visibleBounds": [
-                44,
-                231,
-                641,
-                769
+                50,
+                155,
+                719,
+                869
               ],
-              "sha256": "5b6e8f48df5b65d84ec4bc56b08247b336d1264f82a95a374cd5e522f15a5a58",
+              "sha256": "548c8ca5aeee255106d6194ea94c4c59015f73b526b5812bd80d1e6dbe833c75",
               "spriteName": "Twilup_Stage05"
             }
           }
@@ -3367,17 +3367,17 @@
     },
     {
       "id": "vesperbat",
-      "name": "Vesperbat",
+      "name": "Nyxdrake",
       "element": "dark",
-      "identitySource": "docs/element-roster/designs.json",
+      "identitySource": "User-supplied Dark-element artwork (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/vesperbat/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Vesperbat",
-          "title": "Twilight Pup",
+          "name": "Nyxdrake",
+          "title": "Shadow Hatchling",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_1/front.png",
@@ -3396,14 +3396,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.786835,
+              "transparentFraction": 0.583464,
               "visibleBounds": [
-                117,
-                219,
-                605,
-                735
+                62,
+                168,
+                705,
+                858
               ],
-              "sha256": "c96d843b99378d7630b240a0cf4f4b1dfe499fe6594e3c0f9ae94ebea3f603c0",
+              "sha256": "b5946fc25d10213ebc60a5131e47fb5eab0ac506304fda542b11621ad56752f3",
               "spriteName": "Vesperbat_Stage01"
             },
             "back": {
@@ -3415,14 +3415,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.786835,
+              "transparentFraction": 0.583464,
               "visibleBounds": [
-                117,
-                219,
-                605,
-                735
+                62,
+                168,
+                705,
+                858
               ],
-              "sha256": "c96d843b99378d7630b240a0cf4f4b1dfe499fe6594e3c0f9ae94ebea3f603c0",
+              "sha256": "b5946fc25d10213ebc60a5131e47fb5eab0ac506304fda542b11621ad56752f3",
               "spriteName": "Vesperbat_Stage01"
             },
             "canonical": {
@@ -3434,22 +3434,22 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.786835,
+              "transparentFraction": 0.583464,
               "visibleBounds": [
-                117,
-                219,
-                605,
-                735
+                62,
+                168,
+                705,
+                858
               ],
-              "sha256": "c96d843b99378d7630b240a0cf4f4b1dfe499fe6594e3c0f9ae94ebea3f603c0",
+              "sha256": "b5946fc25d10213ebc60a5131e47fb5eab0ac506304fda542b11621ad56752f3",
               "spriteName": "Vesperbat_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Duskwing",
-          "title": "Dusk Glider",
+          "name": "Gloamwyrm",
+          "title": "Dusk Wyrm",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_2/front.png",
@@ -3468,14 +3468,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.807374,
+              "transparentFraction": 0.651059,
               "visibleBounds": [
-                64,
-                279,
-                686,
-                749
+                55,
+                231,
+                713,
+                795
               ],
-              "sha256": "a5d01c987d4637419a768ce2cfad45c82ffd588a00b6069b6eaecde416e8e892",
+              "sha256": "da1b24a6b7ff9ac8858793f74190ce602d5ff90a759e5ae407f1bde0c6459921",
               "spriteName": "Vesperbat_Stage02"
             },
             "back": {
@@ -3487,14 +3487,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.807374,
+              "transparentFraction": 0.651059,
               "visibleBounds": [
-                64,
-                279,
-                686,
-                749
+                55,
+                231,
+                713,
+                795
               ],
-              "sha256": "a5d01c987d4637419a768ce2cfad45c82ffd588a00b6069b6eaecde416e8e892",
+              "sha256": "da1b24a6b7ff9ac8858793f74190ce602d5ff90a759e5ae407f1bde0c6459921",
               "spriteName": "Vesperbat_Stage02"
             },
             "canonical": {
@@ -3506,22 +3506,22 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.807374,
+              "transparentFraction": 0.651059,
               "visibleBounds": [
-                64,
-                279,
-                686,
-                749
+                55,
+                231,
+                713,
+                795
               ],
-              "sha256": "a5d01c987d4637419a768ce2cfad45c82ffd588a00b6069b6eaecde416e8e892",
+              "sha256": "da1b24a6b7ff9ac8858793f74190ce602d5ff90a759e5ae407f1bde0c6459921",
               "spriteName": "Vesperbat_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Nightveil",
-          "title": "Night Sentinel",
+          "name": "Dreadrake",
+          "title": "Abyss Drake",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_3/front.png",
@@ -3538,16 +3538,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.76284,
+              "transparentFraction": 0.677064,
               "visibleBounds": [
-                45,
-                218,
-                684,
+                52,
+                258,
+                715,
                 768
               ],
-              "sha256": "30c91444b82f5841db7e6f930b88fe6b110c57a0531e03a61243de4c047b68bf",
+              "sha256": "5c36d2e458d80a02e5909d6ed49d683f219cebe0fdca30c3693016213c611c31",
               "spriteName": "Vesperbat_Stage03"
             },
             "back": {
@@ -3557,16 +3557,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.76284,
+              "transparentFraction": 0.677064,
               "visibleBounds": [
-                45,
-                218,
-                684,
+                52,
+                258,
+                715,
                 768
               ],
-              "sha256": "30c91444b82f5841db7e6f930b88fe6b110c57a0531e03a61243de4c047b68bf",
+              "sha256": "5c36d2e458d80a02e5909d6ed49d683f219cebe0fdca30c3693016213c611c31",
               "spriteName": "Vesperbat_Stage03"
             },
             "canonical": {
@@ -3576,24 +3576,24 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.76284,
+              "transparentFraction": 0.677064,
               "visibleBounds": [
-                45,
-                218,
-                684,
+                52,
+                258,
+                715,
                 768
               ],
-              "sha256": "30c91444b82f5841db7e6f930b88fe6b110c57a0531e03a61243de4c047b68bf",
+              "sha256": "5c36d2e458d80a02e5909d6ed49d683f219cebe0fdca30c3693016213c611c31",
               "spriteName": "Vesperbat_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Vesperion",
-          "title": "Velvet Wing",
+          "name": "Umbravyrn",
+          "title": "Obsidian Dragon",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_4/front.png",
@@ -3612,14 +3612,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.750432,
+              "transparentFraction": 0.640199,
               "visibleBounds": [
-                67,
-                224,
-                679,
-                770
+                51,
+                235,
+                716,
+                791
               ],
-              "sha256": "71c938f1743db5a4f137fe0b2b3d60db1e1efb5479e539bd4507d768314a1154",
+              "sha256": "9faf9eaef4d79d972705c75a10a1459f107e9a84c0adee62e26fc6c70692c745",
               "spriteName": "Vesperbat_Stage04"
             },
             "back": {
@@ -3631,14 +3631,14 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.750432,
+              "transparentFraction": 0.640199,
               "visibleBounds": [
-                67,
-                224,
-                679,
-                770
+                51,
+                235,
+                716,
+                791
               ],
-              "sha256": "71c938f1743db5a4f137fe0b2b3d60db1e1efb5479e539bd4507d768314a1154",
+              "sha256": "9faf9eaef4d79d972705c75a10a1459f107e9a84c0adee62e26fc6c70692c745",
               "spriteName": "Vesperbat_Stage04"
             },
             "canonical": {
@@ -3650,22 +3650,22 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.750432,
+              "transparentFraction": 0.640199,
               "visibleBounds": [
-                67,
-                224,
-                679,
-                770
+                51,
+                235,
+                716,
+                791
               ],
-              "sha256": "71c938f1743db5a4f137fe0b2b3d60db1e1efb5479e539bd4507d768314a1154",
+              "sha256": "9faf9eaef4d79d972705c75a10a1459f107e9a84c0adee62e26fc6c70692c745",
               "spriteName": "Vesperbat_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Vesperbat Stage 5",
-          "title": "Stage 5",
+          "name": "Nyxaroth",
+          "title": "Sovereign of the Void",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/vesperbat/stage_5/front.png",
@@ -3682,16 +3682,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.731214,
+              "transparentFraction": 0.609818,
               "visibleBounds": [
-                78,
-                280,
-                699,
-                751
+                50,
+                250,
+                717,
+                775
               ],
-              "sha256": "523c525cd81a64652cf9e0be73cc358447b4fbea542bf741cee7dae87969cc18",
+              "sha256": "0b934131f45135e43875e539bddf84b23be931666538fed65102cf75a1d26856",
               "spriteName": "Vesperbat_Stage05"
             },
             "back": {
@@ -3701,16 +3701,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.731214,
+              "transparentFraction": 0.609818,
               "visibleBounds": [
-                78,
-                280,
-                699,
-                751
+                50,
+                250,
+                717,
+                775
               ],
-              "sha256": "523c525cd81a64652cf9e0be73cc358447b4fbea542bf741cee7dae87969cc18",
+              "sha256": "0b934131f45135e43875e539bddf84b23be931666538fed65102cf75a1d26856",
               "spriteName": "Vesperbat_Stage05"
             },
             "canonical": {
@@ -3720,16 +3720,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.731214,
+              "transparentFraction": 0.609818,
               "visibleBounds": [
-                78,
-                280,
-                699,
-                751
+                50,
+                250,
+                717,
+                775
               ],
-              "sha256": "523c525cd81a64652cf9e0be73cc358447b4fbea542bf741cee7dae87969cc18",
+              "sha256": "0b934131f45135e43875e539bddf84b23be931666538fed65102cf75a1d26856",
               "spriteName": "Vesperbat_Stage05"
             }
           }

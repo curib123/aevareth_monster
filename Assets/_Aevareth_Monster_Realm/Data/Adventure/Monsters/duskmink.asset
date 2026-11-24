@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: duskmink
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: duskmink
-  DisplayName: Duskmink
-  FamilyDescription: Duskminks emerge as the last light fades, leaving delicate tracks
-    along the quiet edges of the forest.
+  DisplayName: Duskmew
+  FamilyDescription: A small shadow familiar with violet crystal armor and a swirling plume of dark energy. Its ultimate form unfurls arcane wings.
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread
