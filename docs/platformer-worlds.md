@@ -260,7 +260,7 @@ the pre-change baseline. No Android device validation was performed.
 | World | Final Ancient Guardian | Hidden Legendary |
 | --- | --- | --- |
 | Verdant Reach | Oakwarden | Titania – Queen of the Fairies |
-| Tideglass Coast | Abysswarden | Selendra |
+| Tideglass Coast | Abysswarden | Poseidon – God of Ocean |
 | Emberfall Peaks | Emberwarden | Fengyra |
 | Zephyr Heights | Galewarden | Garuvia |
 | Stormforge Reach | Stormwarden | Raijun |

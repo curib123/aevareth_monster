@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: selendra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: selendra
-  DisplayName: Selendra
-  FamilyDescription: A mystical seal pup inspired by Celtic selkie folklore, wearing
-    moonlit silver wave motifs, associated with the water realm.
+  DisplayName: Poseidon – God of Ocean
+  FamilyDescription: A gold-crowned sea dragon that commands the tides. Its ultimate form wields a trident.
   Element: 1
   SkillProgression:
   - water-pressure-needle

@@ -20062,17 +20062,17 @@
     },
     {
       "id": "selendra",
-      "name": "Selendra",
+      "name": "Poseidon – God of Ocean",
       "element": "water",
       "type": "Legendary",
-      "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra",
+      "identitySource": "User-supplied Poseidon Sea God Evolution Lineup.png (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "stages": [
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Selendra",
+          "name": "Poseidon – God of Ocean",
           "title": "Stage 1",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
@@ -20089,16 +20089,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.71682,
+              "transparentFraction": 0.704549,
               "visibleBounds": [
-                62,
+                115,
                 235,
-                716,
+                664,
                 788
               ],
-              "sha256": "4216eff3456bb11ed091126675aa863ee96daf656a39e4356a0b2ac20e1c1580",
+              "sha256": "732726c077d04b07fddaad5f674207c47daff7a9778aa2b8afdd298f32eba330",
               "spriteName": "Selendra_Stage01"
             },
             "back": {
@@ -20108,16 +20108,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.71682,
+              "transparentFraction": 0.704549,
               "visibleBounds": [
-                62,
+                115,
                 235,
-                716,
+                664,
                 788
               ],
-              "sha256": "4216eff3456bb11ed091126675aa863ee96daf656a39e4356a0b2ac20e1c1580",
+              "sha256": "732726c077d04b07fddaad5f674207c47daff7a9778aa2b8afdd298f32eba330",
               "spriteName": "Selendra_Stage01"
             },
             "canonical": {
@@ -20127,16 +20127,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.71682,
+              "transparentFraction": 0.704549,
               "visibleBounds": [
-                62,
+                115,
                 235,
-                716,
+                664,
                 788
               ],
-              "sha256": "4216eff3456bb11ed091126675aa863ee96daf656a39e4356a0b2ac20e1c1580",
+              "sha256": "732726c077d04b07fddaad5f674207c47daff7a9778aa2b8afdd298f32eba330",
               "spriteName": "Selendra_Stage01"
             }
           }
@@ -20144,7 +20144,7 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Selendra",
+          "name": "Poseidon – God of Ocean",
           "title": "Stage 2",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
@@ -20161,16 +20161,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.713102,
+              "transparentFraction": 0.659312,
               "visibleBounds": [
-                80,
-                218,
-                688,
-                806
+                84,
+                219,
+                684,
+                805
               ],
-              "sha256": "4235491a49e70d45b4d18397b6ceb8b3faffb81aab2c549af840e037759dd409",
+              "sha256": "5ab09a725e001e0d9a8f781a3bba647d0c1ece08a6dd811687fc038a3a13f348",
               "spriteName": "Selendra_Stage02"
             },
             "back": {
@@ -20180,16 +20180,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.713102,
+              "transparentFraction": 0.659312,
               "visibleBounds": [
-                80,
-                218,
-                688,
-                806
+                84,
+                219,
+                684,
+                805
               ],
-              "sha256": "4235491a49e70d45b4d18397b6ceb8b3faffb81aab2c549af840e037759dd409",
+              "sha256": "5ab09a725e001e0d9a8f781a3bba647d0c1ece08a6dd811687fc038a3a13f348",
               "spriteName": "Selendra_Stage02"
             },
             "canonical": {
@@ -20199,16 +20199,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.713102,
+              "transparentFraction": 0.659312,
               "visibleBounds": [
-                80,
-                218,
-                688,
-                806
+                84,
+                219,
+                684,
+                805
               ],
-              "sha256": "4235491a49e70d45b4d18397b6ceb8b3faffb81aab2c549af840e037759dd409",
+              "sha256": "5ab09a725e001e0d9a8f781a3bba647d0c1ece08a6dd811687fc038a3a13f348",
               "spriteName": "Selendra_Stage02"
             }
           }
@@ -20216,7 +20216,7 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Selendra",
+          "name": "Poseidon – God of Ocean",
           "title": "Stage 3",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
@@ -20233,16 +20233,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.719652,
+              "transparentFraction": 0.697076,
               "visibleBounds": [
                 106,
-                242,
+                244,
                 697,
-                798
+                797
               ],
-              "sha256": "b3be4435581ee52547c13888ad99e02be8ad8036c8edb4a4eab752f1f1624ed0",
+              "sha256": "810643522f8a627a0c72eb2fc4b689be8d103c006147d0550c0ab08551c228be",
               "spriteName": "Selendra_Stage03"
             },
             "back": {
@@ -20252,16 +20252,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.719652,
+              "transparentFraction": 0.697076,
               "visibleBounds": [
                 106,
-                242,
+                244,
                 697,
-                798
+                797
               ],
-              "sha256": "b3be4435581ee52547c13888ad99e02be8ad8036c8edb4a4eab752f1f1624ed0",
+              "sha256": "810643522f8a627a0c72eb2fc4b689be8d103c006147d0550c0ab08551c228be",
               "spriteName": "Selendra_Stage03"
             },
             "canonical": {
@@ -20271,16 +20271,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.719652,
+              "transparentFraction": 0.697076,
               "visibleBounds": [
                 106,
-                242,
+                244,
                 697,
-                798
+                797
               ],
-              "sha256": "b3be4435581ee52547c13888ad99e02be8ad8036c8edb4a4eab752f1f1624ed0",
+              "sha256": "810643522f8a627a0c72eb2fc4b689be8d103c006147d0550c0ab08551c228be",
               "spriteName": "Selendra_Stage03"
             }
           }
@@ -20288,7 +20288,7 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Selendra",
+          "name": "Poseidon – God of Ocean",
           "title": "Stage 4",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
@@ -20305,16 +20305,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673026,
+              "transparentFraction": 0.661886,
               "visibleBounds": [
                 89,
-                219,
+                278,
                 719,
                 820
               ],
-              "sha256": "25980c09666299a9cbfd8bcbd1b71f3b2aa1fdda9bcf09a041b47a97c07ccf69",
+              "sha256": "90b8fec6d747ea3806061856657bdc1ac0024c12585d3c5d6855a209cb7666e3",
               "spriteName": "Selendra_Stage04"
             },
             "back": {
@@ -20324,16 +20324,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673026,
+              "transparentFraction": 0.661886,
               "visibleBounds": [
                 89,
-                219,
+                278,
                 719,
                 820
               ],
-              "sha256": "25980c09666299a9cbfd8bcbd1b71f3b2aa1fdda9bcf09a041b47a97c07ccf69",
+              "sha256": "90b8fec6d747ea3806061856657bdc1ac0024c12585d3c5d6855a209cb7666e3",
               "spriteName": "Selendra_Stage04"
             },
             "canonical": {
@@ -20343,16 +20343,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673026,
+              "transparentFraction": 0.661886,
               "visibleBounds": [
                 89,
-                219,
+                278,
                 719,
                 820
               ],
-              "sha256": "25980c09666299a9cbfd8bcbd1b71f3b2aa1fdda9bcf09a041b47a97c07ccf69",
+              "sha256": "90b8fec6d747ea3806061856657bdc1ac0024c12585d3c5d6855a209cb7666e3",
               "spriteName": "Selendra_Stage04"
             }
           }
@@ -20360,7 +20360,7 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Selendra",
+          "name": "Poseidon – God of Ocean",
           "title": "Stage 5",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
@@ -20377,16 +20377,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.694866,
+              "transparentFraction": 0.668456,
               "visibleBounds": [
-                89,
-                227,
+                88,
+                244,
                 716,
                 785
               ],
-              "sha256": "a711b2e611d2341c815b05c06574b5c7f1d11350ae23960a5449921496ae488c",
+              "sha256": "b34c79cd91069371a9538a54520433f710b568144719ebfd16bcc1a07eec0017",
               "spriteName": "Selendra_Stage05"
             },
             "back": {
@@ -20396,16 +20396,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.694866,
+              "transparentFraction": 0.668456,
               "visibleBounds": [
-                89,
-                227,
+                88,
+                244,
                 716,
                 785
               ],
-              "sha256": "a711b2e611d2341c815b05c06574b5c7f1d11350ae23960a5449921496ae488c",
+              "sha256": "b34c79cd91069371a9538a54520433f710b568144719ebfd16bcc1a07eec0017",
               "spriteName": "Selendra_Stage05"
             },
             "canonical": {
@@ -20415,16 +20415,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.694866,
+              "transparentFraction": 0.668456,
               "visibleBounds": [
-                89,
-                227,
+                88,
+                244,
                 716,
                 785
               ],
-              "sha256": "a711b2e611d2341c815b05c06574b5c7f1d11350ae23960a5449921496ae488c",
+              "sha256": "b34c79cd91069371a9538a54520433f710b568144719ebfd16bcc1a07eec0017",
               "spriteName": "Selendra_Stage05"
             }
           }
