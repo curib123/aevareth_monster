@@ -71,7 +71,8 @@ namespace Aevareth.Editor
             foreach (var monster in monsters)
             {
                 var type = ProductionType(monster);
-                if (!ManifestElements.Contains(monster.element) || type != MonsterType.Common && monster.finalStage != 5)
+                ProductionElement(monster);
+                if (type != MonsterType.Common && monster.finalStage != 5)
                     throw new InvalidOperationException("Each additional family needs a valid element and five produced stages: " + monster.id);
             }
             foreach (string element in ManifestElements)
@@ -82,6 +83,19 @@ namespace Aevareth.Editor
                     if (monsters.Count(item => item.element == element && ProductionType(item) == type) > 1)
                         throw new InvalidOperationException("Only one " + type + " " + element + " family may be configured.");
             }
+            foreach (var group in monsters.GroupBy(ProductionElement))
+                foreach (var type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
+                    if (group.Count(item => ProductionType(item) == type) > 1)
+                        throw new InvalidOperationException("Only one " + type + " " + group.Key + " family may be configured.");
+        }
+
+        public static MapElement ProductionElement(ProductionMonster monster)
+        {
+            int legacy = Array.IndexOf(ManifestElements, monster.element);
+            if (legacy >= 0) return (MapElement)legacy;
+            if (monster.element == "terra") return MapElement.Land;
+            if (Enum.TryParse(monster.element, true, out MapElement element) && Enum.IsDefined(typeof(MapElement), element)) return element;
+            throw new InvalidOperationException("Unknown monster element: " + monster.element);
         }
 
         public static string[][] SpeciesByElement() => SpeciesByElement(ReadProductionMonsters());

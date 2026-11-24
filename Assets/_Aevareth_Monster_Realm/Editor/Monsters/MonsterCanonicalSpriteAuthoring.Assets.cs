@@ -106,7 +106,7 @@ namespace Aevareth.Editor
             Archive(themePath, archive, archivedHashes);
             string themeBefore = File.ReadAllText(themePath);
             var theme = AssetDatabase.LoadAssetAtPath<CommerceUiTheme>(themePath);
-            if (UpdateBounds(theme, "MonsterSprites", "MonsterVisibleRects", bounds))
+            if (UpdateBounds(theme, "MonsterSprites", "MonsterVisibleRects", bounds, true))
             {
                 AssetDatabase.SaveAssetIfDirty(theme);
                 SaveOnlyFields(themePath, themeBefore, "MonsterSprites", "MonsterVisibleRects");
@@ -173,7 +173,7 @@ namespace Aevareth.Editor
             return changed;
         }
 
-        private static bool UpdateBounds(Object owner, string spritesName, string boundsName, Dictionary<Sprite, Rect> bounds)
+        private static bool UpdateBounds(Object owner, string spritesName, string boundsName, Dictionary<Sprite, Rect> bounds, bool appendMissing = false)
         {
             var fields = new SerializedObject(owner);
             var sprites = fields.FindProperty(spritesName); var rects = fields.FindProperty(boundsName);
@@ -190,6 +190,13 @@ namespace Aevareth.Editor
                 }
                 if (sprite is Sprite value && bounds.TryGetValue(value, out Rect measured)) rects.GetArrayElementAtIndex(i).rectValue = measured;
             }
+            if (appendMissing)
+                foreach (var entry in bounds.Where(entry => !seen.Contains(entry.Key)))
+                {
+                    int index = sprites.arraySize; sprites.arraySize++; rects.arraySize++;
+                    sprites.GetArrayElementAtIndex(index).objectReferenceValue = entry.Key;
+                    rects.GetArrayElementAtIndex(index).rectValue = entry.Value;
+                }
             return fields.ApplyModifiedPropertiesWithoutUndo();
         }
 

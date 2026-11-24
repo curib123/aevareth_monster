@@ -147,7 +147,7 @@ namespace Aevareth.Editor
                 changed + " family assets.");
         }
 
-        private static int[] BuildUnlockLevels(int length)
+        internal static int[] BuildUnlockLevels(int length)
         {
             if (length < 1 || length > SkillLearning.MaximumAutomaticSkills)
                 throw new ArgumentOutOfRangeException(nameof(length));
