@@ -26740,18 +26740,18 @@
     },
     {
       "id": "sphyris",
-      "name": "Sphyris",
+      "name": "Lucifer",
       "element": "dark",
       "type": "Legendary",
-      "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris",
+      "identitySource": "User-supplied Legendary Devil Evolution Line (2026-11-24)",
       "finalStage": 5,
       "ready": true,
       "stages": [
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Sphyris",
-          "title": "Stage 1",
+          "name": "Lucifer",
+          "title": "Fallen Imp",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_1/front.png",
@@ -26767,16 +26767,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.648182,
+              "transparentFraction": 0.577943,
               "visibleBounds": [
-                79,
-                191,
-                685,
-                830
+                54,
+                189,
+                715,
+                835
               ],
-              "sha256": "51e74f6c637f1d315d7e10bd79d512d6d7b02a19974ed8cefc8579f9ac0d9e88",
+              "sha256": "3cf9f06c5f46e051be5d08175d5044cde8fe75384ae27103a01afe90cf052ca2",
               "spriteName": "Sphyris_Stage01"
             },
             "back": {
@@ -26786,16 +26786,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.648182,
+              "transparentFraction": 0.577943,
               "visibleBounds": [
-                79,
-                191,
-                685,
-                830
+                54,
+                189,
+                715,
+                835
               ],
-              "sha256": "51e74f6c637f1d315d7e10bd79d512d6d7b02a19974ed8cefc8579f9ac0d9e88",
+              "sha256": "3cf9f06c5f46e051be5d08175d5044cde8fe75384ae27103a01afe90cf052ca2",
               "spriteName": "Sphyris_Stage01"
             },
             "canonical": {
@@ -26805,16 +26805,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.648182,
+              "transparentFraction": 0.577943,
               "visibleBounds": [
-                79,
-                191,
-                685,
-                830
+                54,
+                189,
+                715,
+                835
               ],
-              "sha256": "51e74f6c637f1d315d7e10bd79d512d6d7b02a19974ed8cefc8579f9ac0d9e88",
+              "sha256": "3cf9f06c5f46e051be5d08175d5044cde8fe75384ae27103a01afe90cf052ca2",
               "spriteName": "Sphyris_Stage01"
             }
           }
@@ -26822,8 +26822,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Sphyris",
-          "title": "Stage 2",
+          "name": "Lucifang",
+          "title": "Abyssal Fiend",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_2/front.png",
@@ -26839,16 +26839,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.68862,
+              "transparentFraction": 0.567884,
               "visibleBounds": [
-                58,
-                220,
-                702,
-                813
+                51,
+                202,
+                716,
+                821
               ],
-              "sha256": "71b939ee7c1c55cbd93ee15812c0bd84a73f74bc2688537010a23809e91e9ed3",
+              "sha256": "2bbe1a669b9419f167042fe94022a5be3de243c7cd23833738ae88770e9bae3c",
               "spriteName": "Sphyris_Stage02"
             },
             "back": {
@@ -26858,16 +26858,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.68862,
+              "transparentFraction": 0.567884,
               "visibleBounds": [
-                58,
-                220,
-                702,
-                813
+                51,
+                202,
+                716,
+                821
               ],
-              "sha256": "71b939ee7c1c55cbd93ee15812c0bd84a73f74bc2688537010a23809e91e9ed3",
+              "sha256": "2bbe1a669b9419f167042fe94022a5be3de243c7cd23833738ae88770e9bae3c",
               "spriteName": "Sphyris_Stage02"
             },
             "canonical": {
@@ -26877,16 +26877,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.68862,
+              "transparentFraction": 0.567884,
               "visibleBounds": [
-                58,
-                220,
-                702,
-                813
+                51,
+                202,
+                716,
+                821
               ],
-              "sha256": "71b939ee7c1c55cbd93ee15812c0bd84a73f74bc2688537010a23809e91e9ed3",
+              "sha256": "2bbe1a669b9419f167042fe94022a5be3de243c7cd23833738ae88770e9bae3c",
               "spriteName": "Sphyris_Stage02"
             }
           }
@@ -26894,8 +26894,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Sphyris",
-          "title": "Stage 3",
+          "name": "Lucivern",
+          "title": "Winged Archdevil",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_3/front.png",
@@ -26911,16 +26911,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619226,
+              "transparentFraction": 0.59483,
               "visibleBounds": [
-                58,
-                170,
-                705,
-                855
+                50,
+                207,
+                718,
+                815
               ],
-              "sha256": "8c87373471adb0a1a6c1645a4cafd89ab508f517f9ad8a61ed9b2819114aa36e",
+              "sha256": "fa46fba7635909e5bfbd4b88d98220e4db5b53c500192c483dcb44a445d830fd",
               "spriteName": "Sphyris_Stage03"
             },
             "back": {
@@ -26930,16 +26930,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619226,
+              "transparentFraction": 0.59483,
               "visibleBounds": [
-                58,
-                170,
-                705,
-                855
+                50,
+                207,
+                718,
+                815
               ],
-              "sha256": "8c87373471adb0a1a6c1645a4cafd89ab508f517f9ad8a61ed9b2819114aa36e",
+              "sha256": "fa46fba7635909e5bfbd4b88d98220e4db5b53c500192c483dcb44a445d830fd",
               "spriteName": "Sphyris_Stage03"
             },
             "canonical": {
@@ -26949,16 +26949,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619226,
+              "transparentFraction": 0.59483,
               "visibleBounds": [
-                58,
-                170,
-                705,
-                855
+                50,
+                207,
+                718,
+                815
               ],
-              "sha256": "8c87373471adb0a1a6c1645a4cafd89ab508f517f9ad8a61ed9b2819114aa36e",
+              "sha256": "fa46fba7635909e5bfbd4b88d98220e4db5b53c500192c483dcb44a445d830fd",
               "spriteName": "Sphyris_Stage03"
             }
           }
@@ -26966,8 +26966,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Sphyris",
-          "title": "Stage 4",
+          "name": "Lucifer Dreadlord",
+          "title": "Final Evolution",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_4/front.png",
@@ -26983,16 +26983,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.652613,
+              "transparentFraction": 0.505939,
               "visibleBounds": [
-                79,
-                198,
-                686,
-                825
+                50,
+                161,
+                721,
+                861
               ],
-              "sha256": "3e2b1e0bf6bf03d625903289fed05cc97519c906342bbefcdf06c829f41f4ac0",
+              "sha256": "a3191b32eb7c143c7114a582d9376fe2e4ee99fb3d16f9767815c9d0abd2a7b0",
               "spriteName": "Sphyris_Stage04"
             },
             "back": {
@@ -27002,16 +27002,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.652613,
+              "transparentFraction": 0.505939,
               "visibleBounds": [
-                79,
-                198,
-                686,
-                825
+                50,
+                161,
+                721,
+                861
               ],
-              "sha256": "3e2b1e0bf6bf03d625903289fed05cc97519c906342bbefcdf06c829f41f4ac0",
+              "sha256": "a3191b32eb7c143c7114a582d9376fe2e4ee99fb3d16f9767815c9d0abd2a7b0",
               "spriteName": "Sphyris_Stage04"
             },
             "canonical": {
@@ -27021,16 +27021,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.652613,
+              "transparentFraction": 0.505939,
               "visibleBounds": [
-                79,
-                198,
-                686,
-                825
+                50,
+                161,
+                721,
+                861
               ],
-              "sha256": "3e2b1e0bf6bf03d625903289fed05cc97519c906342bbefcdf06c829f41f4ac0",
+              "sha256": "a3191b32eb7c143c7114a582d9376fe2e4ee99fb3d16f9767815c9d0abd2a7b0",
               "spriteName": "Sphyris_Stage04"
             }
           }
@@ -27038,8 +27038,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Sphyris",
-          "title": "Stage 5",
+          "name": "Lucifer Eclipse Sovereign",
+          "title": "Ultimate Evolution",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/sphyris/stage_5/front.png",
@@ -27055,16 +27055,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.652615,
+              "transparentFraction": 0.554966,
               "visibleBounds": [
-                70,
-                219,
-                693,
-                838
+                48,
+                200,
+                720,
+                823
               ],
-              "sha256": "0c9367ba0f4152f37b9e47cf58dd17e5e096333635f6a22a7d3ff6b59d1605e1",
+              "sha256": "9f539c165582f151da95038bc3007728d7488e0cfd760166dade2a7abfe65c31",
               "spriteName": "Sphyris_Stage05"
             },
             "back": {
@@ -27074,16 +27074,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.652615,
+              "transparentFraction": 0.554966,
               "visibleBounds": [
-                70,
-                219,
-                693,
-                838
+                48,
+                200,
+                720,
+                823
               ],
-              "sha256": "0c9367ba0f4152f37b9e47cf58dd17e5e096333635f6a22a7d3ff6b59d1605e1",
+              "sha256": "9f539c165582f151da95038bc3007728d7488e0cfd760166dade2a7abfe65c31",
               "spriteName": "Sphyris_Stage05"
             },
             "canonical": {
@@ -27093,16 +27093,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.652615,
+              "transparentFraction": 0.554966,
               "visibleBounds": [
-                70,
-                219,
-                693,
-                838
+                48,
+                200,
+                720,
+                823
               ],
-              "sha256": "0c9367ba0f4152f37b9e47cf58dd17e5e096333635f6a22a7d3ff6b59d1605e1",
+              "sha256": "9f539c165582f151da95038bc3007728d7488e0cfd760166dade2a7abfe65c31",
               "spriteName": "Sphyris_Stage05"
             }
           }

@@ -3335,30 +3335,30 @@ MonoBehaviour:
     width: 0.8177084
     height: 0.60546875
   - serializedVersion: 2
-    x: 0.104166664
-    y: 0.19042969
-    width: 0.7877604
-    height: 0.6220703
+    x: 0.0703125
+    y: 0.1845703125
+    width: 0.8606770833
+    height: 0.630859375
   - serializedVersion: 2
-    x: 0.075520836
-    y: 0.20605469
-    width: 0.8372396
-    height: 0.57910156
+    x: 0.06640625
+    y: 0.1982421875
+    width: 0.8658854167
+    height: 0.6044921875
   - serializedVersion: 2
-    x: 0.075520836
-    y: 0.16503906
-    width: 0.84244794
-    height: 0.6689453
+    x: 0.06510416667
+    y: 0.2041015625
+    width: 0.8697916667
+    height: 0.59375
   - serializedVersion: 2
-    x: 0.102864586
-    y: 0.19433594
-    width: 0.7903646
-    height: 0.6123047
+    x: 0.06510416667
+    y: 0.1591796875
+    width: 0.8736979167
+    height: 0.68359375
   - serializedVersion: 2
-    x: 0.091145836
-    y: 0.18164062
-    width: 0.81119794
-    height: 0.6044922
+    x: 0.0625
+    y: 0.1962890625
+    width: 0.875
+    height: 0.6083984375
   - serializedVersion: 2
     x: 0.12760417
     y: 0.20996094
