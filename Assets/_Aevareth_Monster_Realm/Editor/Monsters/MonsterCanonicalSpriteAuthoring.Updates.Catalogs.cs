@@ -162,7 +162,8 @@ namespace Aevareth.Editor
             {
                 string before = File.ReadAllText(path), updated = before;
                 foreach (var family in plan.families.Where(family => !family.isNew))
-                    updated = updated.Replace("    Title: " + oldNames[family.id] + " Habitat", "    Title: " + family.name + " Habitat");
+                    foreach (string name in new[] { oldNames[family.id], char.ToUpperInvariant(family.id[0]) + family.id.Substring(1) }.Distinct())
+                        updated = updated.Replace("    Title: " + name + " Habitat", "    Title: " + family.name + " Habitat");
                 if (updated == before) continue;
                 File.WriteAllText(path, updated, Utf8);
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport); modified.Add(path);

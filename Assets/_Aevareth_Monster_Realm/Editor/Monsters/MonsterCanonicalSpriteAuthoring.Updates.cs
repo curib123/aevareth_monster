@@ -82,7 +82,7 @@ namespace Aevareth.Editor
                         throw new InvalidOperationException("A mapped native HD sprite is required: " + target);
                     RequireProductionPath(stage.acceptedPath); RequireHash(stage.acceptedPath, stage.acceptedSha256);
                     RequirePngDimensions(stage.acceptedPath, stage.acceptedWidth, stage.acceptedHeight);
-                    ValidatePixels(stage.acceptedPath);
+                    ValidatePixels(stage.acceptedPath, 9, 32);
                     if (!hashes.Add(stage.acceptedSha256)) throw new InvalidOperationException("Repeated evolution artwork: " + target);
                     RequireProductionPath(stage.reviewPath); RequireHash(stage.reviewPath, stage.reviewSha256);
                     var review = JsonUtility.FromJson<ReplacementReview>(File.ReadAllText(stage.reviewPath));
@@ -115,6 +115,7 @@ namespace Aevareth.Editor
             var archived = new Dictionary<string, string>(StringComparer.Ordinal);
             var originals = SerializedFiles().Where(file => file.StartsWith(Root, StringComparison.Ordinal)).ToArray();
             foreach (string file in originals) Archive(file, archive, archived);
+            foreach (var file in plan.protectedDefinitions) Archive(file.path + ".meta", archive, archived);
             Archive(SourceManifestPath, archive, archived);
             foreach (var stage in plan.families.Where(family => !family.isNew).SelectMany(family => family.stages))
             { Archive(stage.front.path, archive, archived); Archive(stage.front.path + ".meta", archive, archived); }

@@ -17,7 +17,7 @@ namespace Aevareth.Editor
 {
     public static partial class MonsterCanonicalSpriteAuthoring
     {
-        private static Rect ValidatePixels(string path)
+        private static Rect ValidatePixels(string path, int visibleAlpha = 32, int minimumPadding = 8)
         {
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
             try
@@ -30,11 +30,11 @@ namespace Aevareth.Editor
                 {
                     byte alpha = pixels[y * texture.width + x].a;
                     if (alpha == 0) transparent++;
-                    if (alpha < 32) continue;
+                    if (alpha < visibleAlpha) continue;
                     left = Mathf.Min(left, x); right = Mathf.Max(right, x);
                     bottom = Mathf.Min(bottom, y); top = Mathf.Max(top, y);
                 }
-                int padding = Mathf.Max(8, Mathf.CeilToInt(Mathf.Min(texture.width, texture.height) * .01f));
+                int padding = Mathf.Max(minimumPadding, Mathf.CeilToInt(Mathf.Min(texture.width, texture.height) * .01f));
                 if (right < left || transparent < pixels.Length / 10 || left < padding || bottom < padding ||
                     right >= texture.width - padding || top >= texture.height - padding)
                     throw new InvalidOperationException("Empty, opaque or clipped canonical sprite: " + path);

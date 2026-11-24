@@ -30,11 +30,12 @@ def inspect_pixels(path):
         batches.require(min(image.size) >= 1024, f"Native HD sprite required; never upscale: {path}")
         alpha = image.getchannel("A")
         histogram = alpha.histogram()
-        batches.require(histogram[0] >= image.width * image.height * .1 and histogram[255] > 100,
+        batches.require(histogram[0] >= image.width * image.height * .1 and sum(histogram[250:]) > 100,
                         f"Real transparent surroundings and opaque anatomy required: {path}")
         bounds = alpha.point(lambda value: 255 if value > 16 else 0).getbbox()
-        batches.require(bounds is not None and min(bounds[0], bounds[1], image.width - bounds[2],
-                        image.height - bounds[3]) >= 32, f"Empty or clipped silhouette: {path}")
+        retained = alpha.point(lambda value: 255 if value > 8 else 0).getbbox()
+        batches.require(retained is not None and min(retained[0], retained[1], image.width - retained[2],
+                        image.height - retained[3]) >= 32, f"Empty or clipped silhouette: {path}")
         return dict(width=image.width, height=image.height, mode=image.mode,
                     alphaRange=list(alpha.getextrema()), transparentFraction=histogram[0] / (image.width * image.height),
                     visibleBounds=list(bounds), sha256=batches.digest(path))
@@ -150,6 +151,8 @@ def prepare(root, mapping_path, staging_path, output_path):
             updated["monsters"].append(record)
         copies.append((source, output_path / "sources" / source_relative))
     sizes = {}
+    batches.require(len({family["name"].casefold() for family in updated["monsters"]}) == len(updated["monsters"]),
+                    "Updated names collide with retained family names")
     for family in updated["monsters"]:
         for stage in family["stages"]:
             details = stage["inspection"]["canonical"]

@@ -134,6 +134,14 @@ class ReviewedUpdateTests(unittest.TestCase):
                 with self.assertRaisesRegex(batches.ValidationError, message):
                     updates.inspect_pixels(path)
 
+    def test_near_opaque_provider_rounding_preserves_a_valid_transparent_sprite(self):
+        path = self.staging / "Water/Fixture/stage-1.png"
+        with Image.open(path) as original:
+            image = original.copy()
+        image.putalpha(image.getchannel("A").point(lambda value: 254 if value else 0))
+        image.save(path)
+        self.assertEqual([0, 254], updates.inspect_pixels(path)["alphaRange"])
+
     def test_existing_receipts_and_unsafe_targets_are_never_overwritten(self):
         self.output.mkdir(parents=True)
         with self.assertRaisesRegex(batches.ValidationError, "existing update receipt"):
