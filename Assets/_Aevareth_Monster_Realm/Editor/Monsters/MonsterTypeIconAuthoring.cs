@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Aevareth.Core;
+using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -52,7 +53,22 @@ namespace Aevareth.Editor
                 if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
                 try
                 {
-                    if (!RemoveIcons(scene.GetRootGameObjects())) continue;
+                    var roots = scene.GetRootGameObjects();
+                    bool changed = RemoveIcons(roots);
+                    if (relativePath == "Scenes/Battle/Battle.unity")
+                    {
+                        var panels = roots.SelectMany(root => root.GetComponentsInChildren<MonsterHealthPanel>(true))
+                            .Select(panel => PrefabUtility.GetNearestPrefabInstanceRoot(panel.gameObject))
+                            .Where(instance => instance != null &&
+                                PrefabUtility.GetPropertyModifications(instance)?.Any(modification => modification.target == null) == true)
+                            .Distinct().ToArray();
+                        if (panels.Length > 0)
+                        {
+                            PrefabUtility.RemoveUnusedOverrides(panels, InteractionMode.AutomatedAction);
+                            changed = true;
+                        }
+                    }
+                    if (!changed) continue;
                     EditorSceneManager.MarkSceneDirty(scene);
                     if (!EditorSceneManager.SaveScene(scene))
                         throw new InvalidOperationException("Could not save " + path);
