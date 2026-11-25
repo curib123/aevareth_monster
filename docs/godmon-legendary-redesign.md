@@ -59,9 +59,10 @@ This is a mandatory authoring and release requirement; the existing importer doe
 ### Flora — Grass
 
 - Family ID: `kodorei`
-- Creature direction: living orchid mantis / flowering dryad
-- Palette: emerald, yellow-green, warm bark brown, muted gold
-- Five-stage progression: tiny orchid-mantis sprite; sleek petal-armored woodland insect; upright floral beast with articulated branch limbs; mature nonhuman dryad sovereign with petal crest and rooted blade arms; divine flowering empress with a newly formed canopy silhouette and controlled seed-light ribbons.
+- Creature direction: legendary woodland fairy / divine fairy empress; an original nonhuman floral fairy, not a mantis, insect warrior, or ordinary human with wings.
+- Palette: emerald, yellow-green, warm bark brown, muted gold; restrained ivory floral accents.
+- Five-stage progression: tiny bud-born fairy with large leaf ears and a petal wing pair; agile blossom sprite with a more elongated body, articulated hands and veined leaf wings; mature woodland fae with digitigrade feet, a distinct botanical crest and evolved layered wings; regal nonhuman fairy queen with coherent humanoid anatomy, a natural flower crown and broad petal wings; transcendent fairy empress with a substantially transformed botanical silhouette, newly developed canopy-like wings and a living crown of intertwined branches and flowers, not merely a larger queen or an added halo.
+- Pose progression: seated on curled leaflike feet, airborne forward glide, grounded protective stance, asymmetric royal gesture, and an elevated commanding pose, respectively. All five face left at a consistent three-quarter angle. Apply the entire mandatory quality gate before sprite admission.
 
 ### Poseidon — Water
 
