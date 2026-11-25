@@ -521,7 +521,7 @@ MonoBehaviour:
     Speaker: Cloudcrown Guardian
     Portrait: {fileID: 0}
     Dialogue: The wind is gone... I am lost! Help me!
-    TrainerMonster: {fileID: 11400000, guid: 4c6a535ef164c534a92c2e66a35da0a2, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 3938d5990c709f64f8003f7ba5004d9e, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 42
@@ -5076,7 +5076,7 @@ MonoBehaviour:
     Title: Cloudroot Aerie
     Position: {x: 0.4751167, y: 0.5927585}
     FieldPosition: {x: 0.4751167, y: 0.5927585}
-    Trigger: 0
+    Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -5100,14 +5100,15 @@ MonoBehaviour:
     Dialogue: Feathers circle the highest sheltered cloudstones.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    WildPool: []
+    WildPool:
+    - {fileID: 11400000, guid: fbb8bdc4e43c8c34da1b58c6953d0498, type: 2}
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 0
+    Legendary: 1
   - Id: exploration-cache-2
     Title: Zephyr Heights Cache 2
     Position: {x: 0.49804688, y: 0.013671875}

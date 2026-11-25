@@ -527,7 +527,7 @@ MonoBehaviour:
     Speaker: Glaciercrown Guardian
     Portrait: {fileID: 0}
     Dialogue: So cold... I can't feel the aurora. Help me!
-    TrainerMonster: {fileID: 11400000, guid: 19d113a18ec47c240bfd6029f67ac1a4, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: cf5d8645227b0264dbe34c59c24a51c2, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 62
@@ -5424,7 +5424,7 @@ MonoBehaviour:
     Title: Aurora Antler Den
     Position: {x: 0.66313154, y: 0.62649274}
     FieldPosition: {x: 0.66313154, y: 0.62649274}
-    Trigger: 0
+    Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -5448,14 +5448,15 @@ MonoBehaviour:
     Dialogue: Aurora light catches the antler-shaped ice shelves.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    WildPool: []
+    WildPool:
+    - {fileID: 11400000, guid: 88161f5182c8473449d5beb8056530a6, type: 2}
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 0
+    Legendary: 1
   - Id: exploration-cache-2
     Title: Frostveil Expanse Cache 2
     Position: {x: 0.39319873, y: 0.13277511}

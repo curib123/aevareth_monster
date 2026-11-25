@@ -642,7 +642,7 @@ namespace Aevareth.Tests.EditMode
             float openTop=((RectTransform)scroll.transform).anchoredPosition.y+((RectTransform)scroll.transform).rect.height*.5f;
             Assert.That(closedTop-openTop,Is.EqualTo(0).Within(.1f));
             Assert.That(scroll.content.anchoredPosition.y,Is.EqualTo(500).Within(.1f));
-            Assert.That(_view.ResultCount,Is.EqualTo(63));
+            Assert.That(_view.ResultCount,Is.EqualTo(80));
             toggle.GetComponent<Button>().onClick.Invoke();
             Assert.That(element.gameObject.activeInHierarchy||discovery.gameObject.activeInHierarchy,Is.False);
         }

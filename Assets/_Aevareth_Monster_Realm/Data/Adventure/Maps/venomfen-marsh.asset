@@ -530,7 +530,7 @@ MonoBehaviour:
     Speaker: Sporecrown Guardian
     Portrait: {fileID: 0}
     Dialogue: The dirty water is in my roots... Help me!
-    TrainerMonster: {fileID: 11400000, guid: 8bf9bb6403ab33a48ab264d4297494d8, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 864e663e8f2421346a6c27bc1f795ed5, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 92
@@ -5899,7 +5899,7 @@ MonoBehaviour:
     Title: Orchid Heart Refuge
     Position: {x: 0.46263927, y: 0.6342758}
     FieldPosition: {x: 0.46263927, y: 0.6342758}
-    Trigger: 0
+    Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -5923,14 +5923,15 @@ MonoBehaviour:
     Dialogue: Unbroken luminous mushrooms lead above the sleeping marsh.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    WildPool: []
+    WildPool:
+    - {fileID: 11400000, guid: c164b95e796db1043a3b5222205c1d03, type: 2}
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 0
+    Legendary: 1
   - Id: exploration-cache-2
     Title: Venomfen Marsh Cache 2
     Position: {x: 0.36663124, y: 0.12739235}

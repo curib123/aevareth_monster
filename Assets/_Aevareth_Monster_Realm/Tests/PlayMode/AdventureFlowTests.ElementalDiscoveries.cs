@@ -20,7 +20,7 @@ namespace Aevareth.Tests.PlayMode
     public sealed partial class AdventureFlowTests
     {
         [UnityTest, Timeout(1800000)]
-        public IEnumerator GrassWaterAndDarkLegendaryTapsRevealBeforeTheLiveEncounterDialogueBattleAndExactCourseReturn()
+        public IEnumerator AllTenHiddenLegendaryTapsRevealBeforeTheLiveEncounterDialogueBattleAndExactCourseReturn()
         {
             ValidationSession.RequireSafeStorage();
             Assert.That(JourneySavePaths.IsTestSession, Is.True);
@@ -35,7 +35,7 @@ namespace Aevareth.Tests.PlayMode
                 "\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"currentMapId\":\"verdant-reach\",\"currentNodes\":[" + positions +
                 "],\"completedNodes\":[" + completed + "]}");
             yield return LoadScene(MapPath);
-            foreach (string worldId in new[] { "verdant-reach", "tideglass-coast", "umbral-hollow" })
+            foreach (string worldId in RealmAdventureContent.WorldIds)
             {
                 var screen = CurrentMapScreen();
                 if (screen.IsPlatformerOpen) yield return OpenJourneyWorldSelection();

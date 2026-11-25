@@ -556,7 +556,7 @@ MonoBehaviour:
     Speaker: Reveriecrown Guardian
     Portrait: {fileID: 0}
     Dialogue: The core is breaking my dreams... Please save us!
-    TrainerMonster: {fileID: 11400000, guid: 48f12b51a93ef544a9a7153ce18d1f54, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: e9d118720764d1f469e1d1d6619082a2, type: 2}
     TrainerTeam: []
     WildPool: []
     FixedMonster: {fileID: 0}
@@ -6553,7 +6553,7 @@ MonoBehaviour:
     Title: Unwritten Observatory
     Position: {x: 0.2824218, y: 0.60669965}
     FieldPosition: {x: 0.2824218, y: 0.60669965}
-    Trigger: 0
+    Trigger: 3
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -6577,7 +6577,8 @@ MonoBehaviour:
     Dialogue: A missing star completes the highest constellation.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    WildPool: []
+    WildPool:
+    - {fileID: 11400000, guid: 99898b9824dd29a4fa15433ca64de687, type: 2}
     FixedMonster: {fileID: 0}
     ScenarioEncounterId: 
     Level: 1
@@ -6586,7 +6587,7 @@ MonoBehaviour:
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 0
+    Legendary: 1
   - Id: exploration-cache-2
     Title: Astral Reverie Cache 2
     Position: {x: 0.2603613, y: 0.13516746}

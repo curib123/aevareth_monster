@@ -117,10 +117,9 @@ namespace Aevareth.Tests.EditMode
             var root = course.transform.Find("Elemental Presentation");
             var branches = root.GetComponentsInChildren<Transform>(true).Where(item => item.name.StartsWith("Discovery - ", StringComparison.Ordinal)).ToArray();
             Assert.That(branches.Length, Is.EqualTo(4 + 2 * index), id);
-            var secret = map.Nodes.Single(node => node.Id == PlatformerWorldEncounterAuthoring.SecretLocationId(id));
-            var hidden = secret.Legendary ? root.GetComponentsInChildren<Transform>(true)
-                .Single(item => item.name == "Hidden Refuge - " + secret.Id) : null;
-            foreach (var branch in branches.Concat(hidden != null ? new[] { hidden } : Array.Empty<Transform>()))
+            var secret = map.Nodes.Single(node => node.Legendary && node.Id.StartsWith("secret-", StringComparison.Ordinal));
+            var hidden = root.GetComponentsInChildren<Transform>(true).Single(item => item.name == "Hidden Refuge - " + secret.Id);
+            foreach (var branch in branches.Concat(new[] { hidden }))
             {
                 string location = branch.name.Substring(branch.name.IndexOf(" - ", StringComparison.Ordinal) + 3);
                 var discovery = map.Nodes.Single(node => node.Id == location);
@@ -145,12 +144,6 @@ namespace Aevareth.Tests.EditMode
                     float visualTop = art.transform.TransformPoint(art.sprite.bounds.max).y;
                     Assert.That(visualTop - PlatformerWorldArtImport.PlatformSurfaceOffset(map) - Top(platform), Is.InRange(-.1f, .2f), platform.name + " visual surface must meet its physical landing.");
                 }
-            }
-            if (!secret.Legendary)
-            {
-                Assert.That(secret.Trigger, Is.EqualTo(NodeTrigger.None));
-                Assert.That(secret.WildPool, Is.Empty);
-                return;
             }
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
             var solids = course.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => collider.enabled && !collider.isTrigger).ToArray();

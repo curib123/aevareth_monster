@@ -404,7 +404,7 @@ MonoBehaviour:
     Speaker: The Crown Guardian
     Portrait: {fileID: 0}
     Dialogue: The sea has gone quiet... I am so tired. Help me!
-    TrainerMonster: {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 4debb423abbfe534dafc5fa44bbb2f6c, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 22

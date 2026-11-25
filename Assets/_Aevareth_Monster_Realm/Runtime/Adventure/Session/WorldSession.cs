@@ -279,10 +279,7 @@ namespace Aevareth.Adventure
             if (Progress.EquippedMonsterIds.Count > 0)
             {
                 MonsterDefinition first = null;
-                bool onlyRemoved = true;
                 foreach (string id in Progress.EquippedMonsterIds)
-                {
-                    if (!IsRemovedMonster(id)) onlyRemoved = false;
                     foreach (MonsterDefinition monster in owned)
                         if (monster.Id == id)
                         {
@@ -290,11 +287,7 @@ namespace Aevareth.Adventure
                             if (monster.Id == Progress.ActiveMonsterId) return monster;
                             break;
                         }
-                }
-                if (first == null && onlyRemoved)
-                    foreach (MonsterDefinition monster in owned)
-                        if (monster.Id == starterId) return monster;
-                // Other unavailable saved party members are preserved without substituting an unequipped monster.
+                // Unavailable saved party members are preserved; never substitute an unequipped monster.
                 return first;
             }
             foreach (MonsterDefinition monster in owned)

@@ -62,13 +62,8 @@ namespace Aevareth.Tests.EditMode
         public void SavedLegendaryDiscoveryHasOneUniqueFamilyCluesAndSynchronizedPresentation(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-            var secrets = map.Nodes.Where(node => WorldSession.HiddenLegendary(node) != null).ToArray();
-            if (map.Element != MapElement.Grass && map.Element != MapElement.Water && map.Element != MapElement.Dark)
-            {
-                Assert.That(secrets, Is.Empty, "Only Grass, Water and Dark Legendary families remain available.");
-                return;
-            }
             var course = Course(map);
+            var secrets = map.Nodes.Where(node => WorldSession.HiddenLegendary(node) != null).ToArray();
             Assert.That(secrets.Length, Is.EqualTo(1));
             Assert.That(secrets[0].IsStory, Is.False);
             Assert.That(secrets[0].CaptureResistance, Is.EqualTo(3f));
@@ -91,7 +86,7 @@ namespace Aevareth.Tests.EditMode
             var root = course.transform.Find("Exploration Adventure");
             Assert.That(root, Is.Not.Null);
             Assert.That(root.GetComponentsInChildren<TextMesh>(true).Any(text => text.name == "Refuge Clue"), Is.True);
-            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Boss), Is.EqualTo(1), "The authored final boss remains separate.");
+            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Boss), Is.EqualTo(1), "The Ancient remains separate.");
         }
 
         private GameObject Course(MapDefinition map)

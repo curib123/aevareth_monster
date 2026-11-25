@@ -533,7 +533,7 @@ MonoBehaviour:
     Speaker: Hollowcrown Guardian
     Portrait: {fileID: 0}
     Dialogue: The dark is so heavy... Please help me!
-    TrainerMonster: {fileID: 11400000, guid: a707693add8cf35438b596a6bbf643dc, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 6c39201c6ebf4ff4dbdd7892be03b0fc, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 82

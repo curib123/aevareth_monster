@@ -222,7 +222,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void CodexKeepsAllEntriesInTwoColumnsWithMainSearchFilterAndBackHidden()
         {
             var scene=EditorSceneManager.OpenScene(Root+"/Scenes/Home/Home.unity");var codex=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();codex.Open(_session,"leafkit",null);codex.ApplyLayout();
-            Assert.That(codex.ResultCount,Is.EqualTo(63));var cards=codex.GetComponentsInChildren<MonsterCodexCard>().ToArray();Assert.That(cards.Length,Is.EqualTo(63));
+            Assert.That(codex.ResultCount,Is.EqualTo(80));var cards=codex.GetComponentsInChildren<MonsterCodexCard>().ToArray();Assert.That(cards.Length,Is.EqualTo(80));
             var first=(RectTransform)cards[0].transform;var second=(RectTransform)cards[1].transform;var third=(RectTransform)cards[2].transform;
             Assert.That(second.anchoredPosition.x,Is.GreaterThan(first.anchoredPosition.x));Assert.That(second.anchoredPosition.y,Is.EqualTo(first.anchoredPosition.y));Assert.That(third.anchoredPosition.y,Is.LessThan(first.anchoredPosition.y));
             foreach(string field in new[]{"_close","_search","_clear","_filterToggle","_element","_discovery"})Assert.That(((Component)new SerializedObject(codex).FindProperty(field).objectReferenceValue).gameObject.activeSelf,Is.False,field);codex.Close();

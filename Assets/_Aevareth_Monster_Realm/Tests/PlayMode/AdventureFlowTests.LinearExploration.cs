@@ -305,24 +305,41 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
-        public IEnumerator CompletedCommonBossStaysCompleteWithoutGrantingARemovedGuardian()
+        public IEnumerator LegacyCompletedGuardianRematchUsesAuthoredCourseAndClaimsOnce()
         {
             System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":" +
                 MonsterGrowth.ExperienceForLevel(40) + "}]}");
             yield return OpenMap(legacyRoute: true);
-            var map = CurrentMapScreen().CurrentMap;
+            var screen = CurrentMapScreen();
+            var map = screen.CurrentMap;
             var guardian = map.Nodes.Single(node => node.Id == "guardian");
             var world = AppRoot.Instance.World;
             CompleteFixtureNode(map, guardian, new System.Collections.Generic.HashSet<string>());
             Assert.That(world.Progress.HasCompleted(map.Id, guardian.Id), Is.True);
-            Assert.That(guardian.TrainerMonster.Id, Is.EqualTo("tuskroot"));
-            Assert.That(guardian.TrainerMonster.Type, Is.EqualTo(MonsterType.Common));
-            Assert.That(world.HasUnclaimedGuardianReward(guardian), Is.False);
-            Assert.That(world.HasNodeEvent(map, guardian), Is.False);
-            Assert.That(world.Progress.CapturedMonsterIds, Does.Not.Contain("oakwarden"));
+            Assert.That(world.HasNodeEvent(map, guardian), Is.True);
+            MoveFixtureToNode(map, guardian);
             yield return ReloadExploration();
-            Assert.That(CurrentMapScreen().TryGetPlatformerActorState(map.Id, guardian.Id, out bool visible, out bool needed), Is.True);
-            Assert.That(visible, Is.False);
+            screen = CurrentMapScreen();
+            map = screen.CurrentMap;
+            guardian = map.Nodes.Single(node => node.Id == "guardian");
+            world = AppRoot.Instance.World;
+            Assert.That(screen.TryGetPlatformerActorState(map.Id, guardian.Id, out bool visible, out bool needed), Is.True);
+            Assert.That(visible, Is.True, "A legacy completed guardian must offer its unclaimed reward.");
+            Assert.That(needed, Is.True);
+            yield return ReachCourseLocation(guardian);
+            Assert.That(world.Encounter, Is.Not.Null);
+            Assert.That(world.Encounter.Enemy.Id, Is.EqualTo("oakwarden"));
+            yield return FinishTrainerIntroductionIfPresent();
+            yield return FinishStorySection();
+            yield return WaitForScene(BattlePath);
+            yield return WinCurrentBattle();
+            Assert.That(new WorldSession(WorldPath).Progress.CapturedMonsterIds, Does.Contain("oakwarden"));
+            yield return FinishResultProgression();
+            yield return ReturnFromBattle();
+            yield return WaitForScene(MapPath);
+            screen = CurrentMapScreen();
+            Assert.That(screen.TryGetPlatformerActorState(map.Id, guardian.Id, out visible, out needed), Is.True);
+            Assert.That(visible, Is.False, "A claimed guardian is no longer an unfinished interaction.");
             Assert.That(needed, Is.False);
         }
 
