@@ -14,6 +14,46 @@ Render five genuinely distinct poses and anatomies per family. Stage 1 is a smal
 
 Use genuine RGBA PNG transparency, no background or labels, no smoky white matte, no fake checkerboard, no floor. Prefer individual native-resolution portraits at 1536×2048 or comparable native HD; existing update tooling requires a minimum of 1024 pixels per side and 32 pixels of transparent edge padding. No artificial upscaling to satisfy this minimum. A five-stage horizontal sheet may serve as a concept review only unless the individual cutouts independently meet the native-HD gate.
 
+## Mandatory visual quality gate — before any sprite replacement and before production
+
+**Fail closed.** Every one of the 45 proposed replacement sprites must pass individual inspection, all four adjacent-stage comparisons in each family, a full five-stage lineup review, and a cross-family style review. A beautiful final stage does not excuse a weak earlier stage. No partial family replacement, automatic approval, averaging of scores, or production admission with an unresolved defect. Hades remains an immutable reference, not a replacement candidate.
+
+### Gate A — individual sprite review (45/45)
+
+Inspect the actual native PNG at 100% and enlarged detail, then preview it at the intended game size on both light and dark backgrounds. Check every head, eye, mouth, limb, digit, joint, wing, tail, armor piece, accessory, weapon and energy effect, including partially obscured anatomy.
+
+- **Art quality and creativity:** production-quality, attractive, deliberate composition; unique creature design and memorable silhouette; no generic repeated body template, lazy recoloring, excessive decoration, muddy textures, inconsistent lighting or unfinished details.
+- **Anatomical integrity:** believable attachment and articulation of every body part for its species; balanced proportions, proper perspective and weight distribution, functional claws and hands, natural expression and convincing weapon grips. Reject malformed or fused digits, accidental extra or missing limbs, duplicated faces, twisted joints, floating fragments, melted forms, impossible overlaps, contradictory symmetry or other unintended AI artifacts. Intentional fantastical anatomy must be visibly coherent.
+- **Pose and orientation:** each stage has its own pose, posture, gesture, expression and body language; every stage faces left at the same three-quarter viewing angle. Never accept a reversed, mirrored-to-the-right, frontal or rear-facing stage. The full silhouette must remain legible and grounded or intentionally hovering in accordance with its creature design.
+- **Rendering consistency:** compare against the actual Hades reference for linework, texture, shading, material response, edge quality, detail and lighting. Preserve the new family's own element-specific palette and creature identity; do not copy Hades's silhouette.
+- **Production sprite integrity:** native HD, actual RGBA alpha, crisp edges, no white haze or matte, labels, background, clipped anatomy, stray pixels or excessive detached effects. Use the existing pixel-validation and transparent-padding requirements in the art contract; reject fake resolution achieved by upscaling.
+
+### Gate B — evolution continuity and distinction (36/36 transitions)
+
+Review stages 1→2, 2→3, 3→4 and 4→5 side by side for each of the nine families, at comparable display scale and as silhouette-only previews. Every transition must introduce a meaningful, creatively designed anatomical transformation: body structure, proportions, head or facial structure, limb development, appendages and/or silhouette. Pose differences, size increases, a new crown, added armor, aura, or recoloring alone are not evolution.
+
+- **Stage 1 — Basic:** small, clearly identifiable original creature with believable anatomy and a simple silhouette.
+- **Stage 2 — Awakened:** an independently designed developed creature, not an enlarged Stage 1; demonstrate a new biological structure or meaningful proportional change.
+- **Stage 3 — Ascendant:** a visibly distinct intermediate beast that plausibly bridges the earlier creature and its mature divine form.
+- **Stage 4 — Divine:** the complete, mature, natural final evolution. Its nonhuman humanoid structure must arise coherently from earlier anatomy and retain identifiable family motifs.
+- **Stage 5 — Transcendent:** an unmistakable ultimate evolution appropriate to the elemental relic requirement. It must substantially transform Stage 4's anatomy, proportions or silhouette and express its element with a new divine design. Do not disguise Stage 4 with larger effects or armor.
+
+All five forms must remain recognizable as one family while being distinguishable even without color, names, scale or visual effects. Reject evolutionary regressions, unrelated species changes without a coherent transition, abrupt human heads on animal bodies, inappropriate power progression, identical poses or indistinguishable adjacent silhouettes.
+
+### Gate C — complete family and roster review
+
+Review all five stages together for each family, then compare all nine new families against each other and the unmodified Hades reference. Verify a clear basic-to-ultimate visual progression, five distinct poses, consistent facing, coherent biological identity, creative differences between families, appropriate elemental palettes and equal production-art quality. The entire family fails if any one stage or transition fails. Do not compromise anatomy or readability in pursuit of complexity.
+
+### Gate D — mandatory re-audit and production sign-off
+
+1. Keep generated candidates outside Assets. Record per-sprite observations, native dimensions, SHA-256, reviewer, decision (PASS/REVISE/REJECT), and the evidence for each of the criteria above; also record the four transition decisions and five-stage lineup decision. Never fabricate or pre-fill approval.
+2. If a stage fails, regenerate or redesign that stage, not merely conceal the defect with effects. Reinspect its exact new pixels and both neighboring transitions, then repeat the complete family and roster review. Continue the review/revision cycle until every criterion passes or leave the entire update unadmitted.
+3. Before replacing existing sprites, conduct a second complete audit of the exact approved PNGs; confirm their hashes, all 45 stage decisions, 36 transition decisions and nine family decisions. Reuse the existing reviewed-update workflow and its required review flags. Abort if any receipt is missing, stale, uncertain or failed.
+4. Before a production merge or release, repeat the visual audit on the actual imported sprites at native resolution and in Unity battle, exploration, Home, Codex, collection and evolution views. Check facing, scale, grounding, edge transparency, matching idle art or static fallback, stage references and Android readability; run the relevant native tests. Verify all five Hades sprite hashes and its retained definition/metadata are unchanged. Report actual evidence, not assumed passes.
+5. Only allow production admission when every visual and technical check passes. Any unverified condition, incorrect stage, visual regression, malformed anatomy or changed protected asset is a release blocker. Keep original sprites and gameplay intact if the gate cannot be satisfied.
+
+This is a mandatory authoring and release requirement; the existing importer does not automatically judge creativity, anatomy or evolutionary quality. Those judgments require actual visual inspection and recorded review evidence.
+
 ## Nine designs
 
 ### Flora — Grass
