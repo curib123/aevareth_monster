@@ -22,7 +22,7 @@ namespace Aevareth.Editor
         {
             public string id, name, description, definitionPath, definitionGuid, definitionSha256;
             public int element, type;
-            public bool isNew;
+            public bool isNew, artOnly;
             public ReplacementStage[] stages;
         }
         [Serializable] public sealed class ReplacementStage
@@ -59,9 +59,13 @@ namespace Aevareth.Editor
             {
                 if (!ValidId(family.id) || family.definitionPath != Root + "Data/Adventure/Monsters/" + family.id + ".asset" ||
                     string.IsNullOrWhiteSpace(family.name) || string.IsNullOrWhiteSpace(family.description) ||
-                    !Enum.IsDefined(typeof(MapElement), family.element) || (family.type != 0 && family.type != 2) ||
-                    family.stages == null || !family.stages.Select(stage => stage.stage).SequenceEqual(new[] { 1, 2, 3, 4, 5 }))
-                    throw new InvalidOperationException("Invalid family identity, classification or five-stage mapping.");
+                    !Enum.IsDefined(typeof(MapElement), family.element) || !Enum.IsDefined(typeof(MonsterType), family.type) ||
+                    (family.isNew && (family.artOnly || (family.type != 0 && family.type != 2))) ||
+                    family.stages == null || family.stages.Length == 0 ||
+                    family.stages.Any(stage => stage == null || stage.stage < 1 || stage.stage > 5) ||
+                    !family.stages.Select(stage => stage.stage).SequenceEqual(family.stages.Select(stage => stage.stage).Distinct().OrderBy(stage => stage)) ||
+                    (!family.artOnly && family.stages.Length != 5))
+                    throw new InvalidOperationException("Invalid family identity, classification or reviewed stage mapping.");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.definitionPath);
                 if (family.isNew)
                 {
@@ -78,7 +82,9 @@ namespace Aevareth.Editor
                 foreach (var stage in family.stages)
                 {
                     string target = ArtRoot + family.id + "/stage_" + stage.stage + "/front.png";
-                    if (stage.front == null || stage.front.path != target || stage.acceptedWidth < 1024 || stage.acceptedHeight < 1024)
+                    bool canonicalCanvas = family.artOnly && stage.acceptedWidth == 768 && stage.acceptedHeight == 1024;
+                    if (stage.front == null || stage.front.path != target ||
+                        (!canonicalCanvas && (stage.acceptedWidth < 1024 || stage.acceptedHeight < 1024)))
                         throw new InvalidOperationException("A mapped native HD sprite is required: " + target);
                     RequireProductionPath(stage.acceptedPath); RequireHash(stage.acceptedPath, stage.acceptedSha256);
                     RequirePngDimensions(stage.acceptedPath, stage.acceptedWidth, stage.acceptedHeight);
@@ -149,14 +155,15 @@ namespace Aevareth.Editor
                 AddNewFormAtlases(additions, created);
                 File.Copy(plan.preparedCanonicalManifestPath, SourceManifestPath, true);
                 AssetDatabase.ImportAsset(SourceManifestPath, ImportAssetOptions.ForceSynchronousImport);
-                foreach (var family in plan.families.Where(family => !family.isNew))
+                foreach (var family in plan.families.Where(family => !family.isNew && !family.artOnly))
                 {
                     string before = File.ReadAllText(Path.Combine(archive, "before", family.definitionPath));
                     string after = File.ReadAllText(family.definitionPath);
                     if (MergeAuthoredFields(before, after, "DisplayName", "FamilyDescription") != after)
                         throw new InvalidOperationException("A replacement changed existing gameplay data: " + family.id);
                 }
-                foreach (var file in plan.protectedDefinitions.Where(file => !plan.families.Any(family => family.definitionPath == file.path)))
+                foreach (var file in plan.protectedDefinitions.Where(file =>
+                    !plan.families.Any(family => !family.artOnly && family.definitionPath == file.path)))
                     RequireHash(file.path, file.sha256);
                 foreach (var family in plan.families)
                     foreach (var stage in family.stages)

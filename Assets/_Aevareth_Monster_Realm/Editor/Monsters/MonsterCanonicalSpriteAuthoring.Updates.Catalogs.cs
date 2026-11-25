@@ -44,6 +44,7 @@ namespace Aevareth.Editor
             var progressions = new HashSet<string>(prior.Values.Select(monster => string.Join(",", monster.SkillProgression)));
             foreach (var family in plan.families)
             {
+                if (family.artOnly) continue;
                 if (!family.isNew)
                 {
                     string before = File.ReadAllText(family.definitionPath);
@@ -163,7 +164,7 @@ namespace Aevareth.Editor
             foreach (string path in Directory.GetFiles(Root + "Data/Adventure/Maps", "*.asset"))
             {
                 string before = File.ReadAllText(path), updated = before;
-                foreach (var family in plan.families.Where(family => !family.isNew))
+                foreach (var family in plan.families.Where(family => !family.isNew && !family.artOnly))
                     foreach (string name in new[] { oldNames[family.id], char.ToUpperInvariant(family.id[0]) + family.id.Substring(1) }.Distinct())
                         updated = updated.Replace("    Title: " + name + " Habitat", "    Title: " + family.name + " Habitat");
                 if (updated == before) continue;

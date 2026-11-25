@@ -18,16 +18,18 @@ import monster_batches as batches
 
 REVIEW_FLAGS = ("identityReviewed", "anatomyReviewed", "facingReviewed", "progressionReviewed",
                 "lightBackgroundReviewed", "darkBackgroundReviewed")
+MONSTER_TYPES = {"Common": 0, "Rare": 1, "Legendary": 2, "AncientGuardian": 3}
 ELEMENTS = {"Grass": 0, "Water": 1, "Fire": 2, "Air": 3, "Electric": 4, "Ice": 5,
             "Light": 6, "Dark": 7, "Poison": 8, "Psychic": 9, "Land": 10,
             "Dragonic": 11, "Mythic": 12, "Metal": 13, "Crystal": 14, "Wood": 15,
             "Glass": 16, "Hybrid": 17, "Tech": 18}
 
 
-def inspect_pixels(path):
+def inspect_pixels(path, allow_canonical_canvas=False):
     with Image.open(path) as image:
         batches.require(image.format == "PNG" and image.mode == "RGBA", f"Not an RGBA PNG: {path}")
-        batches.require(min(image.size) >= 1024, f"Native HD sprite required; never upscale: {path}")
+        batches.require(min(image.size) >= 1024 or (allow_canonical_canvas and image.size == (768, 1024)),
+                        f"Native HD sprite required; never upscale: {path}")
         alpha = image.getchannel("A")
         histogram = alpha.histogram()
         batches.require(histogram[0] >= image.width * image.height * .1 and sum(histogram[250:]) > 100,
@@ -67,7 +69,7 @@ def prepare(root, mapping_path, staging_path, output_path):
         batches.require(re.fullmatch(r"[a-z0-9][a-z0-9-]*", identity) is not None, "Unsafe family ID")
         element = family["gameElement"]
         batches.require(element in ELEMENTS and family["elementEnum"] == ELEMENTS[element], "Element mapping mismatch: " + identity)
-        batches.require(family["monsterType"] in ("Common", "Legendary"), "Only Common/Legendary updates are admitted")
+        batches.require(family["monsterType"] in MONSTER_TYPES, "Invalid monster classification")
         source_relative = Path(family["sourceRelativePath"])
         batches.require(not source_relative.is_absolute() and ".." not in source_relative.parts, "Unsafe source path")
         batches.require(len(source_relative.parts) == 3 and source_relative.parts[0] == family["sourceElementFolder"] and
@@ -79,13 +81,15 @@ def prepare(root, mapping_path, staging_path, output_path):
                         "Source is outside its audited element/category mapping")
         batches.require(batches.digest(source) == family["sourceSha256"], "Source changed since visual audit: " + identity)
         is_new = family["isNewFamily"]
+        art_only = family.get("artOnly", False)
+        batches.require(not (is_new and art_only), "A new family requires a complete definition")
         definition_relative = f"{batches.DEFINITIONS}/{identity}.asset"
         batches.require(family["definitionPath"] == definition_relative, "Unexpected definition target")
         definition = root / definition_relative
         batches.require((identity not in existing and not definition.exists() and not Path(str(definition) + ".meta").exists())
                         if is_new else identity in existing and definition.exists(), "Addition/replacement target mismatch: " + identity)
         item = dict(id=identity, name=family["displayName"], element=ELEMENTS[element],
-                    type=0 if family["monsterType"] == "Common" else 2, isNew=is_new,
+                    type=MONSTER_TYPES[family["monsterType"]], isNew=is_new, artOnly=art_only,
                     definitionPath=definition_relative, stages=[],
                     description=f"{family['displayName']} is a {family['sourceSpecies']} of the {element.lower()} element, growing through five distinct forms.")
         if not is_new:
@@ -98,13 +102,16 @@ def prepare(root, mapping_path, staging_path, output_path):
             refs = batches.reference_array(text, "EvolutionFront")
             batches.require(len(refs) == 5, "Retain all five original forms")
         record = existing[identity] if not is_new else dict(id=identity, finalStage=5, ready=True, stages=[])
-        record.update(name=item["name"], type=family["monsterType"],
-                      identitySource=(output_path / "sources" / source_relative).relative_to(root).as_posix())
+        if not art_only:
+            record.update(name=item["name"], type=family["monsterType"],
+                          identitySource=(output_path / "sources" / source_relative).relative_to(root).as_posix())
         if is_new:
             # Historical "land" entries are Grass. "terra" names the distinct Land enum without migrating old IDs.
             record["element"] = "terra" if element == "Land" else element.lower()
         stages = sorted(family["stages"], key=lambda stage: stage["stage"])
-        batches.require([stage["stage"] for stage in stages] == [1, 2, 3, 4, 5], "Exactly five reviewed stages required")
+        numbers = [stage["stage"] for stage in stages]
+        batches.require((bool(numbers) and numbers == sorted(set(numbers) & set(range(1, 6))))
+                        if art_only else numbers == [1, 2, 3, 4, 5], "Invalid reviewed stage mapping")
         for stage in stages:
             number = stage["stage"]
             stem = staging_path / family["sourceElementFolder"] / source_relative.stem / f"stage-{number}"
@@ -112,7 +119,7 @@ def prepare(root, mapping_path, staging_path, output_path):
             batches.require(all(path.is_file() for path in (image_path, review_path, prompt_path)),
                             f"Missing generated image, review or prompt: {identity}/{number}")
             review = json.loads(review_path.read_text(encoding="utf-8-sig"))
-            pixels = inspect_pixels(image_path)
+            pixels = inspect_pixels(image_path, allow_canonical_canvas=art_only)
             batches.require(review.get("approved") is True and all(review.get(flag) is True for flag in REVIEW_FLAGS),
                             f"Full visual approval required: {identity}/{number}")
             batches.require(review.get("sourceRelativePath") == source_relative.as_posix() and review.get("stage") == number and
@@ -140,9 +147,11 @@ def prepare(root, mapping_path, staging_path, output_path):
             sprite_name = f"{identity}_Stage{number:02d}"
             pixels.update(asset=target, spriteName=sprite_name)
             entry = record["stages"][number - 1] if not is_new else dict(stage=number, isFinal=number == 5, evolvesTo=number + 1 if number < 5 else None)
-            entry.update(name=stage["name"], title=stage["title"], ready=True,
-                         assets={view: target for view in ("front", "back", "canonical")},
-                         inspection={view: copy.deepcopy(pixels) for view in ("front", "back", "canonical")})
+            if not art_only:
+                entry.update(name=stage["name"], title=stage["title"], ready=True,
+                             assets={view: target for view in ("front", "back", "canonical")})
+            entry["inspection"] = {view: dict(entry.get("inspection", {}).get(view, {}), **pixels)
+                                   for view in ("front", "back", "canonical")}
             if is_new:
                 record["stages"].append(entry)
             copies.extend(((image_path, accepted), (review_path, saved_review), (prompt_path, accepted.with_suffix(".prompt.txt"))))

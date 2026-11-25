@@ -84,6 +84,20 @@ class ReviewedUpdateTests(unittest.TestCase):
             self.prepare()
         self.assertFalse(self.output.exists())
 
+    def test_art_only_update_preserves_unreviewed_forms_and_family_metadata(self):
+        mapping = json.loads(self.mapping_path.read_text())
+        family = mapping["families"][0]
+        family.update(artOnly=True, stages=family["stages"][-1:])
+        self.mapping_path.write_text(json.dumps(mapping))
+        original = json.loads((self.root / batches.ART / "manifest.json").read_text())["monsters"][0]
+        plan = self.prepare()
+        updated = json.loads((self.output / "canonical-manifest.json").read_text())["monsters"][0]
+        self.assertEqual([5], [stage["stage"] for stage in plan["families"][0]["stages"]])
+        self.assertEqual(original["name"], updated["name"])
+        self.assertEqual(original["stages"][:4], updated["stages"][:4])
+        self.assertEqual(original["stages"][4]["name"], updated["stages"][4]["name"])
+        self.assertIn("sha256", updated["stages"][4]["inspection"]["canonical"])
+
     def test_new_land_family_preserves_the_original_and_uses_distinct_terra_key(self):
         mapping = json.loads(self.mapping_path.read_text())
         family = mapping["families"][0]
