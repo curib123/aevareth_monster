@@ -52,12 +52,11 @@ namespace Aevareth.Tests.EditMode
             Assert.That(fields.FindProperty("_close").objectReferenceValue,Is.Not.Null);
             Assert.That(fields.FindProperty("_title").objectReferenceValue,Is.Not.Null);
             Assert.That(fields.FindProperty("_elementIcons").arraySize,Is.GreaterThanOrEqualTo(10));
-            Assert.That(fields.FindProperty("_typeIcons").arraySize,Is.EqualTo(4));
             Assert.That(_slots.arraySize,Is.EqualTo(4));
             for(int i=0;i<4;i++)
             {
                 var slot=_slots.GetArrayElementAtIndex(i);
-                foreach(string name in new[]{"Button","Portrait","Element","Type","HpFill","Name","Health","Status"})
+                foreach(string name in new[]{"Button","Portrait","Element","HpFill","Name","Health","Status"})
                     Assert.That(slot.FindPropertyRelative(name).objectReferenceValue,Is.Not.Null,"slot "+i+" "+name);
                 var fill=(Image)slot.FindPropertyRelative("HpFill").objectReferenceValue;
                 var expectedFill=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Aevareth_Monster_Realm/Art/UI/Generated/Bars/progress_fill.png");
@@ -104,26 +103,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(status.GetSiblingIndex(),Is.GreaterThan(enemy.transform.GetSiblingIndex()));
             Assert.That(status.GetSiblingIndex(),Is.EqualTo(status.parent.childCount-1),
                 "Debuff/buff auras and the Root Aegis shield must remain above the fighter art.");
-        }
-
-        [Test]
-        public void PartyCardsBindTheCorrectTypeAndKeepItBesideTheElement()
-        {
-            var battle=Party(50,60,30,30);
-            for(int i=0;i<4;i++)battle.GetPartyMember(i).Definition.Type=(MonsterType)i;
-            _view.Open(battle,"Choose a companion",false,index=>true,index=>{});
-            Canvas.ForceUpdateCanvases();
-            var icons=new SerializedObject(_view).FindProperty("_typeIcons");
-            for(int i=0;i<4;i++)
-            {
-                var type=(Image)Field(i,"Type");var element=(Image)Field(i,"Element");
-                Assert.That(type.enabled,Is.True);Assert.That(type.sprite,Is.SameAs(icons.GetArrayElementAtIndex(i).objectReferenceValue));
-                Assert.That(type.transform.parent,Is.SameAs(element.transform));Assert.That(type.raycastTarget,Is.False);
-                var typeCorners=new Vector3[4];var nameCorners=new Vector3[4];
-                type.rectTransform.GetWorldCorners(typeCorners);Text(i,"Name").rectTransform.GetWorldCorners(nameCorners);
-                var card=(RectTransform)Button(i).transform;
-                Assert.That(card.InverseTransformPoint(typeCorners[2]).x,Is.LessThanOrEqualTo(card.InverseTransformPoint(nameCorners[0]).x+1f),"Type icon must not cover the name.");
-            }
         }
 
         [Test]

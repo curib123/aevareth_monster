@@ -240,7 +240,7 @@ namespace Aevareth.Editor
             ShopTitleDivider(sheet,"Purchase Title Divider",.866f,theme);
             Place("Detail Artwork",.25f,.56f,.75f,.83f);
             var prism=sheet.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null)CommerceUi.Region((RectTransform)prism.transform,.25f,.56f,.75f,.83f);
-            Place("Detail Monster Element",.12f,.64f,.21f,.72f);Place("Detail Monster Type",.79f,.64f,.88f,.72f);
+            Place("Detail Monster Element",.12f,.64f,.21f,.72f);
             Place("Item Effect Scroll",.075f,.40f,.925f,.54f);
             var effect=sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>(true);ShopText(effect,theme.Body,32,TextAnchor.UpperLeft);
             var quantityLabel=CommerceUi.Text("Quantity Label",sheet,"Quantity",theme,.075f,.30f,.50f,.375f,32);

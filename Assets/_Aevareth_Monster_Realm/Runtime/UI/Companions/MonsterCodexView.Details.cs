@@ -7,8 +7,6 @@ namespace Aevareth.UI
 {
     public sealed partial class MonsterCodexView
     {
-        [SerializeField] private Image _monsterTypeIcon;
-        [SerializeField] private Sprite[] _monsterTypeIcons = System.Array.Empty<Sprite>();
         [SerializeField] private Text _monsterSkillItemCount;
         [SerializeField] private SkillLearningConfirmation _skillLearningConfirmation;
         private SkillRuneLibrary _runeLibrary;
@@ -138,12 +136,6 @@ namespace Aevareth.UI
                         if(Elements.All[i]==_entry.Monster.Element){icon=_monsterElementIcons[i];break;}
                 _monsterElementIcon.sprite=icon;
                 _monsterElementIcon.gameObject.SetActive(icon!=null);
-            }
-            if(_monsterTypeIcon!=null)
-            {
-                int type=_entry.Discovered?(int)_entry.Monster.Type:-1;
-                _monsterTypeIcon.sprite=type>=0&&type<_monsterTypeIcons.Length?_monsterTypeIcons[type]:null;
-                _monsterTypeIcon.enabled=_monsterTypeIcon.sprite!=null;
             }
             if(_monsterHpBar!=null)_monsterHpBar.gameObject.SetActive(_entry.Owned);
             RefreshDetailRecovery();

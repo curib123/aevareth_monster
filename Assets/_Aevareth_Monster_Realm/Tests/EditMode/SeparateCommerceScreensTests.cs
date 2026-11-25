@@ -98,7 +98,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(sheet.Find("Purchase Quantity").gameObject.activeSelf,Is.True);
                 Assert.That(sheet.Find("Purchase Quantity").GetComponent<Text>().text,Is.EqualTo(catalog.MonsterPurchaseLevelFor(monster).ToString()));
                 Assert.That(sheet.Find("Increase Quantity").gameObject.activeSelf,Is.False);Assert.That(sheet.Find("Decrease Quantity").gameObject.activeSelf,Is.False);
-                Assert.That(sheet.Find("Detail Monster Element").gameObject.activeSelf,Is.False);Assert.That(sheet.Find("Detail Monster Type").gameObject.activeSelf,Is.False);
+                Assert.That(sheet.Find("Detail Monster Element").gameObject.activeSelf,Is.False);Assert.That(sheet.Find("Detail Monster Type"),Is.Null);
                 Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Not.Contain("Lv."),"The level belongs in the shared item-style information row.");
                 shop.SelectItem(catalog.Items[0]);
                 Assert.That(sheet.Find("Quantity Label").GetComponent<Text>().text,Is.EqualTo("Quantity"));

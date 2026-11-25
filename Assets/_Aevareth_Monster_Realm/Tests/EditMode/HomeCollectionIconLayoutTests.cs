@@ -11,7 +11,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class HomeCollectionIconLayoutTests
     {
         [Test]
-        public void InlineHomeCollectionTemplatePlacesIconsBelowTheMonsterAndAboveHealth()
+        public void InlineHomeCollectionTemplatePlacesTheElementBelowTheMonsterAndAboveHealth()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
             try
@@ -24,9 +24,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(bottom, Is.Not.Null);
                 Assert.That(fields.FindProperty("_authoredCompactIcons").boolValue, Is.True);
                 var element = (Image)fields.FindProperty("_elementGlyph").objectReferenceValue;
-                var type = (Image)fields.FindProperty("_typeGlyph").objectReferenceValue;
                 var health = (GameObject)fields.FindProperty("_healthRoot").objectReferenceValue;
-                Assert.That(type.transform.parent, Is.SameAs(element.transform));
                 Assert.That(element.rectTransform.anchorMax.y, Is.LessThan(bottom.floatValue));
                 Assert.That(element.rectTransform.anchorMin.y, Is.GreaterThan(((RectTransform)health.transform).anchorMax.y));
                 var before = element.rectTransform.anchorMin;
@@ -37,7 +35,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void AuthoredCollectionCardsKeepBothClassificationIconsBelowThePortrait()
+        public void AuthoredCollectionCardsKeepTheElementIconBelowThePortrait()
         {
             var scene = EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity");
             try
@@ -52,10 +50,7 @@ namespace Aevareth.Tests.EditMode
                     var bottom = fields.FindProperty("_gridPortraitBottom");
                     Assert.That(bottom, Is.Not.Null);
                     var element = (Image)fields.FindProperty("_elementGlyph").objectReferenceValue;
-                    var type = (Image)fields.FindProperty("_typeGlyph").objectReferenceValue;
                     Assert.That(element, Is.Not.Null);
-                    Assert.That(type, Is.Not.Null);
-                    Assert.That(type.transform.parent, Is.SameAs(element.transform));
                     Assert.That(element.rectTransform.anchorMax.y, Is.LessThan(bottom.floatValue));
                     Assert.That(element.rectTransform.anchorMin.y, Is.GreaterThan(.20f));
                     var before = element.rectTransform.anchorMin;

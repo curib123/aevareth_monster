@@ -99,7 +99,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(button.gameObject.activeSelf,Is.False);
             }
         }
-        [Test] public void DisabledUnseenRareDoesNotRevealItsElementOrTypeInShopDetails()
+        [Test] public void DisabledUnseenRareDoesNotRevealItsElementInShopDetails()
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/UI/CommerceShell.prefab");
             _viewRoot=Object.Instantiate(prefab);_view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null).DedicatedShop;
@@ -112,12 +112,12 @@ namespace Aevareth.Tests.EditMode
                 _view.ShowShop(true);_view.SelectMonster(rare);
                 var sheet=(RectTransform)new SerializedObject(_view).FindProperty("_shopModalSheet").objectReferenceValue;
                 var element=sheet.Find("Detail Monster Element").GetComponent<Image>();
-                var type=sheet.Find("Detail Monster Type").GetComponent<Image>();
+                Assert.That(sheet.Find("Detail Monster Type"),Is.Null);
                 Assert.That(sheet.Find("Detail Name").GetComponent<Text>().text,Is.EqualTo("???"));
-                Assert.That(element.gameObject.activeSelf,Is.False);Assert.That(type.gameObject.activeSelf,Is.False);
+                Assert.That(element.gameObject.activeSelf,Is.False);
                 Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Not.Contain("Fire"));
                 rare.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_view.SelectMonster(rare);
-                Assert.That(element.gameObject.activeSelf,Is.False);Assert.That(type.gameObject.activeSelf,Is.False);
+                Assert.That(element.gameObject.activeSelf,Is.False);
                 Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Contain("Fire · Rare"));
             }
             finally{Object.DestroyImmediate(rare);}

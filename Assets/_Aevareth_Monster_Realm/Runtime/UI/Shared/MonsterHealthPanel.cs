@@ -9,9 +9,8 @@ namespace Aevareth.UI
     public sealed class MonsterHealthPanel : MonoBehaviour
     {
         [SerializeField] private Text _name, _level, _health;
-        [SerializeField] private Image _fill, _elementIcon, _typeIcon;
+        [SerializeField] private Image _fill, _elementIcon;
         [SerializeField] private Sprite[] _elements = System.Array.Empty<Sprite>();
-        [SerializeField] private Sprite[] _typeIcons = System.Array.Empty<Sprite>();
         [SerializeField, Min(0f)] private float _iconGap = 6f;
         [SerializeField, Range(.1f, 1f)] private float _iconHeightFraction = .9f;
         private string _lastName;
@@ -23,7 +22,6 @@ namespace Aevareth.UI
         public Text HealthLabel => _health;
         public Image HealthFill => _fill;
         public Image ElementIcon => _elementIcon;
-        public Image TypeIcon => _typeIcon;
 
         public void Bind(MonsterDefinition monster, int level, int current, int maximum)
         {
@@ -42,12 +40,6 @@ namespace Aevareth.UI
                 _elementIcon.sprite = element >= 0 && _elements != null && element < _elements.Length ? _elements[element] : null;
                 _elementIcon.enabled = _elementIcon.sprite != null;
                 if (monster != null) _elementIcon.color = MapElementGraphic.ElementColor(monster.Element);
-            }
-            if (_typeIcon != null)
-            {
-                int type = monster != null ? (int)monster.Type : -1;
-                _typeIcon.sprite = type >= 0 && type < _typeIcons.Length ? _typeIcons[type] : null;
-                _typeIcon.enabled = _typeIcon.sprite != null;
             }
             LayoutIcon();
         }
@@ -96,13 +88,6 @@ namespace Aevareth.UI
             icon.anchorMin = icon.anchorMax = icon.pivot = new Vector2(.5f, .5f);
             icon.anchoredPosition = new Vector2(-width * .5f - _iconGap - size * .5f, 0f);
             icon.sizeDelta = new Vector2(size, size);
-            if (_typeIcon != null)
-            {
-                RectTransform typeIcon = _typeIcon.rectTransform;
-                typeIcon.anchorMin = typeIcon.anchorMax = typeIcon.pivot = new Vector2(.5f, .5f);
-                typeIcon.anchoredPosition = icon.anchoredPosition + Vector2.left * (size + _iconGap);
-                typeIcon.sizeDelta = new Vector2(size, size);
-            }
         }
     }
 }

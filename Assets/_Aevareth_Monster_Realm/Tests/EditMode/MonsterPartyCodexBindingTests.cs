@@ -1,5 +1,4 @@
 using System.Linq;
-using Aevareth.Adventure;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -11,43 +10,16 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class MonsterPartyCodexBindingTests
     {
-        [Test]
-        public void StarterCardsShowTheTypeBesideTheElementAndHideItForUnknownMonsters()
-        {
-            var scene=EditorSceneManager.OpenPreviewScene("Assets/_Aevareth_Monster_Realm/Scenes/Starter Selection/Starter Selection.unity");
-            var source=AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/leafkit.asset");
-            var monster=Object.Instantiate(source);
-            try
-            {
-                var cards=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCardPanel>(true)).ToArray();
-                Assert.That(cards.Length,Is.EqualTo(3));
-                foreach(var card in cards)
-                {
-                    var data=new SerializedObject(card);
-                    var type=(Image)data.FindProperty("_typeSigilGlyph").objectReferenceValue;
-                    var element=(Image)data.FindProperty("_sigilGlyph").objectReferenceValue;
-                    var icons=data.FindProperty("_typeIcons");
-                    Assert.That(type,Is.Not.Null);Assert.That(type.transform.parent,Is.SameAs(element.transform));
-                    Assert.That(type.raycastTarget,Is.False);Assert.That(icons.arraySize,Is.EqualTo(4));
-                    monster.Type=MonsterType.Rare;card.Show(monster,1,true,false);
-                    Assert.That(type.enabled,Is.True);Assert.That(type.sprite,Is.SameAs(icons.GetArrayElementAtIndex((int)MonsterType.Rare).objectReferenceValue));
-                    card.Show(monster,1,false,false);Assert.That(type.enabled,Is.False);Assert.That(type.sprite,Is.Null);
-                }
-            }
-            finally { Object.DestroyImmediate(monster); EditorSceneManager.ClosePreviewScene(scene); }
-        }
-
         [TestCase("Assets/_Aevareth_Monster_Realm/Scenes/Home/Home.unity")]
         [TestCase("Assets/_Aevareth_Monster_Realm/Scenes/World Map/World Map.unity")]
-        public void SavedCodexHasAuthoredPartyTabsToggleAndCardBadges(string path)
+        public void SavedCodexHasAuthoredPartyTabsToggleAndElementBadges(string path)
         {
             var scene=EditorSceneManager.OpenPreviewScene(path);
             try
             {
                 var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
                 var data=new SerializedObject(view);
-                Assert.That(data.FindProperty("_monsterTypeIcon").objectReferenceValue,Is.Not.Null,path+" type icon");
-                Assert.That(data.FindProperty("_monsterTypeIcons").arraySize,Is.EqualTo(4),path+" type sprites");
+                Assert.That(data.FindProperty("_monsterElementIcon").objectReferenceValue,Is.Not.Null,path);
                 foreach(string name in new[]{"_partyLibraryTabs","_allMonstersTab","_ownedMonstersTab","_partyToggle","_partyToggleLabel","_partyNotice"})
                     Assert.That(data.FindProperty(name).objectReferenceValue,Is.Not.Null,path+" "+name);
                 foreach(string name in new[]{"_collectionRemoveButton","_removeConfirmButton","_removeCancelButton","_partyToggleIcon",
@@ -78,10 +50,7 @@ namespace Aevareth.Tests.EditMode
                     var card=(MonsterCodexCard)cards.GetArrayElementAtIndex(i).objectReferenceValue;
                     var fields=new SerializedObject(card);
                     var panel=(MonsterCardPanel)fields.FindProperty("_panel").objectReferenceValue;
-                    var panelData=new SerializedObject(panel);
-                    Assert.That(panelData.FindProperty("_typeGlyph").objectReferenceValue,Is.Not.Null,card.name+" type icon");
-                    Assert.That(panelData.FindProperty("_typeSigilGlyph").objectReferenceValue,Is.Not.Null,card.name+" sigil type icon");
-                    Assert.That(panelData.FindProperty("_typeIcons").arraySize,Is.EqualTo(4),card.name);
+                    Assert.That(new SerializedObject(panel).FindProperty("_elementGlyph").objectReferenceValue,Is.Not.Null,card.name);
                     Assert.That(fields.FindProperty("_partyState").objectReferenceValue,Is.Not.Null,card.name);
                     var actions=(RectTransform)fields.FindProperty("_actions").objectReferenceValue;
                     var removeAction=(Button)fields.FindProperty("_removeButton").objectReferenceValue;

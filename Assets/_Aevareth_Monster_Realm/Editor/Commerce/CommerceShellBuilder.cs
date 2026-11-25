@@ -75,9 +75,7 @@ namespace Aevareth.Editor
                 CommerceUi.Region((RectTransform)product.transform.Find("Product Name"), .06f, .24f, .94f, .42f);
                 CommerceUi.Region((RectTransform)product.transform.Find("Product State"), .06f, .04f, .94f, .23f);
                 AddClassificationIcon(product.transform, "Product Monster Element", .05f, .75f, .18f, .94f);
-                AddClassificationIcon(product.transform, "Product Monster Type", .20f, .75f, .33f, .94f);
                 AddClassificationIcon(detail, "Detail Monster Element", .29f, .79f, .35f, .94f);
-                AddClassificationIcon(detail, "Detail Monster Type", .36f, .79f, .42f, .94f);
                 var header = root.transform.Find("Commerce Portrait/Shared Commerce Header");
                 if (header == null) throw new InvalidOperationException("The shared commerce header is missing.");
                 var bag = header.Find("Commerce Bag")?.GetComponent<Button>();
@@ -138,7 +136,6 @@ namespace Aevareth.Editor
                 Place("Detail Artwork", .25f, .64f, .75f, .91f);
                 Place("Detail Name", .09f, .55f, .91f, .64f);
                 Place("Detail Monster Element", .12f, .65f, .22f, .75f);
-                Place("Detail Monster Type", .78f, .65f, .88f, .75f);
                 Place("Item Effect Scroll", .09f, .43f, .91f, .54f);
                 Place("Decrease Quantity", .16f, .31f, .31f, .40f);
                 Place("Purchase Quantity", .34f, .31f, .66f, .40f);
@@ -339,8 +336,7 @@ namespace Aevareth.Editor
                 var title = (Text)fields.FindProperty("_title").objectReferenceValue;
                 if (page == null || title == null) throw new InvalidOperationException("The replacement commerce title is missing.");
                 AddCommerceTitleBacking(page, title, CommerceUiTheme.Load());
-                foreach (var entry in new[] { (product.transform, "Product Monster Element"), (product.transform, "Product Monster Type"),
-                    ((Transform)detail, "Detail Monster Element"), ((Transform)detail, "Detail Monster Type") })
+                foreach (var entry in new[] { (product.transform, "Product Monster Element"), ((Transform)detail, "Detail Monster Element") })
                 {
                     var image = entry.Item1.Find(entry.Item2)?.GetComponent<Image>();
                     if (image == null) throw new InvalidOperationException("Missing classification socket: " + entry.Item2);

@@ -29,7 +29,7 @@ namespace Aevareth.Tests.EditMode
             foreach (string name in new[] { "Inventory and Shop", "Settings Controls", "Help Content", "Saved Identity" })
                 Assert.That(shell.GetComponentsInChildren<RectTransform>(true).Count(rect => rect.name == name), Is.EqualTo(1), name);
             Assert.That(shell.GetComponentsInChildren<RectTransform>(true).Count(rect => rect.name == "Commerce Title Backing"), Is.EqualTo(2));
-            foreach (string name in new[] { "Product Monster Element", "Product Monster Type", "Detail Monster Element", "Detail Monster Type" })
+            foreach (string name in new[] { "Product Monster Element", "Detail Monster Element" })
             {
                 var sockets = shell.GetComponentsInChildren<Image>(true).Where(image => image.name == name).ToArray();
                 Assert.That(sockets, Has.Length.EqualTo(name.StartsWith("Detail") ? 3 : 2), name);
