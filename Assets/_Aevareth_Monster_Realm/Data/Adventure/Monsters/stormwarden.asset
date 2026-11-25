@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: stormwarden
   DisplayName: Stormwarden
-  FamilyDescription: An armored ram with luminous golden lightning horns and a cobalt
-    mane, associated with the electric realm.
+  FamilyDescription: Stormwarden is a cobalt ram of the electric element, growing
+    through five distinct forms.
   Element: 4
   SkillProgression:
   - electric-tidecall-arc

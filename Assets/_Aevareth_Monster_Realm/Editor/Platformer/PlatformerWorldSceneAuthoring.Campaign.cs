@@ -423,7 +423,135 @@ namespace Aevareth.Editor
             }
         }
 
-        internal static void AppendActorBindings(PlatformerAdventureView course, MapDefinition map)
+        internal static string PublishGuardianChallenge(MapDefinition map, MapNodeDefinition node)
+        {
+            int index = Array.IndexOf(PlatformerCourseAudit.WorldIds, map.Id);
+            if (index < 0) throw new InvalidOperationException("The Guardian needs a saved platformer course: " + map.Id);
+            string path = CampaignRoot + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[index];
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view = root.GetComponent<PlatformerAdventureView>();
+                var points = root.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var point = points.SingleOrDefault(value => value.Matches(map.Id, node.Id));
+                if (point == null)
+                {
+                    var site = GuardianChallengeSite(root.transform, map, points);
+                    point = AppendCourseLocations(root, map, new[] { node }, site.x, 8f, site.y).Single();
+                }
+                var presenter = root.GetComponent<PlatformerStoryPresentation>();
+                var current = presenter != null ? new SerializedObject(presenter).FindProperty("_actors") : null;
+                if (current == null || !Enumerable.Range(0, current.arraySize).Any(i =>
+                    current.GetArrayElementAtIndex(i).FindPropertyRelative("LocationId").stringValue == node.Id))
+                    AppendActorBindings(view, map, node.Id);
+                var renderer = PlatformerWorldEncounterAuthoring.SetMonsterVisual(root.GetComponent<PlatformerStoryPresentation>(),
+                    map.Id, node.Id, node.TrainerMonster, node.Level);
+                PolishCampaignActorLabels(view, map, node.Id);
+                var interaction = new SerializedObject(point);
+                interaction.FindProperty("_tapToInteract").boolValue = true;
+                interaction.FindProperty("_tapArtwork").objectReferenceValue = renderer;
+                interaction.FindProperty("_onlyWhenAvailable").boolValue = true;
+                interaction.ApplyModifiedPropertiesWithoutUndo();
+                var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
+                AppendGuardianReference(controls, "_tapTargets", point);
+                if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new InvalidOperationException("Cannot save Guardian course: " + path);
+                return path;
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        internal static string BindGuardianChallengeScene(MapDefinition map)
+        {
+            string path = PlatformerScenes + "/" + map.DisplayName + ".unity";
+            var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                var point = points.Single(value => value.Matches(map.Id, map.GuardianChallengeNodeId));
+                var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
+                bool changed = AppendGuardianReference(view, "_storyPoints", point);
+                changed |= AppendGuardianReference(controls, "_tapTargets", point);
+
+                // Verdant's saved scene has its own ground and passage positions.
+                if (map.Id == "verdant-reach")
+                {
+                    var site = GuardianChallengeSite(view.transform, map, points.Where(value => value != point).ToArray());
+                    var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
+                    var visual = view.transform.Find("Course Visual - " + map.GuardianChallengeNodeId);
+                    changed |= Place(point.transform, new Vector2(site.x, site.y + 1f));
+                    changed |= Place(checkpoint, new Vector2(site.x - 1.4f, site.y + .03f));
+                    changed |= Place(visual, new Vector2(site.x + .5f, site.y));
+
+                    var presenters = view.GetComponents<PlatformerStoryPresentation>();
+                    var presenter = presenters.Single(value => PrefabUtility.GetCorrespondingObjectFromSource(value) == null);
+                    var inherited = presenters.SingleOrDefault(value => value != presenter);
+                    if (inherited != null)
+                    {
+                        var source = new SerializedObject(inherited).FindProperty("_actors");
+                        var guardian = Enumerable.Range(0, source.arraySize).Select(index => source.GetArrayElementAtIndex(index))
+                            .Single(value => value.FindPropertyRelative("LocationId").stringValue == map.GuardianChallengeNodeId);
+                        var sceneData = new SerializedObject(presenter);
+                        var actors = sceneData.FindProperty("_actors");
+                        int index = actors.arraySize++;
+                        actors.GetArrayElementAtIndex(index).boxedValue = guardian.boxedValue;
+                        sceneData.ApplyModifiedPropertiesWithoutUndo();
+                        Object.DestroyImmediate(inherited);
+                        changed = true;
+                    }
+                }
+
+                if (!changed) return null;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Cannot save Guardian scene bindings: " + path);
+                return path;
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+
+            bool Place(Transform target, Vector2 position)
+            {
+                if ((Vector2)target.localPosition == position) return false;
+                target.localPosition = new Vector3(position.x, position.y, target.localPosition.z);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+                return true;
+            }
+        }
+
+        private static bool AppendGuardianReference(Component owner, string field, PlatformerStoryPoint point)
+        {
+            var data = new SerializedObject(owner);
+            var targets = data.FindProperty(field);
+            if (Enumerable.Range(0, targets.arraySize).Any(i => targets.GetArrayElementAtIndex(i).objectReferenceValue == point)) return false;
+            int first = targets.arraySize;
+            targets.arraySize++;
+            targets.GetArrayElementAtIndex(first).objectReferenceValue = point;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            if (PrefabUtility.IsPartOfPrefabInstance(owner)) PrefabUtility.RecordPrefabInstancePropertyModifications(owner);
+            return true;
+        }
+
+        private static Vector2 GuardianChallengeSite(Transform course, MapDefinition map, PlatformerStoryPoint[] points)
+        {
+            var arrival = points.Single(value => value.Matches(map.Id, "arrival"));
+            var exit = points.Single(value => value.Matches(map.Id, map.CampaignCompletionNodeId));
+            float desiredX = Mathf.Lerp(arrival.transform.localPosition.x, exit.transform.localPosition.x, .65f);
+            float entryHeight = course.InverseTransformPoint(arrival.GuidePosition).y;
+            var terrain = course.Find("Campaign Ground") ?? course;
+            var slots = terrain.GetComponentsInChildren<BoxCollider2D>(true).Where(floor => floor.enabled && !floor.isTrigger)
+                .Select(floor =>
+                {
+                    var start = course.InverseTransformPoint(floor.transform.TransformPoint(floor.offset + new Vector2(-floor.size.x * .5f, floor.size.y * .5f)));
+                    var end = course.InverseTransformPoint(floor.transform.TransformPoint(floor.offset + new Vector2(floor.size.x * .5f, floor.size.y * .5f)));
+                    return new Vector3(Mathf.Min(start.x, end.x), Mathf.Max(start.x, end.x), start.y);
+                }).Where(slot => slot.y - slot.x >= 4f && Mathf.Abs(slot.z - entryHeight) < 1f)
+                .Select(slot => new Vector2(Mathf.Clamp(desiredX, slot.x + 2f, slot.y - 2f), slot.z))
+                .Where(slot => points.All(value => Mathf.Abs(value.transform.localPosition.x - slot.x) >= 5f))
+                .OrderBy(slot => Mathf.Abs(slot.x - desiredX)).ToArray();
+            if (slots.Length == 0) throw new InvalidOperationException("No clear grounded Guardian location: " + map.Id);
+            return slots[0];
+        }
+
+        internal static void AppendActorBindings(PlatformerAdventureView course, MapDefinition map, string onlyLocation = null)
         {
             if (course == null || map == null) throw new ArgumentNullException();
             var body = CampaignPlayerBody(course.gameObject);
@@ -435,7 +563,7 @@ namespace Aevareth.Editor
             {
                 var pointFields = new SerializedObject(point);string location = pointFields.FindProperty("_locationId").stringValue;
                 string world = pointFields.FindProperty("_worldId").stringValue;
-                if (world != map.Id || Enumerable.Range(0, actors.arraySize).Any(index =>
+                if (world != map.Id || (onlyLocation != null && location != onlyLocation) || Enumerable.Range(0, actors.arraySize).Any(index =>
                     actors.GetArrayElementAtIndex(index).FindPropertyRelative("WorldId").stringValue == world &&
                     actors.GetArrayElementAtIndex(index).FindPropertyRelative("LocationId").stringValue == location)) continue;
                 var node = map.Nodes.SingleOrDefault(node => node.Id == location);if (node == null) throw new InvalidOperationException("A story point references an unknown location: " + location);
@@ -452,8 +580,11 @@ namespace Aevareth.Editor
                 actor.FindPropertyRelative("Identity").stringValue = node.Trigger == NodeTrigger.Wild || node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss ? string.Empty : CampaignActorIdentity(speaker);
             }
             fields.ApplyModifiedPropertiesWithoutUndo();
-            NormalizeCampaignActorIdentities(course, map);
-            PolishCampaignActorLabels(course, map);
+            if (onlyLocation == null)
+            {
+                NormalizeCampaignActorIdentities(course, map);
+                PolishCampaignActorLabels(course, map);
+            }
         }
 
         private static string CampaignActorIdentity(string speaker)
@@ -538,7 +669,7 @@ namespace Aevareth.Editor
             return visual;
         }
 
-        private static void PolishCampaignActorLabels(PlatformerAdventureView course, MapDefinition map)
+        private static void PolishCampaignActorLabels(PlatformerAdventureView course, MapDefinition map, string onlyLocation = null)
         {
             var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
             for (int i = 0; i < actors.arraySize; i++)
@@ -547,6 +678,7 @@ namespace Aevareth.Editor
                 var visual = actor.FindPropertyRelative("Visual").objectReferenceValue as GameObject;
                 if (actor.FindPropertyRelative("WorldId").stringValue != map.Id || visual == null || !visual.name.StartsWith("Course Visual - ", StringComparison.Ordinal)) continue;
                 string location = actor.FindPropertyRelative("LocationId").stringValue;
+                if (onlyLocation != null && location != onlyLocation) continue;
                 var node = map.Nodes.Single(item => item.Id == location);
                 var label = visual.transform.Find("Location Label")?.GetComponent<TextMesh>();
                 if (label == null || label.font == null) throw new InvalidOperationException("Preserve the generated label binding: " + location);

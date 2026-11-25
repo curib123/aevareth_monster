@@ -11782,3 +11782,4 @@ MonoBehaviour:
   AdventureChapter: Shelters of the Long Aurora
   EstimatedMinHours: 6.5
   EstimatedMaxHours: 8.5
+  GuardianChallengeNodeId: guardian

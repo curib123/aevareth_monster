@@ -20,7 +20,7 @@ namespace Aevareth.Editor
         }
         [Serializable] public sealed class ReplacementFamily
         {
-            public string id, name, description, definitionPath, definitionGuid, definitionSha256, worldId;
+            public string id, name, description, definitionPath, definitionGuid, definitionSha256, worldId, guardianWorldId;
             public int element, type, learnsetElement;
             public bool isNew, artOnly;
             public ReplacementStage[] stages;
@@ -61,7 +61,8 @@ namespace Aevareth.Editor
                 if (!ValidId(family.id) || family.definitionPath != Root + "Data/Adventure/Monsters/" + family.id + ".asset" ||
                     string.IsNullOrWhiteSpace(family.name) || string.IsNullOrWhiteSpace(family.description) ||
                     !Enum.IsDefined(typeof(MapElement), family.element) || !Enum.IsDefined(typeof(MonsterType), family.type) ||
-                    (family.isNew && (family.artOnly || (family.type != 0 && family.type != 2))) ||
+                    (family.isNew && (family.artOnly ||
+                        (family.type != 0 && family.type != 2 && string.IsNullOrEmpty(family.guardianWorldId)))) ||
                     family.stages == null || family.stages.Length == 0 ||
                     family.stages.Any(stage => stage == null || stage.stage < 1 || stage.stage > 5) ||
                     !family.stages.Select(stage => stage.stage).SequenceEqual(family.stages.Select(stage => stage.stage).Distinct().OrderBy(stage => stage)) ||
@@ -87,10 +88,18 @@ namespace Aevareth.Editor
                         throw new InvalidOperationException("Invalid assignment for a new world family: " + family.id);
                     ExpansionMap(family);
                 }
+                if (!string.IsNullOrEmpty(family.guardianWorldId))
+                {
+                    if (!string.IsNullOrEmpty(family.worldId) || family.artOnly || family.type != (int)MonsterType.AncientGuardian ||
+                        !ValidId(family.guardianWorldId) || !Enum.IsDefined(typeof(MapElement), family.learnsetElement) ||
+                        !worlds.Add(family.guardianWorldId))
+                        throw new InvalidOperationException("Invalid Guardian assignment: " + family.id);
+                    GuardianMap(family);
+                }
                 foreach (var stage in family.stages)
                 {
                     string target = ArtRoot + family.id + "/stage_" + stage.stage + "/front.png";
-                    bool canonicalCanvas = (family.artOnly || !string.IsNullOrEmpty(family.worldId)) &&
+                    bool canonicalCanvas = (family.artOnly || !string.IsNullOrEmpty(family.worldId) || !string.IsNullOrEmpty(family.guardianWorldId)) &&
                         stage.acceptedWidth == 768 && stage.acceptedHeight == 1024;
                     if (stage.front == null || stage.front.path != target ||
                         (!canonicalCanvas && (stage.acceptedWidth < 1024 || stage.acceptedHeight < 1024)))
@@ -161,6 +170,7 @@ namespace Aevareth.Editor
                 RefreshBoundsAndSizing(boundsPlan, archive, archived, modified);
                 AppendUpdatedCatalogs(prior, additions, modified);
                 AssignNewWorldFamilies(plan, additions, modified);
+                PublishGuardianChallenges(plan, additions, modified);
                 UpdateHabitatNames(plan, oldNames, modified);
                 AddNewFormAtlases(additions, created);
                 PackCanonicalAtlases();

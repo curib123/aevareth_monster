@@ -26,6 +26,7 @@ namespace Aevareth.UI
         [SerializeField] private Color _passageLockedColor = new Color(1f, .84f, .65f);
         [SerializeField, Min(.1f)] private float _interactionDistance = 2.4f;
         [SerializeField] private bool _onlyWhenAvailable;
+        [SerializeField] private bool _tapToInteract;
         [SerializeField, Min(0f)] private float _chestRetrySeconds = 1.5f;
         [SerializeField, Min(0.1f)] private float _closedRetrySeconds = .5f;
         private bool _handled;
@@ -45,7 +46,7 @@ namespace Aevareth.UI
         private bool PracticeSignShown => _practiceSign != null && _practiceSign.activeInHierarchy;
         private bool WithinInteractionRange => _player != null &&
             Vector2.Distance(_player.position, GuidePosition) <= _interactionDistance;
-        public bool RequiresTap => _passage || _chest != null || _legendaryReveal != null || PracticeSignShown;
+        public bool RequiresTap => _passage || _tapToInteract || _chest != null || _legendaryReveal != null || PracticeSignShown;
 
         private WorldProgress _lastPassageProgress;
         private bool _passageLabelBound, _lastPassageInRange, _lastPassageTravelling;
@@ -77,13 +78,13 @@ namespace Aevareth.UI
 
         internal bool ContainsTap(Camera camera, Vector2 screenPosition)
         {
-            if (!RequiresTap || !isActiveAndEnabled || _passage && !WithinInteractionRange ||
+            if (!RequiresTap || !isActiveAndEnabled || (_passage || _tapToInteract) && !WithinInteractionRange ||
                 camera == null || _tapArtwork == null ||
                 !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy ||
                 !TryGetComponent<BoxCollider2D>(out var hitbox) || !hitbox.enabled || !hitbox.isTrigger) return false;
             Vector3 position = camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
                 _tapArtwork.transform.position.z - camera.transform.position.z));
-            if (_passage)
+            if (_passage || _tapToInteract)
             {
                 Bounds art = _tapArtwork.bounds;
                 if (art.Contains(new Vector3(position.x, position.y, art.center.z))) return true;

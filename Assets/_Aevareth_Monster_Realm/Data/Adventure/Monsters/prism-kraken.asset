@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: prism-kraken
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: prism-kraken
+  DisplayName: Prism Kraken
+  FamilyDescription: Prism Kraken is a prismatic cuttlefish of the hybrid element,
+    growing through five distinct forms.
+  Element: 17
+  UltimateRelicId: evolution-relic-prismtide-lagoon
+  SkillProgression:
+  - water-pressure-needle
+  - water-restoring-current
+  - water-riptide-lance
+  - water-waterlogged-drag
+  - electric-stormveil-surge
+  - water-tidebloom-surge
+  - water-mirrorpool-shield
+  - dark-hexfang-bite
+  - water-torrent-combo
+  - water-tidal-hammerfin
+  - grass-rootbind-crush
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
+  Front: {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
+  Back: {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
+  - {fileID: 21300000, guid: 7c232270709de8e4b93423855abc37bb, type: 3}
+  - {fileID: 21300000, guid: 0a33c489e38cf364196f1973dc682cb4, type: 3}
+  - {fileID: 21300000, guid: a2920982ab7fc1241b367f9f6393d33d, type: 3}
+  - {fileID: 21300000, guid: 619abcbde9a3b10458b8271f3c667d08, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
+  - {fileID: 21300000, guid: 7c232270709de8e4b93423855abc37bb, type: 3}
+  - {fileID: 21300000, guid: 0a33c489e38cf364196f1973dc682cb4, type: 3}
+  - {fileID: 21300000, guid: a2920982ab7fc1241b367f9f6393d33d, type: 3}
+  - {fileID: 21300000, guid: 619abcbde9a3b10458b8271f3c667d08, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 5

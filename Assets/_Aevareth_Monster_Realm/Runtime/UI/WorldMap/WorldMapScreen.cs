@@ -761,6 +761,8 @@ namespace Aevareth.UI
                 }
             }
             bool boss = encounter.Node.Trigger == NodeTrigger.Boss;
+            bool optionalGuardian = encounter.Node.Id == encounter.Map.GuardianChallengeNodeId &&
+                encounter.Node.Id != encounter.Map.CampaignGuardianNodeId;
             if (_storyDialogue == null) { ShowFeedback("The encounter dialogue is unavailable. Your progress is preserved."); return; }
             if (_storyDialogue.IsOpen) return;
             _battleRecoveryRequired = false;
@@ -768,7 +770,8 @@ namespace Aevareth.UI
                 Speaker = boss ? encounter.Node.Title : "A trainer awaits",
                 Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
                 Text = encounter.Enemy.DisplayName + "  /  LEVEL " + encounter.Level + "\n" +
-                    (boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() };
+                    (optionalGuardian ? "Win this challenge to recruit the guardian." :
+                    boss ? "Defeat the guardian to complete this region." : "Win this challenge to explore further.") + FirstBattleGuidance() };
             // A Guardian speaks first when its story step is the active one; its words and the battle prompt are one conversation.
             var conversation = new List<DialogueLine>();
             if (boss) conversation.AddRange(GuardianWords(encounter));

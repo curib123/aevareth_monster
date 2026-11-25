@@ -16,6 +16,8 @@ namespace Aevareth.Adventure
         public string CampaignCompletionNodeId;
         [Tooltip("Optional guardian milestone for the retained exploration content.")]
         public string CampaignGuardianNodeId;
+        [Tooltip("Authored Guardian challenge available during ordinary platformer travel.")]
+        public string GuardianChallengeNodeId;
         public bool IsEndless;
         public MapElement Element;
         public MapElement[] ConvergingElements = Array.Empty<MapElement>();

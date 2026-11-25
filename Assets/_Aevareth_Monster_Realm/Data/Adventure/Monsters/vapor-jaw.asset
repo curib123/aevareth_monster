@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: vapor-jaw
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: vapor-jaw
+  DisplayName: Vapor Jaw
+  FamilyDescription: Vapor Jaw is a steam-armored river crocodile of the hybrid element,
+    growing through five distinct forms.
+  Element: 17
+  UltimateRelicId: evolution-relic-twinfold-confluence
+  SkillProgression:
+  - water-pressure-needle
+  - water-restoring-current
+  - water-riptide-lance
+  - fire-flarecaster-salvo
+  - water-waterlogged-drag
+  - water-tidebloom-surge
+  - water-mirrorpool-shield
+  - air-gale-talon-volley
+  - water-torrent-combo
+  - psychic-echo-palm-series
+  - water-tidal-hammerfin
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
+  Front: {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
+  Back: {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
+  - {fileID: 21300000, guid: 5b511191aee9c0a45817017ed362bd4b, type: 3}
+  - {fileID: 21300000, guid: d48b4c54947d1a14ebf944cf314ed244, type: 3}
+  - {fileID: 21300000, guid: 3d797c7a5ad2c7f478ddfea0ea701267, type: 3}
+  - {fileID: 21300000, guid: 1135dd8fcd517ad43bf19e928c299157, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
+  - {fileID: 21300000, guid: 5b511191aee9c0a45817017ed362bd4b, type: 3}
+  - {fileID: 21300000, guid: d48b4c54947d1a14ebf944cf314ed244, type: 3}
+  - {fileID: 21300000, guid: 3d797c7a5ad2c7f478ddfea0ea701267, type: 3}
+  - {fileID: 21300000, guid: 1135dd8fcd517ad43bf19e928c299157, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 72
+  Attack: 12
+  Defence: 6
+  CritPercent: 5
+  Passive: 2
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 5

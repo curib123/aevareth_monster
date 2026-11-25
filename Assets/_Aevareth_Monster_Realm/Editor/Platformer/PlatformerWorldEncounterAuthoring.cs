@@ -103,7 +103,7 @@ namespace Aevareth.Editor
             SetMonsterVisual(presenter, map.Id, secretId, legendary, 1);
         }
 
-        private static void SetMonsterVisual(PlatformerStoryPresentation presenter, string worldId, string locationId, MonsterDefinition monster, int level)
+        internal static SpriteRenderer SetMonsterVisual(PlatformerStoryPresentation presenter, string worldId, string locationId, MonsterDefinition monster, int level)
         {
             Sprite sprite = monster.GetFrontForLevel(level);
             var actors = new SerializedObject(presenter).FindProperty("_actors");
@@ -127,6 +127,7 @@ namespace Aevareth.Editor
             art.localPosition = new Vector3(-(bounds.min.x + bounds.size.x * contact.x) * scale,
                 -(bounds.min.y + bounds.size.y * contact.y) * scale, 0f);
             if (sizing != null) MonsterStageSizingAuthoring.FitWorld(renderer, sizing);
+            return renderer;
         }
 
         private static MapNodeDefinition ValidateMap(MapDefinition map, out int index, out MonsterDefinition guardian, out MonsterDefinition legendary)

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: abysswarden
   DisplayName: Abysswarden
-  FamilyDescription: A noble armored sea turtle with a sapphire shell and coral crown,
-    associated with the water realm.
+  FamilyDescription: Abysswarden is a coral tortoise of the water element, growing
+    through five distinct forms.
   Element: 1
   SkillProgression:
   - water-pressure-needle

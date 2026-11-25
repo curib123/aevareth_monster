@@ -35,6 +35,7 @@ namespace Aevareth.Editor
             public string name;
             public string element;
             public string worldId;
+            public string guardianWorldId;
             // Older manifest entries omit type and remain Common.
             public string type;
             public int finalStage;
@@ -84,9 +85,14 @@ namespace Aevareth.Editor
                     if (monsters.Count(item => item.element == element && ProductionType(item) == type) > 1)
                         throw new InvalidOperationException("Only one " + type + " " + element + " family may be configured.");
             }
+            var guardians = monsters.Where(item => !string.IsNullOrEmpty(item.guardianWorldId)).ToArray();
+            if (guardians.Any(item => ProductionType(item) != MonsterType.AncientGuardian) ||
+                guardians.Select(item => item.guardianWorldId).Distinct(StringComparer.Ordinal).Count() != guardians.Length)
+                throw new InvalidOperationException("Each Guardian world requires one distinct Ancient Guardian family.");
             foreach (var group in monsters.GroupBy(ProductionElement))
                 foreach (var type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
-                    if (group.Count(item => ProductionType(item) == type) > 1)
+                    if (group.Count(item => ProductionType(item) == type &&
+                        (group.Key != MapElement.Hybrid || string.IsNullOrEmpty(item.guardianWorldId))) > 1)
                         throw new InvalidOperationException("Only one " + type + " " + group.Key + " family may be configured.");
         }
 

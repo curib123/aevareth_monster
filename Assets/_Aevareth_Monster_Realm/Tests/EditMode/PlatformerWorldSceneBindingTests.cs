@@ -86,6 +86,30 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(view.GetComponentInChildren<AevarethSafeArea>(true), Is.Not.Null, path);
                     var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
                     Assert.That(points, Is.Not.Empty, path + " must contain its own story triggers.");
+                    if (!string.IsNullOrEmpty(map.GuardianChallengeNodeId))
+                    {
+                        Assert.That(view.SupportsLocation(map.Id, map.GuardianChallengeNodeId), Is.True, path);
+                        var guardian = points.Single(point => point.Matches(map.Id, map.GuardianChallengeNodeId));
+                        var input = (PlatformerTouchControls)fields.FindProperty("_controls").objectReferenceValue;
+                        var taps = new SerializedObject(input).FindProperty("_tapTargets");
+                        Assert.That(guardian.RequiresTap, Is.True, path);
+                        Assert.That(Enumerable.Range(0, taps.arraySize).Count(i => taps.GetArrayElementAtIndex(i).objectReferenceValue == guardian),
+                            Is.EqualTo(1), path);
+                        var presenter = view.GetComponents<PlatformerStoryPresentation>().Single();
+                        var actors = new SerializedObject(presenter).FindProperty("_actors");
+                        var actor = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
+                            .Single(value => value.FindPropertyRelative("LocationId").stringValue == map.GuardianChallengeNodeId);
+                        var art = (SpriteRenderer)new SerializedObject(guardian).FindProperty("_tapArtwork").objectReferenceValue;
+                        Assert.That(art.transform.IsChildOf(((GameObject)actor.FindPropertyRelative("Visual").objectReferenceValue).transform), Is.True, path);
+                        Assert.That(actor.FindPropertyRelative("Trigger").objectReferenceValue, Is.SameAs(guardian.GetComponent<BoxCollider2D>()), path);
+                        var guide = guardian.GuidePosition;
+                        Assert.That(view.GetComponentsInChildren<BoxCollider2D>(true).Where(floor => floor.enabled && !floor.isTrigger).Any(floor =>
+                        {
+                            Vector3 top = floor.transform.TransformPoint(floor.offset + Vector2.up * floor.size.y * .5f);
+                            float halfWidth = Mathf.Abs(floor.size.x * floor.transform.lossyScale.x) * .5f;
+                            return Mathf.Abs(top.y - guide.y) < .1f && Mathf.Abs(top.x - guide.x) < halfWidth;
+                        }), Is.True, path + " needs solid ground at the Guardian checkpoint.");
+                    }
                     var boundPoints = fields.FindProperty("_storyPoints");
                     Assert.That(Enumerable.Range(0, boundPoints.arraySize)
                         .Select(i => boundPoints.GetArrayElementAtIndex(i).objectReferenceValue), Is.EquivalentTo(points),

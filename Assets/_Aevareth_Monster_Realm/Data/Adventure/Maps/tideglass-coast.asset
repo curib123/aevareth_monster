@@ -7842,3 +7842,4 @@ MonoBehaviour:
   AdventureChapter: The Harbor That Remembers
   EstimatedMinHours: 4.5
   EstimatedMaxHours: 6
+  GuardianChallengeNodeId: guardian

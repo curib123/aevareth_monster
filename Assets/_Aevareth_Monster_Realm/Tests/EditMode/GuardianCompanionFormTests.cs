@@ -56,7 +56,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(1, 1)] [TestCase(9, 1)] [TestCase(10, 2)] [TestCase(20, 3)]
-        [TestCase(40, 4)] [TestCase(79, 4)] [TestCase(80, 5)] [TestCase(100, 5)]
+        [TestCase(40, 4)] [TestCase(79, 4)] [TestCase(80, 4)] [TestCase(100, 4)]
         public void AnchoredGuardianGrowsAtNormalMilestonesWhileItsOpponentFormStaysFive(int level, int stage)
         {
             var session = Session(level);

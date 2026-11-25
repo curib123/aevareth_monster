@@ -9608,3 +9608,4 @@ MonoBehaviour:
   AdventureChapter: A Hearth for Every Refuge
   EstimatedMinHours: 5
   EstimatedMaxHours: 7
+  GuardianChallengeNodeId: guardian

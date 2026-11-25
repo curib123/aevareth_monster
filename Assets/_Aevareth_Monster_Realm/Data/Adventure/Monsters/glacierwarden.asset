@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glacierwarden
   DisplayName: Glacierwarden
-  FamilyDescription: A polar bear cub in sapphire ice crystal armor with a snowflake
-    crown, associated with the ice realm.
+  FamilyDescription: Glacierwarden is a armored polar bear of the ice element, growing
+    through five distinct forms.
   Element: 5
   SkillProgression:
   - ice-glacier-needle

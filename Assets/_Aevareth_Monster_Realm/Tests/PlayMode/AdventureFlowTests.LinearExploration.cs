@@ -465,6 +465,44 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(240000)]
+        public IEnumerator GuardianChallengeOpensOnlyAfterTappingAuthoredCourseArtwork()
+        {
+            var verdant = RealmAdventureCatalog.Load().Worlds[0];
+            System.IO.File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion +
+                ",\"currentMapId\":\"terra-crown-badlands\",\"completedNodes\":[\"" + verdant.Id + "/" + verdant.CampaignCompletionNodeId + "\"]}");
+            yield return OpenMap();
+            var world = AppRoot.Instance.World;
+            var screen = CurrentMapScreen();
+            var terra = screen.CurrentMap;
+            Assert.That(terra.Id, Is.EqualTo("terra-crown-badlands"));
+            var course = ActiveCampaignCourse();
+            var guardian = terra.Nodes.Single(node => node.Id == terra.GuardianChallengeNodeId);
+            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(terra.Id, guardian.Id));
+            Assert.That(world.ExplorationContent, Is.False);
+            Assert.That(point.TryTap(), Is.False, "A Guardian challenge requires a nearby player.");
+            yield return PlacePlayerAtPassage(course, point);
+            var body = CampaignPlayerBody(course.GetComponentInChildren<PlatformerMotor>());
+            var trigger = point.GetComponent<BoxCollider2D>();
+            body.position = new Vector2(trigger.bounds.center.x, body.position.y);
+            Physics2D.SyncTransforms();
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            Assert.That(trigger.bounds.Intersects(body.GetComponent<Collider2D>().bounds), Is.True);
+            Assert.That(world.Encounter, Is.Null, "Walking into the interaction area leaves the Guardian challenge optional.");
+            Assert.That(screen.CanProcessPlatformerStory, Is.True);
+            course.CourseCamera.GetComponent<PlatformerCamera>().SnapToTarget();
+            _scrollTouch ??= InputSystem.AddDevice<Touchscreen>();
+            yield return null;
+            yield return TapCoursePassage(course, point, touch: true);
+            yield return null;
+            Assert.That(world.Encounter, Is.Not.Null, world.LastError);
+            Assert.That(world.Encounter.Enemy, Is.SameAs(guardian.TrainerMonster));
+            Assert.That(world.Encounter.Stage, Is.EqualTo(5));
+            Assert.That(SceneComponent<StoryDialogueView>().CurrentText, Does.Contain("recruit the guardian"));
+            Assert.That(world.Progress.HasCompleted(terra.Id, terra.CampaignCompletionNodeId), Is.False);
+        }
+
+        [UnityTest, Timeout(240000)]
         public IEnumerator LockedPassageNamesDestinationAndLeavesSavedProgressUntouched()
         {
             yield return OpenMap(legacyRoute: true);

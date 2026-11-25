@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: oakwarden
   DisplayName: Oakwarden
-  FamilyDescription: A noble forest guardian cub with living oakwood armor and a
-    luminous emerald acorn crest, associated with the land realm.
+  FamilyDescription: Oakwarden is a grove stag beetle of the grass element, growing
+    through five distinct forms.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

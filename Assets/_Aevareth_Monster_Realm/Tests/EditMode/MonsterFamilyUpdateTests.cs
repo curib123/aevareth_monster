@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using Aevareth.Adventure;
 using Aevareth.Editor;
+using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.U2D;
@@ -14,6 +15,65 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class MonsterFamilyUpdateTests
     {
+        [Test] public void AllCampaignWorldsOpenOneDistinctGuardianChallengeFromThePlatformer()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            var entries = ElementalWorldContent.ReadProductionMonsters().Where(item => !string.IsNullOrEmpty(item.guardianWorldId)).ToArray();
+            Assert.That(entries.Select(item => item.guardianWorldId), Is.EquivalentTo(worlds.Where(world => !world.IsEndless).Select(world => world.Id)));
+            Assert.That(entries, Has.Length.EqualTo(24));
+            string completion = string.Join(",", worlds.Where(map => !map.IsEndless)
+                .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
+            string save = Path.GetTempFileName();
+            try
+            {
+                foreach (var world in worlds)
+                {
+                    if (world.IsEndless)
+                    {
+                        Assert.That(world.GuardianChallengeNodeId, Is.Null.Or.Empty);
+                        continue;
+                    }
+                    var entry = entries.Single(item => item.guardianWorldId == world.Id);
+                    var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/" + entry.id + ".asset");
+                    var node = world.Nodes.Single(value => value.Id == world.GuardianChallengeNodeId);
+                    Assert.That(node.TrainerMonster, Is.SameAs(guardian), world.Id);
+                    Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Boss));
+                    Assert.That(guardian.Element, Is.EqualTo(world.Element));
+                    Assert.That(guardian.Type, Is.EqualTo(MonsterType.AncientGuardian));
+                    Assert.That(guardian.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.GuardianVictory));
+                    Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(5));
+                    Assert.That(guardian.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
+                    Assert.That(guardian.EvolutionBack, Is.EqualTo(guardian.EvolutionFront));
+                    Assert.That(guardian.ResolveEvolutionStage(node.Level), Is.EqualTo(5));
+                    Assert.That(ItemIds.EvolutionRelicFor(guardian), Is.Not.Null, world.Id);
+                    if (world.Element == MapElement.Hybrid)
+                        Assert.That(ItemIds.EvolutionRelicFor(guardian), Is.EqualTo("evolution-relic-" + world.Id));
+                    int courseIndex = Array.IndexOf(PlatformerCourseAudit.WorldIds, world.Id);
+                    var course = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[courseIndex])
+                        .GetComponent<PlatformerAdventureView>();
+                    Assert.That(course.SupportsLocation(world.Id, node.Id), Is.True, world.Id);
+                    var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(world.Id, node.Id));
+                    Assert.That(point.RequiresTap, Is.True, world.Id);
+                    var visual = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
+                    Assert.That(visual.sprite, Is.SameAs(guardian.EvolutionFront[4]), world.Id);
+
+                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[" + completion + "]}");
+                    var session = new WorldSession(save) { ExplorationContent = false };
+                    Assert.That(session.TryEnterWorld(world), Is.True, session.LastError);
+                    Assert.That(session.HasNodeEvent(world, node), Is.True, world.Id);
+                    Assert.That(session.TryBeginPlatformerTravel(world, node.Id) && session.ArriveAtNode(), Is.True, session.LastError);
+                    Assert.That(session.VisitNode(world, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), world.Id);
+                    Assert.That(session.Encounter.Enemy, Is.SameAs(guardian), world.Id);
+                }
+            }
+            finally
+            {
+                File.Delete(save);
+                File.Delete(save + ".bak");
+            }
+        }
+
         [Test] public void EveryNewCommonFamilyIsBoundToItsWorldAndSharedCatalogs()
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";

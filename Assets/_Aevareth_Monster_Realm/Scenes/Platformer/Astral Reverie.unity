@@ -181,6 +181,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7318242177223538923, guid: 0d4aa10491afc2149a070f4ade8257df, type: 3}
   m_PrefabInstance: {fileID: 79133152}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &113830222 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 842375623391516082, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
+  m_PrefabInstance: {fileID: 1776457160}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!1001 &1776457160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -203,7 +214,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 933496142694268932, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
       propertyPath: _tapTargets.Array.size
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 933496142694268932, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
       propertyPath: '_tapTargets.Array.data[6]'
@@ -213,6 +224,10 @@ PrefabInstance:
       propertyPath: '_tapTargets.Array.data[7]'
       value: 
       objectReference: {fileID: 1776457166}
+    - target: {fileID: 933496142694268932, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
+      propertyPath: '_tapTargets.Array.data[8]'
+      value: 
+      objectReference: {fileID: 113830222}
     - target: {fileID: 1047587447179887459, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.324884

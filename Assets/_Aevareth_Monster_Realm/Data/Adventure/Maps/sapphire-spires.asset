@@ -195,8 +195,47 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: guardian
+    Title: Geode Aegis
+    Position: {x: 0.88, y: 0.5}
+    FieldPosition: {x: 0.88, y: 0.5}
+    Trigger: 4
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: cf6c50df533bc6e41979752ca3b140e2, type: 2}
+    TrainerTeam: []
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
+    Level: 56
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
+  GuardianChallengeNodeId: guardian

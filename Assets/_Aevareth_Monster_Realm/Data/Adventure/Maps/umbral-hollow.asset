@@ -11985,3 +11985,4 @@ MonoBehaviour:
   AdventureChapter: Names for the Patient Watch
   EstimatedMinHours: 7.5
   EstimatedMaxHours: 10
+  GuardianChallengeNodeId: guardian

@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: thunder-quill
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: thunder-quill
+  DisplayName: Thunder Quill
+  FamilyDescription: Thunder Quill is a root-lightning porcupine of the hybrid element,
+    growing through five distinct forms.
+  Element: 17
+  UltimateRelicId: evolution-relic-stormroot-wilds
+  SkillProgression:
+  - electric-tidecall-arc
+  - air-featherfan-flurry
+  - electric-chainspark-lash
+  - electric-static-interference
+  - ice-rimeshard-volley
+  - electric-stormveil-surge
+  - psychic-mindquake-dome
+  - electric-faraday-lattice
+  - electric-voltstride-knee
+  - electric-lightning-strike
+  - electric-lightning-dash
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
+  Front: {fileID: 21300000, guid: 03e1d216477c0ae47adb4987db8d96bf, type: 3}
+  Back: {fileID: 21300000, guid: 03e1d216477c0ae47adb4987db8d96bf, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 03e1d216477c0ae47adb4987db8d96bf, type: 3}
+  - {fileID: 21300000, guid: b448ec3e442236843ba0061602bb4c71, type: 3}
+  - {fileID: 21300000, guid: 6ba7de0a0f287ab4b911b00d35115deb, type: 3}
+  - {fileID: 21300000, guid: 5afa5c53d1681b6428dcb117d85a701f, type: 3}
+  - {fileID: 21300000, guid: 4fa20817bb19efe44838fa1c4103dff2, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 03e1d216477c0ae47adb4987db8d96bf, type: 3}
+  - {fileID: 21300000, guid: b448ec3e442236843ba0061602bb4c71, type: 3}
+  - {fileID: 21300000, guid: 6ba7de0a0f287ab4b911b00d35115deb, type: 3}
+  - {fileID: 21300000, guid: 5afa5c53d1681b6428dcb117d85a701f, type: 3}
+  - {fileID: 21300000, guid: 4fa20817bb19efe44838fa1c4103dff2, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 5
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 5

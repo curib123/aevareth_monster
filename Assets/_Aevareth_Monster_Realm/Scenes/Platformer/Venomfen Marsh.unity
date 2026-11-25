@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &1399130891 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2018489623050469125, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+  m_PrefabInstance: {fileID: 1889615690}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
 --- !u!1001 &1889615690
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -373,7 +384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4102799033744732399, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: _tapTargets.Array.size
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4102799033744732399, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: '_tapTargets.Array.data[6]'
@@ -383,6 +394,10 @@ PrefabInstance:
       propertyPath: '_tapTargets.Array.data[7]'
       value: 
       objectReference: {fileID: 1889615696}
+    - target: {fileID: 4102799033744732399, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
+      propertyPath: '_tapTargets.Array.data[8]'
+      value: 
+      objectReference: {fileID: 1399130891}
     - target: {fileID: 4715378499233930930, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.27176762

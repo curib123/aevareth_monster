@@ -63,7 +63,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.LastGuardianRewards, Is.EqualTo(new[] { _guardian }));
             var loaded = new WorldSession(_path);
             AssertFreshReward(loaded, _guardian);
-            Assert.That(Read().version, Is.EqualTo(20));
+            Assert.That(Read().version, Is.EqualTo(WorldSession.CurrentSaveVersion));
             Assert.That(Read().commerceClaims, Does.Contain(Claim(_guardian)));
         }
 

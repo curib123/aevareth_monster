@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: thornwarden
   DisplayName: Thornwarden
-  FamilyDescription: An armored horned lizard with amethyst crystals and an ornate
-    violet thorn crest, associated with the poison realm.
+  FamilyDescription: Thornwarden is a black orchid scorpion of the poison element,
+    growing through five distinct forms.
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain

@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: lotus-qilin
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: lotus-qilin
+  DisplayName: Lotus Qilin
+  FamilyDescription: Lotus Qilin is a jade lotus qilin of the mythic element, growing
+    through five distinct forms.
+  Element: 12
+  UltimateRelicId: 
+  SkillProgression:
+  - mythic-weft-shuttle
+  - water-pressure-needle
+  - mythic-loosened-legend
+  - mythic-foldstep-press
+  - mythic-selvedge-shelter
+  - dark-eclipse-shroud
+  - mythic-fable-accordion
+  - mythic-lastfold-descent
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  Front: {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
+  Back: {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
+  - {fileID: 21300000, guid: 50d37c76016af66469fa9baddadef3aa, type: 3}
+  - {fileID: 21300000, guid: 060d6c9e20fb8234987e958e49e304b4, type: 3}
+  - {fileID: 21300000, guid: ec54b2afba0e1a9459e12c3e812c7d19, type: 3}
+  - {fileID: 21300000, guid: de5f0d7a3cdae0245814c2ab94721446, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
+  - {fileID: 21300000, guid: 50d37c76016af66469fa9baddadef3aa, type: 3}
+  - {fileID: 21300000, guid: 060d6c9e20fb8234987e958e49e304b4, type: 3}
+  - {fileID: 21300000, guid: ec54b2afba0e1a9459e12c3e812c7d19, type: 3}
+  - {fileID: 21300000, guid: de5f0d7a3cdae0245814c2ab94721446, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 5
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 5

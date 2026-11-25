@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberwarden
   DisplayName: Emberwarden
-  FamilyDescription: A proud lion cub with obsidian mane, glowing magma armor and
-    crown, associated with the fire realm.
+  FamilyDescription: Emberwarden is a obsidian fire salamander of the fire element,
+    growing through five distinct forms.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

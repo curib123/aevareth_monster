@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: galewarden
   DisplayName: Galewarden
-  FamilyDescription: A noble gryphon cub with storm-white feather armor and a turquoise
-    crest, associated with the air realm.
+  FamilyDescription: Galewarden is a turquoise albatross of the air element, growing
+    through five distinct forms.
   Element: 3
   SkillProgression:
   - air-featherfan-flurry

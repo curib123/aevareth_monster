@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: nexus-oracle
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: nexus-oracle
+  DisplayName: Nexus Oracle
+  FamilyDescription: Nexus Oracle is a amethyst jumping spider of the hybrid element,
+    growing through five distinct forms.
+  Element: 17
+  UltimateRelicId: evolution-relic-psionic-crystal-nexus
+  SkillProgression:
+  - psychic-psyshard-sigil
+  - electric-chainspark-lash
+  - psychic-lucid-focus
+  - psychic-mindwave-ripple
+  - psychic-thought-siphon
+  - psychic-mindquake-dome
+  - psychic-prism-mind-ward
+  - grass-quakeroot-ring
+  - psychic-foresight-palm
+  - psychic-orbitfall-breaker
+  - poison-venom-rupture
+  SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
+  Front: {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
+  Back: {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
+  - {fileID: 21300000, guid: 9912a1b59373fd049a9e48252fa17cf7, type: 3}
+  - {fileID: 21300000, guid: 52d5d347d2d996843b39c976a7bd69ad, type: 3}
+  - {fileID: 21300000, guid: 2ecbcada0eed8e543b084d27bf1d7734, type: 3}
+  - {fileID: 21300000, guid: 2e6fa2c6655e7464fba9dd499561e2d8, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
+  - {fileID: 21300000, guid: 9912a1b59373fd049a9e48252fa17cf7, type: 3}
+  - {fileID: 21300000, guid: 52d5d347d2d996843b39c976a7bd69ad, type: 3}
+  - {fileID: 21300000, guid: 2ecbcada0eed8e543b084d27bf1d7734, type: 3}
+  - {fileID: 21300000, guid: 2e6fa2c6655e7464fba9dd499561e2d8, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 4
+  Rarity: 2
+  Type: 3
+  AcquisitionMethods: 8
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 1
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 5

@@ -195,8 +195,47 @@ MonoBehaviour:
     DifficultyTier: 0
     CaptureResistance: 1
     Legendary: 0
+  - Id: guardian
+    Title: Solstice Pard
+    Position: {x: 0.88, y: 0.5}
+    FieldPosition: {x: 0.88, y: 0.5}
+    Trigger: 4
+    IsStory: 0
+    HideUntilUnlocked: 0
+    PrerequisiteNodeIds: []
+    NeighborNodeIds: []
+    AllowReplay: 0
+    PracticeReserve: 0
+    RewardCoins: 0
+    UseCustomTreasureRewards: 0
+    TreasureRewards: []
+    RandomTreasureRewards: {fileID: 0}
+    EventId: 
+    QuestId: 
+    RequiredStoryFlag: 
+    GrantedStoryFlag: 
+    StoryPhases: []
+    TargetWorldId: 
+    TargetNodeId: 
+    Speaker: 
+    Portrait: {fileID: 0}
+    Dialogue: 
+    TrainerMonster: {fileID: 11400000, guid: 374ae5cacf21313458ea4be1e2898fd0, type: 2}
+    TrainerTeam: []
+    WildPool: []
+    WildEvolutionStageWeights: 
+    FixedMonster: {fileID: 0}
+    ScenarioEncounterId: 
+    Level: 84
+    AdventureId: 
+    AdventureRequiredFlags: []
+    Strategy: 0
+    DifficultyTier: 0
+    CaptureResistance: 1
+    Legendary: 0
   Routes: []
   FieldRoutes: []
   AdventureChapter: 
   EstimatedMinHours: 0
   EstimatedMaxHours: 0
+  GuardianChallengeNodeId: guardian

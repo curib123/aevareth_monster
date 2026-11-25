@@ -7598,6 +7598,15 @@ MonoBehaviour:
     ScenarioSpawnId: 
     StaysAfterStepId: 
     PracticeSign: {fileID: 0}
+  - Visual: {fileID: 1950403811}
+    Trigger: {fileID: 1950403808}
+    WorldId: verdant-reach
+    LocationId: guardian
+    AlternativeLocationId: 
+    Identity: 
+    ScenarioSpawnId: 
+    StaysAfterStepId: 
+    PracticeSign: {fileID: 0}
 --- !u!1 &1212629425
 GameObject:
   m_ObjectHideFlags: 0
@@ -12342,6 +12351,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.18945312
       objectReference: {fileID: 0}
+    - target: {fileID: 366275177678095313, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 92.91664
+      objectReference: {fileID: 0}
     - target: {fileID: 613617418909354513, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 128.89984
@@ -12442,6 +12455,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 1.7998915
       objectReference: {fileID: 0}
+    - target: {fileID: 1466632782945425850, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 93.41664
+      objectReference: {fileID: 0}
     - target: {fileID: 1956027853147983889, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.2891972
@@ -12488,7 +12505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2754772347860227595, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _storyPoints.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2891775955415604219, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalScale.x
@@ -12606,6 +12623,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5709021183905063524, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 91.51664
+      objectReference: {fileID: 0}
     - target: {fileID: 5792572280981105415, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -108.60007
@@ -12716,7 +12737,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7508718033454428314, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: _tapTargets.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7508718033454428314, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: '_tapTargets.Array.data[0]'
@@ -12746,6 +12767,10 @@ PrefabInstance:
       propertyPath: '_tapTargets.Array.data[6]'
       value: 
       objectReference: {fileID: 1518090766}
+    - target: {fileID: 7508718033454428314, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+      propertyPath: '_tapTargets.Array.data[7]'
+      value: 
+      objectReference: {fileID: 1950403810}
     - target: {fileID: 7662436000147533252, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -186.5
@@ -12846,7 +12871,8 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -24.9001
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2353169044366091323, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8052187674323552288, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
@@ -12872,9 +12898,30 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1158095096}
   m_SourcePrefab: {fileID: 100100000, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+--- !u!61 &1950403808 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 4026589423407593136, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1950403809 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4113046731608586405, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1950403810 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 80257586410680160, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
+  m_PrefabInstance: {fileID: 1950403807}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ed935547414a4aba992de4cc79821d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.UI.PlatformerStoryPoint
+--- !u!1 &1950403811 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4420347250402751242, guid: cbdb2f57bc7a5794bb08a58f9fbfecf5, type: 3}
   m_PrefabInstance: {fileID: 1950403807}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1950403857 stripped

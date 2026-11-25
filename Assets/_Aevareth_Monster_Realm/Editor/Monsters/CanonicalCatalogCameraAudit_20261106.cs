@@ -71,8 +71,9 @@ namespace Aevareth.Editor
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             var primaryMaps = maps.GroupBy(map => map.Element).ToDictionary(group => group.Key, group => group.First());
-            var familyWorlds = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToDictionary(entry => entry.id,
-                entry => maps.Single(map => map.Id == entry.worldId));
+            var familyWorlds = production.Where(entry => !string.IsNullOrEmpty(entry.worldId) || !string.IsNullOrEmpty(entry.guardianWorldId))
+                .ToDictionary(entry => entry.id, entry => maps.Single(map => map.Id ==
+                    (string.IsNullOrEmpty(entry.guardianWorldId) ? entry.worldId : entry.guardianWorldId)));
             int elementCount = families.Where(monster => monster.Type == MonsterType.Common).Select(monster => monster.Element).Distinct().Count();
             Directory.CreateDirectory(output);
             var evidence = new Evidence { Unity = Application.unityVersion, Session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"),

@@ -502,7 +502,8 @@ namespace Aevareth.Adventure
             ValidateNode(map, node);
             if (ScenariosEnabled) return HasScenarioNodeEvent(map, node);
             if (!string.IsNullOrEmpty(node.ScenarioEncounterId)) return false;
-            if (!ExplorationContent) return false;
+            if (!ExplorationContent)
+                return node.Id == map.GuardianChallengeNodeId && IsWorldUnlocked(map) && HasUnclaimedGuardianReward(node);
             bool hiddenLegendary = HiddenLegendary(node) != null;
             if (hiddenLegendary && !IsHiddenLegendaryAvailable(map, node)) return false;
             if (node.IsFiniteWild && (Progress.HasCompleted(map.Id, node.Id) ||

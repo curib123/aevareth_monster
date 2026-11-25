@@ -93,7 +93,8 @@ namespace Aevareth.Adventure
             foreach (var map in maps)
             {
                 if (map == null || string.IsNullOrEmpty(map.Id)) continue;
-                string nodeId = string.IsNullOrEmpty(map.CampaignGuardianNodeId) ? "guardian" : map.CampaignGuardianNodeId;
+                string nodeId = !string.IsNullOrEmpty(map.CampaignGuardianNodeId) ? map.CampaignGuardianNodeId :
+                    !string.IsNullOrEmpty(map.GuardianChallengeNodeId) ? map.GuardianChallengeNodeId : "guardian";
                 var node = FindNode(map, nodeId);
                 if (node == null || !updated.HasCompleted(map.Id, nodeId)) continue;
                 // The saved canonical boss completion is the historical entitlement, including older

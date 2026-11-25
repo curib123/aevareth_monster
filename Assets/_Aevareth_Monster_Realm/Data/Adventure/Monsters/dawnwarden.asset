@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: dawnwarden
   DisplayName: Dawnwarden
-  FamilyDescription: A white lion cub with ivory and golden sun armor and a radiant
-    mane, associated with the light realm.
+  FamilyDescription: Dawnwarden is a solar lion of the light element, growing through
+    five distinct forms.
   Element: 6
   SkillProgression:
   - light-sunpierce-ray
