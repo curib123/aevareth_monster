@@ -12,7 +12,7 @@ namespace Aevareth.Tests.EditMode
         internal static MonsterDefinition[] LoadMonsters()
         {
             var monsters=Directory.GetFiles(Monsters,"*.asset").Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).ToArray();
-            Assert.That(monsters,Has.Length.EqualTo(80));return monsters;
+            Assert.That(monsters,Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));return monsters;
         }
         internal static void AssertFollowsRule(MonsterDefinition monster,BattleSkill skill)
         {
@@ -26,9 +26,10 @@ namespace Aevareth.Tests.EditMode
             foreach(var monster in LoadMonsters())
             {
                 var skills=SkillLearning.Progression(monster);
-                Assert.That(skills[0].Element,Is.EqualTo(monster.Element));
-                Assert.That(skills.Count(s=>s.Element==monster.Element),Is.GreaterThanOrEqualTo(skills.Count*.7));
-                Assert.That(skills.Any(s=>s.Element!=monster.Element),Is.True);
+                var primary=ElementalLearnsets.PrimaryLearnsetElement(monster);
+                Assert.That(skills[0].Element,Is.EqualTo(primary),monster.Id);
+                Assert.That(skills.Count(s=>s.Element==primary),Is.GreaterThanOrEqualTo(skills.Count*.7),monster.Id);
+                Assert.That(skills.Any(s=>s.Element!=primary),Is.True,monster.Id);
                 foreach(var skill in skills)AssertFollowsRule(monster,skill);
             }
         }

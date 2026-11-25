@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: confluxgryph
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: confluxgryph
+  DisplayName: Confluxgryph
+  FamilyDescription: Confluxgryph is a many-element winged griffin of the hybrid
+    element, growing through five distinct forms.
+  Element: 17
+  UltimateRelicId: evolution-relic-eclipse-eternum
+  SkillProgression:
+  - air-featherfan-flurry
+  - psychic-psyshard-sigil
+  - air-eagle-eye
+  - air-skyspiral-cyclone
+  - air-zephyr-shell
+  - air-swiftwing-rush
+  - grass-rootfist-barrage
+  - air-skyfang-blitz
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  Front: {fileID: 21300000, guid: 32d6f45e22624d34e9a50634c02dfbaf, type: 3}
+  Back: {fileID: 21300000, guid: 32d6f45e22624d34e9a50634c02dfbaf, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: 32d6f45e22624d34e9a50634c02dfbaf, type: 3}
+  - {fileID: 21300000, guid: ee0b3950bdc1e604696681a63916f21e, type: 3}
+  - {fileID: 21300000, guid: 5613787583471854da36e464b5a48b73, type: 3}
+  - {fileID: 21300000, guid: 1be1642b836f5ba409269d450ab10ed9, type: 3}
+  - {fileID: 21300000, guid: 9a70258b299c6dc479d7988151f2c5c4, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: 32d6f45e22624d34e9a50634c02dfbaf, type: 3}
+  - {fileID: 21300000, guid: ee0b3950bdc1e604696681a63916f21e, type: 3}
+  - {fileID: 21300000, guid: 5613787583471854da36e464b5a48b73, type: 3}
+  - {fileID: 21300000, guid: 1be1642b836f5ba409269d450ab10ed9, type: 3}
+  - {fileID: 21300000, guid: 9a70258b299c6dc479d7988151f2c5c4, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 66
+  Attack: 15
+  Defence: 5
+  CritPercent: 8
+  Passive: 4
+  Rarity: 0
+  Type: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 0

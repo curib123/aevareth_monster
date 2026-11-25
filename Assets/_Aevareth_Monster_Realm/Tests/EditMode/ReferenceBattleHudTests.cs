@@ -126,7 +126,7 @@ namespace Aevareth.Tests.EditMode
                     .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
                 var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
                     .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).OrderBy(monster => monster.Id).ToArray();
-                Assert.That(families.Length, Is.EqualTo(80));
+                Assert.That(families.Length, Is.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
                 var levels = Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(level => MonsterGrowth.EvolutionStageForLevel(level, 5))
                     .Select(group => group.First()).ToArray();
                 Assert.That(levels.Length, Is.EqualTo(5));

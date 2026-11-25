@@ -55,7 +55,8 @@ namespace Aevareth.Editor
                     continue;
                 }
                 MapElement element = (MapElement)family.element;
-                MapElement compatible = CompatibleLearnsetElement(element);
+                MapElement compatible = string.IsNullOrEmpty(family.worldId)
+                    ? CompatibleLearnsetElement(element) : (MapElement)family.learnsetElement;
                 var reference = prior.Values.Where(monster => monster.Element == compatible && (int)monster.Type == family.type)
                     .OrderBy(monster => monster.Id, StringComparer.Ordinal).FirstOrDefault() ?? prior[family.type == 2 ? "raijun" : "stormkid"];
                 var monster = Object.Instantiate(reference);
@@ -76,6 +77,13 @@ namespace Aevareth.Editor
                 }
                 if (!assigned) { Object.DestroyImmediate(monster); throw new InvalidOperationException("No distinct compatible learnset: " + family.id); }
                 monster.Element = element;
+                if (element == MapElement.Hybrid && !string.IsNullOrEmpty(family.worldId))
+                {
+                    // The endless chapter follows Eclipse Eternum and has no relic of its own.
+                    monster.UltimateRelicId = "evolution-relic-" + (ExpansionMap(family).IsEndless ? "eclipse-eternum" : family.worldId);
+                    if (ItemIds.EvolutionRelicFor(monster) == null)
+                        throw new InvalidOperationException("Missing compatible ultimate evolution relic: " + family.worldId);
+                }
                 monster.Front = monster.Back = Resolve(family.stages[0].front);
                 monster.EvolutionFront = family.stages.Select(stage => Resolve(stage.front)).ToArray();
                 monster.EvolutionBack = (Sprite[])monster.EvolutionFront.Clone();
@@ -85,6 +93,31 @@ namespace Aevareth.Editor
                 created.Add(family.definitionPath); additions.Add(monster);
             }
             return additions;
+        }
+
+        private static MapDefinition ExpansionMap(ReplacementFamily family)
+        {
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + family.worldId + ".asset");
+            if (map == null || map.Id != family.worldId || (int)map.Element != family.element ||
+                !RealmAdventureCatalog.Load().Worlds.Contains(map) || map.EncounterPool?.Length > 0 ||
+                !BattleSkills.NativeLearnset((MapElement)family.learnsetElement).Any(skill => skill.Type == SkillType.Attack))
+                throw new InvalidOperationException("A canonical world with an empty encounter pool and compatible learnset is required: " + family.worldId);
+            return map;
+        }
+
+        private static void AssignNewWorldFamilies(ReplacementPlan plan, List<MonsterDefinition> additions, HashSet<string> modified)
+        {
+            foreach (var family in plan.families.Where(family => !string.IsNullOrEmpty(family.worldId)))
+            {
+                var map = ExpansionMap(family);
+                string path = AssetDatabase.GetAssetPath(map);
+                string before = File.ReadAllText(path);
+                map.EncounterPool = new[] { additions.Single(monster => monster.Id == family.id) };
+                EditorUtility.SetDirty(map);
+                AssetDatabase.SaveAssetIfDirty(map);
+                SaveOnlyFields(path, before, "EncounterPool");
+                modified.Add(path);
+            }
         }
 
         // These material elements have no admitted native skills. Reuse supported arsenals without producing new skills.
@@ -187,6 +220,23 @@ namespace Aevareth.Editor
                 AssetDatabase.CreateAsset(atlas, path); created.Add(path);
                 AssetDatabase.SaveAssetIfDirty(atlas);
             }
+        }
+
+        public static void RefreshCanonicalAtlasPacking()
+        {
+            RequireClosedBatch();
+            PackCanonicalAtlases();
+        }
+
+        private static void PackCanonicalAtlases()
+        {
+            var paths = AssetDatabase.FindAssets("t:SpriteAtlas", new[] { AtlasRoot.TrimEnd('/') })
+                .Select(AssetDatabase.GUIDToAssetPath).ToArray();
+            foreach (string path in paths)
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+            var atlases = paths.Select(AssetDatabase.LoadAssetAtPath<SpriteAtlas>).ToArray();
+            SpriteAtlasUtility.PackAtlases(atlases, EditorUserBuildSettings.activeBuildTarget);
+            Debug.Log("CANONICAL_MONSTER_ATLASES_REPACKED count=" + atlases.Length);
         }
     }
 }

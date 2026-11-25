@@ -30,7 +30,7 @@ namespace Aevareth.Tests.EditMode
             var policy = SavedPolicy();
             var monsters = Catalog();
             var expected = new HashSet<Sprite>();
-            Assert.That(monsters, Has.Length.EqualTo(80));
+            Assert.That(monsters, Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
             foreach (var monster in monsters)
             {
                 Assert.That(monster.EvolutionFront, Has.Length.EqualTo(5), monster.Id);
@@ -57,7 +57,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(back.Stage, Is.EqualTo(stage), monster.Id + " gameplay back");
                 }
             }
-            Assert.That(expected, Has.Count.EqualTo(400));
+            Assert.That(expected, Has.Count.EqualTo(monsters.Length * 5));
             Assert.That(policy.Forms.Select(form => form.Sprite), Is.EquivalentTo(expected));
         }
 

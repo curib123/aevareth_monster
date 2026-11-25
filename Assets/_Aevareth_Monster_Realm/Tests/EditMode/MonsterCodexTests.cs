@@ -92,13 +92,13 @@ namespace Aevareth.Tests.EditMode
             var catalog=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":["+string.Join(",",catalog.Select(m=>"\""+m.Id+"\""))+"]}");
             var index=new MonsterCodexIndex(catalog,new MapDefinition[0],new WorldSession(_path).Progress,string.Empty);
-            Assert.That(index.Entries.Count,Is.EqualTo(80));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(400));
+            Assert.That(index.Entries.Count,Is.EqualTo(catalog.Length));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(catalog.Sum(monster=>monster.EvolutionFront.Length)));
             foreach(var entry in index.Entries)
             {
                 Assert.That(entry.Forms,Has.Count.EqualTo(5),entry.Id);
-                Assert.That(entry.Monster.GetEvolutionStage(MonsterGrowth.MaxLevel),Is.EqualTo(5),entry.Id);
+                int stage=entry.Monster.GetEvolutionStage(MonsterGrowth.MaxLevel);
                 Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)),
-                    Does.EndWith("/"+entry.Id+"/stage_5/front.png"));
+                    Does.EndWith("/"+entry.Id+"/stage_"+stage+"/front.png"));
                 Assert.That(entry.Monster.GetBackForLevel(MonsterGrowth.MaxLevel),
                     Is.SameAs(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)));
             }

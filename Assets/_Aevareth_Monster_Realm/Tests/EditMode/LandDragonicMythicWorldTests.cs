@@ -76,7 +76,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void NewMapsAreEmptyUnlockedCoursesWithTheNewElementsAndMeasuredGround()
+        public void NewMapsHaveMatchingNativeFamiliesAndMeasuredGround()
         {
             var session = new WorldSession { ExplorationContent = false };
             for (int i = 0; i < NewIds.Length; i++)
@@ -85,7 +85,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map, Is.Not.Null, NewIds[i]);
                 Assert.That(map.Element, Is.EqualTo((MapElement)(10 + i)));
                 Assert.That(map.MapArt, Is.Not.Null); Assert.That(map.ExplorationArt, Is.Not.Null); Assert.That(map.BattleArt, Is.Not.Null);
-                Assert.That(map.EncounterPool, Is.Empty);
+                Assert.That(map.EncounterPool, Has.Length.EqualTo(1));
+                Assert.That(map.EncounterPool[0].Element, Is.EqualTo(map.Element));
                 Assert.That(map.Nodes.Select(node => node.Id), Is.EqualTo(new[] { "arrival", "passage-back", "passage-next-landing", "world-passage" }));
                 foreach (var node in map.Nodes)
                 {

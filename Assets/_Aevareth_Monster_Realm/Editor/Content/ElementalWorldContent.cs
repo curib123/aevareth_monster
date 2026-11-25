@@ -34,6 +34,7 @@ namespace Aevareth.Editor
             public string id;
             public string name;
             public string element;
+            public string worldId;
             // Older manifest entries omit type and remain Common.
             public string type;
             public int finalStage;

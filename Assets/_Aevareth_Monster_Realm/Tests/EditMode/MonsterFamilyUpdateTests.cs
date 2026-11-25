@@ -6,12 +6,67 @@ using Aevareth.Adventure;
 using Aevareth.Editor;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.U2D;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace Aevareth.Tests.EditMode
 {
     public sealed class MonsterFamilyUpdateTests
     {
+        [Test] public void EveryNewCommonFamilyIsBoundToItsWorldAndSharedCatalogs()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            var production = ElementalWorldContent.ReadProductionMonsters();
+            var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
+            Assert.That(expansion, Has.Length.EqualTo(15));
+            Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(expansion.Length));
+            var worlds = RealmAdventureCatalog.Load().Worlds;
+            Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);
+            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(root + "Art/Atlases/Monsters/element-expansion-01.spriteatlas");
+            Assert.That(atlas, Is.Not.Null);
+            string[] scenes = { "Home/Home.unity", "World Map/World Map.unity", "Battle/Battle.unity" };
+            var dependencies = scenes.Select(path => AssetDatabase.GetDependencies(root + "Scenes/" + path, false)).ToArray();
+            var sprites = expansion.SelectMany(entry =>
+            {
+                var map = worlds.Single(world => world.Id == entry.worldId);
+                string definition = root + "Data/Adventure/Monsters/" + entry.id + ".asset";
+                var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(definition);
+                Assert.That(monster, Is.Not.Null, entry.id);
+                Assert.That(map.EncounterPool, Is.EqualTo(new[] { monster }), map.Id);
+                Assert.That(monster.Element, Is.EqualTo(map.Element), entry.id);
+                Assert.That(monster.Type, Is.EqualTo(MonsterType.Common));
+                Assert.That(monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
+                Assert.That(ItemIds.EvolutionRelicFor(monster), Is.Not.Null, entry.id);
+                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(5));
+                Assert.That(monster.EvolutionBack, Is.EqualTo(monster.EvolutionFront));
+                Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
+                Assert.That(monster.SkillProgression.All(BattleSkills.IsAvailable), Is.True, entry.id);
+                Assert.That(dependencies.All(paths => paths.Contains(definition)), Is.True, entry.id);
+                return monster.EvolutionFront;
+            }).ToArray();
+            Assert.That(atlas.GetPackables(), Is.EquivalentTo(sprites));
+            Assert.That(sprites.Distinct().Count(), Is.EqualTo(75));
+
+            var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))
+                .SelectMany(map => map.EncounterPool).ToArray();
+            string save = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(save, "{\"version\":17,\"crystals\":24}");
+                Assert.That(DrawCandidates(new WorldSession(save)), Is.Empty);
+                string completion = string.Join(",", worlds.Where(map => !map.IsEndless)
+                    .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
+                File.WriteAllText(save, "{\"version\":17,\"crystals\":24,\"completedNodes\":[" + completion + "]}");
+                Assert.That(DrawCandidates(new WorldSession(save)), Is.EquivalentTo(available));
+            }
+            finally { File.Delete(save); }
+
+            MonsterDefinition[] DrawCandidates(WorldSession session) =>
+                session.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "leafkit", worlds, available)
+                    .Odds.Single(row => row.Kind == DrawRewardKind.Common).EligibleMonsters.ToArray();
+        }
+
         [Test] public void MaterialFamiliesCanDraftTheirAuthoredCompatibleSkillsWithoutChangingTheirElement()
         {
             var template = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/stormkid.asset");

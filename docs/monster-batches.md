@@ -5,10 +5,10 @@ complete-family artwork batches outside `Assets`. It never changes production
 monster definitions, original PNGs, metadata, progression rules, scenes or prefabs.
 The explicit Unity Editor migration owns those changes after artwork acceptance.
 
-The current authoritative catalog contains **80 families and 400 forms**, with
+The original batch inventory contains **80 families and 400 forms**, with
 five forms in every family: 50 Common, ten Rare, ten Legendary and ten Ancient
-Guardian families. Both `Art/Monsters/manifest.json` and all 80 saved definitions
-agree. The tool supports three-, four- and five-stage families without inventing
+Guardian families. At admission, `Art/Monsters/manifest.json` and the 80 saved
+definitions agreed. The tool supports three-, four- and five-stage families without inventing
 missing stages. Ancient Guardians retain their existing stage-five gameplay lock.
 An illustrative mixed-stage request does not override the actual catalog.
 
@@ -196,3 +196,67 @@ phantom stages, required visual review, changed originals, tampered accepted
 sprites, exactly four twenty-family masters, lossless assembly, direct master
 admission, byte-exact extraction, metadata preservation and path safety. Fixture
 review markers certify only the synthetic test images.
+
+## November 26 roster review
+
+Reviewed the 400 existing forms in five-stage family rows. The dominant style uses
+painted fantasy creatures, clear jewel-toned elemental accents, and readable
+three-quarter silhouettes facing left. The review compared anatomy, silhouette,
+angle, and continuity with the neighboring stages. It retained 382 forms and
+replaced the following 18.
+
+| Family | Stage | Correction |
+| --- | --- | --- |
+| Oakwarden, Emberwarden, Dawnwarden, Duskwarden | 5 | Carried the established face, armor, and color into a mature grounded pose. |
+| Abysswarden | 5 | Restored the armored land turtle's planted feet and blue-gold coral shell. |
+| Galewarden | 5 | Restored the turquoise griffin's standing posture and wing attachment. |
+| Stormwarden, Glacierwarden | 5 | Matched the earlier four-foot poses and armor while retaining the ram and bear silhouettes. |
+| Thornwarden, Mindwarden | 5 | Clarified the poison drake's limbs and tail and the psychic owl's talons and folded plumage. |
+| Mistfoal | 1, 2, 4, 5 | Reduced excess legs to four with visible shoulder and hip connections. |
+| Lunabun | 2 | Replaced four ear shapes with one pair that bridges the first and third forms. |
+| Tideclaw | 1, 2 | Kept the eyes on the face and turned the remaining raised ornaments into blue gems. |
+| Galesaker | 5 | Kept the final falcon bipedal, consistent with the preceding four forms. |
+
+The replacement art was generated with the built-in image tool, reviewed on light
+and dark backgrounds, and fitted to the existing 768 × 1024 transparent sprite
+canvas. The exact original images and metadata, generated source images, and
+prompts are in `tools/artwork/monster-batches/archive/20261126-style-audit/`.
+The reviewed-family importer refreshes packed monster atlases so stored sprite
+references display the current pixels in the Battle camera.
+
+The 15 empty world pools received one Common family each, bringing the catalog to
+95 families and 475 forms. The existing world concept sheets supplied the pixels.
+Each of their five forms was isolated and placed on the canonical canvas at its
+original resolution. The authoring tool registered the families in the saved
+catalogs, presentation bounds and expansion atlas, and filled each map's
+`EncounterPool`. The pool feeds Atlas habitat information and Wayfarer draws when
+the world is unlocked. This pass adds no course encounter points.
+
+| World | Common family | Element | Primary learnset |
+| --- | --- | --- | --- |
+| Terra Crown Badlands | Shalecrest | Land | Land |
+| Cedarheart Grove | Cedarhare | Wood | Grass |
+| Steelcrest Citadel | Rivetsnout | Metal | Electric |
+| Clearpane Terraces | Prismotter | Glass | Light |
+| Sapphire Spires | Sapphirlynx | Crystal | Ice |
+| Neonvault Sanctum | Voltsable | Tech | Electric |
+| Dragonspire Aerie | Garnetdrake | Dragonic | Dragonic |
+| Mythveil Gardens | Bloomhart | Mythic | Mythic |
+| Emberfrost Rift | Rimeflare | Hybrid | Fire |
+| Prismtide Lagoon | Finflare | Hybrid | Water |
+| Stormroot Wilds | Thunderbough | Hybrid | Electric |
+| Twinfold Confluence | Steamwhisk | Hybrid | Water |
+| Psionic Crystal Nexus | Nexusfennec | Hybrid | Psychic |
+| Eclipse Eternum | Umbrahale | Hybrid | Dark |
+| Aevareth Origin Realm | Confluxgryph | Hybrid | Air |
+
+Hybrid families use their world's existing ultimate-evolution relic. Origin Realm
+uses the Eclipse Eternum Seal, the relic from the chapter that unlocks Origin.
+
+Validation in Unity 6000.5.6f1 passed 82 focused EditMode cases, including original
+sprite IDs, saved catalogs, evolution sizing, and Wayfarer eligibility. Two
+PlayMode cases passed for the 95-entry Codex list and its reopen behavior. The
+Windows batch Battle camera rendered all 475 forms on both sides and captured 38
+additional portrait frames. All 18 revised sprites matched the approved artwork
+in the camera renders after atlas repacking. The offline artwork suite passed 37
+cases. Evidence is under `Logs/MonsterAudit20261126/`.

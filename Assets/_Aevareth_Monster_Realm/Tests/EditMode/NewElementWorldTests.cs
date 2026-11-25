@@ -44,7 +44,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void EveryNewWorldIsAnEmptyChainedCourseOfItsElement()
+        public void EveryNewWorldIsAChainedCourseWithAMatchingNativeFamily()
         {
             var elements = PlatformerWorldSceneAuthoring.NewElementWorlds.Elements;
             Assert.That(elements.Count(element => element == MapElement.Hybrid), Is.EqualTo(4), "Hybrid fuses two elements in four worlds.");
@@ -54,7 +54,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map, Is.Not.Null, Ids[i]);
                 Assert.That(map.Element, Is.EqualTo(elements[i]), Ids[i]);
                 Assert.That(map.MapArt != null && map.ExplorationArt != null && map.BattleArt != null, Is.True, Ids[i]);
-                Assert.That(map.EncounterPool, Is.Empty, "Monsters arrive later; the courses stay empty.");
+                Assert.That(map.EncounterPool, Has.Length.EqualTo(1), Ids[i]);
+                Assert.That(map.EncounterPool[0].Element, Is.EqualTo(map.Element), Ids[i]);
                 Assert.That(map.Nodes.All(node => !node.IsStory && string.IsNullOrEmpty(node.QuestId) && string.IsNullOrEmpty(node.AdventureId)), Is.True, Ids[i]);
                 string path = Root + "Scenes/Platformer/" + Names[i] + ".unity";
                 Assert.That(EditorBuildSettings.scenes.Count(scene => scene.enabled && scene.path == path), Is.EqualTo(1), path);

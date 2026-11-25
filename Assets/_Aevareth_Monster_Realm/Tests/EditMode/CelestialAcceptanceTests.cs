@@ -23,14 +23,14 @@ namespace Aevareth.Tests.EditMode
             if (_previous.Any(scene => scene.isLoaded && scene.isActive && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(_previous);
             else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         }
-        [Test] public void CodexProvidesOneContinuousVerticalListForAllEightySpecies()
+        [Test] public void CodexProvidesOneContinuousVerticalListForAllCatalogSpecies()
         {
             var view = _canvas.GetComponentInChildren<MonsterCodexView>(true);
             view.Open(new WorldSession(), "flampio", null);
             var scroll = view.GetComponentsInChildren<ScrollRect>().FirstOrDefault(s => s.name == "Codex Monster Scroll");
             Assert.That(scroll, Is.Not.Null, "The approved Codex replaces pagination with a real vertical scroll.");
             Assert.That(scroll.vertical && !scroll.horizontal, Is.True);
-            Assert.That(scroll.content.GetComponentsInChildren<MonsterCodexCard>().Length, Is.EqualTo(80));
+            Assert.That(scroll.content.GetComponentsInChildren<MonsterCodexCard>().Length, Is.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
             Assert.That(view.GetComponentsInChildren<Button>().Any(b => b.name == "CodexNextPage"), Is.False);
         }
         [Test] public void HomeHasCircularAvatarAndInertCurrencyAndBagComponents()

@@ -20,8 +20,8 @@ namespace Aevareth.Editor
         }
         [Serializable] public sealed class ReplacementFamily
         {
-            public string id, name, description, definitionPath, definitionGuid, definitionSha256;
-            public int element, type;
+            public string id, name, description, definitionPath, definitionGuid, definitionSha256, worldId;
+            public int element, type, learnsetElement;
             public bool isNew, artOnly;
             public ReplacementStage[] stages;
         }
@@ -55,6 +55,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Protect every existing monster definition before admission.");
             foreach (var file in plan.protectedDefinitions) RequireHash(file.path, file.sha256);
             var hashes = new HashSet<string>(StringComparer.Ordinal);
+            var worlds = new HashSet<string>(StringComparer.Ordinal);
             foreach (var family in plan.families)
             {
                 if (!ValidId(family.id) || family.definitionPath != Root + "Data/Adventure/Monsters/" + family.id + ".asset" ||
@@ -79,10 +80,18 @@ namespace Aevareth.Editor
                         (int)monster.Element != family.element || (int)monster.Type != family.type || monster.EvolutionFront.Length != 5)
                         throw new InvalidOperationException("The existing family identity or rules changed: " + family.id);
                 }
+                if (!string.IsNullOrEmpty(family.worldId))
+                {
+                    if (!family.isNew || family.type != (int)MonsterType.Common || !ValidId(family.worldId) ||
+                        !Enum.IsDefined(typeof(MapElement), family.learnsetElement) || !worlds.Add(family.worldId))
+                        throw new InvalidOperationException("Invalid assignment for a new world family: " + family.id);
+                    ExpansionMap(family);
+                }
                 foreach (var stage in family.stages)
                 {
                     string target = ArtRoot + family.id + "/stage_" + stage.stage + "/front.png";
-                    bool canonicalCanvas = family.artOnly && stage.acceptedWidth == 768 && stage.acceptedHeight == 1024;
+                    bool canonicalCanvas = (family.artOnly || !string.IsNullOrEmpty(family.worldId)) &&
+                        stage.acceptedWidth == 768 && stage.acceptedHeight == 1024;
                     if (stage.front == null || stage.front.path != target ||
                         (!canonicalCanvas && (stage.acceptedWidth < 1024 || stage.acceptedHeight < 1024)))
                         throw new InvalidOperationException("A mapped native HD sprite is required: " + target);
@@ -151,8 +160,10 @@ namespace Aevareth.Editor
                 }).ToArray() } };
                 RefreshBoundsAndSizing(boundsPlan, archive, archived, modified);
                 AppendUpdatedCatalogs(prior, additions, modified);
+                AssignNewWorldFamilies(plan, additions, modified);
                 UpdateHabitatNames(plan, oldNames, modified);
                 AddNewFormAtlases(additions, created);
+                PackCanonicalAtlases();
                 File.Copy(plan.preparedCanonicalManifestPath, SourceManifestPath, true);
                 AssetDatabase.ImportAsset(SourceManifestPath, ImportAssetOptions.ForceSynchronousImport);
                 foreach (var family in plan.families.Where(family => !family.isNew && !family.artOnly))

@@ -59,11 +59,11 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
         }
-        [UnityTest] public IEnumerator CodexAllEightyAndProducedFormPreviewsLeaveEverySaveUnchanged()
+        [UnityTest] public IEnumerator CodexFullCatalogAndProducedFormPreviewsLeaveEverySaveUnchanged()
         {
             File.WriteAllText(WorldPath,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"],\"capturedMonsterIds\":[\"leafkit\"]}");yield return LoadScene(HomePath);
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);yield return CaptureSanctuaryCodex("sanctuary-home-native.png");
-            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("IsOpen"),Is.True);Assert.That(CodexValue("ResultCount"),Is.EqualTo(80));
+            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("IsOpen"),Is.True);Assert.That(CodexValue("ResultCount"),Is.EqualTo(95));
             AssertRetiredUiUnavailable("CodexCloseButton","CodexSearch","CodexClearSearch","CodexFilterToggle","CodexElementFilter","CodexDiscoveryFilter");
             yield return CaptureSanctuaryCodex("codex-grid-native.png");yield return RevealCodexEntry("flampio");yield return Click(FindButton("CodexEntry_flampio"));
             Assert.That(CodexValue("IsDetailOpen"),Is.True);yield return Click(FindButton("CodexForm_2"));
@@ -108,12 +108,12 @@ namespace Aevareth.Tests.PlayMode
             File.WriteAllText(WorldPath,"{\"version\":10}");yield return LoadScene(HomePath);string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             yield return Click(FindButton("MonsterCodexButton"));
             System.Func<Button[]> cards=()=>CodexView().GetComponentsInChildren<Button>(true).Where(b=>b.name.StartsWith("CodexEntry_",StringComparison.Ordinal)).ToArray();
-            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(80));var list=FindComponent<ScrollRect>("Codex Monster Scroll");list.verticalNormalizedPosition=0;yield return null;
+            Button[] original=cards();Assert.That(original.Length,Is.EqualTo(95));var list=FindComponent<ScrollRect>("Codex Monster Scroll");list.verticalNormalizedPosition=0;yield return null;
             Assert.That(cards(),Is.EqualTo(original));AssertRetiredUiUnavailable("CodexSearch","CodexClearSearch","CodexFilterToggle");
             yield return RevealCodexEntry("aquafin");yield return Click(FindButton("CodexEntry_aquafin"));
             Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Unknown creature"));yield return CaptureSanctuaryCodex("codex-unknown-native.png");
             _keyboard=InputSystem.AddDevice<Keyboard>();yield return PressCollectionKey(Key.Escape);
-            Assert.That(CodexValue("ResultCount"),Is.EqualTo(80));Assert.That(cards(),Is.EqualTo(original));
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(95));Assert.That(cards(),Is.EqualTo(original));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }
         [UnityTest] public IEnumerator CodexRetiredFiltersAreUnavailableAndEscapeClosesOnlyTheTopDetail()
@@ -132,8 +132,8 @@ namespace Aevareth.Tests.PlayMode
             yield return Click(FindButton("MonsterCodexButton"));CodexView().gameObject.SetActive(false);yield return null;
             Assert.That(UnityEngine.Object.FindAnyObjectByType<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(FindObject("Monster Collection").GetComponent<ScrollRect>().enabled,Is.True);
-            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(80));
-            Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(80));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
+            yield return Click(FindButton("MonsterCodexButton"));Assert.That(CodexValue("ResultCount"),Is.EqualTo(95));
+            Assert.That(CodexView().GetComponentsInChildren<MonsterCodexCard>(true).Length,Is.EqualTo(95));Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
         }
         [UnityTest] public IEnumerator CodexEndOfListAndSkillFocusRevealAndCancelRestoreExactOffset()
         {
@@ -206,7 +206,7 @@ namespace Aevareth.Tests.PlayMode
             string saved=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);yield return Click(FindButton("MonsterCodexButton"));
             var search=FindComponent<InputField>("CodexSearch");Assert.That(search.gameObject.activeInHierarchy,Is.False);Assert.That(search.isFocused,Is.False);
             AssertRetiredUiUnavailable("CodexSearch","CodexFilterToggle","CodexCloseButton");
-            InputSystem.QueueTextEvent(_keyboard,'x');yield return null;Assert.That(search.text,Is.Empty);Assert.That(CodexValue("ResultCount"),Is.EqualTo(80));
+            InputSystem.QueueTextEvent(_keyboard,'x');yield return null;Assert.That(search.text,Is.Empty);Assert.That(CodexValue("ResultCount"),Is.EqualTo(95));
             yield return PressCollectionKey(Key.Escape);Assert.That(CodexValue("IsOpen"),Is.False);Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));Assert.That(File.ReadAllText(ProfilePath),Is.EqualTo(profile));
         }

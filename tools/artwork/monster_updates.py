@@ -83,6 +83,11 @@ def prepare(root, mapping_path, staging_path, output_path):
         is_new = family["isNewFamily"]
         art_only = family.get("artOnly", False)
         batches.require(not (is_new and art_only), "A new family requires a complete definition")
+        world_id = family.get("worldId", "")
+        learnset = family.get("learnsetElement")
+        batches.require(not world_id or (is_new and family["monsterType"] == "Common" and
+                        re.fullmatch(r"[a-z0-9][a-z0-9-]*", world_id) and learnset in ELEMENTS),
+                        "A world assignment requires a new Common family, a world ID and an existing learnset element")
         definition_relative = f"{batches.DEFINITIONS}/{identity}.asset"
         batches.require(family["definitionPath"] == definition_relative, "Unexpected definition target")
         definition = root / definition_relative
@@ -92,6 +97,8 @@ def prepare(root, mapping_path, staging_path, output_path):
                     type=MONSTER_TYPES[family["monsterType"]], isNew=is_new, artOnly=art_only,
                     definitionPath=definition_relative, stages=[],
                     description=f"{family['displayName']} is a {family['sourceSpecies']} of the {element.lower()} element, growing through five distinct forms.")
+        if world_id:
+            item.update(worldId=world_id, learnsetElement=ELEMENTS[learnset])
         if not is_new:
             item["definitionGuid"] = batches.meta_guid(Path(str(definition) + ".meta"))
             batches.require(item["definitionGuid"] == family["preserveDefinitionGuid"], "Definition GUID changed: " + identity)
@@ -108,6 +115,12 @@ def prepare(root, mapping_path, staging_path, output_path):
         if is_new:
             # Historical "land" entries are Grass. "terra" names the distinct Land enum without migrating old IDs.
             record["element"] = "terra" if element == "Land" else element.lower()
+            if world_id:
+                record["worldId"] = world_id
+                provenance = Path("tools/artwork/common-world-families") / (world_id + ".png")
+                batches.require(batches.digest(root / provenance) == family["sourceSha256"],
+                                "World artwork must match its retained source sheet: " + world_id)
+                record["identitySource"] = provenance.as_posix()
         stages = sorted(family["stages"], key=lambda stage: stage["stage"])
         numbers = [stage["stage"] for stage in stages]
         batches.require((bool(numbers) and numbers == sorted(set(numbers) & set(range(1, 6))))
@@ -119,7 +132,7 @@ def prepare(root, mapping_path, staging_path, output_path):
             batches.require(all(path.is_file() for path in (image_path, review_path, prompt_path)),
                             f"Missing generated image, review or prompt: {identity}/{number}")
             review = json.loads(review_path.read_text(encoding="utf-8-sig"))
-            pixels = inspect_pixels(image_path, allow_canonical_canvas=art_only)
+            pixels = inspect_pixels(image_path, allow_canonical_canvas=art_only or bool(world_id))
             batches.require(review.get("approved") is True and all(review.get(flag) is True for flag in REVIEW_FLAGS),
                             f"Full visual approval required: {identity}/{number}")
             batches.require(review.get("sourceRelativePath") == source_relative.as_posix() and review.get("stage") == number and

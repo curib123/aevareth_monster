@@ -56,9 +56,11 @@ namespace Aevareth.Editor
             var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                 .OrderBy(monster => monster.Element).ThenBy(monster => monster.Id).ToArray();
-            Require(families.Length == 80 && families.All(monster => monster.EvolutionFront.Length == 5 &&
+            var production = ElementalWorldContent.ReadProductionMonsters();
+            Require(new HashSet<string>(production.Select(entry => entry.id)).SetEquals(families.Select(monster => monster.Id)) &&
+                families.All(monster => monster.EvolutionFront.Length == 5 &&
                 monster.EvolutionFront.All(sprite => sprite != null) && monster.BattlePresentation.Length == 5 &&
-                monster.BattlePresentation.All(form => form.IsValid)), "Import all 400 canonical forms and valid presentation metadata first.");
+                monster.BattlePresentation.All(form => form.IsValid)), "Import all canonical forms and valid presentation metadata first.");
             var sizing = MonsterStageSizing.Load();
             Require(sizing != null && sizing.IsValid(out _), "The original authored MonsterStageSizing must be valid.");
             foreach (var monster in families)
@@ -67,12 +69,15 @@ namespace Aevareth.Editor
                         owner == monster && stage == i + 1, "Every canonical form must retain its original family/stage sizing mapping.");
             var sourceHashes = families.ToDictionary(monster => AssetDatabase.GetAssetPath(monster), monster => Sha(AssetDatabase.GetAssetPath(monster)));
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                .GroupBy(map => map.Element).ToDictionary(group => group.Key, group => group.First());
+                .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
+            var primaryMaps = maps.GroupBy(map => map.Element).ToDictionary(group => group.Key, group => group.First());
+            var familyWorlds = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToDictionary(entry => entry.id,
+                entry => maps.Single(map => map.Id == entry.worldId));
+            int elementCount = families.Where(monster => monster.Type == MonsterType.Common).Select(monster => monster.Element).Distinct().Count();
             Directory.CreateDirectory(output);
             var evidence = new Evidence { Unity = Application.unityVersion, Session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"),
                 Scene = BattlePath, SceneShaBefore = Sha(BattlePath), Families = families.Length,
-                Scope = "Saved Battle preview scene; 400 forms on BOTH sides at 360x640; per-element 540x960 and 540x1200. " +
+                Scope = "Saved Battle preview scene; all forms on BOTH sides at 360x640; per-element 540x960 and 540x1200. " +
                     "Original SpriteRenderers, camera, HUD, per-stage metadata and sizing. Restricted early forms use disposable definition clones with copied visual arrays; only the clone's locked visual slot is aliased. Type and gameplay lock remain unchanged. " +
                     "Idle camera/pixel/layout evidence; no turns, skills, persistence, Android, device, animation or artistic-quality certification." };
             var scene = EditorSceneManager.OpenPreviewScene(BattlePath);
@@ -118,7 +123,8 @@ namespace Aevareth.Editor
                     }
                     try
                     {
-                        screen.PreviewBattle(maps[original.Element], preview, preview, true, MonsterGrowth.ExperienceForLevel(level), level);
+                        var map = familyWorlds.TryGetValue(original.Id, out var habitat) ? habitat : primaryMaps[original.Element];
+                        screen.PreviewBattle(map, preview, preview, true, MonsterGrowth.ExperienceForLevel(level), level);
                         CaptureOne(Thumbnail, "catalog", original, preview, form, level, clone);
                         evidence.CatalogForms++;
                         if (form == 5 && original.Type == MonsterType.Common && representativeElements.Add(original.Element))
@@ -135,7 +141,7 @@ namespace Aevareth.Editor
                         Debug.Log("AEVARETH_CATALOG_CAMERA_PROGRESS forms=" + evidence.CatalogForms + " failedFrames=" + evidence.FailedFrames);
                     }
                 }
-                Require(representativeElements.Count == 10, "Full portrait evidence must cover all ten elements.");
+                Require(representativeElements.Count == elementCount, "Full portrait evidence must cover every Common element.");
                 foreach (var group in evidence.Frames.Where(frame => frame.Width == Thumbnail.x && string.IsNullOrEmpty(frame.Error)).GroupBy(frame => frame.Element))
                 {
                     string gallery = Path.Combine(output, "gallery-" + group.Key + ".png");
@@ -162,9 +168,9 @@ namespace Aevareth.Editor
                 WriteEvidence();
             }
             Require(evidence.SceneShaBefore == evidence.SceneShaAfter && sourceHashes.All(pair => Sha(pair.Key) == pair.Value), "Capture changed a production scene or definition file.");
-            Require(evidence.CatalogForms == 400 && evidence.FullPortraitFrames == 20 && evidence.FailedFrames == 0,
+            Require(evidence.CatalogForms == families.Length * 5 && evidence.FullPortraitFrames == elementCount * 2 && evidence.FailedFrames == 0,
                 "Native catalog camera validation failed; inspect evidence.json for exact form failures.");
-            Debug.Log("AEVARETH_CATALOG_CAMERA_CAPTURE_PASSED forms=400 sides=800 fullPortraitFrames=20 output=" + output);
+            Debug.Log($"AEVARETH_CATALOG_CAMERA_CAPTURE_PASSED forms={evidence.CatalogForms} sides={evidence.CatalogForms * 2} fullPortraitFrames={evidence.FullPortraitFrames} output={output}");
             void WriteEvidence() => File.WriteAllText(Path.Combine(output, "evidence.json"), JsonUtility.ToJson(evidence, true));
         }
 
@@ -274,7 +280,8 @@ namespace Aevareth.Editor
 
         private static void ContactGallery(string[] paths, string output)
         {
-            const int columns = 8;
+            int columns = Math.Min(8, paths.Length);
+            while (((paths.Length + columns - 1) / columns) * Thumbnail.y <= columns * Thumbnail.x) columns--;
             int rows = (paths.Length + columns - 1) / columns, width = columns * Thumbnail.x, height = rows * Thumbnail.y;
             Require(height > width, "Contact galleries remain portrait.");
             var sheet = new Texture2D(width, height, TextureFormat.RGBA32, false);

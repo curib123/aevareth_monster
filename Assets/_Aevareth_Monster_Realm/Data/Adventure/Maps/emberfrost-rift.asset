@@ -32,7 +32,8 @@ MonoBehaviour:
   CommonWildBaseHpCap: 0
   CommonWildOffencePercent: 100
   ChallengeBudgets: []
-  EncounterPool: []
+  EncounterPool:
+  - {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
   Nodes:
   - Id: arrival
     Title: Arrival

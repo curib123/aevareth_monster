@@ -122,11 +122,11 @@ namespace Aevareth.Tests.EditMode
                 new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters" })
             .Select(g => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
 
-        [Test] public void AllEightyFamiliesHaveNativePriorityMixedMilestonesAndViableFourSkillLoadouts()
+        [Test] public void AllCatalogFamiliesHavePrimaryElementMixedMilestonesAndViableFourSkillLoadouts()
         {
             var monsters = Monsters();
-            Assert.That(monsters, Has.Length.EqualTo(80));
-            Assert.That(monsters.Select(m => string.Join(",", m.SkillProgression)).Distinct().Count(), Is.EqualTo(80));
+            Assert.That(monsters, Has.Length.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
+            Assert.That(monsters.Select(m => string.Join(",", m.SkillProgression)).Distinct().Count(), Is.EqualTo(monsters.Length));
             var reached = new HashSet<string>();
             foreach (var monster in monsters)
             {
@@ -138,10 +138,11 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(monster.SkillUnlockLevels, Is.Ordered);
                 Assert.That(ElementalLearnsets.IsOrdered(monster.Element, monster.SkillProgression), Is.True, monster.Id);
                 var arsenal = SkillLearning.Progression(monster);
-                Assert.That(arsenal[0].Element, Is.EqualTo(monster.Element));
-                Assert.That(arsenal.Count(s => s.Element == monster.Element), Is.GreaterThanOrEqualTo(arsenal.Count * .7f), monster.Id);
-                Assert.That(arsenal.Any(s => s.Element != monster.Element), Is.True, monster.Id);
-                var foreign = arsenal.Where(s => s.Element != monster.Element).ToArray();
+                var primary = ElementalLearnsets.PrimaryLearnsetElement(monster);
+                Assert.That(arsenal[0].Element, Is.EqualTo(primary), monster.Id);
+                Assert.That(arsenal.Count(s => s.Element == primary), Is.GreaterThanOrEqualTo(arsenal.Count * .7f), monster.Id);
+                Assert.That(arsenal.Any(s => s.Element != primary), Is.True, monster.Id);
+                var foreign = arsenal.Where(s => s.Element != primary).ToArray();
                 Assert.That(foreign.Select(s => s.Element).Distinct().Count(), Is.EqualTo(foreign.Length));
                 foreach (var skill in SkillLearning.Progression(monster))
                 {
