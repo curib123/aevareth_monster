@@ -145,6 +145,25 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"monster"),Is.True);Assert.That(_session.Progress.Coins,Is.EqualTo(750));
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"another"),Is.False);Assert.That(_session.Progress.ActiveMonsterId,Is.EqualTo("hero"));
         }
+        [Test]
+        public void RetiredShopCompanionIsUnavailableButStillWorksInAnExistingCollection()
+        {
+            var retired = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/mosswhisp.asset");
+            Assert.That(retired, Is.Not.Null);
+            Assert.That(retired.IsRetired, Is.True);
+            var roster = new[] { _hero, retired };
+            var maps = new[] { _map };
+            Assert.That(_session.TryPurchaseMonster(_catalog, retired, _hero.Id, maps, "retired-purchase", roster), Is.False);
+            Assert.That(_session.Progress.Coins, Is.EqualTo(1000));
+            Assert.That(new MonsterCodexIndex(roster, maps, _session.Progress, _hero.Id).Entries.Count, Is.EqualTo(1));
+
+            Load(extra: ",\"capturedMonsterIds\":[\"mosswhisp\"]");
+            Assert.That(_session.GetOwnedMonsters(_hero.Id, roster), Does.Contain(retired));
+            var legacyCodex = new MonsterCodexIndex(roster, maps, _session.Progress, _hero.Id);
+            Assert.That(legacyCodex.Query("Mosswhisp", filter: CodexDiscovery.Owned)[0].Forms.Count, Is.EqualTo(5));
+        }
+
         [Test] public void ConfiguredRarePurchaseUsesItsOwnPriceWithoutRequiringWildDiscoveryAndIsIdempotent()
         {
             _enemy.Type=MonsterType.Rare;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_enemy.ShopPriceOverride=475;

@@ -79,6 +79,8 @@ namespace Aevareth.Adventure
         [Header("Classification and acquisition")]
         [Tooltip("Common preserves the existing monster catalogue behaviour; capture rarity is configured separately.")]
         public MonsterType Type;
+        [Tooltip("Retains this companion for existing owners while removing it from the public roster and new acquisitions.")]
+        public bool IsRetired;
         [Tooltip("Legacy retains existing acquisition behaviour. Future reward methods remain inactive until implemented.")]
         public MonsterAcquisitionMethods AcquisitionMethods;
         [Tooltip("Zero uses the existing shop price; positive values can be used by configured acquisitions.")]

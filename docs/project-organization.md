@@ -74,11 +74,11 @@ front/back arrays; extend the saved presentation bounds for those sprites.
 Do not delete or mark monster forms obsolete because the current manifest stops
 earlier. Monster artwork requires an explicit user request for its removal.
 
-The canonical manifest registers 109 families, including 65 Common, ten Rare, ten
-Legendary and 24 Ancient Guardians. Their definitions and authored forms share the
-existing catalogs and skill-learning rules. Preserve sprite GUIDs, local IDs,
-stage metadata and monster IDs when extending them, and add framing bounds to
-the existing saved presentation owners.
+The canonical manifest registers 109 families. The public roster has 65 Common,
+ten Legendary and 24 Ancient Guardians. The ten retired Rare families keep
+their definitions and artwork for companions already owned in existing saves.
+Preserve sprite GUIDs, local IDs, stage metadata and monster IDs when extending
+families, and add framing bounds to the existing saved presentation owners.
 
 ## Explicit retirement tool
 

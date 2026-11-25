@@ -81,6 +81,7 @@ MonoBehaviour:
   Passive: 5
   Rarity: 1
   Type: 1
+  IsRetired: 1
   AcquisitionMethods: 0
   ShopPriceOverride: 500
   ShopPriceCurrency: 0

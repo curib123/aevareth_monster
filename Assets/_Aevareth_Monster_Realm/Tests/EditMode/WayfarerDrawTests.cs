@@ -47,6 +47,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(pool.TicketCost, Is.EqualTo(tickets));
             Assert.That(string.Join(",", pool.Entries.Select(entry => entry.Weight)), Is.EqualTo(weights));
             Assert.That(pool.MinimumReward, Is.Not.Empty);
+            Assert.That(pool.Entries.Where(entry => entry.Kind == DrawRewardKind.Rare), Is.Empty);
+            if (mode == DrawMode.Monster || mode == DrawMode.Mixed || mode == DrawMode.WeeklySpecial)
+                Assert.That(pool.Entries.Single(entry => entry.Kind == DrawRewardKind.Coins).Amount, Is.EqualTo(160));
         }
 
         [Test]
@@ -105,11 +108,11 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void MonsterDrawUsesEligibleUnownedSpeciesAndCompensatesAnExhaustedTier()
         {
-            int seed = Enumerable.Range(1, 1000).First(value => PaidRoll(value, 0) >= 80 && PaidRoll(value, 1) >= 80);
+            int seed = Enumerable.Range(1, 1000).First(value => PaidRoll(value, 0) < 80 && PaidRoll(value, 1) < 80);
             var world = Session(seed, crystals: 24);
-            var early = Monster("open-rare", MonsterType.Rare);
-            var locked = Monster("locked-rare", MonsterType.Rare);
-            var secret = Monster("secret-rare", MonsterType.Rare, MonsterAcquisitionMethods.SecretEncounter);
+            var early = Monster("open-common", MonsterType.Common);
+            var locked = Monster("locked-common", MonsterType.Common);
+            var secret = Monster("secret-common", MonsterType.Common, MonsterAcquisitionMethods.SecretEncounter);
             var legendary = Monster("world-legendary", MonsterType.Legendary);
             var maps = new[] { Map("open-world", early, secret, legendary), Map("locked-world", locked) };
             maps[1].RequiredWorldId = maps[0].Id;
@@ -122,15 +125,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.GetMonsterHp(early), Is.EqualTo(world.Progress.GetMonsterStats(early).MaxHp));
             Assert.That(world.Progress.HasSeenMonster(early.Id), Is.True);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
-            var exhausted = quote.Odds.Single(row => row.Kind == DrawRewardKind.Rare);
-            Assert.That(exhausted.Label, Does.Contain("160 Coins"));
+            var exhausted = quote.Odds.Single(row => row.Kind == DrawRewardKind.Common);
+            Assert.That(exhausted.Label, Does.Contain("90 Coins"));
             Assert.That(exhausted.EligibleMonsters, Is.Empty);
-            Assert.That(exhausted.Preview.Coins, Is.EqualTo(160));
-            Assert.That(exhausted.WeightPercent, Is.EqualTo(20));
+            Assert.That(exhausted.Preview.Coins, Is.EqualTo(90));
+            Assert.That(exhausted.WeightPercent, Is.EqualTo(80));
             Assert.That(world.TryDraw(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster, "monster-two", out var second),
                 Is.True, world.LastError);
             Assert.That(second.MonsterId, Is.Empty);
-            Assert.That(second.Coins, Is.EqualTo(160));
+            Assert.That(second.Coins, Is.EqualTo(90));
             Assert.That(second, Is.EqualTo(exhausted.Preview));
             Assert.That(world.Progress.CapturedMonsterIds, Is.EqualTo(new[] { early.Id }));
         }
@@ -139,25 +142,27 @@ namespace Aevareth.Tests.EditMode
         public void MonsterQuoteListsEligibleCandidatesWithoutAwardingOrPromisingFallbackCoins()
         {
             var world = Session(49, crystals: 24);
-            var rareB = Monster("rare-b", MonsterType.Rare);
-            var rareA = Monster("rare-a", MonsterType.Rare);
-            var common = Monster("common", MonsterType.Common);
-            var secret = Monster("secret", MonsterType.Rare, MonsterAcquisitionMethods.SecretEncounter);
-            var locked = Monster("locked", MonsterType.Rare);
-            var maps = new[] { Map("open-world", rareB, rareA, common, secret), Map("locked-world", locked) };
+            var commonB = Monster("common-b", MonsterType.Common);
+            var commonA = Monster("common-a", MonsterType.Common);
+            var retired = Monster("retired-common", MonsterType.Common);
+            retired.IsRetired = true;
+            var secret = Monster("secret", MonsterType.Common, MonsterAcquisitionMethods.SecretEncounter);
+            var locked = Monster("locked", MonsterType.Common);
+            var maps = new[] { Map("open-world", commonB, commonA, retired, secret), Map("locked-world", locked) };
             maps[1].RequiredWorldId = maps[0].Id;
-            var roster = new[] { rareB, common, locked, secret, rareA };
+            var roster = new[] { commonB, retired, locked, secret, commonA };
             string initial = File.ReadAllText(_path);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
-            var rare = quote.Odds.Single(row => row.Kind == DrawRewardKind.Rare);
+            var commons = quote.Odds.Single(row => row.Kind == DrawRewardKind.Common);
 
-            Assert.That(rare.EligibleMonsters.Select(monster => monster.Id), Is.EqualTo(new[] { rareA.Id, rareB.Id }));
-            Assert.That(rare.WeightPercent / rare.EligibleMonsters.Count, Is.EqualTo(10));
-            Assert.That(rare.Label, Does.Contain("2 available").And.Not.Contain("Coins"));
-            Assert.That(rare.Preview.Coins, Is.Zero);
-            Assert.That(rare.Preview.MonsterId, Is.Empty, "A preview never chooses a monster in advance.");
-            Assert.That(quote.Odds.Single(row => row.Kind == DrawRewardKind.Common).EligibleMonsters,
-                Is.EqualTo(new[] { common }));
+            Assert.That(commons.EligibleMonsters.Select(monster => monster.Id), Is.EqualTo(new[] { commonA.Id, commonB.Id }));
+            Assert.That(commons.WeightPercent / commons.EligibleMonsters.Count, Is.EqualTo(40));
+            Assert.That(commons.Label, Does.Contain("2 available").And.Not.Contain("Coins"));
+            Assert.That(commons.Preview.Coins, Is.Zero);
+            Assert.That(commons.Preview.MonsterId, Is.Empty, "A preview never chooses a monster in advance.");
+            var coins = quote.Odds.Single(row => row.Kind == DrawRewardKind.Coins);
+            Assert.That(coins.EligibleMonsters, Is.Empty);
+            Assert.That(coins.Preview.Coins, Is.EqualTo(160));
             Assert.That(world.Progress.CapturedMonsterIds, Is.Empty);
             Assert.That(world.Progress.Crystals, Is.EqualTo(24));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(initial));

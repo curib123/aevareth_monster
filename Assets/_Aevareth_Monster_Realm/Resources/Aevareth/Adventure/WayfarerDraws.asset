@@ -53,9 +53,9 @@ MonoBehaviour:
       Kind: 4
       ItemId: 
       Amount: 90
-    - Label: Rare companion
+    - Label: 160 Coins
       Weight: 20
-      Kind: 5
+      Kind: 1
       ItemId: 
       Amount: 160
   - Mode: 2
@@ -88,9 +88,9 @@ MonoBehaviour:
       Kind: 4
       ItemId: 
       Amount: 90
-    - Label: Rare companion
+    - Label: 160 Coins
       Weight: 4
-      Kind: 5
+      Kind: 1
       ItemId: 
       Amount: 160
   - Mode: 3
@@ -121,8 +121,7 @@ MonoBehaviour:
   - Mode: 4
     CrystalCost: 0
     TicketCost: 0
-    MinimumReward: An item, Draw Tickets, an eligible Rare companion, or Coins in
-      its place.
+    MinimumReward: An item, Draw Tickets, or Coins.
     Entries:
     - Label: Elder Nectar
       Weight: 35
@@ -139,9 +138,9 @@ MonoBehaviour:
       Kind: 3
       ItemId: 
       Amount: 2
-    - Label: Rare companion
+    - Label: 160 Coins
       Weight: 15
-      Kind: 5
+      Kind: 1
       ItemId: 
       Amount: 160
     - Label: "Skill Memory Tome \xD72"

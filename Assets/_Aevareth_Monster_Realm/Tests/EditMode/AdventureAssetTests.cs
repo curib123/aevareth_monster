@@ -39,6 +39,30 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
+        [Test]
+        public void PublicRosterKeepsCommonLegendaryAndGuardiansWhileRetainingAllRareFormsForOldSaves()
+        {
+            var definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).ToArray();
+            var retired = definitions.Where(monster => monster.IsRetired).ToArray();
+            Assert.That(retired.Length, Is.EqualTo(10));
+            Assert.That(retired, Is.EquivalentTo(definitions.Where(monster => monster.Type == MonsterType.Rare)));
+            Assert.That(retired.All(monster => monster.EvolutionFront.Length == 5 &&
+                monster.EvolutionFront.All(sprite => sprite != null)), Is.True);
+            var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MapDefinition>).ToArray();
+            foreach (var map in maps)
+            {
+                var monsters = map.EncounterPool.Concat(map.Nodes.Where(node => node != null)
+                    .SelectMany(node => node.WildPool.Concat(new[] { node.FixedMonster, node.TrainerMonster })));
+                Assert.That(monsters.Any(monster => monster != null && monster.IsRetired), Is.False, map.Id);
+            }
+            var codex = new MonsterCodexIndex(definitions, maps, new WorldProgress(), "leafkit");
+            Assert.That(codex.Entries.Select(entry => entry.Monster), Is.EquivalentTo(definitions.Except(retired)));
+            Assert.That(codex.Entries.GroupBy(entry => entry.Monster.Type).Select(group => (group.Key, group.Count())),
+                Is.EquivalentTo(new[] { (MonsterType.Common, 65), (MonsterType.Legendary, 10), (MonsterType.AncientGuardian, 24) }));
+        }
+
         private readonly List<string> _legacyRouteFolders = new List<string>();
         private WorldSession LegacyRouteSession()
         {

@@ -33,7 +33,7 @@ namespace Aevareth.Adventure
 
         public string MonsterPurchaseError(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,MonsterDefinition[] monsters=null)
         {
-            if(catalog==null || !catalog.IsValid || monster==null || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
+            if(catalog==null || !catalog.IsValid || monster==null || monster.IsRetired || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
             if(monster.Type==MonsterType.Legendary || monster.Type==MonsterType.AncientGuardian)
                 return "This companion cannot be purchased.";
             if(monster.Type==MonsterType.Rare &&

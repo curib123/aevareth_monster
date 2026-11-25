@@ -186,7 +186,7 @@ namespace Aevareth.Adventure
 
             foreach (var monster in monsters)
             {
-                if (monster == null || (monster.Type != MonsterType.Common && monster.Type != MonsterType.Rare) ||
+                if (monster == null || monster.IsRetired || (monster.Type != MonsterType.Common && monster.Type != MonsterType.Rare) ||
                     !habitats.Remove(monster.Id) || monster.Id == starterId || WasCaptured(monster.Id) ||
                     (monster.AcquisitionMethods & (MonsterAcquisitionMethods.SecretEncounter | MonsterAcquisitionMethods.GuardianVictory)) != 0 ||
                     CollectionCapacityError(monster, starterId, monsters).Length > 0) continue;
