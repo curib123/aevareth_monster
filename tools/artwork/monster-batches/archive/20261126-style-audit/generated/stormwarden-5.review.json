@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Electric/AncientGuardian/stormwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Keeps gold spiral horns, blue wool and four separated cloven hooves; lightning leaves the legs readable.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "0aca05549c6408a35be92a16891ec59e688257c50c0a79961a180b1486b78904",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

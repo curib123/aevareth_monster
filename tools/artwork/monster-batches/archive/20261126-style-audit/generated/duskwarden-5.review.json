@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Dark/AncientGuardian/duskwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Carries the purple face, crest and fluffy tail into a strong four-foot pose instead of the crouched silhouette.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "a42e3d7efc2dbc5c96ba1b17e5147b1f4255f53d7d9cbf4a3affebadd0c8bcdc",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

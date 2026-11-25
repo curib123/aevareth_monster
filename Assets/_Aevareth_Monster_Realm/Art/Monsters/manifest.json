@@ -23,7 +23,7 @@
     },
     "issues": [],
     "complete": false,
-    "migrationStatus": "artwork-reviewed-awaiting-unity-validation"
+    "migrationStatus": "reviewed-update-awaiting-native-validation"
   },
   "monsters": [
     {
@@ -1085,17 +1085,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.735952,
+              "transparentFraction": 0.7300898234049479,
               "visibleBounds": [
-                146,
-                243,
-                670,
-                746
+                34,
+                257,
+                734,
+                828
               ],
-              "sha256": "5ab03e0b97fd85899d35f9b3c662ca0b06cd128a7fd77472b928542a3369d247",
-              "spriteName": "Galesaker_Stage05"
+              "sha256": "41c43b6d86a2caaa06f54c0c9b1644ec26b424a176a65a8bc2ca802e868de2a5",
+              "spriteName": "galesaker_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_5/front.png",
@@ -1104,17 +1104,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.735952,
+              "transparentFraction": 0.7300898234049479,
               "visibleBounds": [
-                146,
-                243,
-                670,
-                746
+                34,
+                257,
+                734,
+                828
               ],
-              "sha256": "5ab03e0b97fd85899d35f9b3c662ca0b06cd128a7fd77472b928542a3369d247",
-              "spriteName": "Galesaker_Stage05"
+              "sha256": "41c43b6d86a2caaa06f54c0c9b1644ec26b424a176a65a8bc2ca802e868de2a5",
+              "spriteName": "galesaker_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galesaker/stage_5/front.png",
@@ -1123,17 +1123,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.735952,
+              "transparentFraction": 0.7300898234049479,
               "visibleBounds": [
-                146,
-                243,
-                670,
-                746
+                34,
+                257,
+                734,
+                828
               ],
-              "sha256": "5ab03e0b97fd85899d35f9b3c662ca0b06cd128a7fd77472b928542a3369d247",
-              "spriteName": "Galesaker_Stage05"
+              "sha256": "41c43b6d86a2caaa06f54c0c9b1644ec26b424a176a65a8bc2ca802e868de2a5",
+              "spriteName": "galesaker_Stage05"
             }
           }
         }
@@ -14967,17 +14967,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.748671,
+              "transparentFraction": 0.673425038655599,
               "visibleBounds": [
-                157,
-                194,
-                687,
-                800
+                40,
+                60,
+                728,
+                828
               ],
-              "sha256": "79dadfa4eba5ce4b28bd5418b5bfe9ded8907b66653a18ea2843db475664b699",
-              "spriteName": "Lunabun_Stage02"
+              "sha256": "3e47708beda54e260e84021d7d8d0e97a6225edc5df49ed535e4368f08640162",
+              "spriteName": "lunabun_Stage02"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_2/front.png",
@@ -14986,17 +14986,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.748671,
+              "transparentFraction": 0.673425038655599,
               "visibleBounds": [
-                157,
-                194,
-                687,
-                800
+                40,
+                60,
+                728,
+                828
               ],
-              "sha256": "79dadfa4eba5ce4b28bd5418b5bfe9ded8907b66653a18ea2843db475664b699",
-              "spriteName": "Lunabun_Stage02"
+              "sha256": "3e47708beda54e260e84021d7d8d0e97a6225edc5df49ed535e4368f08640162",
+              "spriteName": "lunabun_Stage02"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/lunabun/stage_2/front.png",
@@ -15005,17 +15005,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.748671,
+              "transparentFraction": 0.673425038655599,
               "visibleBounds": [
-                157,
-                194,
-                687,
-                800
+                40,
+                60,
+                728,
+                828
               ],
-              "sha256": "79dadfa4eba5ce4b28bd5418b5bfe9ded8907b66653a18ea2843db475664b699",
-              "spriteName": "Lunabun_Stage02"
+              "sha256": "3e47708beda54e260e84021d7d8d0e97a6225edc5df49ed535e4368f08640162",
+              "spriteName": "lunabun_Stage02"
             }
           }
         },
@@ -15266,17 +15266,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.680509,
+              "transparentFraction": 0.6308008829752604,
               "visibleBounds": [
-                78,
-                217,
-                693,
-                785
+                35,
+                155,
+                733,
+                828
               ],
-              "sha256": "9757130fa37c2dc5d81be481c45c4d717c6b7708e5ee16cc4052c323d716e80b",
-              "spriteName": "Mistfoal_Stage01"
+              "sha256": "6421380bf321500d5f3ccee180f293d1b1bb92d75872990e46efd0d8fe582943",
+              "spriteName": "mistfoal_Stage01"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_1/front.png",
@@ -15285,17 +15285,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.680509,
+              "transparentFraction": 0.6308008829752604,
               "visibleBounds": [
-                78,
-                217,
-                693,
-                785
+                35,
+                155,
+                733,
+                828
               ],
-              "sha256": "9757130fa37c2dc5d81be481c45c4d717c6b7708e5ee16cc4052c323d716e80b",
-              "spriteName": "Mistfoal_Stage01"
+              "sha256": "6421380bf321500d5f3ccee180f293d1b1bb92d75872990e46efd0d8fe582943",
+              "spriteName": "mistfoal_Stage01"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_1/front.png",
@@ -15304,17 +15304,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.680509,
+              "transparentFraction": 0.6308008829752604,
               "visibleBounds": [
-                78,
-                217,
-                693,
-                785
+                35,
+                155,
+                733,
+                828
               ],
-              "sha256": "9757130fa37c2dc5d81be481c45c4d717c6b7708e5ee16cc4052c323d716e80b",
-              "spriteName": "Mistfoal_Stage01"
+              "sha256": "6421380bf321500d5f3ccee180f293d1b1bb92d75872990e46efd0d8fe582943",
+              "spriteName": "mistfoal_Stage01"
             }
           }
         },
@@ -15338,17 +15338,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.661713,
+              "transparentFraction": 0.6684519449869791,
               "visibleBounds": [
-                70,
-                174,
-                698,
-                850
+                34,
+                127,
+                734,
+                828
               ],
-              "sha256": "5d2106c178cef96bc3c81c239642a5d82c27153a0bf3eb9ec6d313e63fd43242",
-              "spriteName": "Mistfoal_Stage02"
+              "sha256": "74a59428c1630d0297fd1c36599ffb6e8322904b3b5467dc866dcbbe85d16bd5",
+              "spriteName": "mistfoal_Stage02"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_2/front.png",
@@ -15357,17 +15357,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.661713,
+              "transparentFraction": 0.6684519449869791,
               "visibleBounds": [
-                70,
-                174,
-                698,
-                850
+                34,
+                127,
+                734,
+                828
               ],
-              "sha256": "5d2106c178cef96bc3c81c239642a5d82c27153a0bf3eb9ec6d313e63fd43242",
-              "spriteName": "Mistfoal_Stage02"
+              "sha256": "74a59428c1630d0297fd1c36599ffb6e8322904b3b5467dc866dcbbe85d16bd5",
+              "spriteName": "mistfoal_Stage02"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_2/front.png",
@@ -15376,17 +15376,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.661713,
+              "transparentFraction": 0.6684519449869791,
               "visibleBounds": [
-                70,
-                174,
-                698,
-                850
+                34,
+                127,
+                734,
+                828
               ],
-              "sha256": "5d2106c178cef96bc3c81c239642a5d82c27153a0bf3eb9ec6d313e63fd43242",
-              "spriteName": "Mistfoal_Stage02"
+              "sha256": "74a59428c1630d0297fd1c36599ffb6e8322904b3b5467dc866dcbbe85d16bd5",
+              "spriteName": "mistfoal_Stage02"
             }
           }
         },
@@ -15482,17 +15482,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.812349,
+              "transparentFraction": 0.7120920817057291,
               "visibleBounds": [
-                188,
-                315,
-                669,
-                723
+                34,
+                185,
+                734,
+                828
               ],
-              "sha256": "41fd04158afbc81ab3a6b405bb2b6d5291603982d934eb4d3dfe88994a3c4f36",
-              "spriteName": "Mistfoal_Stage04"
+              "sha256": "a9c7aac85c84920fc5bf78ea85054a21ea96453f1c7fe548fa5f403a557ddf5f",
+              "spriteName": "mistfoal_Stage04"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_4/front.png",
@@ -15501,17 +15501,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.812349,
+              "transparentFraction": 0.7120920817057291,
               "visibleBounds": [
-                188,
-                315,
-                669,
-                723
+                34,
+                185,
+                734,
+                828
               ],
-              "sha256": "41fd04158afbc81ab3a6b405bb2b6d5291603982d934eb4d3dfe88994a3c4f36",
-              "spriteName": "Mistfoal_Stage04"
+              "sha256": "a9c7aac85c84920fc5bf78ea85054a21ea96453f1c7fe548fa5f403a557ddf5f",
+              "spriteName": "mistfoal_Stage04"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_4/front.png",
@@ -15520,17 +15520,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.812349,
+              "transparentFraction": 0.7120920817057291,
               "visibleBounds": [
-                188,
-                315,
-                669,
-                723
+                34,
+                185,
+                734,
+                828
               ],
-              "sha256": "41fd04158afbc81ab3a6b405bb2b6d5291603982d934eb4d3dfe88994a3c4f36",
-              "spriteName": "Mistfoal_Stage04"
+              "sha256": "a9c7aac85c84920fc5bf78ea85054a21ea96453f1c7fe548fa5f403a557ddf5f",
+              "spriteName": "mistfoal_Stage04"
             }
           }
         },
@@ -15554,17 +15554,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673601,
+              "transparentFraction": 0.657080332438151,
               "visibleBounds": [
-                75,
-                212,
+                34,
+                200,
                 734,
-                807
+                828
               ],
-              "sha256": "6d06dd7c8b31bbabeb9aaf357fcd46d1082aa67e1509cf88adddf0e83fd1857d",
-              "spriteName": "Mistfoal_Stage05"
+              "sha256": "e60e62e014672df5be23012d6f5b53e909ab6b29f27fd69a2cb164d2c9efc814",
+              "spriteName": "mistfoal_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_5/front.png",
@@ -15573,17 +15573,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673601,
+              "transparentFraction": 0.657080332438151,
               "visibleBounds": [
-                75,
-                212,
+                34,
+                200,
                 734,
-                807
+                828
               ],
-              "sha256": "6d06dd7c8b31bbabeb9aaf357fcd46d1082aa67e1509cf88adddf0e83fd1857d",
-              "spriteName": "Mistfoal_Stage05"
+              "sha256": "e60e62e014672df5be23012d6f5b53e909ab6b29f27fd69a2cb164d2c9efc814",
+              "spriteName": "mistfoal_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mistfoal/stage_5/front.png",
@@ -15592,17 +15592,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673601,
+              "transparentFraction": 0.657080332438151,
               "visibleBounds": [
-                75,
-                212,
+                34,
+                200,
                 734,
-                807
+                828
               ],
-              "sha256": "6d06dd7c8b31bbabeb9aaf357fcd46d1082aa67e1509cf88adddf0e83fd1857d",
-              "spriteName": "Mistfoal_Stage05"
+              "sha256": "e60e62e014672df5be23012d6f5b53e909ab6b29f27fd69a2cb164d2c9efc814",
+              "spriteName": "mistfoal_Stage05"
             }
           }
         }
@@ -18234,17 +18234,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.791217,
+              "transparentFraction": 0.726617177327474,
               "visibleBounds": [
-                86,
-                282,
-                681,
-                740
+                34,
+                279,
+                734,
+                828
               ],
-              "sha256": "71fd12076921b29c9df83137864f4a376ae3499b4a2fcbff724a4de57c11f8e9",
-              "spriteName": "Tideclaw_Stage01"
+              "sha256": "fdf185381274808c1212a33b4b177a855799878005878680947faefc64a69c8b",
+              "spriteName": "tideclaw_Stage01"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
@@ -18253,17 +18253,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.791217,
+              "transparentFraction": 0.726617177327474,
               "visibleBounds": [
-                86,
-                282,
-                681,
-                740
+                34,
+                279,
+                734,
+                828
               ],
-              "sha256": "71fd12076921b29c9df83137864f4a376ae3499b4a2fcbff724a4de57c11f8e9",
-              "spriteName": "Tideclaw_Stage01"
+              "sha256": "fdf185381274808c1212a33b4b177a855799878005878680947faefc64a69c8b",
+              "spriteName": "tideclaw_Stage01"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
@@ -18272,17 +18272,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.791217,
+              "transparentFraction": 0.726617177327474,
               "visibleBounds": [
-                86,
-                282,
-                681,
-                740
+                34,
+                279,
+                734,
+                828
               ],
-              "sha256": "71fd12076921b29c9df83137864f4a376ae3499b4a2fcbff724a4de57c11f8e9",
-              "spriteName": "Tideclaw_Stage01"
+              "sha256": "fdf185381274808c1212a33b4b177a855799878005878680947faefc64a69c8b",
+              "spriteName": "tideclaw_Stage01"
             }
           }
         },
@@ -18306,17 +18306,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.745346,
+              "transparentFraction": 0.6938247680664062,
               "visibleBounds": [
-                59,
-                271,
-                673,
-                764
+                34,
+                268,
+                734,
+                828
               ],
-              "sha256": "b824e97c351d25f72cc4a51bcb674a5a252880ef3f49946cc767a70f154a2d2b",
-              "spriteName": "Tideclaw_Stage02"
+              "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+              "spriteName": "tideclaw_Stage02"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
@@ -18325,17 +18325,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.745346,
+              "transparentFraction": 0.6938247680664062,
               "visibleBounds": [
-                59,
-                271,
-                673,
-                764
+                34,
+                268,
+                734,
+                828
               ],
-              "sha256": "b824e97c351d25f72cc4a51bcb674a5a252880ef3f49946cc767a70f154a2d2b",
-              "spriteName": "Tideclaw_Stage02"
+              "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+              "spriteName": "tideclaw_Stage02"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
@@ -18344,17 +18344,17 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.745346,
+              "transparentFraction": 0.6938247680664062,
               "visibleBounds": [
-                59,
-                271,
-                673,
-                764
+                34,
+                268,
+                734,
+                828
               ],
-              "sha256": "b824e97c351d25f72cc4a51bcb674a5a252880ef3f49946cc767a70f154a2d2b",
-              "spriteName": "Tideclaw_Stage02"
+              "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+              "spriteName": "tideclaw_Stage02"
             }
           }
         },
@@ -19637,15 +19637,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.732059,
+              "transparentFraction": 0.690820058186849,
               "visibleBounds": [
-                88,
-                242,
-                692,
-                818
+                34,
+                275,
+                734,
+                828
               ],
-              "sha256": "65a3cec90ae6c3e9a6f256485b847be52a1e7d692fba3263e4c622976ed649d2",
-              "spriteName": "Oakwarden_Stage05"
+              "sha256": "cbf3942169a456688235cab52748008990333b775eda8658f9700ce3d4e03cbd",
+              "spriteName": "oakwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
@@ -19656,15 +19656,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.732059,
+              "transparentFraction": 0.690820058186849,
               "visibleBounds": [
-                88,
-                242,
-                692,
-                818
+                34,
+                275,
+                734,
+                828
               ],
-              "sha256": "65a3cec90ae6c3e9a6f256485b847be52a1e7d692fba3263e4c622976ed649d2",
-              "spriteName": "Oakwarden_Stage05"
+              "sha256": "cbf3942169a456688235cab52748008990333b775eda8658f9700ce3d4e03cbd",
+              "spriteName": "oakwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
@@ -19675,15 +19675,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.732059,
+              "transparentFraction": 0.690820058186849,
               "visibleBounds": [
-                88,
-                242,
-                692,
-                818
+                34,
+                275,
+                734,
+                828
               ],
-              "sha256": "65a3cec90ae6c3e9a6f256485b847be52a1e7d692fba3263e4c622976ed649d2",
-              "spriteName": "Oakwarden_Stage05"
+              "sha256": "cbf3942169a456688235cab52748008990333b775eda8658f9700ce3d4e03cbd",
+              "spriteName": "oakwarden_Stage05"
             }
           }
         }
@@ -20750,15 +20750,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.746525,
+              "transparentFraction": 0.704797108968099,
               "visibleBounds": [
-                98,
-                169,
-                711,
-                833
+                34,
+                329,
+                734,
+                828
               ],
-              "sha256": "a6e1ab2649f07e933d69440d1b43d31b68ab632343fe8e0fdf3e3e5f187a1370",
-              "spriteName": "Abysswarden_Stage05"
+              "sha256": "ff4ca00fcd40a8130749453b5efbfe3a1490794eb0e6e6dc35101269a543e2ab",
+              "spriteName": "abysswarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
@@ -20769,15 +20769,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.746525,
+              "transparentFraction": 0.704797108968099,
               "visibleBounds": [
-                98,
-                169,
-                711,
-                833
+                34,
+                329,
+                734,
+                828
               ],
-              "sha256": "a6e1ab2649f07e933d69440d1b43d31b68ab632343fe8e0fdf3e3e5f187a1370",
-              "spriteName": "Abysswarden_Stage05"
+              "sha256": "ff4ca00fcd40a8130749453b5efbfe3a1490794eb0e6e6dc35101269a543e2ab",
+              "spriteName": "abysswarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
@@ -20788,15 +20788,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.746525,
+              "transparentFraction": 0.704797108968099,
               "visibleBounds": [
-                98,
-                169,
-                711,
-                833
+                34,
+                329,
+                734,
+                828
               ],
-              "sha256": "a6e1ab2649f07e933d69440d1b43d31b68ab632343fe8e0fdf3e3e5f187a1370",
-              "spriteName": "Abysswarden_Stage05"
+              "sha256": "ff4ca00fcd40a8130749453b5efbfe3a1490794eb0e6e6dc35101269a543e2ab",
+              "spriteName": "abysswarden_Stage05"
             }
           }
         }
@@ -21863,15 +21863,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.695683,
+              "transparentFraction": 0.699615478515625,
               "visibleBounds": [
-                122,
-                152,
-                645,
-                873
+                34,
+                267,
+                734,
+                828
               ],
-              "sha256": "d18e31eb321ab3d3f4e4763a1effa265a3b2a29fe66b92741b21dddd84ff023d",
-              "spriteName": "Emberwarden_Stage05"
+              "sha256": "1dd177ed2617e8c680ae385165ad8236108f01acb24849c7755cb1daf4a9d734",
+              "spriteName": "emberwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
@@ -21882,15 +21882,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.695683,
+              "transparentFraction": 0.699615478515625,
               "visibleBounds": [
-                122,
-                152,
-                645,
-                873
+                34,
+                267,
+                734,
+                828
               ],
-              "sha256": "d18e31eb321ab3d3f4e4763a1effa265a3b2a29fe66b92741b21dddd84ff023d",
-              "spriteName": "Emberwarden_Stage05"
+              "sha256": "1dd177ed2617e8c680ae385165ad8236108f01acb24849c7755cb1daf4a9d734",
+              "spriteName": "emberwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
@@ -21901,15 +21901,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.695683,
+              "transparentFraction": 0.699615478515625,
               "visibleBounds": [
-                122,
-                152,
-                645,
-                873
+                34,
+                267,
+                734,
+                828
               ],
-              "sha256": "d18e31eb321ab3d3f4e4763a1effa265a3b2a29fe66b92741b21dddd84ff023d",
-              "spriteName": "Emberwarden_Stage05"
+              "sha256": "1dd177ed2617e8c680ae385165ad8236108f01acb24849c7755cb1daf4a9d734",
+              "spriteName": "emberwarden_Stage05"
             }
           }
         }
@@ -22976,15 +22976,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.880829,
+              "transparentFraction": 0.6869723002115885,
               "visibleBounds": [
-                152,
-                326,
-                571,
-                729
+                34,
+                303,
+                734,
+                828
               ],
-              "sha256": "fdbeea42d2a45135773a6c106c72a7ea4154f05dfe5491228c1e0f3dfb0470da",
-              "spriteName": "Galewarden_Stage05"
+              "sha256": "3684449682e9b8d21e6c3648e6b87f6f567ebe121588e2295976e670ec0156ad",
+              "spriteName": "galewarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/front.png",
@@ -22995,15 +22995,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.880829,
+              "transparentFraction": 0.6869723002115885,
               "visibleBounds": [
-                152,
-                326,
-                571,
-                729
+                34,
+                303,
+                734,
+                828
               ],
-              "sha256": "fdbeea42d2a45135773a6c106c72a7ea4154f05dfe5491228c1e0f3dfb0470da",
-              "spriteName": "Galewarden_Stage05"
+              "sha256": "3684449682e9b8d21e6c3648e6b87f6f567ebe121588e2295976e670ec0156ad",
+              "spriteName": "galewarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/galewarden/stage_5/front.png",
@@ -23014,15 +23014,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.880829,
+              "transparentFraction": 0.6869723002115885,
               "visibleBounds": [
-                152,
-                326,
-                571,
-                729
+                34,
+                303,
+                734,
+                828
               ],
-              "sha256": "fdbeea42d2a45135773a6c106c72a7ea4154f05dfe5491228c1e0f3dfb0470da",
-              "spriteName": "Galewarden_Stage05"
+              "sha256": "3684449682e9b8d21e6c3648e6b87f6f567ebe121588e2295976e670ec0156ad",
+              "spriteName": "galewarden_Stage05"
             }
           }
         }
@@ -24089,15 +24089,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.731098,
+              "transparentFraction": 0.6472269694010416,
               "visibleBounds": [
-                42,
-                350,
-                725,
-                854
+                34,
+                220,
+                734,
+                828
               ],
-              "sha256": "d5651170b72f3769b484f628e9eb25e0caaca63ed96cd400b4fb8a8893726375",
-              "spriteName": "Stormwarden_Stage05"
+              "sha256": "0aca05549c6408a35be92a16891ec59e688257c50c0a79961a180b1486b78904",
+              "spriteName": "stormwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_5/front.png",
@@ -24108,15 +24108,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.731098,
+              "transparentFraction": 0.6472269694010416,
               "visibleBounds": [
-                42,
-                350,
-                725,
-                854
+                34,
+                220,
+                734,
+                828
               ],
-              "sha256": "d5651170b72f3769b484f628e9eb25e0caaca63ed96cd400b4fb8a8893726375",
-              "spriteName": "Stormwarden_Stage05"
+              "sha256": "0aca05549c6408a35be92a16891ec59e688257c50c0a79961a180b1486b78904",
+              "spriteName": "stormwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/stormwarden/stage_5/front.png",
@@ -24127,15 +24127,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.731098,
+              "transparentFraction": 0.6472269694010416,
               "visibleBounds": [
-                42,
-                350,
-                725,
-                854
+                34,
+                220,
+                734,
+                828
               ],
-              "sha256": "d5651170b72f3769b484f628e9eb25e0caaca63ed96cd400b4fb8a8893726375",
-              "spriteName": "Stormwarden_Stage05"
+              "sha256": "0aca05549c6408a35be92a16891ec59e688257c50c0a79961a180b1486b78904",
+              "spriteName": "stormwarden_Stage05"
             }
           }
         }
@@ -25202,15 +25202,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.688941,
+              "transparentFraction": 0.669976552327474,
               "visibleBounds": [
-                40,
-                317,
-                702,
-                857
+                34,
+                262,
+                734,
+                828
               ],
-              "sha256": "d1a0ce5fe88adc82e8ee6a6d5d5d521d20eae39479cf249d6d33bce617bc1925",
-              "spriteName": "Glacierwarden_Stage05"
+              "sha256": "36b645c61f79991d635727df60ee0a3028f4d2dd2245b4ea965ddbbfdbcfa435",
+              "spriteName": "glacierwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/front.png",
@@ -25221,15 +25221,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.688941,
+              "transparentFraction": 0.669976552327474,
               "visibleBounds": [
-                40,
-                317,
-                702,
-                857
+                34,
+                262,
+                734,
+                828
               ],
-              "sha256": "d1a0ce5fe88adc82e8ee6a6d5d5d521d20eae39479cf249d6d33bce617bc1925",
-              "spriteName": "Glacierwarden_Stage05"
+              "sha256": "36b645c61f79991d635727df60ee0a3028f4d2dd2245b4ea965ddbbfdbcfa435",
+              "spriteName": "glacierwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glacierwarden/stage_5/front.png",
@@ -25240,15 +25240,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.688941,
+              "transparentFraction": 0.669976552327474,
               "visibleBounds": [
-                40,
-                317,
-                702,
-                857
+                34,
+                262,
+                734,
+                828
               ],
-              "sha256": "d1a0ce5fe88adc82e8ee6a6d5d5d521d20eae39479cf249d6d33bce617bc1925",
-              "spriteName": "Glacierwarden_Stage05"
+              "sha256": "36b645c61f79991d635727df60ee0a3028f4d2dd2245b4ea965ddbbfdbcfa435",
+              "spriteName": "glacierwarden_Stage05"
             }
           }
         }
@@ -26315,15 +26315,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.723974,
+              "transparentFraction": 0.698449452718099,
               "visibleBounds": [
-                69,
-                175,
-                712,
-                834
+                34,
+                266,
+                734,
+                828
               ],
-              "sha256": "01e4e359780e23eb8b7ab5c2bb590b8ea62b4f84f49f0fb0d7d2a67d6308d7b3",
-              "spriteName": "Dawnwarden_Stage05"
+              "sha256": "fe71cae0d0a811b27c8ca0b68573ef6fab5cfb7ac7350eb3a65037531f8231b2",
+              "spriteName": "dawnwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/front.png",
@@ -26334,15 +26334,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.723974,
+              "transparentFraction": 0.698449452718099,
               "visibleBounds": [
-                69,
-                175,
-                712,
-                834
+                34,
+                266,
+                734,
+                828
               ],
-              "sha256": "01e4e359780e23eb8b7ab5c2bb590b8ea62b4f84f49f0fb0d7d2a67d6308d7b3",
-              "spriteName": "Dawnwarden_Stage05"
+              "sha256": "fe71cae0d0a811b27c8ca0b68573ef6fab5cfb7ac7350eb3a65037531f8231b2",
+              "spriteName": "dawnwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnwarden/stage_5/front.png",
@@ -26353,15 +26353,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.723974,
+              "transparentFraction": 0.698449452718099,
               "visibleBounds": [
-                69,
-                175,
-                712,
-                834
+                34,
+                266,
+                734,
+                828
               ],
-              "sha256": "01e4e359780e23eb8b7ab5c2bb590b8ea62b4f84f49f0fb0d7d2a67d6308d7b3",
-              "spriteName": "Dawnwarden_Stage05"
+              "sha256": "fe71cae0d0a811b27c8ca0b68573ef6fab5cfb7ac7350eb3a65037531f8231b2",
+              "spriteName": "dawnwarden_Stage05"
             }
           }
         }
@@ -27428,15 +27428,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.799033,
+              "transparentFraction": 0.6876144409179688,
               "visibleBounds": [
-                57,
-                295,
-                712,
-                839
+                34,
+                266,
+                734,
+                828
               ],
-              "sha256": "97cc3870a18758a42235dd059c13f000dc960f1cd99269969314ee6c8a9b4f72",
-              "spriteName": "Duskwarden_Stage05"
+              "sha256": "a42e3d7efc2dbc5c96ba1b17e5147b1f4255f53d7d9cbf4a3affebadd0c8bcdc",
+              "spriteName": "duskwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/front.png",
@@ -27447,15 +27447,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.799033,
+              "transparentFraction": 0.6876144409179688,
               "visibleBounds": [
-                57,
-                295,
-                712,
-                839
+                34,
+                266,
+                734,
+                828
               ],
-              "sha256": "97cc3870a18758a42235dd059c13f000dc960f1cd99269969314ee6c8a9b4f72",
-              "spriteName": "Duskwarden_Stage05"
+              "sha256": "a42e3d7efc2dbc5c96ba1b17e5147b1f4255f53d7d9cbf4a3affebadd0c8bcdc",
+              "spriteName": "duskwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskwarden/stage_5/front.png",
@@ -27466,15 +27466,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.799033,
+              "transparentFraction": 0.6876144409179688,
               "visibleBounds": [
-                57,
-                295,
-                712,
-                839
+                34,
+                266,
+                734,
+                828
               ],
-              "sha256": "97cc3870a18758a42235dd059c13f000dc960f1cd99269969314ee6c8a9b4f72",
-              "spriteName": "Duskwarden_Stage05"
+              "sha256": "a42e3d7efc2dbc5c96ba1b17e5147b1f4255f53d7d9cbf4a3affebadd0c8bcdc",
+              "spriteName": "duskwarden_Stage05"
             }
           }
         }
@@ -28541,15 +28541,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.740171,
+              "transparentFraction": 0.7374089558919271,
               "visibleBounds": [
-                73,
-                245,
-                726,
-                827
+                34,
+                313,
+                734,
+                828
               ],
-              "sha256": "be673ef3d55e1aae38663e4bfdff4a7f9263a981f2334c72a14e6c3b9baf3a77",
-              "spriteName": "Thornwarden_Stage05"
+              "sha256": "04af8e135cec1d9dbee48bbd4fd6da916ea574065ca45409423c9b550dc272ee",
+              "spriteName": "thornwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_5/front.png",
@@ -28560,15 +28560,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.740171,
+              "transparentFraction": 0.7374089558919271,
               "visibleBounds": [
-                73,
-                245,
-                726,
-                827
+                34,
+                313,
+                734,
+                828
               ],
-              "sha256": "be673ef3d55e1aae38663e4bfdff4a7f9263a981f2334c72a14e6c3b9baf3a77",
-              "spriteName": "Thornwarden_Stage05"
+              "sha256": "04af8e135cec1d9dbee48bbd4fd6da916ea574065ca45409423c9b550dc272ee",
+              "spriteName": "thornwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thornwarden/stage_5/front.png",
@@ -28579,15 +28579,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.740171,
+              "transparentFraction": 0.7374089558919271,
               "visibleBounds": [
-                73,
-                245,
-                726,
-                827
+                34,
+                313,
+                734,
+                828
               ],
-              "sha256": "be673ef3d55e1aae38663e4bfdff4a7f9263a981f2334c72a14e6c3b9baf3a77",
-              "spriteName": "Thornwarden_Stage05"
+              "sha256": "04af8e135cec1d9dbee48bbd4fd6da916ea574065ca45409423c9b550dc272ee",
+              "spriteName": "thornwarden_Stage05"
             }
           }
         }
@@ -29654,15 +29654,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.653431,
+              "transparentFraction": 0.5125694274902344,
               "visibleBounds": [
-                54,
-                168,
-                713,
-                855
+                40,
+                60,
+                728,
+                828
               ],
-              "sha256": "2f2b2ac01b83294f7a8985a3ba4b9c89e99884994c2d93fe1bf1cc655bba8213",
-              "spriteName": "Mindwarden_Stage05"
+              "sha256": "661d2d26d7331329a2b10ea3f1663f534eaf81160ed3f7241b49ad5c179a9f52",
+              "spriteName": "mindwarden_Stage05"
             },
             "back": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_5/front.png",
@@ -29673,15 +29673,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.653431,
+              "transparentFraction": 0.5125694274902344,
               "visibleBounds": [
-                54,
-                168,
-                713,
-                855
+                40,
+                60,
+                728,
+                828
               ],
-              "sha256": "2f2b2ac01b83294f7a8985a3ba4b9c89e99884994c2d93fe1bf1cc655bba8213",
-              "spriteName": "Mindwarden_Stage05"
+              "sha256": "661d2d26d7331329a2b10ea3f1663f534eaf81160ed3f7241b49ad5c179a9f52",
+              "spriteName": "mindwarden_Stage05"
             },
             "canonical": {
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindwarden/stage_5/front.png",
@@ -29692,15 +29692,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.653431,
+              "transparentFraction": 0.5125694274902344,
               "visibleBounds": [
-                54,
-                168,
-                713,
-                855
+                40,
+                60,
+                728,
+                828
               ],
-              "sha256": "2f2b2ac01b83294f7a8985a3ba4b9c89e99884994c2d93fe1bf1cc655bba8213",
-              "spriteName": "Mindwarden_Stage05"
+              "sha256": "661d2d26d7331329a2b10ea3f1663f534eaf81160ed3f7241b49ad5c179a9f52",
+              "spriteName": "mindwarden_Stage05"
             }
           }
         }

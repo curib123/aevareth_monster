@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Light/AncientGuardian/dawnwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Builds on the gold sun mane and ivory body without the abrupt profile view or lifted leg of the old final form.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "fe71cae0d0a811b27c8ca0b68573ef6fab5cfb7ac7350eb3a65037531f8231b2",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

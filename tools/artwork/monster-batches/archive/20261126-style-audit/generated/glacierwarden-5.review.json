@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Ice/AncientGuardian/glacierwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Keeps the white rounded bear face and four broad paws, with the same blue ice and gold armor language.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "36b645c61f79991d635727df60ee0a3028f4d2dd2245b4ea965ddbbfdbcfa435",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Psychic/Common/mistfoal.png",
+  "stage": 4,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Exactly four visible legs with distinct depth spacing; keeps mature slim head, purple mane and gold chest tack.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "a9c7aac85c84920fc5bf78ea85054a21ea96453f1c7fe548fa5f403a557ddf5f",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

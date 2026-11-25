@@ -109,6 +109,7 @@ namespace Aevareth.Tests.EditMode
             second.DefaultFacing = MonsterFacing.Right;
             _monster.BattlePresentation = new[] { first, second, MonsterBattlePresentation.Grounded,
                 MonsterBattlePresentation.Grounded, MonsterBattlePresentation.Grounded };
+            int originalLevelStage = _monster.GetEvolutionStage(80);
             var root = new GameObject("Explicit form layout", typeof(RectTransform), typeof(BattleStageLayout));
             try
             {
@@ -131,7 +132,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(playerSprite.GetValue(layout), Is.SameAs(_canonical));
                 Assert.That(((MonsterBattlePresentation)enemyPresentation.GetValue(layout)).CastPoint,
                     Is.EqualTo(MonsterBattlePresentation.Grounded.CastPoint));
-                Assert.That(_monster.GetEvolutionStage(80), Is.EqualTo(5), "Presentation must not mutate the shared definition.");
+                Assert.That(_monster.GetEvolutionStage(80), Is.EqualTo(originalLevelStage), "Presentation must not mutate the shared definition.");
             }
             finally { Object.DestroyImmediate(root); }
         }

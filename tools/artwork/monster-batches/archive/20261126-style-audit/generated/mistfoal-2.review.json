@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Psychic/Common/mistfoal.png",
+  "stage": 2,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Four separated hooves and coherent shoulder and hip joints with the same young unicorn shape.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "74a59428c1630d0297fd1c36599ffb6e8322904b3b5467dc866dcbbe85d16bd5",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

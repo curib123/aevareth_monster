@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Psychic/Common/lunabun.png",
+  "stage": 2,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Two ears in a readable transitional pose from lops toward stage three's erect pair; keeps face and celestial accents.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "3e47708beda54e260e84021d7d8d0e97a6225edc5df49ed535e4368f08640162",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

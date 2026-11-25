@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Psychic/AncientGuardian/mindwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Revised after native footprint review. The taller, more compact adult has two grounded talons, coherent gold-edged wings and the established Psychic.owl family colors and crest.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "661d2d26d7331329a2b10ea3f1663f534eaf81160ed3f7241b49ad5c179a9f52",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

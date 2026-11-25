@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Poison/AncientGuardian/thornwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Clarifies the four-legged poison drake anatomy, preserves the purple and acid-green armor and resolves the tail into one hooked spine.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "04af8e135cec1d9dbee48bbd4fd6da916ea574065ca45409423c9b550dc272ee",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

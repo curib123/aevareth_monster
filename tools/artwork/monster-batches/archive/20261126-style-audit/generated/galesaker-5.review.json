@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Air/Common/galesaker.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Two taloned bird feet maintain the falcon anatomy, with stronger wings and coherent left-facing alignment.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "41c43b6d86a2caaa06f54c0c9b1644ec26b424a176a65a8bc2ca802e868de2a5",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

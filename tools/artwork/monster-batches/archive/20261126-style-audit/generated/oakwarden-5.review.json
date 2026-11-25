@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Grass/AncientGuardian/oakwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Carries forward the ivory face, oak leaf tail and bark armor with four individually readable paws.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "cbf3942169a456688235cab52748008990333b775eda8658f9700ce3d4e03cbd",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Psychic/AncientGuardian/mindwarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Keeps the lavender and gold owl identity, settles both talons and clearly attaches the swept plumage.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "07274877cd775d9abe416c8aea249855c8b1656799dee6ff0439aba6e99f2396",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

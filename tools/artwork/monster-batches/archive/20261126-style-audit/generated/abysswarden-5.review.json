@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Water/AncientGuardian/abysswarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Keeps four grounded feet, coral crown and blue-gold scutes with a wider adult shell.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "ff4ca00fcd40a8130749453b5efbfe3a1490794eb0e6e6dc35101269a543e2ab",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

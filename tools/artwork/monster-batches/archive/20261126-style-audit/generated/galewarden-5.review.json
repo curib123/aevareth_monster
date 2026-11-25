@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Air/AncientGuardian/galewarden.png",
+  "stage": 5,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Uses two grounded gold talons and two rear paws, with articulated teal-white wings and a visible eye.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "3684449682e9b8d21e6c3648e6b87f6f567ebe121588e2295976e670ec0156ad",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}

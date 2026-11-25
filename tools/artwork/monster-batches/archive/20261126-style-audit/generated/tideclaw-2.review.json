@@ -1,0 +1,16 @@
+{
+  "sourceRelativePath": "Water/Common/tideclaw.png",
+  "stage": 2,
+  "approved": true,
+  "reviewer": "Codex visual review",
+  "notes": "Removes the duplicate stalk eyes; the face keeps two eyes and the armor foreshadows stage three.",
+  "width": 768,
+  "height": 1024,
+  "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+  "identityReviewed": true,
+  "anatomyReviewed": true,
+  "facingReviewed": true,
+  "progressionReviewed": true,
+  "lightBackgroundReviewed": true,
+  "darkBackgroundReviewed": true
+}
