@@ -102,7 +102,11 @@ namespace Aevareth.Editor
         private static void AppendUpdatedCatalogs(Dictionary<string, MonsterDefinition> prior,
             List<MonsterDefinition> additions, HashSet<string> modified)
         {
+            bool Active(MonsterDefinition monster) => monster.Type != MonsterType.AncientGuardian &&
+                (monster.Type != MonsterType.Legendary || monster.Id == "kodorei" || monster.Id == "sphyris" || monster.Id == "selendra");
+            additions = additions.Where(Active).ToList();
             if (additions.Count == 0) return;
+            var activePrior = prior.Values.Where(Active).ToArray();
             foreach (string path in SerializedFiles().Where(path => path.StartsWith(Root, StringComparison.Ordinal) &&
                 (path.EndsWith(".prefab", StringComparison.Ordinal) || path.EndsWith(".unity", StringComparison.Ordinal))).ToArray())
             {
@@ -143,10 +147,10 @@ namespace Aevareth.Editor
                     foreach (string field in new[] { "_monsterCatalog", "_catalog", "_monsters" })
                     {
                         var array = data.FindProperty(field);
-                        if (array == null || !array.isArray || array.arraySize != prior.Count) continue;
+                        if (array == null || !array.isArray || array.arraySize != activePrior.Length) continue;
                         var existing = Enumerable.Range(0, array.arraySize)
                             .Select(index => array.GetArrayElementAtIndex(index).objectReferenceValue as MonsterDefinition).ToArray();
-                        if (existing.Any(monster => monster == null) || !new HashSet<MonsterDefinition>(existing).SetEquals(prior.Values)) continue;
+                        if (existing.Any(monster => monster == null) || !new HashSet<MonsterDefinition>(existing).SetEquals(activePrior)) continue;
                         int first = array.arraySize; array.arraySize += additions.Count;
                         for (int index = 0; index < additions.Count; index++) array.GetArrayElementAtIndex(first + index).objectReferenceValue = additions[index];
                         if (!data.ApplyModifiedPropertiesWithoutUndo()) continue;

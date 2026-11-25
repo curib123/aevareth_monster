@@ -13,15 +13,15 @@ namespace Aevareth.Tests.EditMode
     public sealed class ElementalWorldContentTests
     {
         [Test]
-        public void SelectedSavedWorldHasItsCanonicalFinalGuardianAndOneExplorableHiddenLegendary()
+        public void SelectedSavedWorldKeepsItsFinalBossAndOnlyAnAllowedHiddenLegendary()
         {
             string worldId = Environment.GetEnvironmentVariable("AEVARETH_AUTHOR_WORLD");
             if (string.IsNullOrWhiteSpace(worldId))
                 Assert.Ignore("Set AEVARETH_AUTHOR_WORLD to validate one completed successor world.");
             string[] worlds = { "verdant-reach", "tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach",
                 "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
-            string[] guardians = { "oakwarden", "abysswarden", "emberwarden", "galewarden", "stormwarden", "glacierwarden",
-                "dawnwarden", "duskwarden", "thornwarden", "mindwarden" };
+            string[] guardians = { "tuskroot", "tideclaw", "pyrekit", "zephmoth", "voltalet", "snowlet",
+                "prismwyr", "vesperbat", "venslug", "somni" };
             string[] legendaries = { "kodorei", "selendra", "fengyra", "garuvia", "raijun", "skadyr", "simuriel", "sphyris", "naginara", "quetzelle" };
             int index = Array.IndexOf(worlds, worldId);
             Assert.That(index, Is.GreaterThan(0), "Successor validation preserves Verdant Reach's existing dedicated fixtures.");
@@ -82,18 +82,25 @@ namespace Aevareth.Tests.EditMode
             var guardian = boss.TrainerMonster;
             Assert.That(guardian, Is.Not.Null);
             Assert.That(guardian.Id, Is.EqualTo(guardians[index]));
-            Assert.That(guardian.Type, Is.EqualTo(MonsterType.AncientGuardian));
+            Assert.That(guardian.Type, Is.EqualTo(MonsterType.Common));
             Assert.That(guardian.Element, Is.EqualTo(map.Element));
-            Assert.That(guardian.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.GuardianVictory));
-            Assert.That(guardian.LockedEvolutionStage, Is.EqualTo(5));
-            Assert.That(guardian.AcquiredLevelOverride, Is.EqualTo(1));
-            Assert.That(guardian.EncounterLevelOverride, Is.EqualTo(0));
+            Assert.That(guardian, Is.SameAs(map.EncounterPool.Last()));
             Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(5));
             Assert.That(guardian.EvolutionBack, Has.Length.EqualTo(5));
-            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[4]));
-            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[4]));
+            int stage = guardian.GetEvolutionStage(boss.Level);
+            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[stage - 1]));
+            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[stage - 1]));
             var secrets = map.Nodes.Where(node => node != null && node.Trigger == NodeTrigger.Wild &&
                 (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.Legendary)).ToArray();
+            if (map.Element != MapElement.Grass && map.Element != MapElement.Water && map.Element != MapElement.Dark)
+            {
+                Assert.That(secrets, Is.Empty);
+                var removed = map.Nodes.Single(node => node.Id == PlatformerWorldEncounterAuthoring.SecretLocationId(worldId));
+                Assert.That(removed.Trigger, Is.EqualTo(NodeTrigger.None));
+                Assert.That(removed.WildPool, Is.Empty);
+                Assert.That(removed.Legendary, Is.False);
+                return;
+            }
             Assert.That(secrets, Has.Length.EqualTo(1), "Existing postgame native-species investigations remain separate from the canonical hidden Legendary.");
             var hidden = secrets[0];
             Assert.That(hidden.Id, Is.EqualTo(PlatformerWorldEncounterAuthoring.SecretLocationId(worldId)));

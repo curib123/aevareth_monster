@@ -31,6 +31,8 @@ namespace Aevareth.Editor
             JourneySavePaths.ResolveDirectory(Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"));
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
             var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(GuardianPath);
+            if (guardian != null && guardian.Type == MonsterType.AncientGuardian)
+                throw new InvalidOperationException("Ancient Guardians were removed from the active roster. Use Keep Only Titania Lucifer And Poseidon instead.");
             if (map == null || guardian == null || EditorUtility.IsDirty(map) || EditorUtility.IsDirty(guardian))
                 throw new InvalidOperationException("The saved Verdant map and guardian must be clean.");
             var node = Validate(map, guardian);
@@ -134,6 +136,8 @@ namespace Aevareth.Editor
 
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(MapPath);
             var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(GuardianPath);
+            if (guardian != null && guardian.Type == MonsterType.AncientGuardian)
+                throw new InvalidOperationException("Ancient Guardians were removed from the active roster. Use Keep Only Titania Lucifer And Poseidon instead.");
             if (map == null || guardian == null)
                 throw new InvalidOperationException("The existing Verdant map and authored oakwarden definition are required.");
             if (EditorUtility.IsDirty(map) || EditorUtility.IsDirty(guardian))

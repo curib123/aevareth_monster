@@ -80,6 +80,14 @@ existing catalogs and skill-learning rules. Preserve sprite GUIDs, local IDs,
 stage metadata and monster IDs when extending them, and add framing bounds to
 the existing saved presentation owners.
 
+The active game roster contains 63 families: 50 Common, ten Rare, and the
+legendaries Titania (kodorei), Lucifer (sphyris) and Poseidon (selendra).
+The other seven legendaries and all ten
+Ancient Guardians retain their definitions, artwork and saved progression for
+compatibility, but are absent from screen catalogs and encounters. Campaign
+bosses use their original Common species; removed hidden encounters retain
+their node IDs with no trigger or monster pool.
+
 ## Explicit retirement tool
 
 `Tools/Aevareth/Project/Organize Folders` runs

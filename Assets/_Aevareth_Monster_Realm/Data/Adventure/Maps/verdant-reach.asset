@@ -445,7 +445,7 @@ MonoBehaviour:
     Speaker: The Crown Guardian
     Portrait: {fileID: 0}
     Dialogue: The dark light hurts... I can't think! Please help me!
-    TrainerMonster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 12

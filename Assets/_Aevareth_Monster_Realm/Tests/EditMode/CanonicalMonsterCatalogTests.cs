@@ -20,6 +20,69 @@ namespace Aevareth.Tests.EditMode
         private static MonsterCanonicalSpriteAuthoring.Manifest Manifest() =>
             JsonUtility.FromJson<MonsterCanonicalSpriteAuthoring.Manifest>(File.ReadAllText(MonsterCanonicalSpriteAuthoring.ManifestPath));
 
+        [TestCase("Home/Home", 4)]
+        [TestCase("World Map/World Map", 4)]
+        [TestCase("Battle/Battle", 1)]
+        public void SavedCatalogsKeepOnlyGrassWaterAndDarkLegendariesAndNoAncientGuardians(string scenePath, int expectedOwners)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + scenePath + ".unity");
+            try
+            {
+                int owners = 0;
+                foreach (var component in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Component>(true)))
+                {
+                    string field = component is HomeScreen || component is WorldMapScreen ? "_monsterCatalog" :
+                        component is MonsterCodexView || component is SanctuaryScreen ? "_catalog" :
+                        component is BattleScreen || component is CommerceHost || component is RealmAdventureHost ? "_monsters" : null;
+                    if (field == null) continue;
+                    var catalog = new SerializedObject(component).FindProperty(field);
+                    Assert.That(catalog, Is.Not.Null, component.name);
+                    var monsters = Enumerable.Range(0, catalog.arraySize)
+                        .Select(index => catalog.GetArrayElementAtIndex(index).objectReferenceValue as MonsterDefinition).ToArray();
+                    Assert.That(monsters, Has.Length.EqualTo(63), component.name);
+                    Assert.That(monsters, Has.None.Null, component.name);
+                    Assert.That(monsters.Select(monster => monster.Id).Distinct().Count(), Is.EqualTo(63), component.name);
+                    Assert.That(monsters.Count(monster => monster.Type == MonsterType.Common), Is.EqualTo(50));
+                    Assert.That(monsters.Count(monster => monster.Type == MonsterType.Rare), Is.EqualTo(10));
+                    Assert.That(monsters.Any(monster => monster.Type == MonsterType.AncientGuardian), Is.False);
+                    Assert.That(monsters.Where(monster => monster.Type == MonsterType.Legendary).Select(monster => monster.Id),
+                        Is.EquivalentTo(new[] { "kodorei", "selendra", "sphyris" }));
+                    owners++;
+                }
+                Assert.That(owners, Is.EqualTo(expectedOwners));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [Test] public void SavedWorldsRetainBossProgressionWithoutRemovedSpeciesOrLegendaryEncounters()
+        {
+            foreach (string worldId in ElementalWorldContent.WorldIds)
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + worldId + ".asset");
+                Assert.That(map, Is.Not.Null, worldId);
+                var boss = map.Nodes.Single(node => node.Id == "guardian");
+                Assert.That(boss.Trigger, Is.EqualTo(NodeTrigger.Boss), worldId);
+                Assert.That(boss.IsStory, Is.True, worldId);
+                Assert.That(boss.TrainerMonster, Is.SameAs(map.EncounterPool.Last()), worldId);
+                Assert.That(boss.TrainerMonster.Type, Is.EqualTo(MonsterType.Common), worldId);
+                Assert.That(boss.TrainerMonster.Element, Is.EqualTo(map.Element), worldId);
+                Assert.That(boss.RequiredStoryFlag, Is.EqualTo(worldId + "-shrine"), worldId);
+                var configured = map.EncounterPool.Concat(map.Nodes.SelectMany(node => node.WildPool))
+                    .Concat(map.Nodes.Select(node => node.TrainerMonster))
+                    .Concat(map.Nodes.Select(node => node.FixedMonster))
+                    .Concat(map.Nodes.SelectMany(node => node.TrainerTeam).Select(member => member.Monster))
+                    .Where(monster => monster != null).ToArray();
+                Assert.That(configured.Any(monster => monster.Type == MonsterType.AncientGuardian), Is.False, worldId);
+                Assert.That(configured.Where(monster => monster.Type == MonsterType.Legendary)
+                    .All(monster => monster.Id == "kodorei" || monster.Id == "selendra" || monster.Id == "sphyris"), Is.True, worldId);
+                var secret = map.Nodes.Single(node => node.Id == PlatformerWorldEncounterAuthoring.SecretLocationId(worldId));
+                bool retained = map.Element == MapElement.Grass || map.Element == MapElement.Water || map.Element == MapElement.Dark;
+                Assert.That(secret.Trigger, Is.EqualTo(retained ? NodeTrigger.Wild : NodeTrigger.None), worldId);
+                Assert.That(secret.Legendary, Is.EqualTo(retained), worldId);
+                Assert.That(secret.WildPool.Length, Is.EqualTo(retained ? 1 : 0), worldId);
+            }
+        }
+
         [Test] public void EveryProductionStageUsesOneCanonicalSpriteWithItsOriginalGuidAndLocalId()
         {
             var manifest = Manifest();

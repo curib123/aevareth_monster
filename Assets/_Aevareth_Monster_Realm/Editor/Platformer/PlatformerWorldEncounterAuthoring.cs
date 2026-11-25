@@ -13,7 +13,7 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private static readonly string[] WorldIds = { "verdant-reach", "tideglass-coast", "emberfall-peaks", "zephyr-heights",
             "stormforge-reach", "frostveil-expanse", "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie" };
-        private static readonly string[] Guardians = { "oakwarden", "abysswarden", "emberwarden", "galewarden", "stormwarden",
+        private static readonly string[] RetiredGuardians = { "oakwarden", "abysswarden", "emberwarden", "galewarden", "stormwarden",
             "glacierwarden", "dawnwarden", "duskwarden", "thornwarden", "mindwarden" };
         private static readonly string[] OriginalGuardians = { "tuskroot", "tideclaw", "pyrekit", "zephmoth", "voltalet",
             "snowlet", "prismwyr", "vesperbat", "venslug", "somni" };
@@ -35,16 +35,35 @@ namespace Aevareth.Editor
             var content = ValidateMap(map, out int index, out var guardian, out var legendary);
             string secretId = SecretLocationId(map.Id);
             var existing = map.Nodes.SingleOrDefault(node => node.Id == secretId);
-            if (existing != null) ValidateSecret(existing, legendary);
-            else if (map.Nodes.Any(node => node.Trigger == NodeTrigger.Wild &&
+            if (existing != null && legendary != null) ValidateSecret(existing, legendary, allowDisabled: true);
+            else if (legendary != null && map.Nodes.Any(node => node.Trigger == NodeTrigger.Wild &&
                 (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster == legendary)))
                 throw new InvalidOperationException("Preserve the existing canonical Legendary encounter instead of duplicating it.");
 
-            bool changed = content.TrainerMonster != guardian || existing == null;
+            if (legendary == null && existing != null && existing.Trigger != NodeTrigger.None &&
+                (existing.Trigger != NodeTrigger.Wild || existing.WildPool == null || existing.WildPool.Length != 1 ||
+                 existing.WildPool[0] == null || existing.WildPool[0].Id != Legendaries[index] || existing.IsStory))
+                throw new InvalidOperationException("Preserve an unexpected replacement of the retired hidden encounter.");
+            bool changed = content.TrainerMonster != guardian || (legendary != null ? existing == null || existing.Trigger == NodeTrigger.None :
+                existing != null && (existing.Trigger != NodeTrigger.None || existing.Legendary ||
+                    (existing.WildPool?.Length ?? 0) != 0 || existing.FixedMonster != null));
             if (!changed) return false;
             // All guards run before either assignment; existing node identities, story flags and rewards are retained.
             content.TrainerMonster = guardian;
-            if (existing == null)
+            if (legendary == null && existing != null)
+            {
+                existing.Trigger = NodeTrigger.None;
+                existing.WildPool = Array.Empty<MonsterDefinition>();
+                existing.FixedMonster = null;
+                existing.Legendary = false;
+            }
+            else if (legendary != null && existing != null && existing.Trigger == NodeTrigger.None)
+            {
+                existing.Trigger = NodeTrigger.Wild;
+                existing.WildPool = new[] { legendary };
+                existing.Legendary = true;
+            }
+            else if (legendary != null && existing == null)
             {
                 var milestone = map.Nodes.Single(node => node.Id == "wild-ruins");
                 map.Nodes = map.Nodes.Concat(new[] { new MapNodeDefinition
@@ -65,9 +84,9 @@ namespace Aevareth.Editor
             var guardianNode = ValidateMap(map, out _, out var guardian, out var legendary);
             string secretId = SecretLocationId(map.Id);
             var secret = map.Nodes.SingleOrDefault(node => node.Id == secretId);
-            if (secret == null || guardianNode.TrainerMonster != guardian)
+            if (guardianNode.TrainerMonster != guardian || legendary != null && secret == null)
                 throw new InvalidOperationException("Configure the selected map before authoring its course encounters.");
-            ValidateSecret(secret, legendary);
+            if (legendary != null) ValidateSecret(secret, legendary);
             if (course == null || course.transform.Find("Authored Campaign Course") == null ||
                 float.IsNaN(secretX) || float.IsInfinity(secretX) || float.IsNaN(groundY) || float.IsInfinity(groundY))
                 throw new InvalidOperationException("Only the selected authored campaign course can receive encounter bindings.");
@@ -85,6 +104,11 @@ namespace Aevareth.Editor
             if (guardianPoint == null) throw new InvalidOperationException("The selected course needs its original final Guardian story point.");
             var existing = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Where(point => point.Matches(map.Id, secretId)).ToArray();
             if (existing.Length > 1) throw new InvalidOperationException("The selected course has duplicate hidden encounter points.");
+            if (legendary == null)
+            {
+                SetMonsterVisual(presenter, map.Id, "guardian", guardian, guardianNode.Level);
+                return;
+            }
             if (existing.Length == 0)
                 PlatformerWorldSceneAuthoring.AppendCourseLocations(course, map, new[] { secret }, secretX, 8f, groundY);
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, secretId));
@@ -135,26 +159,28 @@ namespace Aevareth.Editor
             if (index <= 0 || map.Element != (MapElement)index || map.Nodes == null || map.Nodes.Any(node => node == null) ||
                 map.Nodes.Select(node => node.Id).Distinct(StringComparer.Ordinal).Count() != map.Nodes.Length)
                 throw new InvalidOperationException("Select one canonical successor world; Verdant Reach is preserved unchanged.");
-            guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + Guardians[index] + ".asset");
-            legendary = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + Legendaries[index] + ".asset");
-            ValidateMonster(guardian, Guardians[index], map.Element, MonsterType.AncientGuardian, MonsterAcquisitionMethods.GuardianVictory);
-            ValidateMonster(legendary, Legendaries[index], map.Element, MonsterType.Legendary, MonsterAcquisitionMethods.SecretEncounter);
-            if (guardian.LockedEvolutionStage != 5 || guardian.EncounterLevelOverride != 0 || guardian.AcquiredLevelOverride != 1 ||
-                legendary.LockedEvolutionStage != 0 || legendary.EncounterLevelOverride != 1 || legendary.AcquiredLevelOverride != 1)
-                throw new InvalidOperationException("Preserve permanent stage-five Guardian rewards and level-one Legendary acquisition.");
+            guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + OriginalGuardians[index] + ".asset");
+            legendary = map.Element == MapElement.Water || map.Element == MapElement.Dark
+                ? AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + Legendaries[index] + ".asset") : null;
+            ValidateMonster(guardian, OriginalGuardians[index], map.Element, MonsterType.Common, MonsterAcquisitionMethods.Legacy);
+            if (map.Element == MapElement.Water || map.Element == MapElement.Dark)
+            {
+                ValidateMonster(legendary, Legendaries[index], map.Element, MonsterType.Legendary, MonsterAcquisitionMethods.SecretEncounter);
+                if (legendary.LockedEvolutionStage != 0 || legendary.EncounterLevelOverride != 1 || legendary.AcquiredLevelOverride != 1)
+                    throw new InvalidOperationException("Preserve level-one Legendary acquisition.");
+            }
             var guardians = map.Nodes.Where(node => node.Id == "guardian").ToArray();
             var milestone = map.Nodes.SingleOrDefault(node => node.Id == "wild-ruins");
             if (guardians.Length != 1 || milestone == null) throw new InvalidOperationException("The existing final Guardian and exploration milestone are required.");
             var boss = guardians[0];
             if (boss.Trigger != NodeTrigger.Boss || !boss.IsStory || boss.Level <= 1 || boss.Level > MonsterGrowth.MaxLevel || boss.Legendary ||
-                boss.TrainerMonster == null || (boss.TrainerMonster != guardian && (boss.TrainerMonster.Id != OriginalGuardians[index] ||
-                    boss.TrainerMonster.Type != MonsterType.Common)) || (boss.TrainerTeam != null && boss.TrainerTeam.Length != 0) ||
+                boss.TrainerMonster == null || (boss.TrainerMonster != guardian && (boss.TrainerMonster.Id != RetiredGuardians[index] ||
+                    boss.TrainerMonster.Type != MonsterType.AncientGuardian)) || (boss.TrainerTeam != null && boss.TrainerTeam.Length != 0) ||
                 string.IsNullOrWhiteSpace(boss.RequiredStoryFlag) || boss.PrerequisiteNodeIds == null || boss.PrerequisiteNodeIds.Length == 0)
                 // Its main-story gates were cleared with the deleted story.
                 throw new InvalidOperationException("Preserve the final Guardian's authored level, story gates, rewards and single-monster encounter.");
-            var guardianDefinition = guardian;
-            if ((map.EncounterPool ?? Array.Empty<MonsterDefinition>()).Contains(guardianDefinition) || map.Nodes.Any(node =>
-                node.Trigger == NodeTrigger.Wild && (node.WildPool ?? Array.Empty<MonsterDefinition>()).Contains(guardianDefinition)))
+            if ((map.EncounterPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.AncientGuardian) || map.Nodes.Any(node =>
+                node.Trigger == NodeTrigger.Wild && (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.AncientGuardian)))
                 throw new InvalidOperationException("Ancient Guardians are rewards and must not enter wild encounter pools.");
             return boss;
         }
@@ -168,10 +194,14 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("The canonical elemental monster and all five authored forms are required: " + id);
         }
 
-        private static void ValidateSecret(MapNodeDefinition secret, MonsterDefinition legendary)
+        private static void ValidateSecret(MapNodeDefinition secret, MonsterDefinition legendary, bool allowDisabled = false)
         {
-            if (secret.Trigger != NodeTrigger.Wild || !secret.HideUntilUnlocked || !secret.Legendary || secret.IsStory || !secret.AllowReplay ||
-                secret.Level != 1 || secret.TrainerMonster != null || secret.WildPool == null || secret.WildPool.Length != 1 || secret.WildPool[0] != legendary ||
+            bool disabled = allowDisabled && secret.Trigger == NodeTrigger.None && !secret.Legendary &&
+                secret.WildPool != null && secret.WildPool.Length == 0;
+            if ((!disabled && (secret.Trigger != NodeTrigger.Wild || !secret.Legendary || secret.WildPool == null ||
+                 secret.WildPool.Length != 1 || secret.WildPool[0] != legendary)) ||
+                !secret.HideUntilUnlocked || secret.IsStory || !secret.AllowReplay ||
+                secret.Level != 1 || secret.TrainerMonster != null || secret.FixedMonster != null ||
                 secret.PrerequisiteNodeIds == null || !secret.PrerequisiteNodeIds.SequenceEqual(new[] { "wild-ruins" }) ||
                 !string.IsNullOrEmpty(secret.AdventureId) || !string.IsNullOrEmpty(secret.RequiredStoryFlag) ||
                 (secret.AdventureRequiredFlags != null && secret.AdventureRequiredFlags.Length != 0) ||

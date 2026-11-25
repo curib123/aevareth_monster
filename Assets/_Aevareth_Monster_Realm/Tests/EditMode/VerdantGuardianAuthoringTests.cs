@@ -44,30 +44,29 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedVerdantBossUsesTheStageFiveAncientGuardian()
+        public void SavedVerdantBossUsesTheOriginalCommonAtItsAuthoredLevel()
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
-            var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/oakwarden.asset");
+            var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/tuskroot.asset");
             Assert.That(guardian, Is.Not.Null);
             var boss = map.Nodes.Single(node => node.Id == "guardian");
             Assert.That(boss.TrainerMonster, Is.SameAs(guardian));
             Assert.That(boss.Level, Is.EqualTo(12));
-            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[4]));
-            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[4]));
-            Assert.That(guardian.GetFrontForLevel(1), Is.SameAs(guardian.EvolutionFront[4]));
+            Assert.That(guardian.Type, Is.EqualTo(MonsterType.Common));
+            Assert.That(guardian.GetEvolutionStage(boss.Level), Is.EqualTo(2));
+            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[1]));
+            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[1]));
         }
 
         [Test]
-        public void SavedGuardianCourseVisualMatchesTheBossAndSceneBinding()
+        public void SavedGuardianCoursePreservesClearedActorsOrMatchesItsExistingBossBinding()
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/verdant-reach.asset");
             var boss = map.Nodes.Single(node => node.Id == "guardian");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/VerdantCourse.prefab");
-            var visual = prefab.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Verdant Guardian Companion");
-            var renderer = visual.GetComponent<SpriteRenderer>();
-            Assert.That(renderer.sprite, Is.SameAs(boss.TrainerMonster.GetFrontForLevel(boss.Level)));
-            Assert.That(AssetDatabase.GetAssetPath(renderer.sprite), Is.EqualTo(root + "Art/Monsters/oakwarden/stage_5/front.png"));
+            var visuals = prefab.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Verdant Guardian Companion").ToArray();
+            Assert.That(visuals.Length, Is.LessThanOrEqualTo(1));
             var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/Verdant Reach.unity");
             try
             {
@@ -77,7 +76,10 @@ namespace Aevareth.Tests.EditMode
                     return Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i).Copy()).ToArray();
                 }).Where(a => a.FindPropertyRelative("WorldId").stringValue == "verdant-reach" &&
                     a.FindPropertyRelative("LocationId").stringValue == "guardian").ToArray();
-                Assert.That(entries, Has.Length.EqualTo(1));
+                Assert.That(entries, Has.Length.EqualTo(visuals.Length), "Cleared story actors stay absent from both the course and saved scene.");
+                if (visuals.Length == 0) return;
+                var visual = visuals[0];
+                Assert.That(visual.GetComponent<SpriteRenderer>().sprite, Is.SameAs(boss.TrainerMonster.GetFrontForLevel(boss.Level)));
                 var instance = (GameObject)entries[0].FindPropertyRelative("Visual").objectReferenceValue;
                 var trigger = (Collider2D)entries[0].FindPropertyRelative("Trigger").objectReferenceValue;
                 Assert.That(instance, Is.Not.Null); Assert.That(trigger, Is.Not.Null);

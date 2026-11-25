@@ -194,6 +194,69 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
 
+        [TestCase("oakwarden")] [TestCase("fengyra")]
+        public void RemovedRosterPartyFallsBackToStarterAndPreservesOwnershipAndGrowth(string removedId)
+        {
+            var session = Load(new[] { removedId, "m1" }, active: "m1", version: WorldSession.CurrentSaveVersion,
+                extra: ",\"equippedMonsterIds\":[\"" + removedId + "\"],\"monsterExperience\":[{\"monsterId\":\"" + removedId + "\",\"experience\":100}]");
+            string before = File.ReadAllText(_path);
+            Assert.That(session.GetActiveMonster("m0", _catalog).Id, Is.EqualTo("m0"));
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Single().Id, Is.EqualTo("m0"));
+            Assert.That(session.Progress.EquippedMonsterIds, Is.EqualTo(new[] { removedId }));
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before), "Resolving the removed party must not rewrite the save.");
+            Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.True, session.LastError);
+            var loaded = new WorldSession(_path);
+            Assert.That(loaded.GetEquippedMonsters("m0", _catalog).Select(monster => monster.Id), Is.EqualTo(new[] { "m0", "m1" }));
+            Assert.That(loaded.Progress.CapturedMonsterIds, Does.Contain(removedId));
+            Assert.That(loaded.Progress.GetMonsterExperience(removedId), Is.EqualTo(100));
+        }
+
+        [Test]
+        public void RemovedRosterMembersAllowPartyEditsButUnknownMembersStillBlockThem()
+        {
+            var session = Load(new[] { "m1", "m2", "oakwarden" }, version: WorldSession.CurrentSaveVersion,
+                extra: ",\"equippedMonsterIds\":[\"m1\",\"oakwarden\"]");
+            Assert.That(session.TryEquipMonster("m2", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Select(monster => monster.Id), Is.EqualTo(new[] { "m1", "m2" }));
+            session = Load(new[] { "m1", "oakwarden", "future-species" }, version: WorldSession.CurrentSaveVersion,
+                extra: ",\"equippedMonsterIds\":[\"oakwarden\",\"future-species\"]");
+            string before = File.ReadAllText(_path);
+            Assert.That(session.GetActiveMonster("m0", _catalog), Is.Null);
+            Assert.That(session.TryEquipMonster("m1", "m0", _catalog), Is.False);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
+        }
+
+        [Test]
+        public void RemovedRosterOwnershipDoesNotFillCollectionCapsAndUnknownOwnershipStillDoes()
+        {
+            string[] removed = { "oakwarden", "abysswarden", "emberwarden", "galewarden", "stormwarden", "glacierwarden",
+                "dawnwarden", "duskwarden", "thornwarden", "mindwarden", "fengyra", "garuvia", "raijun",
+                "skadyr", "simuriel", "naginara", "quetzelle" };
+            var session = Load(removed, version: WorldSession.CurrentSaveVersion);
+            Assert.That(session.CollectionCapacityError(_catalog[50], "m0", _catalog), Is.Empty);
+            session = Load(removed.Concat(Enumerable.Range(1, 32).Select(index => "m" + index)).ToArray(), version: WorldSession.CurrentSaveVersion);
+            Assert.That(session.CollectionCapacityError(_catalog[40], "m0", _catalog), Is.Empty);
+            Assert.That(session.Progress.CapturedMonsterIds.Count, Is.EqualTo(49), "Removed ownership remains in the saved collection.");
+            session = Load(removed.Concat(new[] { "future-a", "future-b", "kodorei", "sphyris" }).ToArray(), version: WorldSession.CurrentSaveVersion);
+            Assert.That(session.CollectionCapacityError(_catalog[50], "m0", _catalog), Does.Contain("five"));
+        }
+
+        [Test]
+        public void PreservedPoseidonRemainsOwnedEquippedAndCountsTowardTheWaterCollectionCap()
+        {
+            _catalog[1].Id = "selendra"; _catalog[1].DisplayName = "Poseidon";
+            _catalog[1].Type = MonsterType.Legendary; _catalog[1].Element = MapElement.Water;
+            var session = Load(new[] { "selendra", "m2", "m5", "m6", "m7", "m8" }, active: "selendra",
+                version: WorldSession.CurrentSaveVersion, extra: ",\"equippedMonsterIds\":[\"selendra\"]");
+            Assert.That(session.GetOwnedMonsters("m0", _catalog), Does.Contain(_catalog[1]));
+            Assert.That(session.GetActiveMonster("m0", _catalog), Is.SameAs(_catalog[1]));
+            Assert.That(session.GetEquippedMonsters("m0", _catalog).Single(), Is.SameAs(_catalog[1]));
+            Assert.That(session.CollectionCapacityError(_catalog[9], "m0", _catalog), Does.Contain("five"));
+            Assert.That(session.TryEquipMonster("m2", "m0", _catalog), Is.True, session.LastError);
+            Assert.That(new WorldSession(_path).GetEquippedMonsters("m0", _catalog).Select(monster => monster.Id),
+                Is.EqualTo(new[] { "selendra", "m2" }));
+        }
+
         [Test]
         public void StarterCountsTowardElementAndTotalCapsAndOldOverLimitOwnershipSurvives()
         {

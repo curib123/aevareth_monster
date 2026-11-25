@@ -10,6 +10,28 @@ namespace Aevareth.Tests.EditMode
     public sealed class ExplorationPresentationRuleTests
     {
         [Test]
+        public void ADisabledEncounterKeepsItsCheckpointWithoutAnActorOrTrigger()
+        {
+            var map = ScriptableObject.CreateInstance<MapDefinition>();
+            var ownerObject = new GameObject("Owner");
+            ownerObject.SetActive(false);
+            try
+            {
+                map.Id = "disabled-encounter-test";
+                map.Nodes = new[] { new MapNodeDefinition { Id = "retained-refuge", Trigger = NodeTrigger.None, AllowReplay = true } };
+                var session = new WorldSession();
+                session.SelectMap(map);
+                var owner = ownerObject.AddComponent<WorldMapScreen>();
+                Set(owner, "_session", session); Set(owner, "_currentMap", map);
+                Assert.That(owner.TryGetPlatformerActorState(map.Id, "retained-refuge", out bool visible, out bool needed), Is.True);
+                Assert.That(visible, Is.False);
+                Assert.That(needed, Is.False);
+                Assert.That(session.Progress.GetCurrentNodeId(map.Id), Is.EqualTo("retained-refuge"));
+            }
+            finally { Object.DestroyImmediate(ownerObject); Object.DestroyImmediate(map); }
+        }
+
+        [Test]
         public void APassageStaysDrawnAndOpenAfterItWasUsed()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();

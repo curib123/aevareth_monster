@@ -16,6 +16,13 @@ namespace Aevareth.Adventure
 #endif
         private MonsterDefinition[] _battleCollectionCatalog;
 
+        // These authored species are removed from the roster; their saved ownership and growth remain intact.
+        private static bool IsRemovedMonster(string id) => id == "oakwarden" || id == "abysswarden" ||
+            id == "emberwarden" || id == "galewarden" || id == "stormwarden" || id == "glacierwarden" ||
+            id == "dawnwarden" || id == "duskwarden" || id == "thornwarden" || id == "mindwarden" ||
+            id == "fengyra" || id == "garuvia" || id == "raijun" || id == "skadyr" ||
+            id == "simuriel" || id == "naginara" || id == "quetzelle";
+
         private static bool ValidEquippedParty(string[] ids)
         {
             if (ids == null) return true;
@@ -146,6 +153,7 @@ namespace Aevareth.Adventure
             var owned = GetOwnedMonsters(starterId, catalog);
             foreach (string id in Progress.EquippedMonsterIds)
             {
+                if (IsRemovedMonster(id)) continue;
                 bool found = false;
                 foreach (var monster in owned) if (monster.Id == id) { found = true; break; }
                 if (!found)
@@ -165,7 +173,7 @@ namespace Aevareth.Adventure
                 return "This companion is unavailable.";
             var ids = new HashSet<string>(StringComparer.Ordinal);
             if (ValidMonsterId(starterId)) ids.Add(starterId);
-            foreach (string id in progress.CapturedMonsterIds) ids.Add(id);
+            foreach (string id in progress.CapturedMonsterIds) if (!IsRemovedMonster(id)) ids.Add(id);
             if (ids.Contains(candidate.Id)) return string.Empty;
             if (ids.Count >= CollectionCapacity) return "Your monster collection is full.";
             var byId = new Dictionary<string, MonsterDefinition>(StringComparer.Ordinal);

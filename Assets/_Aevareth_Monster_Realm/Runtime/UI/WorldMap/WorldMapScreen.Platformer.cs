@@ -506,6 +506,7 @@ namespace Aevareth.UI
             if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
             var node = FindNode(locationId);
             if (node == null) return false;
+            if (node.Trigger == NodeTrigger.None) return true;
             var activity = _session.GetAdventureActivity(_currentMap, node);
             bool camp = activity?.Kind == AdventureKind.Camp;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
