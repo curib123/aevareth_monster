@@ -1,3 +1,0 @@
-* -text
-*.png filter=lfs diff=lfs merge=lfs -text
-*.meta whitespace=-blank-at-eol

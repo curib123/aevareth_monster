@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: rillkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: rillkit
-  DisplayName: Tidepelt
-  FamilyDescription: A playful sea fox with tails that crest like waves as it grows.
+  DisplayName: Rillkit
+  FamilyDescription: Rillkits love lively streams, chasing little ripples and resting
+    beside the water when their play is done.
   Element: 1
   SkillProgression:
   - water-pressure-needle
@@ -33,11 +34,27 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   - {fileID: -2690792559708188323, guid: 576134acca8792142a1fa2416b73fc75, type: 3}
   - {fileID: -2690792559708188323, guid: 1a9cdf8937abd8a419a3754567e8a689, type: 3}
+  - {fileID: 274225891422994440, guid: 42cc855bc72954642b440a6fbf2d5b7c, type: 3}
+  - {fileID: -2690792559708188323, guid: 0080f4b447d53eb42bd20ff0041e6d80, type: 3}
   EvolutionBack:
   - {fileID: -2690792559708188323, guid: 0d453d90dc304e74a9fd79f5ace57b12, type: 3}
   - {fileID: -2690792559708188323, guid: 576134acca8792142a1fa2416b73fc75, type: 3}
   - {fileID: -2690792559708188323, guid: 1a9cdf8937abd8a419a3754567e8a689, type: 3}
+  - {fileID: 274225891422994440, guid: 42cc855bc72954642b440a6fbf2d5b7c, type: 3}
+  - {fileID: -2690792559708188323, guid: 0080f4b447d53eb42bd20ff0041e6d80, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

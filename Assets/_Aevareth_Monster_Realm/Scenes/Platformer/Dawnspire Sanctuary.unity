@@ -344,6 +344,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.39094824
       objectReference: {fileID: 0}
+    - target: {fileID: 4025553378757153141, guid: c675fb2cd7072524c8f49334a493b99f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2690792559708188323, guid: a9bd9e455a5eb87419693bc94eb5dbcd, type: 3}
     - target: {fileID: 4031396211813457027, guid: c675fb2cd7072524c8f49334a493b99f, type: 3}
       propertyPath: _tapTargets.Array.size
       value: 9

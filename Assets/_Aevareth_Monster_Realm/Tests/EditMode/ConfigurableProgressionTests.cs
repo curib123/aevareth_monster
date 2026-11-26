@@ -222,7 +222,7 @@ namespace Aevareth.Tests.EditMode
                 monster.AcquiredLevelRule = AcquisitionLevelPolicy.Legacy;
                 Assert.That(monster.ResolveEncounterLevel(80), Is.EqualTo(80));
                 Assert.That(monster.ResolveAcquiredLevel(80), Is.EqualTo(1));
-                Assert.That(monster.GetEvolutionStage(1), Is.EqualTo(3));
+                Assert.That(monster.GetEvolutionStage(1), Is.EqualTo(5));
             }
             finally { Object.DestroyImmediate(monster); }
         }

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: dawnwarden
   DisplayName: Dawnwarden
   FamilyDescription: Dawnwarden is a solar lion of the light element, growing through
-    three distinct forms.
+    five distinct forms.
   Element: 6
   SkillProgression:
   - light-sunpierce-ray
@@ -33,11 +33,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
   - {fileID: 21300000, guid: f7c31901909e99d4287d26167602e2d8, type: 3}
   - {fileID: 21300000, guid: d081b5f6454b62341bb2790674c90a32, type: 3}
+  - {fileID: 21300000, guid: a40584d972cb22243988d1e26c8ec9bd, type: 3}
+  - {fileID: 21300000, guid: 2750c1c139e4c94448cef104980dec06, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: c15582229d02d1f47868acab8c0e81ed, type: 3}
   - {fileID: 21300000, guid: f7c31901909e99d4287d26167602e2d8, type: 3}
   - {fileID: 21300000, guid: d081b5f6454b62341bb2790674c90a32, type: 3}
+  - {fileID: 21300000, guid: a40584d972cb22243988d1e26c8ec9bd, type: 3}
+  - {fileID: 21300000, guid: 2750c1c139e4c94448cef104980dec06, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -68,4 +84,4 @@ MonoBehaviour:
   ShopPriceCurrency: 0
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
-  LockedEvolutionStage: 3
+  LockedEvolutionStage: 5

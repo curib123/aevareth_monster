@@ -66,32 +66,36 @@ namespace Aevareth.Tests.EditMode
             return Mathf.Max(visible.x, visible.y) * image.transform.parent.lossyScale.x;
         }
 
-        [Test] public void SavedGuardianCoursesUseTheFinalFormAtItsAuthoredSize()
+        [Test] public void SavedCourseScenesUseStageSizedMonsterSilhouettes()
         {
-            string[] worldIds = RealmAdventureCatalog.Load().Worlds.Where(map => !map.IsEndless).Select(map => map.Id).ToArray();
-            Assert.That(worldIds, Has.Length.EqualTo(24));
-            foreach (string worldId in worldIds)
+            var stages = MonsterStageSizingAuthoring.SpriteStages();
+            var policy = MonsterStageSizing.Load();
+            var theme = CommerceUiTheme.Load();
+            int worlds = 0, monsters = 0;
+            foreach (string path in Directory.GetFiles(Root + "Scenes/Platformer", "*.unity"))
             {
-                string mapPath = Root + "Data/Adventure/Maps/" + worldId + ".asset";
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(mapPath);
-                var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Platformer/" + map.DisplayName + ".unity");
+                var scene = EditorSceneManager.OpenPreviewScene(path);
                 try
                 {
-                    map = AssetDatabase.LoadAssetAtPath<MapDefinition>(mapPath);
-                    var guardian = map.Nodes.Single(node => node.Id == "guardian").TrainerMonster;
-                    var point = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerStoryPoint>(true))
-                        .Single(value => value.Matches(worldId, "guardian"));
-                    var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
-                    Assert.That(renderer, Is.Not.Null, worldId);
-                    Assert.That(renderer.sprite, Is.SameAs(guardian.GetFrontForStage(3)), worldId);
-                    var policy = MonsterStageSizing.Load();
-                    Rect visible = policy.VisibleBounds(renderer.sprite, new Rect(0, 0, 1, 1));
-                    Vector2 expected = policy.FitSpriteSize(renderer.sprite, visible, policy.WorldReferenceSize * policy.MaximumScale, MonsterSizeContext.World);
-                    Assert.That(renderer.bounds.size.x, Is.EqualTo(expected.x).Within(.002f), worldId);
-                    Assert.That(renderer.bounds.size.y, Is.EqualTo(expected.y).Within(.002f), worldId);
+                    foreach (var presenter in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerStoryPresentation>(true)))
+                    {
+                        worlds++;
+                        foreach (var renderer in presenter.GetComponentsInChildren<SpriteRenderer>(true))
+                        {
+                            if (renderer.sprite == null || !stages.TryGetValue(renderer.sprite, out int stage)) continue;
+                            Rect visible = theme.VisibleBounds(renderer.sprite);
+                            Vector2 size = Vector2.Scale(renderer.sprite.bounds.size, visible.size);
+                            size = Vector2.Scale(size, new Vector2(Mathf.Abs(renderer.transform.lossyScale.x), Mathf.Abs(renderer.transform.lossyScale.y)));
+                            Vector2 maximum = policy.WorldSize(stage);
+                            Assert.That(Mathf.Max(size.x / maximum.x, size.y / maximum.y), Is.EqualTo(1f).Within(.002f), path + "/" + renderer.name);
+                            monsters++;
+                        }
+                    }
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
+            Assert.That(worlds, Is.EqualTo(10));
+            Assert.That(monsters, Is.GreaterThan(20));
         }
 
         [Test] public void WorldSizingPreservesFeetUnderScaledParentsAndDoesNotAccumulate()

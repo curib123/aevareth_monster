@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: emberlyn
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberlyn
-  DisplayName: Searpaw
-  FamilyDescription: A spotted fire cat whose paws and long tail leave a trail of
-    warm embers.
+  DisplayName: Emberlyn
+  FamilyDescription: Emberlyns curl up in warm hollows and share their warmth with
+    the companions they trust.
   Element: 2
   SkillProgression:
   - fire-cinder-brand
@@ -33,11 +33,27 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
   - {fileID: -2690792559708188323, guid: 8f0c9e7b93b583e4aa511896a13430d3, type: 3}
   - {fileID: -2690792559708188323, guid: fff78bf39c41af0479e661ec1f6cc99b, type: 3}
+  - {fileID: -2690792559708188323, guid: 940885e47d008ea46bb80347d054e1ef, type: 3}
+  - {fileID: 135179344375432367, guid: 956e5834b3c4b924ab01d4b0b9599df7, type: 3}
   EvolutionBack:
   - {fileID: -2690792559708188323, guid: 0650dbfb81a7eeb4b99af61eae9afad4, type: 3}
   - {fileID: -2690792559708188323, guid: 8f0c9e7b93b583e4aa511896a13430d3, type: 3}
   - {fileID: -2690792559708188323, guid: fff78bf39c41af0479e661ec1f6cc99b, type: 3}
+  - {fileID: -2690792559708188323, guid: 940885e47d008ea46bb80347d054e1ef, type: 3}
+  - {fileID: 135179344375432367, guid: 956e5834b3c4b924ab01d4b0b9599df7, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

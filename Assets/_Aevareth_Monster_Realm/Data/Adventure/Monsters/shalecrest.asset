@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: shalecrest
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shalecrest
-  DisplayName: Scoriax
-  FamilyDescription: A rocky lizard whose layered shale armor sharpens into an imposing
-    crest.
+  DisplayName: Shalecrest
+  FamilyDescription: Shalecrest is a shale-armored lizard of the land element, growing
+    through five distinct forms.
   Element: 10
+  UltimateRelicId: 
   SkillProgression:
   - terra-scree-skip
   - terra-silt-burden
@@ -33,11 +34,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0ea49f8c3e9d4d847a6a5cb9ec812e72, type: 3}
   - {fileID: 21300000, guid: 1cb8117af6954a044ac668161255a89d, type: 3}
   - {fileID: 21300000, guid: 1d3ffcb4543fbda44b913b1b03905aea, type: 3}
+  - {fileID: 21300000, guid: de90f9bfe302ea04b944af7d00ce40d6, type: 3}
+  - {fileID: 21300000, guid: e5ffd3013c20e4a4a8dfc73b3177541b, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 0ea49f8c3e9d4d847a6a5cb9ec812e72, type: 3}
   - {fileID: 21300000, guid: 1cb8117af6954a044ac668161255a89d, type: 3}
   - {fileID: 21300000, guid: 1d3ffcb4543fbda44b913b1b03905aea, type: 3}
+  - {fileID: 21300000, guid: de90f9bfe302ea04b944af7d00ce40d6, type: 3}
+  - {fileID: 21300000, guid: e5ffd3013c20e4a4a8dfc73b3177541b, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

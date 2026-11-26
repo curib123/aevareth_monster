@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: cedarhare
   DisplayName: Cedarhare
   FamilyDescription: Cedarhare is a cedar-antlered hare of the wood element, growing
-    through three distinct forms.
+    through five distinct forms.
   Element: 15
+  UltimateRelicId: 
   SkillProgression:
   - grass-leaf-dart
   - terra-fault-shoulder
@@ -33,11 +34,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d8b69ab2258c65f478fcae1c873749d7, type: 3}
   - {fileID: 21300000, guid: 806396554fb304f41be03dd02a582f89, type: 3}
   - {fileID: 21300000, guid: 2cc4c17366e8a6946acd509acb24bbbe, type: 3}
+  - {fileID: 21300000, guid: 3475f74c76051df4bb47fcf3c8a59c72, type: 3}
+  - {fileID: 21300000, guid: c6beeba051621f64e989bb06929d8c0c, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: d8b69ab2258c65f478fcae1c873749d7, type: 3}
   - {fileID: 21300000, guid: 806396554fb304f41be03dd02a582f89, type: 3}
   - {fileID: 21300000, guid: 2cc4c17366e8a6946acd509acb24bbbe, type: 3}
+  - {fileID: 21300000, guid: 3475f74c76051df4bb47fcf3c8a59c72, type: 3}
+  - {fileID: 21300000, guid: c6beeba051621f64e989bb06929d8c0c, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

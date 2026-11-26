@@ -199,7 +199,7 @@ namespace Aevareth.Tests.PlayMode
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             home.OpenMonsterTraining("flampio");yield return null;
             Assert.That(view.IsDetailOpen,Is.True,"Legacy training entry opens the shared Codex detail directly.");
-            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Cinderwing").IgnoreCase);
+            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Flampio").IgnoreCase);
             yield return Click(FindButton("Monster Skills Tab"));
             Assert.That(view.IsDetailOpen,Is.True);
             var monster=Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item=>item.Id=="flampio");
@@ -229,7 +229,7 @@ namespace Aevareth.Tests.PlayMode
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             yield return Click(train);
             Assert.That(view.IsDetailOpen,Is.True);
-            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Cinderwing").IgnoreCase);
+            Assert.That(FindText("CodexDetailTitle").text,Is.EqualTo("Flampio").IgnoreCase);
             Assert.That(collection.IsOpen,Is.True,"The collection remains the return destination.");
             yield return Click(FindButton("Monster Growth Tab"));
             Assert.That(view.IsDetailOpen,Is.True);

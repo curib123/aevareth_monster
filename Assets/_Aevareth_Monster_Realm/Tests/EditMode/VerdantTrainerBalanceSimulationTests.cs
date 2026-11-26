@@ -178,7 +178,7 @@ namespace Aevareth.Tests.EditMode
             for (int i = 0; i < count; i++)
             {
                 var monster = monsters[i]; int level = Math.Max(1, node.Level - (worn ? 3 : i == 0 ? 0 : 2));
-                int points = MonsterGrowth.PointBudget(level);
+                int points = MonsterGrowth.PointBudget(level, Math.Max(1, monster.EvolutionFront?.Length ?? 1));
                 int offence = points * 35 / 100, defence = points * 25 / 100, critical = points / 10;
                 var stats = MonsterStats.For(monster, level, new StatAllocation { Offence = offence, Defence = defence,
                     Critical = critical, Hp = points - offence - defence - critical });

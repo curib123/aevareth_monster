@@ -31,54 +31,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: aquafin
       Stages:
-      - {fileID: -2690792559708188323, guid: 8db37ee0d42fcd8439efffda03d2d11b, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 4b949898dac89754c99d7cd274744a30, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.20703125
-        y: 0.28125
-        width: 0.5807292
-        height: 0.43945312
+        x: 0.1171875
+        y: 0.25878906
+        width: 0.77994794
+        height: 0.48242188
     - MonsterId: mantarill
       Stages:
-      - {fileID: -2690792559708188323, guid: 9d8392a1c49535745853a44e0f984343, type: 3}
-      StageNumbers: 03000000
+      - {fileID: 4333283870218021683, guid: f26d82f84dd1a44448038f89c129a15c, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.23567708
-        y: 0.30273438
-        width: 0.5260417
-        height: 0.3935547
+        x: 0.046875
+        y: 0.22753906
+        width: 0.8697917
+        height: 0.5292969
     - MonsterId: rillkit
       Stages:
-      - {fileID: -2690792559708188323, guid: 1a9cdf8937abd8a419a3754567e8a689, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 0080f4b447d53eb42bd20ff0041e6d80, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.22916667
-        y: 0.28222656
-        width: 0.5416666
-        height: 0.43652344
+        x: 0.14583333
+        y: 0.2607422
+        width: 0.73046875
+        height: 0.4814453
     - MonsterId: ringcoil
       Stages:
-      - {fileID: -2690792559708188323, guid: 14ae653954156a4488ebe681bcdcf3ab, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: b8bd8b003ebcab64393a10e73f218abd, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.24609375
-        y: 0.28515625
-        width: 0.50651044
-        height: 0.43066406
+        x: 0.065104164
+        y: 0.25683594
+        width: 0.84765625
+        height: 0.49316406
     - MonsterId: tideclaw
       Stages:
-      - {fileID: -2690792559708188323, guid: 8912b32dd4aa4fd4894ab4d38d57ac85, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: a4b58fc0fe0274348b20a39d66ef1524, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.17447917
-        y: 0.2919922
-        width: 0.6536458
-        height: 0.41601562
+        x: 0.048177082
+        y: 0.19433594
+        width: 0.87890625
+        height: 0.5498047
   - WorldId: emberfall-peaks
     DisplayName: Emberfall Peaks
     Background: {fileID: 1700436994, guid: 2a41ea33937f39a438bba576cffccb6d, type: 3}
@@ -91,54 +91,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: flampio
       Stages:
-      - {fileID: -2690792559708188323, guid: de7e2beceb30fd64fa6fff6ec37ec8ae, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 844598793330a3848b8b56d1393fcb2c, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.27734375
-        y: 0.328125
-        width: 0.4479167
-        height: 0.34570312
+        x: 0.065104164
+        y: 0.23925781
+        width: 0.8880208
+        height: 0.5263672
     - MonsterId: broncalf
       Stages:
-      - {fileID: -2690792559708188323, guid: f1f55c67b09e20c4694b55371faa0d57, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 7ba56412ea67acd439f03b106e8a41c0, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.21744792
-        y: 0.3076172
-        width: 0.5651041
-        height: 0.38183594
+        x: 0.13151042
+        y: 0.2265625
+        width: 0.7265625
+        height: 0.5058594
     - MonsterId: emberlyn
       Stages:
-      - {fileID: -2690792559708188323, guid: fff78bf39c41af0479e661ec1f6cc99b, type: 3}
-      StageNumbers: 03000000
+      - {fileID: 135179344375432367, guid: 956e5834b3c4b924ab01d4b0b9599df7, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.23307292
-        y: 0.30371094
-        width: 0.53255206
-        height: 0.39160156
+        x: 0.14583333
+        y: 0.28125
+        width: 0.64713544
+        height: 0.42773438
     - MonsterId: glovik
       Stages:
-      - {fileID: -2690792559708188323, guid: 74b47d8d9a8a9da40b7fccf80b9b3d2a, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 9155996a7ed5551408477882d6ada679, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.21484375
-        y: 0.25878906
-        width: 0.5703125
-        height: 0.48339844
+        x: 0.084635414
+        y: 0.27246094
+        width: 0.8072916
+        height: 0.4580078
     - MonsterId: pyrekit
       Stages:
-      - {fileID: -2690792559708188323, guid: f0ed28ebf3ee52449aa871448179033c, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -5372886523938409922, guid: 09687b9ac20dd564aa81029ef953bb8b, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.18880208
-        y: 0.27929688
-        width: 0.6263021
-        height: 0.44140625
+        x: 0.106770836
+        y: 0.22363281
+        width: 0.77734375
+        height: 0.5361328
   - WorldId: zephyr-heights
     DisplayName: Zephyr Heights
     Background: {fileID: 2061758484, guid: 4292ad8dbf6bedf4c85178691bb7198f, type: 3}
@@ -151,54 +151,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: aerogryph
       Stages:
-      - {fileID: -143640507430623617, guid: 0dd7d251ac46bcd48a6e5a0d52600b5d, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: b4b97b1ffaea8084e858975298861078, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.07421875
-        y: 0.20410156
-        width: 0.8177083
-        height: 0.60546875
+        x: 0.05078125
+        y: 0.18652344
+        width: 0.89713544
+        height: 0.6269531
     - MonsterId: bronzeling
       Stages:
-      - {fileID: -2690792559708188323, guid: 9ab5326be414a3547bd7fe6dee8585a2, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: af171e3dcfa934f4d83026112cf2a805, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.12630208
-        y: 0.21875
-        width: 0.7578125
-        height: 0.5966797
+        x: 0.171875
+        y: 0.2705078
+        width: 0.73567706
+        height: 0.4765625
     - MonsterId: galesaker
       Stages:
-      - {fileID: 9207541054723020084, guid: 55e61fa41b64c244f87cca11e4e637bf, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 634169c300cd4bf41a716b389c7d131b, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.2721354
-        y: 0.29492188
-        width: 0.51953125
-        height: 0.3359375
+        x: 0.19270833
+        y: 0.27148438
+        width: 0.6796875
+        height: 0.48828125
     - MonsterId: skydart
       Stages:
-      - {fileID: -2690792559708188323, guid: fc36299a487a9314784d54303ec47a42, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: d3dcd3c7be595654396129aa8a0d6324, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.092447914
-        y: 0.171875
-        width: 0.81640625
-        height: 0.65625
+        x: 0.119791664
+        y: 0.20117188
+        width: 0.80598956
+        height: 0.58496094
     - MonsterId: zephmoth
       Stages:
-      - {fileID: -2690792559708188323, guid: adc2b8787677175409ef939f31e785e8, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 81dc9f619f48cf94eb8d3da66dc79629, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.15625
-        y: 0.21484375
-        width: 0.71223956
-        height: 0.5957031
+        x: 0.123697914
+        y: 0.23242188
+        width: 0.8125
+        height: 0.5341797
   - WorldId: stormforge-reach
     DisplayName: Stormforge Reach
     Background: {fileID: -1942665212, guid: c8c3a4d38bf07644bb16f8a32b84743c, type: 3}
@@ -211,54 +211,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: coilfin
       Stages:
-      - {fileID: 9207541054723020084, guid: 62fd36cf0e4ca4f47a814453d62364fe, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 89ba41649b274b341af2a1094f77eeb5, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.065104164
-        y: 0.21972656
-        width: 0.86328125
-        height: 0.56933594
+        x: 0.110677086
+        y: 0.1875
+        width: 0.8059896
+        height: 0.6171875
     - MonsterId: sparkit
       Stages:
-      - {fileID: -2690792559708188323, guid: 4f85fefdd847a0a45b9dcb58380781a8, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: a049e68cb986a0c419d5753fa48f5b97, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.17838542
-        y: 0.18554688
-        width: 0.7135416
-        height: 0.6201172
+        x: 0.088541664
+        y: 0.21972656
+        width: 0.8072916
+        height: 0.5605469
     - MonsterId: stormkid
       Stages:
-      - {fileID: -2690792559708188323, guid: bbe27ac3cbebd1e4a93f311340a2ca10, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 05cc6e1b5c2b2fc4295da07353557efc, type: 3}
+      StageNumbers: 05000000
+      Visible:
+      - serializedVersion: 2
+        x: 0.0703125
+        y: 0.20019531
+        width: 0.86067706
+        height: 0.5986328
+    - MonsterId: tempestral
+      Stages:
+      - {fileID: -248131341006419138, guid: 16324c2c345dd1e4e8efed4534f8e39d, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
         x: 0.065104164
-        y: 0.16601562
-        width: 0.828125
-        height: 0.69628906
-    - MonsterId: tempestral
-      Stages:
-      - {fileID: -2690792559708188323, guid: 66e3eeb7ded90bd488761cec8fe6d2c7, type: 3}
-      StageNumbers: 03000000
-      Visible:
-      - serializedVersion: 2
-        x: 0.061197918
-        y: 0.19628906
-        width: 0.8776041
-        height: 0.6074219
+        y: 0.20605469
+        width: 0.86848956
+        height: 0.55859375
     - MonsterId: voltalet
       Stages:
-      - {fileID: -2690792559708188323, guid: da296323a1d801e4a8bd96fbfab998ab, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: c4ec0865f425e6e48a89f3d385883254, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.15234375
-        y: 0.23046875
-        width: 0.671875
-        height: 0.5605469
+        x: 0.11328125
+        y: 0.21484375
+        width: 0.82161456
+        height: 0.5498047
   - WorldId: frostveil-expanse
     DisplayName: Frostveil Expanse
     Background: {fileID: 1943956355, guid: dbd495d9e076ee140b1d1e31892437d3, type: 3}
@@ -271,54 +271,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: frosthind
       Stages:
-      - {fileID: -2690792559708188323, guid: 2a1ec12fbb33fcc4da2781bbcf02d733, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: b95bac435376c7c469be0f3084d2828f, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.084635414
-        y: 0.12597656
-        width: 0.7877604
-        height: 0.79785156
+        x: 0.05859375
+        y: 0.17675781
+        width: 0.88411456
+        height: 0.6464844
     - MonsterId: frostpin
       Stages:
-      - {fileID: -2690792559708188323, guid: d4941c0b8bca6d541b5ee8e99539bc32, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: ad3fc2258f656cc4b8cd1c7239602c91, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.065104164
-        y: 0.14160156
-        width: 0.8567708
-        height: 0.6660156
+        x: 0.096354164
+        y: 0.234375
+        width: 0.7565104
+        height: 0.49023438
     - MonsterId: rimecalf
       Stages:
-      - {fileID: -2690792559708188323, guid: 8c57d22b9b2d422419ffa4ba1c13286b, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 08c590f4be3772e41b6e80bff275011b, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.08984375
-        y: 0.234375
-        width: 0.81640625
-        height: 0.53027344
+        x: 0.122395836
+        y: 0.23144531
+        width: 0.77734375
+        height: 0.5341797
     - MonsterId: rimeursa
       Stages:
-      - {fileID: 9207541054723020084, guid: 31f4015e2ca07524f9da510d556ad043, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 48feccc65fcf02f48a41953a4573e04f, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.114583336
-        y: 0.24707031
-        width: 0.7825521
-        height: 0.5136719
+        x: 0.125
+        y: 0.21582031
+        width: 0.7838542
+        height: 0.56347656
     - MonsterId: snowlet
       Stages:
-      - {fileID: -2690792559708188323, guid: 891ea487cdcc8d14c99e29a0a6ff2d9b, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: f632ce29b33ebf24bac47e651cca78c7, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.08984375
-        y: 0.23535156
-        width: 0.80078125
-        height: 0.5410156
+        x: 0.0546875
+        y: 0.23046875
+        width: 0.890625
+        height: 0.5390625
   - WorldId: dawnspire-sanctuary
     DisplayName: Dawnspire Sanctuary
     Background: {fileID: -769440536, guid: cd0f7f180e27a9f45a85557b1fec536b, type: 3}
@@ -331,54 +331,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: auram
       Stages:
-      - {fileID: -2690792559708188323, guid: 1ede5c7de649678428a3938970e5d852, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: abe921248f1139148870926a63eded6d, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.061197918
-        y: 0.17480469
-        width: 0.8502604
-        height: 0.6582031
+        x: 0.0625
+        y: 0.22070312
+        width: 0.88411456
+        height: 0.5410156
     - MonsterId: dayfoal
       Stages:
-      - {fileID: -2690792559708188323, guid: 2e6c9d3fa8a990847a907c5f0aad6a3f, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 0fe6337f7aa7e4b4f8aac027ce79e785, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.079427086
-        y: 0.17871094
-        width: 0.85026044
-        height: 0.65527344
+        x: 0.108072914
+        y: 0.23828125
+        width: 0.80598956
+        height: 0.5644531
     - MonsterId: glimbug
       Stages:
-      - {fileID: 4333283870218021683, guid: 2259815bb339a2e4f8330ff4c178f35b, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: f9199bd3e48787b4fb6d84a9982997ce, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.122395836
-        y: 0.2783203
-        width: 0.703125
-        height: 0.43945312
+        x: 0.17578125
+        y: 0.2734375
+        width: 0.70963544
+        height: 0.45117188
     - MonsterId: lumink
       Stages:
-      - {fileID: -2690792559708188323, guid: 59c7cd74e538ae143966f8bfbf267c9d, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 7d6ca542b69ee524a901d18af4bee939, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.10546875
-        y: 0.27246094
-        width: 0.76692706
-        height: 0.46289062
+        x: 0.08203125
+        y: 0.25390625
+        width: 0.7838542
+        height: 0.4951172
     - MonsterId: prismwyr
       Stages:
-      - {fileID: -2690792559708188323, guid: fc7585e3ad8169f47a0ade7b462a831b, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 3ad3e25e914cb314489404a183270d97, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.063802086
-        y: 0.21972656
-        width: 0.8333334
-        height: 0.57128906
+        x: 0.083333336
+        y: 0.20898438
+        width: 0.8177084
+        height: 0.58496094
   - WorldId: umbral-hollow
     DisplayName: Umbral Hollow
     Background: {fileID: 366372826, guid: e9fd1db35457f5349a3dcc6a22b0a358, type: 3}
@@ -391,54 +391,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: duskmink
       Stages:
-      - {fileID: -2690792559708188323, guid: 7028e63ff99279d44a4b7480bd51efac, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 435bd1a3bc130904eab87e06dd283b59, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.06901041667
-        y: 0.205078125
-        width: 0.8606770833
-        height: 0.5908203125
+        x: 0.059895832
+        y: 0.24707031
+        width: 0.8684896
+        height: 0.5029297
     - MonsterId: noctyra
       Stages:
-      - {fileID: -2690792559708188323, guid: 816fb6dea4846324a8d77e5fbbede53f, type: 3}
-      StageNumbers: 03000000
+      - {fileID: 4333283870218021683, guid: 7437cf770432da446b698600bdc02bfb, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.06901041667
-        y: 0.17578125
-        width: 0.8606770833
-        height: 0.6484375
+        x: 0.08203125
+        y: 0.20605469
+        width: 0.8359375
+        height: 0.57714844
     - MonsterId: shadillo
       Stages:
-      - {fileID: -2690792559708188323, guid: 1a56c35e7efc79143a1b56aa5008d30d, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 812902d3c75360d44b78ff9d2e4d0bd1, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.06770833333
-        y: 0.1630859375
-        width: 0.8619791667
-        height: 0.673828125
+        x: 0.065104164
+        y: 0.23242188
+        width: 0.8515625
+        height: 0.5214844
     - MonsterId: twilup
       Stages:
-      - {fileID: 9207541054723020084, guid: 0ef3267a28d72ba4ea9af8f2095ee69f, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: e2d932930b50cfd4ba61f11f8df23e21, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.06770833333
-        y: 0.17578125
-        width: 0.8645833333
-        height: 0.6484375
+        x: 0.057291668
+        y: 0.24902344
+        width: 0.77734375
+        height: 0.52441406
     - MonsterId: vesperbat
       Stages:
-      - {fileID: -2690792559708188323, guid: 93607331f03488440bfefdf939e6a3fc, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 1ebcc42e581772a41b8c2d85809d3ecc, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.06770833333
-        y: 0.25
-        width: 0.86328125
-        height: 0.498046875
+        x: 0.1015625
+        y: 0.26660156
+        width: 0.8072917
+        height: 0.45898438
   - WorldId: venomfen-marsh
     DisplayName: Venomfen Marsh
     Background: {fileID: -188522251, guid: 31e8627f6b80cd0418e060e365a89f3e, type: 3}
@@ -451,54 +451,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: hoardlet
       Stages:
-      - {fileID: -2690792559708188323, guid: 251475e45866c5b439cb279d97974061, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 62df61099ab1e344bbf72f4a64cd71fc, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.098958336
-        y: 0.21484375
-        width: 0.8294271
-        height: 0.5488281
+        x: 0.27083334
+        y: 0.29882812
+        width: 0.5143229
+        height: 0.41015625
     - MonsterId: mirecoil
       Stages:
-      - {fileID: 9207541054723020084, guid: e82b1c41416ba0343834e78602d1bce3, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 6161a436c658dd94b843a473dd41eafe, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.12890625
-        y: 0.26464844
-        width: 0.68619794
-        height: 0.4453125
+        x: 0.18619792
+        y: 0.32421875
+        width: 0.55859375
+        height: 0.31835938
     - MonsterId: stinglet
       Stages:
-      - {fileID: -2690792559708188323, guid: 133141814044fe045a6543f5d78d00f3, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 89c820568dfcc9447bc6e32a25325c8a, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.091145836
-        y: 0.2265625
-        width: 0.8151042
-        height: 0.546875
+        x: 0.18619792
+        y: 0.28027344
+        width: 0.6276041
+        height: 0.4453125
     - MonsterId: toxitoad
       Stages:
-      - {fileID: -2690792559708188323, guid: 29aa061e0ebc2444595017a8ef7e027f, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 4fddc97eaf2166a4db26fa1911c22ed2, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.0703125
-        y: 0.203125
-        width: 0.8333333
-        height: 0.58984375
+        x: 0.05859375
+        y: 0.2109375
+        width: 0.8776042
+        height: 0.5205078
     - MonsterId: venslug
       Stages:
-      - {fileID: -204359854808501785, guid: 06bbdc310bf19b74fb7d32516e60a2ed, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 80e59da216d159845bb9c2e7440265da, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.09375
-        y: 0.25585938
-        width: 0.8020833
-        height: 0.4921875
+        x: 0.119791664
+        y: 0.2685547
+        width: 0.7955729
+        height: 0.45214844
   - WorldId: astral-reverie
     DisplayName: Astral Reverie
     Background: {fileID: 667188360, guid: 31350c6ffb2160b4a9f63123b4867860, type: 3}
@@ -511,54 +511,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: lunabun
       Stages:
-      - {fileID: -2690792559708188323, guid: b7c0bf0bf7d9bb84d975c35c67c5c57e, type: 3}
-      StageNumbers: 03000000
-      Visible:
-      - serializedVersion: 2
-        x: 0.095052086
-        y: 0.14648438
-        width: 0.80078125
-        height: 0.7480469
-    - MonsterId: mistfoal
-      Stages:
-      - {fileID: -2690792559708188323, guid: 9fd02986c8bbee24bab20f8b9229d122, type: 3}
-      StageNumbers: 03000000
-      Visible:
-      - serializedVersion: 2
-        x: 0.08984375
-        y: 0.203125
-        width: 0.82161456
-        height: 0.6035156
-    - MonsterId: orblet
-      Stages:
-      - {fileID: -2690792559708188323, guid: f249573c0d399a643b3dbcac7ba9f2c4, type: 3}
-      StageNumbers: 03000000
-      Visible:
-      - serializedVersion: 2
-        x: 0.09765625
-        y: 0.18945312
-        width: 0.79296875
-        height: 0.6308594
-    - MonsterId: riddlekit
-      Stages:
-      - {fileID: -2690792559708188323, guid: dcf5e404ab57d8a4ba977645c7dae2dc, type: 3}
-      StageNumbers: 03000000
-      Visible:
-      - serializedVersion: 2
-        x: 0.1015625
-        y: 0.19335938
-        width: 0.7786458
-        height: 0.625
-    - MonsterId: somni
-      Stages:
-      - {fileID: -2690792559708188323, guid: f13950f5d2e85174198a8e37f1f146a8, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: d7db4b40db4dc0446803d3ca77143b2e, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
         x: 0.13802083
-        y: 0.20117188
-        width: 0.765625
-        height: 0.58691406
+        y: 0.22460938
+        width: 0.77994794
+        height: 0.5263672
+    - MonsterId: mistfoal
+      Stages:
+      - {fileID: -2690792559708188323, guid: 30936778ecd7f234181cf2846d701ae4, type: 3}
+      StageNumbers: 05000000
+      Visible:
+      - serializedVersion: 2
+        x: 0.09765625
+        y: 0.21289062
+        width: 0.85807294
+        height: 0.5800781
+    - MonsterId: orblet
+      Stages:
+      - {fileID: -2690792559708188323, guid: 4879470c4cc2be340ab03f35f613bf98, type: 3}
+      StageNumbers: 05000000
+      Visible:
+      - serializedVersion: 2
+        x: 0.122395836
+        y: 0.26660156
+        width: 0.7552084
+        height: 0.48535156
+    - MonsterId: riddlekit
+      Stages:
+      - {fileID: 185051752804244990, guid: c2047e24aab614b4883d22384c3bf968, type: 3}
+      StageNumbers: 05000000
+      Visible:
+      - serializedVersion: 2
+        x: 0.063802086
+        y: 0.22753906
+        width: 0.8151042
+        height: 0.51660156
+    - MonsterId: somni
+      Stages:
+      - {fileID: -2690792559708188323, guid: 003521cad5f3f934da7acae8b546f38f, type: 3}
+      StageNumbers: 05000000
+      Visible:
+      - serializedVersion: 2
+        x: 0.095052086
+        y: 0.23925781
+        width: 0.83984375
+        height: 0.4892578
   - WorldId: verdant-reach
     DisplayName: Verdant Reach
     Background: {fileID: 21300000, guid: a1bc929f6e66c1c4fb19d0d6a380ffe2, type: 3}
@@ -568,54 +568,54 @@ MonoBehaviour:
     Monsters:
     - MonsterId: leafkit
       Stages:
-      - {fileID: -2690792559708188323, guid: 276987d5a0d5c65499caa603913b5eb5, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 3dbd53e12aa09554dbd9f0dfbbbb94ac, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.23828125
-        y: 0.3251953
-        width: 0.5234375
-        height: 0.35058594
+        x: 0.076822914
+        y: 0.19433594
+        width: 0.84765625
+        height: 0.6113281
     - MonsterId: barkskip
       Stages:
-      - {fileID: 9207541054723020084, guid: 4edcd5171cb88c246902a1bab50b3752, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: e9da87e4e11b2a84f9df9988801a026d, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.26822916
-        y: 0.35253906
-        width: 0.4622396
-        height: 0.2939453
+        x: 0.04296875
+        y: 0.19042969
+        width: 0.88411456
+        height: 0.57910156
     - MonsterId: bramblekin
       Stages:
-      - {fileID: 2622741462206141062, guid: 687c96a8fe1327c4bb6bab39b34fde9f, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 228e3dbb7b21d054e935796f7f321278, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.27604166
-        y: 0.2890625
-        width: 0.4466146
-        height: 0.42285156
+        x: 0.079427086
+        y: 0.19726562
+        width: 0.8411459
+        height: 0.60546875
     - MonsterId: mosshellet
       Stages:
-      - {fileID: -2690792559708188323, guid: 074b2ff87f944154e919dd82c5be5583, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 20400ad04aa580c48b7d7bed83cdbb9c, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.21354167
-        y: 0.296875
-        width: 0.57161456
-        height: 0.40625
+        x: 0.072916664
+        y: 0.20703125
+        width: 0.85286456
+        height: 0.5908203
     - MonsterId: tuskroot
       Stages:
-      - {fileID: -2690792559708188323, guid: ed4489024be98c14ba9ff8ba8e38445f, type: 3}
-      StageNumbers: 03000000
+      - {fileID: -2690792559708188323, guid: 2aa36636a6179624f90b9e8267220f54, type: 3}
+      StageNumbers: 05000000
       Visible:
       - serializedVersion: 2
-        x: 0.19270833
-        y: 0.2705078
-        width: 0.61588544
-        height: 0.45898438
+        x: 0.067708336
+        y: 0.23828125
+        width: 0.86328125
+        height: 0.52734375
   - WorldId: terra-crown-badlands
     DisplayName: Terra Crown Badlands
     Background: {fileID: -1646483418, guid: d510257fadbd0a141a1fdcd1b721e812, type: 3}

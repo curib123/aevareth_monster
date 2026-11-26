@@ -13,25 +13,22 @@ namespace Aevareth.Adventure
             return Math.Max(1, Math.Min(MaxLevel, level));
         }
 
-        public const int MaxEvolutionStage = 3;
-
-        public static int EvolutionStageForLevel(int level, int stageCount = MaxEvolutionStage)
+        public static int EvolutionStageForLevel(int level, int stageCount = 5)
         {
-            var rules = GameBalance.Current;
-            int stage = level >= rules.EvolutionThree ? 3 : level >= rules.EvolutionTwo ? 2 : 1;
+            return Math.Min(4, LegacyEvolutionStageForLevel(level, stageCount));
+        }
+
+        // Preserve the historical training budget and already-earned legacy forms.
+        internal static int LegacyEvolutionStageForLevel(int level, int stageCount = 5)
+        {
+            int value = ClampLevel(level);
+            var rules=GameBalance.Current;
+            int stage = value >= rules.EvolutionFive ? 5 : value >= rules.EvolutionFour ? 4 : value >= rules.EvolutionThree ? 3 : value >= rules.EvolutionTwo ? 2 : 1;
             return Math.Min(Math.Max(1, stageCount), stage);
         }
 
-        public static int PointBudget(int level)
-        {
-            int value = ClampLevel(level);
-            var rules = GameBalance.Current;
-            // Training milestones preserve earned allocations independently of the form cap.
-            int milestones = EvolutionStageForLevel(value) - 1;
-            if (value >= rules.TrainingBonusLevelOne) milestones++;
-            if (value >= rules.TrainingBonusLevelTwo) milestones++;
-            return value - 1 + 5 * milestones;
-        }
+        public static int PointBudget(int level, int stageCount = 5) => ClampLevel(level) - 1 +
+            5 * (LegacyEvolutionStageForLevel(level, stageCount) - 1);
 
         public static int ExperienceForLevel(int level)
         {

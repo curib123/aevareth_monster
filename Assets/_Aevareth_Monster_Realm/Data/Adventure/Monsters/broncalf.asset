@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: broncalf
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: broncalf
-  DisplayName: Blazebud
-  FamilyDescription: A flame larva that spins a warm cocoon and emerges with bright
-    patterned wings.
+  DisplayName: Broncalf
+  FamilyDescription: Broncalves rest on sun-warmed stone and explore the foothills
+    in small groups, their coats glowing like banked embers.
   Element: 2
   SkillProgression:
   - fire-cinder-brand
@@ -33,11 +33,27 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 705f2eb2a6c553e4b9889f5c09eab604, type: 3}
   - {fileID: 9207541054723020084, guid: 7c4287d3a864a9d409cd0ecc45f83c57, type: 3}
   - {fileID: -2690792559708188323, guid: f1f55c67b09e20c4694b55371faa0d57, type: 3}
+  - {fileID: -2690792559708188323, guid: 39f828a8f35dbae4abff112dcae801ea, type: 3}
+  - {fileID: -2690792559708188323, guid: 7ba56412ea67acd439f03b106e8a41c0, type: 3}
   EvolutionBack:
   - {fileID: -2690792559708188323, guid: 705f2eb2a6c553e4b9889f5c09eab604, type: 3}
   - {fileID: 9207541054723020084, guid: 7c4287d3a864a9d409cd0ecc45f83c57, type: 3}
   - {fileID: -2690792559708188323, guid: f1f55c67b09e20c4694b55371faa0d57, type: 3}
+  - {fileID: -2690792559708188323, guid: 39f828a8f35dbae4abff112dcae801ea, type: 3}
+  - {fileID: -2690792559708188323, guid: 7ba56412ea67acd439f03b106e8a41c0, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

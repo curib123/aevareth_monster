@@ -8,15 +8,18 @@ owned by their existing authorities.
 
 ## Data and fitting
 
-The authored registry contains 342 canonical sprites across 114 families. Each
-family has three stages with shared front and back artwork. Ancient Guardian
-opponents use Stage 3.
+The authored registry contains 800 front/back sprites: all five produced forms
+of all 80 families. Ancients retain all their artwork but remain locked to their
+existing fifth gameplay form. No monster images, sprite GUIDs, definitions or
+manifest entries were removed or regenerated.
 
 | Stage | Shared multiplier | Nominal world longest body axis |
 | --- | ---: | ---: |
 | 1 | 0.50 | 1.00 units |
 | 2 | 0.67 | 1.34 units |
 | 3 | 0.85 | 1.70 units |
+| 4 | 1.10 | 2.20 units |
+| 5 | 1.40 | 2.80 units |
 
 The nominal world values use a 2.5-unit square reference and World fill 0.8.
 Narrower container constraints and family proportions can reduce the fitted

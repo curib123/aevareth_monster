@@ -103,7 +103,7 @@ namespace Aevareth.Tests.PlayMode
                         .Single(item => item.Element == element);
                     var monster = map.EncounterPool.First(item => item.Type == MonsterType.Common);
                     float previous = 0f;
-                    for (int form = 1; form <= MonsterGrowth.MaxEvolutionStage; form++)
+                    for (int form = 1; form <= 5; form++)
                     {
                         int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == form);
                         stage.Configure(map, monster, monster, level, level);

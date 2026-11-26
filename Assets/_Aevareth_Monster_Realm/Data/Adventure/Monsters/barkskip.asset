@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: barkskip
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
-  DisplayName: Cloverpup
-  FamilyDescription: A woodland pup whose fern mane and flowering boughs grow as
-    it learns to guard its pack.
+  DisplayName: Fawnleaf
+  FamilyDescription: A woodland stag whose branch antlers bloom into an ancient living crown.
   Element: 0
   SkillProgression:
   - grass-leaf-dart
@@ -33,11 +32,27 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: d0a526fc642c4344ba2311155dfb695a, type: 3}
   - {fileID: -143640507430623617, guid: 51d8d0084990e49458bb156fcf733fdf, type: 3}
   - {fileID: 9207541054723020084, guid: 4edcd5171cb88c246902a1bab50b3752, type: 3}
+  - {fileID: 5985239058471163646, guid: ad7324fb97a26e2488ffb9261570025e, type: 3}
+  - {fileID: -2690792559708188323, guid: e9da87e4e11b2a84f9df9988801a026d, type: 3}
   EvolutionBack:
   - {fileID: -2690792559708188323, guid: d0a526fc642c4344ba2311155dfb695a, type: 3}
   - {fileID: -143640507430623617, guid: 51d8d0084990e49458bb156fcf733fdf, type: 3}
   - {fileID: 9207541054723020084, guid: 4edcd5171cb88c246902a1bab50b3752, type: 3}
+  - {fileID: 5985239058471163646, guid: ad7324fb97a26e2488ffb9261570025e, type: 3}
+  - {fileID: -2690792559708188323, guid: e9da87e4e11b2a84f9df9988801a026d, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

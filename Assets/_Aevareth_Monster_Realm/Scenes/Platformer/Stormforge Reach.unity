@@ -372,6 +372,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.39999992
       objectReference: {fileID: 0}
+    - target: {fileID: 3869817885178889841, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2690792559708188323, guid: c6e6f9e2492743c48881532917fff118, type: 3}
     - target: {fileID: 4435204961606518557, guid: 63c7fcf28b9e637459ba690cb55a7491, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.19717216

@@ -60,9 +60,9 @@ namespace Aevareth.Tests.EditMode
         [TestCase(90, 1)]
         [TestCase(91, 2)]
         [TestCase(92, 3)]
-        [TestCase(93, 3)]
-        [TestCase(94, 3)]
-        [TestCase(100, 3)]
+        [TestCase(93, 4)]
+        [TestCase(94, 5)]
+        [TestCase(100, 5)]
         public void HighLevelCaptureAdvancesAtMostOneStageForEachLaterEarnedLevel(int level, int expected)
         {
             var session = Write(Fixture(level, 1, 90));
@@ -76,7 +76,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(31, 2)]
         [TestCase(32, 3)]
         [TestCase(39, 3)]
-        [TestCase(40, 3)]
+        [TestCase(40, 4)]
         public void CapturedFormCannotAdvanceBeyondItsLevelEligibility(int level, int expected)
         {
             var session = Write(Fixture(level, 1, 30));
@@ -86,13 +86,13 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void AcquiredLevelResetDoesNotEraseTheFormActuallyCaptured()
         {
-            var session = Write(Fixture(1, 3, 1));
+            var session = Write(Fixture(1, 4, 1));
             Assert.That(_monster.GetEvolutionStage(1), Is.EqualTo(1));
-            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(3));
-            Assert.That(session.Progress.GetMonsterStage(_monster, 2), Is.EqualTo(3));
-            Assert.That(session.Progress.GetMonsterStage(_monster, 80), Is.EqualTo(3));
+            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(4));
+            Assert.That(session.Progress.GetMonsterStage(_monster, 2), Is.EqualTo(4));
+            Assert.That(session.Progress.GetMonsterStage(_monster, 80), Is.EqualTo(5));
             Assert.That(session.Save(), Is.True, session.LastError);
-            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_monster), Is.EqualTo(3));
+            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_monster), Is.EqualTo(4));
         }
 
         [Test]
@@ -103,7 +103,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(3));
             _monster.Type = MonsterType.AncientGuardian;
             Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(1));
-            Assert.That(_monster.GetEvolutionStage(90), Is.EqualTo(3), "The guardian encounter keeps its forced form.");
+            Assert.That(_monster.GetEvolutionStage(90), Is.EqualTo(5), "The guardian encounter keeps its forced form.");
         }
 
         [Test]
@@ -116,11 +116,11 @@ namespace Aevareth.Tests.EditMode
             var session = Write(fixture);
             string original = File.ReadAllText(_path);
             Assert.That(session.LastError, Is.Empty);
-            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(3));
+            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(5));
             Assert.That(session.Progress.GetWildEncounterGeneration("form-world", "wild"), Is.Zero);
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
             Assert.That(session.Save(), Is.True, session.LastError);
-            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_monster), Is.EqualTo(3));
+            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_monster), Is.EqualTo(5));
         }
 
         [TestCase(0, 90)]
@@ -148,12 +148,12 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void LevelOneCaptureAnchorMayUseTheDefaultZeroExperience()
         {
-            var fixture = Fixture(1, 3, 1);
+            var fixture = Fixture(1, 4, 1);
             fixture.monsterExperience = null;
             var session = Write(fixture);
             Assert.That(session.LastError, Is.Empty);
             Assert.That(session.Progress.GetMonsterLevel(_monster.Id), Is.EqualTo(1));
-            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(3));
+            Assert.That(session.Progress.GetMonsterStage(_monster), Is.EqualTo(4));
         }
 
         [Test]
@@ -192,12 +192,12 @@ namespace Aevareth.Tests.EditMode
             var catalog = TrainingScenario(out var map, out var enemy, out var commerce);
             var monsters = new[] { _monster, enemy };
             var node = map.Nodes[0];
-            node.WildEvolutionStageWeights = new[] { 1, 0, 0 };
+            node.WildEvolutionStageWeights = new[] { 1, 0, 0, 0, 0 };
             Assert.That(session.TryInitializeAdventure(catalog, commerce, _monster.Id, monsters, new[] { map }), Is.True, session.LastError);
             Assert.That(session.VisitNode(map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.CreateBattle(_monster.Id, monsters, 1).EnemyStage, Is.EqualTo(1));
             node.Level = 1;
-            node.WildEvolutionStageWeights = new int[3];
+            node.WildEvolutionStageWeights = new int[5];
             var loaded = new WorldSession(_path);
             Assert.That(loaded.TryInitializeAdventure(catalog, commerce, _monster.Id, monsters, new[] { map }), Is.True, loaded.LastError);
             string original = File.ReadAllText(_path);
@@ -218,7 +218,7 @@ namespace Aevareth.Tests.EditMode
             var catalog = TrainingScenario(out var map, out var enemy, out var commerce);
             Assert.That(session.TryInitializeAdventure(catalog, commerce, _monster.Id, new[] { _monster, enemy }, new[] { map }), Is.True, session.LastError);
             var node = map.Nodes[0];
-            node.WildEvolutionStageWeights = new int[3];
+            node.WildEvolutionStageWeights = new int[5];
             string original = File.ReadAllText(_path);
             Assert.That(session.TryGetWildEncounterPreview(map, node, out _, out _, out _), Is.False);
             Assert.That(session.VisitNode(map, node.Id, 1), Is.EqualTo(NodeVisitResult.Locked));
@@ -260,7 +260,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Encounter.Level, Is.EqualTo(level));
             Assert.That(session.Encounter.Stage, Is.EqualTo(stage));
             session.CancelEncounter();
-            node.WildEvolutionStageWeights = new int[3];
+            node.WildEvolutionStageWeights = new int[5];
             string original = File.ReadAllText(_path);
             Assert.That(session.TryBeginAdventureChallenge(catalog, "fixture-challenge", new[] { map }, monsters, _monster.Id), Is.False);
             Assert.That(session.Encounter, Is.Null);
@@ -433,7 +433,7 @@ namespace Aevareth.Tests.EditMode
             map = Map(enemy, 90);
             map.Id = "verdant-reach";
             map.Nodes[0].ScenarioEncounterId = "fixture-training";
-            map.Nodes[0].WildEvolutionStageWeights = new[] { 1, 1, 1 };
+            map.Nodes[0].WildEvolutionStageWeights = new[] { 1, 1, 1, 1, 1 };
             var story = ScriptableObject.CreateInstance<RealmWorldStory>();
             _assets.Add(story);
             story.WorldId = map.Id;
@@ -477,7 +477,7 @@ namespace Aevareth.Tests.EditMode
             monster.Id = monster.DisplayName = id;
             monster.Element = MapElement.Grass;
             monster.MaxHp = 60; monster.Attack = 12; monster.Defence = 8;
-            monster.EvolutionFront = new Sprite[3];
+            monster.EvolutionFront = new Sprite[5];
             monster.SkillProgression = new[] { BattleSkills.ForElement(monster.Element)[0].Id };
             monster.SkillUnlockLevels = new[] { 1 };
             return monster;
@@ -488,7 +488,7 @@ namespace Aevareth.Tests.EditMode
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             _assets.Add(map); map.Id = "form-world"; map.EncounterPool = new[] { enemy };
             map.Nodes = new[] { new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild, Level = level,
-                AllowReplay = true, WildEvolutionStageWeights = new[] { 1, 0, 0 }, NeighborNodeIds = new[] { "rest" } },
+                AllowReplay = true, WildEvolutionStageWeights = new[] { 1, 0, 0, 0, 0 }, NeighborNodeIds = new[] { "rest" } },
                 new MapNodeDefinition { Id = "rest", NeighborNodeIds = new[] { "wild" } } };
             return map;
         }

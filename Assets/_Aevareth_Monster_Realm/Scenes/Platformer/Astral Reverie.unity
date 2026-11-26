@@ -460,6 +460,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5283900237673437358, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2690792559708188323, guid: d7db4b40db4dc0446803d3ca77143b2e, type: 3}
     - target: {fileID: 5313902187167389808, guid: 770afd0475b8f474bb9fac4b8abbdb61, type: 3}
       propertyPath: _bounds.width
       value: 919.46063

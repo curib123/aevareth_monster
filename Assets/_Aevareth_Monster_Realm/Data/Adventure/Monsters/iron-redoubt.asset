@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: iron-redoubt
   DisplayName: Iron Redoubt
   FamilyDescription: Iron Redoubt is a steel rhinoceros of the metal element, growing
-    through three distinct forms.
+    through five distinct forms.
   Element: 13
+  UltimateRelicId: 
   SkillProgression:
   - electric-tidecall-arc
   - electric-chainspark-lash
@@ -36,11 +37,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 19df3d7ae4ccf3d45886529e1adf08bd, type: 3}
   - {fileID: 21300000, guid: 25cacba89eee25546bf13d57f3b047fb, type: 3}
   - {fileID: 21300000, guid: 786a24369c33a7a42be45d17ff085898, type: 3}
+  - {fileID: 21300000, guid: 2e35da0743fd17749a73f1656bc21552, type: 3}
+  - {fileID: 21300000, guid: abe2e4f86d0233242ac1431ee1772396, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 19df3d7ae4ccf3d45886529e1adf08bd, type: 3}
   - {fileID: 21300000, guid: 25cacba89eee25546bf13d57f3b047fb, type: 3}
   - {fileID: 21300000, guid: 786a24369c33a7a42be45d17ff085898, type: 3}
+  - {fileID: 21300000, guid: 2e35da0743fd17749a73f1656bc21552, type: 3}
+  - {fileID: 21300000, guid: abe2e4f86d0233242ac1431ee1772396, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -73,4 +90,4 @@ MonoBehaviour:
   AcquiredLevelOverride: 1
   EncounterLevelRule: 0
   AcquiredLevelRule: 0
-  LockedEvolutionStage: 3
+  LockedEvolutionStage: 5

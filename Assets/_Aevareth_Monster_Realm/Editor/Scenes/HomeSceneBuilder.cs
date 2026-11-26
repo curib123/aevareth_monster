@@ -222,7 +222,7 @@ namespace Aevareth.Editor
             Image starterPortrait = CreateImage("Starter Portrait", safe, leafkit);
             starterPortrait.preserveAspect = true;
             Text characterName = Label("CharacterName", safe, "Wanderer", 40, headingFont, true);
-            Text starterName = Label("StarterName", safe, "Silkbud", 40, headingFont, true);
+            Text starterName = Label("StarterName", safe, "Leafkit", 40, headingFont, true);
             Text bondLabel = Label("Bond", safe, "A new adventure. A lasting bond.", 29);
             bondLabel.color = new Color(0.85f, 0.80f, 0.69f);
 

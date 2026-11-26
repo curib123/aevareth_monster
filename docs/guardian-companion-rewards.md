@@ -15,15 +15,17 @@ definition carries a different acquisition-level override.
 
 `WorldSession` creates the existing form anchor with `stage=1` and `level=1`.
 `WorldProgress.GetMonsterStage` then uses companion eligibility. With the default balance
-profile and three produced forms, the milestones are:
+profile and five produced forms, the milestones are:
 
 | Companion level | Stage |
 | --- | --- |
 | 1–9 | 1 |
 | 10–19 | 2 |
-| 20–100 | 3 |
+| 20–39 | 3 |
+| 40–100 | 4 |
+| Matching ultimate-evolution relic used on Stage 4 | 5 |
 
-Guardian opponents continue using their authored encounter level and forced Stage 3.
+Guardian opponents continue using their authored encounter level and forced Stage 5.
 `GetEvolutionStage` and `ResolveEvolutionStage` retain that encounter contract. Explicit
 owned forms use `ResolveCompanionEvolutionStage`; player party creation, checkpoints,
 artwork, cards and Codex follow the saved companion form. Codex can preview all produced
@@ -38,7 +40,7 @@ battles and reloads. Releasing a claimed guardian does not create another reward
 An already owned guardian keeps its earned level, stats, skills, HP and form. If an unclaimed
 species has retained progress from an earlier release, an actual new victory may restore
 ownership while preserving that progress. The level-1 rule applies to fresh rewards; it must
-never reset a trained companion. Legacy guardians without a form anchor use Stage 3.
+never reset a trained companion. Legacy guardians without a form anchor retain Stage 5.
 
 Before a Boss challenge, capacity checks reserve room for all unclaimed, unique guardian
 species against a copied roster, including the existing per-element limit. The victory path
@@ -71,9 +73,12 @@ monster observations do not prove a historical guardian victory.
 
 ## Save compatibility and validation
 
-World schema 20 introduced Stage 1 Guardian reward anchors using the existing form fields.
-Schema 22 caps battlefield and owned forms at Stage 3. Saved Stage 4 and 5 anchors and
-checkpoint entries load as Stage 3. Portable saves share the same migration.
+World schema 20 reuses the schema-19 form fields. The version change protects newly earned
+low-form guardians and player checkpoints from older clients that force all guardians to
+Stage 5. Readers still accept schemas 1–19; existing forms and battle checkpoints preserve
+their legacy behavior until a new reward creates an explicit companion anchor. Portable
+saves carry the same canonical world document. Schema 21 records the existing ultimate-form
+rules for progression through Stage 4 and relic-driven Stage 5.
 
 Focused EditMode fixtures cover fresh rewards, whole-team rewards, repeat protection,
 capacity, transactional rollback, historical reconciliation, owned form growth, player/enemy
@@ -84,7 +89,7 @@ existing reward, progression and save fixtures in a closed Unity batch Editor wi
 ## Campaign Guardian roster
 
 Tap the Guardian artwork within reach on its authored platformer course to open its Boss
-challenge. Bosses use Stage 3. A first successful victory awards the Stage 1 companion
+challenge. Bosses use Stage 5. A first successful victory awards the Stage 1 companion
 through the existing Guardian reward transaction. The 14 new Guardian stops are independent
 of the passage and convergence milestone nodes. This roster covers Chapters I–XXIV.
 Aevareth Origin Realm continues as the endless chapter.
@@ -119,7 +124,8 @@ Aevareth Origin Realm continues as the endless chapter.
 The built-in image tool produced each five-form sheet. The reviewed source sheets and prompts
 are in `tools/artwork/guardian-world-families/`. The ten original Guardian families retain
 their species IDs and serialized sprite identities, with their previous 50 PNGs and metadata
-in `tools/artwork/monster-batches/archive/20261126-guardians/`.
+in `tools/artwork/monster-batches/archive/20261126-guardians/`. Hybrid Guardians use the
+existing ultimate-evolution relic for their own world.
 
 Closed Windows batch validation passed 108 focused EditMode tests. These checked the
 saved course bindings, nearby floor support, checkpoints, encounters, reward compatibility

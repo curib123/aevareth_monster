@@ -43,50 +43,6 @@ def inspect_pixels(path, allow_canonical_canvas=False):
                     visibleBounds=list(bounds), sha256=batches.digest(path))
 
 
-def make_plan(root, canonical_path, schema_version=1, **fields):
-    return dict(schemaVersion=schema_version, canonicalManifestSha256=batches.digest(canonical_path),
-                families=[], protectedDefinitions=[
-                    dict(path=definition.relative_to(root).as_posix(), sha256=batches.digest(definition))
-                    for definition in sorted((root / batches.DEFINITIONS).glob("*.asset"))
-                ], **fields)
-
-
-def finish_plan(root, output_path, plan, updated, copies):
-    sizes = {}
-    batches.require(len({family["name"].casefold() for family in updated["monsters"]}) == len(updated["monsters"]),
-                    "Updated names collide with retained family names")
-    for family in updated["monsters"]:
-        for stage in family["stages"]:
-            details = stage["inspection"]["canonical"]
-            key = f"{details['width']}x{details['height']}"
-            sizes[key] = sizes.get(key, 0) + 1
-    total = sum(sizes.values())
-    updated["production"].update(familyCount=len(updated["monsters"]), targetStageCount=total,
-                                 targetSpriteCount=total, readySpriteCount=total, pendingSpriteCount=0,
-                                 readyFamilyCount=len(updated["monsters"]), nativeSizes=sizes, complete=False,
-                                 migrationStatus="reviewed-update-awaiting-native-validation")
-    # Publish all receipts together, leaving no importable plan if staging fails.
-    temporary = output_path.with_name(output_path.name + ".staging")
-    temporary.mkdir(parents=True)
-    try:
-        for source, destination in copies:
-            staged = temporary / destination.relative_to(output_path)
-            staged.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, staged)
-            batches.require(batches.digest(source) == batches.digest(staged), "Copy changed reviewed input bytes")
-        prepared = temporary / "canonical-manifest.json"
-        batches.write_json(prepared, updated)
-        plan.update(preparedCanonicalManifestPath=(output_path / prepared.name).relative_to(root).as_posix(),
-                    preparedCanonicalManifestSha256=batches.digest(prepared))
-        batches.write_json(temporary / "import-plan.json", plan)
-        batches.require(not output_path.exists(), "Preserve the existing update receipt")
-        temporary.rename(output_path)
-    finally:
-        if temporary.exists():
-            shutil.rmtree(temporary)
-    return plan
-
-
 def prepare(root, mapping_path, staging_path, output_path):
     root = root.resolve()
     mapping_path, staging_path, output_path = (path.resolve() for path in (mapping_path, staging_path, output_path))
@@ -103,8 +59,10 @@ def prepare(root, mapping_path, staging_path, output_path):
     existing = {family["id"]: family for family in updated["monsters"]}
     names = {family["displayName"] for family in families}
     batches.require(len(names) == len(families), "Each updated family needs a distinct display name")
-    plan = make_plan(root, canonical_path)
-    copies = [(mapping_path, output_path / "mapping.json")]
+    plan = dict(schemaVersion=1, canonicalManifestSha256=batches.digest(canonical_path), families=[], protectedDefinitions=[])
+    for definition in sorted((root / batches.DEFINITIONS).glob("*.asset")):
+        plan["protectedDefinitions"].append(dict(path=definition.relative_to(root).as_posix(), sha256=batches.digest(definition)))
+    copies = []
     sprite_hashes = set()
     for family in families:
         identity = family["familyId"]
@@ -142,7 +100,7 @@ def prepare(root, mapping_path, staging_path, output_path):
         item = dict(id=identity, name=family["displayName"], element=ELEMENTS[element],
                     type=MONSTER_TYPES[family["monsterType"]], isNew=is_new, artOnly=art_only,
                     definitionPath=definition_relative, stages=[],
-                    description=f"{family['displayName']} is a {family['sourceSpecies']} of the {element.lower()} element, growing through three distinct forms.")
+                    description=f"{family['displayName']} is a {family['sourceSpecies']} of the {element.lower()} element, growing through five distinct forms.")
         if world_id:
             item.update(worldId=world_id, learnsetElement=ELEMENTS[learnset])
         if guardian_world_id:
@@ -155,8 +113,8 @@ def prepare(root, mapping_path, staging_path, output_path):
             batches.require(int(batches.scalar(text, "Element")) == item["element"] and
                             int(batches.scalar(text, "Type", "0")) == item["type"], "Existing gameplay classification changed")
             refs = batches.reference_array(text, "EvolutionFront")
-            batches.require(len(refs) == 3, "Retain the three supported forms")
-        record = existing[identity] if not is_new else dict(id=identity, finalStage=3, ready=True, stages=[])
+            batches.require(len(refs) == 5, "Retain all five original forms")
+        record = existing[identity] if not is_new else dict(id=identity, finalStage=5, ready=True, stages=[])
         if not art_only:
             record.update(name=item["name"], type=family["monsterType"],
                           identitySource=(output_path / "sources" / source_relative).relative_to(root).as_posix())
@@ -176,8 +134,8 @@ def prepare(root, mapping_path, staging_path, output_path):
             record.update(guardianWorldId=guardian_world_id, identitySource=provenance.as_posix())
         stages = sorted(family["stages"], key=lambda stage: stage["stage"])
         numbers = [stage["stage"] for stage in stages]
-        batches.require((bool(numbers) and numbers == sorted(set(numbers) & set(range(1, 4))))
-                        if art_only else numbers == [1, 2, 3], "Invalid reviewed stage mapping")
+        batches.require((bool(numbers) and numbers == sorted(set(numbers) & set(range(1, 6))))
+                        if art_only else numbers == [1, 2, 3, 4, 5], "Invalid reviewed stage mapping")
         for stage in stages:
             number = stage["stage"]
             stem = staging_path / family["sourceElementFolder"] / source_relative.stem / f"stage-{number}"
@@ -185,7 +143,7 @@ def prepare(root, mapping_path, staging_path, output_path):
             batches.require(all(path.is_file() for path in (image_path, review_path, prompt_path)),
                             f"Missing generated image, review or prompt: {identity}/{number}")
             review = json.loads(review_path.read_text(encoding="utf-8-sig"))
-            pixels = inspect_pixels(image_path, allow_canonical_canvas=not is_new or bool(world_id or guardian_world_id))
+            pixels = inspect_pixels(image_path, allow_canonical_canvas=art_only or bool(world_id or guardian_world_id))
             batches.require(review.get("approved") is True and all(review.get(flag) is True for flag in REVIEW_FLAGS),
                             f"Full visual approval required: {identity}/{number}")
             batches.require(review.get("sourceRelativePath") == source_relative.as_posix() and review.get("stage") == number and
@@ -212,7 +170,7 @@ def prepare(root, mapping_path, staging_path, output_path):
             item["stages"].append(form)
             sprite_name = f"{identity}_Stage{number:02d}"
             pixels.update(asset=target, spriteName=sprite_name)
-            entry = record["stages"][number - 1] if not is_new else dict(stage=number, isFinal=number == 3, evolvesTo=number + 1 if number < 3 else None)
+            entry = record["stages"][number - 1] if not is_new else dict(stage=number, isFinal=number == 5, evolvesTo=number + 1 if number < 5 else None)
             if not art_only:
                 entry.update(name=stage["name"], title=stage["title"], ready=True,
                              assets={view: target for view in ("front", "back", "canonical")})
@@ -225,7 +183,31 @@ def prepare(root, mapping_path, staging_path, output_path):
         if is_new:
             updated["monsters"].append(record)
         copies.append((source, output_path / "sources" / source_relative))
-    return finish_plan(root, output_path, plan, updated, copies)
+    sizes = {}
+    batches.require(len({family["name"].casefold() for family in updated["monsters"]}) == len(updated["monsters"]),
+                    "Updated names collide with retained family names")
+    for family in updated["monsters"]:
+        for stage in family["stages"]:
+            details = stage["inspection"]["canonical"]
+            key = f"{details['width']}x{details['height']}"
+            sizes[key] = sizes.get(key, 0) + 1
+    total = sum(sizes.values())
+    updated["production"].update(familyCount=len(updated["monsters"]), targetStageCount=total,
+                                 targetSpriteCount=total, readySpriteCount=total, pendingSpriteCount=0,
+                                 readyFamilyCount=len(updated["monsters"]), nativeSizes=sizes, complete=False,
+                                 migrationStatus="reviewed-update-awaiting-native-validation")
+    # Nothing is written until the entire update, including every visual review, passes preflight.
+    for source, destination in copies:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+        batches.require(batches.digest(source) == batches.digest(destination), "Copy changed original image/review bytes")
+    prepared = output_path / "canonical-manifest.json"
+    batches.write_json(prepared, updated)
+    plan.update(preparedCanonicalManifestPath=prepared.relative_to(root).as_posix(),
+                preparedCanonicalManifestSha256=batches.digest(prepared))
+    batches.write_json(output_path / "import-plan.json", plan)
+    shutil.copyfile(mapping_path, output_path / "mapping.json")
+    return plan
 
 
 def main():

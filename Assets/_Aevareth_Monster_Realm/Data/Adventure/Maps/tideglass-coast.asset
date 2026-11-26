@@ -4277,7 +4277,6 @@ MonoBehaviour:
     Dialogue: Pearl lights climb the dry ledges above the tide.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 0ce0ffc4ee8441940a39cd77cfce2f0a, type: 2}
     Level: 1
@@ -4325,7 +4324,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Ripplebell Habitat
+    Title: Aquafin Habitat
     Position: {x: 0.5079703, y: 0.2236842}
     FieldPosition: {x: 0.5079703, y: 0.2236842}
     Trigger: 3
@@ -4352,7 +4351,6 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: d4f0e864862d31d44b664e736794f484, type: 2}
     Level: 12
@@ -4363,7 +4361,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Tideglide Habitat
+    Title: Mantarill Habitat
     Position: {x: 0.50478214, y: 0.36124402}
     FieldPosition: {x: 0.50478214, y: 0.36124402}
     Trigger: 3
@@ -4390,7 +4388,6 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: e3a065986341d804587c736bd9c1e71e, type: 2}
     Level: 13
@@ -4401,7 +4398,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Tidepelt Habitat
+    Title: Rillkit Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4428,7 +4425,6 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 9ed4cd0fac3c67f418d360ebef05527b, type: 2}
     Level: 19
@@ -4439,7 +4435,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Brinescale Habitat
+    Title: Ringcoil Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4466,7 +4462,6 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 344ed62603413b940899fd89bf222968, type: 2}
     Level: 19
@@ -4477,7 +4472,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Pearlclasp Habitat
+    Title: Tideclaw Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4504,7 +4499,6 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: ad5629e8175831548976137c848f5583, type: 2}
     Level: 19
@@ -4515,7 +4509,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Ripplebell Habitat
+    Title: Aquafin Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4552,7 +4546,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Tideglide Habitat
+    Title: Mantarill Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3
@@ -4590,7 +4584,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Tidepelt Habitat
+    Title: Rillkit Habitat
     Position: {x: 0.79489905, y: 0.68241626}
     FieldPosition: {x: 0.79489905, y: 0.68241626}
     Trigger: 3

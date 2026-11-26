@@ -140,9 +140,9 @@ namespace Aevareth.Editor
             legendary = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + Legendaries[index] + ".asset");
             ValidateMonster(guardian, Guardians[index], map.Element, MonsterType.AncientGuardian, MonsterAcquisitionMethods.GuardianVictory);
             ValidateMonster(legendary, Legendaries[index], map.Element, MonsterType.Legendary, MonsterAcquisitionMethods.SecretEncounter);
-            if (guardian.LockedEvolutionStage != MonsterGrowth.MaxEvolutionStage || guardian.EncounterLevelOverride != 0 || guardian.AcquiredLevelOverride != 1 ||
+            if (guardian.LockedEvolutionStage != 5 || guardian.EncounterLevelOverride != 0 || guardian.AcquiredLevelOverride != 1 ||
                 legendary.LockedEvolutionStage != 0 || legendary.EncounterLevelOverride != 1 || legendary.AcquiredLevelOverride != 1)
-                throw new InvalidOperationException("Preserve final-form Guardian encounters and level-one Legendary acquisition.");
+                throw new InvalidOperationException("Preserve permanent stage-five Guardian rewards and level-one Legendary acquisition.");
             var guardians = map.Nodes.Where(node => node.Id == "guardian").ToArray();
             var milestone = map.Nodes.SingleOrDefault(node => node.Id == "wild-ruins");
             if (guardians.Length != 1 || milestone == null) throw new InvalidOperationException("The existing final Guardian and exploration milestone are required.");
@@ -164,7 +164,7 @@ namespace Aevareth.Editor
         {
             if (monster == null || monster.Id != id || monster.Element != element || monster.Type != type ||
                 monster.AcquisitionMethods != acquisition || monster.Front == null || monster.Back == null ||
-                monster.EvolutionFront == null || monster.EvolutionBack == null || monster.EvolutionFront.Length != MonsterGrowth.MaxEvolutionStage || monster.EvolutionBack.Length != MonsterGrowth.MaxEvolutionStage ||
+                monster.EvolutionFront == null || monster.EvolutionBack == null || monster.EvolutionFront.Length != 5 || monster.EvolutionBack.Length != 5 ||
                 monster.EvolutionFront.Any(sprite => sprite == null) || monster.EvolutionBack.Any(sprite => sprite == null))
                 throw new InvalidOperationException("The canonical elemental monster and all five authored forms are required: " + id);
         }

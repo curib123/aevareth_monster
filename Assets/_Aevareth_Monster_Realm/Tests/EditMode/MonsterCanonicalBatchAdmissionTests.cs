@@ -17,8 +17,8 @@ namespace Aevareth.Tests.EditMode
         {
             var families = Enumerable.Range(0, 80).Select(index => new MonsterCanonicalSpriteAuthoring.Family
             {
-                id = "family-" + index.ToString("00"), stageCount = 3,
-                stages = Enumerable.Range(1, 3).Select(stage => new MonsterCanonicalSpriteAuthoring.Stage
+                id = "family-" + index.ToString("00"), stageCount = 3 + index % 3,
+                stages = Enumerable.Range(1, 3 + index % 3).Select(stage => new MonsterCanonicalSpriteAuthoring.Stage
                 {
                     stage = stage, spriteName = "Family" + index.ToString("00") + "_Stage" + stage.ToString("00"),
                     front = new MonsterCanonicalSpriteAuthoring.Source(), back = new MonsterCanonicalSpriteAuthoring.Source()
@@ -55,14 +55,14 @@ namespace Aevareth.Tests.EditMode
         private static MonsterCanonicalSpriteAuthoring.GridLayout MasterGrid() => new MonsterCanonicalSpriteAuthoring.GridLayout
         { columns = 10, rows = 10, cellWidth = 768, cellHeight = 1024, width = 7680, height = 10240, coordinateOrigin = "top-left" };
 
-        [Test] public void FourMastersPreserveAllEightyFamiliesAtThreeStages()
+        [Test] public void FourMastersPreserveAllEightyFamiliesAndTheirMixedActualStageCounts()
         {
             var manifest = Complete();
             Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
-            Assert.That(manifest.families.Take(3).Select(family => family.stageCount), Is.EqualTo(new[] { 3, 3, 3 }));
+            Assert.That(manifest.families.Take(3).Select(family => family.stageCount), Is.EqualTo(new[] { 3, 4, 5 }));
             Assert.That(manifest.batches, Has.Length.EqualTo(4));
             Assert.That(manifest.batches.All(batch => batch.familyIds.Length == 20), Is.True);
-            Assert.That(manifest.batches.Sum(batch => batch.cells.Length), Is.EqualTo(240));
+            Assert.That(manifest.batches.Sum(batch => batch.cells.Length), Is.EqualTo(319));
         }
 
         [Test] public void AThreeStageFamilyCannotAcquireAPlaceholderFourthStage()
@@ -354,11 +354,9 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCase(SpriteImportMode.Single, -1f)]
-        [TestCase(SpriteImportMode.Multiple, -1f)]
-        [TestCase(SpriteImportMode.Single, .06f)]
-        [TestCase(SpriteImportMode.Multiple, .06f)]
-        public void NativeSpriteReplacementPreservesOriginalImportModeAndReferencedIdentity(SpriteImportMode mode, float pivotY)
+        [TestCase(SpriteImportMode.Single)]
+        [TestCase(SpriteImportMode.Multiple)]
+        public void NativeSpriteReplacementPreservesOriginalImportModeAndReferencedIdentity(SpriteImportMode mode)
         {
             string id = Guid.NewGuid().ToString("N");
             string folder = "Assets/CanonicalSpriteImportFixture-" + id;
@@ -410,8 +408,7 @@ namespace Aevareth.Tests.EditMode
                 var replace = typeof(MonsterCanonicalSpriteAuthoring).GetMethod("ImportSprite",
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
 
-                float[] pivot = pivotY < 0f ? null : new[] { .5f, pivotY };
-                Assert.DoesNotThrow(() => replace.Invoke(null, new object[] { source, accepted, pivot }),
+                Assert.DoesNotThrow(() => replace.Invoke(null, new object[] { source, accepted }),
                     "Replacement must preserve the original Single/Multiple sprite identity.");
                 var imported = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
                 Assert.That(imported, Has.Length.EqualTo(1), "Only the referenced sprite survives an admitted replacement.");
@@ -421,8 +418,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(afterId, Is.EqualTo(localId));
                 Assert.That(spriteAfter.name, Is.EqualTo(name));
                 Assert.That(spriteAfter.rect, Is.EqualTo(new Rect(0, 0, 768, 1024)));
-                Assert.That(spriteAfter.pivot.x, Is.EqualTo(384).Within(.001f));
-                Assert.That(spriteAfter.pivot.y, Is.EqualTo(Mathf.Max(0f, pivotY) * 1024).Within(.001f));
+                Assert.That(spriteAfter.pivot, Is.EqualTo(new Vector2(384, 0)));
                 Assert.That(spriteAfter.pixelsPerUnit, Is.EqualTo(100));
                 Assert.That(spriteAfter.vertices, Has.Length.EqualTo(4));
                 Assert.That(spriteAfter.triangles, Has.Length.EqualTo(6));

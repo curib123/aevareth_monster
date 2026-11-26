@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: thornwarden
   DisplayName: Thornwarden
   FamilyDescription: Thornwarden is a black orchid scorpion of the poison element,
-    growing through three distinct forms.
+    growing through five distinct forms.
   Element: 8
   SkillProgression:
   - poison-toxic-spore-rain
@@ -34,11 +34,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
   - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
   - {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
+  - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
+  - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
   - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
   - {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
+  - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
+  - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -69,4 +85,4 @@ MonoBehaviour:
   ShopPriceCurrency: 0
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
-  LockedEvolutionStage: 3
+  LockedEvolutionStage: 5

@@ -366,7 +366,7 @@ namespace Aevareth.UI
             RestoreResultName(true);
         }
 
-        private static string StageCaption(int stage) => "Stage " + stage;
+        private static string StageCaption(int stage) => stage == 5 ? "Stage 5 · Essence" : "Stage " + stage;
 
         /// <summary>The next fighter's share eases in: its artwork grows into place and its name fades up.</summary>
         private void ApplyFighterSwitch(float progress)
@@ -483,7 +483,7 @@ namespace Aevareth.UI
             var stats = MonsterStats.For(monster, level);
             string[] values = { stats.Offence.ToString(), stats.Defence.ToString(), stats.MaxHp.ToString(), (stats.CriticalChance * 100f).ToString("0.#") + "%" };
             for (int i = 0; i < values.Length && i < _resultStatValues.Length; i++) SetText(_resultStatValues[i], values[i]);
-            int points = MonsterGrowth.PointBudget(level);
+            int points = MonsterGrowth.PointBudget(level, Math.Max(1, monster.EvolutionFront?.Length ?? 0));
             SetText(_resultPoints, points.ToString());
             for (int i = 0; i < _resultStatButtons.Length; i++) if (_resultStatButtons[i] != null) _resultStatButtons[i].interactable = points > 0;
             if (_returnButton != null) { _returnButton.interactable = true; SetText(_returnButton.GetComponentInChildren<Text>(true), victory ? "CONTINUE" : "BACK TO HOME"); }

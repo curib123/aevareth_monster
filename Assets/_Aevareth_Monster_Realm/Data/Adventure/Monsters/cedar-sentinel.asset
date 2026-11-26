@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: cedar-sentinel
   DisplayName: Cedar Sentinel
   FamilyDescription: Cedar Sentinel is a cedar orangutan of the wood element, growing
-    through three distinct forms.
+    through five distinct forms.
   Element: 15
+  UltimateRelicId: 
   SkillProgression:
   - grass-leaf-dart
   - terra-scree-skip
@@ -36,11 +37,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0289c66d866df39429d8c8874bf153f1, type: 3}
   - {fileID: 21300000, guid: 6c964de5a0e39ef4fa55e034d1396006, type: 3}
   - {fileID: 21300000, guid: 548891bf23d88ea4aac79123d6362598, type: 3}
+  - {fileID: 21300000, guid: be341dfe8bb258c4d952ae795a260ad4, type: 3}
+  - {fileID: 21300000, guid: 353565e9a0b06cc478851b8cacc64c72, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 0289c66d866df39429d8c8874bf153f1, type: 3}
   - {fileID: 21300000, guid: 6c964de5a0e39ef4fa55e034d1396006, type: 3}
   - {fileID: 21300000, guid: 548891bf23d88ea4aac79123d6362598, type: 3}
+  - {fileID: 21300000, guid: be341dfe8bb258c4d952ae795a260ad4, type: 3}
+  - {fileID: 21300000, guid: 353565e9a0b06cc478851b8cacc64c72, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -73,4 +90,4 @@ MonoBehaviour:
   AcquiredLevelOverride: 1
   EncounterLevelRule: 0
   AcquiredLevelRule: 0
-  LockedEvolutionStage: 3
+  LockedEvolutionStage: 5

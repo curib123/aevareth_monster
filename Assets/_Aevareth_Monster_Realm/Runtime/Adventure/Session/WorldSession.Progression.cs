@@ -137,8 +137,7 @@ namespace Aevareth.Adventure
                     record.afterExperience = MonsterGrowth.MigrateExperience(record.afterExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
                     if (record.beforeExperience == record.afterExperience) continue;
                 }
-                record.evolutionStages.RemoveAll(stage => stage > MonsterGrowth.MaxEvolutionStage);
-                if (!record.IsEmpty) yield return record;
+                yield return record;
             }
         }
 

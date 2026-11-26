@@ -47,7 +47,7 @@ namespace Aevareth.Tests.EditMode
             var retired = definitions.Where(monster => monster.IsRetired).ToArray();
             Assert.That(retired.Length, Is.EqualTo(10));
             Assert.That(retired, Is.EquivalentTo(definitions.Where(monster => monster.Type == MonsterType.Rare)));
-            Assert.That(retired.All(monster => monster.EvolutionFront.Length == 3 &&
+            Assert.That(retired.All(monster => monster.EvolutionFront.Length == 5 &&
                 monster.EvolutionFront.All(sprite => sprite != null)), Is.True);
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data" })
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MapDefinition>).ToArray();
@@ -60,7 +60,7 @@ namespace Aevareth.Tests.EditMode
             var codex = new MonsterCodexIndex(definitions, maps, new WorldProgress(), "leafkit");
             Assert.That(codex.Entries.Select(entry => entry.Monster), Is.EquivalentTo(definitions.Except(retired)));
             Assert.That(codex.Entries.GroupBy(entry => entry.Monster.Type).Select(group => (group.Key, group.Count())),
-                Is.EquivalentTo(new[] { (MonsterType.Common, 69), (MonsterType.Legendary, 11), (MonsterType.AncientGuardian, 24) }));
+                Is.EquivalentTo(new[] { (MonsterType.Common, 65), (MonsterType.Legendary, 10), (MonsterType.AncientGuardian, 24) }));
         }
 
         private readonly List<string> _legacyRouteFolders = new List<string>();
@@ -253,7 +253,7 @@ namespace Aevareth.Tests.EditMode
                 .Select(type => new ElementalWorldContent.ProductionMonster
                 {
                     id = "test-" + type.Replace("/", "-") + "-" + element,
-                    name = type, element = element, type = type, finalStage = 3, ready = true
+                    name = type, element = element, type = type, finalStage = 5, ready = true
                 })).ToArray();
             var expanded = common.Concat(additions).ToArray();
             Assert.That(expanded.Length, Is.EqualTo(80));
@@ -263,7 +263,7 @@ namespace Aevareth.Tests.EditMode
             for (int i = 0; i < before.Length; i++) Assert.That(after[i], Is.EqualTo(before[i]));
             Assert.That(additions.Count(item => ElementalWorldContent.ProductionType(item) == MonsterType.AncientGuardian), Is.EqualTo(10));
             var invalid = expanded.Concat(new[] { new ElementalWorldContent.ProductionMonster
-            { id = "duplicate-rare-land", element = "land", type = "Rare", finalStage = 3, ready = true } }).ToArray();
+            { id = "duplicate-rare-land", element = "land", type = "Rare", finalStage = 5, ready = true } }).ToArray();
             Assert.Throws<System.InvalidOperationException>(() => ElementalWorldContent.ValidateProductionMonsters(invalid));
         }
 

@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: prismotter
   DisplayName: Prismotter
   FamilyDescription: Prismotter is a prismatic glass otter of the glass element,
-    growing through three distinct forms.
+    growing through five distinct forms.
   Element: 16
+  UltimateRelicId: 
   SkillProgression:
   - light-sunpierce-ray
   - electric-tidecall-arc
@@ -32,11 +33,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fbb960e9f7f9c9146a94cea1aa218464, type: 3}
   - {fileID: 21300000, guid: 11538312233ddef489bcc794c7f7df98, type: 3}
   - {fileID: 21300000, guid: c8624a9564bd05e4a98db023f7e02233, type: 3}
+  - {fileID: 21300000, guid: 156d8c72442921b4f8f0fbdb32c3a33d, type: 3}
+  - {fileID: 21300000, guid: e7d46e6f8dba80e438f9d21cbc1ef97d, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: fbb960e9f7f9c9146a94cea1aa218464, type: 3}
   - {fileID: 21300000, guid: 11538312233ddef489bcc794c7f7df98, type: 3}
   - {fileID: 21300000, guid: c8624a9564bd05e4a98db023f7e02233, type: 3}
+  - {fileID: 21300000, guid: 156d8c72442921b4f8f0fbdb32c3a33d, type: 3}
+  - {fileID: 21300000, guid: e7d46e6f8dba80e438f9d21cbc1ef97d, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

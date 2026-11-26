@@ -16,7 +16,7 @@ class MonsterBatchTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.create_catalog((3, 3))
+        self.create_catalog((3, 4))
         self.manifest = batches.audit(self.root, production=False)
         self.batch = self.manifest["batches"][0]
         self.sheet = self.batch["sheets"][0]
@@ -78,24 +78,24 @@ class MonsterBatchTests(unittest.TestCase):
     def inspect(self, path):
         return batches.inspect_sheet(self.manifest, self.batch, path, self.sheet["id"])
 
-    def test_three_stage_families_map_only_valid_stages(self):
-        self.assertEqual([3, 3], [f["stageCount"] for f in self.manifest["families"]])
-        self.assertEqual(6, self.batch["spriteCount"])
-        self.assertEqual({("familya", n) for n in (1, 2, 3)} | {("familyb", n) for n in (1, 2, 3)},
+    def test_mixed_stage_counts_map_only_valid_stages(self):
+        self.assertEqual([3, 4], [f["stageCount"] for f in self.manifest["families"]])
+        self.assertEqual(7, self.batch["spriteCount"])
+        self.assertEqual({("familya", n) for n in (1, 2, 3)} | {("familyb", n) for n in (1, 2, 3, 4)},
                          {(c["familyId"], c["stage"]) for c in self.batch["cells"]})
-        self.assertFalse(any(c["spriteName"].endswith(("Stage04", "Stage05")) for c in self.batch["cells"]))
+        self.assertFalse(any(c["spriteName"].endswith("Stage05") for c in self.batch["cells"]))
 
     def test_production_is_exactly_four_consecutive_twenty_family_masters(self):
         families = []
         for index in range(80):
-            identity, count = f"family{index:03d}", 3
+            identity, count = f"family{index:03d}", (3, 4, 5)[index % 3]
             families.append(dict(id=identity, stageCount=count, stages=[
                 dict(stage=stage, spriteName=f"{identity}_Stage{stage:02d}", front=dict(path=f"{identity}/{stage}.png"))
                 for stage in range(1, count + 1)]))
         manifest = dict(schemaVersion=3, families=families, batches=batches.make_batches(families))
         batches.validate_catalog(manifest)
         self.assertEqual(4, len(manifest["batches"]))
-        self.assertEqual(240, sum(batch["spriteCount"] for batch in manifest["batches"]))
+        self.assertEqual(319, sum(batch["spriteCount"] for batch in manifest["batches"]))
         for index, batch in enumerate(manifest["batches"]):
             self.assertEqual([family["id"] for family in families[index * 20:(index + 1) * 20]], batch["familyIds"])
             self.assertEqual((7680, 10240), (batch["layout"]["width"], batch["layout"]["height"]))
@@ -112,16 +112,29 @@ class MonsterBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(batches.ValidationError, "eighty"):
             batches.audit(self.root)
 
-    def test_three_forms_keep_the_importer_master_grid(self):
-        self.assertEqual(10, self.batch["layout"]["columns"])
-        second = [cell for cell in self.batch["cells"] if cell["familyId"] == "familyb"]
-        self.assertEqual({5, 6, 7}, {cell["masterColumn"] for cell in second})
+    def test_shorter_families_keep_the_importer_five_slot_master_grid(self):
+        for count in (3, 4):
+            families = copy.deepcopy(self.manifest["families"])
+            for family in families:
+                family["stageCount"] = count
+                family["stages"] = [dict(stage=stage, spriteName=f"{family['id']}_Stage{stage:02d}",
+                                          front=dict(path=f"{family['id']}/{stage}.png")) for stage in range(1, count + 1)]
+            batch = batches.make_batches(families)[0]
+            manifest = dict(schemaVersion=3, families=families, batches=[batch])
+            batches.validate_catalog(manifest, production=False)
+            self.assertEqual(10, batch["layout"]["columns"])
+            self.assertEqual(count * 2, batch["spriteCount"])
+            second = [cell for cell in batch["cells"] if cell["familyId"] == families[1]["id"]]
+            self.assertEqual(set(range(5, 5 + count)), {cell["masterColumn"] for cell in second})
 
-    def test_batch_audit_rejects_whole_legacy_families_with_four_or_five_stages(self):
-        self.root = self.root / "legacy"
+    def test_three_four_and_five_stage_families_all_preserve_their_counts(self):
+        self.root = self.root / "mixed"
         self.create_catalog((3, 4, 5))
-        with self.assertRaisesRegex(batches.ValidationError, "stage-count mismatch"):
-            batches.audit(self.root, production=False)
+        manifest = batches.audit(self.root, production=False)
+        self.assertEqual([3, 4, 5], [f["stageCount"] for f in manifest["families"]])
+        self.assertEqual(12, manifest["batches"][0]["spriteCount"])
+        self.assertEqual(6, len(manifest["batches"][0]["sheets"]))
+        batches.validate_mapping(manifest, manifest["batches"][0])
 
     def test_odd_family_total_keeps_complete_families_together(self):
         families = copy.deepcopy(self.manifest["families"])
@@ -254,7 +267,7 @@ class MonsterBatchTests(unittest.TestCase):
 
     def test_acceptance_slices_exact_pixels_and_preparation_preserves_unknown_fields(self):
         self.accept_all()
-        self.assertEqual(6, self.manifest["summary"]["acceptedSprites"])
+        self.assertEqual(7, self.manifest["summary"]["acceptedSprites"])
         for record in self.batch["sheets"]:
             with Image.open(self.root / record["generatedSheetPath"]) as sheet:
                 for cell in batches.sheet_cells(self.batch, record):
@@ -265,7 +278,7 @@ class MonsterBatchTests(unittest.TestCase):
         canonical = json.loads(prepared.read_text())
         self.assertEqual("keep", canonical["arbitraryTopField"])
         self.assertEqual("preserve this unknown field", canonical["monsters"][0]["stages"][0]["artistNote"])
-        self.assertEqual([3, 3], [len(f["stages"]) for f in canonical["monsters"]])
+        self.assertEqual([3, 4], [len(f["stages"]) for f in canonical["monsters"]])
         self.assertFalse(canonical["production"]["complete"])
         self.assertEqual("canonical", canonical["battleViews"]["player"])
         self.assertEqual(3, json.loads((self.root / batches.ART / "manifest.json").read_text())["monsters"][0]["finalStage"])

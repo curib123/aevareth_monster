@@ -46,7 +46,7 @@ namespace Aevareth.Tests.PlayMode
             var overlay=FindObject("Monster Remove Confirmation");
             var cancel=FindButton("Cancel Monster Removal");
             Assert.That(overlay.activeInHierarchy,Is.True);
-            Assert.That(FindText("Confirmation Prompt").text,Does.Contain(catalog.Single(monster=>monster.Id=="leafkit").DisplayName));
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("Leafkit"));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
             yield return Click(cancel);
             Assert.That(overlay.activeSelf,Is.False);
@@ -176,7 +176,7 @@ namespace Aevareth.Tests.PlayMode
             var overlay=FindObject("Monster Remove Confirmation");
             var cancel=FindButton("Cancel Monster Removal");
             Assert.That(overlay.activeInHierarchy,Is.True);
-            Assert.That(FindText("Confirmation Prompt").text,Does.Contain(catalog.Single(monster=>monster.Id=="leafkit").DisplayName));
+            Assert.That(FindText("Confirmation Prompt").text,Does.Contain("Leafkit"));
             Assert.That(EventSystem.current.currentSelectedGameObject,Is.SameAs(cancel.gameObject));
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(before),"Opening confirmation must not mutate the save.");
             yield return Click(cancel);
@@ -206,7 +206,7 @@ namespace Aevareth.Tests.PlayMode
             var catalog=Resources.FindObjectsOfTypeAll<MonsterDefinition>().Where(m=>m!=null&&!string.IsNullOrEmpty(m.Id)).GroupBy(m=>m.Id).Select(g=>g.First()).ToArray();
             string starter=root.Profile.StarterId;
             yield return Click(FindButton("MonsterCodexButton"));
-            Assert.That(CodexValue("ResultCount"),Is.EqualTo(104));
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(99));
             yield return CapturePartyUiPortrait((MonsterCodexView)CodexView(),"codex-all-monsters");
             yield return Click(FindButton("Captured Equipped Monsters"));
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(3));
@@ -222,7 +222,7 @@ namespace Aevareth.Tests.PlayMode
             card=FindButton("CodexEntry_leafkit");
             Assert.That(card.transform.Find("Party State").GetComponent<Text>().text,Is.EqualTo(before?"RESERVE":"EQUIPPED"));
             yield return Click(FindButton("All Monster Codex"));
-            Assert.That(CodexValue("ResultCount"),Is.EqualTo(104));
+            Assert.That(CodexValue("ResultCount"),Is.EqualTo(99));
             ((MonsterCodexView)CodexView()).Close();
             yield return null;
             var equipped=root.World.GetEquippedMonsters(starter,catalog).Select(m=>m.Id).ToArray();

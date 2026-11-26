@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: bramblekin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
-  DisplayName: Vinecoil
-  FamilyDescription: A vine serpent whose hood unfolds into layered leaves crowned
-    with bright forest blossoms.
+  DisplayName: Vineslink
+  FamilyDescription: A coiling forest serpent whose leaf scales and flowering vines channel the living energy of Verdant Reach.
   Element: 0
   SkillProgression:
   - grass-leaf-dart
@@ -33,11 +32,27 @@ MonoBehaviour:
   - {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
   - {fileID: 9207541054723020084, guid: e037317bb48e6574a91755a2d81ee6ad, type: 3}
   - {fileID: 2622741462206141062, guid: 687c96a8fe1327c4bb6bab39b34fde9f, type: 3}
+  - {fileID: -2690792559708188323, guid: d07e9381d4bf28a4dbff0085e2050a96, type: 3}
+  - {fileID: -2690792559708188323, guid: 228e3dbb7b21d054e935796f7f321278, type: 3}
   EvolutionBack:
   - {fileID: -2690792559708188323, guid: 30c75695186e1f94cb958f8372d03d6c, type: 3}
   - {fileID: 9207541054723020084, guid: e037317bb48e6574a91755a2d81ee6ad, type: 3}
   - {fileID: 2622741462206141062, guid: 687c96a8fe1327c4bb6bab39b34fde9f, type: 3}
+  - {fileID: -2690792559708188323, guid: d07e9381d4bf28a4dbff0085e2050a96, type: 3}
+  - {fileID: -2690792559708188323, guid: 228e3dbb7b21d054e935796f7f321278, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

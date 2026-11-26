@@ -16,8 +16,8 @@ namespace Aevareth.Editor
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         private const string MapPath = Root + "Data/Adventure/Maps/verdant-reach.asset";
         private const string GuardianPath = Root + "Data/Adventure/Monsters/oakwarden.asset";
-        private const string FrontPath = Root + "Art/Monsters/oakwarden/stage_3/front.png";
-        private const string BackPath = FrontPath;
+        private const string FrontPath = Root + "Art/Monsters/oakwarden/stage_5/front.png";
+        private const string BackPath = Root + "Art/Monsters/oakwarden/stage_5/back.png";
         private const string CoursePath = Root + "Prefabs/VerdantCourse.prefab";
         private const string OldSpriteGuid = "673be07dcf7860245967cc49aafac7d5";
         private const long OldSpriteId = 9207541054723020084L;
@@ -34,9 +34,9 @@ namespace Aevareth.Editor
             if (map == null || guardian == null || EditorUtility.IsDirty(map) || EditorUtility.IsDirty(guardian))
                 throw new InvalidOperationException("The saved Verdant map and guardian must be clean.");
             var node = Validate(map, guardian);
-            if (node.TrainerMonster != guardian || AssetDatabase.GetAssetPath(guardian.EvolutionFront[2]) != FrontPath ||
-                AssetDatabase.GetAssetPath(guardian.EvolutionBack[2]) != BackPath)
-                throw new InvalidOperationException("The saved boss and both Oakwarden stage-three sprites must already be authored.");
+            if (node.TrainerMonster != guardian || AssetDatabase.GetAssetPath(guardian.EvolutionFront[4]) != FrontPath ||
+                AssetDatabase.GetAssetPath(guardian.EvolutionBack[4]) != BackPath)
+                throw new InvalidOperationException("The saved boss and both Oakwarden stage-five sprites must already be authored.");
             var desired = guardian.GetFrontForLevel(node.Level);
             if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(desired, out string desiredGuid, out long desiredId))
                 throw new InvalidOperationException("The guardian sprite identity is unavailable.");
@@ -139,9 +139,9 @@ namespace Aevareth.Editor
             if (EditorUtility.IsDirty(map) || EditorUtility.IsDirty(guardian))
                 throw new InvalidOperationException("Save or preserve outstanding map and guardian asset edits before authoring.");
             var node = Validate(map, guardian);
-            if (AssetDatabase.GetAssetPath(guardian.EvolutionFront[2]) != FrontPath ||
-                AssetDatabase.GetAssetPath(guardian.EvolutionBack[2]) != BackPath)
-                throw new InvalidOperationException("Oakwarden's imported Stage 3 front and back must use its own authored PNG sprites.");
+            if (AssetDatabase.GetAssetPath(guardian.EvolutionFront[4]) != FrontPath ||
+                AssetDatabase.GetAssetPath(guardian.EvolutionBack[4]) != BackPath)
+                throw new InvalidOperationException("Oakwarden's imported Stage 5 front and back must use its own authored PNG sprites.");
             if (Assign(map, node, guardian)) AssetDatabase.SaveAssetIfDirty(map);
         }
 
@@ -167,14 +167,14 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("The target must be the existing Verdant Reach map.");
             if (guardian == null || guardian.Id != "oakwarden" || guardian.Element != map.Element ||
                 guardian.Type != MonsterType.AncientGuardian || guardian.AcquisitionMethods != MonsterAcquisitionMethods.GuardianVictory ||
-                guardian.LockedEvolutionStage != MonsterGrowth.MaxEvolutionStage || guardian.EncounterLevelOverride != 0 || guardian.AcquiredLevelOverride != 1 ||
+                guardian.LockedEvolutionStage != 5 || guardian.EncounterLevelOverride != 0 || guardian.AcquiredLevelOverride != 1 ||
                 guardian.MaxHp <= 0 || guardian.Attack <= 0 || guardian.Defence < 0 || guardian.CritPercent < 0 || guardian.CritPercent > 100)
-                throw new InvalidOperationException("Oakwarden must be a valid, reward-only Ancient Guardian with a permanent Stage 3 form and Level 1 acquisition.");
-            if (guardian.EvolutionFront == null || guardian.EvolutionBack == null || guardian.EvolutionFront.Length != MonsterGrowth.MaxEvolutionStage ||
-                guardian.EvolutionBack.Length != MonsterGrowth.MaxEvolutionStage || guardian.EvolutionFront.Any(sprite => sprite == null) ||
+                throw new InvalidOperationException("Oakwarden must be a valid, reward-only Ancient Guardian with a permanent Stage 5 form and Level 1 acquisition.");
+            if (guardian.EvolutionFront == null || guardian.EvolutionBack == null || guardian.EvolutionFront.Length != 5 ||
+                guardian.EvolutionBack.Length != 5 || guardian.EvolutionFront.Any(sprite => sprite == null) ||
                 guardian.EvolutionBack.Any(sprite => sprite == null) || guardian.Front == null || guardian.Back == null ||
-                guardian.GetFrontForLevel(1) != guardian.EvolutionFront[2] || guardian.GetBackForLevel(1) != guardian.EvolutionBack[2])
-                throw new InvalidOperationException("Oakwarden requires all three front and back sprites, including both Stage 3 views.");
+                guardian.GetFrontForLevel(1) != guardian.EvolutionFront[4] || guardian.GetBackForLevel(1) != guardian.EvolutionBack[4])
+                throw new InvalidOperationException("Oakwarden requires all five front and back sprites, including both Stage 5 views.");
             var nodes = map.Nodes.Where(candidate => candidate != null && candidate.Id == "guardian").ToArray();
             if (nodes.Length != 1) throw new InvalidOperationException("Verdant must have exactly one existing guardian node.");
             var node = nodes[0];

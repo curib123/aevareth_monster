@@ -28,7 +28,7 @@ namespace Aevareth.Tests.EditMode
             _map.Nodes.Single(node => node.Id == "guardian").TrainerMonster = source;
             _guardian.Id = "oakwarden"; _guardian.Type = MonsterType.AncientGuardian;
             _guardian.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
-            _guardian.LockedEvolutionStage = 3; _guardian.EncounterLevelOverride = 0; _guardian.AcquiredLevelOverride = 1;
+            _guardian.LockedEvolutionStage = 5; _guardian.EncounterLevelOverride = 0; _guardian.AcquiredLevelOverride = 1;
             _guardian.EvolutionFront = (Sprite[])source.EvolutionFront.Clone();
             _guardian.EvolutionBack = (Sprite[])source.EvolutionBack.Clone();
             _validate = typeof(VerdantGuardianAuthoring).GetMethod("Validate", BindingFlags.Static | BindingFlags.NonPublic);
@@ -44,7 +44,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SavedVerdantBossUsesTheStageThreeAncientGuardian()
+        public void SavedVerdantBossUsesTheStageFiveAncientGuardian()
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps/verdant-reach.asset");
             var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>("Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/oakwarden.asset");
@@ -52,9 +52,9 @@ namespace Aevareth.Tests.EditMode
             var boss = map.Nodes.Single(node => node.Id == "guardian");
             Assert.That(boss.TrainerMonster, Is.SameAs(guardian));
             Assert.That(boss.Level, Is.EqualTo(12));
-            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[2]));
-            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[2]));
-            Assert.That(guardian.GetFrontForLevel(1), Is.SameAs(guardian.EvolutionFront[2]));
+            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[4]));
+            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[4]));
+            Assert.That(guardian.GetFrontForLevel(1), Is.SameAs(guardian.EvolutionFront[4]));
         }
 
         [Test]
@@ -64,11 +64,10 @@ namespace Aevareth.Tests.EditMode
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/verdant-reach.asset");
             var boss = map.Nodes.Single(node => node.Id == "guardian");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/VerdantCourse.prefab");
-            var point = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(t => t.Matches(map.Id, boss.Id));
-            var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
-            Assert.That(point.RequiresTap, Is.True);
+            var visual = prefab.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Verdant Guardian Companion");
+            var renderer = visual.GetComponent<SpriteRenderer>();
             Assert.That(renderer.sprite, Is.SameAs(boss.TrainerMonster.GetFrontForLevel(boss.Level)));
-            Assert.That(AssetDatabase.GetAssetPath(renderer.sprite), Is.EqualTo(root + "Art/Monsters/oakwarden/stage_3/front.png"));
+            Assert.That(AssetDatabase.GetAssetPath(renderer.sprite), Is.EqualTo(root + "Art/Monsters/oakwarden/stage_5/front.png"));
             var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/Verdant Reach.unity");
             try
             {
@@ -82,20 +81,8 @@ namespace Aevareth.Tests.EditMode
                 var instance = (GameObject)entries[0].FindPropertyRelative("Visual").objectReferenceValue;
                 var trigger = (Collider2D)entries[0].FindPropertyRelative("Trigger").objectReferenceValue;
                 Assert.That(instance, Is.Not.Null); Assert.That(trigger, Is.Not.Null);
-                var scenePoint = trigger.GetComponent<PlatformerStoryPoint>();
-                var sourcePoint = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/VerdantCourse.prefab")
-                    .GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches("verdant-reach", "guardian"));
-                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(scenePoint), Is.SameAs(sourcePoint));
-                var sceneRenderer = (SpriteRenderer)new SerializedObject(scenePoint).FindProperty("_tapArtwork").objectReferenceValue;
-                Assert.That(sceneRenderer.transform.IsChildOf(instance.transform), Is.True);
-                var sourceRenderer = (SpriteRenderer)new SerializedObject(sourcePoint).FindProperty("_tapArtwork").objectReferenceValue;
-                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(sceneRenderer), Is.SameAs(sourceRenderer));
-
-                var policy = MonsterStageSizing.Load();
-                Rect visible = policy.VisibleBounds(sceneRenderer.sprite, new Rect(0, 0, 1, 1));
-                Vector2 expected = policy.FitSpriteSize(sceneRenderer.sprite, visible, policy.WorldReferenceSize * policy.MaximumScale, MonsterSizeContext.World);
-                Assert.That(sceneRenderer.bounds.size.x, Is.EqualTo(expected.x).Within(.002f));
-                Assert.That(sceneRenderer.bounds.size.y, Is.EqualTo(expected.y).Within(.002f));
+                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(instance), Is.SameAs(visual.gameObject));
+                Assert.That(trigger.name, Is.EqualTo("Verdant Guardian Story"));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -111,7 +98,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.Throws<TargetInvocationException>(() => find.Invoke(null, new object[] { course }));
                 var visual = new GameObject("Verdant Guardian Companion"); visual.transform.SetParent(course.transform);
                 var renderer = visual.AddComponent<SpriteRenderer>();
-                var original = _guardian.EvolutionFront[0]; var desired = _guardian.EvolutionFront[2];
+                var original = _guardian.EvolutionFront[0]; var desired = _guardian.EvolutionFront[4];
                 renderer.sprite = original;
                 Assert.That(find.Invoke(null, new object[] { course }), Is.SameAs(renderer));
                 Assert.That((bool)assign.Invoke(null, new object[] { renderer, original, desired }), Is.True);
@@ -130,16 +117,16 @@ namespace Aevareth.Tests.EditMode
         public void GuardianCourseByteGuardChangesOnlyTheExpectedRendererSprite()
         {
             const string old = "  m_Sprite: {fileID: 9207541054723020084, guid: 673be07dcf7860245967cc49aafac7d5, type: 3}";
-            const string desired = "  m_Sprite: {fileID: 21300000, guid: fe5fe4e114887a34b9b09c449c144483, type: 3}";
+            const string desired = "  m_Sprite: {fileID: 21300000, guid: 91bb1e4cef648f34a8d9c8665bf6dcfb, type: 3}";
             string original = "--- !u!212 &2535586645031612564\r\nSpriteRenderer:\r\n" + old + "\r\n  m_Enabled: 1\r\n" +
                 "--- !u!212 &42\r\nSpriteRenderer:\r\n" + old + "\r\n";
             var method = typeof(VerdantGuardianAuthoring).GetMethod("ExpectedCourseVisual", BindingFlags.Static | BindingFlags.NonPublic);
             var result = (byte[])method.Invoke(null, new object[] { System.Text.Encoding.UTF8.GetBytes(original),
-                "fe5fe4e114887a34b9b09c449c144483", 21300000L });
+                "91bb1e4cef648f34a8d9c8665bf6dcfb", 21300000L });
             Assert.That(System.Text.Encoding.UTF8.GetString(result), Is.EqualTo(original.Remove(original.IndexOf(old, StringComparison.Ordinal), old.Length)
                 .Insert(original.IndexOf(old, StringComparison.Ordinal), desired)));
             var error = Assert.Throws<TargetInvocationException>(() => method.Invoke(null, new object[] {
-                System.Text.Encoding.UTF8.GetBytes(original.Replace(old, desired)), "fe5fe4e114887a34b9b09c449c144483", 21300000L }));
+                System.Text.Encoding.UTF8.GetBytes(original.Replace(old, desired)), "91bb1e4cef648f34a8d9c8665bf6dcfb", 21300000L }));
             Assert.That(error.InnerException, Is.TypeOf<InvalidOperationException>());
         }
 
@@ -155,8 +142,8 @@ namespace Aevareth.Tests.EditMode
             var updated = _map.Nodes.Single(item => item.Id == "guardian");
             Assert.That(updated.TrainerMonster, Is.SameAs(_guardian)); Assert.That(updated.Level, Is.EqualTo(level));
             Assert.That(updated.Trigger, Is.EqualTo(NodeTrigger.Boss));
-            Assert.That(_guardian.GetFrontForLevel(level), Is.SameAs(_guardian.EvolutionFront[2]));
-            Assert.That(_guardian.GetBackForLevel(level), Is.SameAs(_guardian.EvolutionBack[2]));
+            Assert.That(_guardian.GetFrontForLevel(level), Is.SameAs(_guardian.EvolutionFront[4]));
+            Assert.That(_guardian.GetBackForLevel(level), Is.SameAs(_guardian.EvolutionBack[4]));
             Assert.That((bool)_assign.Invoke(null, new object[] { _map, updated, _guardian }), Is.False, "Reauthoring is idempotent.");
             updated.TrainerMonster = previousMonster;
             Assert.That(EditorJsonUtility.ToJson(_map), Is.EqualTo(before), "No other map or storyline settings are modified.");
@@ -166,12 +153,12 @@ namespace Aevareth.Tests.EditMode
         public void IncompleteGuardianAndMissingStoryGateAreRejectedBeforeAnyMapWrite()
         {
             string before = EditorJsonUtility.ToJson(_map);
-            _guardian.EvolutionBack[2] = null;
+            _guardian.EvolutionBack[4] = null;
             var failure = Assert.Throws<TargetInvocationException>(() => _validate.Invoke(null, new object[] { _map, _guardian }));
             Assert.That(failure.InnerException, Is.TypeOf<InvalidOperationException>());
             Assert.That(EditorJsonUtility.ToJson(_map), Is.EqualTo(before));
 
-            _guardian.EvolutionBack[2] = _guardian.EvolutionBack[0];
+            _guardian.EvolutionBack[4] = _guardian.EvolutionBack[0];
             _map.Nodes.Single(node => node.Id == "guardian").RequiredStoryFlag = string.Empty;
             failure = Assert.Throws<TargetInvocationException>(() => _validate.Invoke(null, new object[] { _map, _guardian }));
             Assert.That(failure.InnerException, Is.TypeOf<InvalidOperationException>());

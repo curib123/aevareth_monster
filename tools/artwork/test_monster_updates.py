@@ -1,5 +1,4 @@
 import json
-from hashlib import sha256
 from pathlib import Path
 import shutil
 import tempfile
@@ -8,7 +7,6 @@ import unittest
 from PIL import Image, ImageDraw
 
 import monster_batches as batches
-import monster_creator_import as creator
 import monster_updates as updates
 
 
@@ -26,7 +24,7 @@ class ReviewedUpdateTests(unittest.TestCase):
         definition = self.root / batches.DEFINITIONS / "fixture.asset"
         definition.parent.mkdir(parents=True)
         refs, entries, stages = [], [], []
-        for stage in range(1, 4):
+        for stage in range(1, 6):
             path = f"{batches.ART}/fixture/stage_{stage}/front.png"
             original = self.root / path
             original.parent.mkdir(parents=True)
@@ -81,7 +79,7 @@ class ReviewedUpdateTests(unittest.TestCase):
                              (self.root / stage["acceptedPath"]).read_bytes())
 
     def test_missing_stage_blocks_the_whole_update_without_creating_output(self):
-        (self.staging / "Water/Fixture/stage-3.png").unlink()
+        (self.staging / "Water/Fixture/stage-5.png").unlink()
         with self.assertRaisesRegex(batches.ValidationError, "Missing generated"):
             self.prepare()
         self.assertFalse(self.output.exists())
@@ -94,11 +92,11 @@ class ReviewedUpdateTests(unittest.TestCase):
         original = json.loads((self.root / batches.ART / "manifest.json").read_text())["monsters"][0]
         plan = self.prepare()
         updated = json.loads((self.output / "canonical-manifest.json").read_text())["monsters"][0]
-        self.assertEqual([3], [stage["stage"] for stage in plan["families"][0]["stages"]])
+        self.assertEqual([5], [stage["stage"] for stage in plan["families"][0]["stages"]])
         self.assertEqual(original["name"], updated["name"])
-        self.assertEqual(original["stages"][:2], updated["stages"][:2])
-        self.assertEqual(original["stages"][2]["name"], updated["stages"][2]["name"])
-        self.assertIn("sha256", updated["stages"][2]["inspection"]["canonical"])
+        self.assertEqual(original["stages"][:4], updated["stages"][:4])
+        self.assertEqual(original["stages"][4]["name"], updated["stages"][4]["name"])
+        self.assertIn("sha256", updated["stages"][4]["inspection"]["canonical"])
 
     def test_new_land_family_preserves_the_original_and_uses_distinct_terra_key(self):
         mapping = json.loads(self.mapping_path.read_text())
@@ -164,122 +162,6 @@ class ReviewedUpdateTests(unittest.TestCase):
             self.prepare()
         with self.assertRaisesRegex(batches.ValidationError, "outside|under"):
             updates.prepare(self.root, self.mapping_path, self.staging, self.root / "Assets/output")
-
-    def creator_export(self, *, identity="sky-fixture", is_new=True):
-        automation = self.root / "automation"
-        references = automation / "references"
-        references.mkdir(parents=True)
-        master = references / "master_style.png"
-        Image.new("RGBA", (20, 20)).save(master)
-        master_hash = batches.digest(master)
-        batches.write_json(references / "style_manifest.json", dict(version="2.0.0", sha256=master_hash,
-            bytes=master.stat().st_size, format="PNG", mode="RGBA", width=20, height=20, alpha_range=[0, 0], require_exact_hash=True,
-            reference_path="references/master_style.png"))
-        config = automation / "config"
-        config.mkdir()
-        batches.write_json(config / "species.yaml", {"archetypes": [{"id": "manta_ray"}]})
-        package = self.root / "export"
-        package.mkdir()
-        stages = []
-        for number in range(1, 2 if is_new else 4):
-            sprite = package / ("approved.png" if number == 1 else f"approved-{number}.png")
-            self.image(sprite, 15 + number)
-            stages.append(dict(stage=number, name="Test Stage", title="Test Title", path=sprite.name,
-                               sha256=batches.digest(sprite), reviewPath=sprite.with_suffix(".review.json").name, pivot=[.5, .06]))
-        preview = package / "lineup.png"
-        Image.new("RGB", (20, 20)).save(preview)
-        lineup = dict(reviewPolicyVersion=creator.REVIEW_POLICY_VERSION, referenceSha256=master_hash, score=9,
-                      archetypeId="manta_ray",
-                      scores=dict(aesthetics=9, anatomyAndSilhouette=9, cleanliness=9), passed=True, revisionStages=[],
-                      reviewer="test fixture", notes="Synthetic test fixture only", reviewed="test fixture",
-                      comparisonSha256=batches.digest(preview), archetypeCoherent=True, elementIntegrated=True,
-                      aestheticallyCoherent=True, stageSha256={str(stage["stage"]): stage["sha256"] for stage in stages})
-        if not is_new:
-            lineup.update(naturalDevelopment=True, purposefulStageChanges=True, finalFormRefinementReviewed=True)
-            lineup["scores"].update(evolutionLogic=9, identityContinuity=9, stageDifferentiation=9, finalFormRefinement=9)
-        lineup_hash = sha256((json.dumps(lineup, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")).hexdigest()
-        for stage in stages:
-            review = package / stage["reviewPath"]
-            flags = dict.fromkeys(creator.REVIEW_FLAGS, True)
-            if stage["stage"] == 3:
-                flags[creator.FINAL_REVIEW_FLAG] = True
-            batches.write_json(review, dict(approved=True, passed=True, reviewer="test fixture", visualReviewer="test fixture",
-                authorization="test fixture only", notes="Synthetic test fixture only", score=9, stage=stage["stage"], width=1024,
-                height=1024, referenceSha256=master_hash, sha256=stage["sha256"], reviewPolicyVersion=creator.REVIEW_POLICY_VERSION,
-                familyReviewSha256=lineup_hash, comparisonSha256="a" * 64, scores=dict.fromkeys(creator.STAGE_WEIGHTS, 9), **flags))
-            stage["reviewSha256"] = batches.digest(review)
-        batches.write_json(package / "manifest.json", dict(schemaVersion=1, styleVersion="2.0.0", referenceSha256=master_hash,
-            reviewPolicyVersion=creator.REVIEW_POLICY_VERSION,
-            families=[dict(familyId=identity, displayName="Test Import", description="Synthetic test fixture only",
-                           worldId="tideglass-coast", gameElement="Water", monsterType="Common", isNewFamily=is_new,
-                           archetypeId="manta_ray", lineupReview=lineup, lineupPreviewPath=preview.name, stages=stages)]))
-        return package, automation, master
-
-    def test_creator_export_prepares_one_stage_addition_without_writing_assets(self):
-        package, automation, _ = self.creator_export()
-        before = {path: path.read_bytes() for path in (self.root / "Assets").rglob("*") if path.is_file()}
-        plan = creator.prepare(self.root, package, automation, self.output)
-        self.assertEqual(2, plan["schemaVersion"])
-        self.assertEqual(creator.REVIEW_POLICY_VERSION, plan["reviewPolicyVersion"])
-        family = plan["families"][0]
-        self.assertEqual("manta_ray", family["archetypeId"])
-        receipt = self.root / family["lineupReviewPath"]
-        self.assertEqual(family["lineupReviewSha256"], batches.digest(receipt))
-        self.assertEqual(creator.read_json(receipt)["comparisonSha256"], batches.digest(self.root / family["lineupPreviewPath"]))
-        self.assertFalse(plan["allowReplacement"])
-        self.assertEqual([.5, .06], plan["families"][0]["stages"][0]["pivot"])
-        updated = creator.read_json(self.output / "canonical-manifest.json")["monsters"][-1]
-        self.assertEqual(("sky-fixture", 1, "tideglass-coast"), (updated["id"], updated["finalStage"], updated["worldId"]))
-        self.assertEqual(before, {path: path.read_bytes() for path in (self.root / "Assets").rglob("*") if path.is_file()})
-
-    def test_creator_export_prepares_read_only_preflight_without_replacement_authorization(self):
-        package, automation, master = self.creator_export(identity="fixture", is_new=False)
-        plan = creator.prepare(self.root, package, automation, self.output)
-        self.assertFalse(plan["allowReplacement"])
-        self.assertTrue(plan["families"][0]["artOnly"])
-        authorized = creator.prepare(self.root, package, automation, self.output.with_name("authorized"), allow_replacement=True)
-        self.assertTrue(authorized["allowReplacement"])
-        Image.new("RGBA", (20, 20), (13, 17, 20, 255)).save(master)
-        with self.assertRaisesRegex(batches.ValidationError, "master artwork checksum"):
-            creator.prepare(self.root, package, automation, self.output.with_name("wrong-master"))
-
-    def test_creator_export_refuses_tampered_review_and_path_traversal(self):
-        package, automation, _ = self.creator_export()
-        review = package / "approved.review.json"
-        value = creator.read_json(review)
-        value["textureReviewed"] = False
-        batches.write_json(review, value)
-        manifest = package / "manifest.json"
-        export = creator.read_json(manifest)
-        stage = export["families"][0]["stages"][0]
-        stage["reviewSha256"] = batches.digest(review)
-        batches.write_json(manifest, export)
-        with self.assertRaisesRegex(batches.ValidationError, "visual review"):
-            creator.prepare(self.root, package, automation, self.output)
-        stage["path"] = "../mapping.json"
-        batches.write_json(manifest, export)
-        with self.assertRaisesRegex(batches.ValidationError, "out-of-package"):
-            creator.prepare(self.root, package, automation, self.output)
-
-    def test_creator_export_refuses_unapproved_lineup_archetype_and_old_policy(self):
-        package, automation, _ = self.creator_export(identity="fixture", is_new=False)
-        manifest = package / "manifest.json"
-        export = creator.read_json(manifest)
-        family = export["families"][0]
-        family["lineupReview"]["finalFormRefinementReviewed"] = False
-        batches.write_json(manifest, export)
-        with self.assertRaisesRegex(batches.ValidationError, "whole-family lineup review"):
-            creator.prepare(self.root, package, automation, self.output)
-        family["lineupReview"]["finalFormRefinementReviewed"] = True
-        family["archetypeId"] = "unapproved"
-        batches.write_json(manifest, export)
-        with self.assertRaisesRegex(batches.ValidationError, "whole-family lineup review"):
-            creator.prepare(self.root, package, automation, self.output)
-        export.pop("reviewPolicyVersion")
-        batches.write_json(manifest, export)
-        with self.assertRaisesRegex(batches.ValidationError, "mismatched Monster Creator export"):
-            creator.prepare(self.root, package, automation, self.output)
-        self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

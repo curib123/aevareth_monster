@@ -34,8 +34,8 @@ namespace Aevareth.Editor
             var milestone = Array.Find(map.Nodes, node => node != null && node.Id == "wild-ruins");
             if (milestone == null || legendary == null || legendary.Id != "kodorei" || legendary.Type != MonsterType.Legendary ||
                 legendary.Element != MapElement.Grass || (legendary.AcquisitionMethods & MonsterAcquisitionMethods.SecretEncounter) == 0 ||
-                legendary.Front == null || legendary.Back == null || legendary.EvolutionFront == null || legendary.EvolutionFront.Length != MonsterGrowth.MaxEvolutionStage ||
-                legendary.EvolutionBack == null || legendary.EvolutionBack.Length != MonsterGrowth.MaxEvolutionStage ||
+                legendary.Front == null || legendary.Back == null || legendary.EvolutionFront == null || legendary.EvolutionFront.Length != 5 ||
+                legendary.EvolutionBack == null || legendary.EvolutionBack.Length != 5 ||
                 Array.Exists(legendary.EvolutionFront, sprite => sprite == null) || Array.Exists(legendary.EvolutionBack, sprite => sprite == null))
                 throw new InvalidOperationException("The Verdant milestone and all five Kodorei forms must be registered first.");
             string definitionPath = Root + "Data/Adventure/Monsters/kodorei.asset";

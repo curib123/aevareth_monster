@@ -89,7 +89,7 @@ namespace Aevareth.Tests.EditMode
                 content.sizeDelta = new Vector2(width, height);
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + family + ".asset");
-                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(3));
+                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(5));
                 stage.Configure(map, monster, monster, 100, 100);
                 Canvas.ForceUpdateCanvases();
                 Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
                     "The opponent sits visibly deeper into the arena, not on the same ground plane.");
                 Assert.That(nearContact.y - health.yMax, Is.EqualTo(72f * content.rect.width / 1080f).Within(2f),
                     "The near feet remain just above the existing player health panel.");
-                Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The same final form has a visibly stronger near/far depth difference.");
+                Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The same fifth form has a visibly stronger near/far depth difference.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -127,7 +127,7 @@ namespace Aevareth.Tests.EditMode
                 var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
                     .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).OrderBy(monster => monster.Id).ToArray();
                 Assert.That(families.Length, Is.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
-                var levels = Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(level => MonsterGrowth.EvolutionStageForLevel(level))
+                var levels = Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(level => MonsterGrowth.EvolutionStageForLevel(level, 5))
                     .Select(group => group.First()).ToArray();
                 Assert.That(levels.Length, Is.EqualTo(5));
                 var images = content.GetComponentsInChildren<Image>(true);
@@ -136,7 +136,7 @@ namespace Aevareth.Tests.EditMode
                 var sizing = MonsterStageSizing.Load();
                 foreach (var monster in families)
                 {
-                    Assert.That(monster.EvolutionFront.Length, Is.EqualTo(3), monster.Id);
+                    Assert.That(monster.EvolutionFront.Length, Is.EqualTo(5), monster.Id);
                     var preview = Object.Instantiate(monster);
                     try
                     {

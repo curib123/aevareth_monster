@@ -56,7 +56,7 @@ namespace Aevareth.Editor
             public string Id, Name, Subject, ElementName;
             public MapElement Element;
             public MonsterType Type;
-            public Sprite[] Front = new Sprite[MonsterGrowth.MaxEvolutionStage], Back = new Sprite[MonsterGrowth.MaxEvolutionStage];
+            public Sprite[] Front = new Sprite[5], Back = new Sprite[5];
             public MonsterDefinition Reference;
             public string DefinitionPath => Root + "/Data/Adventure/Monsters/" + Id + ".asset";
             public string SpritePath(int stage, bool front) => Root + "/Art/Monsters/" + Id + "/stage_" + stage + "/" + (front ? "front" : "back") + ".png";
@@ -155,7 +155,7 @@ namespace Aevareth.Editor
                 family.Reference = originals[species[(int)family.Element][0]];
                 if (family.Reference.Element != family.Element || !IsUsableProgression(family.Reference.SkillProgression))
                     throw new InvalidOperationException("The same-element Common tuning reference is incomplete: " + family.Id);
-                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
+                for (int stage = 1; stage <= 5; stage++)
                 {
                     family.Front[stage - 1] = RequireImportedSprite(family.SpritePath(stage, true), guids);
                     family.Back[stage - 1] = RequireImportedSprite(family.SpritePath(stage, false), guids);
@@ -219,7 +219,7 @@ namespace Aevareth.Editor
                     monster.ShopPriceOverride = family.Type == MonsterType.Rare ? shop.MonsterPrice * 2 : 0;
                     monster.EncounterLevelOverride = family.Type == MonsterType.Legendary ? 1 : 0;
                     monster.AcquiredLevelOverride = 1;
-                    monster.LockedEvolutionStage = family.Type == MonsterType.AncientGuardian ? MonsterGrowth.MaxEvolutionStage : 0;
+                    monster.LockedEvolutionStage = family.Type == MonsterType.AncientGuardian ? 5 : 0;
                     AssetDatabase.CreateAsset(monster, family.DefinitionPath);
                     string guid = AssetDatabase.AssetPathToGUID(family.DefinitionPath);
                     if (string.IsNullOrEmpty(guid)) throw new InvalidOperationException("Could not create " + family.DefinitionPath);
@@ -420,7 +420,7 @@ namespace Aevareth.Editor
         }
 
         private static IEnumerable<string> SpritePaths(IEnumerable<Family> families) => families.SelectMany(family =>
-            Enumerable.Range(1, MonsterGrowth.MaxEvolutionStage).SelectMany(stage => new[] { family.SpritePath(stage, true), family.SpritePath(stage, false) }));
+            Enumerable.Range(1, 5).SelectMany(stage => new[] { family.SpritePath(stage, true), family.SpritePath(stage, false) }));
 
         private static void ValidatePngs(IEnumerable<Family> families)
         {
@@ -610,11 +610,11 @@ namespace Aevareth.Editor
             int end = FindMatchingArrayEnd(original, start);
             string prefix = original.Substring(0, start);
             prefix = ReplaceCount(prefix, "familyCount", 50, 80);
-            prefix = ReplaceCount(prefix, "targetStageCount", 50 * MonsterGrowth.MaxEvolutionStage, 80 * MonsterGrowth.MaxEvolutionStage);
-            prefix = ReplaceCount(prefix, "targetSpriteCount", 100 * MonsterGrowth.MaxEvolutionStage, 160 * MonsterGrowth.MaxEvolutionStage);
-            prefix = ReplaceCount(prefix, "readySpriteCount", 100 * MonsterGrowth.MaxEvolutionStage, 160 * MonsterGrowth.MaxEvolutionStage);
+            prefix = ReplaceCount(prefix, "targetStageCount", 250, 400);
+            prefix = ReplaceCount(prefix, "targetSpriteCount", 500, 800);
+            prefix = ReplaceCount(prefix, "readySpriteCount", 500, 800);
             prefix = ReplaceCount(prefix, "readyFamilyCount", 50, 80);
-            prefix = ReplaceCount(prefix, "1254x1254", 100 * MonsterGrowth.MaxEvolutionStage, 160 * MonsterGrowth.MaxEvolutionStage);
+            prefix = ReplaceCount(prefix, "1254x1254", 500, 800);
             // The original 50 comparison sheets remain intact; no new sheets are fabricated.
             prefix = ReplaceBoolean(prefix, "complete", true, false);
             string newline = original.Contains("\r\n") ? "\r\n" : "\n";
@@ -622,10 +622,10 @@ namespace Aevareth.Editor
             {
                 var record = new ManifestEntry { id = family.Id, name = family.Name, element = family.ElementName,
                     type = family.Type == MonsterType.AncientGuardian ? "Ancient/Guardian" : family.Type.ToString(),
-                    identitySource = Root + "/Art/Monsters/" + family.Id, finalStage = MonsterGrowth.MaxEvolutionStage, ready = true,
-                    stages = Enumerable.Range(1, MonsterGrowth.MaxEvolutionStage).Select(stage => new ManifestStage
-                    { stage = stage, name = family.Name, title = "Stage " + stage, ready = true, isFinal = stage == MonsterGrowth.MaxEvolutionStage,
-                      evolvesTo = stage < MonsterGrowth.MaxEvolutionStage ? stage + 1 : 0,
+                    identitySource = Root + "/Art/Monsters/" + family.Id, finalStage = 5, ready = true,
+                    stages = Enumerable.Range(1, 5).Select(stage => new ManifestStage
+                    { stage = stage, name = family.Name, title = "Stage " + stage, ready = true, isFinal = stage == 5,
+                      evolvesTo = stage < 5 ? stage + 1 : 0,
                       assets = new ManifestSprites { front = family.SpritePath(stage, true), back = family.SpritePath(stage, false) } }).ToArray() };
                 return string.Join(newline, JsonUtility.ToJson(record, true).Split('\n').Select(line => "    " + line.TrimEnd('\r')));
             });

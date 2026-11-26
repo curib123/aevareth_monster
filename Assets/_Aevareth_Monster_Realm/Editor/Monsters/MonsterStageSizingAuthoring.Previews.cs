@@ -40,13 +40,13 @@ namespace Aevareth.Editor
                 {
                     var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
                     var common = map.EncounterPool.First(monster => monster.Type == MonsterType.Common);
-                    for (int form = 1; form <= MonsterGrowth.MaxEvolutionStage; form++)
+                    for (int form = 1; form <= 5; form++)
                     {
                         int level = Enumerable.Range(1, MonsterGrowth.MaxLevel).First(value => common.GetEvolutionStage(value) == form);
                         Render(map, common, level, 540, 960, "stage-" + form);
                     }
-                    Render(map, common, 100, 540, 1200, "stage-3-tall");
-                    Render(map, common, 100, 660, 880, "stage-3-compact");
+                    Render(map, common, 100, 540, 1200, "stage-5-tall");
+                    Render(map, common, 100, 660, 880, "stage-5-compact");
                     foreach (MonsterType type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
                         Render(map, families.Single(monster => monster.Element == map.Element && monster.Type == type), 100, 540, 960, type.ToString().ToLowerInvariant());
                 }
@@ -65,7 +65,7 @@ namespace Aevareth.Editor
             }
             File.WriteAllText(Path.Combine(output, "evidence.txt"), "Native saved battle camera previews; no gameplay, device or save verification.\n" +
                 "Unity=" + Application.unityVersion + "\nSession=" + Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION") +
-                "\nShots=" + shots + "\nAll ten elements; both battle sides; three ordinary stages; Stage 3 tall/compact; Rare, Legendary and locked Ancient.\n");
+                "\nShots=" + shots + "\nAll ten elements; both battle sides; five ordinary stages; stage five tall/compact; Rare, Legendary and locked Ancient.\n");
             Debug.Log("MONSTER_BATTLE_PREVIEWS: " + shots + " at " + output);
         }
     }

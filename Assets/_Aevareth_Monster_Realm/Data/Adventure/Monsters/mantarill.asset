@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: mantarill
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mantarill
-  DisplayName: Tideglide
-  FamilyDescription: A curious ray with translucent fins that grow into wide sails
-    of water.
+  DisplayName: Mantarill
+  FamilyDescription: Mantarills glide through calm coastal waters, gathering near
+    the surface when sunlight reaches the waves.
   Element: 1
   SkillProgression:
   - water-pressure-needle
@@ -33,11 +33,27 @@ MonoBehaviour:
   - {fileID: 135179344375432367, guid: 32e8da6101342fa419b5e92b837c4d80, type: 3}
   - {fileID: -143640507430623617, guid: fadbe38124e8ea849a3110a61d3538d1, type: 3}
   - {fileID: -2690792559708188323, guid: 9d8392a1c49535745853a44e0f984343, type: 3}
+  - {fileID: 3199309786563526072, guid: fb416bf045249134c9c172c380da782e, type: 3}
+  - {fileID: 4333283870218021683, guid: f26d82f84dd1a44448038f89c129a15c, type: 3}
   EvolutionBack:
   - {fileID: 135179344375432367, guid: 32e8da6101342fa419b5e92b837c4d80, type: 3}
   - {fileID: -143640507430623617, guid: fadbe38124e8ea849a3110a61d3538d1, type: 3}
   - {fileID: -2690792559708188323, guid: 9d8392a1c49535745853a44e0f984343, type: 3}
+  - {fileID: 3199309786563526072, guid: fb416bf045249134c9c172c380da782e, type: 3}
+  - {fileID: 4333283870218021683, guid: f26d82f84dd1a44448038f89c129a15c, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

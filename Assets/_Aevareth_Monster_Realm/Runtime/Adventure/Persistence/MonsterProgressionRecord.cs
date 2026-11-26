@@ -111,8 +111,9 @@ namespace Aevareth.Adventure
             BeforePortrait = monster.GetFrontForStage(InitialStage); AfterPortrait = monster.GetFrontForStage(FinalStage);
             BeforeStats = MonsterStats.For(monster, BeforeLevel, allocation);
             AfterStats = MonsterStats.For(monster, FinalLevel, allocation);
-            PointsEarned = MonsterGrowth.PointBudget(FinalLevel) - MonsterGrowth.PointBudget(BeforeLevel);
-            FreeStatPoints = Math.Max(0, MonsterGrowth.PointBudget(FinalLevel) - allocation.Total);
+            int forms = Math.Max(1, monster.EvolutionFront?.Length ?? 1);
+            PointsEarned = MonsterGrowth.PointBudget(FinalLevel, forms) - MonsterGrowth.PointBudget(BeforeLevel, forms);
+            FreeStatPoints = Math.Max(0, MonsterGrowth.PointBudget(FinalLevel, forms) - allocation.Total);
             NewSkills = skills.AsReadOnly();
             var levels = new List<ProgressionLevelStep>();
             var evolutions = new List<ProgressionEvolutionStep>();
@@ -124,7 +125,7 @@ namespace Aevareth.Adventure
                 foreach (BattleSkill skill in skills)
                     if (!notified.Contains(skill.Id) && SkillLearning.Eligible(skill, monster, level, stats))
                     { unlocked.Add(skill); notified.Add(skill.Id); }
-                int points = MonsterGrowth.PointBudget(level) - MonsterGrowth.PointBudget(level - 1);
+                int points = MonsterGrowth.PointBudget(level, forms) - MonsterGrowth.PointBudget(level - 1, forms);
                 levels.Add(new ProgressionLevelStep(level - 1, level, MonsterStats.For(monster, level - 1, allocation),
                     stats, points, unlocked.AsReadOnly()));
                 int stage = StageForLevel(level), beforeStage = StageForLevel(level - 1);

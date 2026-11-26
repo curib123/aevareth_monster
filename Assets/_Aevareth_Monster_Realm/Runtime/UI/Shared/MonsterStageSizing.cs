@@ -11,8 +11,8 @@ namespace Aevareth.UI
     [CreateAssetMenu(menuName = "Aevareth/UI/Monster Stage Sizing")]
     public sealed class MonsterStageSizing : ScriptableObject
     {
-        [Tooltip("Visible silhouette multipliers for stages one through three.")]
-        public float[] StageScales = { .5f, .67f, .85f };
+        [Tooltip("Visible silhouette multipliers for stages one through five.")]
+        public float[] StageScales = { .5f, .67f, .85f, 1.1f, 1.4f };
         [Tooltip("Reference bounds in course world units, before the stage multiplier.")]
         public Vector2 WorldReferenceSize = new Vector2(2.5f, 2.5f);
         [Header("Battle-inspired full-screen monster portraits")]
@@ -21,7 +21,7 @@ namespace Aevareth.UI
         [Tooltip("Height of full Home and Monster View portrait artwork relative to the safe viewport.")]
         [Range(.1f, .8f)] public float HeroViewportHeight = .4f;
         [Tooltip("Extra size for early forms on the large Home and Monster View portrait only. Battle and compact cards remain unchanged.")]
-        public float[] HeroStageBoosts = { 2.25f, 1.85f, 1.55f };
+        public float[] HeroStageBoosts = { 2.25f, 1.85f, 1.55f, 1.25f, 1f };
 
         [Serializable] public struct SpriteForm { public Sprite Sprite; public MonsterDefinition Monster; public int Stage; }
         [Serializable] public struct FamilyAdjustment
@@ -108,7 +108,7 @@ namespace Aevareth.UI
             get
             {
                 float largest = .1f;
-                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++) largest = Mathf.Max(largest, ForStage(stage));
+                for (int stage = 1; stage <= Mathf.Max(5, StageScales?.Length ?? 0); stage++) largest = Mathf.Max(largest, ForStage(stage));
                 return largest;
             }
         }
@@ -178,7 +178,10 @@ namespace Aevareth.UI
             int index = form.Stage - 1;
             float boost = HeroStageBoosts != null && index >= 0 && index < HeroStageBoosts.Length &&
                 Positive(HeroStageBoosts[index]) ? HeroStageBoosts[index] : 1f;
-            // Scale the early-form boost against the family's final size.
+            // A three-stage family reaches its last form sooner than a five-stage
+            // family. Relative growth, not a fixed five-stage multiplier, must
+            // limit card enlargement or early forms would become larger than
+            // their evolved forms. Keep compact collection portraits readable.
             float relativeStage = Mathf.Clamp01(
                 ForStage(form.Monster, form.Stage) / Mathf.Max(.001f, MaximumScaleFor(form.Monster)));
             float readableFraction = Mathf.Lerp(.70f, 1f, relativeStage);
@@ -273,7 +276,7 @@ namespace Aevareth.UI
         public bool IsValid(out string error)
         {
             error = null;
-            if (StageScales == null || StageScales.Length != MonsterGrowth.MaxEvolutionStage) error = "Author three increasing stage sizes.";
+            if (StageScales == null || StageScales.Length < 5) error = "Author at least five increasing stage sizes.";
             else for (int i = 0; i < StageScales.Length; i++)
                 if (!Positive(StageScales[i]) || StageScales[i] < .1f || StageScales[i] > 2f || i > 0 && StageScales[i] <= StageScales[i - 1])
                 { error = "Stage sizes must be finite, increasing and between 0.1 and 2."; break; }
@@ -282,10 +285,10 @@ namespace Aevareth.UI
             if (!Positive(HeroViewportWidth) || HeroViewportWidth > 1f ||
                 !Positive(HeroViewportHeight) || HeroViewportHeight > .8f)
                 error = "Hero viewport width and height must be finite, positive fractions.";
-            if (HeroStageBoosts == null || HeroStageBoosts.Length != MonsterGrowth.MaxEvolutionStage)
-                error = "Author three positive hero portrait boosts.";
+            if (HeroStageBoosts == null || HeroStageBoosts.Length < 5)
+                error = "Author five positive hero portrait boosts.";
             else
-                for (int i = 0; i < HeroStageBoosts.Length; i++)
+                for (int i = 0; i < 5; i++)
                 {
                     if (!Positive(HeroStageBoosts[i]) || HeroStageBoosts[i] > 3f ||
                         (i > 0 && ForStage(i + 1) * HeroStageBoosts[i] <= ForStage(i) * HeroStageBoosts[i - 1]))

@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: garnet-sovereign
   DisplayName: Garnet Sovereign
   FamilyDescription: Garnet Sovereign is a crimson wyvern of the dragonic element,
-    growing through three distinct forms.
+    growing through five distinct forms.
   Element: 11
+  UltimateRelicId: 
   SkillProgression:
   - dragonic-scale-piston
   - dark-gloomshard-spread
@@ -33,11 +34,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 28bc4bfb53397cb468e63467b22ffc9a, type: 3}
   - {fileID: 21300000, guid: 1ae8d967bace24942b811b8d21c42272, type: 3}
   - {fileID: 21300000, guid: 8b92224e13350f543a49e07649291057, type: 3}
+  - {fileID: 21300000, guid: f8ed16d4b00af514ea5b400cc7bfa270, type: 3}
+  - {fileID: 21300000, guid: 72247b9b39295ac42bca38cc2164988f, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 28bc4bfb53397cb468e63467b22ffc9a, type: 3}
   - {fileID: 21300000, guid: 1ae8d967bace24942b811b8d21c42272, type: 3}
   - {fileID: 21300000, guid: 8b92224e13350f543a49e07649291057, type: 3}
+  - {fileID: 21300000, guid: f8ed16d4b00af514ea5b400cc7bfa270, type: 3}
+  - {fileID: 21300000, guid: 72247b9b39295ac42bca38cc2164988f, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -70,4 +87,4 @@ MonoBehaviour:
   AcquiredLevelOverride: 1
   EncounterLevelRule: 0
   AcquiredLevelRule: 0
-  LockedEvolutionStage: 3
+  LockedEvolutionStage: 5

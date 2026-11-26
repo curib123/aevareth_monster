@@ -80,11 +80,11 @@ namespace Aevareth.Tests.EditMode
         [TestCase("toxitoad", 2, false)]
         [TestCase("pyrekit", 3, false)]
         [TestCase("glimbug", 1, false)]
-        [TestCase("stormkid", 3, true)]
-        [TestCase("coilfin", 3, false)]
-        [TestCase("coilfin", 3, true)]
-        [TestCase("mosshellet", 3, false)]
-        [TestCase("mosshellet", 3, true)]
+        [TestCase("stormkid", 4, true)]
+        [TestCase("coilfin", 5, false)]
+        [TestCase("coilfin", 5, true)]
+        [TestCase("mosshellet", 4, false)]
+        [TestCase("mosshellet", 5, true)]
         public void ActiveSpriteCropContainsTheCurrentVisibleArtwork(string id, int stage, bool back)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
@@ -114,9 +114,10 @@ namespace Aevareth.Tests.EditMode
 
         private static Sprite Reference() => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset").Front;
 
-        [TestCase("coilfin", 3)]
-        [TestCase("mosshellet", 3)]
-        public void FinalStagesHaveSavedBoundsInSharedPresentations(string id, int stage)
+        [TestCase("coilfin", 5)]
+        [TestCase("mosshellet", 4)]
+        [TestCase("mosshellet", 5)]
+        public void RestoredStagesHaveSavedBoundsInSharedPresentations(string id, int stage)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
             var sprite = monster.EvolutionFront[stage - 1];
@@ -141,8 +142,8 @@ namespace Aevareth.Tests.EditMode
 
         [TestCase("mosswhisp", 1)]
         [TestCase("kodorei", 3)]
-        [TestCase("oakwarden", 3)]
-        [TestCase("selendra", 3)]
+        [TestCase("oakwarden", 5)]
+        [TestCase("selendra", 5)]
         public void ExpandedFormsHaveSavedBoundsInTheirPresentationOwners(string id, int stage)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");

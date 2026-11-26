@@ -61,7 +61,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(renderer.sprite, Is.SameAs(expected.GetFrontForLevel(expected.ResolveEncounterLevel(node.Level))), worldId + "/" + node.Id);
                     Assert.That(policy.TryGetForm(renderer.sprite, out var family, out int stage), Is.True);
                     Assert.That(family, Is.SameAs(expected));
-                    if (node.Id == "guardian") Assert.That(stage, Is.EqualTo(3), "Guardians retain their final form.");
+                    if (node.Id == "guardian") Assert.That(stage, Is.EqualTo(5), "Guardians retain their permanent fifth form.");
                     if (node.Legendary) Assert.That(stage, Is.EqualTo(1), "The hidden Legendary keeps its level-one form.");
                     Assert.That(actor.Trigger, Is.Not.Null);
                     Assert.That(actor.Trigger.isTrigger, Is.True);
@@ -138,7 +138,7 @@ namespace Aevareth.Tests.EditMode
                 root.transform.position = new Vector3(2f, 3f, 0f);
                 visual.transform.localPosition = new Vector3(1f, 2f, 0f);
                 var renderer = visual.GetComponent<SpriteRenderer>();
-                renderer.sprite = monster.EvolutionFront[2]; renderer.flipX = mirrored; renderer.sortingOrder = 3;
+                renderer.sprite = monster.EvolutionFront[4]; renderer.flipX = mirrored; renderer.sortingOrder = 3;
                 var collider = trigger.GetComponent<BoxCollider2D>(); collider.isTrigger = true; collider.size = new Vector2(1.4f, .8f);
                 string before = EditorJsonUtility.ToJson(collider), appearance = EditorJsonUtility.ToJson(renderer);
                 Vector3 ground = Contact(renderer, policy), triggerPosition = trigger.transform.position, triggerScale = trigger.transform.lossyScale;

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: stormwarden
   DisplayName: Stormwarden
   FamilyDescription: Stormwarden is a cobalt ram of the electric element, growing
-    through three distinct forms.
+    through five distinct forms.
   Element: 4
   SkillProgression:
   - electric-tidecall-arc
@@ -36,11 +36,27 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ec468fbfd00feff4ea1b6a24d2b609e9, type: 3}
   - {fileID: 21300000, guid: 86c0b580e70284f44847bc54e7ae71c3, type: 3}
   - {fileID: 21300000, guid: 2c06dde8dda38a3429cda7bc18b6d30b, type: 3}
+  - {fileID: 21300000, guid: 9744c45394ea300448a49b4d5107b1fd, type: 3}
+  - {fileID: 21300000, guid: 7b4a07c87444d2541ba8eb1d5c88d575, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: ec468fbfd00feff4ea1b6a24d2b609e9, type: 3}
   - {fileID: 21300000, guid: 86c0b580e70284f44847bc54e7ae71c3, type: 3}
   - {fileID: 21300000, guid: 2c06dde8dda38a3429cda7bc18b6d30b, type: 3}
+  - {fileID: 21300000, guid: 9744c45394ea300448a49b4d5107b1fd, type: 3}
+  - {fileID: 21300000, guid: 7b4a07c87444d2541ba8eb1d5c88d575, type: 3}
   BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -71,4 +87,4 @@ MonoBehaviour:
   ShopPriceCurrency: 0
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
-  LockedEvolutionStage: 3
+  LockedEvolutionStage: 5

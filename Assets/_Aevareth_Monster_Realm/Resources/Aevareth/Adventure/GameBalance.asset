@@ -57,6 +57,6 @@ MonoBehaviour:
   CodexRewardPrisms: 050000000a00000014000000
   EvolutionTwo: 10
   EvolutionThree: 20
-  TrainingBonusLevelOne: 40
-  TrainingBonusLevelTwo: 80
-  WildEvolutionStageWeights: 0a0000000f00000014000000
+  EvolutionFour: 40
+  EvolutionFive: 80
+  WildEvolutionStageWeights: 0a0000000f00000014000000190000001e000000

@@ -5,7 +5,8 @@ namespace Aevareth.Adventure
     public sealed partial class WorldSession
     {
         public static bool IsMonsterItem(string itemId) => itemId == ItemIds.TrainingResetSeed ||
-            itemId == ItemIds.GrowthBerry || itemId == ItemIds.SpiritFruit || itemId == ItemIds.ElderNectar || itemId == ItemIds.AstralFeast;
+            itemId == ItemIds.GrowthBerry || itemId == ItemIds.SpiritFruit || itemId == ItemIds.ElderNectar || itemId == ItemIds.AstralFeast ||
+            ItemIds.IsEvolutionRelic(itemId);
 
         public int GetMonsterItemExperience(ItemDefinition item, MonsterDefinition monster)
         {
@@ -38,6 +39,7 @@ namespace Aevareth.Adventure
             int oldMax = updated.GetMonsterStats(monster).MaxHp;
             bool resetTraining = item.Effect == ItemEffect.ResetTraining;
             if (resetTraining) updated.SetAllocation(monsterId, default);
+            else if (item.Effect == ItemEffect.UltimateEvolution) updated.UnlockUltimateForm(monster);
             else updated.AddMonsterExperience(monster, experience);
 
             int newMax = updated.GetMonsterStats(monster).MaxHp;
@@ -66,6 +68,14 @@ namespace Aevareth.Adventure
             if (Progress.GetItemCount(item.Id) <= 0) return "No items remaining.";
             if (item.Effect == ItemEffect.ResetTraining)
                 return Progress.GetAllocation(monsterId).Total > 0 ? string.Empty : "This companion has no spent stat points.";
+            if (item.Effect == ItemEffect.UltimateEvolution)
+            {
+                if (!monster.CanUltimateEvolve) return "This companion has no available ultimate form.";
+                if (Progress.GetMonsterStage(monster) != 4) return "A Stage 4 companion is required.";
+                if (ItemIds.EvolutionRelicFor(monster) != item.Id) return "This relic does not match this companion.";
+                if (HasPendingProgressionFor(monsterId)) return "Finish pending growth and skill reveals first.";
+                return string.Empty;
+            }
             experience = GetMonsterItemExperience(item, monster);
             return experience > 0 ? string.Empty : "This companion is already level 100.";
         }
