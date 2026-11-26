@@ -99,7 +99,7 @@ namespace Aevareth.Editor
                 foreach (var stage in family.stages)
                 {
                     string target = ArtRoot + family.id + "/stage_" + stage.stage + "/front.png";
-                    bool canonicalCanvas = (family.artOnly || !string.IsNullOrEmpty(family.worldId) || !string.IsNullOrEmpty(family.guardianWorldId)) &&
+                    bool canonicalCanvas = (!family.isNew || !string.IsNullOrEmpty(family.worldId) || !string.IsNullOrEmpty(family.guardianWorldId)) &&
                         stage.acceptedWidth == 768 && stage.acceptedHeight == 1024;
                     if (stage.front == null || stage.front.path != target ||
                         (!canonicalCanvas && (stage.acceptedWidth < 1024 || stage.acceptedHeight < 1024)))

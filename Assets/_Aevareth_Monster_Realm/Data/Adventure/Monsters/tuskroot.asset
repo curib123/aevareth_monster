@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: tuskroot
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: tuskroot
-  DisplayName: Sproutscale
-  FamilyDescription: A leaf-scaled lizard that grows flowering branches and a crown of living forest armor.
+  DisplayName: Acornub
+  FamilyDescription: An acorn sprout that grows into a wooden beast with gnarled
+    claws, flowers and a crown of branches.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

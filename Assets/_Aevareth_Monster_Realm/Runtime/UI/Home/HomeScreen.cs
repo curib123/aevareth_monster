@@ -269,7 +269,7 @@ namespace Aevareth.UI
             Sprite starterSprite = null;
             switch (profile.StarterId)
             {
-                case "leafkit": starter = "Leafkit"; starterSprite = _leafkitSprite; break;
+                case "leafkit": starter = "Silkbud"; starterSprite = _leafkitSprite; break;
                 case "aquafin": starter = "Aquafin"; starterSprite = _aquafinSprite; break;
                 case "flampio": starter = "Flampio"; starterSprite = _flampioSprite; break;
             }

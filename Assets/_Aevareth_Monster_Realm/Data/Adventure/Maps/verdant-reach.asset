@@ -4208,7 +4208,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Leafkit Habitat
+    Title: Silkbud Habitat
     Position: {x: 0.5069075, y: 0.11602871}
     FieldPosition: {x: 0.5069075, y: 0.11602871}
     Trigger: 3
@@ -4245,7 +4245,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Barkskip Habitat
+    Title: Cloverpup Habitat
     Position: {x: 0.5069075, y: 0.33492824}
     FieldPosition: {x: 0.5069075, y: 0.33492824}
     Trigger: 3
@@ -4282,7 +4282,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Bramblekin Habitat
+    Title: Vinecoil Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
@@ -4320,7 +4320,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Mosshellet Habitat
+    Title: Curlbud Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
@@ -4358,7 +4358,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Tuskroot Habitat
+    Title: Acornub Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
@@ -4395,7 +4395,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Leafkit Habitat
+    Title: Silkbud Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
@@ -4432,7 +4432,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Barkskip Habitat
+    Title: Cloverpup Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3
@@ -4470,7 +4470,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Bramblekin Habitat
+    Title: Vinecoil Habitat
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
     Trigger: 3

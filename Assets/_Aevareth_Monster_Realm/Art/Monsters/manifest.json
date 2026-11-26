@@ -9303,17 +9303,17 @@
     },
     {
       "id": "barkskip",
-      "name": "Fawnleaf",
+      "name": "Cloverpup",
       "element": "land",
-      "identitySource": "User-supplied Forest Stag Evolution Lineup-5.png (2026-11-24)",
+      "identitySource": "tools/artwork/verdant-reach-families/wild-monster-4.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/barkskip/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Fawnleaf",
-          "title": "Forest Fawn",
+          "name": "Cloverpup",
+          "title": "Clover Pup",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
@@ -9324,7 +9324,6 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9332,18 +9331,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.580835,
+              "transparentFraction": 0.96978759765625,
               "visibleBounds": [
-                69,
-                98,
-                698,
-                927
+                284,
+                425,
+                481,
+                600
               ],
-              "sha256": "1759dbaf70d7e8c848449d27734bf562107f4d55a7b954c969d8b031d17cfee3",
+              "sha256": "96792b76214e772e51f347f59cee7537ea67e25043bb4b92844bd00d677bc3f9",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
               "spriteName": "Barkskip_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9351,18 +9350,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.580835,
+              "transparentFraction": 0.96978759765625,
               "visibleBounds": [
-                69,
-                98,
-                698,
-                927
+                284,
+                425,
+                481,
+                600
               ],
-              "sha256": "1759dbaf70d7e8c848449d27734bf562107f4d55a7b954c969d8b031d17cfee3",
+              "sha256": "96792b76214e772e51f347f59cee7537ea67e25043bb4b92844bd00d677bc3f9",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
               "spriteName": "Barkskip_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9370,22 +9369,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.580835,
+              "transparentFraction": 0.96978759765625,
               "visibleBounds": [
-                69,
-                98,
-                698,
-                927
+                284,
+                425,
+                481,
+                600
               ],
-              "sha256": "1759dbaf70d7e8c848449d27734bf562107f4d55a7b954c969d8b031d17cfee3",
+              "sha256": "96792b76214e772e51f347f59cee7537ea67e25043bb4b92844bd00d677bc3f9",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_1/front.png",
               "spriteName": "Barkskip_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Briarhart",
-          "title": "Briar Antlers",
+          "name": "Briarhound",
+          "title": "Briar Hound",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
@@ -9396,7 +9396,6 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9404,18 +9403,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.55713,
+              "transparentFraction": 0.9472401936848959,
               "visibleBounds": [
-                53,
-                95,
-                716,
-                930
+                267,
+                375,
+                502,
+                650
               ],
-              "sha256": "9c3f3a330b2c0a18ad590b2461a6f1b9034022a1cf835816271c7793843f81b7",
+              "sha256": "bf1d4087caf2de75cda7888d0e35c957daf849b49d7b827ff9a211e6abc6bca2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
               "spriteName": "Barkskip_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9423,18 +9422,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.55713,
+              "transparentFraction": 0.9472401936848959,
               "visibleBounds": [
-                53,
-                95,
-                716,
-                930
+                267,
+                375,
+                502,
+                650
               ],
-              "sha256": "9c3f3a330b2c0a18ad590b2461a6f1b9034022a1cf835816271c7793843f81b7",
+              "sha256": "bf1d4087caf2de75cda7888d0e35c957daf849b49d7b827ff9a211e6abc6bca2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
               "spriteName": "Barkskip_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9442,22 +9441,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.55713,
+              "transparentFraction": 0.9472401936848959,
               "visibleBounds": [
-                53,
-                95,
-                716,
-                930
+                267,
+                375,
+                502,
+                650
               ],
-              "sha256": "9c3f3a330b2c0a18ad590b2461a6f1b9034022a1cf835816271c7793843f81b7",
+              "sha256": "bf1d4087caf2de75cda7888d0e35c957daf849b49d7b827ff9a211e6abc6bca2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_2/front.png",
               "spriteName": "Barkskip_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Bloomstag",
-          "title": "Bloom Stag",
+          "name": "Fernfang",
+          "title": "Fern Prowler",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
@@ -9468,7 +9468,6 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9476,18 +9475,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.556132,
+              "transparentFraction": 0.9128328959147135,
               "visibleBounds": [
-                52,
-                110,
-                717,
-                913
+                206,
+                362,
+                561,
+                663
               ],
-              "sha256": "19c6a4dcb8042b09e470e3fa2899cb74b78162c270cb30e43157f28e10a3e954",
+              "sha256": "a2ecae4910d52268401a8871c95f8a21333861d69586c38d2db8a484434c3d79",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
               "spriteName": "Barkskip_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9495,18 +9494,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.556132,
+              "transparentFraction": 0.9128328959147135,
               "visibleBounds": [
-                52,
-                110,
-                717,
-                913
+                206,
+                362,
+                561,
+                663
               ],
-              "sha256": "19c6a4dcb8042b09e470e3fa2899cb74b78162c270cb30e43157f28e10a3e954",
+              "sha256": "a2ecae4910d52268401a8871c95f8a21333861d69586c38d2db8a484434c3d79",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
               "spriteName": "Barkskip_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9514,22 +9513,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.556132,
+              "transparentFraction": 0.9128328959147135,
               "visibleBounds": [
-                52,
-                110,
-                717,
-                913
+                206,
+                362,
+                561,
+                663
               ],
-              "sha256": "19c6a4dcb8042b09e470e3fa2899cb74b78162c270cb30e43157f28e10a3e954",
+              "sha256": "a2ecae4910d52268401a8871c95f8a21333861d69586c38d2db8a484434c3d79",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_3/front.png",
               "spriteName": "Barkskip_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Sylvanhart",
-          "title": "Grove Monarch",
+          "name": "Grovehowl",
+          "title": "Grove Wolf",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
@@ -9540,7 +9540,6 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9548,18 +9547,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.596539,
+              "transparentFraction": 0.879388173421224,
               "visibleBounds": [
-                49,
-                167,
-                718,
-                856
+                202,
+                315,
+                565,
+                708
               ],
-              "sha256": "fe0dafdcba36eecd9945bddf61e3711e61cffa77638e1cbd36e8b8e512c0d7f8",
+              "sha256": "bc283d15c5b3c13b2971672f48fcfd975aa359821c5e939346164e51c7b1ef60",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
               "spriteName": "Barkskip_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9567,18 +9566,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.596539,
+              "transparentFraction": 0.879388173421224,
               "visibleBounds": [
-                49,
-                167,
-                718,
-                856
+                202,
+                315,
+                565,
+                708
               ],
-              "sha256": "fe0dafdcba36eecd9945bddf61e3711e61cffa77638e1cbd36e8b8e512c0d7f8",
+              "sha256": "bc283d15c5b3c13b2971672f48fcfd975aa359821c5e939346164e51c7b1ef60",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
               "spriteName": "Barkskip_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9586,22 +9585,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.596539,
+              "transparentFraction": 0.879388173421224,
               "visibleBounds": [
-                49,
-                167,
-                718,
-                856
+                202,
+                315,
+                565,
+                708
               ],
-              "sha256": "fe0dafdcba36eecd9945bddf61e3711e61cffa77638e1cbd36e8b8e512c0d7f8",
+              "sha256": "bc283d15c5b3c13b2971672f48fcfd975aa359821c5e939346164e51c7b1ef60",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_4/front.png",
               "spriteName": "Barkskip_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Cervalyth",
-          "title": "Ancient Forest Crown",
+          "name": "Canopyfang",
+          "title": "Canopy Alpha",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
@@ -9612,7 +9612,6 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9620,18 +9619,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.623796,
+              "transparentFraction": 0.7925084431966146,
               "visibleBounds": [
-                48,
-                206,
-                720,
-                819
+                121,
+                245,
+                647,
+                778
               ],
-              "sha256": "f5f2f1337bed0fec2bc02a8c5be588493e8843554d844ba348b495336c83121c",
+              "sha256": "fb94104eb2f953ed11fa159c7db87b1e41ec7c6eb2757610cd7a370f73cb0fd4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
               "spriteName": "Barkskip_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9639,18 +9638,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.623796,
+              "transparentFraction": 0.7925084431966146,
               "visibleBounds": [
-                48,
-                206,
-                720,
-                819
+                121,
+                245,
+                647,
+                778
               ],
-              "sha256": "f5f2f1337bed0fec2bc02a8c5be588493e8843554d844ba348b495336c83121c",
+              "sha256": "fb94104eb2f953ed11fa159c7db87b1e41ec7c6eb2757610cd7a370f73cb0fd4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
               "spriteName": "Barkskip_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9658,14 +9657,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.623796,
+              "transparentFraction": 0.7925084431966146,
               "visibleBounds": [
-                48,
-                206,
-                720,
-                819
+                121,
+                245,
+                647,
+                778
               ],
-              "sha256": "f5f2f1337bed0fec2bc02a8c5be588493e8843554d844ba348b495336c83121c",
+              "sha256": "fb94104eb2f953ed11fa159c7db87b1e41ec7c6eb2757610cd7a370f73cb0fd4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/barkskip/stage_5/front.png",
               "spriteName": "Barkskip_Stage05"
             }
           }
@@ -9674,16 +9674,16 @@
     },
     {
       "id": "bramblekin",
-      "name": "Vineslink",
+      "name": "Vinecoil",
       "element": "land",
-      "identitySource": "User-supplied Neon Forest Serpent Evolution Lineup-2.png (2026-11-24)",
+      "identitySource": "tools/artwork/verdant-reach-families/wild-monster-5.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/bramblekin/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Vineslink",
+          "name": "Vinecoil",
           "title": "Vine Hatchling",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
@@ -9695,7 +9695,6 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9703,18 +9702,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.608452,
+              "transparentFraction": 0.9692217508951823,
               "visibleBounds": [
-                56,
-                175,
-                713,
-                845
+                298,
+                401,
+                469,
+                622
               ],
-              "sha256": "5fde4af5e99995ed7a269fcf4195c8171ffcbe94f0481c80648585c5cafb2f9b",
+              "sha256": "7bf876e6b6e654321ffa925bf908b096d64307d1653d5e777a95fe464381d08b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
               "spriteName": "Bramblekin_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9722,18 +9721,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.608452,
+              "transparentFraction": 0.9692217508951823,
               "visibleBounds": [
-                56,
-                175,
-                713,
-                845
+                298,
+                401,
+                469,
+                622
               ],
-              "sha256": "5fde4af5e99995ed7a269fcf4195c8171ffcbe94f0481c80648585c5cafb2f9b",
+              "sha256": "7bf876e6b6e654321ffa925bf908b096d64307d1653d5e777a95fe464381d08b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
               "spriteName": "Bramblekin_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9741,22 +9740,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.608452,
+              "transparentFraction": 0.9692217508951823,
               "visibleBounds": [
-                56,
-                175,
-                713,
-                845
+                298,
+                401,
+                469,
+                622
               ],
-              "sha256": "5fde4af5e99995ed7a269fcf4195c8171ffcbe94f0481c80648585c5cafb2f9b",
+              "sha256": "7bf876e6b6e654321ffa925bf908b096d64307d1653d5e777a95fe464381d08b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_1/front.png",
               "spriteName": "Bramblekin_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Coilbud",
-          "title": "Leaf Coil",
+          "name": "Leafadder",
+          "title": "Leaf Adder",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
@@ -9767,7 +9767,6 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9775,18 +9774,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.552324,
+              "transparentFraction": 0.9314804077148438,
               "visibleBounds": [
-                51,
-                127,
-                716,
-                898
+                259,
+                347,
+                509,
+                674
               ],
-              "sha256": "6240d30ed1bb496e3a345282a0ed357226e376210acf9c781606e5273f580183",
+              "sha256": "a34aa0db14f9523c7b60486e049c7c4190ef91f577f9f3130a8030d201fc99a4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
               "spriteName": "Bramblekin_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9794,18 +9793,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.552324,
+              "transparentFraction": 0.9314804077148438,
               "visibleBounds": [
-                51,
-                127,
-                716,
-                898
+                259,
+                347,
+                509,
+                674
               ],
-              "sha256": "6240d30ed1bb496e3a345282a0ed357226e376210acf9c781606e5273f580183",
+              "sha256": "a34aa0db14f9523c7b60486e049c7c4190ef91f577f9f3130a8030d201fc99a4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
               "spriteName": "Bramblekin_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9813,22 +9812,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.552324,
+              "transparentFraction": 0.9314804077148438,
               "visibleBounds": [
-                51,
-                127,
-                716,
-                898
+                259,
+                347,
+                509,
+                674
               ],
-              "sha256": "6240d30ed1bb496e3a345282a0ed357226e376210acf9c781606e5273f580183",
+              "sha256": "a34aa0db14f9523c7b60486e049c7c4190ef91f577f9f3130a8030d201fc99a4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_2/front.png",
               "spriteName": "Bramblekin_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Thorncoil",
-          "title": "Briar Serpent",
+          "name": "Briarcobra",
+          "title": "Briar Cobra",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
@@ -9839,7 +9839,6 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9847,18 +9846,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.532951,
+              "transparentFraction": 0.8623326619466146,
               "visibleBounds": [
-                52,
-                139,
-                717,
-                881
+                212,
+                295,
+                556,
+                728
               ],
-              "sha256": "356cf2d2a263784af3f61e08fd623f651179ed72f47dc7ffae708fb911c5c7de",
+              "sha256": "2fed46b12136fa6f80f6cb9a2680a9a5dd91285e991c83271360ebe6b660c69d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
               "spriteName": "Bramblekin_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9866,18 +9865,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.532951,
+              "transparentFraction": 0.8623326619466146,
               "visibleBounds": [
-                52,
-                139,
-                717,
-                881
+                212,
+                295,
+                556,
+                728
               ],
-              "sha256": "356cf2d2a263784af3f61e08fd623f651179ed72f47dc7ffae708fb911c5c7de",
+              "sha256": "2fed46b12136fa6f80f6cb9a2680a9a5dd91285e991c83271360ebe6b660c69d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
               "spriteName": "Bramblekin_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9885,22 +9884,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.532951,
+              "transparentFraction": 0.8623326619466146,
               "visibleBounds": [
-                52,
-                139,
-                717,
-                881
+                212,
+                295,
+                556,
+                728
               ],
-              "sha256": "356cf2d2a263784af3f61e08fd623f651179ed72f47dc7ffae708fb911c5c7de",
+              "sha256": "2fed46b12136fa6f80f6cb9a2680a9a5dd91285e991c83271360ebe6b660c69d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_3/front.png",
               "spriteName": "Bramblekin_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Sylvaserp",
-          "title": "Canopy Serpent",
+          "name": "Bloomhood",
+          "title": "Blossom Hood",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
@@ -9911,7 +9911,6 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9919,18 +9918,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.563839,
+              "transparentFraction": 0.7900861104329427,
               "visibleBounds": [
-                49,
-                158,
-                719,
-                866
+                155,
+                260,
+                612,
+                764
               ],
-              "sha256": "78bceac82eefce46a354d10a9b7a15d14e429a2c6c7e82379376f6c3de1bed23",
+              "sha256": "8d44d73974397ece31caaa6255bd4831cf9a1f0f6b62be4d6d93ec316a066fd6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
               "spriteName": "Bramblekin_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9938,18 +9937,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.563839,
+              "transparentFraction": 0.7900861104329427,
               "visibleBounds": [
-                49,
-                158,
-                719,
-                866
+                155,
+                260,
+                612,
+                764
               ],
-              "sha256": "78bceac82eefce46a354d10a9b7a15d14e429a2c6c7e82379376f6c3de1bed23",
+              "sha256": "8d44d73974397ece31caaa6255bd4831cf9a1f0f6b62be4d6d93ec316a066fd6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
               "spriteName": "Bramblekin_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9957,22 +9956,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.563839,
+              "transparentFraction": 0.7900861104329427,
               "visibleBounds": [
-                49,
-                158,
-                719,
-                866
+                155,
+                260,
+                612,
+                764
               ],
-              "sha256": "78bceac82eefce46a354d10a9b7a15d14e429a2c6c7e82379376f6c3de1bed23",
+              "sha256": "8d44d73974397ece31caaa6255bd4831cf9a1f0f6b62be4d6d93ec316a066fd6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_4/front.png",
               "spriteName": "Bramblekin_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Viridra",
-          "title": "Emerald Worldcoil",
+          "name": "Jadecrown",
+          "title": "Jade Sovereign",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
@@ -9983,7 +9983,6 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -9991,18 +9990,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.616673,
+              "transparentFraction": 0.6348724365234375,
               "visibleBounds": [
-                48,
-                202,
-                720,
-                823
+                102,
+                147,
+                665,
+                875
               ],
-              "sha256": "b1677c439ed96f60a2869e4d7301ec4d684d9db8788f59442f1568600880cfdf",
+              "sha256": "f435902490cc296450b87ecd3b5b0640376b7b4c4f7a7494595d87b7875464fc",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
               "spriteName": "Bramblekin_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10010,18 +10009,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.616673,
+              "transparentFraction": 0.6348724365234375,
               "visibleBounds": [
-                48,
-                202,
-                720,
-                823
+                102,
+                147,
+                665,
+                875
               ],
-              "sha256": "b1677c439ed96f60a2869e4d7301ec4d684d9db8788f59442f1568600880cfdf",
+              "sha256": "f435902490cc296450b87ecd3b5b0640376b7b4c4f7a7494595d87b7875464fc",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
               "spriteName": "Bramblekin_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10029,14 +10028,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.616673,
+              "transparentFraction": 0.6348724365234375,
               "visibleBounds": [
-                48,
-                202,
-                720,
-                823
+                102,
+                147,
+                665,
+                875
               ],
-              "sha256": "b1677c439ed96f60a2869e4d7301ec4d684d9db8788f59442f1568600880cfdf",
+              "sha256": "f435902490cc296450b87ecd3b5b0640376b7b4c4f7a7494595d87b7875464fc",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/bramblekin/stage_5/front.png",
               "spriteName": "Bramblekin_Stage05"
             }
           }
@@ -10045,17 +10045,17 @@
     },
     {
       "id": "leafkit",
-      "name": "Flutterleaf",
+      "name": "Silkbud",
       "element": "land",
-      "identitySource": "User-supplied Forest Spirit Evolution Lineup-4.png (2026-11-24)",
+      "identitySource": "tools/artwork/verdant-reach-families/wild-monster-3.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/leafkit/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Flutterleaf",
-          "title": "Leaf Spirit",
+          "name": "Silkbud",
+          "title": "Leaf Caterpillar",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
@@ -10066,68 +10066,68 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67384,
+              "transparentFraction": 0.9456405639648438,
               "visibleBounds": [
-                54,
-                228,
-                715,
-                800
+                258,
+                382,
+                510,
+                642
               ],
-              "sha256": "3fd7ae723ee3084847a50e08bec9b8057fa0f6241413beb4087f26aa7052b1a7",
+              "sha256": "d935d0e6ccdb0383f2b2fc8d3cb12fbd2af4e6b1c658eb5d57b58b68d9bc7327",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
               "spriteName": "Leafkit_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67384,
+              "transparentFraction": 0.9456405639648438,
               "visibleBounds": [
-                54,
-                228,
-                715,
-                800
+                258,
+                382,
+                510,
+                642
               ],
-              "sha256": "3fd7ae723ee3084847a50e08bec9b8057fa0f6241413beb4087f26aa7052b1a7",
+              "sha256": "d935d0e6ccdb0383f2b2fc8d3cb12fbd2af4e6b1c658eb5d57b58b68d9bc7327",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
               "spriteName": "Leafkit_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.67384,
+              "transparentFraction": 0.9456405639648438,
               "visibleBounds": [
-                54,
-                228,
-                715,
-                800
+                258,
+                382,
+                510,
+                642
               ],
-              "sha256": "3fd7ae723ee3084847a50e08bec9b8057fa0f6241413beb4087f26aa7052b1a7",
+              "sha256": "d935d0e6ccdb0383f2b2fc8d3cb12fbd2af4e6b1c658eb5d57b58b68d9bc7327",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_1/front.png",
               "spriteName": "Leafkit_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Budwing",
-          "title": "Bud Glider",
+          "name": "Petalchrys",
+          "title": "Petal Chrysalis",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
@@ -10138,7 +10138,6 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10146,18 +10145,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.615318,
+              "transparentFraction": 0.9328091939290365,
               "visibleBounds": [
-                47,
-                196,
-                717,
-                828
+                251,
+                332,
+                516,
+                691
               ],
-              "sha256": "d31cdfc26889a90b958a21ee12d89e26d4e07e7149785545de8f98265aa22796",
+              "sha256": "1f2cf999d0873c156305c0104776f022efebb26302e65b4cc9779e88f5251f1b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
               "spriteName": "Leafkit_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10165,18 +10164,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.615318,
+              "transparentFraction": 0.9328091939290365,
               "visibleBounds": [
-                47,
-                196,
-                717,
-                828
+                251,
+                332,
+                516,
+                691
               ],
-              "sha256": "d31cdfc26889a90b958a21ee12d89e26d4e07e7149785545de8f98265aa22796",
+              "sha256": "1f2cf999d0873c156305c0104776f022efebb26302e65b4cc9779e88f5251f1b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
               "spriteName": "Leafkit_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10184,22 +10183,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.615318,
+              "transparentFraction": 0.9328091939290365,
               "visibleBounds": [
-                47,
-                196,
-                717,
-                828
+                251,
+                332,
+                516,
+                691
               ],
-              "sha256": "d31cdfc26889a90b958a21ee12d89e26d4e07e7149785545de8f98265aa22796",
+              "sha256": "1f2cf999d0873c156305c0104776f022efebb26302e65b4cc9779e88f5251f1b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_2/front.png",
               "spriteName": "Leafkit_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Sylphbloom",
-          "title": "Forest Sylph",
+          "name": "Bloomwing",
+          "title": "Bloom Moth",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
@@ -10210,7 +10210,6 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10218,18 +10217,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.594858,
+              "transparentFraction": 0.8915557861328125,
               "visibleBounds": [
-                50,
-                168,
-                718,
-                856
+                183,
+                331,
+                585,
+                691
               ],
-              "sha256": "f2c946bb78e5e01fe6be797207bf231bffb53a2bc7717659348b4b5cce6338df",
+              "sha256": "917c35462bd407e0d20194627e1bd1b4d3f1562aae5b08edbbb94dcf88c76c96",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
               "spriteName": "Leafkit_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10237,18 +10236,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.594858,
+              "transparentFraction": 0.8915557861328125,
               "visibleBounds": [
-                50,
-                168,
-                718,
-                856
+                183,
+                331,
+                585,
+                691
               ],
-              "sha256": "f2c946bb78e5e01fe6be797207bf231bffb53a2bc7717659348b4b5cce6338df",
+              "sha256": "917c35462bd407e0d20194627e1bd1b4d3f1562aae5b08edbbb94dcf88c76c96",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
               "spriteName": "Leafkit_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10256,22 +10255,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.594858,
+              "transparentFraction": 0.8915557861328125,
               "visibleBounds": [
-                50,
-                168,
-                718,
-                856
+                183,
+                331,
+                585,
+                691
               ],
-              "sha256": "f2c946bb78e5e01fe6be797207bf231bffb53a2bc7717659348b4b5cce6338df",
+              "sha256": "917c35462bd407e0d20194627e1bd1b4d3f1562aae5b08edbbb94dcf88c76c96",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png",
               "spriteName": "Leafkit_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Verdantwing",
-          "title": "Canopy Monarch",
+          "name": "Silkcanopy",
+          "title": "Canopy Moth",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
@@ -10282,7 +10282,6 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10290,18 +10289,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.631911,
+              "transparentFraction": 0.7907625834147135,
               "visibleBounds": [
-                48,
-                206,
-                723,
-                819
+                94,
+                269,
+                675,
+                757
               ],
-              "sha256": "54667e23670382e210c880db7463c7437d19aec98463395185c3af2f85f5732d",
+              "sha256": "87d420ca8d029757963329b44bd24ff588e84dab1fabb365bd97bfd20df2e65a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
               "spriteName": "Leafkit_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10309,18 +10308,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.631911,
+              "transparentFraction": 0.7907625834147135,
               "visibleBounds": [
-                48,
-                206,
-                723,
-                819
+                94,
+                269,
+                675,
+                757
               ],
-              "sha256": "54667e23670382e210c880db7463c7437d19aec98463395185c3af2f85f5732d",
+              "sha256": "87d420ca8d029757963329b44bd24ff588e84dab1fabb365bd97bfd20df2e65a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
               "spriteName": "Leafkit_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10328,22 +10327,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.631911,
+              "transparentFraction": 0.7907625834147135,
               "visibleBounds": [
-                48,
-                206,
-                723,
-                819
+                94,
+                269,
+                675,
+                757
               ],
-              "sha256": "54667e23670382e210c880db7463c7437d19aec98463395185c3af2f85f5732d",
+              "sha256": "87d420ca8d029757963329b44bd24ff588e84dab1fabb365bd97bfd20df2e65a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_4/front.png",
               "spriteName": "Leafkit_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Sylvarion",
-          "title": "Sovereign of Verdure",
+          "name": "Floramoth",
+          "title": "Crowned Floramoth",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
@@ -10354,60 +10354,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.618331,
+              "transparentFraction": 0.6530532836914062,
               "visibleBounds": [
-                46,
-                206,
-                722,
-                819
+                35,
+                185,
+                734,
+                840
               ],
-              "sha256": "e3ae09b37980d0117395c9e2ac377f906243d972dc601ed5d8edb61c55be41f8",
+              "sha256": "87a95aa19fd08a5963eba63b18bd4ab67b51a3f8434318ea1217bf1e8ced6474",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
               "spriteName": "Leafkit_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.618331,
+              "transparentFraction": 0.6530532836914062,
               "visibleBounds": [
-                46,
-                206,
-                722,
-                819
+                35,
+                185,
+                734,
+                840
               ],
-              "sha256": "e3ae09b37980d0117395c9e2ac377f906243d972dc601ed5d8edb61c55be41f8",
+              "sha256": "87a95aa19fd08a5963eba63b18bd4ab67b51a3f8434318ea1217bf1e8ced6474",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
               "spriteName": "Leafkit_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.618331,
+              "transparentFraction": 0.6530532836914062,
               "visibleBounds": [
-                46,
-                206,
-                722,
-                819
+                35,
+                185,
+                734,
+                840
               ],
-              "sha256": "e3ae09b37980d0117395c9e2ac377f906243d972dc601ed5d8edb61c55be41f8",
+              "sha256": "87a95aa19fd08a5963eba63b18bd4ab67b51a3f8434318ea1217bf1e8ced6474",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png",
               "spriteName": "Leafkit_Stage05"
             }
           }
@@ -10416,17 +10416,17 @@
     },
     {
       "id": "mosshellet",
-      "name": "Mosskip",
+      "name": "Curlbud",
       "element": "land",
-      "identitySource": "User-supplied Frog Guardian Evolution Lineup-1.png (2026-11-24)",
+      "identitySource": "tools/artwork/verdant-reach-families/wild-monster-2.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/mosshellet/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Mosskip",
-          "title": "Leaf Hopper",
+          "name": "Curlbud",
+          "title": "Curled Fern",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
@@ -10437,7 +10437,6 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10445,18 +10444,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62539,
+              "transparentFraction": 0.9437713623046875,
               "visibleBounds": [
-                55,
-                191,
-                713,
-                832
+                266,
+                368,
+                502,
+                654
               ],
-              "sha256": "e74d3923204067165b3ba85eaa7c2ade7e53c53f213a65b2da131dfd5774aaab",
+              "sha256": "f1a2fc1a54bc253630c99261bb7a70983bfe62e7b19ff6131090dd48aa753156",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
               "spriteName": "Mosshellet_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10464,18 +10463,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62539,
+              "transparentFraction": 0.9437713623046875,
               "visibleBounds": [
-                55,
-                191,
-                713,
-                832
+                266,
+                368,
+                502,
+                654
               ],
-              "sha256": "e74d3923204067165b3ba85eaa7c2ade7e53c53f213a65b2da131dfd5774aaab",
+              "sha256": "f1a2fc1a54bc253630c99261bb7a70983bfe62e7b19ff6131090dd48aa753156",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
               "spriteName": "Mosshellet_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10483,22 +10482,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62539,
+              "transparentFraction": 0.9437713623046875,
               "visibleBounds": [
-                55,
-                191,
-                713,
-                832
+                266,
+                368,
+                502,
+                654
               ],
-              "sha256": "e74d3923204067165b3ba85eaa7c2ade7e53c53f213a65b2da131dfd5774aaab",
+              "sha256": "f1a2fc1a54bc253630c99261bb7a70983bfe62e7b19ff6131090dd48aa753156",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_1/front.png",
               "spriteName": "Mosshellet_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Budtoad",
-          "title": "Bud Toad",
+          "name": "Frondfist",
+          "title": "Fern Boxer",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
@@ -10509,7 +10509,6 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10517,18 +10516,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.579561,
+              "transparentFraction": 0.9122276306152344,
               "visibleBounds": [
-                53,
-                156,
-                717,
-                866
+                231,
+                343,
+                538,
+                681
               ],
-              "sha256": "b19811cc06e5e2c34c02830ab1c6f7f64b717a16403831e3e10b4fb97568187f",
+              "sha256": "34d59cd457362f20b1f00572cf08cc67c42aa17c944c71b72b4289399f868b28",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
               "spriteName": "Mosshellet_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10536,18 +10535,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.579561,
+              "transparentFraction": 0.9122276306152344,
               "visibleBounds": [
-                53,
-                156,
-                717,
-                866
+                231,
+                343,
+                538,
+                681
               ],
-              "sha256": "b19811cc06e5e2c34c02830ab1c6f7f64b717a16403831e3e10b4fb97568187f",
+              "sha256": "34d59cd457362f20b1f00572cf08cc67c42aa17c944c71b72b4289399f868b28",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
               "spriteName": "Mosshellet_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10555,22 +10554,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.579561,
+              "transparentFraction": 0.9122276306152344,
               "visibleBounds": [
-                53,
-                156,
-                717,
-                866
+                231,
+                343,
+                538,
+                681
               ],
-              "sha256": "b19811cc06e5e2c34c02830ab1c6f7f64b717a16403831e3e10b4fb97568187f",
+              "sha256": "34d59cd457362f20b1f00572cf08cc67c42aa17c944c71b72b4289399f868b28",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_2/front.png",
               "spriteName": "Mosshellet_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Bloomcroak",
-          "title": "Lotus Croaker",
+          "name": "Brackenbrawl",
+          "title": "Bracken Brawler",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
@@ -10581,68 +10581,68 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619915,
+              "transparentFraction": 0.8532702128092448,
               "visibleBounds": [
-                49,
-                186,
-                717,
-                838
+                164,
+                304,
+                603,
+                720
               ],
-              "sha256": "3feebb6ed75e6393f8b43a0b5081dcec9cdf656de9c9b2477613481d02ffc91a",
+              "sha256": "a920e9eedebc030c928f765e93111def58367c1d93db6797363593721e942dfa",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
               "spriteName": "Mosshellet_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619915,
+              "transparentFraction": 0.8532702128092448,
               "visibleBounds": [
-                49,
-                186,
-                717,
-                838
+                164,
+                304,
+                603,
+                720
               ],
-              "sha256": "3feebb6ed75e6393f8b43a0b5081dcec9cdf656de9c9b2477613481d02ffc91a",
+              "sha256": "a920e9eedebc030c928f765e93111def58367c1d93db6797363593721e942dfa",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
               "spriteName": "Mosshellet_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.619915,
+              "transparentFraction": 0.8532702128092448,
               "visibleBounds": [
-                49,
-                186,
-                717,
-                838
+                164,
+                304,
+                603,
+                720
               ],
-              "sha256": "3feebb6ed75e6393f8b43a0b5081dcec9cdf656de9c9b2477613481d02ffc91a",
+              "sha256": "a920e9eedebc030c928f765e93111def58367c1d93db6797363593721e942dfa",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_3/front.png",
               "spriteName": "Mosshellet_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Groveback",
-          "title": "Living Grove",
+          "name": "Petalguard",
+          "title": "Petal Knight",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
@@ -10653,7 +10653,6 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10661,18 +10660,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.583385,
+              "transparentFraction": 0.7807184855143229,
               "visibleBounds": [
-                51,
-                190,
-                719,
-                834
+                140,
+                256,
+                627,
+                767
               ],
-              "sha256": "33e630636b1dc628e2280a085a9317e5a00b7f6c9d099ff4961b4cd45d331124",
+              "sha256": "3af36e8efbddde58d207679216e34f30407c42a4d2f2a0af5030dd91d403a8dd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
               "spriteName": "Mosshellet_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10680,18 +10679,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.583385,
+              "transparentFraction": 0.7807184855143229,
               "visibleBounds": [
-                51,
-                190,
-                719,
-                834
+                140,
+                256,
+                627,
+                767
               ],
-              "sha256": "33e630636b1dc628e2280a085a9317e5a00b7f6c9d099ff4961b4cd45d331124",
+              "sha256": "3af36e8efbddde58d207679216e34f30407c42a4d2f2a0af5030dd91d403a8dd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
               "spriteName": "Mosshellet_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10699,22 +10698,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.583385,
+              "transparentFraction": 0.7807184855143229,
               "visibleBounds": [
-                51,
-                190,
-                719,
-                834
+                140,
+                256,
+                627,
+                767
               ],
-              "sha256": "33e630636b1dc628e2280a085a9317e5a00b7f6c9d099ff4961b4cd45d331124",
+              "sha256": "3af36e8efbddde58d207679216e34f30407c42a4d2f2a0af5030dd91d403a8dd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_4/front.png",
               "spriteName": "Mosshellet_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Verdantoad",
-          "title": "Evergreen Titan",
+          "name": "Briarregent",
+          "title": "Briar Regent",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
@@ -10725,7 +10725,6 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10733,18 +10732,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62881,
+              "transparentFraction": 0.605224609375,
               "visibleBounds": [
-                49,
-                226,
-                719,
-                799
+                48,
+                185,
+                721,
+                838
               ],
-              "sha256": "619a2b72ff6a3fe65222060f04af39dbdf58ba37bc42bad53bebebc10b8ebb78",
+              "sha256": "eaa20820ece608662c236454c22f3455f6bb9f4a7e83890f30b9f757bd122951",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
               "spriteName": "Mosshellet_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10752,18 +10751,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62881,
+              "transparentFraction": 0.605224609375,
               "visibleBounds": [
-                49,
-                226,
-                719,
-                799
+                48,
+                185,
+                721,
+                838
               ],
-              "sha256": "619a2b72ff6a3fe65222060f04af39dbdf58ba37bc42bad53bebebc10b8ebb78",
+              "sha256": "eaa20820ece608662c236454c22f3455f6bb9f4a7e83890f30b9f757bd122951",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
               "spriteName": "Mosshellet_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10771,14 +10770,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.62881,
+              "transparentFraction": 0.605224609375,
               "visibleBounds": [
-                49,
-                226,
-                719,
-                799
+                48,
+                185,
+                721,
+                838
               ],
-              "sha256": "619a2b72ff6a3fe65222060f04af39dbdf58ba37bc42bad53bebebc10b8ebb78",
+              "sha256": "eaa20820ece608662c236454c22f3455f6bb9f4a7e83890f30b9f757bd122951",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mosshellet/stage_5/front.png",
               "spriteName": "Mosshellet_Stage05"
             }
           }
@@ -10787,17 +10787,17 @@
     },
     {
       "id": "tuskroot",
-      "name": "Sproutscale",
+      "name": "Acornub",
       "element": "land",
-      "identitySource": "User-supplied Nature Lizard Evolution Lineup-3.png (2026-11-24)",
+      "identitySource": "tools/artwork/verdant-reach-families/wild-monster-1.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/tuskroot/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Sproutscale",
-          "title": "Leaf Lizard",
+          "name": "Acornub",
+          "title": "Acorn Sprout",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
@@ -10808,7 +10808,6 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10816,18 +10815,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.59942,
+              "transparentFraction": 0.9450874328613281,
               "visibleBounds": [
-                54,
-                161,
-                714,
-                865
+                268,
+                369,
+                499,
+                654
               ],
-              "sha256": "03f23028b6ca05573e38bc9ef51aa9fe29162858c44b2cf7642a0bad4519e2aa",
+              "sha256": "b2c6871f6fd386660fc86b4ef8d45614dab000d36df462523c6655dd05ef2e61",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
               "spriteName": "Tuskroot_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10835,18 +10834,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.59942,
+              "transparentFraction": 0.9450874328613281,
               "visibleBounds": [
-                54,
-                161,
-                714,
-                865
+                268,
+                369,
+                499,
+                654
               ],
-              "sha256": "03f23028b6ca05573e38bc9ef51aa9fe29162858c44b2cf7642a0bad4519e2aa",
+              "sha256": "b2c6871f6fd386660fc86b4ef8d45614dab000d36df462523c6655dd05ef2e61",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
               "spriteName": "Tuskroot_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10854,22 +10853,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.59942,
+              "transparentFraction": 0.9450874328613281,
               "visibleBounds": [
-                54,
-                161,
-                714,
-                865
+                268,
+                369,
+                499,
+                654
               ],
-              "sha256": "03f23028b6ca05573e38bc9ef51aa9fe29162858c44b2cf7642a0bad4519e2aa",
+              "sha256": "b2c6871f6fd386660fc86b4ef8d45614dab000d36df462523c6655dd05ef2e61",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_1/front.png",
               "spriteName": "Tuskroot_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Fernscale",
-          "title": "Fern Prowler",
+          "name": "Rootscrap",
+          "title": "Root Scrapper",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
@@ -10880,7 +10880,6 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10888,18 +10887,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.599293,
+              "transparentFraction": 0.9084663391113281,
               "visibleBounds": [
-                53,
-                189,
-                724,
-                836
+                231,
+                327,
+                535,
+                696
               ],
-              "sha256": "873a8fb719826c446e41440c97124c784165d45fb413302ca81da1239d2792c0",
+              "sha256": "499fa7eac61fc5a6916bbf026f320be6341de75bfc0952c22a2a7fa17d155c47",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
               "spriteName": "Tuskroot_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10907,18 +10906,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.599293,
+              "transparentFraction": 0.9084663391113281,
               "visibleBounds": [
-                53,
-                189,
-                724,
-                836
+                231,
+                327,
+                535,
+                696
               ],
-              "sha256": "873a8fb719826c446e41440c97124c784165d45fb413302ca81da1239d2792c0",
+              "sha256": "499fa7eac61fc5a6916bbf026f320be6341de75bfc0952c22a2a7fa17d155c47",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
               "spriteName": "Tuskroot_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10926,22 +10925,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.599293,
+              "transparentFraction": 0.9084663391113281,
               "visibleBounds": [
-                53,
-                189,
-                724,
-                836
+                231,
+                327,
+                535,
+                696
               ],
-              "sha256": "873a8fb719826c446e41440c97124c784165d45fb413302ca81da1239d2792c0",
+              "sha256": "499fa7eac61fc5a6916bbf026f320be6341de75bfc0952c22a2a7fa17d155c47",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_2/front.png",
               "spriteName": "Tuskroot_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Briarlisk",
-          "title": "Briar Basilisk",
+          "name": "Bloomclaw",
+          "title": "Flower Claw",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
@@ -10952,7 +10952,6 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10960,18 +10959,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.591361,
+              "transparentFraction": 0.8401158650716146,
               "visibleBounds": [
-                46,
-                183,
-                722,
-                840
+                147,
+                277,
+                621,
+                747
               ],
-              "sha256": "54cfffb10b459f7ad6e66f9730291c9e01f30fad40e50c07ac5aa47111c5e8b9",
+              "sha256": "a4e888c97198c751f7a4807d5c79e9dbfb623881695592fc35489c17b6907c8c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
               "spriteName": "Tuskroot_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10979,18 +10978,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.591361,
+              "transparentFraction": 0.8401158650716146,
               "visibleBounds": [
-                46,
-                183,
-                722,
-                840
+                147,
+                277,
+                621,
+                747
               ],
-              "sha256": "54cfffb10b459f7ad6e66f9730291c9e01f30fad40e50c07ac5aa47111c5e8b9",
+              "sha256": "a4e888c97198c751f7a4807d5c79e9dbfb623881695592fc35489c17b6907c8c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
               "spriteName": "Tuskroot_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -10998,22 +10997,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.591361,
+              "transparentFraction": 0.8401158650716146,
               "visibleBounds": [
-                46,
-                183,
-                722,
-                840
+                147,
+                277,
+                621,
+                747
               ],
-              "sha256": "54cfffb10b459f7ad6e66f9730291c9e01f30fad40e50c07ac5aa47111c5e8b9",
+              "sha256": "a4e888c97198c751f7a4807d5c79e9dbfb623881695592fc35489c17b6907c8c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_3/front.png",
               "spriteName": "Tuskroot_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Grovebasilisk",
-          "title": "Grove Basilisk",
+          "name": "Boughguard",
+          "title": "Bough Guardian",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
@@ -11024,68 +11024,68 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.607128,
+              "transparentFraction": 0.7525838216145834,
               "visibleBounds": [
-                46,
-                207,
-                722,
-                817
+                117,
+                238,
+                650,
+                785
               ],
-              "sha256": "2bf7ee10e42b709b302d8992d05d453e77f3e9c086c316a11cf82bca151ad033",
+              "sha256": "36ebf51247e0c86a002856aa6b5dc8abb710eca280577cf6ef7c99b044955b5f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
               "spriteName": "Tuskroot_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.607128,
+              "transparentFraction": 0.7525838216145834,
               "visibleBounds": [
-                46,
-                207,
-                722,
-                817
+                117,
+                238,
+                650,
+                785
               ],
-              "sha256": "2bf7ee10e42b709b302d8992d05d453e77f3e9c086c316a11cf82bca151ad033",
+              "sha256": "36ebf51247e0c86a002856aa6b5dc8abb710eca280577cf6ef7c99b044955b5f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
               "spriteName": "Tuskroot_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.607128,
+              "transparentFraction": 0.7525838216145834,
               "visibleBounds": [
-                46,
-                207,
-                722,
-                817
+                117,
+                238,
+                650,
+                785
               ],
-              "sha256": "2bf7ee10e42b709b302d8992d05d453e77f3e9c086c316a11cf82bca151ad033",
+              "sha256": "36ebf51247e0c86a002856aa6b5dc8abb710eca280577cf6ef7c99b044955b5f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_4/front.png",
               "spriteName": "Tuskroot_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Sylvadrake",
-          "title": "Verdant Colossus",
+          "name": "Canopycrown",
+          "title": "Canopy Crown",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
@@ -11096,60 +11096,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.585512,
+              "transparentFraction": 0.5907948811848959,
               "visibleBounds": [
-                50,
-                211,
-                721,
-                814
+                43,
+                174,
+                725,
+                849
               ],
-              "sha256": "2b6b5bcee7d8807d69e251e0f4de1c26255efc7182cd4fa29ea02e0238363274",
+              "sha256": "357fa168e057de245fa2f037f35fd8c220f8577093f98c5eaad0c1010f484834",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
               "spriteName": "Tuskroot_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.585512,
+              "transparentFraction": 0.5907948811848959,
               "visibleBounds": [
-                50,
-                211,
-                721,
-                814
+                43,
+                174,
+                725,
+                849
               ],
-              "sha256": "2b6b5bcee7d8807d69e251e0f4de1c26255efc7182cd4fa29ea02e0238363274",
+              "sha256": "357fa168e057de245fa2f037f35fd8c220f8577093f98c5eaad0c1010f484834",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
               "spriteName": "Tuskroot_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.585512,
+              "transparentFraction": 0.5907948811848959,
               "visibleBounds": [
-                50,
-                211,
-                721,
-                814
+                43,
+                174,
+                725,
+                849
               ],
-              "sha256": "2b6b5bcee7d8807d69e251e0f4de1c26255efc7182cd4fa29ea02e0238363274",
+              "sha256": "357fa168e057de245fa2f037f35fd8c220f8577093f98c5eaad0c1010f484834",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tuskroot/stage_5/front.png",
               "spriteName": "Tuskroot_Stage05"
             }
           }
@@ -18949,18 +18949,18 @@
     },
     {
       "id": "kodorei",
-      "name": "Titania – Queen of the Fairies",
+      "name": "Petalune",
       "element": "land",
       "type": "Legendary",
-      "identitySource": "User-supplied Fairy God Dryad Evolution Line(3).png (2026-11-24)",
+      "identitySource": "tools/artwork/verdant-reach-families/legendary.png",
       "finalStage": 5,
       "ready": true,
       "stages": [
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Titania – Queen of the Fairies",
-          "title": "Fairy Bud",
+          "name": "Petalune",
+          "title": "Petal Fairy",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
@@ -18970,60 +18970,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.542778,
+              "transparentFraction": 0.9425061543782552,
               "visibleBounds": [
-                55,
-                134,
-                712,
-                889
+                252,
+                360,
+                516,
+                662
               ],
-              "sha256": "312935ee534ad9acc57295099880bf95a174ef1bba398096c72ca0422b65ab74",
+              "sha256": "1f14cf536956041c62a7200a3cd3ad4aa1af191dd424716d64eaf4bdcdede34b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
               "spriteName": "Kodorei_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.542778,
+              "transparentFraction": 0.9425061543782552,
               "visibleBounds": [
-                55,
-                134,
-                712,
-                889
+                252,
+                360,
+                516,
+                662
               ],
-              "sha256": "312935ee534ad9acc57295099880bf95a174ef1bba398096c72ca0422b65ab74",
+              "sha256": "1f14cf536956041c62a7200a3cd3ad4aa1af191dd424716d64eaf4bdcdede34b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
               "spriteName": "Kodorei_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.542778,
+              "transparentFraction": 0.9425061543782552,
               "visibleBounds": [
-                55,
-                134,
-                712,
-                889
+                252,
+                360,
+                516,
+                662
               ],
-              "sha256": "312935ee534ad9acc57295099880bf95a174ef1bba398096c72ca0422b65ab74",
+              "sha256": "1f14cf536956041c62a7200a3cd3ad4aa1af191dd424716d64eaf4bdcdede34b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_1/front.png",
               "spriteName": "Kodorei_Stage01"
             }
           }
@@ -19031,8 +19031,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Floravelle",
-          "title": "Blossom Fairy",
+          "name": "Roselight",
+          "title": "Rose Sprite",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
@@ -19042,7 +19042,6 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19050,18 +19049,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.540891,
+              "transparentFraction": 0.9080314636230469,
               "visibleBounds": [
-                54,
-                132,
-                718,
-                890
+                237,
+                295,
+                530,
+                729
               ],
-              "sha256": "726b5eb53da166f42e454e9555f4d3483641634443283505952d1b30cfa249ab",
+              "sha256": "25cb4328d85b75bf35762cea89721d499fb7862285a4f9f523e57e8f75c6b30d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
               "spriteName": "Kodorei_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19069,18 +19068,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.540891,
+              "transparentFraction": 0.9080314636230469,
               "visibleBounds": [
-                54,
-                132,
-                718,
-                890
+                237,
+                295,
+                530,
+                729
               ],
-              "sha256": "726b5eb53da166f42e454e9555f4d3483641634443283505952d1b30cfa249ab",
+              "sha256": "25cb4328d85b75bf35762cea89721d499fb7862285a4f9f523e57e8f75c6b30d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
               "spriteName": "Kodorei_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19088,14 +19087,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.540891,
+              "transparentFraction": 0.9080314636230469,
               "visibleBounds": [
-                54,
-                132,
-                718,
-                890
+                237,
+                295,
+                530,
+                729
               ],
-              "sha256": "726b5eb53da166f42e454e9555f4d3483641634443283505952d1b30cfa249ab",
+              "sha256": "25cb4328d85b75bf35762cea89721d499fb7862285a4f9f523e57e8f75c6b30d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_2/front.png",
               "spriteName": "Kodorei_Stage02"
             }
           }
@@ -19103,8 +19103,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Dryalith",
-          "title": "Forest Dryad",
+          "name": "Orchidwing",
+          "title": "Orchid Fairy",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
@@ -19114,60 +19114,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.575879,
+              "transparentFraction": 0.8308563232421875,
               "visibleBounds": [
-                51,
-                151,
-                723,
-                870
+                175,
+                243,
+                593,
+                780
               ],
-              "sha256": "716efe1b15d2f805080fb0354b98a5782271c60e04f5536da16872a4e7891470",
+              "sha256": "f42186226be4d9e5ca2c5b0b5a15c0d360285e34f0e1bcc662160ce51bbb0b1a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
               "spriteName": "Kodorei_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.575879,
+              "transparentFraction": 0.8308563232421875,
               "visibleBounds": [
-                51,
-                151,
-                723,
-                870
+                175,
+                243,
+                593,
+                780
               ],
-              "sha256": "716efe1b15d2f805080fb0354b98a5782271c60e04f5536da16872a4e7891470",
+              "sha256": "f42186226be4d9e5ca2c5b0b5a15c0d360285e34f0e1bcc662160ce51bbb0b1a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
               "spriteName": "Kodorei_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.575879,
+              "transparentFraction": 0.8308563232421875,
               "visibleBounds": [
-                51,
-                151,
-                723,
-                870
+                175,
+                243,
+                593,
+                780
               ],
-              "sha256": "716efe1b15d2f805080fb0354b98a5782271c60e04f5536da16872a4e7891470",
+              "sha256": "f42186226be4d9e5ca2c5b0b5a15c0d360285e34f0e1bcc662160ce51bbb0b1a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_3/front.png",
               "spriteName": "Kodorei_Stage03"
             }
           }
@@ -19175,8 +19175,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Titania Archdryad",
-          "title": "Archdryad of Life",
+          "name": "Glimmerbloom",
+          "title": "Canopy Enchantress",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
@@ -19186,7 +19186,6 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19194,18 +19193,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.596461,
+              "transparentFraction": 0.7591196695963541,
               "visibleBounds": [
-                46,
-                183,
-                719,
-                840
+                147,
+                206,
+                621,
+                815
               ],
-              "sha256": "41258aa22158d95d2bd1c9651bea0701a2d3797508ac0800c78c4eb5cc480c29",
+              "sha256": "694731599e8cf0a6d8e22e946478713b702a1def086cfe8dd40186ad99a2501d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
               "spriteName": "Kodorei_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19213,18 +19212,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.596461,
+              "transparentFraction": 0.7591196695963541,
               "visibleBounds": [
-                46,
-                183,
-                719,
-                840
+                147,
+                206,
+                621,
+                815
               ],
-              "sha256": "41258aa22158d95d2bd1c9651bea0701a2d3797508ac0800c78c4eb5cc480c29",
+              "sha256": "694731599e8cf0a6d8e22e946478713b702a1def086cfe8dd40186ad99a2501d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
               "spriteName": "Kodorei_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19232,14 +19231,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.596461,
+              "transparentFraction": 0.7591196695963541,
               "visibleBounds": [
-                46,
-                183,
-                719,
-                840
+                147,
+                206,
+                621,
+                815
               ],
-              "sha256": "41258aa22158d95d2bd1c9651bea0701a2d3797508ac0800c78c4eb5cc480c29",
+              "sha256": "694731599e8cf0a6d8e22e946478713b702a1def086cfe8dd40186ad99a2501d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_4/front.png",
               "spriteName": "Kodorei_Stage04"
             }
           }
@@ -19247,8 +19247,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Titania Verdant Divinity",
-          "title": "Verdant Divinity",
+          "name": "Floravow",
+          "title": "Fairy of the Bloom",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
@@ -19258,60 +19258,60 @@
           "isFinal": true,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.570095,
+              "transparentFraction": 0.5974108378092448,
               "visibleBounds": [
-                48,
-                176,
-                718,
-                851
+                35,
+                180,
+                734,
+                845
               ],
-              "sha256": "9827191610f5f96c2448c33f77b61ac3f8de6586839cabf5a24b89847b2663c3",
+              "sha256": "0d20da69e753d0af0284b0e8b06704a12bbf7e599ccacd0a57a159ff22635b9d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
               "spriteName": "Kodorei_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.570095,
+              "transparentFraction": 0.5974108378092448,
               "visibleBounds": [
-                48,
-                176,
-                718,
-                851
+                35,
+                180,
+                734,
+                845
               ],
-              "sha256": "9827191610f5f96c2448c33f77b61ac3f8de6586839cabf5a24b89847b2663c3",
+              "sha256": "0d20da69e753d0af0284b0e8b06704a12bbf7e599ccacd0a57a159ff22635b9d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
               "spriteName": "Kodorei_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.570095,
+              "transparentFraction": 0.5974108378092448,
               "visibleBounds": [
-                48,
-                176,
-                718,
-                851
+                35,
+                180,
+                734,
+                845
               ],
-              "sha256": "9827191610f5f96c2448c33f77b61ac3f8de6586839cabf5a24b89847b2663c3",
+              "sha256": "0d20da69e753d0af0284b0e8b06704a12bbf7e599ccacd0a57a159ff22635b9d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/kodorei/stage_5/front.png",
               "spriteName": "Kodorei_Stage05"
             }
           }
@@ -19320,18 +19320,18 @@
     },
     {
       "id": "oakwarden",
-      "name": "Oakwarden",
+      "name": "Lotushell",
       "element": "land",
       "type": "AncientGuardian",
-      "identitySource": "tools/artwork/guardian-world-families/verdant-reach.png",
+      "identitySource": "tools/artwork/verdant-reach-families/guardian.png",
       "finalStage": 5,
       "ready": true,
       "stages": [
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Oakwarden",
-          "title": "Young Form",
+          "name": "Lotushell",
+          "title": "Lotus Hatchling",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
@@ -19341,60 +19341,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.965490976969401,
+              "transparentFraction": 0.9518953959147135,
               "visibleBounds": [
-                241,
-                674,
-                526,
-                854
+                271,
+                616,
+                501,
+                851
               ],
-              "sha256": "ede2a64a186ea60d2abec5ecfe74169e64ce550a642e564e4dc7d85d21180207",
+              "sha256": "141aa6e1dac7eaa3712a5f3aa71396cb6a87b598710a56decba6f0f41e7f5cba",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
               "spriteName": "oakwarden_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.965490976969401,
+              "transparentFraction": 0.9518953959147135,
               "visibleBounds": [
-                241,
-                674,
-                526,
-                854
+                271,
+                616,
+                501,
+                851
               ],
-              "sha256": "ede2a64a186ea60d2abec5ecfe74169e64ce550a642e564e4dc7d85d21180207",
+              "sha256": "141aa6e1dac7eaa3712a5f3aa71396cb6a87b598710a56decba6f0f41e7f5cba",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
               "spriteName": "oakwarden_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.965490976969401,
+              "transparentFraction": 0.9518953959147135,
               "visibleBounds": [
-                241,
-                674,
-                526,
-                854
+                271,
+                616,
+                501,
+                851
               ],
-              "sha256": "ede2a64a186ea60d2abec5ecfe74169e64ce550a642e564e4dc7d85d21180207",
+              "sha256": "141aa6e1dac7eaa3712a5f3aa71396cb6a87b598710a56decba6f0f41e7f5cba",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_1/front.png",
               "spriteName": "oakwarden_Stage01"
             }
           }
@@ -19402,8 +19402,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Oakwarden",
-          "title": "Juvenile Form",
+          "name": "Budcarapace",
+          "title": "Bud Shell",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
@@ -19413,60 +19413,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9448712666829427,
+              "transparentFraction": 0.9269014994303385,
               "visibleBounds": [
-                192,
-                567,
-                575,
-                853
+                241,
+                583,
+                527,
+                851
               ],
-              "sha256": "5561b04c6c2587e90dd1597b47cd593113468b60b5f683fcbf4c506f9501fed2",
+              "sha256": "5089016557537ae230445242074a6ce00ff24d4f476b2f9125301cc03f9eedcb",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
               "spriteName": "oakwarden_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9448712666829427,
+              "transparentFraction": 0.9269014994303385,
               "visibleBounds": [
-                192,
-                567,
-                575,
-                853
+                241,
+                583,
+                527,
+                851
               ],
-              "sha256": "5561b04c6c2587e90dd1597b47cd593113468b60b5f683fcbf4c506f9501fed2",
+              "sha256": "5089016557537ae230445242074a6ce00ff24d4f476b2f9125301cc03f9eedcb",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
               "spriteName": "oakwarden_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9448712666829427,
+              "transparentFraction": 0.9269014994303385,
               "visibleBounds": [
-                192,
-                567,
-                575,
-                853
+                241,
+                583,
+                527,
+                851
               ],
-              "sha256": "5561b04c6c2587e90dd1597b47cd593113468b60b5f683fcbf4c506f9501fed2",
+              "sha256": "5089016557537ae230445242074a6ce00ff24d4f476b2f9125301cc03f9eedcb",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_2/front.png",
               "spriteName": "oakwarden_Stage02"
             }
           }
@@ -19474,8 +19474,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Oakwarden",
-          "title": "Adult Form",
+          "name": "Bloomtortoise",
+          "title": "Bloom Tortoise",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
@@ -19485,60 +19485,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.906487782796224,
+              "transparentFraction": 0.8577130635579427,
               "visibleBounds": [
-                133,
+                178,
                 501,
-                635,
-                854
+                588,
+                851
               ],
-              "sha256": "b784b1252df8e1aa2c11b322b270140ba5152a2ebfa09ea48991c720a763cc67",
+              "sha256": "5a95fd15fb6df80983982065110426c410a14b66cb6cf11f8087053909e1d046",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
               "spriteName": "oakwarden_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.906487782796224,
+              "transparentFraction": 0.8577130635579427,
               "visibleBounds": [
-                133,
+                178,
                 501,
-                635,
-                854
+                588,
+                851
               ],
-              "sha256": "b784b1252df8e1aa2c11b322b270140ba5152a2ebfa09ea48991c720a763cc67",
+              "sha256": "5a95fd15fb6df80983982065110426c410a14b66cb6cf11f8087053909e1d046",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
               "spriteName": "oakwarden_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.906487782796224,
+              "transparentFraction": 0.8577130635579427,
               "visibleBounds": [
-                133,
+                178,
                 501,
-                635,
-                854
+                588,
+                851
               ],
-              "sha256": "b784b1252df8e1aa2c11b322b270140ba5152a2ebfa09ea48991c720a763cc67",
+              "sha256": "5a95fd15fb6df80983982065110426c410a14b66cb6cf11f8087053909e1d046",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_3/front.png",
               "spriteName": "oakwarden_Stage03"
             }
           }
@@ -19546,8 +19546,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Oakwarden",
-          "title": "Sentinel Form",
+          "name": "Lotusbulwark",
+          "title": "Lotus Bulwark",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
@@ -19557,60 +19557,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.8783721923828125,
+              "transparentFraction": 0.7565625508626302,
               "visibleBounds": [
-                107,
-                439,
-                660,
-                854
+                109,
+                338,
+                659,
+                851
               ],
-              "sha256": "ded523cdb1d2d4ee5fa7f4ee912d07e112773b9202cb7470ceb1b4b283431b58",
+              "sha256": "472bb85b8521c2fb9a735db67875169f6e3e807fe083e8d886e6012baba363c0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
               "spriteName": "oakwarden_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.8783721923828125,
+              "transparentFraction": 0.7565625508626302,
               "visibleBounds": [
-                107,
-                439,
-                660,
-                854
+                109,
+                338,
+                659,
+                851
               ],
-              "sha256": "ded523cdb1d2d4ee5fa7f4ee912d07e112773b9202cb7470ceb1b4b283431b58",
+              "sha256": "472bb85b8521c2fb9a735db67875169f6e3e807fe083e8d886e6012baba363c0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
               "spriteName": "oakwarden_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.8783721923828125,
+              "transparentFraction": 0.7565625508626302,
               "visibleBounds": [
-                107,
-                439,
-                660,
-                854
+                109,
+                338,
+                659,
+                851
               ],
-              "sha256": "ded523cdb1d2d4ee5fa7f4ee912d07e112773b9202cb7470ceb1b4b283431b58",
+              "sha256": "472bb85b8521c2fb9a735db67875169f6e3e807fe083e8d886e6012baba363c0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_4/front.png",
               "spriteName": "oakwarden_Stage04"
             }
           }
@@ -19618,8 +19618,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Oakwarden",
-          "title": "Ancient Guardian",
+          "name": "Lotuswarden",
+          "title": "Ancient Lotus Guardian",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
@@ -19629,7 +19629,6 @@
           "isFinal": true,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19637,18 +19636,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8363011678059896,
+              "transparentFraction": 0.5722440083821615,
               "visibleBounds": [
-                34,
-                378,
+                35,
+                214,
                 734,
-                854
+                851
               ],
-              "sha256": "914031f96d379e87e38865ec76f11fc39bc93bf34e2cb7654fac88d0449263d2",
+              "sha256": "e5765e33ea6a6b35cf5c7b7a77134fb98ced935551a874932f500daccefdcaf4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
               "spriteName": "oakwarden_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19656,18 +19655,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8363011678059896,
+              "transparentFraction": 0.5722440083821615,
               "visibleBounds": [
-                34,
-                378,
+                35,
+                214,
                 734,
-                854
+                851
               ],
-              "sha256": "914031f96d379e87e38865ec76f11fc39bc93bf34e2cb7654fac88d0449263d2",
+              "sha256": "e5765e33ea6a6b35cf5c7b7a77134fb98ced935551a874932f500daccefdcaf4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
               "spriteName": "oakwarden_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -19675,14 +19674,15 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8363011678059896,
+              "transparentFraction": 0.5722440083821615,
               "visibleBounds": [
-                34,
-                378,
+                35,
+                214,
                 734,
-                854
+                851
               ],
-              "sha256": "914031f96d379e87e38865ec76f11fc39bc93bf34e2cb7654fac88d0449263d2",
+              "sha256": "e5765e33ea6a6b35cf5c7b7a77134fb98ced935551a874932f500daccefdcaf4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/oakwarden/stage_5/front.png",
               "spriteName": "oakwarden_Stage05"
             }
           }

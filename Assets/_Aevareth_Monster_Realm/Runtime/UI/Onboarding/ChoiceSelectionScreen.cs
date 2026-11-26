@@ -530,10 +530,17 @@ namespace Aevareth.UI
                 }
             }
 
-            string title;
-            string description;
-            GetChoiceDetails(_selectedId, out title, out description);
-            if (!_isCharacterSelection) RefreshInsight(Array.IndexOf(_choiceIds, _selectedId));
+            int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
+            GetChoiceDetails(_selectedId, out string title, out string description);
+            if (!_isCharacterSelection)
+            {
+                if (selectedIndex >= 0 && selectedIndex < _choiceMonsters.Length && _choiceMonsters[selectedIndex] != null)
+                {
+                    var monster = _choiceMonsters[selectedIndex];
+                    title = monster.DisplayName + " \u00b7 " + Elements.DisplayName(monster.Element);
+                }
+                RefreshInsight(selectedIndex);
+            }
             if (_detailTitle != null)
                 _detailTitle.text = title;
             if (_detailDescription != null)
@@ -542,7 +549,6 @@ namespace Aevareth.UI
                 _confirmLabel.text = _gilded ? (_isCharacterSelection ? "Save & continue" : "Begin together") : _isCharacterSelection ? "SAVE & CONTINUE" : "BEGIN TOGETHER";
             if (_confirmButton != null)
                 _confirmButton.interactable = !_isLoading && !_starterDetailsOpen && IsKnownChoice(_selectedId);
-            int selectedIndex = Array.IndexOf(_choiceIds, _selectedId);
             if (_companionCarousel != null) _companionCarousel.FocusChoice(selectedIndex, immediate);
             if (_companionCarousel != null) _companionCarousel.ApplyNavigationHints();
             if(_carouselHint!=null)_carouselHint.text=(selectedIndex+1)+" / "+_choiceIds.Length;
@@ -742,8 +748,8 @@ namespace Aevareth.UI
                     description = "A curious soul, guided by starlight and untold stories.";
                     break;
                 case "leafkit":
-                    title = "Leafkit \u00b7 Grass";
-                    description = "A playful forest spirit. Small paws, boundless courage.";
+                    title = "Silkbud \u00b7 Grass";
+                    description = "A little leaf caterpillar with a pair of flower wings in its future.";
                     break;
                 case "aquafin":
                     title = "Aquafin \u00b7 Water";

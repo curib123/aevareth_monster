@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: leafkit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: leafkit
-  DisplayName: Flutterleaf
-  FamilyDescription: A gentle woodland spirit with luminous leaf wings that grow into a majestic canopy of green light.
+  DisplayName: Silkbud
+  FamilyDescription: A little leaf caterpillar that spins a petal cocoon and emerges
+    with broad flower wings.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

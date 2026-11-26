@@ -115,7 +115,7 @@ namespace Aevareth.Tests.EditMode
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
             Assert.That(sizing, Is.Not.Null);
             Assert.That(monster, Is.Not.Null);
-            float earlierHeight = 0f;
+            float earlierExtent = 0f;
             foreach (int level in new[] { 1, 80 })
             {
                 Sprite sprite = monster.GetFrontForLevel(level);
@@ -129,14 +129,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(homeArt.magnitude, Is.GreaterThanOrEqualTo(standard.magnitude - .01f));
                 Assert.That(homeArt.x * visible.width, Is.LessThanOrEqualTo(home.x + .01f));
                 Assert.That(homeArt.y * visible.height, Is.LessThanOrEqualTo(home.y + .01f));
-                float visibleHeight = homeArt.y * visible.height;
+                float visibleExtent = Mathf.Max(homeArt.x * visible.width, homeArt.y * visible.height);
                 if (level == 1)
                     Assert.That(homeArt.magnitude, Is.GreaterThan(standard.magnitude * 1.3f),
                         "Stage 1 must no longer be tiny after reserving a full portrait band.");
                 else
-                    Assert.That(visibleHeight, Is.GreaterThan(earlierHeight),
+                    Assert.That(visibleExtent, Is.GreaterThan(earlierExtent),
                         "An evolved form should still appear larger than the starting form.");
-                earlierHeight = visibleHeight;
+                earlierExtent = visibleExtent;
             }
 
             Vector2 compact = MonsterStageSizing.BattleReferencePortraitMaximum(

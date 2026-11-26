@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: bramblekin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: bramblekin
-  DisplayName: Vineslink
-  FamilyDescription: A coiling forest serpent whose leaf scales and flowering vines channel the living energy of Verdant Reach.
+  DisplayName: Vinecoil
+  FamilyDescription: A vine serpent whose hood unfolds into layered leaves crowned
+    with bright forest blossoms.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

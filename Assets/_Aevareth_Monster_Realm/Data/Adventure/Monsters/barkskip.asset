@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: barkskip
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: barkskip
-  DisplayName: Fawnleaf
-  FamilyDescription: A woodland stag whose branch antlers bloom into an ancient living crown.
+  DisplayName: Cloverpup
+  FamilyDescription: A woodland pup whose fern mane and flowering boughs grow as
+    it learns to guard its pack.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

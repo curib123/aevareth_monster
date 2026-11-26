@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: oakwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: oakwarden
-  DisplayName: Oakwarden
-  FamilyDescription: Oakwarden is a grove stag beetle of the grass element, growing
-    through five distinct forms.
+  DisplayName: Lotushell
+  FamilyDescription: An Ancient Guardian with a living lotus on its shell and layers
+    of leaf armor that grow with it.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

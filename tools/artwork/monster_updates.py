@@ -143,7 +143,7 @@ def prepare(root, mapping_path, staging_path, output_path):
             batches.require(all(path.is_file() for path in (image_path, review_path, prompt_path)),
                             f"Missing generated image, review or prompt: {identity}/{number}")
             review = json.loads(review_path.read_text(encoding="utf-8-sig"))
-            pixels = inspect_pixels(image_path, allow_canonical_canvas=art_only or bool(world_id or guardian_world_id))
+            pixels = inspect_pixels(image_path, allow_canonical_canvas=not is_new or bool(world_id or guardian_world_id))
             batches.require(review.get("approved") is True and all(review.get(flag) is True for flag in REVIEW_FLAGS),
                             f"Full visual approval required: {identity}/{number}")
             batches.require(review.get("sourceRelativePath") == source_relative.as_posix() and review.get("stage") == number and

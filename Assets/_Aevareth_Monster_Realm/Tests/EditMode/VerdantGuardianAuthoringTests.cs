@@ -64,8 +64,9 @@ namespace Aevareth.Tests.EditMode
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/verdant-reach.asset");
             var boss = map.Nodes.Single(node => node.Id == "guardian");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/VerdantCourse.prefab");
-            var visual = prefab.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Verdant Guardian Companion");
-            var renderer = visual.GetComponent<SpriteRenderer>();
+            var point = prefab.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(t => t.Matches(map.Id, boss.Id));
+            var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
+            Assert.That(point.RequiresTap, Is.True);
             Assert.That(renderer.sprite, Is.SameAs(boss.TrainerMonster.GetFrontForLevel(boss.Level)));
             Assert.That(AssetDatabase.GetAssetPath(renderer.sprite), Is.EqualTo(root + "Art/Monsters/oakwarden/stage_5/front.png"));
             var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/Verdant Reach.unity");
@@ -81,8 +82,17 @@ namespace Aevareth.Tests.EditMode
                 var instance = (GameObject)entries[0].FindPropertyRelative("Visual").objectReferenceValue;
                 var trigger = (Collider2D)entries[0].FindPropertyRelative("Trigger").objectReferenceValue;
                 Assert.That(instance, Is.Not.Null); Assert.That(trigger, Is.Not.Null);
-                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(instance), Is.SameAs(visual.gameObject));
-                Assert.That(trigger.name, Is.EqualTo("Verdant Guardian Story"));
+                var scenePoint = trigger.GetComponent<PlatformerStoryPoint>();
+                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(scenePoint), Is.SameAs(point));
+                var sceneRenderer = (SpriteRenderer)new SerializedObject(scenePoint).FindProperty("_tapArtwork").objectReferenceValue;
+                Assert.That(sceneRenderer.transform.IsChildOf(instance.transform), Is.True);
+                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(sceneRenderer), Is.SameAs(renderer));
+
+                var policy = MonsterStageSizing.Load();
+                Rect visible = policy.VisibleBounds(sceneRenderer.sprite, new Rect(0, 0, 1, 1));
+                Vector2 size = Vector2.Scale(sceneRenderer.bounds.size, visible.size);
+                Vector2 maximum = policy.WorldSize(boss.TrainerMonster, 5);
+                Assert.That(Mathf.Max(size.x / maximum.x, size.y / maximum.y), Is.EqualTo(1f).Within(.002f));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

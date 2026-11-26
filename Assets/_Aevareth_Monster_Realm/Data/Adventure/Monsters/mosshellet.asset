@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: mosshellet
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mosshellet
-  DisplayName: Mosskip
-  FamilyDescription: A mossy forest frog whose flowering leaf mantle develops into a towering miniature grove.
+  DisplayName: Curlbud
+  FamilyDescription: A curled fern sprite that learns to fight with coiled fronds
+    and grows a mantle of pink petals.
   Element: 0
   SkillProgression:
   - grass-leaf-dart

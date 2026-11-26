@@ -39,6 +39,7 @@ namespace Aevareth.Tests.EditMode
                 var advice = (Text)fields.FindProperty("_insightAdvice").objectReferenceValue;
                 var elementSkill = (Text)fields.FindProperty("_elementSkill").objectReferenceValue;
                 var detailLevel = (Text)fields.FindProperty("_starterDetailsLevel").objectReferenceValue;
+                var selectedTitle = (Text)fields.FindProperty("_detailTitle").objectReferenceValue;
                 Assert.That(detailLevel, Is.Not.Null, "Run StarterInsightAuthoring.ApplyBatch to author the details presentation.");
                 var world = (MapDefinition)fields.FindProperty("_firstWorld").objectReferenceValue;
                 Assert.That(world, Is.Not.Null);
@@ -51,6 +52,7 @@ namespace Aevareth.Tests.EditMode
                     screen.PreviewStarterDetails(true);
                     Assert.That(screen.StarterDetailsOpen, Is.True);
                     var monster = (MonsterDefinition)fields.FindProperty("_choiceMonsters").GetArrayElementAtIndex(choice).objectReferenceValue;
+                    Assert.That(selectedTitle.text, Is.EqualTo(monster.DisplayName + " · " + Elements.DisplayName(monster.Element)));
                     var startingStats = MonsterStats.For(monster, ChoiceSelectionScreen.StartingLevel);
                     Assert.That(stats.Select(t => t.text), Is.EqualTo(new[] { startingStats.MaxHp.ToString(), startingStats.Offence.ToString(),
                         startingStats.Defence.ToString(), (startingStats.CriticalChance * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%" }), monster.Id);
