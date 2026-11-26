@@ -181,13 +181,12 @@ namespace Aevareth.UI
                 foreach(var entry in entries)
                 {
                     var species=entry.Monster;
-                    if(species.Type==MonsterType.Legendary || species.Type==MonsterType.AncientGuardian ||
-                       species.Type==MonsterType.Rare && (species.AcquisitionMethods & MonsterAcquisitionMethods.Shop)==0)continue;
+                    if(!CommerceCatalog.CanListMonster(species))continue;
                     string reason=_session.MonsterPurchaseError(_catalog,species,_starter,_maps,_monsters);
                     int price=_catalog.MonsterPriceFor(species);
                     bool monsterCrystalPriced=_catalog.MonsterPriceCurrencyFor(species)==Currency.Crystals;string monsterCurrencyWord=monsterCrystalPriced?"crystals":"coins";
                     int monsterBalance=monsterCrystalPriced?_session.Progress.Crystals:_session.Progress.Coins;
-                    bool revealed=entry.Discovered||species.Type==MonsterType.Rare;
+                    bool revealed=entry.Discovered||CommerceCatalog.HasConfiguredShopOffer(species);
                     var button=Product("ShopMonster_"+species.Id,index++,width,height,gap,()=>SelectMonster(species));
                     SetMonsterElementIcon(button.transform,species,revealed&&!_unifiedShop,"Product");
                     var art=button.transform.Find("Product Artwork").GetComponent<Image>();SetMonsterMotion(art,true);art.sprite=species.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(species));art.enabled=art.sprite!=null;art.color=revealed?Color.white:Color.black;
@@ -272,7 +271,7 @@ namespace Aevareth.UI
             ApplyLayout();if(!selected){CommerceUi.Navigate(transform);return;}
             var parent=UsesShopModal?(Transform)_shopModalSheet:_detailTemplate.transform;
             SetMonsterElementIcon(parent,_monster,!_unifiedShop&&_monster!=null&&(_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||
-                _shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0),"Detail");
+                _shop&&CommerceCatalog.HasConfiguredShopOffer(_monster)),"Detail");
             if(!UsesShopModal&&!_cleanInventory&&parent.Find("Detail Monster Element")!=null)
                 CommerceUi.Region((RectTransform)parent.Find("Detail Name"),_monster!=null?.45f:.30f,.78f,.82f,.96f);
             BindButton(parent,"Close Selection",()=>{ResetSelection();ShowDetail();FocusDefault();});
@@ -280,10 +279,10 @@ namespace Aevareth.UI
             if(UsesShopModal)BindButton(parent,"Cancel Purchase",()=>{if(_unifiedShop){ResetSelection();ShowDetail();FocusDefault();}else CancelSelection();});
             var artwork=parent.Find("Detail Artwork").GetComponent<Image>();SetMonsterMotion(artwork,_item==null);artwork.sprite=_item!=null?_item.Icon:_monster.GetFrontForLevel(_catalog.MonsterPurchaseLevelFor(_monster));artwork.enabled=artwork.sprite!=null;artwork.gameObject.SetActive(artwork.sprite!=null);
             var prism=parent.GetComponentInChildren<PrismIconGraphic>(true);if(prism!=null){bool fallback=_item!=null&&_item.IsPrism&&_item.Icon==null;prism.gameObject.SetActive(fallback);if(fallback)prism.Element=_item.PrismElement;}
-            bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&_monster.Type==MonsterType.Rare&&(_monster.AcquisitionMethods&MonsterAcquisitionMethods.Shop)!=0;artwork.color=seen?Color.white:Color.black;
+            bool seen=_monster==null||_session.Progress.HasSeenMonster(_monster.Id)||IsOwned(_monster.Id)||_shop&&CommerceCatalog.HasConfiguredShopOffer(_monster);artwork.color=seen?Color.white:Color.black;
             if(_unifiedShop)FitShopArtwork(artwork,"Detail Artwork Bounds",_monster!=null);
             parent.Find("Detail Name").GetComponent<Text>().text=_item!=null?_item.DisplayName:seen?_monster.DisplayName:"???";
-            string description=_item!=null?_item.UsageDescription:seen?Elements.DisplayName(_monster.Element)+(_unifiedShop?" · "+_monster.Type:" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster))+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:_monster.Type==MonsterType.Rare?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
+            string description=_item!=null?_item.UsageDescription:seen?Elements.DisplayName(_monster.Element)+(_unifiedShop?string.Empty:" · Lv. "+_catalog.MonsterPurchaseLevelFor(_monster))+"\n"+(_session.MonsterPurchaseError(_catalog,_monster,_starter,_maps,_monsters) is string error&&error.Length>0?error:CommerceCatalog.HasConfiguredShopOffer(_monster)?"Available in shop":"Habitat unlocked"):"Discover this species in an unlocked habitat.";
             _effectScroll=parent.Find("Item Effect Scroll").GetComponent<ScrollRect>();_effectScroll.gameObject.SetActive(true);
             _effect=_effectScroll.content.GetComponentInChildren<Text>(true);_effect.text=description;
             if(!UsesShopModal&&!_cleanInventory)CommerceUi.Region((RectTransform)_effectScroll.transform,.04f,_shop?.38f:.43f,.96f,.72f);

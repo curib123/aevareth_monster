@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Text;
 using Aevareth.Adventure;
 using Aevareth.Core;
 using UnityEngine;
@@ -81,7 +80,7 @@ namespace Aevareth.UI
                 SetResultNotice(_world.LastError);
                 return;
             }
-            SetResultNotice(CommittedVictoryNotice);
+            SetResultNotice(string.Empty);
             RefreshResultStats(_progressionController != null && _progressionController.IsPlaying
                 ? _progressionController.DisplayedLevel : (int?)null);
         }
@@ -122,37 +121,8 @@ namespace Aevareth.UI
             SetResultNotice(_saveFailed ? "Progress could not be saved. Use the button below to retry." :
                 _battle != null && _battle.Captured ? _encounter.Enemy.DisplayName + " joined your collection." :
                 defeat ? "Return Home to recover." :
-                _battle == null ? _resultDescription?.text ?? string.Empty : CommittedVictoryNotice);
+                _battle == null ? _resultDescription?.text ?? string.Empty : string.Empty);
         }
-
-        private string CommittedVictoryNotice
-        {
-            get
-            {
-                if (!_resolved || _saveFailed || _world == null || _battle?.Victory != true) return string.Empty;
-                var notice = new StringBuilder();
-                foreach (var guardian in _world.LastGuardianRewards)
-                {
-                    if (guardian == null) continue;
-                    if (notice.Length > 0) notice.Append('\n');
-                    notice.Append(string.IsNullOrWhiteSpace(guardian.DisplayName) ? guardian.Id : guardian.DisplayName)
-                        .Append(" joined · Lv. ").Append(_world.Progress.GetMonsterLevel(guardian.Id))
-                        .Append(" · Stage ").Append(_world.Progress.GetMonsterStage(guardian));
-                }
-                string retry = LegendaryRetryNotice;
-                if (!string.IsNullOrEmpty(retry))
-                {
-                    if (notice.Length > 0) notice.Append('\n');
-                    notice.Append(retry);
-                }
-                return notice.ToString();
-            }
-        }
-
-        private string LegendaryRetryNotice => _battle?.Victory == true && _encounter != null &&
-            _world.Progress.IsLegendaryDepleted(_encounter.Map.Id, _encounter.Node.Id)
-                ? "Leave this world and return to its refuge for another chance to capture it."
-                : string.Empty;
 
         private void StopCaptureResult()
         {
@@ -366,7 +336,7 @@ namespace Aevareth.UI
             RestoreResultName(true);
         }
 
-        private static string StageCaption(int stage) => stage == 5 ? "Stage 5 · Essence" : "Stage " + stage;
+        private static string StageCaption(int stage) => "Stage " + stage;
 
         /// <summary>The next fighter's share eases in: its artwork grows into place and its name fades up.</summary>
         private void ApplyFighterSwitch(float progress)

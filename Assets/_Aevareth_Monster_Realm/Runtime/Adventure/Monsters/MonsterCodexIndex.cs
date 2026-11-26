@@ -26,7 +26,7 @@ namespace Aevareth.Adventure
             foreach(var monster in unique.Values.OrderBy(m=>m.Id,StringComparer.Ordinal))
             {
                 bool isOwned=owned.Contains(monster.Id);
-                if(monster.IsRetired&&!isOwned)continue;
+                if(monster.IsRemovedFromRoster || monster.IsRetired&&!isOwned)continue;
                 bool discovered=isOwned||progress.HasSeenMonster(monster.Id);
                 var habitats=new SortedSet<string>(StringComparer.Ordinal);
                 if(discovered)foreach(var map in maps??Array.Empty<MapDefinition>())
@@ -101,14 +101,10 @@ namespace Aevareth.Adventure
             var forms=new List<MonsterCodexForm>();
             if(discovered)
             {
-                // Companion milestones include a Guardian's produced forms without changing its boss form.
                 int stage=0;
                 for(int level=1;level<=MonsterGrowth.MaxLevel;level++)
                     if(monster.GetCompanionEvolutionStage(level)>stage)
                     {stage=monster.GetCompanionEvolutionStage(level);forms.Add(new MonsterCodexForm(stage,level,monster.GetFrontForStage(stage),monster.GetBackForStage(stage),stage==1||owned&&stage<=CompanionStage));}
-                if (monster.CanUltimateEvolve && stage < 5)
-                    forms.Add(new MonsterCodexForm(5, GameBalance.Current.EvolutionFour, monster.GetFrontForStage(5),
-                        monster.GetBackForStage(5), owned && CompanionStage == 5, true));
             }
             Forms=forms.AsReadOnly();
             var skills=new List<BattleSkill>();
@@ -132,7 +128,6 @@ namespace Aevareth.Adventure
         public Sprite Front { get; }
         public Sprite Back { get; }
         public bool Unlocked { get; }
-        public bool RequiresRelic { get; }
-        internal MonsterCodexForm(int stage,int level,Sprite front,Sprite back,bool unlocked,bool requiresRelic=false){Stage=stage;Level=level;Front=front;Back=back;Unlocked=unlocked;RequiresRelic=requiresRelic;}
+        internal MonsterCodexForm(int stage,int level,Sprite front,Sprite back,bool unlocked){Stage=stage;Level=level;Front=front;Back=back;Unlocked=unlocked;}
     }
 }

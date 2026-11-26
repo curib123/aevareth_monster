@@ -16099,7 +16099,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3341488890365174623}
-  m_Text: Mirror Mantle
+  m_Text: Prismotter Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -24753,8 +24753,8 @@ Transform:
   m_GameObject: {fileID: 4062758864138417126}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.54417986, z: 0}
-  m_LocalScale: {x: 1.3201059, y: 1.3201058, z: 1}
+  m_LocalPosition: {x: 0.0064346306, y: 0.63166445, z: 0}
+  m_LocalScale: {x: 0.6793582, y: 0.6793581, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2581280237687845999}
@@ -24808,7 +24808,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 82ba5426c805ca541ac8e2acf29f137f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c8624a9564bd05e4a98db023f7e02233, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -29174,8 +29174,8 @@ Transform:
   m_GameObject: {fileID: 5033218920303529900}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.71543086, z: 0}
-  m_LocalScale: {x: 0.4208417, y: 0.4208417, z: 0.4208417}
+  m_LocalPosition: {x: -0.011023453, y: -1.0858268, z: 0}
+  m_LocalScale: {x: 0.5511811, y: 0.5511811, z: 0.5511811}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7929320931270588162}
@@ -57217,7 +57217,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8816079153298257564}
-  m_Text: Mirror Mantle
+  m_Text: Prismotter Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

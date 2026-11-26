@@ -78,8 +78,6 @@ MonoBehaviour:
   Defence: 13
   CritPercent: 4
   Passive: 3
-  Rarity: 2
-  Type: 0
   AcquisitionMethods: 0
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

@@ -133,7 +133,7 @@ namespace Aevareth.Tests.PlayMode
             {
                 if (new System.Random(candidate).NextDouble() >= .5) continue;
                 var preview = world.GetWildPreview(map, node, candidate);
-                if (preview != null && preview.Id != root.Profile.StarterId && (preview.Type == MonsterType.Common || preview.Type == MonsterType.Rare))
+                if (preview != null && preview.Id != root.Profile.StarterId && !preview.IsRemovedFromRoster)
                     seed = candidate;
             }
             Assert.That(seed, Is.GreaterThan(0), "A seed whose first roll beats any chance above 50% is available.");

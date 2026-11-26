@@ -5,6 +5,7 @@ using System.Linq;
 using Aevareth.Adventure;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
 namespace Aevareth.UI
 {
@@ -31,15 +32,12 @@ namespace Aevareth.UI
         [SerializeField] private Text[] _previewLabels = Array.Empty<Text>();
         [SerializeField] private Image[] _previewBonusIcons = Array.Empty<Image>();
         [SerializeField] private Text[] _previewBonusQuantities = Array.Empty<Text>();
-        [Header("Rarity reveal")]
-        [SerializeField, Tooltip("Authored glow behind the reward; its colour, strength and pop follow the committed reward's tier.")]
-        private Image _rarityGlow;
-        [SerializeField, Tooltip("Common, Notable and Rare glow colours in the Wayfarer palette.")]
-        private Color[] _rarityColors = { new Color(1f, .95f, .84f, .45f), new Color(.91f, .72f, .4f, .68f), new Color(1f, .85f, .48f, .92f) };
-        [SerializeField, Tooltip("Reveal cue for Common, Notable and Rare rewards.")]
-        private string[] _rarityCues = { "sfx_inventory_pickup", "sfx_world_treasure_open", "ui_victory" };
-        [SerializeField, Range(0f, .5f), Tooltip("Glow pop at the reveal for a Rare reward; Notable and Common use smaller shares.")]
-        private float _rarePop = .22f;
+        [Header("Reward reveal")]
+        [FormerlySerializedAs("_rarityGlow")]
+        [SerializeField] private Image _revealGlow;
+        [SerializeField] private Color _revealColor = new Color(1f, .95f, .84f, .45f);
+        [SerializeField] private string _revealCue = "sfx_inventory_pickup";
+        [SerializeField, Range(0f, .5f)] private float _revealPop = .08f;
         [SerializeField, Range(0f, 1f), Tooltip("How much a companion reward's element colours its glow.")]
         private float _elementTint = .45f;
 
@@ -61,9 +59,7 @@ namespace Aevareth.UI
         private bool _drawing;
         private float _nextRefresh;
         private int _lastDrawFrame = -1;
-        private DrawRevealTier _tier;
         private Color _glowColor;
-        public DrawRevealTier RevealTier => _tier;
         public bool UsesHomeModal => _usesHomeModal;
         private MonsterArtworkSlot _rewardArtSlot;
 
@@ -206,7 +202,7 @@ namespace Aevareth.UI
                 if (companion)
                 {
                     icon.sprite = row.EligibleMonsters[0].GetFrontForLevel(1);
-                    label = row.Kind == DrawRewardKind.Rare ? "Rare" : "Common";
+                    label = "Companion";
                     quantity = 1;
                 }
                 else if (preview.ItemCount > 0)
@@ -332,7 +328,7 @@ namespace Aevareth.UI
         private void BindReward(DrawResult reward)
         {
             var item = _catalog.FindItem(reward.ItemId);
-            var monster = _monsters.FirstOrDefault(candidate => candidate != null && candidate.Id == reward.MonsterId);
+            var monster = _monsters.FirstOrDefault(candidate => candidate != null && !candidate.IsRemovedFromRoster && candidate.Id == reward.MonsterId);
             var ticket = _catalog.FindItem(WayfarerDrawCatalog.DrawTicketId);
             _rewardText.text = string.Empty;
             if (monster != null) _rewardText.text = UsesHomeModal ? monster.DisplayName + " · Lv. " + reward.MonsterLevel :
@@ -353,8 +349,7 @@ namespace Aevareth.UI
             else if (artwork == null && reward.Crystals > 0) artwork = _theme.Crystal;
             _rewardArt.sprite = artwork;
             _rewardArt.enabled = _rewardArt.sprite != null;
-            _tier = DrawReveal.TierOf(reward, monster);
-            _glowColor = _rarityColors != null && (int)_tier < _rarityColors.Length ? _rarityColors[(int)_tier] : Color.white;
+            _glowColor = _revealColor;
             if (monster != null)
             {
                 // A companion's glow leans toward its element so the reveal reads as that monster's arrival.
@@ -365,19 +360,16 @@ namespace Aevareth.UI
             SetGlow(0f, 1f);
         }
 
-        /// <summary>Sets the authored rarity glow to a share of its tier strength and a scale; absent glows are ignored.</summary>
         private void SetGlow(float strength, float scale)
         {
-            if (_rarityGlow == null) return;
+            if (_revealGlow == null) return;
             float flash = AevarethUiPreferences.ReducedFlash ? .6f : 1f;
             Color color = _glowColor;
             color.a *= Mathf.Clamp01(strength) * flash;
-            _rarityGlow.color = color;
-            _rarityGlow.enabled = color.a > 0f;
-            _rarityGlow.rectTransform.localScale = Vector3.one * (AevarethUiPreferences.ReducedMotion ? 1f : scale);
+            _revealGlow.color = color;
+            _revealGlow.enabled = color.a > 0f;
+            _revealGlow.rectTransform.localScale = Vector3.one * (AevarethUiPreferences.ReducedMotion ? 1f : scale);
         }
-
-        private float TierPop => _tier == DrawRevealTier.Rare ? _rarePop : _tier == DrawRevealTier.Notable ? _rarePop * .5f : _rarePop * .25f;
 
         private void OnRectTransformDimensionsChange()
         {
@@ -415,9 +407,8 @@ namespace Aevareth.UI
             for (float elapsed = 0; elapsed < popSeconds; elapsed += Time.unscaledDeltaTime)
             {
                 _rewardFade.alpha = Mathf.SmoothStep(.45f, 1f, Mathf.Clamp01(elapsed / fadeSeconds));
-                // The tier decides how strongly the glow blooms; it settles back to its resting strength.
                 float pop = Mathf.Sin(Mathf.PI * Mathf.Clamp01(elapsed / popSeconds));
-                SetGlow(1f, 1f + pop * TierPop);
+                SetGlow(1f, 1f + pop * _revealPop);
                 yield return null;
             }
             _rewardFade.alpha = 1f;
@@ -443,8 +434,7 @@ namespace Aevareth.UI
             _skip.gameObject.SetActive(false);
             _done.gameObject.SetActive(true);
             SetGlow(1f, 1f);
-            string cue = _rarityCues != null && (int)_tier < _rarityCues.Length ? _rarityCues[(int)_tier] : null;
-            AevarethUiRuntime.PlayCue(string.IsNullOrEmpty(cue) ? "ui_notification" : cue);
+            AevarethUiRuntime.PlayCue(_revealCue);
             CommerceUi.Navigate(_result.transform);
             CommerceUi.Focus(_done);
         }

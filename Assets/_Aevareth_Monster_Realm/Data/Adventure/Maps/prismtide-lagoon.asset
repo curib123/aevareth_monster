@@ -196,7 +196,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Prism Kraken
+    Title: Finflare Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -220,7 +220,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: 882c5747413009740a90910aaa3ea353, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 714ec03da0a86fa448a351214b02668e, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

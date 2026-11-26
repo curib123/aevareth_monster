@@ -30,8 +30,8 @@ namespace Aevareth.Editor
         // The plate's top edge sits above the NPC's bottom edge and just under the monster's feet; the buttons start below it.
         private const float OnboardingPlateTop = .205f;
         private const float OnboardingNpcSink = .08f, LoadingNpcSink = .04f;
-        /// <summary>Only each monster's final (stage 5) form is shown.</summary>
-        private static readonly int[] StageIndexes = { 4 };
+        /// <summary>Only each monster's final active form is shown.</summary>
+        private static readonly int[] StageIndexes = { MonsterGrowth.MaxEvolutionStage - 1 };
         /// <summary>Every native monster of a world is a candidate, so each loading can show a different one.</summary>
         private const int MonstersPerWorld = 12;
 
@@ -65,6 +65,32 @@ namespace Aevareth.Editor
 
         /// <summary>Batch entry: -executeMethod Aevareth.Editor.WorldSceneBackdropAuthoring.ApplyBatch</summary>
         public static void ApplyBatch() => Apply();
+
+        internal static void LimitMonsterStages()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(CatalogPath);
+            var theme = CommerceUiTheme.Load();
+            if (catalog == null || theme == null || EditorUtility.IsDirty(catalog))
+                throw new InvalidOperationException("Save the existing backdrop catalog and sizing theme before limiting monster stages.");
+            bool changed = false;
+            foreach (var entry in catalog.Entries.Where(entry => !entry.HideCharacters))
+            {
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + entry.WorldId + ".asset");
+                foreach (var shot in entry.Monsters.Where(shot => shot.StageNumbers.Any(stage => stage > MonsterGrowth.MaxEvolutionStage)))
+                {
+                    var monster = map?.EncounterPool.FirstOrDefault(member => member != null && member.Id == shot.MonsterId);
+                    var sprite = monster?.GetFrontForStage(MonsterGrowth.MaxEvolutionStage);
+                    if (sprite == null) throw new InvalidOperationException("Missing active backdrop sprite for " + shot.MonsterId);
+                    shot.Stages = new[] { sprite };
+                    shot.StageNumbers = new[] { MonsterGrowth.MaxEvolutionStage };
+                    shot.Visible = new[] { theme.VisibleBounds(sprite) };
+                    changed = true;
+                }
+            }
+            if (!changed) return;
+            EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssetIfDirty(catalog);
+        }
 
         // ---- Catalog ------------------------------------------------------------------------------------------------
         private static Sprite Sub(string path, string name) =>

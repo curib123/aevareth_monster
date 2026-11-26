@@ -25,9 +25,9 @@ namespace Aevareth.Tests.EditMode
         }
         [TearDown] public void TearDown() { Object.DestroyImmediate(_monster); if (File.Exists(_path)) File.Delete(_path); }
 
-        [Test] public void ExistingMonsterDefinitionsDefaultToCommonLegacyAcquisition()
+        [Test] public void ExistingMonsterDefinitionsKeepLegacyAcquisition()
         {
-            Assert.That(_monster.Type, Is.EqualTo(MonsterType.Common));
+            Assert.That(_monster.IsRetired, Is.False);
             Assert.That(_monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
             Assert.That(_monster.LockedEvolutionStage, Is.Zero);
             Assert.That(_monster.ShopPriceOverride, Is.Zero);
@@ -51,16 +51,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(List(record, "Evolutions").Count, Is.EqualTo(2));
             Assert.That(Value(record, "AfterExperience"), Is.EqualTo(after));
             Assert.That(Value(record, "PointsEarned"), Is.EqualTo(22));
-            Assert.That(Value(record, "FreeStatPoints"), Is.EqualTo(MonsterGrowth.PointBudget(21, 5)));
+            Assert.That(Value(record, "FreeStatPoints"), Is.EqualTo(MonsterGrowth.PointBudget(21)));
         }
-        [TestCase(2,1)][TestCase(3,2)][TestCase(4,3)][TestCase(5,4)]
-        public void OnlyProducedFormsCanEvolve(int forms, int expected)
+        [TestCase(2,1,104)][TestCase(3,2,109)][TestCase(5,2,119)]
+        public void OnlySupportedFormsEvolveAndEarnedTrainingPointsArePreserved(int forms, int expected, int points)
         {
             _monster.EvolutionFront = new Sprite[forms];
             object record = Create(0, MonsterGrowth.MaxExperience);
             Assert.That(List(record, "Evolutions").Count, Is.EqualTo(expected));
-            Assert.That(Value(record, "PointsEarned"), Is.EqualTo(99 + expected * 5));
-            Assert.That(Value(record, "FinalStage"), Is.EqualTo(forms));
+            Assert.That(Value(record, "PointsEarned"), Is.EqualTo(points));
+            Assert.That(Value(record, "FinalStage"), Is.EqualTo(Math.Min(forms, MonsterGrowth.MaxEvolutionStage)));
         }
         [Test] public void AMaxLevelCompanionCreatesANoGainSummaryWithoutAnotherLevel()
         {
@@ -69,46 +69,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(List(record, "Levels").Count, Is.Zero);
             Assert.That(List(record, "Evolutions").Count, Is.Zero);
             Assert.That(Value(record, "PointsEarned"), Is.Zero);
-        }
-        [TestCase(false)] [TestCase(true)]
-        public void GuardianKeepsItsFifthFormWithoutReceivingBossLevelStatsOrFakeEvolutions(bool canonicalArtwork)
-        {
-            var texture = new Texture2D(2, 1);
-            var front = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.one * .5f);
-            var back = Sprite.Create(texture, new Rect(1, 0, 1, 1), Vector2.one * .5f);
-            try
-            {
-                Assert.That(_monster.Type, Is.EqualTo(MonsterType.Common));
-                var commonStats = MonsterStats.For(_monster, 1);
-                _monster.Type = MonsterType.AncientGuardian;
-                _monster.EvolutionFront[4] = front;
-                _monster.EvolutionBack = new Sprite[5]; _monster.EvolutionBack[4] = back;
-                _monster.BattlePresentation = new MonsterBattlePresentation[5];
-                if (canonicalArtwork) _monster.BattlePresentation[4] = MonsterBattlePresentation.Grounded;
-                Sprite expectedBack = canonicalArtwork ? front : back;
-                Assert.That(_monster.GetEvolutionStage(1), Is.EqualTo(5));
-                Assert.That(_monster.GetEvolutionStage(100), Is.EqualTo(5));
-                Assert.That(_monster.GetFrontForLevel(1), Is.SameAs(front));
-                Assert.That(_monster.GetBackForLevel(1), Is.SameAs(expectedBack));
-                var stats = MonsterStats.For(_monster, 1);
-                Assert.That(stats.MaxHp, Is.EqualTo(commonStats.MaxHp));
-                Assert.That(stats.Offence, Is.EqualTo(commonStats.Offence));
-                Assert.That(stats.Defence, Is.EqualTo(commonStats.Defence));
-                Assert.That(MonsterGrowth.PointBudget(1, 5), Is.Zero);
-                var receipt = MonsterProgressionRecord.Preview(_monster, 0, MonsterGrowth.ExperienceForLevel(10));
-                Assert.That(receipt.InitialStage, Is.EqualTo(5));
-                Assert.That(receipt.FinalStage, Is.EqualTo(5));
-                Assert.That(receipt.Evolutions, Is.Empty);
-                Assert.That(receipt.PointsEarned, Is.EqualTo(MonsterGrowth.PointBudget(10, 5)));
-                var entry = new MonsterCodexIndex(new[] { _monster }, null, new WorldProgress(), _monster.Id).Entries[0];
-                Assert.That(entry.CompanionStage, Is.EqualTo(5), "An unanchored legacy Guardian keeps its owned form.");
-                Assert.That(entry.Forms.Count, Is.EqualTo(5));
-                Assert.That(entry.Forms[4].Stage, Is.EqualTo(5));
-                Assert.That(entry.Forms[4].Unlocked, Is.True);
-                Assert.That(entry.Forms[4].Front, Is.SameAs(front));
-                Assert.That(entry.Forms[4].Back, Is.SameAs(expectedBack));
-            }
-            finally { Object.DestroyImmediate(front); Object.DestroyImmediate(back); Object.DestroyImmediate(texture); }
         }
         [Test] public void SkillNoticesUseTheKnownSkillDifferenceFromSavedSnapshots()
         {

@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -14,6 +15,34 @@ namespace Aevareth.Editor
     internal static class MonsterCodexBuilder
     {
         private const string SkillCardPrefabPath="Assets/_Aevareth_Monster_Realm/Prefabs/UI/Skills/AevarethElementalSkillCard.prefab";
+        internal static void LimitStageButtons()
+        {
+            foreach (string name in new[] { "Home/Home", "World Map/World Map" })
+            {
+                string path = "Assets/_Aevareth_Monster_Realm/Scenes/" + name + ".unity";
+                string before = File.ReadAllText(path);
+                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var fields = new SerializedObject(view);
+                var buttons = fields.FindProperty("_forms");
+                var artwork = fields.FindProperty("_monsterFormArt");
+                int activeStages = MonsterGrowth.MaxEvolutionStage;
+                if (buttons.arraySize == activeStages && artwork.arraySize == activeStages) continue;
+                if (buttons.arraySize < activeStages || buttons.arraySize != artwork.arraySize)
+                    throw new InvalidOperationException("Missing or mismatched Codex stages in " + name);
+                for (int i = activeStages; i < buttons.arraySize; i++)
+                {
+                    var button = buttons.GetArrayElementAtIndex(i).objectReferenceValue as Button;
+                    if (button == null || button.name != "CodexForm_" + (i + 1))
+                        throw new InvalidOperationException("Unexpected Codex stage control in " + name);
+                    button.gameObject.SetActive(false);
+                }
+                buttons.arraySize = artwork.arraySize = activeStages;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                MonsterStageSizingAuthoring.SaveOnlySceneFields(scene, before, "_forms", "_monsterFormArt", "m_IsActive");
+            }
+        }
+
         [MenuItem("Tools/Aevareth/Author Shared Monster Details (Validation Only)")]
         public static void AuthorTrainingActions()
         {
@@ -83,7 +112,7 @@ namespace Aevareth.Editor
             Button backArt=Button("CodexBackArtButton",detail,"VIEW BACK");
             Button train=CommerceUi.Button("CodexTrainButton",detail,"Train & skills",CommerceUiTheme.Load(),0,0,1,1,null);
             Text formLabel=Label("CodexFormLabel",detail,string.Empty,24);
-            var forms=new Button[5];for(int i=0;i<forms.Length;i++){forms[i]=Button("CodexForm_"+(i+1),detail,"STAGE "+(i+1));forms[i].GetComponentInChildren<Text>().fontSize=22;}
+            var forms=new Button[MonsterGrowth.MaxEvolutionStage];for(int i=0;i<forms.Length;i++){forms[i]=Button("CodexForm_"+(i+1),detail,"STAGE "+(i+1));forms[i].GetComponentInChildren<Text>().fontSize=22;}
             Text body=Label("CodexDetailBody",detail,string.Empty,26);body.alignment=TextAnchor.MiddleCenter;body.horizontalOverflow=HorizontalWrapMode.Wrap;
             Text stats=Label("CodexDetailStats",detail,string.Empty,27);stats.alignment=TextAnchor.MiddleCenter;
             Text equippedLabel=Label("CodexEquippedLabel",detail,"EQUIPPED",26,true);equippedLabel.alignment=TextAnchor.MiddleLeft;equippedLabel.color=Gold;

@@ -1098,11 +1098,6 @@ namespace Aevareth.UI
                 Debug.LogError("Adventure world map scene is not enabled: " + _mapScenePath, this);
                 return;
             }
-            if (destination != _mapScenePath && _encounter != null && !_world.TryLeaveWorld(_encounter.Map))
-            {
-                SetResultNotice(_world.LastError);
-                return;
-            }
             if (_progressionController != null) _progressionController.SkipAnimation();
             _loading = true;
             if (_returnButton != null) _returnButton.interactable = false;
@@ -1182,18 +1177,6 @@ namespace Aevareth.UI
         private void SetDisplayedHp(int playerHp, int enemyHp)
         {
             if (_battle == null) return;
-            if (_encounterType != null)
-            {
-                bool legendary = _battle.IsWildLegendary;
-                if (_encounterType.gameObject.activeSelf != legendary) _encounterType.gameObject.SetActive(legendary);
-                if (legendary)
-                {
-                    int threshold = _battle.LegendaryCaptureHpThreshold;
-                    SetText(_encounterType, enemyHp > 0 && enemyHp <= threshold
-                        ? $"IN CAPTURE RANGE  ·  {threshold} HP OR LESS"
-                        : $"LEGENDARY  ·  CAPTURE AT {threshold} HP OR LESS");
-                }
-            }
             if (_enemyHealthPanel != null) _enemyHealthPanel.SetHealth(enemyHp, _battle.EnemyMaxHp);
             else { SetText(_enemyHp, $"{enemyHp} / {_battle.EnemyMaxHp}"); SetFill(_enemyHpFill, enemyHp, _battle.EnemyMaxHp); }
             if (_playerHealthPanel != null) _playerHealthPanel.SetHealth(playerHp, _battle.PlayerMaxHp);

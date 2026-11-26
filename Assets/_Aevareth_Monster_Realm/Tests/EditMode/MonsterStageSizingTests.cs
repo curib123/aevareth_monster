@@ -15,6 +15,33 @@ namespace Aevareth.Tests.EditMode
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
 
+        [TestCase("Home/Home")]
+        [TestCase("World Map/World Map")]
+        public void SharedMonsterDetailsBindOnlyActiveStageControls(string name)
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/" + name + ".unity");
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MonsterCodexView>(true)).Single();
+                var fields = new SerializedObject(view);
+                var buttons = fields.FindProperty("_forms");
+                var artwork = fields.FindProperty("_monsterFormArt");
+                Assert.That(buttons.arraySize, Is.EqualTo(MonsterGrowth.MaxEvolutionStage));
+                Assert.That(artwork.arraySize, Is.EqualTo(buttons.arraySize));
+                for (int i = 0; i < buttons.arraySize; i++)
+                {
+                    var button = buttons.GetArrayElementAtIndex(i).objectReferenceValue as Button;
+                    var image = artwork.GetArrayElementAtIndex(i).objectReferenceValue as Image;
+                    Assert.That(button.name, Is.EqualTo("CodexForm_" + (i + 1)));
+                    Assert.That(image.transform.IsChildOf(button.transform), Is.True);
+                }
+                var retained = view.GetComponentsInChildren<Button>(true).Where(button => button.name.StartsWith("CodexForm_") &&
+                    int.TryParse(button.name.Substring("CodexForm_".Length), out int stage) && stage > MonsterGrowth.MaxEvolutionStage);
+                Assert.That(retained.All(button => !button.gameObject.activeSelf), Is.True);
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
         [Test] public void EveryEvolvingFamilyGetsLargerOnBothBattleSidesWithoutCameraCancellation()
         {
             var scene = EditorSceneManager.OpenPreviewScene(Root + "Scenes/Battle/Battle.unity");
@@ -37,10 +64,10 @@ namespace Aevareth.Tests.EditMode
                 foreach (string guid in AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" }))
                 {
                     var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
-                    if (monster.Type == MonsterType.AncientGuardian || monster.LockedEvolutionStage > 0) continue;
+                    if (monster.IsRemovedFromRoster || monster.LockedEvolutionStage > 0) continue;
                     float lastNear = 0, lastFar = 0;
                     Vector3 cameraScale = Vector3.zero;
-                    for (int stage = 1; stage <= monster.EvolutionFront.Length; stage++)
+                    for (int stage = 1; stage <= Mathf.Min(monster.EvolutionFront.Length, MonsterGrowth.MaxEvolutionStage); stage++)
                     {
                         int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == stage);
                         layout.Configure(map, monster, monster, level, level);
@@ -94,7 +121,7 @@ namespace Aevareth.Tests.EditMode
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }
             }
-            Assert.That(worlds, Is.EqualTo(10));
+            Assert.That(worlds, Is.EqualTo(RealmAdventureCatalog.Load().Worlds.Length));
             Assert.That(monsters, Is.GreaterThan(20));
         }
 

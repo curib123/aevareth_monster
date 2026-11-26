@@ -182,13 +182,13 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(60000)]
-        public IEnumerator SavedArrivalGuardianAndSecretCheckpointsRestoreAndRemainSupported()
+        public IEnumerator SavedArrivalAndBossCheckpointsRestoreAndRetiredRefugeHasNoEncounter()
         {
-            var secret = _map.Nodes.FirstOrDefault(node => node.Legendary &&
-                (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.Legendary));
-            Assert.That(secret, Is.Not.Null);
+            var secret = _map.Nodes.Single(node => node.IsRetired);
+            Assert.That(secret.Id, Does.StartWith("secret-"));
+            Assert.That(new WorldSession().HasNodeEvent(_map, secret), Is.False);
             string guardian = _map.Nodes.Single(node => node.Trigger == NodeTrigger.Boss).Id;
-            foreach (string id in new[] { "arrival", guardian, secret.Id })
+            foreach (string id in new[] { "arrival", guardian })
             {
                 var point = _course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, id));
                 yield return AssertStableCheckpoint(point);

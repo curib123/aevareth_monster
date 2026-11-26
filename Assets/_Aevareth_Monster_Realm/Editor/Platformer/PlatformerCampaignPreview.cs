@@ -123,7 +123,7 @@ namespace Aevareth.Editor
                 .Distinct(StringComparer.Ordinal).ToArray();
             if (labels.Length == 0 || labels.Any(label => label.Any(character =>
                 !(character >= 'a' && character <= 'z') && !(character >= '0' && character <= '9') && character != '-')))
-                throw new InvalidOperationException("Preview locations must be boundary-start, boundary-end, arrival, main, secret, guardian or authored location IDs.");
+                throw new InvalidOperationException("Preview locations must be boundary-start, boundary-end, arrival, main, guardian or authored location IDs.");
             return labels;
         }
 
@@ -137,9 +137,6 @@ namespace Aevareth.Editor
                 var chapter = catalog.Chapters.Single(item => item.MapId == map.Id);
                 id = catalog.FindActivity(chapter.MainActivityIds[chapter.MainActivityIds.Length / 2])?.NodeId;
             }
-            else if (label == "secret")
-                id = map.Nodes.FirstOrDefault(node => node.Trigger == NodeTrigger.Wild && node.Legendary &&
-                    (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.Legendary))?.Id;
             else if (label == "guardian")
                 id = map.Nodes.SingleOrDefault(node => node.Trigger == NodeTrigger.Boss)?.Id;
             else if (new[] { "scholar", "witness", "sentinel", "secondary-trainer" }.Contains(label))

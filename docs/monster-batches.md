@@ -8,9 +8,15 @@ The explicit Unity Editor migration owns those changes after artwork acceptance.
 The original batch inventory contains **80 families and 400 forms**, with
 five forms in every family: 50 Common, ten Rare, ten Legendary and ten Ancient
 Guardian families. At admission, `Art/Monsters/manifest.json` and the 80 saved
-definitions agreed. The tool supports three-, four- and five-stage families without inventing
-missing stages. Ancient Guardians retain their existing stage-five gameplay lock.
-An illustrative mixed-stage request does not override the actual catalog.
+definitions agreed. The original batch manifest preserves that admission record.
+Its source-sheet commands below describe the historical migration. The live
+`Art/Monsters/manifest.json` records retained families and produced art. The game
+uses stages 1–3.
+
+`PurgeRemovedRosterSprites` is the explicit Editor action for the 34 removed
+families. It clears saved sprite references before deleting retired Unity sprite
+files. The saved definitions keep their IDs for save compatibility and the
+original batch manifest keeps the source mapping in Git history.
 
 ## Inventory and reference sheets
 
@@ -163,8 +169,9 @@ been migrated.
 
 The admitted catalog uses each existing `stage_N/front.png` identity for both
 battle sides. Player facing uses the authored renderer's `flipX`; definitions,
-Home, Codex and saved card templates share that canonical sprite. All 400 forms
-remain configured, including the existing Ancient Guardian gameplay locks.
+Home, Codex and saved card templates share that canonical sprite. The later
+[roster removal](guardian-companion-rewards.md) purged the targeted Guardian and
+Legendary sprites from production and the artwork archives.
 Four shipping atlases live in `Art/Atlases/Monsters`, with 100 canonical forms
 per atlas and ASTC 4x4 Android settings.
 

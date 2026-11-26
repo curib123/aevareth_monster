@@ -29,7 +29,7 @@ namespace Aevareth.Tests.PlayMode
         private WorldMapScreen _owner;
         private WorldSession _session;
         private MapDefinition _map;
-        private MonsterDefinition _hero, _legendary;
+        private MonsterDefinition _hero;
         private PlatformerAdventureView _view;
         private Rigidbody2D _body;
         private AudioListener _listener;
@@ -51,7 +51,7 @@ namespace Aevareth.Tests.PlayMode
         }
 
         [UnityTest, Timeout(300000)]
-        public IEnumerator AllTenWorldsRequireDeliberateTapsAnimateDiscoveriesAndKeepRewardsAndLegendaryResultsAfterReload()
+        public IEnumerator AllTenWorldsRequireDeliberateTreasureTapsAndKeepRewardsAfterReload()
         {
             Assert.That(JourneySavePaths.IsTestSession, Is.True, "Use a scoped closed batch Editor session.");
             _folder = Path.Combine(JourneySavePaths.DirectoryPath, "ElementalDiscoveries", Guid.NewGuid().ToString("N"));
@@ -149,122 +149,10 @@ namespace Aevareth.Tests.PlayMode
                     CollectionAssert.AreEquivalent(inventory, _session.Progress.Inventory, context);
                 }
 
-                var secret = _map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
-                var refuge = points.Single(item => item.Matches(worldId, secret.Id));
-                var reveal = Read<PlatformerLegendaryReveal>(refuge, "_legendaryReveal");
-                var discovery = Read<PlatformerDiscoveryMotion>(reveal, "_motion");
-                var hiding = Read<SpriteRenderer>(refuge, "_tapArtwork");
-                Activate(refuge, discovery);
-                Assert.That(refuge.RestoreCheckpoint(), Is.True, worldId);
-                camera.GetComponent<PlatformerCamera>().SnapToTarget();
-                yield return AssertIdleDiscovery(discovery, worldId, camera);
-                _body.position = hiding.transform.position + Vector3.left * 10f;
-                Assert.That(refuge.TryTap(), Is.False, worldId + " rejects remote Legendary activation.");
-                Assert.That(refuge.RestoreCheckpoint(), Is.True, worldId);
-                Physics2D.SyncTransforms();
-                refuge.SendMessage("OnTriggerStay2D", _body.GetComponent<Collider2D>(), SendMessageOptions.RequireReceiver);
-                yield return null;
-                Assert.That(_session.Encounter, Is.Null, worldId + " the hidden monster never emerges from proximity.");
-                Vector3 restPosition = hiding.transform.localPosition, restScale = hiding.transform.localScale;
-                Quaternion restRotation = hiding.transform.localRotation;
-                Assert.That(refuge.TryTap(), Is.True, worldId);
-                Assert.That(_owner.IsPlatformerDiscoveryPlaying, Is.True, worldId + " the encounter UI waits for the discovery choreography.");
-                Assert.That(_session.Encounter?.Enemy.Id, Is.EqualTo(_legendary.Id), worldId + " commits the existing Legendary encounter before presentation.");
-                Assert.That(refuge.TryTap(), Is.False, worldId + " one gesture cannot create a second encounter.");
-                var eyes = Read<SpriteRenderer[]>(discovery, "_eyes");
-                float brightest = 0f;
-                bool moved = false, revealedParticles = false, capturedEyes = false, capturedReveal = false;
-                float deadline = Time.realtimeSinceStartup + 4f;
-                while (discovery.IsPlaying && Time.realtimeSinceStartup < deadline)
-                {
-                    brightest = Mathf.Max(brightest, eyes.Max(eye => eye.color.a));
-                    moved |= Vector3.Distance(restPosition, hiding.transform.localPosition) > .001f ||
-                        Quaternion.Angle(restRotation, hiding.transform.localRotation) > .1f;
-                    revealedParticles |= Read<ParticleSystem>(discovery, "_revealParticles").isPlaying;
-                    if (!capturedEyes && eyes.Max(eye => eye.color.a) > .7f)
-                    { Capture(camera, worldId + "-legendary-tremble-eyes"); capturedEyes = true; }
-                    if (!capturedReveal && Read<ParticleSystem>(discovery, "_revealParticles").particleCount > 0)
-                    { Capture(camera, worldId + "-legendary-reveal"); capturedReveal = true; }
-                    Assert.That(_owner.IsPlatformerDiscoveryPlaying, Is.True, worldId);
-                    yield return null;
-                }
-                Assert.That(discovery.IsPlaying, Is.False, worldId + " reveal must finish.");
-                Assert.That(brightest, Is.GreaterThan(.4f), worldId + " stronger shaking reveals the concealed glowing eyes.");
-                Assert.That(moved, Is.True, worldId + " the hiding object physically trembles.");
-                Assert.That(revealedParticles, Is.True, worldId + " the elemental burst occurs before the battle presentation.");
-                Assert.That(_owner.IsPlatformerDiscoveryPlaying, Is.False, worldId + " completion releases the interaction lock.");
-                Assert.That(hiding.transform.localScale, Is.EqualTo(restScale), worldId + " animation does not accumulate scale offsets.");
-                var battle = _session.CreateBattle(_hero.Id, new[] { _hero, _legendary }, 7);
-                Assert.That(battle, Is.Not.Null, worldId + " uses the existing battle authority.");
-                Assert.That(_session.TryBattleAttack(battle), Is.True, _session.LastError);
-                Assert.That(battle.Victory, Is.True, worldId);
-                int afterVictoryCoins = _session.Progress.Coins;
-                int afterVictoryExperience = _session.Progress.GetMonsterExperience(_hero.Id);
-                ReloadOwner();
-                Assert.That(_session.HasNodeEvent(_map, secret), Is.False, worldId + " reloading the same visit preserves the defeat.");
-                refuge.enabled = false; refuge.enabled = true;
-                Assert.That(refuge.TryTap(), Is.False, worldId + " the refuge rejects a second encounter on the same visit.");
-                Assert.That(_session.TryLeaveWorld(_map), Is.True, _session.LastError);
-                Assert.That(_session.TryEnterWorld(_map), Is.True, _session.LastError);
-                ReloadOwner();
-                Assert.That(_session.HasNodeEvent(_map, secret), Is.True, worldId + " a new visit restores the defeated Legendary.");
-                Assert.That(_session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(_legendary.Id)), Is.True, worldId);
-                Assert.That(refuge.TryTap(), Is.True, worldId + " the same authored hiding object can reveal the Legendary again.");
-                yield return FinishMotion(discovery, worldId);
-                var retry = _session.CreateBattle(_hero.Id, new[] { _hero, _legendary }, 7);
-                Assert.That(retry, Is.Not.Null, worldId);
-                Assert.That(_session.TryBattleAttack(retry), Is.True, _session.LastError);
-                Assert.That(retry.Victory, Is.True, worldId);
-                Assert.That(_session.Progress.Coins, Is.EqualTo(afterVictoryCoins), worldId);
-                Assert.That(_session.Progress.GetMonsterExperience(_hero.Id), Is.EqualTo(afterVictoryExperience), worldId);
-                TestContext.WriteLine(worldId + ": the hidden Legendary reveals, stays defeated on reload, and returns on a new visit without another reward.");
                 CloseWorld();
                 yield return SceneManager.UnloadSceneAsync(_scene);
                 _scene = default;
             }
-        }
-
-        [UnityTest]
-        public IEnumerator DisablingOnlyTheLegendaryVisualCancelsTheLockAndAllowsARetryWithoutLosingTheSavedDiscovery()
-        {
-            _folder = Path.Combine(JourneySavePaths.DirectoryPath, "ElementalDiscoveries", Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(_folder);
-            var source = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/verdant-reach.asset");
-            string scenePath = Root + "Scenes/Platformer/" + source.DisplayName + ".unity";
-            yield return SceneManager.LoadSceneAsync(scenePath, new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
-            _scene = SceneManager.GetSceneByPath(scenePath);
-            OpenWorld(source);
-            var secret = _map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
-            var point = _view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, secret.Id));
-            var reveal = Read<PlatformerLegendaryReveal>(point, "_legendaryReveal");
-            var motion = Read<PlatformerDiscoveryMotion>(reveal, "_motion");
-            var artwork = Read<Transform>(motion, "_artwork");
-            Activate(point, motion);
-            Assert.That(point.RestoreCheckpoint(), Is.True);
-            motion.CancelReaction();
-            Vector3 position = artwork.localPosition, scale = artwork.localScale;
-            Quaternion rotation = artwork.localRotation;
-            Assert.That(point.TryTap(), Is.True);
-            yield return new WaitForSecondsRealtime(.15f);
-            Assert.That(_owner.IsPlatformerDiscoveryPlaying, Is.True);
-            motion.gameObject.SetActive(false);
-            Assert.That(_owner.IsPlatformerDiscoveryPlaying, Is.False, "A disabled visual cannot leave movement or menus locked.");
-            Assert.That(motion.IsPlaying, Is.False);
-            Assert.That(artwork.localPosition, Is.EqualTo(position));
-            Assert.That(artwork.localScale, Is.EqualTo(scale));
-            Assert.That(artwork.localRotation, Is.EqualTo(rotation));
-            Assert.That(Read<SpriteRenderer[]>(motion, "_eyes").All(eye => eye.color.a == 0f), Is.True);
-            Assert.That(Read<ParticleSystem>(motion, "_idleParticles").IsAlive(true), Is.False);
-            Assert.That(Read<ParticleSystem>(motion, "_revealParticles").IsAlive(true), Is.False);
-            Assert.That(Read<AudioSource>(motion, "_audio").isPlaying, Is.False);
-            ReloadOwner();
-            Assert.That(_session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(_legendary.Id)), Is.True);
-            Assert.That(_session.HasNodeEvent(_map, secret), Is.True, "An interrupted reveal does not count as defeating or capturing the monster.");
-            motion.gameObject.SetActive(true);
-            yield return null;
-            Assert.That(point.TryTap(), Is.True, "A deliberate retry works without leaving and re-entering the collider.");
-            yield return FinishMotion(motion, _map.Id);
-            Assert.That(_owner.HasCommittedPlatformerLegendaryEncounter(_map.Id, secret.Id), Is.True);
         }
 
         [UnityTest]
@@ -277,9 +165,9 @@ namespace Aevareth.Tests.PlayMode
             yield return SceneManager.LoadSceneAsync(scenePath, new LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D));
             _scene = SceneManager.GetSceneByPath(scenePath);
             OpenWorld(source);
-            var secret = _map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
-            var point = _view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, secret.Id));
-            var motion = Read<PlatformerDiscoveryMotion>(Read<PlatformerLegendaryReveal>(point, "_legendaryReveal"), "_motion");
+            var treasure = _map.Nodes.First(node => node.Trigger == NodeTrigger.Treasure);
+            var point = _view.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(_map.Id, treasure.Id));
+            var motion = Read<PlatformerDiscoveryMotion>(Read<PlatformerTreasureChest>(point, "_chest"), "_motion");
             Activate(point, motion);
             motion.CancelReaction();
             var artwork = Read<Transform>(motion, "_artwork");
@@ -391,7 +279,7 @@ namespace Aevareth.Tests.PlayMode
             // The authored course and canonical reward/monster definitions are real. This fixture
             // isolates their discovery interactions from the separately tested campaign story gates.
             _map.Nodes = new[] { new MapNodeDefinition { Id = "arrival", Trigger = NodeTrigger.None } }
-                .Concat(_map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(node) != null ||
+                .Concat(_map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure ||
                     includeReserve && node.PracticeReserve)).ToArray();
             foreach (var node in _map.Nodes)
             {
@@ -401,10 +289,6 @@ namespace Aevareth.Tests.PlayMode
             }
             _hero = Object.Instantiate(AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/leafkit.asset"));
             _hero.MaxHp = 1000; _hero.Attack = 10000; _hero.CritPercent = 0;
-            var secret = _map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
-            _legendary = Object.Instantiate(WorldSession.HiddenLegendary(secret));
-            _legendary.MaxHp = 1; _legendary.Defence = 0; _legendary.Attack = 1;
-            secret.WildPool = new[] { _legendary };
             _path = Path.Combine(_folder, source.Id + ".json");
             string flags = restoredBeat == null ? "" : ",\"storyFlags\":[\"" + AdventureFlags.Done(restoredBeat) + "\"]";
             File.WriteAllText(_path, "{\"version\":13,\"activeMonsterId\":\"leafkit\",\"skillSeed\":7" + flags + "}");
@@ -438,13 +322,6 @@ namespace Aevareth.Tests.PlayMode
             _session = new WorldSession(_path); _session.SelectMap(_map);
             Set(_owner, "_session", _session);
             _view.Bind(_owner);
-        }
-
-        private static IEnumerator FinishMotion(PlatformerDiscoveryMotion motion, string context)
-        {
-            float deadline = Time.realtimeSinceStartup + 4f;
-            while (motion.IsPlaying && Time.realtimeSinceStartup < deadline) yield return null;
-            Assert.That(motion.IsPlaying, Is.False, context + " reaction completes without a stuck animation.");
         }
 
         private void AssertTapReady(PlatformerTouchControls controls, PlatformerStoryPoint point, Camera camera,
@@ -561,8 +438,7 @@ namespace Aevareth.Tests.PlayMode
             if (_ownerObject != null) Object.Destroy(_ownerObject);
             if (_map != null) Object.Destroy(_map);
             if (_hero != null) Object.Destroy(_hero);
-            if (_legendary != null) Object.Destroy(_legendary);
-            _view = null; _ownerObject = null; _map = null; _hero = _legendary = null;
+            _view = null; _ownerObject = null; _map = null; _hero = null;
         }
 
         [UnityTearDown]

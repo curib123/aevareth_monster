@@ -48,9 +48,9 @@ namespace Aevareth.Tests.EditMode
                 for (int level = 1; level <= 100; level++)
                 {
                     int stage = monster.GetEvolutionStage(level);
-                    if (monster.Type == MonsterType.AncientGuardian) Assert.That(stage, Is.EqualTo(5), monster.Id);
-                    else if (monster.LockedEvolutionStage > 0)
-                        Assert.That(stage, Is.EqualTo(monster.LockedEvolutionStage), monster.Id);
+                    Assert.That(stage, Is.InRange(1, MonsterGrowth.MaxEvolutionStage), monster.Id);
+                    if (monster.LockedEvolutionStage > 0)
+                        Assert.That(stage, Is.EqualTo(Mathf.Min(monster.LockedEvolutionStage, MonsterGrowth.MaxEvolutionStage)), monster.Id);
                     Assert.That(policy.TryGetForm(monster.GetFrontForLevel(level), out MonsterStageSizing.SpriteForm front), Is.True);
                     Assert.That(policy.TryGetForm(monster.GetBackForLevel(level), out MonsterStageSizing.SpriteForm back), Is.True);
                     Assert.That(front.Stage, Is.EqualTo(stage), monster.Id + " gameplay front");
@@ -363,6 +363,7 @@ namespace Aevareth.Tests.EditMode
 
         private static MonsterDefinition[] Catalog() => AssetDatabase.FindAssets("t:MonsterDefinition", new[] { MonsterRoot })
             .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+            .Where(monster => !monster.IsRemovedFromRoster)
             .OrderBy(monster => monster.Id, StringComparer.Ordinal).ToArray();
 
         private MonsterStageSizing MixedAspectPolicy()

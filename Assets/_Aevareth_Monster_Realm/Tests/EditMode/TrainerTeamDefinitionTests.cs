@@ -118,7 +118,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(team[0].Level, Is.EqualTo(node.Level), context);
                 foreach (var reserve in team.Skip(1))
                 {
-                    Assert.That(reserve.Monster.Type, Is.EqualTo(MonsterType.Common), context);
+                    Assert.That(reserve.Monster.IsRetired, Is.False, context);
                     Assert.That(map.EncounterPool, Does.Contain(reserve.Monster), context);
                     Assert.That(reserve.Monster.Element, Is.EqualTo(map.Element), context);
                     Assert.That(reserve.Level, Is.InRange(1, node.Level), context);
@@ -179,9 +179,9 @@ namespace Aevareth.Tests.EditMode
             {
                 foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer))
                     node.TrainerTeam = System.Array.Empty<TrainerTeamMember>();
-                var rare = Monster("rare-reserve"); rare.Type = MonsterType.Rare;
-                var legendary = Monster("legendary-reserve"); legendary.Type = MonsterType.Legendary;
-                var guardian = Monster("guardian-reserve"); guardian.Type = MonsterType.AncientGuardian;
+                var rare = Monster("rare-reserve"); rare.IsRetired = true;
+                var legendary = Monster("legendary-reserve"); legendary.IsRetired = true; legendary.AcquisitionMethods = MonsterAcquisitionMethods.SecretEncounter;
+                var guardian = Monster("guardian-reserve"); guardian.IsRetired = true; guardian.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
                 map.EncounterPool = new[] { map.EncounterPool[0], rare, legendary, guardian };
                 string before = EditorJsonUtility.ToJson(map);
                 Assert.Throws<System.InvalidOperationException>(() => Aevareth.Editor.VerdantTrainerTeamAuthoring.ConfigureCampaignMap(map));

@@ -17,7 +17,7 @@ namespace Aevareth.Editor
         [Serializable] public sealed class PaceAudit
         {
             public string note="Hours are design estimates, not measured human playtime. Graph-only distance/animation minima ignore gate state and exclude chosen-witness/trial detours, reading, puzzle reasoning, combat, menus and idle time. Native scene speed is400units/second. Reading-only minutes assume200words/minute; they are not human duration evidence.";
-            public int activities,quests,challenges,puzzles,camps,champions,legendary,towerFloors,elites,superbosses;
+            public int activities,quests,challenges,puzzles,camps,champions,captureInvestigations,towerFloors,elites,superbosses;
             public RealmPace[] realms;
         }
         [Serializable] public sealed class RealmPace
@@ -220,14 +220,14 @@ namespace Aevareth.Editor
                 Bind(shelter,camp);
                 MapNodeDefinition encounter=GetOrAdd(map,nodes,routes,challenge.NodeId,shelter,1,161+Array.IndexOf(catalog.Challenges,challenge)*2);
                 encounter.Title=challenge.Title;encounter.Dialogue=challenge.Description;encounter.Speaker=challenge.Champion?"The Realm Champion":challenge.Superboss?"The Unanswered Star":"A Guardian of the Concord";
-                encounter.Trigger=challenge.Legendary?NodeTrigger.Wild:NodeTrigger.Trainer;
+                encounter.Trigger=challenge.RequiresCapture?NodeTrigger.Wild:NodeTrigger.Trainer;
                 encounter.Level=challenge.Superboss?100:challenge.TowerFloor>0?Math.Min(99,84+challenge.TowerFloor/2):Math.Min(99,85+world);
                 encounter.TrainerMonster=map.EncounterPool[challenge.TowerFloor>0?(challenge.TowerFloor-1)%5:4];
-                encounter.WildPool=challenge.Legendary?new[]{map.EncounterPool[4]}:Array.Empty<MonsterDefinition>();
-                encounter.Strategy=challenge.Superboss?EnemyStrategy.Adaptive:challenge.TowerFloor>0?(EnemyStrategy)((challenge.TowerFloor-1)%5):challenge.Champion?EnemyStrategy.Adaptive:challenge.Legendary?EnemyStrategy.Guardian:EnemyStrategy.Controller;
-                encounter.DifficultyTier=challenge.Superboss?5:challenge.TowerFloor>10?4:3;encounter.Legendary=challenge.Legendary;encounter.CaptureResistance=challenge.Legendary?1.65f:1f;
+                encounter.WildPool=challenge.RequiresCapture?new[]{map.EncounterPool[4]}:Array.Empty<MonsterDefinition>();
+                encounter.Strategy=challenge.Superboss?EnemyStrategy.Adaptive:challenge.TowerFloor>0?(EnemyStrategy)((challenge.TowerFloor-1)%5):challenge.Champion?EnemyStrategy.Adaptive:challenge.RequiresCapture?EnemyStrategy.Guardian:EnemyStrategy.Controller;
+                encounter.DifficultyTier=challenge.Superboss?5:challenge.TowerFloor>10?4:3;encounter.RequiresCapture=challenge.RequiresCapture;encounter.CaptureResistance=challenge.RequiresCapture?1.65f:1f;
                 encounter.AdventureRequiredFlags=(string[])challenge.RequiredFlags.Clone();encounter.AllowReplay=true;
-                encounter.RewardCoins=challenge.Legendary?220:challenge.Superboss?1000:challenge.TowerFloor>0?90+challenge.TowerFloor*10:300;
+                encounter.RewardCoins=challenge.RequiresCapture?220:challenge.Superboss?1000:challenge.TowerFloor>0?90+challenge.TowerFloor*10:300;
             }
             if(world==0)
             {
@@ -287,7 +287,7 @@ namespace Aevareth.Editor
             if(catalog==null||maps==null||maps.Count!=10)throw new InvalidOperationException("Ten configured realms are required.");
             if(catalog.Chapters.Length!=10||catalog.Activities.Select(a=>a.Id).Distinct(StringComparer.Ordinal).Count()!=catalog.Activities.Length)
                 throw new InvalidOperationException("Chapters and stable activity IDs must be unique.");
-            if(catalog.Challenges.Count(c=>c.Champion)!=10||catalog.Challenges.Count(c=>c.Legendary)!=10||catalog.Challenges.Count(c=>c.Superboss)!=1||
+            if(catalog.Challenges.Count(c=>c.Champion)!=10||catalog.Challenges.Count(c=>c.RequiresCapture)!=10||catalog.Challenges.Count(c=>c.Superboss)!=1||
                 !catalog.Challenges.Where(c=>c.TowerFloor>0).Select(c=>c.TowerFloor).OrderBy(f=>f).SequenceEqual(Enumerable.Range(1,20)))
                 throw new InvalidOperationException("The earned postgame requires ten champions, ten guardian investigations, twenty floors and one superboss.");
             var grantable=new HashSet<string>(catalog.Activities.Select(a=>AdventureFlags.Done(a.Id)),StringComparer.Ordinal);
@@ -314,14 +314,14 @@ namespace Aevareth.Editor
             {
                 foreach(string flag in challenge.RequiredFlags)if(!grantable.Contains(flag))throw new InvalidOperationException("Unproducible challenge prerequisite: "+challenge.Id+" -> "+flag);
                 MapDefinition map=maps.Single(m=>m.Id==challenge.MapId);MapNodeDefinition node=map.Nodes.Single(n=>n.Id==challenge.NodeId);
-                if(!IsCombat(node)||node.Legendary!=challenge.Legendary)throw new InvalidOperationException("Every challenge must own its configured battle node: "+challenge.Id);
+                if(!IsCombat(node)||node.RequiresCapture!=challenge.RequiresCapture)throw new InvalidOperationException("Every challenge must own its configured battle node: "+challenge.Id);
                 if(!map.Nodes.Where(n=>n.NeighborNodeIds.Contains(node.Id)).Any(n=>catalog.FindActivity(n.AdventureId)?.Kind==AdventureKind.Camp))
                     throw new InvalidOperationException("Every postgame challenge needs an adjacent free camp: "+challenge.Id);
             }
             foreach(MapDefinition map in maps)
             {
                 if(map.Nodes.Select(n=>n.Id).Distinct(StringComparer.Ordinal).Count()!=map.Nodes.Length)throw new InvalidOperationException("Duplicate node IDs: "+map.Id);
-                foreach(MapNodeDefinition battle in map.Nodes.Where(n=>IsCombat(n)&&n.Id!=VerdantSecretEncounterAuthoring.LocationId))
+                foreach(MapNodeDefinition battle in map.Nodes.Where(n=>IsCombat(n)&&!n.IsRetired))
                     if(!battle.NeighborNodeIds.Any(id=>catalog.FindAt(map.Id,id)?.Kind==AdventureKind.Camp))
                         throw new InvalidOperationException("Every campaign/postgame battle requires adjacent free rest: "+map.Id+"/"+battle.Id);
                 var byId=map.Nodes.ToDictionary(n=>n.Id,StringComparer.Ordinal);
@@ -331,7 +331,7 @@ namespace Aevareth.Editor
                             throw new InvalidOperationException("A connected branch is missing its reciprocal terrain route: "+map.Id+"/"+node.Id);
                 var reached=new HashSet<string>(StringComparer.Ordinal);var queue=new Queue<string>();queue.Enqueue("arrival");
                 while(queue.Count>0){string next=queue.Dequeue();if(!reached.Add(next))continue;foreach(string linked in byId[next].NeighborNodeIds)queue.Enqueue(linked);}
-                int platformerOnly=map.Nodes.Count(n=>n.Id==VerdantSecretEncounterAuthoring.LocationId && n.NeighborNodeIds.Length==0);
+                int platformerOnly=map.Nodes.Count(n=>n.IsRetired && n.NeighborNodeIds.Length==0);
                 if(reached.Count+platformerOnly!=map.Nodes.Length)throw new InvalidOperationException("A realm has unreachable authored locations: "+map.Id);
             }
         }
@@ -351,8 +351,8 @@ namespace Aevareth.Editor
         {
             return new PaceAudit{activities=catalog.Activities.Length,quests=catalog.Quests.Length,challenges=catalog.Challenges.Length,
                 puzzles=catalog.Activities.Count(a=>a.Kind==AdventureKind.Puzzle),camps=catalog.Activities.Count(a=>a.Kind==AdventureKind.Camp),
-                champions=catalog.Challenges.Count(c=>c.Champion),legendary=catalog.Challenges.Count(c=>c.Legendary),towerFloors=catalog.Challenges.Count(c=>c.TowerFloor>0),
-                elites=catalog.Challenges.Count(c=>!c.Champion&&!c.Legendary&&!c.Superboss&&c.TowerFloor==0),superbosses=catalog.Challenges.Count(c=>c.Superboss),
+                champions=catalog.Challenges.Count(c=>c.Champion),captureInvestigations=catalog.Challenges.Count(c=>c.RequiresCapture),towerFloors=catalog.Challenges.Count(c=>c.TowerFloor>0),
+                elites=catalog.Challenges.Count(c=>!c.Champion&&!c.RequiresCapture&&!c.Superboss&&c.TowerFloor==0),superbosses=catalog.Challenges.Count(c=>c.Superboss),
                 realms=maps.Select(map=>
                 {
                     RealmChapter chapter=catalog.Chapters.Single(c=>c.MapId==map.Id);float distance=0,seconds=0;string previous="arrival";

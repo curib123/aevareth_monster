@@ -17,7 +17,7 @@ Dialogue -> tap to continue -> arrow appears -> player taps the real button -> r
 | `wake` (conditional) | Wake a voluntary sleeper early | Home Sleep Toggle when available | companion is awake or needs full recovery |
 | `codex` | All Monsters, Captured/Equipped, overview, stats/skills, evolution forms | Codex dock button, an on-screen Codex entry, detail Back, Codex dock Home | Codex opened, detail opened, back to Home |
 | `inventory` | Item list, Prism Orbs and capture | Home bag (top of the Home quick-action stack, above Rewards), the Prism row, close/dock Home | inventory opened, back to Home |
-| `shop` | Items, coins, rare shop monsters, nothing bought until confirmed | header shop, a shop monster row, close/dock Home | shop opened, back to Home |
+| `shop` | Items, coins, companions from unlocked worlds and purchase confirmation | header shop, a shop monster row, close/dock Home | shop opened, back to Home |
 | `continue` | Verdant Reach adventure | Continue Adventure | real transition to the World Map starts |
 
 The `wake` step is skipped when the companion is already awake. Sleep and Wake highlights are skipped when

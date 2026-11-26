@@ -2,7 +2,7 @@ using System;
 
 namespace Aevareth.Adventure
 {
-    public enum ScenarioQuestKind { Main, Side, HiddenLegendary }
+    public enum ScenarioQuestKind { Main, Side, Capture }
     public enum ScenarioQuestStatus { Inactive, Active, Completed, Failed }
     public enum ScenarioNodeKind { Talk, Choice, Encounter, Interact, Complete }
     /// <summary>Victory includes a successful capture; Capture requires acquisition and stays retryable after defeat.</summary>

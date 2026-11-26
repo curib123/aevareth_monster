@@ -28,20 +28,10 @@ MonoBehaviour:
   - mythic-fable-accordion
   - mythic-lastfold-descent
   SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
-  Front: {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
-  Back: {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
-  - {fileID: 21300000, guid: 50d37c76016af66469fa9baddadef3aa, type: 3}
-  - {fileID: 21300000, guid: 060d6c9e20fb8234987e958e49e304b4, type: 3}
-  - {fileID: 21300000, guid: ec54b2afba0e1a9459e12c3e812c7d19, type: 3}
-  - {fileID: 21300000, guid: de5f0d7a3cdae0245814c2ab94721446, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: feb9bbbf830b52f45bdbc63fcd64998f, type: 3}
-  - {fileID: 21300000, guid: 50d37c76016af66469fa9baddadef3aa, type: 3}
-  - {fileID: 21300000, guid: 060d6c9e20fb8234987e958e49e304b4, type: 3}
-  - {fileID: 21300000, guid: ec54b2afba0e1a9459e12c3e812c7d19, type: 3}
-  - {fileID: 21300000, guid: de5f0d7a3cdae0245814c2ab94721446, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -78,8 +68,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 5
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

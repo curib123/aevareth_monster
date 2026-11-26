@@ -19,7 +19,7 @@ namespace Aevareth.Tests.EditMode
         private static IEnumerable<string> Worlds => RealmAdventureContent.WorldIds;
 
         [TestCaseSource(nameof(Worlds))]
-        public void SavedWorldIncludesNormalizedHabitatsGuardianAndHiddenLegendary(string worldId)
+        public void SavedWorldNormalizesCampaignBossAndAuthoredMonsterSprites(string worldId)
         {
             string mapPath = Root + "Data/Adventure/Maps/" + worldId + ".asset";
             string sceneName = AssetDatabase.LoadAssetAtPath<MapDefinition>(mapPath).DisplayName;
@@ -36,6 +36,8 @@ namespace Aevareth.Tests.EditMode
                     .Where(renderer => renderer.sprite != null && policy.TryGetForm(renderer.sprite, out _, out _)).ToArray();
                 foreach (var renderer in renderers)
                 {
+                    Assert.That(policy.TryGetForm(renderer.sprite, out _, out int visibleStage), Is.True);
+                    Assert.That(visibleStage, Is.InRange(1, MonsterGrowth.MaxEvolutionStage), worldId + "/" + renderer.name);
                     AssertMatchesPolicy(renderer, policy, worldId + "/" + renderer.name);
                     Assert.That(renderer.GetComponentsInChildren<Collider2D>(true), Is.Empty,
                         "Visual growth must not resize an authored interaction or movement collider.");
@@ -43,29 +45,17 @@ namespace Aevareth.Tests.EditMode
 
                 var presenter = course.GetComponent<PlatformerStoryPresentation>();
                 var actors = Actors(presenter);
-                var required = map.Nodes.Where(node => node.Id == "guardian" ||
-                    node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal) || WorldSession.HiddenLegendary(node) != null).ToArray();
-                var encounterRenderers = new HashSet<SpriteRenderer>();
-                Assert.That(required.Count(node => node.Id == "guardian"), Is.EqualTo(1));
-                Assert.That(required.Count(node => WorldSession.HiddenLegendary(node) != null), Is.EqualTo(1));
-                Assert.That(required.Count(node => node.Id.StartsWith("roaming-wild-", StringComparison.Ordinal)),
-                    Is.EqualTo(8 + Array.IndexOf(RealmAdventureContent.WorldIds, worldId) / 2));
-                foreach (var node in required)
-                {
-                    var actor = actors.Single(item => item.WorldId == worldId && item.LocationId == node.Id);
-                    var renderer = actor.Visual.GetComponentsInChildren<SpriteRenderer>(true)
-                        .Single(item => item.sprite != null && policy.TryGetForm(item.sprite, out _, out _));
-                    Assert.That(renderers, Does.Contain(renderer), worldId + "/" + node.Id);
-                    Assert.That(encounterRenderers.Add(renderer), Is.True, "Each encounter owns a distinct saved sprite.");
-                    var expected = node.Id == "guardian" ? node.TrainerMonster : node.WildPool.Single();
-                    Assert.That(renderer.sprite, Is.SameAs(expected.GetFrontForLevel(expected.ResolveEncounterLevel(node.Level))), worldId + "/" + node.Id);
-                    Assert.That(policy.TryGetForm(renderer.sprite, out var family, out int stage), Is.True);
-                    Assert.That(family, Is.SameAs(expected));
-                    if (node.Id == "guardian") Assert.That(stage, Is.EqualTo(5), "Guardians retain their permanent fifth form.");
-                    if (node.Legendary) Assert.That(stage, Is.EqualTo(1), "The hidden Legendary keeps its level-one form.");
-                    Assert.That(actor.Trigger, Is.Not.Null);
-                    Assert.That(actor.Trigger.isTrigger, Is.True);
-                }
+                var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+                var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(worldId, boss.Id));
+                var bossRenderer = new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
+                Assert.That(renderers, Does.Contain(bossRenderer), worldId + "/" + boss.Id);
+                var expected = boss.TrainerMonster;
+                int level = expected.ResolveEncounterLevel(boss.Level);
+                Assert.That(bossRenderer.sprite, Is.SameAs(expected.GetFrontForLevel(level)), worldId + "/" + boss.Id);
+                Assert.That(policy.TryGetForm(bossRenderer.sprite, out var family, out int stage), Is.True);
+                Assert.That(family, Is.SameAs(expected));
+                Assert.That(stage, Is.EqualTo(expected.GetEvolutionStage(level)));
+                Assert.That(point.GetComponent<BoxCollider2D>().isTrigger, Is.True);
 
                 foreach (var actor in actors.Where(actor => actor.Visual != null))
                 {
@@ -138,7 +128,7 @@ namespace Aevareth.Tests.EditMode
                 root.transform.position = new Vector3(2f, 3f, 0f);
                 visual.transform.localPosition = new Vector3(1f, 2f, 0f);
                 var renderer = visual.GetComponent<SpriteRenderer>();
-                renderer.sprite = monster.EvolutionFront[4]; renderer.flipX = mirrored; renderer.sortingOrder = 3;
+                renderer.sprite = monster.GetFrontForStage(MonsterGrowth.MaxEvolutionStage); renderer.flipX = mirrored; renderer.sortingOrder = 3;
                 var collider = trigger.GetComponent<BoxCollider2D>(); collider.isTrigger = true; collider.size = new Vector2(1.4f, .8f);
                 string before = EditorJsonUtility.ToJson(collider), appearance = EditorJsonUtility.ToJson(renderer);
                 Vector3 ground = Contact(renderer, policy), triggerPosition = trigger.transform.position, triggerScale = trigger.transform.lossyScale;
@@ -170,7 +160,14 @@ namespace Aevareth.Tests.EditMode
                 fields.FindProperty("_offset").vector2Value = new Vector2(.5f, 4f);
                 fields.ApplyModifiedPropertiesWithoutUndo();
                 var method = typeof(MonsterStageSizingAuthoring).GetMethod("AuthorWorldCamera", BindingFlags.NonPublic | BindingFlags.Static);
-                var arguments = new object[] { course.gameObject, MonsterStageSizing.Load() };
+                var policy = MonsterStageSizing.Load();
+                var actor = Actors(course.GetComponent<PlatformerStoryPresentation>()).First(item => item.Trigger != null &&
+                    item.Visual != null && item.Visual.GetComponentsInChildren<SpriteRenderer>(true).Any(renderer =>
+                        policy.TryGetForm(renderer.sprite, out _, out _)));
+                var checkpoint = (Transform)new SerializedObject(actor.Trigger.GetComponent<PlatformerStoryPoint>())
+                    .FindProperty("_checkpoint").objectReferenceValue;
+                checkpoint.position += Vector3.left * 4f;
+                var arguments = new object[] { course.gameObject, policy };
                 var transforms = course.GetComponentsInChildren<Transform>(true).ToDictionary(transform => transform, transform => transform.position);
                 Assert.That((int)method.Invoke(null, arguments), Is.EqualTo(1));
                 fields.Update();
@@ -179,12 +176,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That((int)method.Invoke(null, arguments), Is.Zero, "The explicit author must remain stable on rerun.");
                 Assert.That(camera.orthographicSize, Is.EqualTo(originalLens));
                 foreach (var pair in transforms) Assert.That(pair.Key.position, Is.EqualTo(pair.Value), pair.Key.name);
-                fields.FindProperty("_minimumHorizontalHalfSpan").floatValue = 3.75f;
+                float widerLens = fields.FindProperty("_minimumHorizontalHalfSpan").floatValue + 1f;
+                fields.FindProperty("_minimumHorizontalHalfSpan").floatValue = widerLens;
                 fields.FindProperty("_offset").vector2Value = new Vector2(.7f, 4.25f);
                 fields.ApplyModifiedPropertiesWithoutUndo();
                 Assert.That((int)method.Invoke(null, arguments), Is.Zero);
                 fields.Update();
-                Assert.That(fields.FindProperty("_minimumHorizontalHalfSpan").floatValue, Is.EqualTo(3.75f));
+                Assert.That(fields.FindProperty("_minimumHorizontalHalfSpan").floatValue, Is.EqualTo(widerLens));
                 Assert.That(fields.FindProperty("_offset").vector2Value, Is.EqualTo(new Vector2(.7f, 4.25f)));
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

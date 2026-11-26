@@ -31,14 +31,12 @@ namespace Aevareth.UI
         [SerializeField, Min(0.1f)] private float _closedRetrySeconds = .5f;
         private bool _handled;
         private float _retryAt;
-        private bool _inDiscovery;
-        private string _scenarioSpawnId, _discoveryLocationId;
+        private string _scenarioSpawnId;
 
         /// <summary>The presentation's actor binding is the single authored authority for this trigger's scenario role.</summary>
         internal void BindScenarioSpawn(string spawnId)
         {
             if (_scenarioSpawnId == spawnId) return;
-            CancelDiscovery();
             _scenarioSpawnId = spawnId;
             _handled = false;
         }
@@ -100,7 +98,7 @@ namespace Aevareth.UI
         /// <summary>Deliberate nearby input activates the authored interaction.</summary>
         public bool TryTap()
         {
-            if (!RequiresTap || !isActiveAndEnabled || _inDiscovery || !WithinInteractionRange) return false;
+            if (!RequiresTap || !isActiveAndEnabled || !WithinInteractionRange) return false;
             if (!_passage) return TryActivate(true);
             if (_tapArtwork == null || !_tapArtwork.enabled || !_tapArtwork.gameObject.activeInHierarchy ||
                 _owner == null || !_owner.TryUsePlatformerPassage(_worldId, _locationId)) return false;
@@ -111,7 +109,7 @@ namespace Aevareth.UI
 
         public void BindOwner(WorldMapScreen owner)
         {
-            if (_owner != owner) { CancelDiscovery(); _handled = false; }
+            if (_owner != owner) _handled = false;
             _owner = owner;
             _passageLabelBound = false;
             if (_chest != null) _chest.Bind(owner, _worldId, _locationId);
@@ -163,18 +161,7 @@ namespace Aevareth.UI
         {
             if (_player != null && other.attachedRigidbody == _player) _handled = false;
         }
-        private void OnDisable() { CancelDiscovery(); _handled = false; }
-
-        private void CancelDiscovery()
-        {
-            if (!_inDiscovery) return;
-            _inDiscovery = false;
-            _legendaryReveal?.CancelDiscovery();
-            if (_owner == null) return;
-            _owner.EndPlatformerDiscovery(this);
-            _owner.CancelPlatformerLegendaryReveal(_worldId, _discoveryLocationId ?? _locationId);
-            _discoveryLocationId = null;
-        }
+        private void OnDisable() => _handled = false;
 
         private void TryEnter(Collider2D other)
         {
@@ -184,7 +171,7 @@ namespace Aevareth.UI
 
         private bool TryActivate(bool tapped)
         {
-            if ((!tapped && _handled) || _inDiscovery || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
+            if ((!tapped && _handled) || Time.unscaledTime < _retryAt || _owner == null || !_owner.CanProcessPlatformerStory ||
                 _owner.CurrentMap == null || string.IsNullOrWhiteSpace(_worldId) ||
                 !string.Equals(_owner.CurrentMap.Id, _worldId, System.StringComparison.Ordinal) ||
                 _player == null || string.IsNullOrWhiteSpace(_locationId)) return false;
@@ -200,28 +187,6 @@ namespace Aevareth.UI
             }
             else if (_onlyWhenAvailable && (!_owner.TryGetPlatformerActorState(_worldId, _locationId, out bool visible, out _) || !visible)) return false;
             if (!scenarioActor && tapped && PracticeSignShown) return _owner.TryPracticePlatformerReserve(_locationId);
-            if (tapped && _legendaryReveal != null)
-            {
-                if (!_owner.TryCommitPlatformerLegendaryEncounter(_worldId, locationId)) return false;
-                if (!_owner.BeginPlatformerDiscovery(this)) return false;
-                _inDiscovery = true;
-                _discoveryLocationId = locationId;
-                _handled = true;
-                _player.GetComponent<PlatformerAvatar>()?.PlayInteraction();
-                if (_respawn != null) _respawn.SetCheckpoint(_checkpoint);
-                if (!_legendaryReveal.PlayDiscovery(() =>
-                    {
-                        _inDiscovery = false;
-                        _owner.EndPlatformerDiscovery(this);
-                        _owner.PresentPlatformerLegendaryEncounter(_worldId, locationId);
-                        _discoveryLocationId = null;
-                    }, CancelDiscovery))
-                {
-                    CancelDiscovery();
-                    return false;
-                }
-                return true;
-            }
             _handled = true;
             bool interaction = !scenarioActor && _chest != null && !_owner.IsPlatformerTreasureCollected(_worldId, _locationId);
             bool closed = false;

@@ -50,43 +50,23 @@ namespace Aevareth.Tests.EditMode
             foreach (var node in roaming)
             {
                 Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Wild));
-                Assert.That(node.IsStory || node.Legendary, Is.False);
+                Assert.That(node.IsStory || node.RequiresCapture, Is.False);
                 Assert.That(node.WildPool.Length, Is.EqualTo(1));
-                Assert.That(node.WildPool[0].Type, Is.EqualTo(MonsterType.Common));
+                Assert.That(node.WildPool[0].IsRemovedFromRoster, Is.False);
                 Assert.That(node.WildPool[0].Element, Is.EqualTo(map.Element));
                 Assert.That(points.Count(point => point.Matches(id, node.Id)), Is.EqualTo(1));
             }
         }
 
         [TestCaseSource(nameof(Worlds))]
-        public void SavedLegendaryDiscoveryHasOneUniqueFamilyCluesAndSynchronizedPresentation(string id)
+        public void RetiredRefugeRetainsItsSavedMapLocation(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-            var course = Course(map);
-            var secrets = map.Nodes.Where(node => WorldSession.HiddenLegendary(node) != null).ToArray();
-            Assert.That(secrets.Length, Is.EqualTo(1));
-            Assert.That(secrets[0].IsStory, Is.False);
-            Assert.That(secrets[0].CaptureResistance, Is.EqualTo(3f));
-            Assert.That(secrets[0].Dialogue, Is.Not.Empty);
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(id, secrets[0].Id));
-            var reveal = (PlatformerLegendaryReveal)new SerializedObject(point).FindProperty("_legendaryReveal").objectReferenceValue;
-            Assert.That(reveal, Is.Not.Null);
-            var fields = new SerializedObject(reveal);
-            Assert.That(fields.FindProperty("_artwork").objectReferenceValue, Is.Not.Null);
-            Assert.That(fields.FindProperty("_particles").objectReferenceValue, Is.Not.Null);
-            var motion = fields.FindProperty("_motion").objectReferenceValue as PlatformerDiscoveryMotion;
-            Assert.That(motion, Is.Not.Null);
-            var motionFields = new SerializedObject(motion);
-            var audio = (AudioSource)motionFields.FindProperty("_audio").objectReferenceValue;
-            var clip = (AudioClip)motionFields.FindProperty("_revealSound").objectReferenceValue;
-            Assert.That(audio.playOnAwake, Is.False);
-            Assert.That(clip, Is.Not.Null);
-            Assert.That(AssetDatabase.GetAssetPath(clip), Is.EqualTo(Root + "Art/Audio/ElementalDiscoveries/" + id + "-reveal.wav"));
-            Assert.That(clip.length, Is.EqualTo(.48f).Within(.02f), "The cue accompanies the elemental reveal beat.");
-            var root = course.transform.Find("Exploration Adventure");
-            Assert.That(root, Is.Not.Null);
-            Assert.That(root.GetComponentsInChildren<TextMesh>(true).Any(text => text.name == "Refuge Clue"), Is.True);
-            Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Boss), Is.EqualTo(1), "The Ancient remains separate.");
+            var retired = map.Nodes.Single(node => node.IsRetired);
+            Assert.That(retired.Id, Does.StartWith("secret-"));
+            Assert.That(retired.Trigger, Is.EqualTo(NodeTrigger.None));
+            Assert.That(retired.WildPool, Is.Empty);
+            Assert.That(new WorldSession().HasNodeEvent(map, retired), Is.False);
         }
 
         private GameObject Course(MapDefinition map)

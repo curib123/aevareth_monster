@@ -39,15 +39,14 @@ namespace Aevareth.Adventure
         private sealed class EnemyFighter
         {
             internal MonsterDefinition Definition;
-            internal int Level, Stage, SkillSeed, DifficultyTier, Rarity;
+            internal int Level, Stage, SkillSeed, DifficultyTier;
             internal EnemyStrategy Strategy;
             internal float CaptureResistance;
-            internal bool Legendary;
             internal Fighter Fighter;
             internal IReadOnlyList<BattleSkill> Skills;
             internal Dictionary<string, int> Uses;
             internal EnemyFighter Copy() => new EnemyFighter { Definition=Definition,Level=Level,Stage=Stage,SkillSeed=SkillSeed,
-                DifficultyTier=DifficultyTier,Rarity=Rarity,Strategy=Strategy,CaptureResistance=CaptureResistance,Legendary=Legendary,
+                DifficultyTier=DifficultyTier,Strategy=Strategy,CaptureResistance=CaptureResistance,
                 Fighter=CopyFighter(Fighter),Skills=Skills,Uses=new Dictionary<string,int>(Uses,StringComparer.Ordinal) };
         }
 
@@ -88,7 +87,7 @@ namespace Aevareth.Adventure
                         member.Stats.Offence!=_enemy.Stats.Offence||member.Stats.Defence!=_enemy.Stats.Defence||member.Stats.CriticalChance!=_enemy.Stats.CriticalChance)
                         throw new ArgumentException("The first trainer opponent must match the current encounter.",nameof(members));
                     slots.Add(new EnemyFighter{Definition=_enemyDefinition,Level=EnemyLevel,Stage=EnemyStage,SkillSeed=EnemySkillSeed,Strategy=Strategy,
-                        DifficultyTier=DifficultyTier,Rarity=EnemyRarity,CaptureResistance=CaptureResistance,Legendary=Legendary,Fighter=_enemy,
+                        DifficultyTier=DifficultyTier,CaptureResistance=CaptureResistance,Fighter=_enemy,
                         Skills=_enemySkills,Uses=_enemyUses});
                     continue;
                 }
@@ -105,7 +104,7 @@ namespace Aevareth.Adventure
                 var uses=new Dictionary<string,int>(StringComparer.Ordinal);
                 foreach(var skill in skills)uses.Add(skill.Id,skill.MaxUses);
                 slots.Add(new EnemyFighter{Definition=member.Definition,Level=member.Level,Stage=member.Stage,SkillSeed=member.SkillSeed,Strategy=member.Strategy,
-                    DifficultyTier=member.DifficultyTier,Rarity=Math.Max(0,Math.Min(2,member.Definition.Rarity)),CaptureResistance=1f,
+                    DifficultyTier=member.DifficultyTier,CaptureResistance=1f,
                     Fighter=fighter,Skills=skills.AsReadOnly(),Uses=uses});
             }
             _enemyTeam=slots;ActiveEnemyIndex=0;
@@ -125,7 +124,7 @@ namespace Aevareth.Adventure
         private void ActivateEnemyFighter(int index)
         {
             var slot=_enemyTeam[index];ActiveEnemyIndex=index;_enemyDefinition=slot.Definition;EnemyLevel=slot.Level;EnemyStage=slot.Stage;EnemySkillSeed=slot.SkillSeed;
-            Strategy=slot.Strategy;DifficultyTier=slot.DifficultyTier;EnemyRarity=slot.Rarity;CaptureResistance=slot.CaptureResistance;Legendary=slot.Legendary;
+            Strategy=slot.Strategy;DifficultyTier=slot.DifficultyTier;CaptureResistance=slot.CaptureResistance;
             _enemy=slot.Fighter;_enemySkills=slot.Skills;_enemyUses=slot.Uses;
         }
     }

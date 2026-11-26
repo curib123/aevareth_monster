@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using Aevareth.Core;
 using UnityEngine;
@@ -13,9 +14,7 @@ namespace Aevareth.Adventure
         private const int ExperienceCurveSaveVersion = 16;
         private const int CampaignFoundationSaveVersion = 18;
         private const int MonsterFormSaveVersion = 19;
-        private const int GuardianCompanionSaveVersion = 20;
-        private const int UltimateEvolutionSaveVersion = 21;
-        public const int CurrentSaveVersion = UltimateEvolutionSaveVersion;
+        public const int CurrentSaveVersion = 22;
 
         [Serializable]
         private sealed class ProgressData
@@ -200,26 +199,11 @@ namespace Aevareth.Adventure
                         experience.Add(new KeyValuePair<string, int>(record.monsterId,
                             legacyExperience ? MonsterGrowth.MigrateLegacyExperience(record.experience) :
                             curveChanged ? MonsterGrowth.MigrateExperience(record.experience, sourceCurve, GameBalance.Current.ExperienceCurve) : record.experience));
-                // Saves created under the former automatic fifth-form rule keep already-earned forms.
-                if (data.version < UltimateEvolutionSaveVersion)
-                {
-                    var forms = new Dictionary<string, MonsterFormAnchor>(StringComparer.Ordinal);
-                    if (data.version >= MonsterFormSaveVersion && data.monsterForms != null)
-                        foreach (var form in data.monsterForms) forms.Add(form.monsterId, form.Copy());
-                    foreach (var record in experience)
-                    {
-                        int level = MonsterGrowth.LevelFromExperience(record.Value);
-                        int unlockLevel = GameBalance.Current.EvolutionFive;
-                        if (forms.TryGetValue(record.Key, out var anchor))
-                        {
-                            if (anchor.stage == 5) continue;
-                            unlockLevel = Math.Max(unlockLevel, anchor.level + 5 - anchor.stage);
-                        }
-                        if (level >= unlockLevel)
-                            forms[record.Key] = new MonsterFormAnchor { monsterId = record.Key, stage = 5, level = unlockLevel };
-                    }
-                    data.monsterForms = new List<MonsterFormAnchor>(forms.Values).ToArray();
-                }
+                // Validate the historical form values before mapping them to the supported stages.
+                if (data.version >= MonsterFormSaveVersion && data.monsterForms != null)
+                    foreach (var form in data.monsterForms) form.stage = Math.Min(form.stage, MonsterGrowth.MaxEvolutionStage);
+                var pendingBattle = data.version >= 12 ? ReadPendingItemBattle(data) : null;
+                pendingBattle?.state.ClampRemovedForms();
                 Progress = new WorldProgress(data.currentMapId,
                     data.completedNodes ?? Array.Empty<string>(), data.storyFlags ?? Array.Empty<string>(),
                     data.capturedMonsterIds ?? Array.Empty<string>(), data.version >= 2 ? data.coins : 0, positions,
@@ -237,12 +221,12 @@ namespace Aevareth.Adventure
                     data.version >= 12 ? ReadInventory(data.inventory) : null,
                     data.version >= 12 ? ReadCommerceTransactions(data.commerceTransactions) : null,
                     data.version >= 12 ? data.commerceClaims : null,
-                    data.version >= 12 ? ReadPendingItemBattle(data) : null,
+                    pendingBattle,
                     data.version >= 14 ? data.equippedMonsterIds : null,
                     data.version >= 15 ? data.crystals : 0,
                     data.version >= 15 ? ReadFixedSkillSlots(data.equippedSkills) : null,
                     ReadPendingProgression(data, legacyExperience, sourceCurve),
-                    data.monsterForms,
+                    data.version >= MonsterFormSaveVersion ? data.monsterForms : null,
                     data.version >= MonsterFormSaveVersion ? data.wildEncounterGenerations : null);
                 Progress.Periodic = ReadPeriodic(data.periodicRewards);
                 if (data.version >= 17) Progress.InitializeScenarios(data.scenarios);
@@ -287,8 +271,7 @@ namespace Aevareth.Adventure
                             if (monster.Id == Progress.ActiveMonsterId) return monster;
                             break;
                         }
-                // Unavailable saved party members are preserved; never substitute an unequipped monster.
-                return first;
+                if (first != null || Progress.EquippedMonsterIds.Any(id => !IsRemovedFromRoster(id, catalog))) return first;
             }
             foreach (MonsterDefinition monster in owned)
                 if (monster.Id == Progress.ActiveMonsterId)
@@ -348,7 +331,6 @@ namespace Aevareth.Adventure
                 return false;
             }
             _battleCollectionCatalog = catalog;
-            if (!CanReceiveEncounterGuardians(starterId, catalog)) return false;
             if (!string.IsNullOrEmpty(Encounter.CompanionId))
             {
                 if (Encounter.CompanionId == monsterId)
@@ -500,18 +482,15 @@ namespace Aevareth.Adventure
         public bool HasNodeEvent(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (node.IsRetired) return false;
             if (ScenariosEnabled) return HasScenarioNodeEvent(map, node);
             if (!string.IsNullOrEmpty(node.ScenarioEncounterId)) return false;
             if (!ExplorationContent)
-                return node.Id == map.GuardianChallengeNodeId && IsWorldUnlocked(map) && HasUnclaimedGuardianReward(node);
-            bool hiddenLegendary = HiddenLegendary(node) != null;
-            if (hiddenLegendary && !IsHiddenLegendaryAvailable(map, node)) return false;
+                return node.Id == map.GuardianChallengeNodeId && IsWorldUnlocked(map) && !Progress.HasCompleted(map.Id, node.Id);
             if (node.IsFiniteWild && (Progress.HasCompleted(map.Id, node.Id) ||
                 !string.IsNullOrEmpty(node.RequiredStoryFlag) && !Progress.HasStoryFlag(node.RequiredStoryFlag))) return false;
             // A retired side quest leaves its stretch of road in place, with nothing to do on it.
             if (IsRetiredAdventureNode(map, node)) return false;
-            // A previously completed guardian can be challenged once for its newly authored reward.
-            if (HasUnclaimedGuardianReward(node)) return true;
             // An expansion investigation can reuse a landing credited by an older save.
             var activity = GetAdventureActivity(map, node);
             if (activity != null)
@@ -523,8 +502,8 @@ namespace Aevareth.Adventure
                 !string.IsNullOrWhiteSpace(node.GrantedStoryFlag) &&
                 !Progress.HasStoryFlag(node.GrantedStoryFlag)) return true;
             if (node.PracticeReserve && node.Trigger == NodeTrigger.Wild && node.AllowReplay) return true;
-            if (node.Trigger == NodeTrigger.Wild) return hiddenLegendary || (!Progress.IsWildDepleted(map.Id, node.Id) &&
-                (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay));
+            if (node.Trigger == NodeTrigger.Wild) return !Progress.IsWildDepleted(map.Id, node.Id) &&
+                (!Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay);
             if (node.StoryPhases != null && node.StoryPhases.Length > 0) return GetActiveStoryPhase(map, node) != null;
             return !Progress.HasCompleted(map.Id, node.Id) || node.AllowReplay;
         }
@@ -532,8 +511,8 @@ namespace Aevareth.Adventure
         public bool IsNodeVisible(MapDefinition map, MapNodeDefinition node)
         {
             ValidateNode(map, node);
+            if (node.IsRetired) return false;
             if (ScenariosEnabled && !string.IsNullOrEmpty(node.ScenarioEncounterId)) return HasScenarioNodeEvent(map, node);
-            if (HiddenLegendary(node) != null && !IsHiddenLegendaryAvailable(map, node)) return false;
             return !node.HideUntilUnlocked || Progress.HasCompleted(map.Id, node.Id) || IsUnlocked(map, node);
         }
 
@@ -541,8 +520,12 @@ namespace Aevareth.Adventure
         {
             ValidateNode(map, node);
             if (node.Trigger != NodeTrigger.Wild || !HasNodeEvent(map, node)) return null;
-            if (!string.IsNullOrEmpty(node.ScenarioEncounterId)) return ScenarioEncounterFor(map, node)?.Monster;
-            if (node.FixedMonster != null) return node.FixedMonster;
+            if (!string.IsNullOrEmpty(node.ScenarioEncounterId))
+            {
+                var configured = ScenarioEncounterFor(map, node)?.Monster;
+                return configured != null && !configured.IsRemovedFromRoster ? configured : null;
+            }
+            if (node.FixedMonster != null) return node.FixedMonster.IsRemovedFromRoster ? null : node.FixedMonster;
             MonsterDefinition[] pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
             if (node.PracticeReserve && Progress.HasCompleted(map.Id, node.Id)) pool = map.EncounterPool;
             // All views and retries resolve the same individual, independent of a screen's transient seed.
@@ -550,7 +533,9 @@ namespace Aevareth.Adventure
             if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
             foreach (MonsterDefinition monster in pool)
                 if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
-            return pool[new System.Random(seed).Next(pool.Length)];
+            var available = Array.Exists(pool, monster => monster.IsRemovedFromRoster)
+                ? Array.FindAll(pool, monster => !monster.IsRemovedFromRoster) : pool;
+            return available.Length > 0 ? available[new System.Random(seed).Next(available.Length)] : null;
         }
 
         public bool TryUsePortal(MapDefinition source, MapNodeDefinition node, MapDefinition destination) =>
@@ -890,9 +875,9 @@ namespace Aevareth.Adventure
                     Encounter = new EncounterContext(map, node, trainerTeam[0].Monster, trainerTeam[0].Level);
                     return NodeVisitResult.Battle;
                 case NodeTrigger.Wild:
-                    var wildEncounter = CreateWildEncounter(map, node, GetWildPreview(map, node, seed));
-                    if (HiddenLegendary(node) != null && !RecordHiddenLegendaryDiscovery(wildEncounter.Enemy))
-                        return NodeVisitResult.Locked;
+                    var wild = GetWildPreview(map, node, seed);
+                    if (wild == null) return NodeVisitResult.Empty;
+                    var wildEncounter = CreateWildEncounter(map, node, wild);
                     Encounter = wildEncounter;
                     return NodeVisitResult.Battle;
                 default:
@@ -960,30 +945,15 @@ namespace Aevareth.Adventure
                 LastError = "Only a victorious wild capture can join the collection.";
                 return false;
             }
-            if (captured && Encounter.Enemy.Type == MonsterType.AncientGuardian)
+            if (captured && Encounter.Enemy.IsRemovedFromRoster)
             {
-                LastError = "Ancient guardians cannot be captured.";
+                LastError = "This companion is unavailable.";
                 return false;
             }
-            if (captured && Encounter.Enemy.Type == MonsterType.Legendary &&
-                (prepared == null || battle == null || !battle.Captured || !battle.Victory ||
-                 !PrismRules.IsLegendaryCaptureHp(battle.EnemyHp, battle.EnemyMaxHp) ||
-                 battle.EnemyMonster == null || battle.EnemyMonster.Id != Encounter.Enemy.Id))
-            {
-                LastError = "A Legendary capture requires a matching Prism used within its HP limit in the current battle.";
-                return false;
-            }
-            // An older save may already contain a repeat battle for a now-unique secret.
-            // Finish that checkpoint without recreating its acquisition or repeat rewards.
             var scenarioEncounter = ScenarioEncounterFor(Encounter.Map, Encounter.Node);
-            var hiddenLegendary = EncounterHiddenLegendary(Encounter);
-            bool previouslyResolvedLegendary = scenarioEncounter == null && hiddenLegendary != null && !IsHiddenLegendaryAvailable(Encounter.Map, Encounter.Node);
-            if (previouslyResolvedLegendary) { victory = false; captured = false; }
             bool scenarioRewardClaimed = scenarioEncounter != null && Progress.HasScenarioEncounterResolved(scenarioEncounter.Id, Encounter.ScenarioOccurrenceId);
             bool firstVictory = scenarioEncounter != null ? !scenarioRewardClaimed : !Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id);
             bool rewardAllowed = scenarioEncounter != null ? !scenarioRewardClaimed : !Progress.HasCommerceClaim("legacy-rewards-before-reset-retired");
-            bool legendaryRewardEarned = scenarioEncounter == null && hiddenLegendary != null &&
-                (!firstVictory || Progress.HasStoryFlag(LegendaryDefeatedFlag(hiddenLegendary.Id)));
             // An older replay checkpoint can outlive the conversion of this individual to a finite encounter.
             if (scenarioEncounter == null && Encounter.Node.IsFiniteWild && Progress.HasCompleted(Encounter.Map.Id, Encounter.Node.Id))
             { victory = false; captured = false; }
@@ -994,24 +964,14 @@ namespace Aevareth.Adventure
             }
 
             WorldProgress updated = prepared ?? Progress.Copy();
-            var guardianRewards = new List<MonsterDefinition>();
             updated.SetCurrentMap(Encounter.Map.Id);
             updated.PendingItemBattle = null;
             updated.SetCurrentNode(Encounter.Map.Id, Encounter.Node.Id);
             updated.SeeMonster(Encounter.Enemy.Id);
-            if (hiddenLegendary != null)
-            {
-                updated.GrantStoryFlag(LegendaryDiscoveredFlag(hiddenLegendary.Id));
-                if (victory)
-                {
-                    updated.GrantStoryFlag(captured ? LegendaryCapturedFlag(hiddenLegendary.Id) : LegendaryDefeatedFlag(hiddenLegendary.Id));
-                    if (!captured && scenarioEncounter == null) updated.DepleteLegendary(Encounter.Map.Id, Encounter.Node.Id);
-                }
-            }
             string completedBeat = null;
             if (victory)
             {
-                if (scenarioEncounter == null && Encounter.Node.Trigger == NodeTrigger.Wild && hiddenLegendary == null)
+                if (scenarioEncounter == null && Encounter.Node.Trigger == NodeTrigger.Wild)
                     updated.DepleteWild(Encounter.Map.Id, Encounter.Node.Id);
                 if (scenarioEncounter == null && firstVictory && (Encounter.Node.IsFiniteWild || Encounter.Node.PracticeReserve))
                     updated.RecordWildOutcome(Encounter.Map.Id, Encounter.Node.Id, captured);
@@ -1019,11 +979,11 @@ namespace Aevareth.Adventure
                     updated.AddCoins(scenarioEncounter.RespawnPolicy == ScenarioEncounterRespawnPolicy.RepeatableTraining &&
                         Progress.GetScenarioCounter("encounter-resolved:" + scenarioEncounter.Id) > 0
                         ? GameBalance.Current.RepeatCoins(Encounter.IsTrainer, Encounter.Node.Trigger == NodeTrigger.Boss) : Math.Max(0, Encounter.Node.RewardCoins));
-                if (scenarioEncounter == null && rewardAllowed && !firstVictory && hiddenLegendary == null && !Encounter.Node.IsFiniteWild)
+                if (scenarioEncounter == null && rewardAllowed && !firstVictory && !Encounter.Node.IsFiniteWild)
                     updated.AddCoins(GameBalance.Current.RepeatCoins(Encounter.IsTrainer, Encounter.Node.Trigger == NodeTrigger.Boss));
                 NodeStoryPhase phase = GetActiveStoryPhase(Encounter.Map, Encounter.Node);
                 if (scenarioEncounter != null) updated.CompleteScenarioLocation(Encounter.Map.Id, Encounter.Node.Id);
-                else updated.Complete(Encounter.Map, Encounter.Node, rewardCoins: legendaryRewardEarned || !rewardAllowed ? 0 : (int?)null);
+                else updated.Complete(Encounter.Map, Encounter.Node, rewardCoins: !rewardAllowed ? 0 : (int?)null);
                 // A battle step of the main story finishes with this same save, before the world is judged complete.
                 if (scenarioEncounter == null) completedBeat = GrantChallengeBeat(updated, Encounter.Map, Encounter.Node);
                 if(scenarioEncounter == null && firstVictory && Encounter.Node.Trigger==NodeTrigger.Boss)
@@ -1033,7 +993,7 @@ namespace Aevareth.Adventure
                     ClaimWorldCompletion(updated,Encounter.Map);
                 }
                 if (phase != null) updated.GrantStoryFlag(phase.GrantedStoryFlag);
-                if (rewardAllowed && !legendaryRewardEarned && battle != null && battle.Victory)
+                if (rewardAllowed && battle != null && battle.Victory)
                 {
                     bool repeat = !firstVictory || scenarioEncounter != null &&
                         scenarioEncounter.RespawnPolicy == ScenarioEncounterRespawnPolicy.RepeatableTraining && Progress.GetScenarioCounter("encounter-resolved:" + scenarioEncounter.Id) > 0;
@@ -1046,7 +1006,6 @@ namespace Aevareth.Adventure
                         if (shares[i] > 0) updated.AddMonsterExperience(battle.GetPartyMember(i).Definition, shares[i]);
                 }
             }
-            if (victory && battle != null && battle.Victory && !GrantDefeatedGuardians(updated, battle, guardianRewards)) return false;
             if (captured)
             {
                 // Any successful capture ends the first-capture lesson's target, in this same atomic save.
@@ -1089,7 +1048,7 @@ namespace Aevareth.Adventure
                 }
             }
             if(scenarioEncounter == null && !ApplyAdventureBattleResult(updated,Encounter,battle,victory,captured))return false;
-            if (victory && !captured && !legendaryRewardEarned && rewardAllowed)
+            if (victory && !captured && rewardAllowed)
                 AddDevelopmentAdOffer(updated, Core.Advertising.AdOpportunity.BattleVictory);
             if (victory && !Encounter.IsTrainer)
                 updated.AdvanceWildEncounterGeneration(Encounter.Map.Id, Encounter.Node.Id);
@@ -1100,7 +1059,6 @@ namespace Aevareth.Adventure
             if (battle != null) RecoveryRevision++;
             if (completedBeat != null) _pendingStoryChanges.Add(completedBeat);
             LastBattleProgression = progression.AsReadOnly();
-            LastGuardianRewards = guardianRewards.AsReadOnly();
             Encounter = null;
             return true;
         }
@@ -1113,7 +1071,6 @@ namespace Aevareth.Adventure
                 LastError = "There is no valid pending encounter to discover.";
                 return false;
             }
-            if (EncounterHiddenLegendary(Encounter) != null) return RecordHiddenLegendaryDiscovery(Encounter.Enemy);
             if (Progress.HasSeenMonster(Encounter.Enemy.Id))
             {
                 LastError = _loadError ?? string.Empty;
@@ -1307,7 +1264,7 @@ namespace Aevareth.Adventure
             if (!ValidMonsterId(monsterId) || catalog == null || ids.Contains(monsterId))
                 return;
             foreach (MonsterDefinition monster in catalog)
-                if (monster != null && monster.Id == monsterId && monster.MaxHp > 0 && monster.Attack > 0)
+                if (monster != null && !monster.IsRemovedFromRoster && monster.Id == monsterId && monster.MaxHp > 0 && monster.Attack > 0)
                 {
                     ids.Add(monsterId);
                     owned.Add(monster);

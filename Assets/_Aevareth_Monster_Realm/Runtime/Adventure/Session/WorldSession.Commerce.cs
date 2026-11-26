@@ -33,20 +33,15 @@ namespace Aevareth.Adventure
 
         public string MonsterPurchaseError(CommerceCatalog catalog,MonsterDefinition monster,string starterId,MapDefinition[] maps,MonsterDefinition[] monsters=null)
         {
-            if(catalog==null || !catalog.IsValid || monster==null || monster.IsRetired || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
-            if(monster.Type==MonsterType.Legendary || monster.Type==MonsterType.AncientGuardian)
-                return "This companion cannot be purchased.";
-            if(monster.Type==MonsterType.Rare &&
-               ((monster.AcquisitionMethods & MonsterAcquisitionMethods.Shop)==0 || monster.ShopPriceOverride<0 ||
-                monster.AcquiredLevelOverride<0 || monster.AcquiredLevelOverride>MonsterGrowth.MaxLevel))
+            if(catalog==null || !catalog.IsValid || !CommerceCatalog.CanListMonster(monster) || !ValidMonsterId(monster.Id)) return "This companion is unavailable.";
+            bool configuredOffer=CommerceCatalog.HasConfiguredShopOffer(monster);
+            if(configuredOffer && (monster.ShopPriceOverride<0 || monster.AcquiredLevelOverride<0 ||
+                monster.AcquiredLevelOverride>MonsterGrowth.MaxLevel))
                 return "This companion is not available in the shop.";
-            if(monster.Type!=MonsterType.Common && monster.Type!=MonsterType.Rare)
-                return "This companion is unavailable.";
             if(monster.Id==starterId || WasCaptured(monster.Id)) return "Already owned.";
             string capacity=CollectionCapacityError(monster,starterId,monsters??CollectionCatalogFromMaps(maps,monster));
             if(capacity.Length>0) return capacity;
-            // Rare shop offers are configured independently from wild discovery.
-            if(monster.Type==MonsterType.Common)
+            if(!configuredOffer)
             {
                 if(!Progress.HasSeenMonster(monster.Id)) return "Discover this companion first.";
                 bool habitat=false;

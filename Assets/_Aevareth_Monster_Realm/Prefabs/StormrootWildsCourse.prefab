@@ -2528,7 +2528,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 629720319485722892}
-  m_Text: Thunder Quill
+  m_Text: Thunderbough Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -19966,7 +19966,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3554541578180186292}
-  m_Text: Thunder Quill
+  m_Text: Thunderbough Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -43014,8 +43014,8 @@ Transform:
   m_GameObject: {fileID: 6118777939878842084}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.71115535, z: 0}
-  m_LocalScale: {x: 0.41832668, y: 0.41832668, z: 0.41832668}
+  m_LocalPosition: {x: 0.006268561, y: -1.2286568, z: 0}
+  m_LocalScale: {x: 0.6268657, y: 0.6268657, z: 0.6268657}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1313922491588376214}
@@ -44105,8 +44105,8 @@ Transform:
   m_GameObject: {fileID: 6325776302088820411}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5223962, z: 0}
-  m_LocalScale: {x: 1.3072919, y: 1.3072919, z: 1}
+  m_LocalPosition: {x: -0.003378986, y: 0.663577, z: 0}
+  m_LocalScale: {x: 0.66144025, y: 0.66144025, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8263211073180911746}
@@ -44160,7 +44160,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4fa20817bb19efe44838fa1c4103dff2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1b73aab28c21cfd44982b67e4b03098e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

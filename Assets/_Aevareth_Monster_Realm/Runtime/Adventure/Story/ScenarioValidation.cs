@@ -118,18 +118,13 @@ namespace Aevareth.Adventure
                         errors.Add(owner + " is not bound to a battle location.");
                     if ((node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss) && !node.TryGetTrainerTeam(out _, out string teamError))
                         errors.Add(owner + ": " + teamError);
-                    if (encounter.GrantGuardianCompanion &&
-                        (node.Trigger != NodeTrigger.Boss || !node.TryGetTrainerTeam(out var guardianTeam, out _) ||
-                         !Array.Exists(guardianTeam, member => member.Monster.Type == MonsterType.AncientGuardian)))
-                        errors.Add(owner + " can declare a guardian companion only for a Boss team containing an eligible Ancient Guardian.");
                 }
+                if (encounter.Monster != null && encounter.Monster.IsRemovedFromRoster)
+                    errors.Add(owner + " references a removed monster.");
                 if (encounter.Monster != null && monsters != null && Array.Find(monsters, m => m != null && m.Id == encounter.Monster.Id) == null)
                     errors.Add(owner + " references a monster outside the catalog.");
                 if (encounter.Monster != null && !encounter.Monster.HasValidLevelPolicy)
                     errors.Add(owner + " references a monster with an invalid encounter level policy.");
-                if (encounter.Monster != null && encounter.Monster.Type == MonsterType.Legendary &&
-                    (encounter.RespawnPolicy == ScenarioEncounterRespawnPolicy.OncePerQuestStage || encounter.RespawnPolicy == ScenarioEncounterRespawnPolicy.RepeatableTraining))
-                    errors.Add(owner + " cannot respawn a unique Legendary across quest stages or training occurrences.");
             }
 
             foreach (var reward in catalog.ScenarioRewards)
@@ -210,10 +205,8 @@ namespace Aevareth.Adventure
                         if (encounter != null && encounter.RespawnPolicy != ScenarioEncounterRespawnPolicy.RetryUntilCaptured)
                             errors.Add(source + " must allow retry until capture so defeating its target cannot strand the quest.");
                         var monster = encounter?.Monster;
-                        if (authoredNode != null && authoredNode.Trigger != NodeTrigger.Wild || monster != null && monster.Type == MonsterType.AncientGuardian)
+                        if (authoredNode != null && authoredNode.Trigger != NodeTrigger.Wild || monster != null && monster.IsRemovedFromRoster)
                             errors.Add(source + " requires capture of an uncapturable battle target.");
-                        if (quest.Kind == ScenarioQuestKind.HiddenLegendary && monster != null && monster.Type != MonsterType.Legendary)
-                            errors.Add(source + " requires a Legendary species for its hidden Legendary objective.");
                     }
                 }
                 var transitions = node.Transitions ?? Array.Empty<ScenarioTransition>();
@@ -233,7 +226,7 @@ namespace Aevareth.Adventure
                     else { edges[node.Id].Add(edge.ToNodeId); reverse[edge.ToNodeId].Add(node.Id); }
                 }
             }
-            if (quest.Kind == ScenarioQuestKind.HiddenLegendary && !captureObjective) errors.Add(owner + " needs a capture objective.");
+            if (quest.Kind == ScenarioQuestKind.Capture && !captureObjective) errors.Add(owner + " needs a capture objective.");
             var reached = Traverse(new[] { quest.EntryNodeId }, edges);
             var terminals = new List<string>();
             foreach (var node in index.Values) if (node.Kind == ScenarioNodeKind.Complete) terminals.Add(node.Id);
@@ -244,7 +237,7 @@ namespace Aevareth.Adventure
                 if (!canFinish.Contains(id)) errors.Add(owner + " cannot finish from " + id + ".");
             }
             if (HasCycle(edges)) errors.Add(owner + " contains a cycle. Repeatable encounters must not loop the quest graph.");
-            if (quest.Kind == ScenarioQuestKind.HiddenLegendary)
+            if (quest.Kind == ScenarioQuestKind.Capture)
             {
                 var successes = new List<string>();
                 var beforeCapture = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -262,7 +255,7 @@ namespace Aevareth.Adventure
                 if (!captureCanSucceed) errors.Add(owner + " needs a capture objective that can reach a successful ending.");
                 var withoutCapture = Traverse(new[] { quest.EntryNodeId }, beforeCapture);
                 foreach (string success in successes)
-                    if (withoutCapture.Contains(success)) errors.Add(owner + " can succeed without completing its Legendary capture objective.");
+                    if (withoutCapture.Contains(success)) errors.Add(owner + " can succeed without completing its capture objective.");
             }
         }
 

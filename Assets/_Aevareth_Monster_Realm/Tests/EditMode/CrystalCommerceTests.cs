@@ -88,7 +88,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void BuyingACrystalPricedRareMonsterSpendsCrystalsAtItsConfiguredPrice()
         {
             Load(coins:0,crystals:200);
-            _enemy.Type=MonsterType.Rare;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+            _enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
             _enemy.ShopPriceOverride=75;_enemy.ShopPriceCurrency=Currency.Crystals;_enemy.AcquiredLevelOverride=1;
             Assert.That(_catalog.MonsterPriceCurrencyFor(_enemy),Is.EqualTo(Currency.Crystals));
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",Array.Empty<MapDefinition>(),"buy-mosswhisp",Monsters),Is.True,_session.LastError);

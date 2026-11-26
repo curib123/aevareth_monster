@@ -29,20 +29,10 @@ MonoBehaviour:
   - poison-nettle-lash
   - ice-frostbite-fang
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
-  Front: {fileID: 21300000, guid: 98553d1dc40cda64792f13a99a0f2690, type: 3}
-  Back: {fileID: 21300000, guid: 98553d1dc40cda64792f13a99a0f2690, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 98553d1dc40cda64792f13a99a0f2690, type: 3}
-  - {fileID: 21300000, guid: f00702bbde97a2944a34e87e4eb23917, type: 3}
-  - {fileID: 21300000, guid: 3451135c05d0e3c428a10f19c922d2a7, type: 3}
-  - {fileID: 21300000, guid: 7e722c08a5c3ded4cb1db833e9a19b05, type: 3}
-  - {fileID: 21300000, guid: 31a3c773d8f838a4e94d9e37b584b174, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 98553d1dc40cda64792f13a99a0f2690, type: 3}
-  - {fileID: 21300000, guid: f00702bbde97a2944a34e87e4eb23917, type: 3}
-  - {fileID: 21300000, guid: 3451135c05d0e3c428a10f19c922d2a7, type: 3}
-  - {fileID: 21300000, guid: 7e722c08a5c3ded4cb1db833e9a19b05, type: 3}
-  - {fileID: 21300000, guid: 31a3c773d8f838a4e94d9e37b584b174, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -79,8 +69,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 6
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

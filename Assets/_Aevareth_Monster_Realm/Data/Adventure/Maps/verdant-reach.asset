@@ -445,7 +445,7 @@ MonoBehaviour:
     Speaker: The Crown Guardian
     Portrait: {fileID: 0}
     Dialogue: The dark light hurts... I can't think! Please help me!
-    TrainerMonster: {fileID: 11400000, guid: d8503767cf2f0c943a6d2d8c47f15cb9, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 824b1b6277529334b85778248212a1a1, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 12
@@ -4100,7 +4100,8 @@ MonoBehaviour:
     Title: Hidden Canopy
     Position: {x: 0.50478214, y: 0.6883971}
     FieldPosition: {x: 0.50478214, y: 0.6883971}
-    Trigger: 3
+    Trigger: 0
+    IsRetired: 1
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -4124,15 +4125,14 @@ MonoBehaviour:
     Dialogue: Follow the rising seeds above the root arches.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    WildPool:
-    - {fileID: 11400000, guid: 1a3c1e63b5cf1644c86b8cf6453a5357, type: 2}
+    WildPool: []
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 1
+    Legendary: 0
   - Id: exploration-cache-3
     Title: Verdant Reach Cache 3
     Position: {x: 0.5069075, y: 0.11602871}

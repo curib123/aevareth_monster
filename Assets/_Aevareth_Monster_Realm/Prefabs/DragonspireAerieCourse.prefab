@@ -24661,8 +24661,8 @@ Transform:
   m_GameObject: {fileID: 4071896405025943975}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0022246442, y: -0.75635594, z: 0}
-  m_LocalScale: {x: 0.44491526, y: 0.44491526, z: 0.44491526}
+  m_LocalPosition: {x: -0, y: -1.2612804, z: 0}
+  m_LocalScale: {x: 0.6402439, y: 0.6402439, z: 0.6402439}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1350370002464134206}
@@ -45803,7 +45803,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6129562332543593679}
-  m_Text: Garnet Sovereign
+  m_Text: Garnetdrake Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -52096,7 +52096,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7513776436082197083}
-  m_Text: Garnet Sovereign
+  m_Text: Garnetdrake Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -55879,8 +55879,8 @@ Transform:
   m_GameObject: {fileID: 8181656210832661670}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.000212831, y: -0.0683746, z: 0}
-  m_LocalScale: {x: 1.0402203, y: 1.0402204, z: 1}
+  m_LocalPosition: {x: 0, y: 0.8426682, z: 0}
+  m_LocalScale: {x: 0.57224965, y: 0.57224965, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1497424543803913289}
@@ -55934,7 +55934,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 72247b9b39295ac42bca38cc2164988f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4c5b4c6721f9dbe48b8691a06c0dc81f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

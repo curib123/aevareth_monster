@@ -1857,16 +1857,10 @@ MonoBehaviour:
   - {fileID: 8682616368244777889}
   - {fileID: 1029822614212372748}
   - {fileID: 3465656247343353545}
-  _rarityGlow: {fileID: 658861853233876290}
-  _rarityColors:
-  - {r: 1, g: 0.95, b: 0.84, a: 0.45}
-  - {r: 0.91, g: 0.72, b: 0.4, a: 0.68}
-  - {r: 1, g: 0.85, b: 0.48, a: 0.92}
-  _rarityCues:
-  - sfx_inventory_pickup
-  - sfx_world_treasure_open
-  - ui_victory
-  _rarePop: 0.22
+  _revealGlow: {fileID: 658861853233876290}
+  _revealColor: {r: 1, g: 0.95, b: 0.84, a: 0.45}
+  _revealCue: sfx_inventory_pickup
+  _revealPop: 0.08
   _elementTint: 0.45
 --- !u!1 &350599302705531289
 GameObject:
@@ -11411,7 +11405,7 @@ GameObject:
   - component: {fileID: 107974609864790754}
   - component: {fileID: 658861853233876290}
   m_Layer: 5
-  m_Name: Draw Rarity Glow
+  m_Name: Draw Reveal Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35751,8 +35745,8 @@ MonoBehaviour:
     BATTLE
 
     Use up to four equipped skills, with finite uses. Accepted items
-    and Prism attempts take one turn. Every Prism can capture a legal wild monster;
-    its shown chance accounts for health, element and rarity. Cancelling the item
+    and Prism attempts take one turn. A wild monster is easier to capture at low
+    HP with a matching Prism. Cancelling the item
     picker spends nothing.
 
 

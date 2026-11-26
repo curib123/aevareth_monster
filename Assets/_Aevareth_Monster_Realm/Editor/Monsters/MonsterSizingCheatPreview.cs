@@ -59,11 +59,11 @@ namespace Aevareth.Editor
         {
             _monsters = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(monster => monster != null && !string.IsNullOrEmpty(monster.Id))
+                .Where(monster => monster != null && !monster.IsRemovedFromRoster && !string.IsNullOrEmpty(monster.Id))
                 .OrderBy(monster => monster.Element).ThenBy(monster => monster.DisplayName, StringComparer.Ordinal)
                 .ToArray();
             _names = _monsters.Select(monster =>
-                monster.Element + " / " + monster.DisplayName + " (" + monster.Type + ")").ToArray();
+                monster.Element + " / " + monster.DisplayName).ToArray();
         }
 
         private void OnGUI()

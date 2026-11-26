@@ -6,6 +6,7 @@ namespace Aevareth.Adventure
     public static class MonsterGrowth
     {
         public const int MaxLevel = 100;
+        public const int MaxEvolutionStage = 3;
         public static int MaxExperience => ExperienceForLevel(MaxLevel);
 
         public static int ClampLevel(int level)
@@ -13,22 +14,23 @@ namespace Aevareth.Adventure
             return Math.Max(1, Math.Min(MaxLevel, level));
         }
 
-        public static int EvolutionStageForLevel(int level, int stageCount = 5)
+        public static int EvolutionStageForLevel(int level, int stageCount = MaxEvolutionStage)
         {
-            return Math.Min(4, LegacyEvolutionStageForLevel(level, stageCount));
-        }
-
-        // Preserve the historical training budget and already-earned legacy forms.
-        internal static int LegacyEvolutionStageForLevel(int level, int stageCount = 5)
-        {
-            int value = ClampLevel(level);
-            var rules=GameBalance.Current;
-            int stage = value >= rules.EvolutionFive ? 5 : value >= rules.EvolutionFour ? 4 : value >= rules.EvolutionThree ? 3 : value >= rules.EvolutionTwo ? 2 : 1;
+            var rules = GameBalance.Current;
+            int stage = level >= rules.EvolutionThree ? 3 : level >= rules.EvolutionTwo ? 2 : 1;
             return Math.Min(Math.Max(1, stageCount), stage);
         }
 
-        public static int PointBudget(int level, int stageCount = 5) => ClampLevel(level) - 1 +
-            5 * (LegacyEvolutionStageForLevel(level, stageCount) - 1);
+        public static int PointBudget(int level, int stageCount = 5)
+        {
+            int value = ClampLevel(level);
+            var rules = GameBalance.Current;
+            // The removed forms' level milestones still contribute to the historical training budget.
+            int milestones = EvolutionStageForLevel(value) - 1;
+            if (value >= rules.TrainingBonusLevelOne) milestones++;
+            if (value >= rules.TrainingBonusLevelTwo) milestones++;
+            return value - 1 + 5 * Math.Min(Math.Max(1, stageCount) - 1, milestones);
+        }
 
         public static int ExperienceForLevel(int level)
         {

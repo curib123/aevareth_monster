@@ -10,7 +10,7 @@ Dialogue -> tap to continue -> arrow on the real control -> player's own tap -> 
 
 ## First battle (`TutorialLesson.Battle`)
 
-Offered in the journey's first wild or trainer battle (never a Guardian, a Legendary or a hidden-Legendary node).
+The lesson starts in the first eligible wild or trainer battle. Boss battles and capture challenges have their own rules.
 
 | Saved step | Teaches | Arrow | Completes when |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Offered in the journey's first wild or trainer battle (never a Guardian, a Legen
 
 Offered in the next eligible wild battle once the battle lesson is finished or skipped.
 
-1. A wild monster can join the team. Trainers' monsters and Ancient Guardians cannot be captured. A Legendary must be alive at 1% maximum HP or less (rounded up to at least 1 HP) and requires the matching Prism.
+1. Use a Prism to capture a living wild monster. A trainer's monster stays with its trainer.
 2. Arrow on the item bag (`BattleItemsButton`).
 3. Prism elements: the matching Prism if owned, otherwise any owned Prism. The row is scrolled into view before the arrow appears.
 4. The real capture chance from the normal formula, then the arrow on **Use this Prism**.
@@ -44,8 +44,8 @@ While the saved journey still owes the capture lesson and has finished the battl
 `WorldSession.TutorialCaptureOffered`. `WorldSession.IsTutorialCaptureTarget` marks the lesson's target when **all** of these hold:
 
 * the claim `tutorial:first-capture:v1` is not yet in the world save;
-* the battle is the active, unfinished, wild (`NodeTrigger.Wild`) encounter outside Legendary and hidden-Legendary nodes;
-* the opponent is Common or Rare and not already owned.
+* the battle is the active, unfinished wild encounter (`NodeTrigger.Wild`) and has no capture challenge requirement.
+* the opponent is available for capture and the player owns no companion of that species.
 
 When such a battle is created and the player holds any Prism, the opponent opens at the highest HP where every Prism's real
 chance exceeds `WorldSession.TutorialCaptureChance` (50%), or a matching Prism's if no HP gets a non-matching one there. That

@@ -10,6 +10,7 @@ using Aevareth.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Aevareth.Editor
 {
@@ -18,6 +19,69 @@ namespace Aevareth.Editor
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
         public const string PolicyPath = Root + "Resources/Aevareth/UI/MonsterStageSizing.asset";
+
+        [MenuItem("Tools/Aevareth/Monsters/Limit Active Stage Presentation")]
+        public static void AuthorActiveStagePresentation()
+        {
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Use a closed batch Editor with AEVARETH_TEST_SESSION.");
+            var setup = EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                MonsterCodexBuilder.LimitStageButtons();
+                WorldSceneBackdropAuthoring.LimitMonsterStages();
+                LimitCourseSpriteOverrides();
+            }
+            finally
+            {
+                if (setup.Any(item => item.isActive && item.isLoaded && !string.IsNullOrEmpty(item.path)))
+                    EditorSceneManager.RestoreSceneManagerSetup(setup);
+                else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        private static void LimitCourseSpriteOverrides()
+        {
+            var sizing = AssetDatabase.LoadAssetAtPath<MonsterStageSizing>(PolicyPath);
+            if (sizing == null) throw new InvalidOperationException("Missing saved monster sizing policy.");
+            var worldIds = new[] { "Astral Reverie", "Dawnspire Sanctuary", "Frostveil Expanse", "Stormforge Reach", "Umbral Hollow", "Venomfen Marsh" };
+            foreach (string world in worldIds)
+            {
+                string path = Root + "Scenes/Platformer/" + world + ".unity";
+                string before = File.ReadAllText(path);
+                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                bool changed = false;
+                foreach (var renderer in scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<SpriteRenderer>(true)))
+                {
+                    if (!sizing.TryGetForm(renderer.sprite, out MonsterStageSizing.SpriteForm form) ||
+                        form.Stage <= MonsterGrowth.MaxEvolutionStage || form.Monster.IsRemovedFromRoster) continue;
+                    var replacement = form.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel);
+                    changed |= UpdateWorldEncounterSprite(renderer.gameObject, replacement, sizing);
+                }
+                if (!changed) continue;
+                SaveOnlySceneFields(scene, before, "m_Modification");
+            }
+        }
+
+        internal static void SaveOnlySceneFields(Scene scene, string before, params string[] fields)
+        {
+            string path = scene.path;
+            var encoding = new UTF8Encoding(false);
+            try
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save " + path);
+                string authored = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(before, File.ReadAllText(path), fields);
+                File.WriteAllText(path, authored, encoding);
+            }
+            catch
+            {
+                File.WriteAllText(path, before, encoding);
+                throw;
+            }
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+        }
 
         [MenuItem("Tools/Aevareth/Monsters/Author Evolution Stage Sizes")]
         public static void Author()

@@ -27,20 +27,10 @@ MonoBehaviour:
   - light-prism-lance-salvo
   - light-radiant-lance-charge
   SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
-  Front: {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
-  Back: {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
-  - {fileID: 21300000, guid: fefe7a97426b2a0489c814f0a70f6775, type: 3}
-  - {fileID: 21300000, guid: 03b83bd1c0863f14ea861cd75190019c, type: 3}
-  - {fileID: 21300000, guid: 6aea8593a0acf7f4099854995f5146ca, type: 3}
-  - {fileID: 21300000, guid: e752ba199b266af45b0316374c4f1e4f, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 90912c165d4171941b8c1ba08b5fde70, type: 3}
-  - {fileID: 21300000, guid: fefe7a97426b2a0489c814f0a70f6775, type: 3}
-  - {fileID: 21300000, guid: 03b83bd1c0863f14ea861cd75190019c, type: 3}
-  - {fileID: 21300000, guid: 6aea8593a0acf7f4099854995f5146ca, type: 3}
-  - {fileID: 21300000, guid: e752ba199b266af45b0316374c4f1e4f, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -77,8 +67,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 1
-  Rarity: 2
-  Type: 2
+  IsRetired: 1
   AcquisitionMethods: 4
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

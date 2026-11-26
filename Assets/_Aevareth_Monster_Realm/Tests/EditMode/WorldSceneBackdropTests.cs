@@ -12,11 +12,14 @@ namespace Aevareth.Tests.EditMode
     public sealed class WorldSceneBackdropTests
     {
         private const string Root = "Assets/_Aevareth_Monster_Realm/";
-        private static readonly string[] Worlds = new[]
+        private static readonly string[] PortraitWorlds =
         {
             "tideglass-coast", "emberfall-peaks", "zephyr-heights", "stormforge-reach", "frostveil-expanse",
             "dawnspire-sanctuary", "umbral-hollow", "venomfen-marsh", "astral-reverie", "verdant-reach",
-        }.Concat(Aevareth.Editor.PlatformerWorldSceneAuthoring.AdditionalWorldIds).ToArray();
+        };
+        private static readonly string[] Worlds = PortraitWorlds
+            .Concat(Aevareth.Editor.PlatformerWorldSceneAuthoring.AdditionalWorldIds)
+            .Concat(Aevareth.Editor.PlatformerWorldSceneAuthoring.ConvergenceWorldIds).ToArray();
 
         private static WorldSceneCatalog Catalog() =>
             AssetDatabase.LoadAssetAtPath<WorldSceneCatalog>(Root + "Resources/Aevareth/UI/WorldSceneCatalog.asset");
@@ -35,7 +38,7 @@ namespace Aevareth.Tests.EditMode
             {
                 Assert.That(entry.Background, Is.Not.Null, entry.WorldId);
                 Assert.That(entry.Background.rect.height, Is.GreaterThan(entry.Background.rect.width), entry.WorldId + " is a portrait painting.");
-                if (Aevareth.Editor.PlatformerWorldSceneAuthoring.AdditionalWorldIds.Contains(entry.WorldId))
+                if (!PortraitWorlds.Contains(entry.WorldId))
                 {
                     Assert.That(entry.HideCharacters, Is.True, entry.WorldId);
                     Assert.That(entry.Npcs, Is.Empty); Assert.That(entry.Monsters, Is.Empty);
@@ -60,7 +63,7 @@ namespace Aevareth.Tests.EditMode
                     var native = map.EncounterPool.FirstOrDefault(monster => monster != null && monster.Id == shot.MonsterId);
                     Assert.That(native, Is.Not.Null, shot.MonsterId + " is native to " + entry.WorldId);
                     Assert.That(shot.Stages.Length, Is.EqualTo(1), shot.MonsterId + " shows only its final form.");
-                    Assert.That(shot.StageNumbers, Is.EqualTo(new[] { 5 }), shot.MonsterId + " is shown at stage 5.");
+                    Assert.That(shot.StageNumbers, Is.EqualTo(new[] { MonsterGrowth.MaxEvolutionStage }), shot.MonsterId + " shows its final active form.");
                     Assert.That(shot.StageNumbers.Length, Is.EqualTo(shot.Stages.Length));
                     Assert.That(shot.Visible.Length, Is.EqualTo(shot.Stages.Length));
                     for (int i = 0; i < shot.Stages.Length; i++)

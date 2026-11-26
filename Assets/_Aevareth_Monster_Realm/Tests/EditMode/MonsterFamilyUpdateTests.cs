@@ -15,13 +15,10 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class MonsterFamilyUpdateTests
     {
-        [Test] public void AllCampaignWorldsOpenOneDistinctGuardianChallengeFromThePlatformer()
+        [Test] public void CampaignBossBattlesUseActiveSpeciesAndMatchSavedPlatformerArtwork()
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var worlds = RealmAdventureCatalog.Load().Worlds;
-            var entries = ElementalWorldContent.ReadProductionMonsters().Where(item => !string.IsNullOrEmpty(item.guardianWorldId)).ToArray();
-            Assert.That(entries.Select(item => item.guardianWorldId), Is.EquivalentTo(worlds.Where(world => !world.IsEndless).Select(world => world.Id)));
-            Assert.That(entries, Has.Length.EqualTo(24));
             string completion = string.Join(",", worlds.Where(map => !map.IsEndless)
                 .Select(map => "\"" + map.Id + "/" + map.CampaignCompletionNodeId + "\""));
             string save = Path.GetTempFileName();
@@ -34,21 +31,13 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(world.GuardianChallengeNodeId, Is.Null.Or.Empty);
                         continue;
                     }
-                    var entry = entries.Single(item => item.guardianWorldId == world.Id);
-                    var guardian = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/" + entry.id + ".asset");
                     var node = world.Nodes.Single(value => value.Id == world.GuardianChallengeNodeId);
-                    Assert.That(node.TrainerMonster, Is.SameAs(guardian), world.Id);
+                    var boss = node.TrainerMonster;
                     Assert.That(node.Trigger, Is.EqualTo(NodeTrigger.Boss));
-                    Assert.That(guardian.Element, Is.EqualTo(world.Element));
-                    Assert.That(guardian.Type, Is.EqualTo(MonsterType.AncientGuardian));
-                    Assert.That(guardian.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.GuardianVictory));
-                    Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(5));
-                    Assert.That(guardian.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
-                    Assert.That(guardian.EvolutionBack, Is.EqualTo(guardian.EvolutionFront));
-                    Assert.That(guardian.ResolveEvolutionStage(node.Level), Is.EqualTo(5));
-                    Assert.That(ItemIds.EvolutionRelicFor(guardian), Is.Not.Null, world.Id);
-                    if (world.Element == MapElement.Hybrid)
-                        Assert.That(ItemIds.EvolutionRelicFor(guardian), Is.EqualTo("evolution-relic-" + world.Id));
+                    Assert.That(boss, Is.Not.Null, world.Id);
+                    Assert.That(boss.IsRetired, Is.False, world.Id);
+                    Assert.That(boss.Element, Is.EqualTo(world.Element), world.Id);
+                    Assert.That(world.EncounterPool, Does.Contain(boss), world.Id);
                     int courseIndex = Array.IndexOf(PlatformerCourseAudit.WorldIds, world.Id);
                     var course = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[courseIndex])
                         .GetComponent<PlatformerAdventureView>();
@@ -56,7 +45,7 @@ namespace Aevareth.Tests.EditMode
                     var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(world.Id, node.Id));
                     Assert.That(point.RequiresTap, Is.True, world.Id);
                     var visual = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
-                    Assert.That(visual.sprite, Is.SameAs(guardian.EvolutionFront[4]), world.Id);
+                    Assert.That(visual.sprite, Is.SameAs(boss.GetFrontForLevel(boss.ResolveEncounterLevel(node.Level))), world.Id);
 
                     File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[" + completion + "]}");
                     var session = new WorldSession(save) { ExplorationContent = false };
@@ -64,7 +53,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(session.HasNodeEvent(world, node), Is.True, world.Id);
                     Assert.That(session.TryBeginPlatformerTravel(world, node.Id) && session.ArriveAtNode(), Is.True, session.LastError);
                     Assert.That(session.VisitNode(world, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), world.Id);
-                    Assert.That(session.Encounter.Enemy, Is.SameAs(guardian), world.Id);
+                    Assert.That(session.Encounter.Enemy, Is.SameAs(boss), world.Id);
                 }
             }
             finally
@@ -74,7 +63,7 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test] public void EveryNewCommonFamilyIsBoundToItsWorldAndSharedCatalogs()
+        [Test] public void EachExpansionSpeciesIsBoundToItsWorldAndSharedCatalogs()
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
@@ -95,9 +84,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(monster, Is.Not.Null, entry.id);
                 Assert.That(map.EncounterPool, Is.EqualTo(new[] { monster }), map.Id);
                 Assert.That(monster.Element, Is.EqualTo(map.Element), entry.id);
-                Assert.That(monster.Type, Is.EqualTo(MonsterType.Common));
+                Assert.That(monster.IsRetired, Is.False);
                 Assert.That(monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
-                Assert.That(ItemIds.EvolutionRelicFor(monster), Is.Not.Null, entry.id);
                 Assert.That(monster.EvolutionFront, Has.Length.EqualTo(5));
                 Assert.That(monster.EvolutionBack, Is.EqualTo(monster.EvolutionFront));
                 Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
@@ -124,7 +112,7 @@ namespace Aevareth.Tests.EditMode
 
             MonsterDefinition[] DrawCandidates(WorldSession session) =>
                 session.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "leafkit", worlds, available)
-                    .Odds.Single(row => row.Kind == DrawRewardKind.Common).EligibleMonsters.ToArray();
+                    .Odds.Single(row => row.Kind == DrawRewardKind.Companion).EligibleMonsters.ToArray();
         }
 
         [Test] public void MaterialFamiliesCanDraftTheirAuthoredCompatibleSkillsWithoutChangingTheirElement()
@@ -155,7 +143,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(ElementalWorldContent.ProductionElement(earth), Is.EqualTo(MapElement.Land));
             var additions = new[] { "terra", "wood", "metal", "crystal", "glass" }.Select((element, index) =>
                 new ElementalWorldContent.ProductionMonster { id = "update-fixture-" + index, name = "Fixture " + index,
-                    element = element, type = "Common", finalStage = 5, ready = true }).ToArray();
+                    element = element, finalStage = 5, ready = true }).ToArray();
             var expanded = original.Concat(additions).ToArray();
             Assert.DoesNotThrow(() => ElementalWorldContent.ValidateProductionMonsters(expanded));
             var before = ElementalWorldContent.SpeciesByElement(original);
@@ -195,7 +183,7 @@ namespace Aevareth.Tests.EditMode
                     {
                         id = monster.Id, name = "Reviewed fixture", description = "Synthetic native admission safety test.",
                         definitionPath = definition, definitionGuid = AssetDatabase.AssetPathToGUID(definition), definitionSha256 = definitionHash,
-                        element = (int)monster.Element, type = (int)monster.Type,
+                        element = (int)monster.Element,
                         stages = Enumerable.Range(1, 5).Select(stage => new MonsterCanonicalSpriteAuthoring.ReplacementStage
                         {
                             stage = stage, acceptedWidth = 1024, acceptedHeight = 1024, acceptedPath = accepted, acceptedSha256 = Hash(accepted),

@@ -99,13 +99,13 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(button.gameObject.activeSelf,Is.False);
             }
         }
-        [Test] public void DisabledUnseenRareDoesNotRevealItsElementInShopDetails()
+        [Test] public void UnseenSpeciesRevealsItsElementAfterItHasAConfiguredShopOffer()
         {
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/UI/CommerceShell.prefab");
             _viewRoot=Object.Instantiate(prefab);_view=_viewRoot.GetComponentsInChildren<InventoryShopView>(true).Single(view=>view.DedicatedShop!=null).DedicatedShop;
             for(Transform current=_view.transform;current!=null;current=current.parent)current.gameObject.SetActive(true);
             var rare=ScriptableObject.CreateInstance<MonsterDefinition>();
-            rare.Id="unseen-rare";rare.DisplayName="Hidden rare";rare.Type=MonsterType.Rare;rare.Element=MapElement.Fire;
+            rare.Id="unseen-monster";rare.DisplayName="Hidden species";rare.Element=MapElement.Fire;
             try
             {
                 _view.Open(_session,"leafkit",new[]{rare},Array.Empty<MapDefinition>(),_catalog,_theme,null);
@@ -118,7 +118,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Not.Contain("Fire"));
                 rare.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_view.SelectMonster(rare);
                 Assert.That(element.gameObject.activeSelf,Is.False);
-                Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Contain("Fire · Rare"));
+                Assert.That(sheet.Find("Item Effect Scroll").GetComponentInChildren<Text>().text,Does.Contain("Fire"));
             }
             finally{Object.DestroyImmediate(rare);}
         }

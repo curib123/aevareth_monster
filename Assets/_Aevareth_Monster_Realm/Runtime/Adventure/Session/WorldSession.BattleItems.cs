@@ -5,6 +5,21 @@ namespace Aevareth.Adventure
 {
     public sealed partial class WorldSession
     {
+        public bool TryClearRemovedRosterBattle(string starterId, MonsterDefinition[] catalog)
+        {
+            var saved = Progress.PendingItemBattle;
+            if (saved == null || saved.starterId != starterId || Encounter != null) return true;
+            bool removed = IsRemovedFromRoster(saved.enemyId, catalog) || IsRemovedFromRoster(saved.companionId, catalog) ||
+                (saved.state.playerParty != null && Array.Exists(saved.state.playerParty, member => IsRemovedFromRoster(member?.monsterId, catalog))) ||
+                (saved.state.enemyTeam != null && Array.Exists(saved.state.enemyTeam, member => IsRemovedFromRoster(member?.monsterId, catalog)));
+            if (!removed) return true;
+            var updated = Progress.Copy();
+            updated.PendingItemBattle = null;
+            if (!TrySave(updated)) return false;
+            Progress = updated;
+            return true;
+        }
+
         public string BattleItemUseError(BattleState battle,ItemDefinition item) =>
             BattleItemUseError(battle,item,battle?.ActivePlayerIndex??0);
         public string BattleItemUseError(BattleState battle,ItemDefinition item,int targetIndex)
@@ -13,8 +28,6 @@ namespace Aevareth.Adventure
             if(battle.HasPendingHitPlayback)return "The current battle turn is still being presented.";
             var canonical=item==null?null:CanonicalItem(item.Id);
             if(canonical==null||!canonical.IsValid)return "This item is unavailable.";
-            if(canonical.Effect==ItemEffect.Capture && HasClaimedHiddenLegendary(EncounterHiddenLegendary(Encounter)))
-                return "This Legendary has already been claimed.";
             if(canonical.Effect==ItemEffect.Capture && OwnsOpponent(battle))return AlreadyOwnedError;
             if(Progress.GetItemCount(canonical.Id)<=0)return "No items remaining.";
             string error=battle.ItemUseError(canonical,targetIndex);
@@ -130,12 +143,12 @@ namespace Aevareth.Adventure
             if(map!=null&&map.Nodes!=null)foreach(var candidate in map.Nodes)if(candidate!=null&&candidate.Id==saved.nodeId){node=candidate;break;}
             if(monsters!=null)foreach(var candidate in monsters)if(candidate!=null&&candidate.Id==saved.enemyId){enemy=candidate;break;}
             MonsterDefinition companion=OwnedCommerceMonster(saved.companionId,starterId,monsters);
-            if(map==null||node==null||enemy==null||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
+            if(map==null||node==null||node.IsRetired||enemy==null||enemy.IsRemovedFromRoster||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
             if(saved.state.formVersion==1 && Progress.GetMonsterStage(companion)!=saved.state.playerStage)
                 return CommerceFail("The saved battle's companion form changed. Your save is preserved.");
             int encounterLevel=saved.state.enemyLevel;
-            if(saved.state.version==3&&saved.state.trainer&&!ValidateSavedTrainerTeam(map,node,enemy,saved,out encounterLevel))
+            if(saved.state.version==3&&saved.state.trainer&&!ValidateSavedTrainerTeam(map,node,saved,out encounterLevel))
                 return CommerceFail("The saved trainer team is unavailable or changed. Your save is preserved.");
             if(saved.state.version==3)
             {
@@ -174,15 +187,10 @@ namespace Aevareth.Adventure
             catch(ArgumentException error){Encounter=previous;return CommerceFail("The saved battle could not resume: "+error.Message);}
         }
 
-        private static bool ValidateSavedTrainerTeam(MapDefinition map,MapNodeDefinition node,MonsterDefinition savedEnemy,ItemBattleCheckpoint checkpoint,out int firstLevel)
+        private static bool ValidateSavedTrainerTeam(MapDefinition map,MapNodeDefinition node,ItemBattleCheckpoint checkpoint,out int firstLevel)
         {
             firstLevel=checkpoint.state.enemyLevel;
             if(node==null||!node.TryGetTrainerTeam(out var team,out _)||team.Length==0)return false;
-            // Finish an already-checkpointed regional boss using its original species. Its canonical
-            // Ancient Guardian reward remains available on the next challenge; no save migration is needed.
-            if(team[0].Monster.Id!=checkpoint.enemyId && node.Id=="guardian" && team.Length==1 &&
-                savedEnemy!=null && savedEnemy.Id==checkpoint.enemyId && IsKnownLegacyGuardian(map,node,team[0].Monster,savedEnemy))
-                team=new[]{new TrainerTeamMember{Monster=savedEnemy,Level=MonsterGrowth.ClampLevel(node.Level)}};
             if(team[0].Monster.Id!=checkpoint.enemyId)return false;
             firstLevel=team[0].Level;
             var saved=checkpoint.state.enemyTeam;
@@ -192,10 +200,9 @@ namespace Aevareth.Adventure
             bool expandedSingle = node.Trigger == NodeTrigger.Trainer && saved.Length == 1 && team.Length > 1;
             if(saved.Length!=team.Length&&!expandedSingle)return false;
             // Verdant's single Guardian used the Guardian strategy before its opening encounter was retuned.
-            // This also preserves the older Tuskroot encounter identified above. The accepted species, tier and seed still have to match.
             bool retainedVerdantStrategy = map.Id == "verdant-reach" && node.Id == "guardian" && node.Trigger == NodeTrigger.Boss &&
-                node.TrainerMonster?.Id == "oakwarden" && node.Strategy == EnemyStrategy.Adaptive && saved.Length == 1 && team.Length == 1 &&
-                (checkpoint.enemyId == "oakwarden" || checkpoint.enemyId == "tuskroot") && saved[0]?.strategy == (int)EnemyStrategy.Guardian;
+                node.TrainerMonster?.Id == "tuskroot" && node.Strategy == EnemyStrategy.Adaptive && saved.Length == 1 && team.Length == 1 &&
+                checkpoint.enemyId == "tuskroot" && saved[0]?.strategy == (int)EnemyStrategy.Guardian;
             int difficulty=Math.Max(0,Math.Min(5,node.DifficultyTier));
             for(int i=0;i<saved.Length;i++)
             {
@@ -207,24 +214,5 @@ namespace Aevareth.Adventure
             return true;
         }
 
-        private static bool IsKnownLegacyGuardian(MapDefinition map,MapNodeDefinition node,MonsterDefinition current,MonsterDefinition original)
-        {
-            if(map==null || node.Trigger!=NodeTrigger.Boss || current==null || original==null ||
-                current.Type!=MonsterType.AncientGuardian || original.Type!=MonsterType.Common)return false;
-            switch(map.Id)
-            {
-                case "verdant-reach":return current.Id=="oakwarden" && original.Id=="tuskroot";
-                case "tideglass-coast":return current.Id=="abysswarden" && original.Id=="tideclaw";
-                case "emberfall-peaks":return current.Id=="emberwarden" && original.Id=="pyrekit";
-                case "zephyr-heights":return current.Id=="galewarden" && original.Id=="zephmoth";
-                case "stormforge-reach":return current.Id=="stormwarden" && original.Id=="voltalet";
-                case "frostveil-expanse":return current.Id=="glacierwarden" && original.Id=="snowlet";
-                case "dawnspire-sanctuary":return current.Id=="dawnwarden" && original.Id=="prismwyr";
-                case "umbral-hollow":return current.Id=="duskwarden" && original.Id=="vesperbat";
-                case "venomfen-marsh":return current.Id=="thornwarden" && original.Id=="venslug";
-                case "astral-reverie":return current.Id=="mindwarden" && original.Id=="somni";
-                default:return false;
-            }
-        }
     }
 }

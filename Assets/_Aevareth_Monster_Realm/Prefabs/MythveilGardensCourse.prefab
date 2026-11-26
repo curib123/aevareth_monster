@@ -15469,7 +15469,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3180962089110762772}
-  m_Text: Lotus Qilin
+  m_Text: Bloomhart Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -20873,7 +20873,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4356824859696357258}
-  m_Text: Lotus Qilin
+  m_Text: Bloomhart Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -22607,8 +22607,8 @@ Transform:
   m_GameObject: {fileID: 4810985139061478381}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.7391304, z: 0}
-  m_LocalScale: {x: 0.4347826, y: 0.4347826, z: 0.4347826}
+  m_LocalPosition: {x: 0.0026923895, y: -1.0607692, z: 0}
+  m_LocalScale: {x: 0.5384615, y: 0.5384615, z: 0.5384615}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2013938665914884927}
@@ -55341,8 +55341,8 @@ Transform:
   m_GameObject: {fileID: 8500378611689894439}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.4217056, z: 0}
-  m_LocalScale: {x: 1.2480621, y: 1.2480621, z: 1}
+  m_LocalPosition: {x: -0.0016562975, y: 0.6438652, z: 0}
+  m_LocalScale: {x: 0.67316484, y: 0.67316484, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1034819819296926011}
@@ -55396,7 +55396,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: de5f0d7a3cdae0245814c2ab94721446, type: 3}
+  m_Sprite: {fileID: 21300000, guid: be0a9808703270b4d8a43278ce0ca1a4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

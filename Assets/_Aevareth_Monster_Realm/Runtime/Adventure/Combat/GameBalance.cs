@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Aevareth.Adventure
 {
@@ -33,8 +34,7 @@ namespace Aevareth.Adventure
         public float BattleExperienceScale=.5f;
         public double BattleExperiencePaceBase=1.1,BattleExperiencePaceDecay=.003,BattleExperienceDifficultyStep=.10;
         public double AdditionalEnemyExperienceMultiplier=.65,RepeatBattleExperienceMultiplier=1;
-        [Header("Special monster level defaults")]
-        [Range(1,100)] public int LegendaryEncounterLevel=1,LegendaryAcquiredLevel=1,GuardianAcquiredLevel=1;
+        [Header("Starter level")]
         [Tooltip("Level the chosen first bond begins its journey at, below its first evolution. Higher saved progress is never lowered.")]
         public int StarterLevel=3;
         [Header("First-clear campaign EXP")]
@@ -46,26 +46,21 @@ namespace Aevareth.Adventure
         [Range(0, 5)] public int GuardianReadyGap=0;
         [Tooltip("Levels above the next world's minimum that a Guardian's first win raises the lead to. Four meets the next chapter duel at its authored level.")]
         [Range(0, 8)] public int NextWorldArrivalOffset=4;
-        [Header("Opening common opponents")]
-        [Tooltip("Balanced tier-zero Common opponents taper toward full stats over these first levels. Zero disables the allowance.")]
+        [Header("Opening opponents")]
+        [Tooltip("Balanced tier-zero opponents taper toward full stats over these first levels. Zero disables the allowance.")]
         [Range(0, 10)] public int OpeningEnemyGraceLevels=5;
         [Range(0, 10)] public int OpeningEnemyHpPenaltyPerLevel=5, OpeningEnemyOffencePenaltyPerLevel=8, OpeningEnemyDefencePenaltyPerLevel=3;
         public int[] CampaignMinimumLevels={1,12,22,32,42,52,62,72,82,92};
         public int[] CampaignMaximumLevels={12,22,32,42,52,62,72,82,92,99};
         public int RenewalMaxHpPercent=15,RenewalMaximumHeal=30,RenewalDamagePercent=30;
         public float MinimumExperienceRatio=.30f,MaximumExperienceRatio=1.5f;
-        public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureRarityPenalty=.08,CaptureResistancePenalty=.12;
+        public double CaptureBase=.28,CaptureHpBonus=.50,CaptureMatchMultiplier=1.22,CaptureResistancePenalty=.12;
         public double CaptureMinimum=.05,CaptureMaximum=.95;
         public int FreePrismFloor=3,PrismPrice=30,RepeatWildCoins=12,RepeatTrainerCoins=22,RepeatBossCoins=40;
         [Tooltip("Crystal price of the Aegis Elixir (Shield 30% of max HP for 5 turns).")]
         public int AegisElixirPrice=8;
         [Tooltip("Most of any one item the bag can carry. Larger stacks from older saves are kept but cannot grow.")]
         public int MaxItemStack=99;
-        [Header("Rarity combat advantage")]
-        [Tooltip("Damage percent a one-tier-higher attacker deals (Rare vs Common, Legendary vs Rare). Never applies to or from an Ancient Guardian.")]
-        public int RarityAdvantageOneTierPercent=108;
-        [Tooltip("Damage percent a two-tier-higher attacker deals (Legendary vs Common). Never applies to or from an Ancient Guardian.")]
-        public int RarityAdvantageTwoTierPercent=112;
         [Header("One-time rewards")]
         public int GuardianPrismReward=1, LanternTonicReward=1, LanternVialReward=1;
         [Tooltip("Crystals granted once for the lanterns-beacon-restored story milestone.")]
@@ -79,12 +74,14 @@ namespace Aevareth.Adventure
         [Header("Adventure challenge Crystal rewards")]
         [Tooltip("Crystals for defeating a Champion, Legendary or Superboss challenge. Tower-floor-only fights grant none, so the reward stays meaningfully rare.")]
         public int ChampionChallengeCrystalReward=3, LegendaryChallengeCrystalReward=5, SuperbossChallengeCrystalReward=8;
-        [Header("Rare world rewards")]
+        [Header("World completion rewards")]
         [Tooltip("Crystals granted once for a world's first full completion (its guardian defeated and its story concluded).")]
         public int WorldCompletionCrystalReward=20;
-        public int EvolutionTwo=10,EvolutionThree=20,EvolutionFour=40,EvolutionFive=80;
-        [Tooltip("Wild form weights for stages 1 to 5. Stages above the individual's level are excluded. Habitat overrides live on the map node.")]
-        public int[] WildEvolutionStageWeights = { 10, 15, 20, 25, 30 };
+        public int EvolutionTwo=10,EvolutionThree=20;
+        [FormerlySerializedAs("EvolutionFour")] public int TrainingBonusLevelOne=40;
+        [FormerlySerializedAs("EvolutionFive")] public int TrainingBonusLevelTwo=80;
+        [Tooltip("Wild form weights for stages 1 to 3. Stages above the individual's level are excluded. Habitat overrides live on the map node.")]
+        public int[] WildEvolutionStageWeights = { 10, 15, 20 };
         public bool IsValid => HpGrowthPercent>=0&&HpGrowthPercent<=20&&AttackGrowthPercent>=0&&AttackGrowthPercent<=20&&
             Finite(AllocationSoftCap)&&AllocationSoftCap>0&&Finite(MaximumAllocationBonus)&&MaximumAllocationBonus>=0&&MaximumAllocationBonus<=1&&
             Finite(MaximumCriticalBonus)&&MaximumCriticalBonus>=0&&MaximumCriticalBonus<=.5f&&Finite(EnemyTrainingFraction)&&EnemyTrainingFraction>=0&&EnemyTrainingFraction<=1.5f&&
@@ -97,8 +94,7 @@ namespace Aevareth.Adventure
             Finite(BattleExperienceDifficultyStep)&&BattleExperienceDifficultyStep>=0&&BattleExperienceDifficultyStep<=1&&
             Finite(AdditionalEnemyExperienceMultiplier)&&AdditionalEnemyExperienceMultiplier>=0&&AdditionalEnemyExperienceMultiplier<=1&&
             Finite(RepeatBattleExperienceMultiplier)&&RepeatBattleExperienceMultiplier>=0&&RepeatBattleExperienceMultiplier<=1&&
-            LegendaryEncounterLevel>=1&&LegendaryEncounterLevel<=100&&LegendaryAcquiredLevel>=1&&LegendaryAcquiredLevel<=100&&
-            GuardianAcquiredLevel>=1&&GuardianAcquiredLevel<=100&&ValidExperienceMilestones()&&
+            ValidExperienceMilestones()&&
             GuardianReadyGap>=0&&GuardianReadyGap<=5&&NextWorldArrivalOffset>=0&&NextWorldArrivalOffset<=8&&
             OpeningEnemyGraceLevels>=0&&OpeningEnemyGraceLevels<=10&&OpeningEnemyHpPenaltyPerLevel>=0&&OpeningEnemyHpPenaltyPerLevel<=10&&
             OpeningEnemyOffencePenaltyPerLevel>=0&&OpeningEnemyOffencePenaltyPerLevel<=10&&OpeningEnemyDefencePenaltyPerLevel>=0&&OpeningEnemyDefencePenaltyPerLevel<=10&&
@@ -107,23 +103,23 @@ namespace Aevareth.Adventure
             Finite(TrainerExperienceMultiplier)&&TrainerExperienceMultiplier>=1&&TrainerExperienceMultiplier<=5&&Finite(BossExperienceMultiplier)&&BossExperienceMultiplier>=1&&BossExperienceMultiplier<=10&&
             Finite(MinimumExperienceRatio)&&Finite(MaximumExperienceRatio)&&MinimumExperienceRatio>0&&MaximumExperienceRatio>=MinimumExperienceRatio&&MaximumExperienceRatio<=3&&
             Finite(CaptureBase)&&CaptureBase>=0&&CaptureBase<=1&&Finite(CaptureHpBonus)&&CaptureHpBonus>=0&&CaptureHpBonus<=1&&
-            Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&Finite(CaptureRarityPenalty)&&CaptureRarityPenalty>=0&&CaptureRarityPenalty<=1&&
+            Finite(CaptureMatchMultiplier)&&CaptureMatchMultiplier>=1&&CaptureMatchMultiplier<=3&&
             Finite(CaptureResistancePenalty)&&CaptureResistancePenalty>=0&&CaptureResistancePenalty<=1&&Finite(CaptureMinimum)&&Finite(CaptureMaximum)&&CaptureMinimum>0&&CaptureMaximum<1&&CaptureMaximum>=CaptureMinimum&&
             FreePrismFloor>=1&&FreePrismFloor<=10&&PrismPrice>0&&RepeatWildCoins>=0&&RepeatTrainerCoins>=RepeatWildCoins&&RepeatBossCoins>=RepeatTrainerCoins&&MaxItemStack>=1&&MaxItemStack<=9999&&
             AegisElixirPrice>0&&AegisElixirPrice<=1000&&
-            RarityAdvantageOneTierPercent>=100&&RarityAdvantageOneTierPercent<=112&&RarityAdvantageTwoTierPercent>=RarityAdvantageOneTierPercent&&RarityAdvantageTwoTierPercent<=112&&
             GuardianPrismReward>=0&&GuardianPrismReward<=1000&&LanternTonicReward>=0&&LanternTonicReward<=1000&&LanternVialReward>=0&&LanternVialReward<=1000&&
             LanternCrystalReward>=0&&LanternCrystalReward<=1000&&
             ValidCodexRewards(CodexRewardCoins,int.MaxValue)&&ValidCodexRewards(CodexRewardPrisms,1000)&&ValidCodexRewards(CodexRewardCrystals,1000)&&
             ChampionChallengeCrystalReward>=0&&ChampionChallengeCrystalReward<=1000&&LegendaryChallengeCrystalReward>=ChampionChallengeCrystalReward&&LegendaryChallengeCrystalReward<=1000&&
             SuperbossChallengeCrystalReward>=LegendaryChallengeCrystalReward&&SuperbossChallengeCrystalReward<=1000&&
             WorldCompletionCrystalReward>=0&&WorldCompletionCrystalReward<=1000&&
-            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&EvolutionFour>EvolutionThree&&EvolutionFive>EvolutionFour&&EvolutionFive<=100&&
+            EvolutionTwo>=2&&EvolutionThree>EvolutionTwo&&TrainingBonusLevelOne>EvolutionThree&&TrainingBonusLevelTwo>TrainingBonusLevelOne&&TrainingBonusLevelTwo<=100&&
             ValidWildEvolutionWeights(WildEvolutionStageWeights);
 
         public static bool ValidWildEvolutionWeights(int[] weights)
         {
-            if (weights == null || weights.Length != 5 || weights[0] <= 0) return false;
+            // Existing habitats can still carry two unused weights for the retired forms.
+            if (weights == null || (weights.Length != MonsterGrowth.MaxEvolutionStage && weights.Length != 5) || weights[0] <= 0) return false;
             foreach (int weight in weights) if (weight < 0 || weight > 10000) return false;
             return true;
         }
@@ -181,8 +177,8 @@ namespace Aevareth.Adventure
                             budget.DefencePercent <= 0 ? stats.Defence : ScalePercent(stats.Defence, budget.DefencePercent),
                             stats.CriticalChance);
             }
-            if (node.Trigger != NodeTrigger.Wild || node.Legendary || node.Strategy != EnemyStrategy.Balanced ||
-                node.DifficultyTier != 0 || monster.Type != MonsterType.Common || map.CommonWildBaseHpCap <= 0)
+            if (node.Trigger != NodeTrigger.Wild || node.RequiresCapture || node.Strategy != EnemyStrategy.Balanced ||
+                node.DifficultyTier != 0 || map.CommonWildBaseHpCap <= 0)
                 return stats;
 
             // HP follows attack growth so an on-level ordinary encounter keeps roughly the same number of hits.
@@ -198,7 +194,7 @@ namespace Aevareth.Adventure
             float defence=strategy==EnemyStrategy.Guardian?.45f:.25f;
             int attack=(int)(budget*offence),guard=(int)(budget*defence),critical=budget/10;
             var stats=MonsterStats.For(monster,level,new StatAllocation{Offence=attack,Defence=guard,Critical=critical,Hp=Math.Max(0,budget-attack-guard-critical)});
-            int grace=monster.Type==MonsterType.Common&&tier==0&&strategy==EnemyStrategy.Balanced?
+            int grace=tier==0&&strategy==EnemyStrategy.Balanced?
                 Math.Max(0,OpeningEnemyGraceLevels+1-MonsterGrowth.ClampLevel(level)):0;
             if(grace==0)return stats;
             return new MonsterStats(OpeningStat(stats.MaxHp,OpeningEnemyHpPenaltyPerLevel,grace),

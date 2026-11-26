@@ -58,7 +58,8 @@ namespace Aevareth.Adventure
         public string Id, MapId, NodeId, Title, Description;
         public string[] RequiredFlags = Array.Empty<string>();
         public int TowerFloor;
-        public bool Legendary, Superboss, Champion;
+        [UnityEngine.Serialization.FormerlySerializedAs("Legendary")] public bool RequiresCapture;
+        public bool Superboss, Champion;
     }
 
     public static class AdventureFlags

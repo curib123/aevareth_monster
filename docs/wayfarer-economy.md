@@ -25,20 +25,14 @@ One Ticket can pay for each regular draw. The Crystal prices are 8 for Item, 12 
 | Draw | Authored chances |
 | --- | --- |
 | Item | 50% two Berries, 25% Fruit, 15% Ticket, 8% Nectar, 2% Feast |
-| Monster | 80% Common, 20% Rare |
-| Mixed | 42% two Berries, 24% Fruit, 12% Nectar, 3% Feast, 15% Common, 4% Rare |
+| Monster | 80% eligible companion, 20% 160 Coins |
+| Mixed | 42% two Berries, 24% Fruit, 12% Nectar, 3% Feast, 15% eligible companion, 4% 160 Coins |
 | Daily Spin | 55% twelve Coins, 30% Berry, 12% Fruit, 3% Ticket |
-| Weekly Special | 35% Nectar, 25% Feast, 20% two Tickets, 15% Rare, 5% two Tomes |
+| Weekly Special | 35% Nectar, 25% Feast, 20% two Tickets, 15% 160 Coins, 5% two Tomes |
 
-Monster rolls select from unowned, eligible Common or Rare companions from unlocked worlds. If a rarity pool is exhausted or the collection cannot accept that companion, the draw grants 90 Coins for Common or 160 Coins for Rare. Structured quote previews show the actual item/currency quantities, including overflow compensation, and list eligible companions with their share of the category odds. The reward, payment and receipt commit together, before the reveal. Skipping a reveal has no effect on the reward.
+Companion rolls select from eligible unowned species in unlocked worlds. When the collection has no room or no eligible species remain, the companion outcome grants 90 Coins. Quote previews list eligible companions with their share of the odds and show the actual item and currency amounts, including bag overflow. The reward, payment and receipt commit together before the reveal.
 
-The reveal celebrates the committed reward by tier (`DrawReveal.TierOf`):
-
-- **Rare:** Rare companions, Astral Feasts, Skill Memory Tomes and Ticket bundles.
-- **Notable:** Common companions, Elder Nectar, Training Reset Seeds, a single Ticket and Crystals.
-- **Common:** Berries, Fruit and Coins, including compensation.
-
-A soft glow gathers behind the sealed reward. It then blooms in the tier's Wayfarer colour, tinted toward a companion's element, with a tier-sized pop and cue: `sfx_inventory_pickup`, `sfx_world_treasure_open` or `ui_victory`. Colours, cues and the pop size are Inspector tuning on `WayfarerDrawView`.
+A soft glow gathers behind the sealed reward. All outcomes use the same reveal and sound cue. Companion rewards tint the glow toward their element. The glow, cue and scale are Inspector settings on `WayfarerDrawView`.
 
 ## Exploration and rewards
 

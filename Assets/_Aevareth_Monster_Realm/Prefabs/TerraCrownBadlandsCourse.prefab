@@ -13166,7 +13166,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1880164477050132505}
-  m_Text: Mesa Bastion
+  m_Text: Shalecrest Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -15989,7 +15989,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2276920844003344203}
-  m_Text: Mesa Bastion
+  m_Text: Shalecrest Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -41356,8 +41356,8 @@ Transform:
   m_GameObject: {fileID: 6435284000473715259}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.09891466, z: 0}
-  m_LocalScale: {x: 0.9437984, y: 0.9437985, z: 1}
+  m_LocalPosition: {x: -0.002407103, y: 0.9461436, z: 0}
+  m_LocalScale: {x: 0.519724, y: 0.519724, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3160210742321379583}
@@ -41411,7 +41411,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c8431a4e9dc16e3428ad54e8494f9e09, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1cb8117af6954a044ac668161255a89d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -51155,8 +51155,8 @@ Transform:
   m_GameObject: {fileID: 7485323654339368838}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.75893223, z: 0}
-  m_LocalScale: {x: 0.4312115, y: 0.4312115, z: 0.4312115}
+  m_LocalPosition: {x: 0.0037367688, y: -1.472242, z: 0}
+  m_LocalScale: {x: 0.74733096, y: 0.74733096, z: 0.74733096}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2143987695645613492}

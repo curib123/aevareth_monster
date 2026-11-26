@@ -51,8 +51,8 @@ columns exclude optional excursions, combat time and conversation time.
 | Venomfen Marsh | 1160 | 309.5 | 327.2 | 5 | 3 | 2 |
 | Astral Reverie | 1224 | 322 | 339.2 | 6 | 4 | 2 |
 
-Each successor has a hidden Legendary refuge. Optional residents, trainers and
-treasure also occupy raised alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
+The former refuge map IDs remain in saved journeys. Optional
+residents, trainers and treasure occupy raised alcoves. Ascent shapes vary by world: tide-pool steps, basalt chimneys, cloudstone
 aeries, conductive gantries, glacier shelves, sunstone terraces, moonroot
 balconies, fungal causeways and constellation paths. Checkpoints have standable
 support, and one-way ascent/return ledges preserve the normal platformer motor.
@@ -260,52 +260,28 @@ motion, and rendered 22 camera images with visible flight pixels. The broader
 serialized-reference audit still reports the same 621 unresolved references as
 the pre-change baseline. No Android device validation was performed.
 
-## Guardians, hidden Legendaries and progression
+## Boss encounters and progression
 
-| World | Final Ancient Guardian | Hidden Legendary |
-| --- | --- | --- |
-| Verdant Reach | Oakwarden | Titania – Queen of the Fairies |
-| Tideglass Coast | Abysswarden | Poseidon – God of Ocean |
-| Emberfall Peaks | Emberwarden | Fengyra |
-| Zephyr Heights | Galewarden | Garuvia |
-| Stormforge Reach | Stormwarden | Raijun |
-| Frostveil Expanse | Glacierwarden | Skadyr |
-| Dawnspire Sanctuary | Dawnwarden | Simuriel |
-| Umbral Hollow | Duskwarden | Lucifer – King of Hell |
-| Venomfen Marsh | Thornwarden | Naginara |
-| Astral Reverie | Mindwarden | Quetzelle |
+| World | Campaign boss opponent |
+| --- | --- |
+| Verdant Reach | Tuskroot |
+| Tideglass Coast | Tideclaw |
+| Emberfall Peaks | Pyrekit |
+| Zephyr Heights | Zephmoth |
+| Stormforge Reach | Voltalet |
+| Frostveil Expanse | Snowlet |
+| Dawnspire Sanctuary | Prismwyr |
+| Umbral Hollow | Vesperbat |
+| Venomfen Marsh | Venslug |
+| Astral Reverie | Somni |
 
-Canonical Ancient Guardians occupy the existing final `guardian` node at its
-authored battle level and fifth battle form. Authoritative victory awards each
-unique defeated Guardian once at level one, Stage 1, with its authored starting
-stats. The owned companion then follows normal growth; previously trained
-Guardians keep their progress. Collection capacity is checked before battle;
-the reward and victory share the existing save transaction. Completed canonical
-nodes also provide missing rewards at safe adventure initialization, deferring
-grants when the collection is full. Known original species in older checkpointed
-Guardian battles resume as saved without rewriting the checkpoint. Their saved
-canonical completion can provide the current Guardian reward after the battle.
-See [guardian companion rewards](guardian-companion-rewards.md).
-
-Each hidden Legendary is optional and requires the existing `wild-ruins`
-milestone. Successor refuges require elevated exploration. Players can find
-Titania's refuge by walking the ground road. Legendary encounter and acquisition levels remain one.
-The matching elemental Prism can capture a living Legendary at 1% maximum HP or less, rounded up to at least 1 HP. Ancient Guardians cannot be Prism-captured.
-Existing postgame native-species investigations remain separate and unchanged.
-
-Every canonical refuge owns an elemental hiding object with intermittent
-concealed eyes, blinking, ambient motion and occasional stronger trembling.
-A deliberate nearby tap starts strong shaking, brighter eyes and an elemental
-particle/audio reveal before the existing encounter presentation. Proximity
-never starts an encounter. Discovery commits before presentation. Losing or retreating allows another attempt; defeat or
-capture permanently closes the encounter. Existing ownership and retained
-experience also prevent reacquisition after release. Discovery, defeat and
-capture use existing story-flag storage without changing the save format.
-See [elemental discoveries](elemental-discoveries.md) for authored owners,
-explicit tools, animation tuning and validation evidence.
-Capture resistance is 3 for new encounters; interrupted saved battles retain
-their saved combat parameters. The exactly-1-HP requirement, native Prism,
-level-one acquisition, Ancient rewards and Rare Shop rules remain intact.
+The existing `guardian` milestones use their saved node IDs and levels. Each of
+these ten worlds keeps its original five active species. The other fifteen
+worlds, including Aevareth Origin Realm, keep their existing single-species
+pools. Additional boss challenges use a monster from the same pool. The
+[roster removal](guardian-companion-rewards.md) covers Guardian and Legendary
+families and their former capture or reward paths. Separate optional postgame
+capture objectives still use existing native species.
 
 Modern world completion requires its Guardian, chapter main activities and all
 mandatory world quests. The successor checks its predecessor's Guardian and

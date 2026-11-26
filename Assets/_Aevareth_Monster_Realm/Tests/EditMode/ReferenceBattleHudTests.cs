@@ -89,7 +89,7 @@ namespace Aevareth.Tests.EditMode
                 content.sizeDelta = new Vector2(width, height);
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + family + ".asset");
-                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(5));
+                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(MonsterGrowth.MaxEvolutionStage));
                 stage.Configure(map, monster, monster, 100, 100);
                 Canvas.ForceUpdateCanvases();
                 Vector2 nearContact = stage.ProjectToParent(stage.PlayerGround, content);
@@ -107,7 +107,7 @@ namespace Aevareth.Tests.EditMode
                     "The opponent sits visibly deeper into the arena, not on the same ground plane.");
                 Assert.That(nearContact.y - health.yMax, Is.EqualTo(72f * content.rect.width / 1080f).Within(2f),
                     "The near feet remain just above the existing player health panel.");
-                Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The same fifth form has a visibly stronger near/far depth difference.");
+                Assert.That(depthRatio, Is.InRange(1.35f, 1.6f), "The final form has a visibly stronger near/far depth difference on the two sides.");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -125,11 +125,12 @@ namespace Aevareth.Tests.EditMode
                 var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
                     .Select(id => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(id))).ToArray();
                 var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
-                    .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id))).OrderBy(monster => monster.Id).ToArray();
+                    .Select(id => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(id)))
+                    .Where(monster => !monster.IsRemovedFromRoster).OrderBy(monster => monster.Id).ToArray();
                 Assert.That(families.Length, Is.EqualTo(Aevareth.Editor.ElementalWorldContent.ReadProductionMonsters().Length));
-                var levels = Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(level => MonsterGrowth.EvolutionStageForLevel(level, 5))
+                var levels = Enumerable.Range(1, MonsterGrowth.MaxLevel).GroupBy(level => MonsterGrowth.EvolutionStageForLevel(level))
                     .Select(group => group.First()).ToArray();
-                Assert.That(levels.Length, Is.EqualTo(5));
+                Assert.That(levels.Length, Is.EqualTo(MonsterGrowth.MaxEvolutionStage));
                 var images = content.GetComponentsInChildren<Image>(true);
                 Image near = images.Single(image => image.name == "Player Back Art");
                 Image far = images.Single(image => image.name == "Enemy Front Art");
@@ -146,7 +147,7 @@ namespace Aevareth.Tests.EditMode
                         var map = maps.Single(candidate => candidate.Element == monster.Element);
                         Vector2 firstNear = Vector2.zero, firstFar = Vector2.zero;
                         float previousNear = 0f, previousFar = 0f;
-                        for (int form = 0; form < 5; form++)
+                        for (int form = 0; form < levels.Length; form++)
                         {
                             Sprite source = monster.EvolutionFront[form];
                             // A disposable visual slot exposes restricted forms without changing their gameplay type or lock.

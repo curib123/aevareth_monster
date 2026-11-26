@@ -47,7 +47,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(pool.TicketCost, Is.EqualTo(tickets));
             Assert.That(string.Join(",", pool.Entries.Select(entry => entry.Weight)), Is.EqualTo(weights));
             Assert.That(pool.MinimumReward, Is.Not.Empty);
-            Assert.That(pool.Entries.Where(entry => entry.Kind == DrawRewardKind.Rare), Is.Empty);
+            Assert.That(pool.Entries.Count(entry => entry.Kind == DrawRewardKind.Companion),
+                Is.EqualTo(mode == DrawMode.Monster || mode == DrawMode.Mixed ? 1 : 0));
             if (mode == DrawMode.Monster || mode == DrawMode.Mixed || mode == DrawMode.WeeklySpecial)
                 Assert.That(pool.Entries.Single(entry => entry.Kind == DrawRewardKind.Coins).Amount, Is.EqualTo(160));
         }
@@ -106,17 +107,18 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void MonsterDrawUsesEligibleUnownedSpeciesAndCompensatesAnExhaustedTier()
+        public void MonsterDrawUsesEligibleUnownedSpeciesAndCompensatesAnExhaustedPool()
         {
             int seed = Enumerable.Range(1, 1000).First(value => PaidRoll(value, 0) < 80 && PaidRoll(value, 1) < 80);
             var world = Session(seed, crystals: 24);
-            var early = Monster("open-common", MonsterType.Common);
-            var locked = Monster("locked-common", MonsterType.Common);
-            var secret = Monster("secret-common", MonsterType.Common, MonsterAcquisitionMethods.SecretEncounter);
-            var legendary = Monster("world-legendary", MonsterType.Legendary);
-            var maps = new[] { Map("open-world", early, secret, legendary), Map("locked-world", locked) };
+            var early = Monster("open-common");
+            var locked = Monster("locked-common");
+            var secret = Monster("secret-common", MonsterAcquisitionMethods.SecretEncounter);
+            var removed = Monster("retired-species");
+            removed.IsRetired = true;
+            var maps = new[] { Map("open-world", early, secret, removed), Map("locked-world", locked) };
             maps[1].RequiredWorldId = maps[0].Id;
-            var roster = new[] { early, locked, secret, legendary };
+            var roster = new[] { early, locked, secret, removed };
 
             Assert.That(world.TryDraw(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster, "monster-one", out var first),
                 Is.True, world.LastError);
@@ -125,7 +127,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(world.Progress.GetMonsterHp(early), Is.EqualTo(world.Progress.GetMonsterStats(early).MaxHp));
             Assert.That(world.Progress.HasSeenMonster(early.Id), Is.True);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
-            var exhausted = quote.Odds.Single(row => row.Kind == DrawRewardKind.Common);
+            var exhausted = quote.Odds.Single(row => row.Kind == DrawRewardKind.Companion);
             Assert.That(exhausted.Label, Does.Contain("90 Coins"));
             Assert.That(exhausted.EligibleMonsters, Is.Empty);
             Assert.That(exhausted.Preview.Coins, Is.EqualTo(90));
@@ -142,18 +144,18 @@ namespace Aevareth.Tests.EditMode
         public void MonsterQuoteListsEligibleCandidatesWithoutAwardingOrPromisingFallbackCoins()
         {
             var world = Session(49, crystals: 24);
-            var commonB = Monster("common-b", MonsterType.Common);
-            var commonA = Monster("common-a", MonsterType.Common);
-            var retired = Monster("retired-common", MonsterType.Common);
+            var commonB = Monster("common-b");
+            var commonA = Monster("common-a");
+            var retired = Monster("retired-common");
             retired.IsRetired = true;
-            var secret = Monster("secret", MonsterType.Common, MonsterAcquisitionMethods.SecretEncounter);
-            var locked = Monster("locked", MonsterType.Common);
+            var secret = Monster("secret", MonsterAcquisitionMethods.SecretEncounter);
+            var locked = Monster("locked");
             var maps = new[] { Map("open-world", commonB, commonA, retired, secret), Map("locked-world", locked) };
             maps[1].RequiredWorldId = maps[0].Id;
             var roster = new[] { commonB, retired, locked, secret, commonA };
             string initial = File.ReadAllText(_path);
             var quote = world.GetDrawQuote(DrawMode.Monster, DrawPayment.Crystals, "starter", maps, roster);
-            var commons = quote.Odds.Single(row => row.Kind == DrawRewardKind.Common);
+            var commons = quote.Odds.Single(row => row.Kind == DrawRewardKind.Companion);
 
             Assert.That(commons.EligibleMonsters.Select(monster => monster.Id), Is.EqualTo(new[] { commonA.Id, commonB.Id }));
             Assert.That(commons.WeightPercent / commons.EligibleMonsters.Count, Is.EqualTo(40));
@@ -208,7 +210,7 @@ namespace Aevareth.Tests.EditMode
         {
             var world = Session(PaidSeed(roll => roll < 80), crystals: 12, coins: int.MaxValue - 2);
             var quote = Quote(world, DrawMode.Monster, DrawPayment.Crystals);
-            var preview = quote.Odds.Single(row => row.Kind == DrawRewardKind.Common).Preview;
+            var preview = quote.Odds.Single(row => row.Kind == DrawRewardKind.Companion).Preview;
             Assert.That(preview.Coins, Is.EqualTo(2));
             Assert.That(Draw(world, DrawMode.Monster, DrawPayment.Crystals, "coin-cap-preview", out var reward), Is.True, world.LastError);
             Assert.That(reward, Is.EqualTo(preview));
@@ -260,36 +262,11 @@ namespace Aevareth.Tests.EditMode
         private static int PaidSeed(Func<int, bool> accepts) => Enumerable.Range(1, 1000).First(seed => accepts(PaidRoll(seed, 0)));
         private static int PaidRoll(int seed, int sequence) => new System.Random(SkillLearning.Seed(seed, "draw:v1:paid:" + sequence)).Next(100);
 
-        [Test]
-        public void RevealTiersCelebrateRareCompanionsAndPremiumItemsMoreThanEverydayRewards()
-        {
-            var common = Monster("common-friend", MonsterType.Common);
-            var rare = Monster("rare-friend", MonsterType.Rare);
-            Assert.That(DrawReveal.TierOf(Result(monsterId: rare.Id, level: 5), rare), Is.EqualTo(DrawRevealTier.Rare));
-            Assert.That(DrawReveal.TierOf(Result(monsterId: common.Id, level: 5), common), Is.EqualTo(DrawRevealTier.Notable));
-            Assert.That(DrawReveal.TierOf(Result(ItemIds.AstralFeast, 1), null), Is.EqualTo(DrawRevealTier.Rare));
-            Assert.That(DrawReveal.TierOf(Result(ItemIds.LearnSkillItem, 2), null), Is.EqualTo(DrawRevealTier.Rare));
-            Assert.That(DrawReveal.TierOf(Result(tickets: 2), null), Is.EqualTo(DrawRevealTier.Rare));
-            Assert.That(DrawReveal.TierOf(Result(ItemIds.ElderNectar, 1), null), Is.EqualTo(DrawRevealTier.Notable));
-            Assert.That(DrawReveal.TierOf(Result(tickets: 1), null), Is.EqualTo(DrawRevealTier.Notable));
-            Assert.That(DrawReveal.TierOf(Result(ItemIds.GrowthBerry, 2), null), Is.EqualTo(DrawRevealTier.Common));
-            Assert.That(DrawReveal.TierOf(Result(ItemIds.SpiritFruit, 1), null), Is.EqualTo(DrawRevealTier.Common));
-            Assert.That(DrawReveal.TierOf(Result(coins: 160), null), Is.EqualTo(DrawRevealTier.Common),
-                "Compensation for an exhausted rarity is celebrated as Coins, never as the companion it replaced.");
-        }
-
-        private static DrawResult Result(string itemId = null, int count = 0, string monsterId = null, int level = 0,
-            int coins = 0, int crystals = 0, int tickets = 0) =>
-            (DrawResult)Activator.CreateInstance(typeof(DrawResult),
-                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null,
-                new object[] { DrawMode.Item, itemId, count, monsterId, level, coins, crystals, tickets }, null);
-
-        private MonsterDefinition Monster(string id, MonsterType type, MonsterAcquisitionMethods acquisition = MonsterAcquisitionMethods.Legacy)
+        private MonsterDefinition Monster(string id, MonsterAcquisitionMethods acquisition = MonsterAcquisitionMethods.Legacy)
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _assets.Add(monster);
             monster.Id = monster.DisplayName = id;
-            monster.Type = type;
             monster.AcquisitionMethods = acquisition;
             return monster;
         }

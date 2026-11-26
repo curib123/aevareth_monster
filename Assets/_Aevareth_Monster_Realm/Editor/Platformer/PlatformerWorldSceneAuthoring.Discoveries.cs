@@ -23,14 +23,8 @@ namespace Aevareth.Editor
         private const string DiscoveryAtlasPath = DiscoveryArtFolder + "/eyes-and-motes.png";
         private static readonly Dictionary<Sprite, Bounds> DiscoveryVisibleBounds = new Dictionary<Sprite, Bounds>();
         private static readonly string[] DiscoveryMoteNames = { "Leaf", "Droplet", "Ember", "Wind", "Spark", "Shard", "Ray", "Shadow", "Spore", "Rune" };
-        private static readonly float[] DiscoveryWidths = { 2.35f, 2.25f, 2.2f, 1.85f, 1.9f, 2.15f, 2.05f, 2.1f, 2.15f, 2.05f };
-        private static readonly Vector2[] DiscoveryEyeCenters = {
-            new Vector2(.56f, .46f), new Vector2(.49f, .34f), new Vector2(.53f, .43f), new Vector2(.51f, .57f),
-            new Vector2(.53f, .48f), new Vector2(.52f, .48f), new Vector2(.5f, .43f), new Vector2(.51f, .24f),
-            new Vector2(.5f, .43f), new Vector2(.5f, .48f) };
-
-        /// <summary>Adds presentation to the existing discoveries without rebuilding a course or changing its data.</summary>
-        [MenuItem("Tools/Aevareth/Platformer/Author Elemental Discoveries And Chests")]
+        /// <summary>Adds presentation to the existing treasure chests without rebuilding a course or changing its data.</summary>
+        [MenuItem("Tools/Aevareth/Platformer/Author Elemental Chests")]
         public static void AuthorElementalDiscoveries()
         {
             RequireIdleCleanScenes();
@@ -47,12 +41,8 @@ namespace Aevareth.Editor
                 string id = RealmAdventureContent.WorldIds[index];
                 var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(CampaignRoot + "Data/Adventure/Maps/" + id + ".asset");
                 if (map == null || EditorUtility.IsDirty(map) || map.Nodes == null || map.Nodes.Any(node => node == null) ||
-                    map.Nodes.Count(node => node != null && WorldSession.HiddenLegendary(node) != null) != 1 ||
                     map.Nodes.Count(node => node != null && node.Trigger == NodeTrigger.Treasure) != 4)
                     throw new InvalidOperationException("Preserve this world's incomplete or dirty discovery data: " + id);
-                var hiding = AssetDatabase.LoadAllAssetsAtPath(CampaignRoot + "Art/Worlds/Platformer/Adventure/" + id + ".png")
-                    .OfType<Sprite>().SingleOrDefault(sprite => sprite.name == "Discovery");
-                if (hiding == null) throw new InvalidOperationException("Restore the original Discovery sprite and import metadata: " + id);
                 var chestSprites = ImportDiscoveryChest(id);
                 var controller = DiscoveryChestController(id, chestSprites);
                 var sounds = new[] { "idle", "reaction", "reveal" }.Select(phase =>
@@ -69,7 +59,7 @@ namespace Aevareth.Editor
                         course = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single().gameObject;
                     }
                     else course = PrefabUtility.LoadPrefabContents(path);
-                    bool changed = AuthorWorldDiscoveries(course, map, index, hiding, chestSprites, controller, atlas, particleMaterial, sounds);
+                    bool changed = AuthorWorldDiscoveries(course, map, index, chestSprites, controller, atlas, particleMaterial, sounds);
                     VerifyWorldDiscoveries(course, map);
                     if (changed)
                     {
@@ -80,7 +70,7 @@ namespace Aevareth.Editor
                         }
                         else if (PrefabUtility.SaveAsPrefabAsset(course, path) == null) throw new InvalidOperationException("Could not save " + path);
                     }
-                    Debug.Log("ELEMENTAL_DISCOVERIES_" + (changed ? "AUTHORED: " : "PRESERVED: ") + id + "; legendary=1; chests=4");
+                    Debug.Log("ELEMENTAL_DISCOVERIES_" + (changed ? "AUTHORED: " : "PRESERVED: ") + id + "; chests=4");
                 }
                 finally
                 {
@@ -119,13 +109,9 @@ namespace Aevareth.Editor
                     foreach (var motion in course.GetComponentsInChildren<PlatformerDiscoveryMotion>(true))
                     {
                         var fields = new SerializedObject(motion);
-                        var artwork = fields.FindProperty("_artwork").objectReferenceValue as Transform;
-                        var eyeFields = fields.FindProperty("_eyes");
-                        var eyes = Enumerable.Range(0, eyeFields.arraySize).Select(i => eyeFields.GetArrayElementAtIndex(i).objectReferenceValue as SpriteRenderer).ToArray();
-                        if (AlignBakedDiscoveryEyes(artwork, eyes, index)) changed = true;
-                        if (index != 1 && index != 4 || motion.transform.Find("Painted Tread Presentation") != null) continue;
-                        bool legendary = fields.FindProperty("_eyes").arraySize > 0;
-                        float offset = index == 1 ? legendary ? -.045f : -.13f : legendary ? -.1f : -.13f;
+                        if (fields.FindProperty("_eyes").arraySize > 0 || index != 1 && index != 4 ||
+                            motion.transform.Find("Painted Tread Presentation") != null) continue;
+                        const float offset = -.13f;
                         var group = new GameObject("Painted Tread Presentation").transform;
                         group.SetParent(motion.transform, false); group.localPosition = Vector3.up * offset;
                         foreach (string field in new[] { "_artwork", "_glow", "_idleParticles", "_revealParticles" })
@@ -138,12 +124,7 @@ namespace Aevareth.Editor
                         }
                         changed = true;
                     }
-                    foreach (var clue in course.GetComponentsInChildren<TextMesh>(true))
-                    {
-                        if (clue.name != "Refuge Clue" || !clue.TryGetComponent<MeshRenderer>(out var renderer) || !renderer.enabled) continue;
-                        renderer.enabled = false; RecordDiscoveryOverride(renderer); changed = true;
-                    }
-                    foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(node) != null))
+                    foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure))
                     {
                         var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(id, node.Id));
                         var artwork = new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue as SpriteRenderer;
@@ -171,29 +152,28 @@ namespace Aevareth.Editor
             AssetDatabase.SaveAssets();
         }
 
-        private static bool AuthorWorldDiscoveries(GameObject course, MapDefinition map, int index, Sprite hiding,
+        private static bool AuthorWorldDiscoveries(GameObject course, MapDefinition map, int index,
             Sprite[] chestSprites, RuntimeAnimatorController controller, Dictionary<string, Sprite> atlas, Material material, AudioClip[] sounds)
         {
             if (course == null || course.GetComponent<PlatformerAdventureView>() == null || course.GetComponent<PlatformerStoryPresentation>() == null)
                 throw new InvalidOperationException("Extend only a complete, existing saved world: " + map.Id);
             bool changed = false;
             var targets = new List<PlatformerStoryPoint>();
-            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(node) != null))
+            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure))
             {
                 var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, node.Id));
                 targets.Add(point);
                 var fields = new SerializedObject(point);
-                bool legendary = WorldSession.HiddenLegendary(node) != null;
                 var visual = ExplorationVisual(course, map, node.Id);
-                string name = legendary ? "Elemental Discovery" : "Elemental Treasure";
+                const string name = "Elemental Treasure";
                 if (visual.transform.Find(name) != null) continue;
                 var checkpoint = fields.FindProperty("_checkpoint").objectReferenceValue as Transform;
                 if (checkpoint == null) throw new InvalidOperationException("Keep the existing checkpoint binding: " + node.Id);
                 float ground = DiscoverySupportTop(course, point.transform.position.x, checkpoint.position.y - .03f);
                 foreach (var renderer in visual.GetComponentsInChildren<SpriteRenderer>(true))
                 { renderer.enabled = false; RecordDiscoveryOverride(renderer); }
-                foreach (var animator in visual.GetComponentsInChildren<Animator>(true))
-                { animator.enabled = false; RecordDiscoveryOverride(animator); }
+                foreach (var previousAnimation in visual.GetComponentsInChildren<Animator>(true))
+                { previousAnimation.enabled = false; RecordDiscoveryOverride(previousAnimation); }
                 var root = new GameObject(name).transform;
                 root.SetParent(visual.transform, false);
                 root.position = new Vector3(point.transform.position.x, ground, 0f);
@@ -203,18 +183,15 @@ namespace Aevareth.Editor
                     throw new InvalidOperationException("Preserve the actor with a singular authored scale: " + node.Id);
                 root.localScale = new Vector3(1f / parentScale.x, 1f / parentScale.y, 1f / parentScale.z);
                 var contact = new GameObject("Ground Contact").transform; contact.SetParent(root, false);
-                Sprite sprite = legendary ? hiding : chestSprites[0];
-                float width = legendary ? DiscoveryWidths[index] : 1.45f;
+                Sprite sprite = chestSprites[0];
+                const float width = 1.45f;
                 var artwork = DiscoverySprite(root, "Artwork", sprite, Vector3.zero, width, Color.white, 5);
                 var visible = DiscoveryVisibleGeometry(sprite);
                 artwork.transform.localScale = Vector3.one * (width / visible.size.x);
-                artwork.transform.localPosition = new Vector3(-visible.center.x * artwork.transform.localScale.x, -visible.min.y * artwork.transform.localScale.y +
-                    (legendary && (index == 3 || index == 9) ? .1f : 0f), 0f);
+                artwork.transform.localPosition = new Vector3(-visible.center.x * artwork.transform.localScale.x, -visible.min.y * artwork.transform.localScale.y, 0f);
                 var glow = DiscoverySprite(root, "Elemental Glow", atlas["Glow"], new Vector3(0f, .4f, 0f), width * .85f,
                     new Color(map.Accent.r, map.Accent.g, map.Accent.b, .08f), 4);
                 glow.transform.localScale = Vector3.Scale(glow.transform.localScale, new Vector3(1f, .72f, 1f));
-                var eyes = legendary ? DiscoveryEyes(artwork, atlas["Eye"], atlas["Glow"], DiscoveryEyeCenters[index], map.Accent) : Array.Empty<SpriteRenderer>();
-                AlignBakedDiscoveryEyes(artwork.transform, eyes, index);
                 var idle = DiscoveryParticles(root, "Idle Elemental Motes", atlas[DiscoveryMoteNames[index]], material, map.Accent, index, false, width);
                 var reveal = DiscoveryParticles(root, "Reveal Elemental Burst", atlas[DiscoveryMoteNames[index]], material, map.Accent, index, true, width);
                 var audio = root.gameObject.AddComponent<AudioSource>();
@@ -223,38 +200,23 @@ namespace Aevareth.Editor
                 var motionFields = new SerializedObject(motion);
                 motionFields.FindProperty("_artwork").objectReferenceValue = artwork.transform;
                 motionFields.FindProperty("_glow").objectReferenceValue = glow;
-                var eyeFields = motionFields.FindProperty("_eyes"); eyeFields.arraySize = eyes.Length;
-                for (int i = 0; i < eyes.Length; i++) eyeFields.GetArrayElementAtIndex(i).objectReferenceValue = eyes[i];
                 motionFields.FindProperty("_idleParticles").objectReferenceValue = idle;
                 motionFields.FindProperty("_revealParticles").objectReferenceValue = reveal;
                 motionFields.FindProperty("_audio").objectReferenceValue = audio;
                 motionFields.FindProperty("_idleSound").objectReferenceValue = sounds[0];
                 motionFields.FindProperty("_reactionSound").objectReferenceValue = sounds[1];
                 motionFields.FindProperty("_revealSound").objectReferenceValue = sounds[2];
-                TuneDiscoveryMotion(motionFields, index, legendary);
+                TuneDiscoveryMotion(motionFields, index);
                 motionFields.ApplyModifiedPropertiesWithoutUndo();
                 fields.FindProperty("_tapArtwork").objectReferenceValue = artwork;
                 fields.FindProperty("_interactionDistance").floatValue = 2.4f;
                 fields.ApplyModifiedPropertiesWithoutUndo();
                 FitDiscoveryHitbox(point, artwork);
-                if (legendary)
-                {
-                    var revealOwner = fields.FindProperty("_legendaryReveal").objectReferenceValue as PlatformerLegendaryReveal;
-                    if (revealOwner == null) revealOwner = root.gameObject.AddComponent<PlatformerLegendaryReveal>();
-                    CampaignReference(revealOwner, "_motion", motion);
-                    CampaignReference(revealOwner, "_artwork", artwork.transform);
-                    CampaignReference(revealOwner, "_particles", reveal);
-                    CampaignReference(revealOwner, "_audio", audio);
-                    CampaignReference(point, "_legendaryReveal", revealOwner);
-                }
-                else
-                {
-                    var chest = fields.FindProperty("_chest").objectReferenceValue as PlatformerTreasureChest;
-                    if (chest == null) throw new InvalidOperationException("Keep the existing reward chest authority: " + node.Id);
-                    var animator = artwork.gameObject.AddComponent<Animator>(); animator.runtimeAnimatorController = controller;
-                    animator.applyRootMotion = false; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                    CampaignReference(chest, "_animator", animator); CampaignReference(chest, "_motion", motion);
-                }
+                var chest = fields.FindProperty("_chest").objectReferenceValue as PlatformerTreasureChest;
+                if (chest == null) throw new InvalidOperationException("Keep the existing reward chest authority: " + node.Id);
+                var animator = artwork.gameObject.AddComponent<Animator>(); animator.runtimeAnimatorController = controller;
+                animator.applyRootMotion = false; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                CampaignReference(chest, "_animator", animator); CampaignReference(chest, "_motion", motion);
                 changed = true;
             }
             foreach (var reserve in map.Nodes.Where(n => n.PracticeReserve))
@@ -272,73 +234,17 @@ namespace Aevareth.Editor
             return changed;
         }
 
-        private static void TuneDiscoveryMotion(SerializedObject fields, int index, bool legendary)
+        private static void TuneDiscoveryMotion(SerializedObject fields, int index)
         {
-            fields.FindProperty("_volume").floatValue = legendary ? .3f : .24f;
-            fields.FindProperty("_idleAmplitude").floatValue = legendary ? new[] { .014f, .009f, .006f, .022f, .006f, .005f, .004f, .019f, .012f, .014f }[index] : .005f;
-            fields.FindProperty("_strongAmplitude").floatValue = legendary ? new[] { .075f, .06f, .05f, .08f, .055f, .045f, .035f, .07f, .065f, .06f }[index] : .035f;
-            fields.FindProperty("_rotationAmplitude").floatValue = legendary ? new[] { 1.4f, 1f, .65f, 2.2f, .75f, .6f, .35f, 1.8f, 1.15f, 1.4f }[index] : .6f;
-            fields.FindProperty("_verticalDrift").floatValue = legendary && (index == 3 || index == 9) ? .035f : 0f;
+            fields.FindProperty("_volume").floatValue = .24f;
+            fields.FindProperty("_idleAmplitude").floatValue = .005f;
+            fields.FindProperty("_strongAmplitude").floatValue = .035f;
+            fields.FindProperty("_rotationAmplitude").floatValue = .6f;
+            fields.FindProperty("_verticalDrift").floatValue = 0f;
             fields.FindProperty("_idleCycle").floatValue = 7.3f + index * .43f;
             fields.FindProperty("_shakeSeconds").floatValue = .55f;
             fields.FindProperty("_eyesSeconds").floatValue = .28f;
             fields.FindProperty("_revealSeconds").floatValue = .45f;
-        }
-
-        private static SpriteRenderer[] DiscoveryEyes(SpriteRenderer artwork, Sprite eye, Sprite soft, Vector2 center, Color accent)
-        {
-            var bounds = DiscoveryVisibleGeometry(artwork.sprite);
-            Vector3 position = new Vector3(Mathf.Lerp(bounds.min.x, bounds.max.x, center.x), Mathf.Lerp(bounds.min.y, bounds.max.y, center.y), 0f);
-            var socket = DiscoverySprite(artwork.transform, "Concealment", soft, position, bounds.size.x * .19f, new Color(.025f, .02f, .055f, .55f), 6);
-            socket.transform.localScale = Vector3.Scale(socket.transform.localScale, new Vector3(1f, .48f, 1f));
-            var parent = new GameObject("Concealed Eyes").transform; parent.SetParent(artwork.transform, false);
-            var result = new SpriteRenderer[2];
-            for (int i = 0; i < result.Length; i++)
-            {
-                var tint = Color.Lerp(accent, Color.white, .5f); tint.a = 0f;
-                result[i] = DiscoverySprite(parent, i == 0 ? "Left Eye" : "Right Eye", eye,
-                    position + Vector3.right * bounds.size.x * (i == 0 ? -.035f : .035f), bounds.size.x * .04f, tint, 7);
-                result[i].flipX = i == 1;
-            }
-            return result;
-        }
-
-        private static bool AlignBakedDiscoveryEyes(Transform artwork, SpriteRenderer[] eyes, int index)
-        {
-            if ((index != 0 && index != 7) || eyes.Length == 0) return false;
-            if (artwork == null || eyes.Length != 2 || eyes.Any(eye => eye == null))
-                throw new InvalidOperationException("Preserve the incomplete Legendary eye presentation for review.");
-            bool leftExists = artwork.Find("Left Baked Eye Occluder") != null;
-            bool rightExists = artwork.Find("Right Baked Eye Occluder") != null;
-            if (leftExists && rightExists) return false;
-            if (leftExists || rightExists) throw new InvalidOperationException("Preserve the partially customized baked-eye alignment for review.");
-            var renderer = artwork.GetComponent<SpriteRenderer>();
-            var concealment = artwork.Find("Concealment")?.GetComponent<SpriteRenderer>();
-            if (renderer == null || renderer.sprite == null || concealment == null || concealment.sprite == null)
-                throw new InvalidOperationException("Keep the existing artwork and concealment references before aligning baked Legendary eyes.");
-            var factories = new SpriteDataProviderFactories(); factories.Init();
-            var provider = factories.GetSpriteEditorDataProviderFromObject(AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(renderer.sprite)));
-            provider.InitSpriteEditorDataProvider();
-            Rect sourceRect = provider.GetSpriteRects().Single(rect => rect.name == renderer.sprite.name).rect;
-            // Source pixel centers use the retained original paintings; map through source metadata so Android resizing cannot shift the eyes.
-            var sourcePoints = index == 0 ? new[] { new Vector2(832f, 493f), new Vector2(902f, 468f) } :
-                new[] { new Vector2(726f, 249f), new Vector2(798f, 259f) };
-            Color tint = index == 0 ? new Color(1f, .78f, .34f, 0f) : new Color(.86f, .45f, 1f, 0f);
-            var bounds = renderer.sprite.bounds;
-            for (int i = 0; i < 2; i++)
-            {
-                var point = sourcePoints[i];
-                var local = new Vector3(Mathf.LerpUnclamped(bounds.min.x, bounds.max.x, (point.x - sourceRect.x) / sourceRect.width),
-                    Mathf.LerpUnclamped(bounds.min.y, bounds.max.y, (point.y - sourceRect.y) / sourceRect.height), 0f);
-                DiscoverySprite(artwork, i == 0 ? "Left Baked Eye Occluder" : "Right Baked Eye Occluder", concealment.sprite,
-                    local, bounds.size.x * .14f, new Color(.012f, .007f, .024f, 1f), 6);
-                eyes[i].transform.position = artwork.TransformPoint(local);
-                eyes[i].transform.localScale = Vector3.one * (bounds.size.x * .045f / DiscoveryVisibleGeometry(eyes[i].sprite).size.x);
-                eyes[i].color = tint;
-                RecordDiscoveryOverride(eyes[i]); RecordDiscoveryOverride(eyes[i].transform);
-            }
-            concealment.enabled = false; RecordDiscoveryOverride(concealment);
-            return true;
         }
 
         private static SpriteRenderer DiscoverySprite(Transform parent, string name, Sprite sprite, Vector3 position, float width, Color tint, int order)
@@ -596,13 +502,13 @@ namespace Aevareth.Editor
 
         private static void VerifyWorldDiscoveries(GameObject course, MapDefinition map)
         {
-            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure || WorldSession.HiddenLegendary(node) != null))
+            foreach (var node in map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure))
             {
                 var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, node.Id));
                 var fields = new SerializedObject(point);
                 if (fields.FindProperty("_tapArtwork").objectReferenceValue == null || fields.FindProperty("_checkpoint").objectReferenceValue == null)
                     throw new InvalidOperationException("The authored deliberate-tap target or retained checkpoint is missing: " + map.Id + "/" + node.Id);
-                var owner = node.Trigger == NodeTrigger.Treasure ? fields.FindProperty("_chest").objectReferenceValue : fields.FindProperty("_legendaryReveal").objectReferenceValue;
+                var owner = fields.FindProperty("_chest").objectReferenceValue;
                 if (owner == null || new SerializedObject(owner).FindProperty("_motion").objectReferenceValue == null)
                     throw new InvalidOperationException("The existing discovery authority must bind its authored motion: " + map.Id + "/" + node.Id);
             }

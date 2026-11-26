@@ -107,7 +107,7 @@ namespace Aevareth.Adventure
                 }
             }
 
-            bool includesMonsters = Array.Exists(pool.Entries, entry => entry.Kind == DrawRewardKind.Common || entry.Kind == DrawRewardKind.Rare);
+            bool includesMonsters = Array.Exists(pool.Entries, entry => entry.Kind == DrawRewardKind.Companion);
             if (includesMonsters) eligible = EligibleDrawMonsters(starterId, maps, monsters);
             var commerce = CommerceCatalog.Load();
             if (commerce != null && !commerce.IsValid) commerce = null;
@@ -118,15 +118,14 @@ namespace Aevareth.Adventure
                 var preview = new DrawResult(pool.Mode);
                 IReadOnlyList<MonsterDefinition> candidates = Array.Empty<MonsterDefinition>();
                 int coinRoom = int.MaxValue - state.Coins;
-                if (entry.Kind == DrawRewardKind.Common || entry.Kind == DrawRewardKind.Rare)
+                if (entry.Kind == DrawRewardKind.Companion)
                 {
-                    MonsterType type = entry.Kind == DrawRewardKind.Common ? MonsterType.Common : MonsterType.Rare;
-                    candidates = eligible.FindAll(monster => monster.Type == type).AsReadOnly();
+                    candidates = eligible.AsReadOnly();
                     if (candidates.Count > 0) label += " (" + candidates.Count + " available)";
                     else
                     {
                         preview = new DrawResult(pool.Mode, coins: Math.Min(entry.Amount, coinRoom));
-                        label = preview.Coins + " Coins (no eligible " + label + ")";
+                        label = preview.Coins + " Coins (no eligible companion)";
                     }
                 }
                 else if (entry.Kind == DrawRewardKind.Item || entry.Kind == DrawRewardKind.Tickets)
@@ -186,7 +185,7 @@ namespace Aevareth.Adventure
 
             foreach (var monster in monsters)
             {
-                if (monster == null || monster.IsRetired || (monster.Type != MonsterType.Common && monster.Type != MonsterType.Rare) ||
+                if (monster == null || monster.IsRetired ||
                     !habitats.Remove(monster.Id) || monster.Id == starterId || WasCaptured(monster.Id) ||
                     (monster.AcquisitionMethods & (MonsterAcquisitionMethods.SecretEncounter | MonsterAcquisitionMethods.GuardianVictory)) != 0 ||
                     CollectionCapacityError(monster, starterId, monsters).Length > 0) continue;
@@ -228,14 +227,12 @@ namespace Aevareth.Adventure
                     coins: state.Coins - coinsBefore, tickets: ticket ? granted : 0);
             }
 
-            MonsterType type = prize.Kind == DrawRewardKind.Common ? MonsterType.Common : MonsterType.Rare;
-            var available = eligible.FindAll(monster => monster.Type == type);
-            if (available.Count == 0)
+            if (eligible.Count == 0)
             {
                 state.AddCoins(prize.Amount);
                 return new DrawResult(mode, coins: state.Coins - coinsBefore);
             }
-            var companion = available[random.Next(available.Count)];
+            var companion = eligible[random.Next(eligible.Count)];
             bool returning = state.MonsterExperience.ContainsKey(companion.Id);
             state.Capture(companion.Id);
             if (!returning)

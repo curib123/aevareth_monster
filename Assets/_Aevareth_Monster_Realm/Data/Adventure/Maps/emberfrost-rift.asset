@@ -196,7 +196,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Solstice Pard
+    Title: Rimeflare Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -220,7 +220,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: 374ae5cacf21313458ea4be1e2898fd0, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 39efe96864e6e444fa74f5d0e2f30b77, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

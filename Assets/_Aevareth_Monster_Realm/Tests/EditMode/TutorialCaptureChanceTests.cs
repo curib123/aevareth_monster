@@ -177,24 +177,9 @@ namespace Aevareth.Tests.EditMode
             Assert.That(File.ReadAllText(_path), Is.EqualTo(before));
         }
 
-        [TestCase(MonsterType.Legendary)]
-        [TestCase(MonsterType.AncientGuardian)]
-        public void LegendaryAndGuardianRulesAreNeverBypassed(MonsterType type)
+        [Test] public void ARequiredCaptureChallengeIsExcludedFromTheFirstCaptureLesson()
         {
-            _enemy.Type = type;
-            BuyPrisms(1);
-            _session.TutorialCaptureOffered = true;
-            var battle = Battle("start", 0);
-            Assert.That(_session.IsTutorialCaptureTarget(battle), Is.False);
-            Assert.That(battle.EnemyHp, Is.EqualTo(battle.EnemyMaxHp));
-            Assert.That(_session.TryUseBattleItem(battle, Prism, "no"), Is.False, "A full-health " + type + " cannot be captured at all.");
-            Assert.That(battle.Captured, Is.False);
-            Assert.That(_session.Progress.GetItemCount(Prism.Id), Is.EqualTo(1));
-        }
-
-        [Test] public void AHiddenLegendaryNodeIsExcludedEvenForAnEligibleSpecies()
-        {
-            _map.Nodes[0].Legendary = true;
+            _map.Nodes[0].RequiresCapture = true;
             BuyPrisms(1);
             _session.TutorialCaptureOffered = true;
             var battle = Battle("start", 0);

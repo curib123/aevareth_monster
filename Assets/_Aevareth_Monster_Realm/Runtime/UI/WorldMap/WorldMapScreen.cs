@@ -128,6 +128,8 @@ namespace Aevareth.UI
             if(root.SavedProfile.OnboardingStage<JourneyOnboardingStage.Introduction)
             {GildedLoadingScreen.LoadSceneAsync(JourneyStartup.SceneFor(root.SavedProfile));return;}
             _session = root.World;
+            if (!_session.TryClearRemovedRosterBattle(root.Profile.StarterId, _monsterCatalog))
+            { ShowFeedback(_session.LastError); return; }
             if (root.SavedProfile.OnboardingStage >= JourneyOnboardingStage.Complete && _session.HasPendingBattle)
             {
                 SetTravelControls(false);
@@ -206,7 +208,6 @@ namespace Aevareth.UI
         {
             _progression?.Hide();
             _platformerDiscoveryOwner = null;
-            _deferringPlatformerEncounter = false;
             FinishCourseSetup();
             SuspendPlatformerCourse();
             _storyDialogue?.Close();
@@ -383,11 +384,6 @@ namespace Aevareth.UI
         public void OpenWorldSelection()
         {
             if (_isLoading || IsTravelling || IsModalOpen || _worldSelection == null) return;
-            if (IsPlatformerOpen && !_session.TryLeaveWorld(_currentMap))
-            {
-                ShowFeedback(_session.LastError);
-                return;
-            }
             ClosePlatformerCourse();
             _guidedDestinationId=null;_guidedMap=null;
             MapDefinition inspected = _mapIndex >= 0 && _mapIndex < _maps.Length ? _maps[_mapIndex] : _currentMap;
@@ -626,11 +622,6 @@ namespace Aevareth.UI
             if (_storyDialogue != null && _storyDialogue.CoversInput) return;
             if (_isLoading || IsTravelling || IsFirstJourneyBlocking&&!_battleRecoveryRequired || _encounterRoutine!=null || (TryGetComponent<RealmAdventureHost>(out var realm)&&realm.CoversInput)) return;
             MaybeLater();
-            if (IsPlatformerOpen && !_session.TryLeaveWorld(_currentMap))
-            {
-                ShowFeedback(_session.LastError);
-                return;
-            }
             Navigate(_homeScenePath);
         }
 
@@ -715,7 +706,6 @@ namespace Aevareth.UI
 
         private void ShowEncounter()
         {
-            if (_deferringPlatformerEncounter) return;
             EncounterContext encounter = _session != null ? _session.Encounter : null;
             if (encounter == null) return;
             if (_session.ScenariosEnabled)
@@ -732,11 +722,7 @@ namespace Aevareth.UI
                 }
                 if (_storyDialogue.IsOpen) return;
                 _battleRecoveryRequired = false;
-                bool hiddenLegendary = WorldSession.HiddenLegendary(encounter.Node) != null;
-                string introduction = hiddenLegendary
-                    ? (string.IsNullOrWhiteSpace(encounter.Node.Dialogue) ? encounter.Enemy.DisplayName + " emerges from its hidden refuge." : encounter.Node.Dialogue) +
-                        "\nUse a " + Elements.DisplayName(encounter.Enemy.Element) + " Prism at 1% of its maximum HP or less (round up). If it faints, leave and revisit this world to try again."
-                    : "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
+                string introduction = "A wild " + encounter.Enemy.DisplayName + " appeared!  Level " + encounter.Level +
                         ". Prepare for battle or try to capture this companion.";
                 _storyDialogue.Open(new[] { new DialogueLine { Speaker = encounter.Enemy.DisplayName,
                     Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),
@@ -799,9 +785,6 @@ namespace Aevareth.UI
                     string.IsNullOrWhiteSpace(step.Prompt) ? step.Objective : step.Prompt));
             string introduction = enemyName + "  /  LEVEL " + encounter.Level + "\n" +
                 (encounter.IsTrainer ? "Prepare for this challenge." : "Prepare for battle.");
-            if (!encounter.IsTrainer && encounter.Enemy.Type == MonsterType.Legendary)
-                introduction += "\nUse a " + Elements.DisplayName(encounter.Enemy.Element) +
-                    " Prism at 1% of its maximum HP or less (round up).";
             if (!encounter.IsTrainer && definition?.RespawnPolicy == ScenarioEncounterRespawnPolicy.RetryUntilCaptured)
                 introduction += "\nIf it faints, return to this encounter to try again.";
             conversation.Add(new DialogueLine { Speaker = enemyName, Portrait = encounter.Enemy.GetFrontForStage(encounter.Stage),

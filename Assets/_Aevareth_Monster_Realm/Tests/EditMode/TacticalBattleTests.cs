@@ -41,35 +41,6 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RarityAdvantageAppliesOnlyWhenAttackerOutranksDefenderAndNeverForAncientGuardians()
-        {
-            BattleSkill move = BattleSkills.ForElement(MapElement.Grass)[0];
-            int Damage(MonsterType attackerType, MonsterType defenderType)
-            {
-                MonsterDefinition player = Monster(MapElement.Grass, 1000, 100);
-                MonsterDefinition enemy = Monster(MapElement.Grass, 1000, 1);
-                player.Type = attackerType; enemy.Type = defenderType;
-                var battle = new BattleState(player, enemy, false, 0, 1, 1, null,
-                    new MonsterStats(1000, 100, 0, 0f), new[] { move });
-                return battle.PreviewSkillDamage(0);
-            }
-            int commonBase = Damage(MonsterType.Common, MonsterType.Common);
-            // One-tier and two-tier advantages match GameBalance.RarityAdvantageOneTierPercent/TwoTierPercent exactly.
-            Assert.That(Damage(MonsterType.Rare, MonsterType.Common), Is.EqualTo((commonBase * 108 + 50) / 100));
-            Assert.That(Damage(MonsterType.Legendary, MonsterType.Rare), Is.EqualTo((commonBase * 108 + 50) / 100));
-            Assert.That(Damage(MonsterType.Legendary, MonsterType.Common), Is.EqualTo((commonBase * 112 + 50) / 100));
-            // Equal rarity, and a lower-rarity attacker, never change damage.
-            Assert.That(Damage(MonsterType.Rare, MonsterType.Rare), Is.EqualTo(commonBase));
-            Assert.That(Damage(MonsterType.Legendary, MonsterType.Legendary), Is.EqualTo(commonBase));
-            Assert.That(Damage(MonsterType.Common, MonsterType.Rare), Is.EqualTo(commonBase));
-            Assert.That(Damage(MonsterType.Common, MonsterType.Legendary), Is.EqualTo(commonBase));
-            Assert.That(Damage(MonsterType.Rare, MonsterType.Legendary), Is.EqualTo(commonBase));
-            // An Ancient Guardian on either side is excluded entirely, regardless of the opposing rarity.
-            Assert.That(Damage(MonsterType.Legendary, MonsterType.AncientGuardian), Is.EqualTo(commonBase));
-            Assert.That(Damage(MonsterType.AncientGuardian, MonsterType.Common), Is.EqualTo(commonBase));
-        }
-
-        [Test]
         public void BuffsDoNotDamageOrTriggerHealingPassives()
         {
             MonsterDefinition player = Monster(MapElement.Grass, 1000, 8);

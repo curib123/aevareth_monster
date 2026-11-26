@@ -88,10 +88,7 @@ namespace Aevareth.UI
             }
             _products.sizeDelta=new Vector2(0,Mathf.Max(_productHeight,Mathf.CeilToInt(index/(float)Mathf.Max(1,_productColumns))*(_productHeight+_productGap)-_productGap));
             _selection.SetActive(false);_guidance.gameObject.SetActive(true);
-            BattleState battle = _previewSession != null ? _previewBattle : _owner.State;
-            _guidance.text = battle != null && battle.IsWildLegendary
-                ? $"Use a {Elements.DisplayName(battle.EnemyElement)} Prism while this Legendary is alive at {battle.LegendaryCaptureHpThreshold} HP or less."
-                : "Choose an item. Accepted use takes one turn.";
+            _guidance.text = "Choose an item. Accepted use takes one turn.";
             _scroll.StopMovement();_scroll.verticalNormalizedPosition=1;
             _owner.GetComponent<BattleStageLayout>()?.RefreshItemDrawerLayout();Navigate();CommerceUi.Focus(_buttons.Count>0?_buttons[0]:_close);AevarethUiRuntime.PlayCue("sfx_ui_modal_open");
             _revealedFocus=EventSystem.current!=null?EventSystem.current.currentSelectedGameObject:null;
@@ -141,12 +138,8 @@ namespace Aevareth.UI
             _selectedEffect.text = item.Description;
             if (item.IsPrism)
             {
-                BattleState battle = _previewSession != null ? _previewBattle : _owner.State;
-                float chance = _previewSession != null ? (float)battle.PrismChance(item.PrismElement) : _owner.PrismCaptureChance(item);
-                string odds = Mathf.RoundToInt(chance * 100f) + "% capture chance";
-                _selectedEffect.text = battle != null && battle.IsWildLegendary
-                    ? $"{odds} · {battle.EnemyHp}/{battle.EnemyMaxHp} HP"
-                    : chance > 0f ? odds + " · Works on every legal wild" : odds;
+                float chance = _previewSession != null ? (float)_previewBattle.PrismChance(item.PrismElement) : _owner.PrismCaptureChance(item);
+                _selectedEffect.text = Mathf.RoundToInt(chance * 100f) + "% capture chance";
             }
             bool chooseTarget = _previewSession == null && _owner.State != null && _owner.State.PlayerPartyCount > 1 &&
                 item.TargetsCompanion;

@@ -31,20 +31,10 @@ MonoBehaviour:
   - psychic-orbitfall-breaker
   - poison-venom-rupture
   SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
-  Front: {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
-  Back: {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
-  - {fileID: 21300000, guid: 9912a1b59373fd049a9e48252fa17cf7, type: 3}
-  - {fileID: 21300000, guid: 52d5d347d2d996843b39c976a7bd69ad, type: 3}
-  - {fileID: 21300000, guid: 2ecbcada0eed8e543b084d27bf1d7734, type: 3}
-  - {fileID: 21300000, guid: 2e6fa2c6655e7464fba9dd499561e2d8, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 671ca28ddea0d024da98af71fec7efe6, type: 3}
-  - {fileID: 21300000, guid: 9912a1b59373fd049a9e48252fa17cf7, type: 3}
-  - {fileID: 21300000, guid: 52d5d347d2d996843b39c976a7bd69ad, type: 3}
-  - {fileID: 21300000, guid: 2ecbcada0eed8e543b084d27bf1d7734, type: 3}
-  - {fileID: 21300000, guid: 2e6fa2c6655e7464fba9dd499561e2d8, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -81,8 +71,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 4
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

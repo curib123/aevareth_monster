@@ -36,14 +36,14 @@ namespace Aevareth.Tests.EditMode
 
 
         [Test]
-        public void SavedDrawRevealOwnsARarityGlowBehindTheRewardThatNeverBlocksInput()
+        public void SavedDrawRevealOwnsARewardGlowBehindTheRewardThatNeverBlocksInput()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "Prefabs/UI/CommerceShell.prefab");
             var view = prefab.GetComponentInChildren<Aevareth.UI.WayfarerDrawView>(true);
             Assert.That(view, Is.Not.Null);
             var fields = new SerializedObject(view);
-            var glow = fields.FindProperty("_rarityGlow").objectReferenceValue as UnityEngine.UI.Image;
-            Assert.That(glow, Is.Not.Null, "The rarity glow is authored in the shared shell, not created at runtime.");
+            var glow = fields.FindProperty("_revealGlow").objectReferenceValue as UnityEngine.UI.Image;
+            Assert.That(glow, Is.Not.Null, "The reward glow is authored in the shared shell, not created at runtime.");
             Assert.That(glow.raycastTarget, Is.False);
             Assert.That(glow.sprite, Is.Not.Null);
             var sealedReward = ((GameObject)fields.FindProperty("_sealedReward").objectReferenceValue).transform;
@@ -51,8 +51,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(glow.transform.parent, Is.SameAs(sealedReward.parent));
             Assert.That(glow.transform.GetSiblingIndex(), Is.LessThan(sealedReward.GetSiblingIndex()), "Behind the sealed medallion.");
             Assert.That(glow.transform.GetSiblingIndex(), Is.LessThan(revealedReward.GetSiblingIndex()), "Behind the revealed reward.");
-            Assert.That(fields.FindProperty("_rarityColors").arraySize, Is.EqualTo(3));
-            Assert.That(fields.FindProperty("_rarityCues").arraySize, Is.EqualTo(3));
+            Assert.That(fields.FindProperty("_revealColor").colorValue.a, Is.GreaterThan(0f));
+            Assert.That(fields.FindProperty("_revealCue").stringValue, Is.Not.Empty);
         }
     }
 }

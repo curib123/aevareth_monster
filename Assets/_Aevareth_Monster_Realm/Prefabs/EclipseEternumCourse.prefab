@@ -28704,8 +28704,8 @@ Transform:
   m_GameObject: {fileID: 4732863837553612521}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0022244405, y: -0.75635594, z: 0}
-  m_LocalScale: {x: 0.44491526, y: 0.44491526, z: 0.44491526}
+  m_LocalPosition: {x: -0, y: -1.0944444, z: 0}
+  m_LocalScale: {x: 0.5555555, y: 0.5555555, z: 0.5555555}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2210425832207616579}
@@ -30004,7 +30004,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4905681959204498129}
-  m_Text: Eclipse Paladin
+  m_Text: Umbrahale Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -37284,7 +37284,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6350890975930268644}
-  m_Text: Eclipse Paladin
+  m_Text: Umbrahale Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -38566,8 +38566,8 @@ Transform:
   m_GameObject: {fileID: 6654363086976943364}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00006107867, y: 0.020460479, z: 0}
-  m_LocalScale: {x: 0.9879645, y: 0.98796445, z: 1}
+  m_LocalPosition: {x: 0, y: 0.5139127, z: 0}
+  m_LocalScale: {x: 0.73913056, y: 0.73913056, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8131669795269940861}
@@ -38621,7 +38621,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 33233ce386e6e5244b527771ca1cd4d8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7f4273cd7aa00a743ae39f49dd18e48b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

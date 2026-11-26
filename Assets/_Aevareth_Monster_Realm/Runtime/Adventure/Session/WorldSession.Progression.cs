@@ -30,6 +30,7 @@ namespace Aevareth.Adventure
             {
                 var monster = Array.Find(catalog, candidate => candidate != null && candidate.Id == pending.monsterId);
                 if (monster == null) continue;
+                if (monster.IsRemovedFromRoster) { discarded.Add(pending.monsterId); continue; }
                 MonsterProgressionRecord.DiscardUnpresentable(monster, pending, Progress);
                 if (pending.IsEmpty) { discarded.Add(pending.monsterId); continue; }
                 records.Add(MonsterProgressionRecord.Restore(monster, Progress, pending));
@@ -137,7 +138,8 @@ namespace Aevareth.Adventure
                     record.afterExperience = MonsterGrowth.MigrateExperience(record.afterExperience, sourceCurve, GameBalance.Current.ExperienceCurve);
                     if (record.beforeExperience == record.afterExperience) continue;
                 }
-                yield return record;
+                record.evolutionStages.RemoveAll(stage => stage > MonsterGrowth.MaxEvolutionStage);
+                if (!record.IsEmpty) yield return record;
             }
         }
 

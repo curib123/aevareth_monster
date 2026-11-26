@@ -40,27 +40,29 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void PublicRosterKeepsCommonLegendaryAndGuardiansWhileRetainingAllRareFormsForOldSaves()
+        public void PublicRosterUsesOnlyTheExistingWorldPools()
         {
             var definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).ToArray();
             var retired = definitions.Where(monster => monster.IsRetired).ToArray();
-            Assert.That(retired.Length, Is.EqualTo(10));
-            Assert.That(retired, Is.EquivalentTo(definitions.Where(monster => monster.Type == MonsterType.Rare)));
-            Assert.That(retired.All(monster => monster.EvolutionFront.Length == 5 &&
-                monster.EvolutionFront.All(sprite => sprite != null)), Is.True);
+            var removed = definitions.Where(monster => monster.IsRemovedFromRoster).ToArray();
+            Assert.That(removed.Length, Is.EqualTo(34));
+            Assert.That(retired.Except(removed).Count(), Is.EqualTo(10));
+            Assert.That(removed.All(monster => monster.Front == null && monster.Back == null &&
+                monster.EvolutionFront.Length == 0 && monster.EvolutionBack.Length == 0), Is.True);
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "/Data" })
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<MapDefinition>).ToArray();
             foreach (var map in maps)
             {
+                Assert.That(map.EncounterPool.Length, Is.EqualTo(WorldIds.Contains(map.Id) ? 5 : 1), map.Id);
+                Assert.That(map.EncounterPool.Distinct().Count(), Is.EqualTo(map.EncounterPool.Length), map.Id);
                 var monsters = map.EncounterPool.Concat(map.Nodes.Where(node => node != null)
                     .SelectMany(node => node.WildPool.Concat(new[] { node.FixedMonster, node.TrainerMonster })));
                 Assert.That(monsters.Any(monster => monster != null && monster.IsRetired), Is.False, map.Id);
             }
             var codex = new MonsterCodexIndex(definitions, maps, new WorldProgress(), "leafkit");
             Assert.That(codex.Entries.Select(entry => entry.Monster), Is.EquivalentTo(definitions.Except(retired)));
-            Assert.That(codex.Entries.GroupBy(entry => entry.Monster.Type).Select(group => (group.Key, group.Count())),
-                Is.EquivalentTo(new[] { (MonsterType.Common, 65), (MonsterType.Legendary, 10), (MonsterType.AncientGuardian, 24) }));
+            Assert.That(codex.Entries.Count, Is.EqualTo(65));
         }
 
         private readonly List<string> _legacyRouteFolders = new List<string>();
@@ -97,7 +99,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(maps.Select(map => map.Element), Is.EquivalentTo(Elements.All));
             foreach (MapDefinition map in maps)
             {
-                var fieldNodes = map.Nodes.Where(node => node.Id != VerdantSecretEncounterAuthoring.LocationId).ToArray();
+                var fieldNodes = map.Nodes.Where(node => !node.IsRetired).ToArray();
                 Assert.That(map.MapArt, Is.Not.Null, map.Id);
                 Assert.That(map.BattleArt, Is.Not.Null, map.Id);
                 Assert.That(map.EncounterPool, Has.Length.EqualTo(5), map.Id);
@@ -109,16 +111,16 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(AssetDatabase.GetAssetPath(map.BattleArt), Is.EqualTo(ElementalWorldContent.BattleArtPath(map.Id)),
                     "Every realm must retain its own arena painting.");
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.None), Is.GreaterThanOrEqualTo(6));
-                var ordinaryHabitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && !node.Legendary &&
+                var ordinaryHabitats = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture &&
                     new[] { "wild-meadow", "wild-canopy", "wild-ruins" }.Contains(node.Id)).ToArray();
                 Assert.That(ordinaryHabitats, Has.Length.EqualTo(3), "Retain the three ordinary native habitats.");
-                var legendary = fieldNodes.Where(node => node.Trigger == NodeTrigger.Wild && node.Legendary &&
+                var investigation = fieldNodes.Where(node => node.Trigger == NodeTrigger.Wild && node.RequiresCapture &&
                     node.AdventureRequiredFlags.Contains(AdventureFlags.EpilogueDone)).ToArray();
-                Assert.That(legendary, Has.Length.EqualTo(1), "Each realm adds one separate postgame capture investigation.");
-                Assert.That(legendary[0].WildPool, Has.Length.EqualTo(1));
-                Assert.That(map.EncounterPool, Does.Contain(legendary[0].WildPool[0]));
-                Assert.That(legendary[0].CaptureResistance, Is.GreaterThan(1f));
-                Assert.That(legendary[0].AdventureRequiredFlags, Does.Contain(AdventureFlags.EpilogueDone));
+                Assert.That(investigation, Has.Length.EqualTo(1), "Each realm adds one separate postgame capture investigation.");
+                Assert.That(investigation[0].WildPool, Has.Length.EqualTo(1));
+                Assert.That(map.EncounterPool, Does.Contain(investigation[0].WildPool[0]));
+                Assert.That(investigation[0].CaptureResistance, Is.GreaterThan(1f));
+                Assert.That(investigation[0].AdventureRequiredFlags, Does.Contain(AdventureFlags.EpilogueDone));
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && node.IsStory), Is.EqualTo(2));
                 bool lanternRealm = map.Element == MapElement.Grass || map.Element == MapElement.Water;
                 Assert.That(map.Nodes.Count(node => node.Trigger == NodeTrigger.Npc && !node.IsStory), Is.GreaterThanOrEqualTo(lanternRealm ? 2 : 1));
@@ -206,20 +208,22 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RuntimeCatalogReferencesAllProductionFamiliesAndEveryProducedEvolutionView()
+        public void MonsterDefinitionsRetainEveryRemainingProductionForm()
         {
             MonsterDefinition[] definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "/Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             ElementalWorldContent.ProductionMonster[] production = ElementalWorldContent.ReadProductionMonsters();
-            Assert.That(definitions.Select(monster => monster.Id), Is.EquivalentTo(production.Select(monster => monster.id)));
-            Assert.That(production.Count(family => ElementalWorldContent.ProductionType(family) == MonsterType.Common), Is.EqualTo(50));
-            Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(production.Length),
+            Assert.That(definitions.Where(monster => !monster.IsRemovedFromRoster).Select(monster => monster.Id),
+                Is.EquivalentTo(production.Select(monster => monster.id)));
+            Assert.That(production.Count(family => !family.retired), Is.EqualTo(65));
+            Assert.That(definitions.Select(monster => monster.FamilyDescription).Distinct().Count(), Is.EqualTo(definitions.Length),
                 "Each monster family should have its own story.");
             int forms = 0;
             foreach (ElementalWorldContent.ProductionMonster family in production)
             {
                 MonsterDefinition definition = definitions.Single(monster => monster.Id == family.id);
-                Assert.That(definition.Type, Is.EqualTo(ElementalWorldContent.ProductionType(family)), family.id + " classification");
+                Assert.That(definition.IsRemovedFromRoster, Is.False, family.id);
+                Assert.That(definition.IsRetired, Is.EqualTo(family.retired), family.id);
                 Assert.That(definition.FamilyDescription, Is.Not.Null.And.Not.Empty, family.id + " family story");
                 Assert.That(definition.FamilyDescription.Trim().Length, Is.InRange(40, 240), family.id + " family story length");
                 Assert.That(definition.EvolutionFront.Length, Is.EqualTo(family.finalStage), family.id);
@@ -236,164 +240,21 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(definition.Back, Is.SameAs(definition.EvolutionBack[0]));
                 Assert.That(definition.Defence, Is.GreaterThanOrEqualTo(0));
                 Assert.That(definition.CritPercent, Is.InRange(0, 50));
-                string expectedElement = family.element == "land" ? "Grass" : char.ToUpperInvariant(family.element[0]) + family.element.Substring(1);
-                Assert.That(Elements.DisplayName(definition.Element), Is.EqualTo(expectedElement));
+                Assert.That(definition.Element, Is.EqualTo(ElementalWorldContent.ProductionElement(family)));
             }
             Assert.That(forms, Is.EqualTo(production.Sum(family => family.finalStage)));
         }
 
         [Test]
-        public void ExpandedManifestKeepsOnlyTheFiveCommonFamiliesInEachWorldPool()
+        public void ManifestKeepsRetainedArtworkOutOfExistingWorldPools()
         {
-            var common = ElementalWorldContent.ReadProductionMonsters()
-                .Where(item => ElementalWorldContent.ProductionType(item) == MonsterType.Common).ToArray();
-            var before = ElementalWorldContent.SpeciesByElement(common);
-            string[] elements = common.Select(item => item.element).Distinct().ToArray();
-            var additions = elements.SelectMany(element => new[] { "Rare", "Legendary", "Ancient/Guardian" }
-                .Select(type => new ElementalWorldContent.ProductionMonster
-                {
-                    id = "test-" + type.Replace("/", "-") + "-" + element,
-                    name = type, element = element, type = type, finalStage = 5, ready = true
-                })).ToArray();
-            var expanded = common.Concat(additions).ToArray();
-            Assert.That(expanded.Length, Is.EqualTo(80));
-            Assert.DoesNotThrow(() => ElementalWorldContent.ValidateProductionMonsters(expanded));
-            var after = ElementalWorldContent.SpeciesByElement(expanded);
-            Assert.That(after.Length, Is.EqualTo(before.Length));
-            for (int i = 0; i < before.Length; i++) Assert.That(after[i], Is.EqualTo(before[i]));
-            Assert.That(additions.Count(item => ElementalWorldContent.ProductionType(item) == MonsterType.AncientGuardian), Is.EqualTo(10));
-            var invalid = expanded.Concat(new[] { new ElementalWorldContent.ProductionMonster
-            { id = "duplicate-rare-land", element = "land", type = "Rare", finalStage = 5, ready = true } }).ToArray();
-            Assert.Throws<System.InvalidOperationException>(() => ElementalWorldContent.ValidateProductionMonsters(invalid));
-        }
-
-        [Test]
-        public void ExpandedManifestWriterRetainsEveryOriginalFamilyAndItsMetadata()
-        {
-            var baseline=new ElementalWorldContent.ProductionManifest { monsters=ElementalWorldContent.ReadProductionMonsters()
-                .Where(item=>ElementalWorldContent.ProductionType(item)==MonsterType.Common).ToArray() };
-            string entries=JsonUtility.ToJson(baseline);
-            entries=entries.Substring(entries.IndexOf('['),entries.LastIndexOf(']')-entries.IndexOf('[')+1);
-            entries=entries.Replace("{\"id\":", "{\"inspection\":{\"note\":\"preserve metadata\"},\"id\":");
-            string source="{\"production\":{\"familyCount\":50,\"targetStageCount\":250,\"targetSpriteCount\":500,"+
-                "\"readySpriteCount\":500,\"readyFamilyCount\":50,\"readyComparisonCount\": 50,\"1254x1254\":500,\"complete\": true},\"monsters\":"+entries+"}";
-            var owner=typeof(ExpandedMonsterContentAuthoring);
-            var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
-            var familyType=owner.GetNestedType("Family",System.Reflection.BindingFlags.NonPublic);
-            var families=System.Array.CreateInstance(familyType,30);
-            string[] elements={"land","water","fire","air","electric","ice","light","dark","poison","psychic"};
-            var types=new[]{MonsterType.Rare,MonsterType.Legendary,MonsterType.AncientGuardian};
-            for(int i=0;i<families.Length;i++)
-            {
-                var family=System.Activator.CreateInstance(familyType,true);
-                familyType.GetField("Id").SetValue(family,"test-"+i);
-                familyType.GetField("Name").SetValue(family,"Test "+i);
-                familyType.GetField("ElementName").SetValue(family,elements[i/3]);
-                familyType.GetField("Type").SetValue(family,types[i%3]);
-                families.SetValue(family,i);
-            }
-            var endMethod=owner.GetMethod("FindMatchingArrayEnd",flags);
-            int start=source.IndexOf('[',source.IndexOf("\"monsters\"",System.StringComparison.Ordinal));
-            int end=(int)endMethod.Invoke(null,new object[]{source,start});
-            string originalEntries=source.Substring(start,end-start).TrimEnd();
-            string expanded=(string)owner.GetMethod("AppendManifest",flags).Invoke(null,new object[]{source,families});
-            Assert.That(expanded,Does.Contain(originalEntries),"Original family metadata must remain byte-for-byte intact.");
-            var decoded=JsonUtility.FromJson<ElementalWorldContent.ProductionManifest>(expanded);
-            Assert.That(decoded.monsters.Length,Is.EqualTo(80));
-            Assert.DoesNotThrow(()=>ElementalWorldContent.ValidateProductionMonsters(decoded.monsters));
-            Assert.That(expanded,Does.Contain("\"readyComparisonCount\": 50"));
-            Assert.That(expanded,Does.Contain("\"complete\": false"));
-        }
-
-        [Test]
-        public void ExpandedMonsterPreflightRejectsMissingSpritesWithoutChangingTheManifest()
-        {
-            string manifestPath=Root+"/Art/Monsters/manifest.json";
-            string before=System.IO.File.ReadAllText(manifestPath);
-            var owner=typeof(ExpandedMonsterContentAuthoring);
-            var familyType=owner.GetNestedType("Family",System.Reflection.BindingFlags.NonPublic);
-            var family=System.Activator.CreateInstance(familyType,true);
-            familyType.GetField("Id").SetValue(family,"missing-test-"+System.Guid.NewGuid().ToString("N"));
-            var families=System.Array.CreateInstance(familyType,1);families.SetValue(family,0);
-            var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>
-                owner.GetMethod("ValidatePngs",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)
-                    .Invoke(null,new object[]{families}));
-            Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
-            Assert.That(error.InnerException.Message,Does.Contain("Missing produced sprite"));
-            Assert.That(System.IO.File.ReadAllText(manifestPath),Is.EqualTo(before));
-        }
-
-        [Test]
-        public void ExpandedProgressionAssignmentRejectsDirtyTargets()
-        {
-            var monster=ScriptableObject.CreateInstance<MonsterDefinition>();
-            try
-            {
-                monster.Id="dirty-target";EditorUtility.SetDirty(monster);
-                var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("RequireCleanProgressionTarget",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-                var error=Assert.Throws<System.Reflection.TargetInvocationException>(()=>method.Invoke(null,new object[]{monster}));
-                Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
-                Assert.That(monster.Id,Is.EqualTo("dirty-target"));
-            }
-            finally { UnityEngine.Object.DestroyImmediate(monster); }
-        }
-
-        [Test]
-        public void ExpandedProgressionsPreserveSkillSetsOpeningWithoutDuplicates()
-        {
-            var reference=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root+"/Data/Adventure/Monsters/leafkit.asset");
-            var baseline=reference.SkillProgression;
-            var used=new System.Collections.Generic.HashSet<string> { string.Join(",",baseline) };
-            var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("CreateUniqueProgression",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-            Assert.That(method,Is.Not.Null);
-            for(int family=0;family<3;family++)
-            {
-                var result=(string[])method.Invoke(null,new object[]{baseline,used});
-                Assert.That(result,Is.EquivalentTo(baseline));
-                Assert.That(result[0],Is.EqualTo(baseline[0]));
-                Assert.That(used.Contains(string.Join(",",result)),Is.True);
-            }
-            Assert.That(used.Count,Is.EqualTo(1),
-                "Eight completed abilities are intentionally shared until more are authored.");
-        }
-
-        [TestCase(TextureImporterType.Sprite, SpriteImportMode.Single, false)]
-        [TestCase(TextureImporterType.Sprite, SpriteImportMode.Multiple, true)]
-        [TestCase(TextureImporterType.Default, SpriteImportMode.Single, true)]
-        public void ExpandedSpritePreflightDetectsImportIdentityChanges(TextureImporterType type, SpriteImportMode mode, bool expected)
-        {
-            var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("RequiresIdentityChange",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-            Assert.That((bool)method.Invoke(null,new object[]{type,mode}),Is.EqualTo(expected));
-        }
-
-        [Test]
-        public void ExpandedSpritePreflightRejectsAnySerializedConsumerBeforeChangingIdentity()
-        {
-            string folderName="ExpandedSpritePreflight-"+System.Guid.NewGuid().ToString("N");
-            string folder="Assets/"+folderName;
-            var method=typeof(ExpandedMonsterContentAuthoring).GetMethod("ValidateImportDependencies",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
-            try
-            {
-                AssetDatabase.CreateFolder("Assets",folderName);
-                string texturePath=folder+"/texture.asset";
-                var texture=new Texture2D(2,2);
-                AssetDatabase.CreateAsset(texture,texturePath);
-                AssetDatabase.SaveAssets();
-                Assert.DoesNotThrow(() => method.Invoke(null, new object[] { new[] { texturePath }, new[] { texturePath } }));
-
-                var shader=Shader.Find("Sprites/Default");
-                Assert.That(shader,Is.Not.Null);
-                var material=new Material(shader) { mainTexture=texture };
-                string materialPath=folder+"/consumer.mat";
-                AssetDatabase.CreateAsset(material,materialPath);
-                AssetDatabase.SaveAssets();
-                var error = Assert.Throws<System.Reflection.TargetInvocationException>(() =>
-                    method.Invoke(null, new object[] { new[] { texturePath }, new[] { texturePath, materialPath } }));
-                Assert.That(error.InnerException,Is.TypeOf<System.InvalidOperationException>());
-                Assert.That(error.InnerException.Message,Does.Contain(texturePath).And.Contain(materialPath));
-                Assert.That(AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath),Is.Not.Null);
-            }
-            finally { AssetDatabase.DeleteAsset(folder); }
+            var production = ElementalWorldContent.ReadProductionMonsters();
+            var pools = ElementalWorldContent.SpeciesByElement(production);
+            var retired = production.Where(family => family.retired).Select(family => family.id).ToArray();
+            Assert.That(retired, Has.Length.EqualTo(10));
+            Assert.That(pools, Has.Length.EqualTo(10));
+            Assert.That(pools.All(pool => pool.Length == 5), Is.True);
+            Assert.That(pools.SelectMany(pool => pool).Intersect(retired), Is.Empty);
         }
 
         [TestCase("verdant-reach")]
@@ -476,7 +337,7 @@ namespace Aevareth.Tests.EditMode
         public void WildHabitatsCoverEveryNativeSpeciesAndRiseInDifficulty(string id)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "/Data/Adventure/Maps/" + id + ".asset");
-            var habitats = map.Nodes.Where(n=>n.Trigger == NodeTrigger.Wild && !n.Legendary).ToArray();
+            var habitats = map.Nodes.Where(n=>n.Trigger == NodeTrigger.Wild && !n.RequiresCapture).ToArray();
             var ordinary = habitats.Where(n => new[]{"wild-meadow","wild-canopy","wild-ruins"}.Contains(n.Id)).ToArray();
             Assert.That(ordinary.Select(n=>n.Id), Is.EquivalentTo(new[]{"wild-meadow","wild-canopy","wild-ruins"}));
             Assert.That(habitats.Length, Is.GreaterThanOrEqualTo(ordinary.Length));

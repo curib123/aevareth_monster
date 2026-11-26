@@ -60268,8 +60268,8 @@ Transform:
   m_GameObject: {fileID: 3597730716827450985}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.7595745, z: 0}
-  m_LocalScale: {x: 0.44680852, y: 0.44680852, z: 0.44680852}
+  m_LocalPosition: {x: 0.032926828, y: -0.86341465, z: 0}
+  m_LocalScale: {x: 0.36585367, y: 0.36585367, z: 0.36585367}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8956864901581656721}
@@ -68376,8 +68376,8 @@ Transform:
   m_GameObject: {fileID: 4309481172990565101}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.36459926, z: 0}
-  m_LocalScale: {x: 1.2144703, y: 1.2144703, z: 1}
+  m_LocalPosition: {x: -0.017137244, y: 0.44952384, z: 0}
+  m_LocalScale: {x: 0.8095238, y: 0.8095238, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 159191706143004210}
@@ -68431,7 +68431,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 7b4a07c87444d2541ba8eb1d5c88d575, type: 3}
+  m_Sprite: {fileID: -2690792559708188323, guid: da296323a1d801e4a8bd96fbfab998ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

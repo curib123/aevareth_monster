@@ -187,7 +187,7 @@ namespace Aevareth.UI
                         layer.StageCount = shot.Stages.Length;
                         layer.StageRank = UnityEngine.Random.Range(0, shot.Stages.Length);
                         monster = shot.Stages[layer.StageRank];
-                        if (layer.StageRank < shot.StageNumbers.Length) layer.StageNumber = Mathf.Clamp(shot.StageNumbers[layer.StageRank], 1, 5);
+                        if (layer.StageRank < shot.StageNumbers.Length) layer.StageNumber = Mathf.Clamp(shot.StageNumbers[layer.StageRank], 1, StageSize.Length);
                         if (layer.StageRank < shot.Visible.Length && shot.Visible[layer.StageRank].width > .01f && shot.Visible[layer.StageRank].height > .01f)
                             layer.MonsterVisible = shot.Visible[layer.StageRank];
                     }
@@ -199,7 +199,7 @@ namespace Aevareth.UI
         }
 
         // The shared presentation policy's stage multipliers (docs/monster-sizing.md), so a later form stands taller.
-        private static readonly float[] StageSize = { .5f, .67f, .85f, 1.1f, 1.4f };
+        private static readonly float[] StageSize = { .5f, .67f, .85f };
         // Side-to-side pan as a share of the screen width, and the extra scale that keeps it covered:
         // each side gains (PanOverscan / 2) of the width, which exceeds the largest pan.
         private const float PanShare = .016f, PanOverscan = .04f;

@@ -31,20 +31,10 @@ MonoBehaviour:
   - water-tidal-hammerfin
   - grass-rootbind-crush
   SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
-  Front: {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
-  Back: {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
-  - {fileID: 21300000, guid: 7c232270709de8e4b93423855abc37bb, type: 3}
-  - {fileID: 21300000, guid: 0a33c489e38cf364196f1973dc682cb4, type: 3}
-  - {fileID: 21300000, guid: a2920982ab7fc1241b367f9f6393d33d, type: 3}
-  - {fileID: 21300000, guid: 619abcbde9a3b10458b8271f3c667d08, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 297f386b55caca243a30d9a47116fb6d, type: 3}
-  - {fileID: 21300000, guid: 7c232270709de8e4b93423855abc37bb, type: 3}
-  - {fileID: 21300000, guid: 0a33c489e38cf364196f1973dc682cb4, type: 3}
-  - {fileID: 21300000, guid: a2920982ab7fc1241b367f9f6393d33d, type: 3}
-  - {fileID: 21300000, guid: 619abcbde9a3b10458b8271f3c667d08, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -81,8 +71,7 @@ MonoBehaviour:
   Defence: 6
   CritPercent: 5
   Passive: 2
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

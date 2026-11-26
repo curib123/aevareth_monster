@@ -87,18 +87,17 @@ namespace Aevareth.Adventure
     public sealed class BattleEnemyFighterSnapshot
     {
         public string monsterId;
-        public int level,stage,skillSeed,strategy,difficultyTier,rarity;
+        public int level,stage,skillSeed,strategy,difficultyTier;
         public float captureResistance;
-        public bool legendary;
         public BattleStatsSnapshot stats;
         public BattleFighterSnapshot fighter;
         public BattleMoveSnapshot[] moves;
         internal bool IsValid => !string.IsNullOrEmpty(monsterId)&&monsterId.Length<=128&&level>=1&&level<=100&&stage>=0&&stage<=5&&skillSeed>=0&&
-            strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&rarity>=0&&rarity<=2&&
+            strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&
             !float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&
             stats!=null&&stats.IsValid&&fighter!=null&&fighter.Valid(true)&&fighter.hp<=stats.hp&&BattleSnapshot.ValidMoves(moves,0);
         internal BattleEnemyFighterSnapshot Copy()=>new BattleEnemyFighterSnapshot{monsterId=monsterId,level=level,stage=stage,skillSeed=skillSeed,
-            strategy=strategy,difficultyTier=difficultyTier,rarity=rarity,captureResistance=captureResistance,legendary=legendary,
+            strategy=strategy,difficultyTier=difficultyTier,captureResistance=captureResistance,
             stats=stats?.Copy(),fighter=fighter?.Copy(),moves=BattleSnapshot.CopyMoves(moves)};
     }
     [Serializable]
@@ -107,9 +106,8 @@ namespace Aevareth.Adventure
         public int version=2,seed,randomPosition,turn,playerLevel,enemyLevel,enemySkillSeed;
         // Separate from the single/party checkpoint format; zero is a legacy level-derived form.
         public int formVersion,playerStage,enemyStage;
-        public int strategy,difficultyTier,rarity;
+        public int strategy,difficultyTier;
         public float captureResistance=1;
-        public bool legendary;
         public BattleStatsSnapshot playerStats,enemyStats;
         public CombatRuleSnapshot rules;
         public bool trainer;
@@ -123,10 +121,23 @@ namespace Aevareth.Adventure
         public BattleEnemyFighterSnapshot[] enemyTeam;
         public int activeEnemyIndex;
         public bool IsValid => (version==1||version==2||version==3)&&ValidStage(playerStage)&&ValidStage(enemyStage)&&
-            (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&rarity>=0&&rarity<=2&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
+            (version==1||(strategy>=0&&strategy<=4&&difficultyTier>=0&&difficultyTier<=5&&!float.IsNaN(captureResistance)&&!float.IsInfinity(captureResistance)&&captureResistance>=0&&captureResistance<=3&&playerStats!=null&&playerStats.IsValid&&enemyStats!=null&&enemyStats.IsValid&&rules!=null&&rules.IsValid))&&randomPosition>=0&&randomPosition<=1000000&&turn>=0&&playerLevel>=1&&playerLevel<=100&&enemyLevel>=1&&enemyLevel<=100&&enemySkillSeed>=0&&
             player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
             ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
             (version!=3||(ValidParty()&&ValidEnemyTeam()));
+        internal void ClampRemovedForms()
+        {
+            int maximum = MonsterGrowth.MaxEvolutionStage;
+            playerStage = Math.Min(playerStage, maximum);
+            enemyStage = Math.Min(enemyStage, maximum);
+            if (playerParty != null)
+                foreach (var member in playerParty)
+                    if (member != null) member.stage = Math.Min(member.stage, maximum);
+            if (enemyTeam != null)
+                foreach (var member in enemyTeam)
+                    if (member != null) member.stage = Math.Min(member.stage, maximum);
+        }
+
         private bool ValidStage(int stage) => formVersion == 0 ? stage == 0 : formVersion == 1 && stage >= 1 && stage <= 5;
         private bool ValidEnemyTeam()
         {
@@ -141,7 +152,7 @@ namespace Aevareth.Adventure
             var active=enemyTeam[activeEnemyIndex];
             return SameFighter(active.fighter,enemy)&&SameStats(active.stats,enemyStats)&&SameMoves(active.moves,enemyMoves)&&
                 active.level==enemyLevel&&active.stage==enemyStage&&active.skillSeed==enemySkillSeed&&active.strategy==strategy&&active.difficultyTier==difficultyTier&&
-                active.rarity==rarity&&active.captureResistance==captureResistance&&active.legendary==legendary;
+                active.captureResistance==captureResistance;
         }
         private bool ValidParty()
         {
@@ -225,20 +236,13 @@ namespace Aevareth.Adventure
         public const string NotFaintedError="This companion has not fainted.";
         public const string SkillsFullError="This companion's skills already have full uses.";
         public const string NoHarmfulEffectError="This companion has no harmful effect to remove.";
-        private string LegendaryPrismError => "Use a " + Elements.DisplayName(EnemyElement) + " Prism to capture this Legendary.";
 
         private string PrismUseError(ItemDefinition item)
         {
             if (!item.IsPrism) return "Choose an elemental Prism.";
             if (_isTrainer) return "A trainer's companion cannot be captured.";
-            if (IsAncientGuardian) return "Ancient guardians cannot be captured with a Prism.";
+            if (IsRemovedOpponent) return "This companion is unavailable.";
             if (EnemyHp <= 0) return "Only a living monster can be captured.";
-            if (IsLegendaryOpponent)
-            {
-                if (item.PrismElement != EnemyElement) return LegendaryPrismError;
-                if (!PrismRules.IsLegendaryCaptureHp(EnemyHp, EnemyMaxHp))
-                    return "Weaken this Legendary to " + LegendaryCaptureHpThreshold + " HP or less and keep it alive.";
-            }
             return string.Empty;
         }
 
@@ -383,7 +387,7 @@ namespace Aevareth.Adventure
             ActivePlayerIndex=source.ActivePlayerIndex;NeedsPlayerReplacement=source.NeedsPlayerReplacement;_enemyPoisonOwnerIndex=source._enemyPoisonOwnerIndex;
             _enemyTeam=source._enemyTeam;_enemyDefinition=source._enemyDefinition;ActiveEnemyIndex=source.ActiveEnemyIndex;
             EnemyLevel=source.EnemyLevel;EnemyStage=source.EnemyStage;EnemySkillSeed=source.EnemySkillSeed;Strategy=source.Strategy;DifficultyTier=source.DifficultyTier;
-            EnemyRarity=source.EnemyRarity;CaptureResistance=source.CaptureResistance;Legendary=source.Legendary;_enemySkills=source._enemySkills;
+            CaptureResistance=source.CaptureResistance;_enemySkills=source._enemySkills;
             LastEnemyReplaced=source.LastEnemyReplaced;LastDefeatedEnemy=source.LastDefeatedEnemy;_lastEnemyPoisonOwnerIndex=source._lastEnemyPoisonOwnerIndex;
             IsOver=source.IsOver;Victory=source.Victory;Captured=source.Captured;LastMessage=source.LastMessage;TurnNumber=source.TurnNumber;
             EnemyIntent=source.EnemyIntent;EnemyIntentSkill=source.EnemyIntentSkill;LastPlayerSkill=source.LastPlayerSkill;LastEnemySkill=source.LastEnemySkill;
@@ -401,7 +405,7 @@ namespace Aevareth.Adventure
             var snapshot=new BattleSnapshot{seed=_random.Seed,randomPosition=_random.Position,turn=TurnNumber,playerLevel=PlayerLevel,enemyLevel=EnemyLevel,enemySkillSeed=EnemySkillSeed,
                 formVersion=1,playerStage=PlayerStage,enemyStage=EnemyStage,
                 trainer=_isTrainer,message=LastMessage,player=SnapshotFighter(_player),enemy=SnapshotFighter(_enemy),
-                strategy=(int)Strategy,difficultyTier=DifficultyTier,rarity=EnemyRarity,captureResistance=CaptureResistance,legendary=Legendary,
+                strategy=(int)Strategy,difficultyTier=DifficultyTier,captureResistance=CaptureResistance,
                 playerStats=BattleStatsSnapshot.From(_player.Stats),enemyStats=BattleStatsSnapshot.From(_enemy.Stats),rules=_rules.Copy(),
                 playerMoves=SnapshotMoves(Skills,_playerUses),enemyMoves=SnapshotMoves(_enemySkills,_enemyUses)};
             if(_playerParty!=null)
@@ -422,7 +426,7 @@ namespace Aevareth.Adventure
                 for(int i=0;i<_enemyTeam.Count;i++)
                 {
                     var slot=_enemyTeam[i];snapshot.enemyTeam[i]=new BattleEnemyFighterSnapshot{monsterId=slot.Definition.Id,level=slot.Level,stage=slot.Stage,skillSeed=slot.SkillSeed,
-                        strategy=(int)slot.Strategy,difficultyTier=slot.DifficultyTier,rarity=slot.Rarity,captureResistance=slot.CaptureResistance,legendary=slot.Legendary,
+                        strategy=(int)slot.Strategy,difficultyTier=slot.DifficultyTier,captureResistance=slot.CaptureResistance,
                         stats=BattleStatsSnapshot.From(slot.Fighter.Stats),fighter=SnapshotFighter(slot.Fighter),moves=SnapshotMoves(slot.Skills,slot.Uses)};
                 }
             }
@@ -443,9 +447,8 @@ namespace Aevareth.Adventure
             var enemyEquipment=SavedSkills(state.enemyMoves,enemy,state.enemyLevel,enemyStats);
             var battle=new BattleState(player,enemy,state.trainer,state.seed,state.playerLevel,state.enemyLevel,Math.Min(state.player.hp,frozen.MaxHp),frozen,skills,null,state.enemySkillSeed,
                 state.version>=2?(MonsterStats?)state.enemyStats.Stats:MonsterStats.LegacyFor(enemy,state.enemyLevel,default),
-                state.version>=2?(EnemyStrategy)state.strategy:EnemyStrategy.Balanced,state.difficultyTier,state.version>=2?state.captureResistance:1,state.legendary,state.version>=2?state.rules:new CombatRuleSnapshot{version=1},true,enemyEquipment,true,
+                state.version>=2?(EnemyStrategy)state.strategy:EnemyStrategy.Balanced,state.difficultyTier,state.version>=2?state.captureResistance:1,state.version>=2?state.rules:new CombatRuleSnapshot{version=1},true,enemyEquipment,true,
                 playerStage:state.playerStage,enemyStage:state.enemyStage);
-            if(state.version>=2)battle.EnemyRarity=state.rarity;
             RestoreFighter(state.player,battle._player);RestoreFighter(state.enemy,battle._enemy);
             RestoreMoves(state.playerMoves,battle.Skills,battle._playerUses);RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses);
             battle._random=BattleRandom.Restore(state.seed,state.randomPosition);battle.TurnNumber=state.turn;battle.LastMessage=state.message;
@@ -472,9 +475,9 @@ namespace Aevareth.Adventure
             var enemySkills=SavedSkills(state.enemyMoves,activeEnemy,state.enemyLevel,state.enemyStats.Stats);
             var battle=new BattleState(activeDefinition,activeEnemy,state.trainer,state.seed,active.level,state.enemyLevel,
                 Math.Max(1,active.fighter.hp),active.stats.Stats,activeSkills,null,state.enemySkillSeed,state.enemyStats.Stats,
-                (EnemyStrategy)state.strategy,state.difficultyTier,state.captureResistance,state.legendary,state.rules,true,enemySkills,true,
+                (EnemyStrategy)state.strategy,state.difficultyTier,state.captureResistance,state.rules,true,enemySkills,true,
                 playerStage:state.playerStage,enemyStage:state.enemyStage);
-            battle.EnemyRarity=state.rarity;RestoreFighter(state.enemy,battle._enemy);
+            RestoreFighter(state.enemy,battle._enemy);
             RestoreMoves(state.enemyMoves,battle._enemySkills,battle._enemyUses);
             battle._playerParty=new List<PartyFighter>(state.playerParty.Length);
             foreach(var saved in state.playerParty)
@@ -505,7 +508,7 @@ namespace Aevareth.Adventure
                     foreach(var skill in skills)uses.Add(skill.Id,skill.MaxUses);
                     RestoreMoves(saved.moves,skills,uses);
                     battle._enemyTeam.Add(new EnemyFighter{Definition=definition,Level=saved.level,Stage=definition.ResolveEvolutionStage(saved.level,saved.stage),SkillSeed=saved.skillSeed,Strategy=(EnemyStrategy)saved.strategy,
-                        DifficultyTier=saved.difficultyTier,Rarity=saved.rarity,CaptureResistance=saved.captureResistance,Legendary=saved.legendary,
+                        DifficultyTier=saved.difficultyTier,CaptureResistance=saved.captureResistance,
                         Fighter=fighter,Skills=skills,Uses=uses});
                 }
                 battle.ActivateEnemyFighter(state.activeEnemyIndex);

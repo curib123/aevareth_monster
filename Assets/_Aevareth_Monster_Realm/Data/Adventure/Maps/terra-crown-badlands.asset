@@ -196,7 +196,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Mesa Bastion
+    Title: Shalecrest Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -220,7 +220,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: 34e5b767dcb61a841ace83beba0bb31c, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 6a52a7b24436af54c8d67adb0fcd9ae1, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

@@ -28,20 +28,10 @@ MonoBehaviour:
   - ice-frostbite-fang
   - air-skyfang-blitz
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
-  Front: {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
-  Back: {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
-  - {fileID: 21300000, guid: ad678e37f21a8aa409c98646754bf4ca, type: 3}
-  - {fileID: 21300000, guid: a610c287deba7a147b8c0ae24857d9d1, type: 3}
-  - {fileID: 21300000, guid: 5ede98d7d4472124e82e23db0b22922d, type: 3}
-  - {fileID: 21300000, guid: 607579f2f17b11249be9fbc3ddc92d0c, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 08d646bd1eab02644ad9a253016c9fef, type: 3}
-  - {fileID: 21300000, guid: ad678e37f21a8aa409c98646754bf4ca, type: 3}
-  - {fileID: 21300000, guid: a610c287deba7a147b8c0ae24857d9d1, type: 3}
-  - {fileID: 21300000, guid: 5ede98d7d4472124e82e23db0b22922d, type: 3}
-  - {fileID: 21300000, guid: 607579f2f17b11249be9fbc3ddc92d0c, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -78,8 +68,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 6
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

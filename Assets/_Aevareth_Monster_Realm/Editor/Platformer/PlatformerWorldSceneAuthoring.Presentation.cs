@@ -40,7 +40,7 @@ namespace Aevareth.Editor
                 {
                     var follow = course.GetComponent<PlatformerAdventureView>().CourseCamera.GetComponent<PlatformerCamera>();
                     float west = new SerializedObject(follow).FindProperty("_bounds").rectValue.xMin;
-                    PlatformerWorldEncounterAuthoring.ConfigureCourse(course, map, west + 12f, 0f);
+                    PlatformerWorldEncounterAuthoring.ConfigureCourse(course, map);
                 }
                 UpgradeCoursePresentation(course, map);
                 VerifyCampaignCourse(course, map);
@@ -258,7 +258,7 @@ namespace Aevareth.Editor
         {
             var branches = new GameObject(ExplorationMotifs[index]).transform;branches.SetParent(root, false);
             var mandatory = new HashSet<string>(CampaignMainRoute(map).Select(node => node.Id));
-            var optional = map.Nodes.Where(node => !mandatory.Contains(node.Id) && !node.Legendary &&
+            var optional = map.Nodes.Where(node => !mandatory.Contains(node.Id) && !node.IsRetired && !node.RequiresCapture &&
                 (node.Trigger == NodeTrigger.Treasure || node.Trigger == NodeTrigger.Npc || node.Trigger == NodeTrigger.Trainer || !string.IsNullOrWhiteSpace(node.AdventureId))).ToArray();
             int count = Mathf.Min(optional.Length, 4 + index * 2);
             for (int n = 0; n < count; n++)
@@ -268,8 +268,6 @@ namespace Aevareth.Editor
                 float height = 1.3f + .13f * index + .24f * (n % 3);
                 AuthorDiscoveryAlcove(course, map, branches, sprites, node, height, index + n, index, surfaceOffset);
             }
-            foreach (var node in map.Nodes.Where(node => node.Legendary && node.Id.StartsWith("secret-", StringComparison.Ordinal)))
-                AuthorDiscoveryAlcove(course, map, branches, sprites, node, 2.6f + index * .16f, index, index, surfaceOffset);
         }
 
         private static void RepairIncompleteDiscoveryBranches(GameObject course, MapDefinition map, Dictionary<string, Sprite> sprites, int index, float surfaceOffset)
@@ -280,7 +278,7 @@ namespace Aevareth.Editor
             var discoveries = branches.Cast<Transform>().Where(child => child.name.StartsWith("Discovery - ", StringComparison.Ordinal)).ToArray();
             if (discoveries.Length >= 4 + index * 2) return;
             var generated = branches.Cast<Transform>().ToArray();
-            if (generated.Any(child => !child.name.StartsWith("Discovery - ", StringComparison.Ordinal) && !child.name.StartsWith("Hidden Refuge - ", StringComparison.Ordinal)))
+            if (generated.Any(child => !child.name.StartsWith("Discovery - ", StringComparison.Ordinal)))
                 throw new InvalidOperationException("Preserve designer additions instead of rebuilding the generated discovery container.");
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
             var actors = new SerializedObject(course.GetComponent<PlatformerStoryPresentation>()).FindProperty("_actors");
@@ -309,7 +307,7 @@ namespace Aevareth.Editor
             if (map.Id == "verdant-reach") surfaceOffset += VerdantShelfArtworkOffset;
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, node.Id));
             float x = point.transform.localPosition.x;
-            var branch = new GameObject((node.Legendary ? "Hidden Refuge - " : "Discovery - ") + node.Id).transform;
+            var branch = new GameObject("Discovery - " + node.Id).transform;
             branch.SetParent(parent, false);
             int steps = Mathf.CeilToInt(height / .62f);
             float rise = height / steps;

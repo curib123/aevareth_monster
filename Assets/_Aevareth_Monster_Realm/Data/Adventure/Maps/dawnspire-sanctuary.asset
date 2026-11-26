@@ -527,7 +527,7 @@ MonoBehaviour:
     Speaker: Dawnspire Guardian
     Portrait: {fileID: 0}
     Dialogue: The light is fading... Please help me!
-    TrainerMonster: {fileID: 11400000, guid: afc5eced80a1e94488f7efa6408b46c3, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: f08d22d90d48b704b8d94f138348f234, type: 2}
     TrainerTeam: []
     WildPool: []
     Level: 72
@@ -5548,7 +5548,8 @@ MonoBehaviour:
     Title: Firstlight Bower
     Position: {x: 0.78007066, y: 0.6151849}
     FieldPosition: {x: 0.78007066, y: 0.6151849}
-    Trigger: 3
+    Trigger: 0
+    IsRetired: 1
     IsStory: 0
     HideUntilUnlocked: 1
     PrerequisiteNodeIds:
@@ -5572,15 +5573,14 @@ MonoBehaviour:
     Dialogue: Sunbeams cross on the forgotten sanctuary terrace.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
-    WildPool:
-    - {fileID: 11400000, guid: f38d839a956b4c74abc299c44dcd0a9a, type: 2}
+    WildPool: []
     Level: 1
     AdventureId: 
     AdventureRequiredFlags: []
     Strategy: 0
     DifficultyTier: 0
     CaptureResistance: 3
-    Legendary: 1
+    Legendary: 0
   - Id: exploration-cache-2
     Title: Dawnspire Sanctuary Cache 2
     Position: {x: 0.047821466, y: 0.11782297}

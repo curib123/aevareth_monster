@@ -31,20 +31,10 @@ MonoBehaviour:
   - psychic-echo-palm-series
   - water-tidal-hammerfin
   SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
-  Front: {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
-  Back: {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
-  - {fileID: 21300000, guid: 5b511191aee9c0a45817017ed362bd4b, type: 3}
-  - {fileID: 21300000, guid: d48b4c54947d1a14ebf944cf314ed244, type: 3}
-  - {fileID: 21300000, guid: 3d797c7a5ad2c7f478ddfea0ea701267, type: 3}
-  - {fileID: 21300000, guid: 1135dd8fcd517ad43bf19e928c299157, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 2114a8dc0275a7f419626c7d8651fb58, type: 3}
-  - {fileID: 21300000, guid: 5b511191aee9c0a45817017ed362bd4b, type: 3}
-  - {fileID: 21300000, guid: d48b4c54947d1a14ebf944cf314ed244, type: 3}
-  - {fileID: 21300000, guid: 3d797c7a5ad2c7f478ddfea0ea701267, type: 3}
-  - {fileID: 21300000, guid: 1135dd8fcd517ad43bf19e928c299157, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -81,8 +71,7 @@ MonoBehaviour:
   Defence: 6
   CritPercent: 5
   Passive: 2
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

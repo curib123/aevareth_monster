@@ -28,20 +28,10 @@ MonoBehaviour:
   - water-torrent-combo
   - poison-venom-rupture
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
-  Front: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
-  Back: {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
-  - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
-  - {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
-  - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
-  - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 2268bd6e93872b74e9ffd5cbc05e762f, type: 3}
-  - {fileID: 21300000, guid: 610113ad541efae4dab0a4dcf2c4f631, type: 3}
-  - {fileID: 21300000, guid: d571e38e59af32242b5b1a7f2763514b, type: 3}
-  - {fileID: 21300000, guid: 14d1687fb3a96914bba2ddf03faf295a, type: 3}
-  - {fileID: 21300000, guid: 4200d11f600623046aa887c57f63b28c, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -78,8 +68,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 3
-  Rarity: 2
-  Type: 3
+  IsRetired: 1
   AcquisitionMethods: 8
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

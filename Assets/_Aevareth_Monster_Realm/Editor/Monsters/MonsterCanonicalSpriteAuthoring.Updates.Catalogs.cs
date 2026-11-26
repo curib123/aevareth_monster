@@ -55,16 +55,14 @@ namespace Aevareth.Editor
                     continue;
                 }
                 MapElement element = (MapElement)family.element;
-                bool guardian = !string.IsNullOrEmpty(family.guardianWorldId);
-                MapElement compatible = string.IsNullOrEmpty(family.worldId) && !guardian
+                MapElement compatible = string.IsNullOrEmpty(family.worldId)
                     ? CompatibleLearnsetElement(element) : (MapElement)family.learnsetElement;
-                var reference = prior.Values.Where(monster => monster.Element == compatible && (int)monster.Type == family.type)
+                var reference = prior.Values.Where(monster => !monster.IsRetired && monster.Element == compatible)
                     .OrderBy(monster => monster.Id, StringComparer.Ordinal).FirstOrDefault() ??
-                    prior[guardian ? "stormwarden" : family.type == 2 ? "raijun" : "stormkid"];
+                    prior["stormkid"];
                 var monster = Object.Instantiate(reference);
                 monster.name = family.id; monster.Id = family.id;
                 monster.DisplayName = family.name; monster.FamilyDescription = family.description;
-                monster.Type = (MonsterType)family.type;
                 monster.Element = compatible;
                 if (reference.Element != compatible)
                     monster.SkillProgression = BattleSkills.NativeLearnset(compatible).Select(skill => skill.Id).ToArray();
@@ -79,19 +77,11 @@ namespace Aevareth.Editor
                 }
                 if (!assigned) { Object.DestroyImmediate(monster); throw new InvalidOperationException("No distinct compatible learnset: " + family.id); }
                 monster.Element = element;
-                if (element == MapElement.Hybrid && (guardian || !string.IsNullOrEmpty(family.worldId)))
-                {
-                    // The endless chapter follows Eclipse Eternum and has no relic of its own.
-                    string relicWorld = guardian ? family.guardianWorldId : ExpansionMap(family).IsEndless ? "eclipse-eternum" : family.worldId;
-                    monster.UltimateRelicId = "evolution-relic-" + relicWorld;
-                    if (ItemIds.EvolutionRelicFor(monster) == null)
-                        throw new InvalidOperationException("Missing compatible ultimate evolution relic: " + relicWorld);
-                }
                 monster.Front = monster.Back = Resolve(family.stages[0].front);
                 monster.EvolutionFront = family.stages.Select(stage => Resolve(stage.front)).ToArray();
                 monster.EvolutionBack = (Sprite[])monster.EvolutionFront.Clone();
                 monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, 5).ToArray();
-                monster.LockedEvolutionStage = guardian ? 5 : 0;
+                monster.LockedEvolutionStage = 0;
                 AssetDatabase.CreateAsset(monster, family.definitionPath);
                 created.Add(family.definitionPath); additions.Add(monster);
             }
@@ -120,63 +110,6 @@ namespace Aevareth.Editor
                 AssetDatabase.SaveAssetIfDirty(map);
                 SaveOnlyFields(path, before, "EncounterPool");
                 modified.Add(path);
-            }
-        }
-
-        private static MapDefinition GuardianMap(ReplacementFamily family)
-        {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + family.guardianWorldId + ".asset");
-            if (map == null || map.IsEndless || map.Id != family.guardianWorldId || (int)map.Element != family.element ||
-                !RealmAdventureCatalog.Load().Worlds.Contains(map) ||
-                !BattleSkills.NativeLearnset((MapElement)family.learnsetElement).Any(skill => skill.Type == SkillType.Attack))
-                throw new InvalidOperationException("Guardian assignment requires a canonical campaign world and compatible learnset: " + family.id);
-            if (family.isNew)
-            {
-                if (!string.IsNullOrEmpty(map.GuardianChallengeNodeId) || !string.IsNullOrEmpty(map.CampaignGuardianNodeId) ||
-                    map.Nodes.Any(node => node.Trigger == NodeTrigger.Boss || node.Id == "guardian"))
-                    throw new InvalidOperationException("Preserve the world's existing Guardian: " + map.Id);
-            }
-            else
-            {
-                var node = map.Nodes.SingleOrDefault(candidate => candidate.Id == map.CampaignGuardianNodeId);
-                if (node == null || node.Trigger != NodeTrigger.Boss || node.TrainerMonster?.Id != family.id)
-                    throw new InvalidOperationException("Preserve the existing Guardian encounter and species: " + map.Id);
-            }
-            return map;
-        }
-
-        private static void PublishGuardianChallenges(ReplacementPlan plan,
-            List<MonsterDefinition> additions, HashSet<string> modified)
-        {
-            var worlds = RealmAdventureCatalog.Load().Worlds;
-            foreach (var family in plan.families.Where(family => !string.IsNullOrEmpty(family.guardianWorldId)))
-            {
-                var map = GuardianMap(family);
-                string path = AssetDatabase.GetAssetPath(map);
-                string before = File.ReadAllText(path);
-                MapNodeDefinition node;
-                if (family.isNew)
-                {
-                    var monster = additions.Single(value => value.Id == family.id);
-                    var position = new Vector2(.88f, .5f);
-                    node = new MapNodeDefinition
-                    {
-                        Id = "guardian", Title = monster.DisplayName, Trigger = NodeTrigger.Boss, TrainerMonster = monster,
-                        Position = position, FieldPosition = position, Level = Mathf.Min(100, 12 + 4 * Array.IndexOf(worlds, map)),
-                        AllowReplay = false
-                    };
-                    map.Nodes = map.Nodes.Append(node).ToArray();
-                }
-                else node = map.Nodes.Single(candidate => candidate.Id == map.CampaignGuardianNodeId);
-                map.GuardianChallengeNodeId = node.Id;
-                EditorUtility.SetDirty(map);
-                AssetDatabase.SaveAssetIfDirty(map);
-                SaveOnlyFields(path, before, family.isNew ? new[] { "GuardianChallengeNodeId", "Nodes" } : new[] { "GuardianChallengeNodeId" });
-                modified.Add(path);
-                map = AssetDatabase.LoadAssetAtPath<MapDefinition>(path);
-                modified.Add(PlatformerWorldSceneAuthoring.PublishGuardianChallenge(map, map.Nodes.Single(candidate => candidate.Id == map.GuardianChallengeNodeId)));
-                string scene = PlatformerWorldSceneAuthoring.BindGuardianChallengeScene(map);
-                if (scene != null) modified.Add(scene);
             }
         }
 

@@ -426,7 +426,7 @@ namespace Aevareth.UI
             {
                 var face=Row("Postgame Earned Gate",index++,1);float top=18;
                 RowText("Postgame Requirement",face,"Concord awaits",ref top,42,true);
-                RowText("Postgame Gate Detail",face,"Calm the Guardians, restore the Falling Star in Astral Reverie and celebrate at Home to open champion rematches, legendary investigations and the Battle Tower.",ref top,38);
+                RowText("Postgame Gate Detail",face,"Calm the Guardians, restore the Falling Star in Astral Reverie and celebrate at Home to open champion rematches, capture investigations and the Battle Tower.",ref top,38);
                 FinishRow(face,top+18);
                 if(_session.CanBeginEpilogue(_catalog))
                 {

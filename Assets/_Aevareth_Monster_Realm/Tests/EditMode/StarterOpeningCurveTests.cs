@@ -27,8 +27,8 @@ namespace Aevareth.Tests.EditMode
             var advantaged = new List<int>();
             var critical = new List<int>();
             var recovery = new List<int>();
-            foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.Legendary && n.DifficultyTier == 0))
-            foreach (var enemy in (node.WildPool.Length == 0 ? map.EncounterPool : node.WildPool).Where(m => m.Type == MonsterType.Common))
+            foreach (var node in map.Nodes.Where(n => n.Trigger == NodeTrigger.Wild && !n.RequiresCapture && n.DifficultyTier == 0))
+            foreach (var enemy in (node.WildPool.Length == 0 ? map.EncounterPool : node.WildPool).Where(m => !m.IsRetired))
             foreach (bool useOpener in new[] { false, true })
             {
                 int level = Math.Max(GameBalance.Current.StarterLevel, node.Level);
@@ -162,7 +162,7 @@ namespace Aevareth.Tests.EditMode
             int normalHp = MonsterStats.For(common, 5).MaxHp;
             foreach (var node in new[] {
                 new MapNodeDefinition { Trigger = NodeTrigger.Trainer },
-                new MapNodeDefinition { Trigger = NodeTrigger.Wild, Legendary = true },
+                new MapNodeDefinition { Trigger = NodeTrigger.Wild, RequiresCapture = true },
                 new MapNodeDefinition { Trigger = NodeTrigger.Wild, DifficultyTier = 1 },
                 new MapNodeDefinition { Trigger = NodeTrigger.Wild, Strategy = EnemyStrategy.Aggressive } })
             {
@@ -193,7 +193,7 @@ namespace Aevareth.Tests.EditMode
             return new BattleState(player, enemy, node.Trigger == NodeTrigger.Boss, seed, level, enemyLevel,
                 remainingHp, stats, learned, emptyMoves ? learned.ToDictionary(s => s.Id, s => 0) : null,
                 SkillLearning.Seed(seed, enemy.Id), GameBalance.Current.EnemyStats(map, node, enemy, enemyLevel),
-                node.Strategy, node.DifficultyTier, node.CaptureResistance, node.Legendary);
+                node.Strategy, node.DifficultyTier, node.CaptureResistance);
         }
 
         private static string Distribution(IEnumerable<int> values) =>

@@ -1,64 +1,36 @@
 # Elemental discoveries and treasure
 
-The ten canonical Legendary refuges and forty existing treasure locations use
-deliberate nearby taps. Their world, location, monster and quest IDs still
-identify the authored refuges, and reward tables and saved completion flags
-remain authoritative.
+The existing map catalog retains forty treasure locations, their reward tables,
+location IDs and saved completion flags. An authored chest uses a deliberate
+nearby tap. The ten former Legendary refuge IDs remain in saved journeys without
+a battle or reveal interaction.
 
-| World | Hidden Legendary object | Treasure identity |
-| --- | --- | --- |
-| Verdant Reach | Leafy forest bush | Oak, leaves, flowers and emeralds |
-| Tideglass Coast | Pearlescent seashell | Coral shell and sea glass |
-| Emberfall Peaks | Cracked volcanic rock | Obsidian, copper and lava seams |
-| Zephyr Heights | Swirling whirlwind | Cloudstone, feathers and silver |
-| Stormforge Reach | Electrified crystal | Forged cobalt and lightning |
-| Frostveil Expanse | Frozen crystal | Faceted ice and snowflakes |
-| Dawnspire Sanctuary | Radiant shrine | Ivory marble and sunburst gold |
-| Umbral Hollow | Moving shadow | Ebony, amethyst and crescent silver |
-| Venomfen Marsh | Poisonous mushroom | Swampwood, roots and glowing fungi |
-| Astral Reverie | Floating rune stone | Indigo crystal and constellations |
+| World | Treasure identity |
+| --- | --- |
+| Verdant Reach | Oak, leaves, flowers and emeralds |
+| Tideglass Coast | Coral shell and sea glass |
+| Emberfall Peaks | Obsidian, copper and lava seams |
+| Zephyr Heights | Cloudstone, feathers and silver |
+| Stormforge Reach | Forged cobalt and lightning |
+| Frostveil Expanse | Faceted ice and snowflakes |
+| Dawnspire Sanctuary | Ivory marble and sunburst gold |
+| Umbral Hollow | Ebony, amethyst and crescent silver |
+| Venomfen Marsh | Swampwood, roots and glowing fungi |
+| Astral Reverie | Indigo crystal and constellations |
 
 ## Authored owners and input
 
 The saved Verdant Reach scene owns its complete course overrides. The nine
-successor course prefabs own theirs; their existing scenes instantiate them.
-Each existing StoryPoint binds its artwork, range, chest or Legendary reveal.
-The saved gesture surface references those five tap targets per world. Short
-press/release on the same object is required; holds, movement drags and other
-HUD controls retain their existing behavior. Collider entry/stay cannot activate
-either discovery type. The default interaction distance is exposed in the
-Inspector and is checked again by the StoryPoint before the authoritative call.
+successor course prefabs own theirs. Each treasure's StoryPoint binds its art,
+interaction range and existing chest. A short press and release on the same object
+opens a chest within range. Proximity, movement drags and HUD input keep their
+existing behavior.
 
-`PlatformerDiscoveryMotion` animates only saved references. It never builds a
-runtime hierarchy. Inspector fields own art, concealed eyes, glow, particle
-systems, original audio, volume and per-world timing/motion. Ambient eyes fade
-in and blink during occasional stronger trembling. A valid tap sequences strong
-shaking, eye emphasis and an elemental burst before the existing encounter or
-reward notice. One owner latch blocks repeated taps and movement during that
-short sequence. Cancel, disable and focus/pause interruption restore transforms,
-stop effects and release that latch. Reduced motion, reduced flash, mute and
-world-SFX volume use the existing preference system.
-
-Legendary discovery uses the existing WorldSession transaction, then defers
-encounter presentation until reveal completes. Cancellation closes the pending
-encounter and leaves an eligible refuge open for another attempt.
-Chest rewards use the existing atomic transaction before the animation. A save
-failure stays closed; interruption after a successful save restores the opened
-appearance. Rebinding a saved course cannot award the reward again.
-
-## Legendary capture and retries
-
-Use the matching elemental Prism on a living Legendary at or below
-`max(1, ceil(maximum HP / 100))` HP. The battle header displays the exact
-threshold and changes when the opponent is in range. The item bag lists the
-required Prism, shows the odds and current HP, and explains blocked attempts.
-
-Defeat closes the refuge for the rest of the current visit. Walking away,
-returning from Battle, or reloading in the same course preserves that cooldown.
-Leaving through the Atlas, Home, or travel to another world ends the visit.
-Discovery stays recorded, earlier defeats can be retried, and the
-first-victory rewards can be earned only once. A successful capture claims the
-refuge permanently, including after releasing the companion.
+`PlatformerDiscoveryMotion` uses the saved art, glow, particle systems, audio and
+Inspector timing. The chest commits its existing reward transaction before its
+opening animation. A failed save leaves it closed. Interruption after a successful
+save restores the opened appearance. Reduced motion, reduced flash, mute and
+world SFX volume use the existing preferences.
 
 ## Assets and explicit tools
 
@@ -67,7 +39,7 @@ Original hiding-object sprites and metadata were recovered from Git commit
 work was not restored. `Art/Worlds/Platformer/Discoveries/` contains ten new
 three-state chest atlases and the shared eye/mote atlas. Built-in ImageGen
 produced the PNGs; [art provenance and prompts](elemental-discovery-art.json)
-records their generation. Existing produced monster art remains unchanged.
+records their generation.
 
 `Art/Audio/ElementalDiscoveries/` contains thirty original idle, reaction and
 reveal cues. `python tools/audio/elemental-discoveries.py --check` verifies their
@@ -86,24 +58,22 @@ soft glow edges. Original GUIDs and existing sprite IDs remain stable.
 
 The companion explicit operation
 `Aevareth.Editor.PlatformerWorldSceneAuthoring.AlignDiscoveryPaintedTreads`
-aligns Tideglass and Stormforge presentation with their painted walking treads,
-conceals the original Forest/Umbral eye glints beneath the animated pair, and
-fits all fifty interaction triggers to the visible closed-object silhouette.
+aligns Tideglass and Stormforge treasure with their painted walking treads,
+and fits active treasure triggers to their visible closed-object silhouettes.
 The named `Painted Tread Presentation` socket exposes those adjustments in the
 Inspector. Terrain collision surfaces, checkpoints and course roots stay fixed.
-Existing Refuge Clue text is retained with its renderer disabled; location
-titles remain visible. Reruns preserve the authored presentation tuning.
+Reruns preserve the authored presentation tuning.
 
-`Aevareth.Editor.ElementalDiscoveryPreview.Capture` produces sixty contextual
+`Aevareth.Editor.ElementalDiscoveryPreview.Capture` produces contextual
 and detail PNGs under `Logs/ElementalDiscoveries/Previews/`. These are native
 EditMode camera samples of the saved presentation, not live gameplay evidence.
 The PlayMode interaction tests can separately write live camera samples using
 `AEVARETH_DISCOVERY_CAPTURE_DIR`. Test documents and preferences use explicit
 test sessions; production player saves are unchanged.
 
-## Validation
+## Historical validation
 
-Verified on 2026-11-17 in Unity 6000.5.6f1 directly in this checkout, using
+Before the roster change, the discovery presentation was verified on 2026-11-17 in Unity 6000.5.6f1 directly in this checkout, using
 closed batch Editors and fresh scoped `AEVARETH_TEST_SESSION` tokens.
 
 | Evidence | Result |

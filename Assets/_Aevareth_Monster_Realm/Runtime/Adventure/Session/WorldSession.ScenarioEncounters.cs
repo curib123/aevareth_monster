@@ -53,9 +53,7 @@ namespace Aevareth.Adventure
         {
             if (!ScenariosEnabled || definition == null || !definition.Enabled || !IsScenarioWorldAvailable(Progress, definition.WorldId) ||
                 !ScenarioEncounterScopeAvailable(definition)) return false;
-            if (definition.Monster != null && !definition.Monster.HasValidLevelPolicy) return false;
-            bool claimedSpecies = definition.Monster != null && definition.Monster.Type == MonsterType.Legendary && HasClaimedHiddenLegendary(definition.Monster);
-            if (claimedSpecies) return false;
+            if (definition.Monster != null && (definition.Monster.IsRemovedFromRoster || !definition.Monster.HasValidLevelPolicy)) return false;
             string occurrence = ScenarioOccurrence(definition);
             return ScenarioEncounterLifecycle.CanSpawn(definition, occurrence, true,
                 Progress.HasScenarioEncounterResolved(definition.Id, occurrence), Progress.HasScenarioEncounterCaptured(definition.Id),
@@ -117,7 +115,6 @@ namespace Aevareth.Adventure
                 if (Progress.GetScenarioCounter("encounter:" + definition.Id) == int.MaxValue)
                 { CommerceFail("This training counter has reached its supported limit."); return NodeVisitResult.Locked; }
             }
-            if (enemy.Type == MonsterType.Legendary && !RecordHiddenLegendaryDiscovery(enemy)) return NodeVisitResult.Locked;
             Encounter = node.Trigger == NodeTrigger.Wild ? CreateWildEncounter(map, node, enemy, occurrence) :
                 new EncounterContext(map, node, enemy, level, occurrence);
             return NodeVisitResult.Battle;
@@ -147,8 +144,7 @@ namespace Aevareth.Adventure
             if (!string.IsNullOrEmpty(definition.CaptureOpportunityId) && !Progress.HasScenarioCaptureOpportunity(definition.CaptureOpportunityId)) return false;
             if (context.Node.Trigger == NodeTrigger.Wild && (definition.Monster == null || definition.Monster.Id != context.Enemy?.Id)) return false;
             bool uniqueCapture = definition.RespawnPolicy == ScenarioEncounterRespawnPolicy.Once ||
-                definition.RespawnPolicy == ScenarioEncounterRespawnPolicy.RetryUntilCaptured || context.Enemy.Type == MonsterType.Legendary;
-            if (context.Enemy.Type == MonsterType.Legendary && HasClaimedHiddenLegendary(context.Enemy)) return false;
+                definition.RespawnPolicy == ScenarioEncounterRespawnPolicy.RetryUntilCaptured;
             return !uniqueCapture || !Progress.HasScenarioEncounterCaptured(definition.Id);
         }
 

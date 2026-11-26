@@ -350,7 +350,7 @@ namespace Aevareth.Adventure
             activities.Add(Puzzle(call,map,"adv-legendary-invitation","An Invitation, Not a Claim",Scripts[world].FinishPuzzle,Scripts[world].FinishAnswer,
                 Scripts[world].FinishHint,"The guardian responds to the realm's promise, not possession of a rare object. Review the trace and try another invitation.",
                 "The hidden guardian accepts the invitation. Its refuge is now discoverable. Any Prism can succeed; lowering HP and choosing an effective element improve the visible chance.",legend+"-investigation",new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(trace)},true));
-            challenges.Add(new RealmChallenge{Id=legend,MapId=map,NodeId="adv-legendary",Title="The Hidden Guardian of "+WorldNames[world],Legendary=true,
+            challenges.Add(new RealmChallenge{Id=legend,MapId=map,NodeId="adv-legendary",Title="The Hidden Companion of "+WorldNames[world],RequiresCapture=true,
                 Description="A revered member of an existing native species answers the restored promise. It uses its canonical produced form and artwork. Capture is the goal; if this species is already owned, a successful capture still completes the investigation without replacing its training.",RequiredFlags=new[]{AdventureFlags.EpilogueDone,AdventureFlags.Done(trace),AdventureFlags.Done(call)}});
             activities.Add(Activity(resolution,map,"adv-legendary-resolution","A Place for the Hidden Guardian",Keepers[world],
                 "The hidden guardian has accepted a bond. Record what its investigation taught the realm; its existing species identity and every previously trained companion remain intact.",legend+"-investigation",AdventureKind.Quest,

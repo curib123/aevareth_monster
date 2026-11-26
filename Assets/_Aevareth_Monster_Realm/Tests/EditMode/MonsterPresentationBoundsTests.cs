@@ -85,7 +85,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase("coilfin", 5, true)]
         [TestCase("mosshellet", 4, false)]
         [TestCase("mosshellet", 5, true)]
-        public void ActiveSpriteCropContainsTheCurrentVisibleArtwork(string id, int stage, bool back)
+        public void RetainedSpriteCropContainsTheCurrentVisibleArtwork(string id, int stage, bool back)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");
             Assert.That(monster.EvolutionFront.Length, Is.GreaterThanOrEqualTo(stage), id + " configured front stages");
@@ -141,9 +141,9 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase("mosswhisp", 1)]
-        [TestCase("kodorei", 3)]
-        [TestCase("oakwarden", 5)]
-        [TestCase("selendra", 5)]
+        [TestCase("aurapaca", 3)]
+        [TestCase("somnibun", 5)]
+        [TestCase("zephyrlynx", 5)]
         public void ExpandedFormsHaveSavedBoundsInTheirPresentationOwners(string id, int stage)
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + id + ".asset");

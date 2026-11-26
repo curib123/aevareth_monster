@@ -95,6 +95,9 @@ namespace Aevareth.UI
 
         private void Start()
         {
+            var root = GetRoot();
+            if (!root.World.TryClearRemovedRosterBattle(root.Profile.StarterId, _monsterCatalog))
+                ShowError(root.World.LastError);
             BindButtons();
             RefreshParty();
             if (TryGetComponent<HomeHubScreen>(out _)) return;

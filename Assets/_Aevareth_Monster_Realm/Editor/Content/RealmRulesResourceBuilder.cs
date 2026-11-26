@@ -28,9 +28,9 @@ namespace Aevareth.Editor
             foreach(var map in maps)
             {
                 if(map.EncounterPool==null||map.EncounterPool.Length!=5)throw new InvalidOperationException("Keep five produced families in "+map.Id);
-                for(int i=0;i<map.EncounterPool.Length;i++){var monster=map.EncounterPool[i];if(monster==null)throw new InvalidOperationException("Missing canonical species.");monster.Rarity=i<3?0:i==3?1:2;EditorUtility.SetDirty(monster);}
+                if(map.EncounterPool.Any(monster=>monster==null))throw new InvalidOperationException("Missing canonical species.");
             }
-            EditorUtility.SetDirty(balance);AssetDatabase.SaveAssets();Debug.Log("Realm rules authored: ten Prisms, six items, configurable balance and capture rarity for fifty existing species. Canonical art unchanged.");
+            EditorUtility.SetDirty(balance);AssetDatabase.SaveAssets();Debug.Log("Realm rules authored: ten Prisms, six items, configurable balance for fifty existing species. Canonical art unchanged.");
         }
     }
 }

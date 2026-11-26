@@ -117,13 +117,13 @@ namespace Aevareth.Tests.EditMode
             var root = course.transform.Find("Elemental Presentation");
             var branches = root.GetComponentsInChildren<Transform>(true).Where(item => item.name.StartsWith("Discovery - ", StringComparison.Ordinal)).ToArray();
             Assert.That(branches.Length, Is.EqualTo(4 + 2 * index), id);
-            var secret = map.Nodes.Single(node => node.Legendary && node.Id.StartsWith("secret-", StringComparison.Ordinal));
+            var secret = map.Nodes.Single(node => node.IsRetired && node.Id.StartsWith("secret-", StringComparison.Ordinal));
             var hidden = root.GetComponentsInChildren<Transform>(true).Single(item => item.name == "Hidden Refuge - " + secret.Id);
             foreach (var branch in branches.Concat(new[] { hidden }))
             {
                 string location = branch.name.Substring(branch.name.IndexOf(" - ", StringComparison.Ordinal) + 3);
                 var discovery = map.Nodes.Single(node => node.Id == location);
-                Assert.That(discovery.Legendary || discovery.Trigger == NodeTrigger.Treasure || discovery.Trigger == NodeTrigger.Npc ||
+                Assert.That(discovery.IsRetired || discovery.Trigger == NodeTrigger.Treasure || discovery.Trigger == NodeTrigger.Npc ||
                     discovery.Trigger == NodeTrigger.Trainer || !string.IsNullOrWhiteSpace(discovery.AdventureId), Is.True,
                     branch.name + " must reward a real interaction or authored adventure activity.");
                 var steps = branch.GetComponentsInChildren<BoxCollider2D>(true).Where(collider => collider.name.StartsWith("Ascent ", StringComparison.Ordinal))

@@ -247,7 +247,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Nexus Oracle
+    Title: Nexusfennec Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -271,7 +271,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: edaf8fa8cda673443b4dbcd429da44cc, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 091ddb3a7b0ad394b83a517efb43568d, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

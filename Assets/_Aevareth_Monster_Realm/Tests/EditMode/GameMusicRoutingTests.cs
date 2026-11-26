@@ -70,11 +70,11 @@ namespace Aevareth.Tests.EditMode
                     map.Id = challenge.MapId;
                     var node = new MapNodeDefinition { Id = challenge.NodeId, Trigger = NodeTrigger.Boss };
                     string expected = challenge.Superboss ? "bgm_battle_unanswered_star" : challenge.TowerFloor > 0 || challenge.NodeId == "adv-elite"
-                        ? "bgm_battle_concord_tower" : challenge.Legendary ? "bgm_battle_legendary" : "bgm_battle_guardian";
+                        ? "bgm_battle_concord_tower" : challenge.RequiresCapture ? "bgm_battle_legendary" : "bgm_battle_guardian";
                     Assert.That(MusicContextResolver.BattleCue(map, node, catalog), Is.EqualTo(expected), challenge.Id);
                     if (challenge.TowerFloor > 0) tower++;
                     if (challenge.NodeId == "adv-elite") elite++;
-                    if (challenge.Legendary) legendary++;
+                    if (challenge.RequiresCapture) legendary++;
                     if (challenge.Superboss) superboss++;
                 }
                 Assert.That(tower, Is.EqualTo(20)); Assert.That(elite, Is.EqualTo(10));

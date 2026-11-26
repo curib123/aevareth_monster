@@ -497,7 +497,7 @@ namespace Aevareth.Tests.PlayMode
             yield return null;
             Assert.That(world.Encounter, Is.Not.Null, world.LastError);
             Assert.That(world.Encounter.Enemy, Is.SameAs(guardian.TrainerMonster));
-            Assert.That(world.Encounter.Stage, Is.EqualTo(5));
+            Assert.That(world.Encounter.Stage, Is.EqualTo(3));
             Assert.That(SceneComponent<StoryDialogueView>().CurrentText, Does.Contain("recruit the guardian"));
             Assert.That(world.Progress.HasCompleted(terra.Id, terra.CampaignCompletionNodeId), Is.False);
         }

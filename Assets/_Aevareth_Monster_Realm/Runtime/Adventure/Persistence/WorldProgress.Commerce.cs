@@ -23,6 +23,7 @@ namespace Aevareth.Adventure
                 var converted = new Dictionary<string,long>(StringComparer.Ordinal);
                 foreach(var item in items)
                 {
+                    if (ItemIds.IsRetiredEvolutionRelic(item.Key)) continue;
                     string replacement = ItemIds.ReplacementForRetired(item.Key);
                     if(replacement == null) _inventory.Add(item.Key,item.Value);
                     else converted[replacement] = (converted.TryGetValue(replacement,out long sum) ? sum : 0) + Math.Max(0,item.Value);

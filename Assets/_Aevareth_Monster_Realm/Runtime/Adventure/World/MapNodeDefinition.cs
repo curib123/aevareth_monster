@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Aevareth.Adventure
 {
@@ -31,6 +32,7 @@ namespace Aevareth.Adventure
         public Vector2 Position;
         public Vector2 FieldPosition;
         public NodeTrigger Trigger;
+        public bool IsRetired;
         public bool IsStory;
         public bool HideUntilUnlocked;
         public string[] PrerequisiteNodeIds = Array.Empty<string>();
@@ -38,7 +40,7 @@ namespace Aevareth.Adventure
         public bool AllowReplay = true;
         [Tooltip("After the first individual is resolved, tap the reserve sign to seek another native creature.")]
         public bool PracticeReserve;
-        public bool IsFiniteWild => Trigger == NodeTrigger.Wild && !AllowReplay && !Legendary;
+        public bool IsFiniteWild => Trigger == NodeTrigger.Wild && !AllowReplay && !RequiresCapture;
         public int RewardCoins;
         [Tooltip("Override the default chest items. The reward panel supports up to two distinct inventory items.")]
         public bool UseCustomTreasureRewards;
@@ -80,7 +82,7 @@ namespace Aevareth.Adventure
         [Tooltip("Optional ordered team for a trainer or guardian. Empty uses the existing trainer monster and level.")]
         public TrainerTeamMember[] TrainerTeam = Array.Empty<TrainerTeamMember>();
         public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
-        [Tooltip("Optional weights for wild stages 1 to 5. Empty uses GameBalance; stages above each monster's level are excluded.")]
+        [Tooltip("Optional weights for wild stages 1 to 3. Empty uses GameBalance; stages above each monster's level are excluded.")]
         public int[] WildEvolutionStageWeights = Array.Empty<int>();
         public bool HasValidWildEvolutionWeights => WildEvolutionStageWeights == null || WildEvolutionStageWeights.Length == 0 ||
             GameBalance.ValidWildEvolutionWeights(WildEvolutionStageWeights);
@@ -94,7 +96,7 @@ namespace Aevareth.Adventure
         public EnemyStrategy Strategy = EnemyStrategy.Balanced;
         public int DifficultyTier;
         public float CaptureResistance = 1f;
-        public bool Legendary;
+        [FormerlySerializedAs("Legendary")] public bool RequiresCapture;
 
         /// <summary>Returns a validated encounter-local copy, retaining legacy single-monster content.</summary>
         public bool TryGetTrainerTeam(out TrainerTeamMember[] team, out string error)
@@ -133,7 +135,7 @@ namespace Aevareth.Adventure
 
         private static bool ValidTrainerMonster(MonsterDefinition monster)
         {
-            if (monster == null || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0 ||
+            if (monster == null || monster.IsRemovedFromRoster || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0 ||
                 !monster.HasValidLevelPolicy) return false;
             foreach (char character in monster.Id)
                 if (char.IsControl(character)) return false;

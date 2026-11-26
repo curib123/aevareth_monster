@@ -141,7 +141,6 @@ namespace Aevareth.Adventure
             }
             if(HasPendingBattle||Encounter!=null||IsTravelling)return true;
             var active=GetActiveMonster(starterId,monsters);if(active==null)return CommerceFail("Your saved first bond needs its original monster definition.");
-            if(!TryReconcileGuardianRewards(starterId,monsters,maps))return false;
             if(!TryInitializePrisms(commerce,active.Element))return false;
             if(ScenariosEnabled)return TryInitializeScenarios();
             // Empty exploration is a presentation mode, not a destructive save migration.
@@ -342,16 +341,15 @@ namespace Aevareth.Adventure
             foreach(var challenge in catalog.Challenges)
             {
                 if(challenge==null||challenge.MapId!=encounter.Map.Id||challenge.NodeId!=encounter.Node.Id)continue;
-                if(challenge.Legendary&&!captured)return true;
+                if(challenge.RequiresCapture&&!captured)return true;
                 string claim="adventure-challenge-"+challenge.Id;
                 updated.GrantStoryFlag(AdventureFlags.Done(challenge.Id));
                 if(!updated.HasCommerceClaim(claim))
                 {
-                    int amount=challenge.Superboss?10:challenge.Legendary?5:challenge.Champion?3:2+Math.Max(0,challenge.TowerFloor)/5;
+                    int amount=challenge.Superboss?10:challenge.RequiresCapture?5:challenge.Champion?3:2+Math.Max(0,challenge.TowerFloor)/5;
                     string prism=ItemIds.Prism(encounter.Map.Element);int capacity=int.MaxValue-updated.GetItemCount(prism);int grant=Math.Min(capacity,amount);
                     if(grant>0)updated.ChangeItem(prism,grant);if(grant<amount)updated.AddCoins((int)Math.Min(int.MaxValue,(long)(amount-grant)*GameBalance.Current.PrismPrice));
-                    // Only named Champion/Legendary/Superboss fights are "major" enough for Crystals; plain tower floors stay Coin/Prism-only.
-                    int crystals=challenge.Superboss?GameBalance.Current.SuperbossChallengeCrystalReward:challenge.Legendary?GameBalance.Current.LegendaryChallengeCrystalReward:challenge.Champion?GameBalance.Current.ChampionChallengeCrystalReward:0;
+                    int crystals=challenge.Superboss?GameBalance.Current.SuperbossChallengeCrystalReward:challenge.RequiresCapture?GameBalance.Current.LegendaryChallengeCrystalReward:challenge.Champion?GameBalance.Current.ChampionChallengeCrystalReward:0;
                     if(crystals>0)updated.AddCrystals(crystals);
                     updated.ClaimCommerce(claim);
                 }

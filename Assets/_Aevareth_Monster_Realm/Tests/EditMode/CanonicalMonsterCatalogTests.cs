@@ -30,6 +30,7 @@ namespace Aevareth.Tests.EditMode
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.definitionPath);
                 Assert.That(monster, Is.Not.Null, family.id);
                 Assert.That(AssetDatabase.AssetPathToGUID(family.definitionPath), Is.EqualTo(family.definitionGuid));
+                if (monster.IsRemovedFromRoster) continue;
                 Assert.That(monster.EvolutionFront, Has.Length.EqualTo(family.stageCount), family.id);
                 Assert.That(monster.EvolutionBack, Has.Length.EqualTo(family.stageCount), family.id);
                 Assert.That(monster.BattlePresentation, Has.Length.EqualTo(family.stageCount), family.id);
@@ -49,26 +50,21 @@ namespace Aevareth.Tests.EditMode
                     stages++;
                 }
             }
-            Assert.That(stages, Is.EqualTo(400));
+            Assert.That(stages, Is.EqualTo(300));
         }
 
-        [Test] public void FourShippingAtlasesContainEachCanonicalStageExactlyOnce()
+        [Test] public void ShippingAtlasesContainEachRemainingCanonicalStageExactlyOnce()
         {
-            var manifest = Manifest();
-            Assert.That(manifest.batches, Has.Length.EqualTo(4));
-            foreach (var batch in manifest.batches)
-            {
-                var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(Root + "Art/Atlases/Monsters/" + batch.id + ".spriteatlas");
-                Assert.That(atlas, Is.Not.Null, batch.id);
-                var expected = batch.cells.Select(cell =>
-                    AssetDatabase.LoadAssetAtPath<MonsterDefinition>(manifest.families.Single(family => family.id == cell.familyId).definitionPath)
-                        .EvolutionFront[cell.stage - 1]).ToArray();
-                var packed = atlas.GetPackables().OfType<Sprite>().ToArray();
-                Assert.That(packed, Has.Length.EqualTo(100), batch.id);
-                Assert.That(packed.Distinct().Count(), Is.EqualTo(100), batch.id);
-                Assert.That(packed, Is.EquivalentTo(expected), batch.id);
-                Assert.That(atlas.GetPlatformSettings("Android").format, Is.EqualTo(TextureImporterFormat.ASTC_4x4));
-            }
+            var remaining = ElementalWorldContent.ReadProductionMonsters().SelectMany(family =>
+                AssetDatabase.LoadAssetAtPath<MonsterDefinition>(Root + "Data/Adventure/Monsters/" + family.id + ".asset").EvolutionFront).ToArray();
+            var atlases = AssetDatabase.FindAssets("t:SpriteAtlas", new[] { Root + "Art/Atlases/Monsters" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<SpriteAtlas>).ToArray();
+            Assert.That(atlases, Is.Not.Empty);
+            var packed = atlases.SelectMany(atlas => atlas.GetPackables().OfType<Sprite>()).ToArray();
+            Assert.That(packed.Distinct().Count(), Is.EqualTo(packed.Length));
+            Assert.That(packed, Is.EquivalentTo(remaining));
+            foreach (var atlas in atlases)
+                Assert.That(atlas.GetPlatformSettings("Android").format, Is.EqualTo(TextureImporterFormat.ASTC_5x5), atlas.name);
         }
 
         [Test] public void SavedBattleBindsSharedRenderersAndFacesEveryFamilyTowardItsOpponent()
@@ -93,6 +89,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (var family in Manifest().families)
                 {
                     var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.definitionPath);
+                    if (monster.IsRemovedFromRoster) continue;
                     stage.Configure(map, monster, monster, 100, 100);
                     player.Synchronize(); enemy.Synchronize();
                     Assert.That(player.Renderer.sprite, Is.SameAs(monster.GetCanonicalForLevel(100)), family.id);

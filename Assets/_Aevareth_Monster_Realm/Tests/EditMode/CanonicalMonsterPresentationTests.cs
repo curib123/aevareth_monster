@@ -89,18 +89,17 @@ namespace Aevareth.Tests.EditMode
                 int index = _monster.GetEvolutionStage(level) - 1;
                 Assert.That(_monster.GetBattlePresentationForLevel(level).CastPoint, Is.EqualTo(stages[index].CastPoint));
             }
-            _monster.Type = MonsterType.AncientGuardian;
-            Assert.That(_monster.GetBattlePresentationForLevel(1).CastPoint, Is.EqualTo(stages[4].CastPoint));
+            _monster.LockedEvolutionStage = 5;
+            Assert.That(_monster.GetBattlePresentationForLevel(1).CastPoint,
+                Is.EqualTo(stages[MonsterGrowth.MaxEvolutionStage - 1].CastPoint));
             Assert.That(_monster.MaxHp, Is.EqualTo(81));
             Assert.That(_monster.Attack, Is.EqualTo(13));
             Assert.That(_monster.Defence, Is.EqualTo(8));
         }
 
-        [TestCase(false)] [TestCase(true)]
-        public void BattleLayoutKeepsExplicitLowFormsAtHighLevelsAndLegacyPreviewDefaults(bool guardian)
+        [TestCase(1)] [TestCase(2)]
+        public void BattleLayoutKeepsExplicitLowFormsAtHighLevelsAndLegacyPreviewDefaults(int companionStage)
         {
-            if (guardian) { _monster.Type = MonsterType.AncientGuardian; _monster.LockedEvolutionStage = 5; }
-            int companionStage = guardian ? 1 : 2;
             _monster.EvolutionFront[companionStage - 1] = _legacy;
             var first = MonsterBattlePresentation.Grounded;
             first.CastPoint = new Vector2(.12f, .7f);
@@ -119,12 +118,13 @@ namespace Aevareth.Tests.EditMode
                 var playerSprite = typeof(BattleStageLayout).GetField("_playerSprite", flags);
                 var enemyPresentation = typeof(BattleStageLayout).GetField("_enemyPresentation", flags);
                 var playerPresentation = typeof(BattleStageLayout).GetField("_playerPresentation", flags);
-                layout.Configure(null, _monster, _monster, 80, 80, enemyStage: guardian ? 5 : 1, playerStage: companionStage);
+                int enemyStage = companionStage == 1 ? 2 : 1;
+                layout.Configure(null, _monster, _monster, 80, 80, enemyStage: enemyStage, playerStage: companionStage);
                 Assert.That(enemySprite.GetValue(layout), Is.SameAs(_canonical));
                 Assert.That(playerSprite.GetValue(layout), Is.SameAs(_legacy));
                 Assert.That(((MonsterBattlePresentation)enemyPresentation.GetValue(layout)).CastPoint,
-                    Is.EqualTo(guardian ? MonsterBattlePresentation.Grounded.CastPoint : first.CastPoint));
-                var expectedPlayerPresentation = guardian ? first : second;
+                    Is.EqualTo(_monster.BattlePresentation[enemyStage - 1].CastPoint));
+                var expectedPlayerPresentation = _monster.BattlePresentation[companionStage - 1];
                 Assert.That(((MonsterBattlePresentation)playerPresentation.GetValue(layout)).CastPoint, Is.EqualTo(expectedPlayerPresentation.CastPoint));
                 Assert.That(((MonsterBattlePresentation)playerPresentation.GetValue(layout)).DefaultFacing, Is.EqualTo(expectedPlayerPresentation.DefaultFacing));
 

@@ -21955,7 +21955,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3358960767368068163}
-  m_Text: Vapor Jaw
+  m_Text: Steamwhisk Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -33048,8 +33048,8 @@ Transform:
   m_GameObject: {fileID: 4617644562898729365}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00031526765, y: 0.1095765, z: 0}
-  m_LocalScale: {x: 0.9359202, y: 0.9359202, z: 1}
+  m_LocalPosition: {x: 0.009243251, y: 0.6041211, z: 0}
+  m_LocalScale: {x: 0.69177496, y: 0.69177496, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3532128835154879192}
@@ -33103,7 +33103,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1135dd8fcd517ad43bf19e928c299157, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5bbb495198a42cb40ad222a975d69bfb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -57403,7 +57403,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8603249882588099070}
-  m_Text: Vapor Jaw
+  m_Text: Steamwhisk Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -59205,8 +59205,8 @@ Transform:
   m_GameObject: {fileID: 9057499380194309682}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.002638271, y: -0.9022612, z: 0}
-  m_LocalScale: {x: 0.52763814, y: 0.52763814, z: 0.52763814}
+  m_LocalPosition: {x: -0.022340424, y: -1.4595743, z: 0}
+  m_LocalScale: {x: 0.7446808, y: 0.7446808, z: 0.7446808}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3072753628337483339}

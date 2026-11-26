@@ -196,7 +196,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Cedar Sentinel
+    Title: Cedarhare Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -220,7 +220,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: 5b3f5abe6cd7e7f4bb5bafef76b2350c, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 5e3d2a8671d08004f9a3c2956fa956f8, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

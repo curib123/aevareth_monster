@@ -173,7 +173,7 @@ namespace Aevareth.UI
                 { matched = challenge; break; }
             if (matched != null && matched.Superboss) return "bgm_battle_unanswered_star";
             if (matched != null && (matched.TowerFloor > 0 || IsAuthoredElite(matched.Id))) return "bgm_battle_concord_tower";
-            if (node.Legendary || (matched != null && matched.Legendary)) return "bgm_battle_legendary";
+            if (node.RequiresCapture || (matched != null && matched.RequiresCapture)) return "bgm_battle_legendary";
             if (node.Trigger == NodeTrigger.Boss) return "bgm_battle_guardian";
             if (node.Trigger == NodeTrigger.Trainer) return "bgm_battle_trainer";
             return node.Trigger == NodeTrigger.Wild ? "bgm_battle_wild" : "";

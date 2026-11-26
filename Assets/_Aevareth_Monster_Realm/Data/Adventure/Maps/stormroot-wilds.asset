@@ -196,7 +196,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Thunder Quill
+    Title: Thunderbough Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -220,7 +220,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: d31e30af77bf37840ae2e0fd2a77d891, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: df4a79fc5e9a3b741a3fa61d2c299de8, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

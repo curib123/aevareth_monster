@@ -70,7 +70,7 @@ namespace Aevareth.Editor
                 map.Nodes.Any(node => node == null || string.IsNullOrWhiteSpace(node.Id)) ||
                 map.Nodes.Select(node => node.Id).Distinct(StringComparer.Ordinal).Count() != map.Nodes.Length)
                 throw new InvalidOperationException("Trainer authoring requires an existing canonical map with unique, intact nodes.");
-            var natives = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common &&
+            var natives = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired &&
                     monster.Element == map.Element && !string.IsNullOrWhiteSpace(monster.Id) && monster.MaxHp > 0 && monster.Attack > 0)
                 .GroupBy(monster => monster.Id, StringComparer.Ordinal).Select(group => group.First()).ToArray();
             var plan = new List<CampaignAssignment>();

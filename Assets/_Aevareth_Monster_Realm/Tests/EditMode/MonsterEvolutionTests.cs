@@ -8,7 +8,7 @@ namespace Aevareth.Tests.EditMode
     public sealed class MonsterEvolutionTests
     {
         [TestCase(1,1)] [TestCase(9,1)] [TestCase(10,2)] [TestCase(19,2)] [TestCase(20,3)]
-        [TestCase(39,3)] [TestCase(40,4)] [TestCase(79,4)] [TestCase(80,5)] [TestCase(100,5)]
+        [TestCase(39,3)] [TestCase(40,3)] [TestCase(79,3)] [TestCase(80,3)] [TestCase(100,3)]
         public void EvolutionUsesRequestedMilestonesWithoutChangingSpeciesIdentity(int level,int expected)
         {
             var m = ScriptableObject.CreateInstance<MonsterDefinition>();

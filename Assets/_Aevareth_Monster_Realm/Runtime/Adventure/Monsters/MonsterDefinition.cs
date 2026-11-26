@@ -4,7 +4,6 @@ using UnityEngine;
 namespace Aevareth.Adventure
 {
     public enum MapElement { Grass = 0, Water = 1, Fire = 2, Air = 3, Electric = 4, Ice = 5, Light = 6, Dark = 7, Poison = 8, Psychic = 9, Land = 10, Dragonic = 11, Mythic = 12, Metal = 13, Crystal = 14, Wood = 15, Glass = 16, Hybrid = 17, Tech = 18 }
-    public enum MonsterType { Common = 0, Rare = 1, Legendary = 2, AncientGuardian = 3 }
     public enum MonsterFacing { Left = 0, Right = 1 }
     public enum EncounterLevelPolicy { Legacy = 0, Authored = 1, Fixed = 2 }
     public enum AcquisitionLevelPolicy { Legacy = 0, Encounter = 1, Fixed = 2 }
@@ -56,8 +55,6 @@ namespace Aevareth.Adventure
         public string DisplayName;
         [TextArea(2, 4)] public string FamilyDescription;
         public MapElement Element;
-        [Tooltip("For a Hybrid family, the exact fusion-world relic ID. Single-element families use their element automatically.")]
-        public string UltimateRelicId;
         [Tooltip("Skill IDs in learning order: level 1, then every five levels through level 100.")]
         public string[] SkillProgression = System.Array.Empty<string>();
         [Tooltip("Optional unlock level for each skill above: level 1 or a multiple of five through 100. Empty retains legacy slot-based levels.")]
@@ -75,17 +72,14 @@ namespace Aevareth.Adventure
         public int Defence = 6;
         public int CritPercent = 5;
         public PassiveKind Passive;
-        [Range(0,2)] public int Rarity;
-        [Header("Classification and acquisition")]
-        [Tooltip("Common preserves the existing monster catalogue behaviour; capture rarity is configured separately.")]
-        public MonsterType Type;
+        [Header("Acquisition")]
         [Tooltip("Retains this companion for existing owners while removing it from the public roster and new acquisitions.")]
         public bool IsRetired;
         [Tooltip("Legacy retains existing acquisition behaviour. Future reward methods remain inactive until implemented.")]
         public MonsterAcquisitionMethods AcquisitionMethods;
         [Tooltip("Zero uses the existing shop price; positive values can be used by configured acquisitions.")]
         [Min(0)] public int ShopPriceOverride;
-        [Tooltip("Currency for ShopPriceOverride. Coins by default; Crystals for premium Rare shop offerings.")]
+        [Tooltip("Currency for ShopPriceOverride. Coins by default.")]
         public Currency ShopPriceCurrency;
         [Tooltip("Zero uses the encounter's configured level.")]
         [Range(0, 100)] public int EncounterLevelOverride;
@@ -95,8 +89,12 @@ namespace Aevareth.Adventure
         public EncounterLevelPolicy EncounterLevelRule;
         [Tooltip("Legacy preserves existing acquisition rules. Encounter keeps the battle level; Fixed uses AcquiredLevelOverride.")]
         public AcquisitionLevelPolicy AcquiredLevelRule;
-        [Tooltip("Zero follows level-based forms. Guardian opponents use stage five; newly earned companions grow from their saved first form.")]
-        [Range(0, 5)] public int LockedEvolutionStage;
+        [Tooltip("Zero follows level-based forms.")]
+        [Range(0, MonsterGrowth.MaxEvolutionStage)] public int LockedEvolutionStage;
+
+        // Former boss and secret species retain their saved IDs after leaving the roster.
+        public bool IsRemovedFromRoster => IsRetired &&
+            (AcquisitionMethods & (MonsterAcquisitionMethods.SecretEncounter | MonsterAcquisitionMethods.GuardianVictory)) != 0;
 
         public int ResolveEncounterLevel(int authoredLevel)
         {
@@ -104,8 +102,7 @@ namespace Aevareth.Adventure
             if(EncounterLevelRule==EncounterLevelPolicy.Fixed)
                 return FixedLevel(EncounterLevelOverride,"encounter");
             if(EncounterLevelRule!=EncounterLevelPolicy.Legacy)throw new InvalidOperationException("Unknown encounter level policy.");
-            if (Type == MonsterType.Legendary) return GameBalance.Current.LegendaryEncounterLevel;
-            if (Type != MonsterType.AncientGuardian && EncounterLevelOverride > 0 && EncounterLevelOverride <= MonsterGrowth.MaxLevel)
+            if (EncounterLevelOverride > 0 && EncounterLevelOverride <= MonsterGrowth.MaxLevel)
                 return EncounterLevelOverride;
             return MonsterGrowth.ClampLevel(authoredLevel);
         }
@@ -115,8 +112,6 @@ namespace Aevareth.Adventure
             if(AcquiredLevelRule==AcquisitionLevelPolicy.Encounter)return MonsterGrowth.ClampLevel(encounterLevel);
             if(AcquiredLevelRule==AcquisitionLevelPolicy.Fixed)return FixedLevel(AcquiredLevelOverride,"acquisition");
             if(AcquiredLevelRule!=AcquisitionLevelPolicy.Legacy)throw new InvalidOperationException("Unknown acquisition level policy.");
-            if(Type==MonsterType.Legendary)return GameBalance.Current.LegendaryAcquiredLevel;
-            if(Type==MonsterType.AncientGuardian)return GameBalance.Current.GuardianAcquiredLevel;
             return AcquiredLevelOverride>0?MonsterGrowth.ClampLevel(AcquiredLevelOverride):MonsterGrowth.ClampLevel(encounterLevel);
         }
 
@@ -134,21 +129,17 @@ namespace Aevareth.Adventure
 
         public int GetEvolutionStage(int level)
         {
-            if (Type == MonsterType.AncientGuardian) return 5;
-            if (LockedEvolutionStage > 0) return Mathf.Clamp(LockedEvolutionStage, 1, 5);
+            if (LockedEvolutionStage > 0) return Mathf.Clamp(LockedEvolutionStage, 1, MonsterGrowth.MaxEvolutionStage);
             return MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0));
         }
 
-        public bool CanUltimateEvolve => (Type == MonsterType.AncientGuardian || LockedEvolutionStage == 0) &&
-            EvolutionFront != null && EvolutionFront.Length >= 5 && EvolutionFront[4] != null;
-
         internal bool CanRestoreWildEvolutionStage(int level, int stage) => HasEvolutionStage(stage) &&
-            (stage <= GetEvolutionStage(level) || stage == 5 && MonsterGrowth.LegacyEvolutionStageForLevel(level) == 5);
+            stage <= GetEvolutionStage(level);
 
         public bool HasEvolutionStage(int stage)
         {
-            if (stage < 1 || stage > 5) return false;
-            if (Type == MonsterType.AncientGuardian || LockedEvolutionStage > 0)
+            if (stage < 1 || stage > MonsterGrowth.MaxEvolutionStage) return false;
+            if (LockedEvolutionStage > 0)
                 return stage == GetEvolutionStage(1);
             return stage <= Mathf.Max(1, EvolutionFront?.Length ?? 0);
         }
@@ -161,31 +152,17 @@ namespace Aevareth.Adventure
             return stage;
         }
 
-        public int GetCompanionEvolutionStage(int level) => Type == MonsterType.AncientGuardian
-            ? MonsterGrowth.EvolutionStageForLevel(level, Mathf.Max(1, EvolutionFront?.Length ?? 0))
-            : GetEvolutionStage(level);
-
-        // Legacy guardians may use Front for their fifth form without an evolution array.
-        public bool HasCompanionEvolutionStage(int stage) => Type == MonsterType.AncientGuardian
-            ? stage >= 1 && stage <= 5 && (stage == 5 || stage <= Mathf.Max(1, EvolutionFront?.Length ?? 0))
-            : HasEvolutionStage(stage);
-
-        /// <summary>Explicit guardian companion forms can grow; zero preserves legacy fifth-form checkpoints.</summary>
-        public int ResolveCompanionEvolutionStage(int level, int stage = 0)
-        {
-            if (stage == 0) return GetEvolutionStage(level);
-            if (!HasCompanionEvolutionStage(stage))
-                throw new ArgumentOutOfRangeException(nameof(stage), "This companion does not support the requested evolution form.");
-            return stage;
-        }
+        public int GetCompanionEvolutionStage(int level) => GetEvolutionStage(level);
+        public bool HasCompanionEvolutionStage(int stage) => HasEvolutionStage(stage);
+        public int ResolveCompanionEvolutionStage(int level, int stage = 0) => ResolveEvolutionStage(level, stage);
 
         public int RollWildEvolutionStage(int level, int seed, int[] stageWeights = null)
         {
             int maximum = GetEvolutionStage(level);
-            if (Type == MonsterType.AncientGuardian || LockedEvolutionStage > 0) return maximum;
+            if (LockedEvolutionStage > 0) return maximum;
             int[] weights = stageWeights != null && stageWeights.Length > 0 ? stageWeights : GameBalance.Current.WildEvolutionStageWeights;
             if (!GameBalance.ValidWildEvolutionWeights(weights))
-                throw new InvalidOperationException("Wild evolution weights need five non-negative entries and a positive first-stage weight.");
+                throw new InvalidOperationException("Wild evolution weights need a positive first-stage weight and valid weights for the other stages.");
             int total = 0;
             for (int stage = 1; stage <= maximum; stage++) total += weights[stage - 1];
             int roll = new System.Random(seed).Next(total);

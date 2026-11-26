@@ -35,7 +35,7 @@ The generated Home icon and provenance are in `Art/UI/Commerce/Items/home-draw.p
 
 Run focused EditMode classes `WayfarerDrawTests`, `CommerceShellTests`, `HomeDrawPresentationTests`, `HomeQuickActionStackTests` and the existing Wayfarer economy saved-data checks. `HomeDrawPresentationTests` deliberately rejects an unapplied migration. Use a fresh test-session token, closed interactive Editor and the commands in `docs/claude-unity-setup.md`.
 
-Run PlayMode `AdventureFlowTests.SavedDrawHubQuotesFiveModesAndCommitsBeforeShowingTheReward`. Check all five draws, both paid methods, double confirmation, details, manual Continue, Back/close and Home focus. Verify insufficient funds, exhausted rarity pools and item-plus-Coin overflow using controlled saves. Check failed saves and relaunch after a committed draw without recharging or regranting. The existing receipt keeps ownership; automatic redisplay of an interrupted result is not added.
+Run PlayMode `AdventureFlowTests.SavedDrawHubQuotesFiveModesAndCommitsBeforeShowingTheReward`. Check all five draws, both paid methods, double confirmation, details, manual Continue, Back/close and Home focus. Use controlled saves to verify insufficient funds, an exhausted companion pool and item-plus-Coin overflow. Check failed saves and relaunch after a committed draw without recharging or regranting.
 
 Capture Home, selection, details and result at 360x640, 1080x1920 and 1080x2400, plus a notched safe area. Verify controls and text do not overlap, Continue is reachable and the Home icon clears header/monster artwork. Check reduced motion/flash, pause/resume and Android Back. Profile the existing reveal on Android before making performance claims.
 

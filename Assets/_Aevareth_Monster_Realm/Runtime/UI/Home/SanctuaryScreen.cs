@@ -249,7 +249,7 @@ namespace Aevareth.UI
             string[] names = { "WILDFLOWER MEADOW", "PEARLWATER POND", "SUNWARM STABLE" };
             for (int i = 0; i < _paddockLabels.Length; i++)
             {
-                string id = progress.GetFarmMonster(i); MonsterDefinition monster = Find(id);
+                string id = Root.World.GetAvailableFarmResidentId(i, _catalog); MonsterDefinition monster = Find(id);
                 int stage = monster != null ? progress.GetMonsterStage(monster) : 1;
                 PlaceResident(i,monster != null ? (Root.World.IsMonsterSleeping(monster) ? monster.GetBackForStage(stage) : monster.GetFrontForStage(stage)) : null);
                 _paddockLabels[i].text = names[i] + "\n" + (monster == null ? string.IsNullOrEmpty(id) ? "Place a companion" : id + " · resident" :
@@ -263,7 +263,7 @@ namespace Aevareth.UI
             if (Root == null || IsAssignmentOpen || (_home != null && _home.IsCollectionOpen)) return;
             _selectedSlot = slot; ClearRows(); _assignmentModal.SetActive(true);
             _home?.RefreshPresentationModalState();
-            bool occupied = !string.IsNullOrEmpty(Root.World.Progress.GetFarmMonster(slot));
+            bool occupied = !string.IsNullOrEmpty(Root.World.GetAvailableFarmResidentId(slot, _catalog));
             _withdraw.gameObject.SetActive(occupied);
             _modalRest.gameObject.SetActive(occupied);
             _assignmentScroll.gameObject.SetActive(!occupied);
@@ -329,7 +329,7 @@ namespace Aevareth.UI
         {
             if (Root == null || _residentPreview == null) return;
             var progress = Root.World.Progress;
-            string id = progress.GetFarmMonster(_selectedSlot); var resident = Find(id);
+            string id = Root.World.GetAvailableFarmResidentId(_selectedSlot, _catalog); var resident = Find(id);
             int stage = resident != null ? progress.GetMonsterStage(resident) : 1;
             Sprite sprite = resident != null ? (Root.World.IsMonsterSleeping(resident) ? resident.GetBackForStage(stage) : resident.GetFrontForStage(stage)) : null;
             Rect bounds=new Rect(0,0,1,1);

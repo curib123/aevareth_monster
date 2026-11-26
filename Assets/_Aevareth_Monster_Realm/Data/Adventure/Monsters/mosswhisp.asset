@@ -78,8 +78,6 @@ MonoBehaviour:
   Defence: 6
   CritPercent: 5
   Passive: 1
-  Rarity: 1
-  Type: 1
   IsRetired: 1
   AcquisitionMethods: 2
   ShopPriceOverride: 75

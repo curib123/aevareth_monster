@@ -55,6 +55,7 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Use a fresh empty capture directory.");
             var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(monster => !monster.IsRemovedFromRoster)
                 .OrderBy(monster => monster.Element).ThenBy(monster => monster.Id).ToArray();
             var production = ElementalWorldContent.ReadProductionMonsters();
             Require(new HashSet<string>(production.Select(entry => entry.id)).SetEquals(families.Select(monster => monster.Id)) &&
@@ -71,15 +72,14 @@ namespace Aevareth.Editor
             var maps = AssetDatabase.FindAssets("t:MapDefinition", new[] { Root + "Data/Adventure/Maps" })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MapDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             var primaryMaps = maps.GroupBy(map => map.Element).ToDictionary(group => group.Key, group => group.First());
-            var familyWorlds = production.Where(entry => !string.IsNullOrEmpty(entry.worldId) || !string.IsNullOrEmpty(entry.guardianWorldId))
-                .ToDictionary(entry => entry.id, entry => maps.Single(map => map.Id ==
-                    (string.IsNullOrEmpty(entry.guardianWorldId) ? entry.worldId : entry.guardianWorldId)));
-            int elementCount = families.Where(monster => monster.Type == MonsterType.Common).Select(monster => monster.Element).Distinct().Count();
+            var familyWorlds = production.Where(entry => !string.IsNullOrEmpty(entry.worldId))
+                .ToDictionary(entry => entry.id, entry => maps.Single(map => map.Id == entry.worldId));
+            int elementCount = families.Where(monster => !monster.IsRetired).Select(monster => monster.Element).Distinct().Count();
             Directory.CreateDirectory(output);
             var evidence = new Evidence { Unity = Application.unityVersion, Session = Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION"),
                 Scene = BattlePath, SceneShaBefore = Sha(BattlePath), Families = families.Length,
-                Scope = "Saved Battle preview scene; all forms on BOTH sides at 360x640; per-element 540x960 and 540x1200. " +
-                    "Original SpriteRenderers, camera, HUD, per-stage metadata and sizing. Restricted early forms use disposable definition clones with copied visual arrays; only the clone's locked visual slot is aliased. Type and gameplay lock remain unchanged. " +
+                Scope = "Saved Battle preview scene; all active forms on BOTH sides at 360x640; per-element 540x960 and 540x1200. " +
+                    "Original SpriteRenderers, camera, HUD, per-stage metadata and sizing. Restricted early forms use disposable definition clones with copied visual arrays; only the clone's locked visual slot is aliased. Gameplay lock remains unchanged. " +
                     "Idle camera/pixel/layout evidence; no turns, skills, persistence, Android, device, animation or artistic-quality certification." };
             var scene = EditorSceneManager.OpenPreviewScene(BattlePath);
             try
@@ -98,7 +98,7 @@ namespace Aevareth.Editor
                 var playerHud = Reference<MonsterHealthPanel>(screen, "_playerHealthPanel");
                 var representativeElements = new HashSet<MapElement>();
                 foreach (MonsterDefinition original in families)
-                for (int form = 1; form <= 5; form++)
+                for (int form = 1; form <= MonsterGrowth.MaxEvolutionStage; form++)
                 {
                     MonsterDefinition preview = original;
                     int level = Enumerable.Range(1, MonsterGrowth.MaxLevel).FirstOrDefault(value => original.GetEvolutionStage(value) == form);
@@ -107,7 +107,7 @@ namespace Aevareth.Editor
                     {
                         preview = Object.Instantiate(original);
                         preview.hideFlags = HideFlags.HideAndDontSave;
-                        // Keep Guardian classification/lock and its correct HUD badge. Alias only a copied
+                        // Preserve the authored lock and alias only a copied
                         // visual slot on this disposable clone; sprite-keyed sizing still uses the real early form.
                         int lockedSlot = original.GetEvolutionStage(1) - 1;
                         preview.EvolutionFront = (Sprite[])original.EvolutionFront.Clone();
@@ -128,7 +128,7 @@ namespace Aevareth.Editor
                         screen.PreviewBattle(map, preview, preview, true, MonsterGrowth.ExperienceForLevel(level), level);
                         CaptureOne(Thumbnail, "catalog", original, preview, form, level, clone);
                         evidence.CatalogForms++;
-                        if (form == 5 && original.Type == MonsterType.Common && representativeElements.Add(original.Element))
+                        if (form == MonsterGrowth.MaxEvolutionStage && !original.IsRetired && representativeElements.Add(original.Element))
                         {
                             CaptureOne(new Vector2Int(540, 960), "portrait", original, preview, form, level, clone);
                             CaptureOne(new Vector2Int(540, 1200), "tall-portrait", original, preview, form, level, clone);
@@ -142,7 +142,7 @@ namespace Aevareth.Editor
                         Debug.Log("AEVARETH_CATALOG_CAMERA_PROGRESS forms=" + evidence.CatalogForms + " failedFrames=" + evidence.FailedFrames);
                     }
                 }
-                Require(representativeElements.Count == elementCount, "Full portrait evidence must cover every Common element.");
+                Require(representativeElements.Count == elementCount, "Full portrait evidence must cover every active roster element.");
                 foreach (var group in evidence.Frames.Where(frame => frame.Width == Thumbnail.x && string.IsNullOrEmpty(frame.Error)).GroupBy(frame => frame.Element))
                 {
                     string gallery = Path.Combine(output, "gallery-" + group.Key + ".png");
@@ -152,7 +152,7 @@ namespace Aevareth.Editor
 
                 void CaptureOne(Vector2Int size, string suffix, MonsterDefinition original, MonsterDefinition preview, int form, int level, bool clone)
                 {
-                    var frame = new Frame { Monster = original.Id, Element = original.Element.ToString(), Type = original.Type.ToString(), Stage = form, Level = level,
+                    var frame = new Frame { Monster = original.Id, Element = original.Element.ToString(), Stage = form, Level = level,
                         LockedEvolutionStage = original.LockedEvolutionStage, PreviewVisualSlot = preview.GetEvolutionStage(level),
                         Sprite = AssetDatabase.GetAssetPath(original.EvolutionFront[form - 1]), Width = size.x, Height = size.y,
                         IsolatedPreviewClone = clone, StageScale = sizing.ForStage(original, form),
@@ -169,7 +169,7 @@ namespace Aevareth.Editor
                 WriteEvidence();
             }
             Require(evidence.SceneShaBefore == evidence.SceneShaAfter && sourceHashes.All(pair => Sha(pair.Key) == pair.Value), "Capture changed a production scene or definition file.");
-            Require(evidence.CatalogForms == families.Length * 5 && evidence.FullPortraitFrames == elementCount * 2 && evidence.FailedFrames == 0,
+            Require(evidence.CatalogForms == families.Length * MonsterGrowth.MaxEvolutionStage && evidence.FullPortraitFrames == elementCount * 2 && evidence.FailedFrames == 0,
                 "Native catalog camera validation failed; inspect evidence.json for exact form failures.");
             Debug.Log($"AEVARETH_CATALOG_CAMERA_CAPTURE_PASSED forms={evidence.CatalogForms} sides={evidence.CatalogForms * 2} fullPortraitFrames={evidence.FullPortraitFrames} output={output}");
             void WriteEvidence() => File.WriteAllText(Path.Combine(output, "evidence.json"), JsonUtility.ToJson(evidence, true));

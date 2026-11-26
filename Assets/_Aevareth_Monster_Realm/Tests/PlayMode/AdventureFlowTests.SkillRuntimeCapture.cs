@@ -101,9 +101,9 @@ namespace Aevareth.Tests.PlayMode
                     var map = UnityEditor.AssetDatabase.FindAssets("t:MapDefinition", new[] { "Assets/_Aevareth_Monster_Realm/Data/Adventure/Maps" })
                         .Select(guid => UnityEditor.AssetDatabase.LoadAssetAtPath<MapDefinition>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid)))
                         .Single(item => item.Element == element);
-                    var monster = map.EncounterPool.First(item => item.Type == MonsterType.Common);
+                    var monster = map.EncounterPool.First(item => !item.IsRetired);
                     float previous = 0f;
-                    for (int form = 1; form <= 5; form++)
+                    for (int form = 1; form <= MonsterGrowth.MaxEvolutionStage; form++)
                     {
                         int level = Enumerable.Range(1, 100).First(value => monster.GetEvolutionStage(value) == form);
                         stage.Configure(map, monster, monster, level, level);

@@ -220,8 +220,8 @@ namespace Aevareth.Editor
         {
             var state = CommerceUi.Rect("Draw Result Overlay", card);
             Set(fields, "_result", state.gameObject);
-            var glow = CommerceUi.Art("Draw Rarity Glow", state, theme.Circle, .18f, .32f, .82f, .80f);
-            glow.color = Color.clear; glow.enabled = false; Set(fields, "_rarityGlow", glow);
+            var glow = CommerceUi.Art("Draw Reveal Glow", state, theme.Circle, .18f, .32f, .82f, .80f);
+            glow.color = Color.clear; glow.enabled = false; Set(fields, "_revealGlow", glow);
             var waiting = CommerceUi.Rect("Sealed Draw Reward", state, .10f, .28f, .90f, .83f);
             var seal = CommerceUi.Rect("Draw Reward Seal", waiting, .18f, .10f, .82f, .90f);
             CommerceUi.Art("Draw Seal Crest", seal, icon, 0f, 0f, 1f, 1f);

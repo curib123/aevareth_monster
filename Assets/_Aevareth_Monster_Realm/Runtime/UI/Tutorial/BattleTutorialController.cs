@@ -110,8 +110,8 @@ namespace Aevareth.UI
         private static bool BattleLessonApplies(EncounterContext encounter, BattleState state)
         {
             var enemy = state.EnemyMonster ?? encounter.Enemy;
-            return encounter.Node != null && encounter.Node.Trigger != NodeTrigger.Boss && !encounter.Node.Legendary &&
-                enemy != null && (enemy.Type == MonsterType.Common || enemy.Type == MonsterType.Rare);
+            return encounter.Node != null && encounter.Node.Trigger != NodeTrigger.Boss && !encounter.Node.RequiresCapture &&
+                enemy != null && !enemy.IsRemovedFromRoster;
         }
 
         // ------------------------------------------------------------------ first battle

@@ -416,7 +416,7 @@ namespace Aevareth.Tests.EditMode
                     new MapNodeDefinition { Id = "main", NeighborNodeIds = new[] { "entry" } },
                     new MapNodeDefinition { Id = "side", NeighborNodeIds = new[] { "entry" } }
                 };
-                var hidden = Quest("hidden-quest", ScenarioQuestKind.HiddenLegendary, "side");
+                var hidden = Quest("hidden-quest", ScenarioQuestKind.Capture, "side");
                 hidden.Enabled = false;
                 World.Scenarios = new[] { Main, Side, hidden };
                 Catalog.ScenariosEnabled = true;

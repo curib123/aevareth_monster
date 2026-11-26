@@ -143,7 +143,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map, Is.Not.Null);
                 var trainers = map.Nodes.Where(node => node.Trigger == NodeTrigger.Trainer).ToArray();
                 encounters += trainers.Length;
-                var players = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common).Take(4).ToArray();
+                var players = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired).Take(4).ToArray();
                 Assert.That(players, Has.Length.EqualTo(4));
                 foreach (int count in new[] { 1, 4 })
                 {
@@ -192,7 +192,7 @@ namespace Aevareth.Tests.EditMode
             var enemyStats = GameBalance.Current.EnemyStats(map, node, first.Monster, first.Level);
             var battle = new BattleState(lead.Definition, first.Monster, true, seed, lead.Level, first.Level,
                 lead.CurrentHp, lead.Stats, lead.Skills, lead.RemainingUses, SkillLearning.Seed(seed, first.Monster.Id), enemyStats,
-                node.Strategy, node.DifficultyTier, node.CaptureResistance, node.Legendary);
+                node.Strategy, node.DifficultyTier, node.CaptureResistance);
             battle.ConfigurePlayerParty(party);
             var enemies = new List<BattleEnemyMember>();
             for (int i = 0; i < opponents.Length; i++)

@@ -48,7 +48,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(SceneComponent<HomeScreen>().IsCollectionOpen,Is.False);
             yield return Click(ActiveCommerceButton("Realm Journal Button"));yield return Click(ActiveCommerceButton("Journal Challenge Tab"));
             journal=SceneComponent<AdventureJournalView>();entries=journal.GetComponentsInChildren<ScrollRect>().Single(s=>s.name=="Journal Entries");
-            foreach(var legend in catalog.Challenges.Where(c=>c.Legendary))
+            foreach(var legend in catalog.Challenges.Where(c=>c.RequiresCapture))
                 Assert.That(journal.GetComponentsInChildren<Button>().Single(b=>b.name=="BeginChallenge_"+legend.Id).interactable,Is.False,"A saved epilogue does not invent the legendary investigation evidence.");
             var tower=catalog.Challenges.Single(c=>c.TowerFloor==1);var begin=ActiveCommerceButton("BeginChallenge_"+tower.Id);
             CommerceUi.Reveal(entries,begin.gameObject);yield return null;

@@ -17,7 +17,7 @@ namespace Aevareth.Tests.EditMode
         private static readonly string[] Worlds = RealmAdventureContent.WorldIds;
 
         [TestCaseSource(nameof(Worlds))]
-        public void SavedWorldOwnsTapOnlyLegendaryAndEveryElementalTreasure(string worldId)
+        public void SavedWorldOwnsEveryElementalTreasure(string worldId)
         {
             var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + worldId + ".asset");
             Assert.That(map, Is.Not.Null, worldId);
@@ -26,12 +26,10 @@ namespace Aevareth.Tests.EditMode
             {
                 var view = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
-                var secrets = map.Nodes.Where(node => WorldSession.HiddenLegendary(node) != null).ToArray();
-                Assert.That(secrets, Has.Length.EqualTo(1), worldId + " keeps one canonical Legendary refuge.");
                 var treasure = map.Nodes.Where(node => node.Trigger == NodeTrigger.Treasure).ToArray();
                 Assert.That(treasure, Is.Not.Empty, worldId);
                 var elements = new List<Component>();
-                foreach (var node in secrets.Concat(treasure))
+                foreach (var node in treasure)
                 {
                     string context = worldId + "/" + node.Id;
                     var point = points.Single(item => item.Matches(worldId, node.Id));
@@ -50,7 +48,7 @@ namespace Aevareth.Tests.EditMode
                     Vector3 half = Vector3.Scale(trigger.transform.lossyScale, trigger.size) * .5f;
                     Assert.That(Mathf.Abs(artwork.bounds.center.x - center.x), Is.LessThanOrEqualTo(Mathf.Abs(half.x) + .05f), context);
                     Assert.That(Mathf.Abs(artwork.bounds.center.y - center.y), Is.LessThanOrEqualTo(Mathf.Abs(half.y) + .05f), context);
-                    bool legendary = WorldSession.HiddenLegendary(node) != null;
+                    bool legendary = false;
                     var presentation = fields.FindProperty(legendary ? "_legendaryReveal" : "_chest").objectReferenceValue as Component;
                     Assert.That(presentation, Is.Not.Null, context);
                     var motion = new SerializedObject(presentation).FindProperty("_motion").objectReferenceValue as Component;
@@ -72,7 +70,7 @@ namespace Aevareth.Tests.EditMode
                         Assert.That(animator.runtimeAnimatorController.animationClips.All(clip => clip.length > 0f), Is.True, context);
                     }
                 }
-                Assert.That(elements.Distinct().Count(), Is.EqualTo(secrets.Length + treasure.Length),
+                Assert.That(elements.Distinct().Count(), Is.EqualTo(treasure.Length),
                     worldId + " does not share mutable animation state between discoveries.");
                 foreach (var transform in view.GetComponentsInChildren<Transform>(true))
                     Assert.That(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(transform.gameObject), Is.Zero, transform.name);

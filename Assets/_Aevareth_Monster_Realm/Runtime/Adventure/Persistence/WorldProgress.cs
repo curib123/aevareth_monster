@@ -10,7 +10,6 @@ namespace Aevareth.Adventure
     /// <summary>Persistent region progress, independent of character creation.</summary>
     public sealed partial class WorldProgress
     {
-        private const string LegendaryDepletionPrefix = "legendary-depleted:";
         private readonly List<string> _completedNodes;
         private readonly List<string> _storyFlags;
         private readonly List<string> _capturedMonsterIds;
@@ -143,8 +142,6 @@ namespace Aevareth.Adventure
         public bool IsWildDepleted(string mapId, string nodeId) =>
             !string.IsNullOrEmpty(mapId) && !string.IsNullOrEmpty(nodeId) && _depletedWildNodes.Contains(NodeKey(mapId, nodeId));
 
-        internal bool IsLegendaryDepleted(string mapId, string nodeId) =>
-            HasStoryFlag(LegendaryDepletionPrefix + NodeKey(mapId, nodeId));
 
         public WildOutcome GetIndividualOutcome(string mapId, string nodeId)
         {
@@ -159,20 +156,7 @@ namespace Aevareth.Adventure
             GrantStoryFlag((captured ? "wild-captured/" : "wild-defeated/") + NodeKey(mapId, nodeId));
 
         internal void SetFacing(string mapId, NodeFacing facing) => _facings[mapId] = facing;
-        internal void SetCurrentMap(string mapId)
-        {
-            if (CurrentMapId != mapId && !string.IsNullOrEmpty(CurrentMapId)) ClearLegendaryDepletion(CurrentMapId);
-            CurrentMapId = mapId;
-        }
-
-        internal void DepleteLegendary(string mapId, string nodeId) =>
-            GrantStoryFlag(LegendaryDepletionPrefix + NodeKey(mapId, nodeId));
-
-        internal bool ClearLegendaryDepletion(string mapId)
-        {
-            string prefix = LegendaryDepletionPrefix + NodeKey(mapId, string.Empty);
-            return _storyFlags.RemoveAll(flag => flag.StartsWith(prefix, StringComparison.Ordinal)) > 0;
-        }
+        internal void SetCurrentMap(string mapId) => CurrentMapId = mapId;
 
         internal void DepleteWild(string mapId, string nodeId) => AddUnique(_depletedWildNodes, NodeKey(mapId, nodeId));
         internal void ClearWildDepletion(string mapId)

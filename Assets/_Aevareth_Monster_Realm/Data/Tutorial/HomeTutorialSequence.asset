@@ -256,7 +256,7 @@ MonoBehaviour:
       Lines:
       - Pick an item to see what it does, then confirm to buy it with your coins.
         Nothing is bought until you confirm.
-      - Rare monsters can wait here too, where the shop offers them.
+      - The shop also offers companions you've discovered in unlocked worlds.
       TargetIds: []
       ExpectContext: 0
       Expect: 0

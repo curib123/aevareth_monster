@@ -55,8 +55,7 @@ namespace Aevareth.Adventure
         public const double TutorialCaptureChance=.5;
         public const string AlreadyOwnedError="Already owned.";
         /// <summary>
-        /// The first-capture lesson's target: an owed, unused lesson and a wild, unowned Common or Rare opponent outside
-        /// hidden-Legendary nodes.
+        /// The first-capture lesson's target: an owed, unused lesson and a wild, unowned opponent outside capture challenges.
         /// </summary>
         public bool IsTutorialCaptureTarget(BattleState battle) =>
             battle!=null&&ReferenceEquals(battle,_activeBattle)&&!battle.IsOver&&TutorialCaptureTarget(battle);
@@ -64,10 +63,9 @@ namespace Aevareth.Adventure
         {
             if(!TutorialCaptureOffered||HasUsedTutorialCapture)return false;
             var encounter=Encounter??_activeBattleEncounter;
-            if(encounter==null||encounter.IsTrainer||encounter.Node==null||encounter.Node.Trigger!=NodeTrigger.Wild||encounter.Node.Legendary||
-                HiddenLegendary(encounter.Node)!=null)return false;
+            if(encounter==null||encounter.IsTrainer||encounter.Node==null||encounter.Node.Trigger!=NodeTrigger.Wild||encounter.Node.RequiresCapture)return false;
             var enemy=battle.EnemyMonster??encounter.Enemy;
-            return enemy!=null&&(enemy.Type==MonsterType.Common||enemy.Type==MonsterType.Rare)&&!OwnsOpponent(battle);
+            return enemy!=null&&!enemy.IsRemovedFromRoster&&!OwnsOpponent(battle);
         }
         /// <summary>Opens the lesson's target wounded so any Prism, or failing that a matching one, beats the tutorial chance.</summary>
         private void OpenTutorialCaptureTarget(BattleState battle)
@@ -86,8 +84,7 @@ namespace Aevareth.Adventure
         public double PrismCaptureChance(BattleState battle,ItemDefinition item)
         {
             var canonical=item==null?null:CanonicalItem(item.Id);
-            return battle!=null&&ReferenceEquals(battle,_activeBattle)&&canonical!=null&&canonical.IsPrism&&!OwnsOpponent(battle)&&
-                !HasClaimedHiddenLegendary(EncounterHiddenLegendary(Encounter))?
+            return battle!=null&&ReferenceEquals(battle,_activeBattle)&&canonical!=null&&canonical.IsPrism&&!OwnsOpponent(battle)?
                 battle.PrismChance(canonical.PrismElement):0;
         }
         public bool TryCapturePrism(BattleState battle,string prismId,string transactionId,int expectedTurn)

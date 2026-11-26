@@ -29,20 +29,10 @@ MonoBehaviour:
   - dark-wraithstep-slash
   - dark-moonclaw-rend
   SkillUnlockLevels: 01000000050000000a0000000f0000001e0000002d00000037000000410000004b0000005a00000064000000
-  Front: {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
-  Back: {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
-  - {fileID: 21300000, guid: 91b55d67f4ab0834b95772f81c0a3e44, type: 3}
-  - {fileID: 21300000, guid: 9052a82a97c8fa14d889b20fd6a5e77f, type: 3}
-  - {fileID: 21300000, guid: caf54f74296d28e468d09d912a5411f6, type: 3}
-  - {fileID: 21300000, guid: ecd98d4a21914ff4e882bf881db83beb, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: bf2ab457db43d3746b129742356f9834, type: 3}
-  - {fileID: 21300000, guid: 91b55d67f4ab0834b95772f81c0a3e44, type: 3}
-  - {fileID: 21300000, guid: 9052a82a97c8fa14d889b20fd6a5e77f, type: 3}
-  - {fileID: 21300000, guid: caf54f74296d28e468d09d912a5411f6, type: 3}
-  - {fileID: 21300000, guid: ecd98d4a21914ff4e882bf881db83beb, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -79,8 +69,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 2
-  Rarity: 2
-  Type: 2
+  IsRetired: 1
   AcquisitionMethods: 4
   ShopPriceOverride: 0
   ShopPriceCurrency: 0

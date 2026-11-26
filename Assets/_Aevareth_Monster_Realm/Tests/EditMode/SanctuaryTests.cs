@@ -104,7 +104,7 @@ namespace Aevareth.Tests.EditMode
         {
             string root = "Assets/_Aevareth_Monster_Realm/Art/Monsters";
             var production = ElementalWorldContent.ReadProductionMonsters();
-            Assert.That(production.Count(family => ElementalWorldContent.ProductionType(family) == MonsterType.Common), Is.EqualTo(50));
+            Assert.That(production.Count(family => !family.retired && string.IsNullOrEmpty(family.worldId)), Is.EqualTo(50));
             Assert.That(Directory.GetDirectories(root).Select(Path.GetFileName), Is.EquivalentTo(production.Select(family => family.id)));
             var stages = production.SelectMany(family => Enumerable.Range(1, family.finalStage)
                 .Select(stage => Path.GetFullPath(root + "/" + family.id + "/stage_" + stage))).ToArray();

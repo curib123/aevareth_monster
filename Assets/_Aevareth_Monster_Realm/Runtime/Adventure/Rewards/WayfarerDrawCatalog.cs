@@ -6,7 +6,7 @@ namespace Aevareth.Adventure
 {
     public enum DrawMode { Item, Monster, Mixed, DailySpin, WeeklySpecial }
     public enum DrawPayment { Crystals, Ticket, Free }
-    public enum DrawRewardKind { Item, Coins, Crystals, Tickets, Common, Rare }
+    public enum DrawRewardKind { Item, Coins, Crystals, Tickets, Companion }
 
     [Serializable]
     public sealed class DrawEntry
@@ -71,26 +71,6 @@ namespace Aevareth.Adventure
             AvailableIn = availableIn;
             WeeklyProgress = weeklyProgress;
             WeeklyRequired = weeklyRequired;
-        }
-    }
-
-    /// <summary>How strongly a committed draw reward is celebrated. Presentation only; it never changes the reward.</summary>
-    public enum DrawRevealTier { Common, Notable, Rare }
-
-    public static class DrawReveal
-    {
-        /// <summary>Rare companions, Feasts, Tomes and Ticket bundles are rare; Commons, Nectar, Seeds, a Ticket and Crystals are notable.</summary>
-        public static DrawRevealTier TierOf(DrawResult result, MonsterDefinition monster)
-        {
-            if (monster != null && !string.IsNullOrEmpty(result.MonsterId))
-                return monster.Type == MonsterType.Rare ? DrawRevealTier.Rare : DrawRevealTier.Notable;
-            if (result.ItemCount > 0 && (result.ItemId == ItemIds.AstralFeast || result.ItemId == ItemIds.LearnSkillItem))
-                return DrawRevealTier.Rare;
-            if (result.Tickets >= 2) return DrawRevealTier.Rare;
-            if ((result.ItemCount > 0 && (result.ItemId == ItemIds.ElderNectar || result.ItemId == ItemIds.TrainingResetSeed)) ||
-                result.Tickets == 1 || result.Crystals > 0)
-                return DrawRevealTier.Notable;
-            return DrawRevealTier.Common;
         }
     }
 
@@ -176,7 +156,7 @@ namespace Aevareth.Adventure
 
         public static WayfarerDrawCatalog CreateDefaults()
         {
-            const string common = "Common companion", coinReward = "160 Coins";
+            const string companion = "Companion", coinReward = "160 Coins";
             var item = DrawRewardKind.Item;
             var tickets = DrawRewardKind.Tickets;
             var catalog = CreateInstance<WayfarerDrawCatalog>();
@@ -187,11 +167,11 @@ namespace Aevareth.Adventure
                     Entry("Draw Ticket", 15, tickets, 1), Entry("Elder Nectar", 8, item, 1, ElderNectar),
                     Entry("Astral Feast", 2, item, 1, AstralFeast)),
                 Pool(DrawMode.Monster, 12, 1, "One eligible companion or at least 90 Coins.",
-                    Entry(common, 80, DrawRewardKind.Common, 90), Entry(coinReward, 20, DrawRewardKind.Coins, 160)),
+                    Entry(companion, 80, DrawRewardKind.Companion, 90), Entry(coinReward, 20, DrawRewardKind.Coins, 160)),
                 Pool(DrawMode.Mixed, 10, 1, "A growth item, an eligible companion, or Coins in its place.",
                     Entry("Growth Berry ×2", 42, item, 2, GrowthBerry), Entry("Spirit Fruit", 24, item, 1, SpiritFruit),
                     Entry("Elder Nectar", 12, item, 1, ElderNectar), Entry("Astral Feast", 3, item, 1, AstralFeast),
-                    Entry(common, 15, DrawRewardKind.Common, 90), Entry(coinReward, 4, DrawRewardKind.Coins, 160)),
+                    Entry(companion, 15, DrawRewardKind.Companion, 90), Entry(coinReward, 4, DrawRewardKind.Coins, 160)),
                 Pool(DrawMode.DailySpin, 0, 0, "A growth item, a Draw Ticket, or Coins.",
                     Entry("12 Coins", 55, DrawRewardKind.Coins, 12), Entry("Growth Berry", 30, item, 1, GrowthBerry),
                     Entry("Spirit Fruit", 12, item, 1, SpiritFruit), Entry("Draw Ticket", 3, tickets, 1)),

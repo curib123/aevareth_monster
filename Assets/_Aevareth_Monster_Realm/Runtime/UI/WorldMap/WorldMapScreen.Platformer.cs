@@ -38,7 +38,6 @@ namespace Aevareth.UI
         private bool _resumeCourse;
         private Vector3 _resumeCourseCamera;
         private UnityEngine.Object _platformerDiscoveryOwner;
-        private bool _deferringPlatformerEncounter;
 
         public bool IsPlatformerDiscoveryPlaying => _platformerDiscoveryOwner != null;
 
@@ -52,30 +51,6 @@ namespace Aevareth.UI
         internal void EndPlatformerDiscovery(UnityEngine.Object source)
         {
             if (_platformerDiscoveryOwner == source) _platformerDiscoveryOwner = null;
-        }
-
-        internal bool TryCommitPlatformerLegendaryEncounter(string worldId, string locationId)
-        {
-            if (_currentMap == null || _currentMap.Id != worldId || _session?.Encounter != null) return false;
-            _deferringPlatformerEncounter = true;
-            try
-            {
-                return TryEnterPlatformerLocation(locationId, null, out bool interaction) && interaction &&
-                    HasCommittedPlatformerLegendaryEncounter(worldId, locationId);
-            }
-            finally { _deferringPlatformerEncounter = false; }
-        }
-
-        internal void PresentPlatformerLegendaryEncounter(string worldId, string locationId)
-        {
-            if (isActiveAndEnabled && HasCommittedPlatformerLegendaryEncounter(worldId, locationId)) ShowEncounter();
-        }
-
-        internal void CancelPlatformerLegendaryReveal(string worldId, string locationId)
-        {
-            if (!HasCommittedPlatformerLegendaryEncounter(worldId, locationId)) return;
-            _session.CancelEncounter();
-            _pendingNode = null;
         }
 
         public bool CanOfferPlatformerCourse => _activeCourse != null && _session != null && _currentMap != null &&
@@ -472,19 +447,6 @@ namespace Aevareth.UI
         /// <summary>True once the saved story has finished the step, whether just now or in an earlier session.</summary>
         public bool IsStoryStepComplete(string beatId) => _session != null && _session.IsAdventureComplete(beatId);
 
-        public bool HasCommittedPlatformerLegendaryEncounter(string worldId, string locationId)
-        {
-            var encounter = _session?.Encounter;
-            var legendary = _session != null && _session.ScenariosEnabled && !string.IsNullOrEmpty(encounter?.Node?.ScenarioEncounterId)
-                ? encounter.Enemy != null && encounter.Enemy.Type == MonsterType.Legendary ? encounter.Enemy : null
-                : WorldSession.HiddenLegendary(encounter?.Node);
-            return legendary != null && _currentMap != null && _currentMap.Id == worldId &&
-                ReferenceEquals(encounter.Map, _currentMap) && encounter.Node.Id == locationId &&
-                encounter.Enemy != null && encounter.Enemy.Id == legendary.Id &&
-                _session.Progress.HasSeenMonster(legendary.Id) &&
-                _session.Progress.HasStoryFlag(WorldSession.LegendaryDiscoveredFlag(legendary.Id));
-        }
-
         internal ScenarioSpawnDefinition GetPlatformerSpawnDefinition(string spawnId) =>
             _session?.GetScenarioSpawnDefinition(spawnId);
 
@@ -506,6 +468,7 @@ namespace Aevareth.UI
             if (_session == null || _currentMap == null || _currentMap.Id != worldId) return false;
             var node = FindNode(locationId);
             if (node == null) return false;
+            if (node.IsRetired) return true;
             var activity = _session.GetAdventureActivity(_currentMap, node);
             bool camp = activity?.Kind == AdventureKind.Camp;
             bool treasure = node.Trigger == NodeTrigger.Treasure;
@@ -522,7 +485,7 @@ namespace Aevareth.UI
             visible = passage || available && (treasure || camp || (node.Trigger == NodeTrigger.Wild
                 ? _session.HasNodeEvent(_currentMap, node)
                 : unfinished));
-            triggerNeeded = node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.Legendary :
+            triggerNeeded = node.Trigger == NodeTrigger.Wild ? visible || node.AllowReplay && !node.RequiresCapture :
                 camp || passage || !_session.Progress.HasCompleted(worldId, node.Id) || (treasure ? unfinished : visible);
             // Offers can be accepted again after abandonment. A hidden giver never intercepts travel to a different job.
             if (activity != null && !string.IsNullOrEmpty(activity.QuestId))
@@ -686,8 +649,6 @@ namespace Aevareth.UI
                     ExplorationGuidance.HasUnfinishedInteraction(_session, _currentMap, node))
                 {
                     DispatchNode(node, arrived && !wildEncounter);
-                    if (!_session.ScenariosEnabled && WorldSession.HiddenLegendary(node) != null &&
-                        !HasCommittedPlatformerLegendaryEncounter(_currentMap.Id, node.Id)) return false;
                     interaction = node.Trigger != NodeTrigger.None || activity != null;
                 }
                 return true;

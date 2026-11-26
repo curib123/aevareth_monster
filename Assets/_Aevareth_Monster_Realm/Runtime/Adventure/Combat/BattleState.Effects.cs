@@ -266,7 +266,7 @@ namespace Aevareth.Adventure
             IReadOnlyList<BattleSkill> playerSkills, IReadOnlyList<BattleSkill> enemySkills, EnemyStrategy strategy, int difficultyTier,
             MonsterStats? playerStats, MonsterStats? enemyStats) =>
             new BattleState(player, enemy, false, seed, playerLevel, enemyLevel, null, playerStats, playerSkills, null, null, enemyStats,
-                strategy, difficultyTier, 1f, false, null, false, enemySkills, false, true);
+                strategy, difficultyTier, 1f, null, false, enemySkills, false, true);
     }
 
 #if UNITY_EDITOR

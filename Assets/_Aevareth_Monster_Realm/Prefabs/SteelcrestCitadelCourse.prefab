@@ -1784,8 +1784,8 @@ Transform:
   m_GameObject: {fileID: 442048297222519301}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.8033557, z: 0}
-  m_LocalScale: {x: 0.46979865, y: 0.46979865, z: 0.46979865}
+  m_LocalPosition: {x: 0.0065014483, y: -1.2743033, z: 0}
+  m_LocalScale: {x: 0.65015477, y: 0.65015477, z: 0.65015477}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5744101648105425254}
@@ -16250,8 +16250,8 @@ Transform:
   m_GameObject: {fileID: 2608385239284518303}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.123021655, z: 0}
-  m_LocalScale: {x: 1.0719424, y: 1.0719424, z: 1}
+  m_LocalPosition: {x: -0.0043437043, y: 0.8507069, z: 0}
+  m_LocalScale: {x: 0.56596583, y: 0.56596583, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7719595902360484083}
@@ -16305,7 +16305,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: abe2e4f86d0233242ac1431ee1772396, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0f7f615e2f1fe3c4fb94cdc48eb03e73, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -54903,7 +54903,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8465584426786815902}
-  m_Text: Iron Redoubt
+  m_Text: Rivetsnout Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -59651,7 +59651,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9173976214085315954}
-  m_Text: Iron Redoubt
+  m_Text: Rivetsnout Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

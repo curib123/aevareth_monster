@@ -196,7 +196,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Volt Crown
+    Title: Voltsable Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -220,7 +220,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: e619a277098ad24488c1e7a2608fc310, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: 18a4559ab1a895e4d87b64103c54c9c3, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

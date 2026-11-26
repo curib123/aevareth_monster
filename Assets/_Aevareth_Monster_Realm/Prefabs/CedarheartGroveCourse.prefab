@@ -20332,7 +20332,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3214858001402219306}
-  m_Text: Cedar Sentinel
+  m_Text: Cedarhare Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -30953,7 +30953,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5095044361549168232}
-  m_Text: Cedar Sentinel
+  m_Text: Cedarhare Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -31810,8 +31810,8 @@ Transform:
   m_GameObject: {fileID: 5244019031964680801}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00000022888182, y: -0.24395493, z: 0}
-  m_LocalScale: {x: 1.143503, y: 1.143503, z: 1}
+  m_LocalPosition: {x: -0.0015901764, y: 0.6248329, z: 0}
+  m_LocalScale: {x: 0.6812077, y: 0.6812077, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1906800141301894614}
@@ -31865,7 +31865,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 353565e9a0b06cc478851b8cacc64c72, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2cc4c17366e8a6946acd509acb24bbbe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -35955,8 +35955,8 @@ Transform:
   m_GameObject: {fileID: 6184941290544432554}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00000009499048, y: -0.70553356, z: 0}
-  m_LocalScale: {x: 0.41501975, y: 0.41501975, z: 0.41501975}
+  m_LocalPosition: {x: 0.002908676, y: -1.1401662, z: 0}
+  m_LocalScale: {x: 0.58171743, y: 0.58171743, z: 0.58171743}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2557816874052534561}

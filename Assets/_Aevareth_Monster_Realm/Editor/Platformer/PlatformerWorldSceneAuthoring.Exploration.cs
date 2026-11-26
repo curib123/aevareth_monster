@@ -19,13 +19,6 @@ namespace Aevareth.Editor
         private const int ExistingOptionalWildlifeCount = 4;
         private const int BaseOptionalWildlifeCount = 8;
         private const int NativeCommonCount = 5;
-        private static readonly string[] RefugeClues = {
-            "Follow the rising seeds above the root arches.", "Pearl lights climb the dry ledges above the tide.",
-            "Warm ash drifts upward through the broken chimney.", "Feathers circle the highest sheltered cloudstones.",
-            "Silent coils spark in sequence toward the upper gantry.", "Aurora light catches the antler-shaped ice shelves.",
-            "Sunbeams cross on the forgotten sanctuary terrace.", "Moonlit roots mark a balcony beyond the hollow.",
-            "Unbroken luminous mushrooms lead above the sleeping marsh.", "A missing star completes the highest constellation." };
-
         [MenuItem("Tools/Aevareth/Platformer/Prepare Exploration Presentation")]
         public static void PrepareExplorationPresentation()
         {
@@ -67,11 +60,6 @@ namespace Aevareth.Editor
                 if (course.transform.Find(ExplorationRoot) != null)
                 {
                     bool changed = false;
-                    foreach (var clue in course.transform.Find(ExplorationRoot).GetComponentsInChildren<TextMesh>(true))
-                    {
-                        if (clue.name != "Refuge Clue" || !Mathf.Approximately(clue.characterSize, .035f)) continue;
-                        clue.characterSize = .065f; changed = true;
-                    }
                     foreach (var point in course.GetComponentsInChildren<PlatformerStoryPoint>(true))
                     {
                         string location = new SerializedObject(point).FindProperty("_locationId").stringValue;
@@ -97,8 +85,8 @@ namespace Aevareth.Editor
                 var originalPoints = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
                 if (view == null || map.Nodes.Any(node => !view.SupportsLocation(map.Id, node.Id)) || course.GetComponent<PlatformerStoryPresentation>() == null)
                     throw new InvalidOperationException("Only complete existing course hierarchies can be extended.");
-                var commons = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common && monster.Element == map.Element).Distinct().ToArray();
-                if (commons.Length < NativeCommonCount) throw new InvalidOperationException("The existing world needs its native Common families.");
+                var commons = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired && monster.Element == map.Element).Distinct().ToArray();
+                if (commons.Length < NativeCommonCount) throw new InvalidOperationException("The existing world needs its five native monsters.");
                 var arrival = originalPoints.Single(point => point.Matches(id, "arrival"));
                 float groundY = ((Transform)new SerializedObject(arrival).FindProperty("_checkpoint").objectReferenceValue).position.y - .03f;
                 float east = originalPoints.Max(point => point.transform.position.x);
@@ -154,12 +142,11 @@ namespace Aevareth.Editor
                     BindMissingChest(course, map, node);
                 }
                 AuthorRouteObstacles(course, root, map, sprites["Platform"], originalPoints, groundY, east, offset, index);
-                AuthorLegendaryDiscovery(course, root, map, sprites, index, offset, groundY);
                 EditorUtility.SetDirty(map);
                 VerifyExploration(course, map);
                 SaveExplorationCourse(course, path, verdantScene, index);
                 AssetDatabase.SaveAssets();
-                Debug.Log("EXPLORATION_AUTHORED: " + id + "; chests=4; optionalWild=" + optionalWildlifeCount + "; legendary=1");
+                Debug.Log("EXPLORATION_AUTHORED: " + id + "; chests=4; optionalWild=" + optionalWildlifeCount);
             }
             finally
             {
@@ -185,8 +172,8 @@ namespace Aevareth.Editor
         private static bool EnsureAdditionalWildlife(GameObject course, MapDefinition map, int index)
         {
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            var commons = map.EncounterPool.Where(monster => monster != null && monster.Type == MonsterType.Common && monster.Element == map.Element).Distinct().ToArray();
-            if (commons.Length < NativeCommonCount) throw new InvalidOperationException("The existing world needs its five native Common families before adding habitats.");
+            var commons = map.EncounterPool.Where(monster => monster != null && !monster.IsRetired && monster.Element == map.Element).Distinct().ToArray();
+            if (commons.Length < NativeCommonCount) throw new InvalidOperationException("The existing world needs its five five native monsters before adding habitats.");
             var arrival = points.Single(point => point.Matches(map.Id, "arrival"));
             float groundY = ((Transform)new SerializedObject(arrival).FindProperty("_checkpoint").objectReferenceValue).position.y - .03f;
             float east = points.Max(point => point.transform.position.x);
@@ -259,7 +246,7 @@ namespace Aevareth.Editor
         private static void ValidateAdditionalWildlifeNode(MapNodeDefinition node, MapDefinition map, int index, MonsterDefinition native)
         {
             var gate = map.Nodes.Single(item => item.Id == "wild-ruins");
-            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.Legendary ||
+            if (node.Trigger != NodeTrigger.Wild || node.IsStory || node.IsRetired || node.RequiresCapture ||
                 node.WildPool == null || node.WildPool.Length != 1 || node.WildPool[0] != native || node.Level != gate.Level ||
                 node.PrerequisiteNodeIds == null || !node.PrerequisiteNodeIds.SequenceEqual(new[] { gate.Id }) ||
                 node.NeighborNodeIds == null || !node.NeighborNodeIds.SequenceEqual(new[] { gate.Id }) ||
@@ -328,7 +315,7 @@ namespace Aevareth.Editor
             // The shared successor-world author assumes a zero-height floor. Translate only this new
             // branch and its newly bound sockets so Verdant's existing raised floor stays authoritative.
             AuthorDiscoveryAlcove(course, map, parent, sprites, node, height, pattern, biome, offset);
-            var branch = parent.Find((node.Legendary ? "Hidden Refuge - " : "Discovery - ") + node.Id);
+            var branch = parent.Find("Discovery - " + node.Id);
             branch.localPosition += Vector3.up * ground;
             var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, node.Id));
             point.transform.localPosition += Vector3.up * ground;
@@ -435,97 +422,11 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void AuthorLegendaryDiscovery(GameObject course, Transform root, MapDefinition map, Dictionary<string, Sprite> sprites, int index, float offset, float ground)
-        {
-            var secret = map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
-            secret.Dialogue = RefugeClues[index]; secret.CaptureResistance = 3f;
-            var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(map.Id, secret.Id));
-            var checkpoint = (Transform)new SerializedObject(point).FindProperty("_checkpoint").objectReferenceValue;
-            var visual = ExplorationVisual(course, map, secret.Id);
-            var sanctuary = new GameObject("Legendary Clues - " + secret.Id).transform; sanctuary.SetParent(root, false);
-            float x = point.transform.position.x;
-            for (int n = 0; n < 3; n++)
-                AuthorPresentationProp(sanctuary, sprites["Decoration"], "Elemental Clue " + (n + 1), x - 5f + n * 1.55f, ground + .25f + n * .6f, .45f + n * .1f, 3);
-            var sign = new GameObject("Refuge Clue", typeof(TextMesh)); sign.transform.SetParent(sanctuary, false);
-            sign.transform.position = new Vector3(x - 3.8f, ground + 1.5f, 0f);
-            var text = sign.GetComponent<TextMesh>(); text.text = WrapRefugeClue(RefugeClues[index]);
-            text.font = CommerceUiTheme.Load().Body; text.fontSize = 32; text.characterSize = .065f;
-            text.anchor = TextAnchor.LowerCenter; text.alignment = TextAlignment.Center; text.color = new Color(.98f, .91f, .7f);
-            sign.GetComponent<MeshRenderer>().sharedMaterial = text.font.material; sign.GetComponent<MeshRenderer>().sortingOrder = 5;
-            var reveal = sanctuary.gameObject.AddComponent<PlatformerLegendaryReveal>();
-            var particlesObject = new GameObject("Discovery Motes", typeof(ParticleSystem)); particlesObject.transform.SetParent(sanctuary, false);
-            particlesObject.transform.position = new Vector3(x, checkpoint.position.y + .8f, 0f);
-            var particles = particlesObject.GetComponent<ParticleSystem>(); particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = particles.main; main.playOnAwake = false; main.loop = false; main.duration = .8f; main.startLifetime = .75f;
-            main.startSpeed = 1.1f; main.startSize = .12f; main.startColor = map.Accent; main.maxParticles = 24; main.useUnscaledTime = true;
-            var emission = particles.emission; emission.rateOverTime = 0; emission.SetBursts(new[] { new ParticleSystem.Burst(0, 18) });
-            var shape = particles.shape; shape.shapeType = ParticleSystemShapeType.Circle; shape.radius = .6f;
-            var sheet = particles.textureSheetAnimation; sheet.enabled = true; sheet.numTilesX = 4; sheet.numTilesY = 4;
-            sheet.animation = ParticleSystemAnimationType.SingleRow; sheet.rowIndex = index % 4; sheet.frameOverTime = 0f;
-            var fade = particles.colorOverLifetime; fade.enabled = true;
-            var gradient = new Gradient();
-            gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(.85f, .15f), new GradientAlphaKey(0f, 1f) });
-            fade.color = gradient;
-            var material = AssetDatabase.LoadAssetAtPath<Material>(CampaignRoot + "Art/VFX/elemental-mist.mat");
-            if (material == null) throw new InvalidOperationException("The shared elemental particle material is missing.");
-            var particleRenderer = particles.GetComponent<ParticleSystemRenderer>();
-            particleRenderer.sharedMaterial = material; particleRenderer.sortingOrder = 7;
-            particleRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            particleRenderer.receiveShadows = false; particleRenderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
-            particleRenderer.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
-            var audio = sanctuary.gameObject.AddComponent<AudioSource>(); audio.playOnAwake = false; audio.spatialBlend = 0f; audio.volume = .32f;
-            audio.clip = AuthorDiscoverySound(map.Id, index);
-            CampaignReference(reveal, "_artwork", visual.transform); CampaignReference(reveal, "_particles", particles); CampaignReference(reveal, "_audio", audio);
-            CampaignReference(point, "_legendaryReveal", reveal);
-        }
-
-        private static string WrapRefugeClue(string clue)
-        {
-            var words = clue.Split(' '); var result = ""; int line = 0;
-            foreach (var word in words) { if (line + word.Length > 27) { result += "\n"; line = 0; } else if (line > 0) { result += " "; line++; } result += word; line += word.Length; }
-            return result;
-        }
-
-        private static AudioClip AuthorDiscoverySound(string world, int index)
-        {
-            string folder = CampaignRoot + "Art/Audio/LegendaryDiscovery";
-            Directory.CreateDirectory(folder);
-            string path = folder + "/" + world + "-reveal.wav";
-            if (!File.Exists(path))
-            {
-                const int rate = 22050, samples = 22050;
-                using (var stream = File.Create(path)) using (var writer = new BinaryWriter(stream))
-                {
-                    writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); writer.Write(36 + samples * 2);
-                    writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt ")); writer.Write(16); writer.Write((short)1); writer.Write((short)1);
-                    writer.Write(rate); writer.Write(rate * 2); writer.Write((short)2); writer.Write((short)16);
-                    writer.Write(System.Text.Encoding.ASCII.GetBytes("data")); writer.Write(samples * 2);
-                    double fundamental = 220 * Math.Pow(2, index / 12.0);
-                    for (int i = 0; i < samples; i++)
-                    {
-                        double t = i / (double)rate, sound = 0;
-                        for (int tone = 0; tone < 3; tone++)
-                        {
-                            double age = t - tone * .14;
-                            if (age < 0) continue;
-                            double frequency = fundamental * new[] { 1.0, 1.5, 2.0 }[tone];
-                            sound += Math.Sin(2 * Math.PI * frequency * age) * Math.Min(1, age / .012) * Math.Exp(-age * 5) * .19;
-                        }
-                        sound *= Math.Min(1, (1 - t) / .08);
-                        writer.Write((short)(Math.Clamp(sound, -.9, .9) * short.MaxValue));
-                    }
-                }
-            }
-            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-        }
-
         private static void VerifyExploration(GameObject course, MapDefinition map)
         {
             var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
-            if (map.Nodes.Count(node => node.Trigger == NodeTrigger.Treasure) != 4 || map.Nodes.Count(node => WorldSession.HiddenLegendary(node) != null) != 1)
-                throw new InvalidOperationException("Each world needs four boxes and one canonical Legendary refuge.");
+            if (map.Nodes.Count(node => node.Trigger == NodeTrigger.Treasure) != 4)
+                throw new InvalidOperationException("Each world needs four authored treasure boxes.");
             foreach (var node in map.Nodes)
             {
                 var point = points.Single(item => item.Matches(map.Id, node.Id));

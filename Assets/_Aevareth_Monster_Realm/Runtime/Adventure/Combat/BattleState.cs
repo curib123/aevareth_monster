@@ -30,15 +30,10 @@ namespace Aevareth.Adventure
         public int EnemySkillSeed { get; private set; }
         public EnemyStrategy Strategy { get; private set; }
         public int DifficultyTier { get; private set; }
-        public int EnemyRarity { get; private set; }
         public float CaptureResistance { get; private set; }
-        public bool Legendary { get; private set; }
-        private bool IsAncientGuardian => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.AncientGuardian;
-        public bool IsLegendaryOpponent => _enemyDefinition != null && _enemyDefinition.Type == MonsterType.Legendary;
-        public bool IsWildLegendary => !_isTrainer && IsLegendaryOpponent;
-        public int LegendaryCaptureHpThreshold => PrismRules.LegendaryHpThreshold(EnemyMaxHp);
-        public double PrismChance(MapElement prism) => IsOver || NeedsPlayerReplacement || _isTrainer || IsAncientGuardian ? 0 :
-            PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, EnemyRarity, CaptureResistance, IsLegendaryOpponent, _rules, Legendary);
+        private bool IsRemovedOpponent => _enemyDefinition != null && _enemyDefinition.IsRemovedFromRoster;
+        public double PrismChance(MapElement prism) => IsOver || NeedsPlayerReplacement || _isTrainer || IsRemovedOpponent ? 0 :
+            PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, CaptureResistance, _rules);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;
         public int PlayerAttack => Offence(_player);
         public int EnemyAttack => Offence(_enemy);
@@ -62,7 +57,7 @@ namespace Aevareth.Adventure
         public string PlayerStatusSummary => StatusSummary(_player);
         public string EnemyStatusSummary => StatusSummary(_enemy);
         public float SkillEffectiveness => _rules.Effectiveness(PlayerElement, EnemyElement) / 100f;
-        public double CaptureChance => _isTrainer || IsOver || IsAncientGuardian || IsLegendaryOpponent || EnemyHp <= 0 ?
+        public double CaptureChance => _isTrainer || IsOver || IsRemovedOpponent || EnemyHp <= 0 ?
             0 : 0.2 + 0.65 * (1.0 - (double)EnemyHp / EnemyMaxHp);
         public bool IsOver { get; private set; }
         public bool Victory { get; private set; }
@@ -93,13 +88,13 @@ namespace Aevareth.Adventure
         public BattleState(MonsterDefinition player, MonsterDefinition enemy, bool isTrainer, int seed,
             int playerLevel, int enemyLevel, int? currentHp = null, MonsterStats? playerStats = null,
             IReadOnlyList<BattleSkill> equippedSkills = null, IReadOnlyDictionary<string,int> remainingUses = null, int? enemySkillSeed = null,
-            MonsterStats? enemyStats=null,EnemyStrategy strategy=EnemyStrategy.Balanced,int difficultyTier=0,float captureResistance=1,bool legendary=false,CombatRuleSnapshot combatRules=null,bool inventoryCaptureOnly=false,IReadOnlyList<BattleSkill> enemyEquipment=null,
+            MonsterStats? enemyStats=null,EnemyStrategy strategy=EnemyStrategy.Balanced,int difficultyTier=0,float captureResistance=1,CombatRuleSnapshot combatRules=null,bool inventoryCaptureOnly=false,IReadOnlyList<BattleSkill> enemyEquipment=null,
             int playerStage=0,int enemyStage=0)
-            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,legendary,combatRules,inventoryCaptureOnly,enemyEquipment,false,false,playerStage,enemyStage) { }
+            :this(player,enemy,isTrainer,seed,playerLevel,enemyLevel,currentHp,playerStats,equippedSkills,remainingUses,enemySkillSeed,enemyStats,strategy,difficultyTier,captureResistance,combatRules,inventoryCaptureOnly,enemyEquipment,false,false,playerStage,enemyStage) { }
 
         private BattleState(MonsterDefinition player,MonsterDefinition enemy,bool isTrainer,int seed,int playerLevel,int enemyLevel,
             int? currentHp,MonsterStats? playerStats,IReadOnlyList<BattleSkill> equippedSkills,IReadOnlyDictionary<string,int> remainingUses,int? enemySkillSeed,
-            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,bool legendary,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint,bool labEquipment=false,
+            MonsterStats? enemyStats,EnemyStrategy strategy,int difficultyTier,float captureResistance,CombatRuleSnapshot combatRules,bool inventoryCaptureOnly,IReadOnlyList<BattleSkill> enemyEquipment,bool trustedCheckpoint,bool labEquipment=false,
             int playerStage=0,int enemyStage=0)
         {
             ValidateMonster(player, nameof(player));
@@ -113,11 +108,11 @@ namespace Aevareth.Adventure
             EnemyLevel = MonsterGrowth.ClampLevel(enemyLevel);
             PlayerStage = player.ResolveCompanionEvolutionStage(PlayerLevel, playerStage);
             EnemyStage = enemy.ResolveEvolutionStage(EnemyLevel, enemyStage);
-            if (!isTrainer && EnemyStage > enemy.GetEvolutionStage(EnemyLevel))
+            if (!isTrainer && !trustedCheckpoint && EnemyStage > enemy.GetEvolutionStage(EnemyLevel))
                 throw new ArgumentOutOfRangeException(nameof(enemyStage), "A wild form must be eligible at its encounter level.");
             _player = new Fighter(player, playerStats ?? MonsterStats.For(player, PlayerLevel),_rules);
-            Strategy=strategy;DifficultyTier=Math.Max(0,Math.Min(5,difficultyTier));EnemyRarity=Math.Max(0,Math.Min(2,enemy.Rarity));
-            CaptureResistance=float.IsNaN(captureResistance)||float.IsInfinity(captureResistance)?1:Math.Max(0,Math.Min(3,captureResistance));Legendary=legendary;
+            Strategy=strategy;DifficultyTier=Math.Max(0,Math.Min(5,difficultyTier));
+            CaptureResistance=float.IsNaN(captureResistance)||float.IsInfinity(captureResistance)?1:Math.Max(0,Math.Min(3,captureResistance));
             _enemy = new Fighter(enemy, enemyStats??MonsterStats.For(enemy,EnemyLevel),_rules);
             if (_player.Stats.MaxHp <= 0 || _player.Stats.Offence <= 0)
                 throw new ArgumentException("Battle stats need positive health and offence.", nameof(playerStats));
@@ -223,14 +218,9 @@ namespace Aevareth.Adventure
                 LastMessage = "A trainer's companion cannot be captured.";
                 return false;
             }
-            if (IsAncientGuardian)
+            if (IsRemovedOpponent)
             {
-                LastMessage = "Ancient guardians cannot be captured with a Prism.";
-                return false;
-            }
-            if (IsLegendaryOpponent)
-            {
-                LastMessage = LegendaryPrismError;
+                LastMessage = "This companion is unavailable.";
                 return false;
             }
             if (EnemyHp <= 0)
@@ -515,22 +505,8 @@ namespace Aevareth.Adventure
                 else if (skill.Element == MapElement.Fire) damage = Math.Max(caster.Rules.minimumDamage, (damage * 80L + 50L) / 100L);
             }
             if (target.Passive == PassiveKind.Stonehide) damage = Math.Max(1L, (damage * 90L + 50L) / 100L);
-            int rarity = RarityAdvantagePercent(caster.Type, target.Type);
-            if (rarity != 100) damage = Math.Max(caster.Rules.minimumDamage, (damage * rarity + 50L) / 100L);
             if (critical) damage = (damage * caster.Rules.criticalPercent + 50L) / 100L;
             return Saturate(damage);
-        }
-
-        /// <summary>A higher-rarity attacker deals a small, independent bonus against a lower-rarity defender.
-        /// Never stacks beyond one tier comparison, never penalizes a lower-rarity attacker, and never applies
-        /// when either side is an Ancient Guardian, whose boss balance comes from its own stat budget instead.</summary>
-        private static int RarityAdvantagePercent(MonsterType attacker, MonsterType defender)
-        {
-            if (attacker == MonsterType.AncientGuardian || defender == MonsterType.AncientGuardian) return 100;
-            int Rank(MonsterType type) => type == MonsterType.Legendary ? 2 : type == MonsterType.Rare ? 1 : 0;
-            int gap = Rank(attacker) - Rank(defender);
-            var balance = GameBalance.Current;
-            return gap == 1 ? balance.RarityAdvantageOneTierPercent : gap == 2 ? balance.RarityAdvantageTwoTierPercent : 100;
         }
 
         /// <param name="attacker">Receives a reflecting shield's single, non-chaining reflection.</param>
@@ -803,7 +779,6 @@ namespace Aevareth.Adventure
         {
             internal readonly string Name;
             internal readonly MapElement Element;
-            internal readonly MonsterType Type;
             internal readonly MonsterStats Stats;
             internal readonly PassiveKind Passive;
             internal readonly CombatRuleSnapshot Rules;
@@ -827,7 +802,6 @@ namespace Aevareth.Adventure
                 Rules=rules;
                 Name = definition.DisplayName;
                 Element = definition.Element;
-                Type = definition.Type;
                 Passive = definition.Passive;
                 Stats = stats;
                 Hp = stats.MaxHp;
@@ -835,7 +809,7 @@ namespace Aevareth.Adventure
 
             internal Fighter(Fighter source)
             {
-                Name=source.Name;Element=source.Element;Type=source.Type;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
+                Name=source.Name;Element=source.Element;Stats=source.Stats;Passive=source.Passive;Rules=source.Rules;
                 Array.Copy(source.StatusTurns,StatusTurns,StatusTurns.Length);
                 Array.Copy(source.StatusHits,StatusHits,StatusHits.Length);
                 Condition=source.Condition;ConditionTurns=source.ConditionTurns;ConditionHits=source.ConditionHits;SupportSkillId=source.SupportSkillId;ShieldReflect=source.ShieldReflect;

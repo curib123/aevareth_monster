@@ -36,7 +36,7 @@ namespace Aevareth.Editor
         }
         [Serializable] public sealed class CaptureRow
         {
-            public string Prism,Target;public int Rarity;public float Resistance;public bool Legendary;
+            public string Prism,Target;public float Resistance;
             public double FullHp,HalfHp,OneHp,WeakenedExpectedAttempts,WeakenedAttemptsFor90Percent;
         }
         [Serializable] public sealed class RoleBound
@@ -79,7 +79,7 @@ namespace Aevareth.Editor
             var maps=RealmAdventureContent.WorldIds.Select(id=>AssetDatabase.LoadAssetAtPath<MapDefinition>(Root+"/Data/Adventure/Maps/"+id+".asset")).ToArray();
             if(maps.Any(m=>m==null))throw new InvalidOperationException("The ten canonical maps must be authored before the audit.");
             var species=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{Root+"/Data/Adventure/Monsters"}).Select(AssetDatabase.GUIDToAssetPath)
-                .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(m=>m!=null&&m.Type==MonsterType.Common)
+                .Select(AssetDatabase.LoadAssetAtPath<MonsterDefinition>).Where(m=>m!=null&&!m.IsRetired)
                 .OrderBy(m=>(int)m.Element).ThenBy(m=>m.Id,StringComparer.Ordinal).ToArray();
             if(species.Length!=50||species.Select(m=>m.Id).Distinct(StringComparer.Ordinal).Count()!=50)throw new InvalidOperationException("Audit needs all fifty canonical unique species.");
             var catalog=RealmAdventureCatalog.Load();if(catalog==null)throw new InvalidOperationException("Build the realm adventure resource before the audit.");
@@ -287,19 +287,13 @@ namespace Aevareth.Editor
         }
         private static CaptureRow[] CaptureAudit()
         {
-            var rows=new List<CaptureRow>();foreach(var prism in Elements.All)foreach(var target in Elements.All)foreach(int rarity in new[]{0,2})foreach(float resistance in new[]{1f,3f})foreach(bool legendary in new[]{false,true})
+            var rows=new List<CaptureRow>();foreach(var prism in Elements.All)foreach(var target in Elements.All)foreach(float resistance in new[]{1f,3f})
             {
-                double full=PrismRules.Chance(prism,target,100,100,rarity,resistance,legendary),half=PrismRules.Chance(prism,target,50,100,rarity,resistance,legendary),low=PrismRules.Chance(prism,target,1,100,rarity,resistance,legendary);
-                double matching=PrismRules.Chance(target,target,1,100,rarity,resistance,legendary);
-                if(legendary)
-                {
-                    if(full!=0||half!=0||matching<=0||matching>=1||low!=(prism==target?matching:0))
-                        throw new InvalidOperationException("Legendary Prism eligibility invariant failed.");
-                    if(prism!=target)continue;
-                }
-                else if(full<=0||low>=1||full>half||half>low||matching<low)
+                double full=PrismRules.Chance(prism,target,100,100,resistance),half=PrismRules.Chance(prism,target,50,100,resistance),low=PrismRules.Chance(prism,target,1,100,resistance);
+                double matching=PrismRules.Chance(target,target,1,100,resistance);
+                if(full<=0||low>=1||full>half||half>low||matching<low)
                     throw new InvalidOperationException("Capture monotonic/bounded invariant failed.");
-                rows.Add(new CaptureRow{Prism=Elements.DisplayName(prism),Target=Elements.DisplayName(target),Rarity=rarity,Resistance=resistance,Legendary=legendary,FullHp=full,HalfHp=half,OneHp=low,WeakenedExpectedAttempts=1/low,WeakenedAttemptsFor90Percent=Math.Ceiling(Math.Log(.1)/Math.Log(1-low))});
+                rows.Add(new CaptureRow{Prism=Elements.DisplayName(prism),Target=Elements.DisplayName(target),Resistance=resistance,FullHp=full,HalfHp=half,OneHp=low,WeakenedExpectedAttempts=1/low,WeakenedAttemptsFor90Percent=Math.Ceiling(Math.Log(.1)/Math.Log(1-low))});
             }
             return rows.ToArray();
         }

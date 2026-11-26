@@ -60,63 +60,51 @@ namespace Aevareth.Editor
                     canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1f;
                     var parallax = course.GetComponentsInChildren<PlatformerParallax>(true);
                     foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("OnEnable", PrivateInstance).Invoke(layer, null);
-                    var secret = map.Nodes.Single(node => WorldSession.HiddenLegendary(node) != null);
-                    var treasure = map.Nodes.First(node => node.Trigger == NodeTrigger.Treasure);
-                    foreach (var node in new[] { secret, treasure })
-                    {
-                        bool legendary = node == secret;
-                        var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(id, node.Id));
-                        if (!point.RestoreCheckpoint()) throw new InvalidOperationException("The saved discovery checkpoint is missing: " + id + "/" + node.Id);
-                        var pointFields = new SerializedObject(point);
-                        var owner = pointFields.FindProperty(legendary ? "_legendaryReveal" : "_chest").objectReferenceValue;
-                        var motion = owner != null ? new SerializedObject(owner).FindProperty("_motion").objectReferenceValue as PlatformerDiscoveryMotion : null;
-                        if (motion == null) throw new InvalidOperationException("Author the actual saved discovery presentation before previewing: " + id + "/" + node.Id);
-                        for (var parent = motion.transform; parent != null && parent != course.transform; parent = parent.parent) parent.gameObject.SetActive(true);
-                        var motionFields = new SerializedObject(motion);
-                        var artwork = motionFields.FindProperty("_artwork").objectReferenceValue as Transform;
-                        var idle = motionFields.FindProperty("_idleParticles").objectReferenceValue as ParticleSystem;
-                        var burst = motionFields.FindProperty("_revealParticles").objectReferenceValue as ParticleSystem;
-                        typeof(PlatformerDiscoveryMotion).GetMethod("Capture", PrivateInstance).Invoke(motion, null);
-                        float originalSize = camera.orthographicSize;
-                        string label = legendary ? "legendary" : "chest";
-                        Render("context", false);
-                        Render(legendary ? "eyes" : "closed", true);
-                        if (legendary) Render("reveal", true);
-                        else
-                        {
-                            var animator = new SerializedObject(owner).FindProperty("_animator").objectReferenceValue as Animator;
-                            var opened = animator.runtimeAnimatorController.animationClips.Single(clip => clip.name == "Opened");
-                            opened.SampleAnimation(animator.gameObject, .1f);
-                            Render("opened", true);
-                        }
-                        camera.orthographicSize = originalSize;
-                        idle?.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                        burst?.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    var node = map.Nodes.First(item => item.Trigger == NodeTrigger.Treasure);
+                    var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(item => item.Matches(id, node.Id));
+                    if (!point.RestoreCheckpoint()) throw new InvalidOperationException("The saved discovery checkpoint is missing: " + id + "/" + node.Id);
+                    var pointFields = new SerializedObject(point);
+                    var owner = pointFields.FindProperty("_chest").objectReferenceValue;
+                    var motion = owner != null ? new SerializedObject(owner).FindProperty("_motion").objectReferenceValue as PlatformerDiscoveryMotion : null;
+                    if (motion == null) throw new InvalidOperationException("Author the actual saved discovery presentation before previewing: " + id + "/" + node.Id);
+                    for (var parent = motion.transform; parent != null && parent != course.transform; parent = parent.parent) parent.gameObject.SetActive(true);
+                    var motionFields = new SerializedObject(motion);
+                    var artwork = motionFields.FindProperty("_artwork").objectReferenceValue as Transform;
+                    var idle = motionFields.FindProperty("_idleParticles").objectReferenceValue as ParticleSystem;
+                    var burst = motionFields.FindProperty("_revealParticles").objectReferenceValue as ParticleSystem;
+                    typeof(PlatformerDiscoveryMotion).GetMethod("Capture", PrivateInstance).Invoke(motion, null);
+                    float originalSize = camera.orthographicSize;
+                    Render("context", false);
+                    Render("closed", true);
+                    var animator = new SerializedObject(owner).FindProperty("_animator").objectReferenceValue as Animator;
+                    var opened = animator.runtimeAnimatorController.animationClips.Single(clip => clip.name == "Opened");
+                    opened.SampleAnimation(animator.gameObject, .1f);
+                    Render("opened", true);
+                    camera.orthographicSize = originalSize;
+                    idle?.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    burst?.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-                        void Render(string state, bool detail)
+                    void Render(string state, bool detail)
+                    {
+                        bool reveal = state == "opened";
+                        typeof(PlatformerDiscoveryMotion).GetMethod("Pose", PrivateInstance).Invoke(motion, new object[] { 0f, 0f, 0f });
+                        typeof(PlatformerDiscoveryMotion).GetMethod("ApplyEyes", PrivateInstance).Invoke(motion, new object[] { 0f, reveal ? .9f : .35f });
+                        idle?.Simulate(1.1f, true, true, true);
+                        if (reveal) burst?.Simulate(.22f, true, true, true);
+                        canvas.enabled = !detail;
+                        string path = Path.Combine(output, id + "-chest-" + state + ".png");
+                        StartupSceneBuilder.RenderPreview(canvas, camera, 540, 960, path, () =>
                         {
-                            bool reveal = state == "reveal" || state == "opened";
-                            typeof(PlatformerDiscoveryMotion).GetMethod("Pose", PrivateInstance).Invoke(motion,
-                                new object[] { state == "eyes" ? .025f : 0f, 0f, state == "eyes" ? 1.1f : 0f });
-                            typeof(PlatformerDiscoveryMotion).GetMethod("ApplyEyes", PrivateInstance).Invoke(motion,
-                                new object[] { legendary && state != "context" ? .9f : 0f, reveal ? .9f : .35f });
-                            idle?.Simulate(1.1f, true, true, true);
-                            if (reveal) burst?.Simulate(.22f, true, true, true);
-                            canvas.enabled = !detail;
-                            string path = Path.Combine(output, id + "-" + label + "-" + state + ".png");
-                            StartupSceneBuilder.RenderPreview(canvas, camera, 540, 960, path, () =>
+                            follow.SnapToTarget();
+                            if (detail)
                             {
-                                follow.SnapToTarget();
-                                if (detail)
-                                {
-                                    camera.orthographicSize = Mathf.Max(2.4f, artwork.GetComponent<SpriteRenderer>().bounds.size.y * .75f);
-                                    camera.transform.position = new Vector3(motion.transform.position.x, motion.transform.position.y + 1.15f, camera.transform.position.z);
-                                }
-                                foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("LateUpdate", PrivateInstance).Invoke(layer, null);
-                                foreach (var safe in canvas.GetComponentsInChildren<AevarethSafeArea>(true)) typeof(AevarethSafeArea).GetMethod("Apply", PrivateInstance).Invoke(safe, null);
-                            });
-                            images.Add(path);
-                        }
+                                camera.orthographicSize = Mathf.Max(2.4f, artwork.GetComponent<SpriteRenderer>().bounds.size.y * .75f);
+                                camera.transform.position = new Vector3(motion.transform.position.x, motion.transform.position.y + 1.15f, camera.transform.position.z);
+                            }
+                            foreach (var layer in parallax) typeof(PlatformerParallax).GetMethod("LateUpdate", PrivateInstance).Invoke(layer, null);
+                            foreach (var safe in canvas.GetComponentsInChildren<AevarethSafeArea>(true)) typeof(AevarethSafeArea).GetMethod("Apply", PrivateInstance).Invoke(safe, null);
+                        });
+                        images.Add(path);
                     }
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }

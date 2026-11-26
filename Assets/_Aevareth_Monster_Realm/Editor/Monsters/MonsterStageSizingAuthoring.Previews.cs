@@ -28,8 +28,6 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Choose a fresh preview directory.");
             Directory.CreateDirectory(output);
             var previous = EditorSceneManager.GetSceneManagerSetup();
-            var families = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { Root + "Data/Adventure/Monsters" })
-                .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
             int shots = 0;
             try
             {
@@ -39,16 +37,14 @@ namespace Aevareth.Editor
                 foreach (string world in RealmAdventureContent.WorldIds)
                 {
                     var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + world + ".asset");
-                    var common = map.EncounterPool.First(monster => monster.Type == MonsterType.Common);
-                    for (int form = 1; form <= 5; form++)
+                    var monster = map.EncounterPool.First(species => !species.IsRetired);
+                    for (int form = 1; form <= MonsterGrowth.MaxEvolutionStage; form++)
                     {
-                        int level = Enumerable.Range(1, MonsterGrowth.MaxLevel).First(value => common.GetEvolutionStage(value) == form);
-                        Render(map, common, level, 540, 960, "stage-" + form);
+                        int level = Enumerable.Range(1, MonsterGrowth.MaxLevel).First(value => monster.GetEvolutionStage(value) == form);
+                        Render(map, monster, level, 540, 960, "stage-" + form);
                     }
-                    Render(map, common, 100, 540, 1200, "stage-5-tall");
-                    Render(map, common, 100, 660, 880, "stage-5-compact");
-                    foreach (MonsterType type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
-                        Render(map, families.Single(monster => monster.Element == map.Element && monster.Type == type), 100, 540, 960, type.ToString().ToLowerInvariant());
+                    Render(map, monster, 100, 540, 1200, "final-stage-tall");
+                    Render(map, monster, 100, 660, 880, "final-stage-compact");
                 }
                 void Render(MapDefinition map, MonsterDefinition monster, int level, int width, int height, string label)
                 {
@@ -65,7 +61,7 @@ namespace Aevareth.Editor
             }
             File.WriteAllText(Path.Combine(output, "evidence.txt"), "Native saved battle camera previews; no gameplay, device or save verification.\n" +
                 "Unity=" + Application.unityVersion + "\nSession=" + Environment.GetEnvironmentVariable("AEVARETH_TEST_SESSION") +
-                "\nShots=" + shots + "\nAll ten elements; both battle sides; five ordinary stages; stage five tall/compact; Rare, Legendary and locked Ancient.\n");
+                "\nShots=" + shots + "\nAll ten elements; both battle sides; three stages; final stage tall/compact.\n");
             Debug.Log("MONSTER_BATTLE_PREVIEWS: " + shots + " at " + output);
         }
     }

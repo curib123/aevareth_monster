@@ -125,7 +125,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void RareShopOfferDisplaysItsConfiguredPriceAndHidesOtherRestrictedTypes()
+        public void ConfiguredShopOfferDisplaysItsPriceAndHidesUnavailableSpecies()
         {
             var rare=ScriptableObject.CreateInstance<MonsterDefinition>();
             var disabled=ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -133,11 +133,11 @@ namespace Aevareth.Tests.EditMode
             var ancient=ScriptableObject.CreateInstance<MonsterDefinition>();
             try
             {
-                rare.Id="rare";rare.DisplayName="Rare companion";rare.Type=MonsterType.Rare;
+                rare.Id="rare";rare.DisplayName="Shop companion";
                 rare.AcquisitionMethods=MonsterAcquisitionMethods.Shop;rare.ShopPriceOverride=475;rare.AcquiredLevelOverride=7;
-                disabled.Id="disabled";disabled.Type=MonsterType.Rare;
-                legendary.Id="legendary";legendary.Type=MonsterType.Legendary;legendary.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
-                ancient.Id="ancient";ancient.Type=MonsterType.AncientGuardian;ancient.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+                disabled.Id="disabled";disabled.AcquisitionMethods=MonsterAcquisitionMethods.SecretEncounter;
+                legendary.Id="legendary";legendary.IsRetired=true;legendary.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+                ancient.Id="ancient";ancient.IsRetired=true;ancient.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;
                 _view.Open(_session,"leafkit",new[]{rare,disabled,legendary,ancient},Array.Empty<MapDefinition>(),_catalog,_theme,null);
                 _view.ShowShop(true);_view.ShowMonsters(true);
                 var list=_view.ListScroll.content;var card=list.Find("ShopMonster_rare");

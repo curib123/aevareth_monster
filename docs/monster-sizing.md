@@ -8,10 +8,9 @@ owned by their existing authorities.
 
 ## Data and fitting
 
-The authored registry contains 800 front/back sprites: all five produced forms
-of all 80 families. Ancients retain all their artwork but remain locked to their
-existing fifth gameplay form. No monster images, sprite GUIDs, definitions or
-manifest entries were removed or regenerated.
+The authored registry contains one canonical sprite per retained form. Front and
+back presentations share that sprite. Active gameplay uses stages 1–3. Sizing
+records for retained stage 4 and 5 art preserve its authored ratios and bounds.
 
 | Stage | Shared multiplier | Nominal world longest body axis |
 | --- | ---: | ---: |
@@ -34,10 +33,10 @@ remains outside the visible body; the original sprite is never cropped or
 rewritten at runtime. The full padded Image/renderer is uniformly scaled, so
 source proportions are preserved even when parent transforms are nonuniform.
 
-The catalog audit found that a linear prototype curve could make some evolved
-forms lose visible area. The authored curve grows all 640 adjacent front/back
-form pairs by bounding-box area, alpha-covered area and alpha-weighted area for
-the current artwork. Native tests also verify strict longest-axis growth for
+The original catalog audit found that a linear prototype curve could make some
+evolved forms lose visible area. The authored curve grew all 640 adjacent
+front/back form pairs in that audit by bounding-box area, alpha-covered area and
+alpha-weighted area. Native tests also verify strict longest-axis growth for
 every family and supported display context. This is presentation normalization,
 not a change to evolution requirements.
 

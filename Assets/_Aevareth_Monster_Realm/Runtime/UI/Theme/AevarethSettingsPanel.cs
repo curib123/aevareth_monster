@@ -408,7 +408,7 @@ namespace Aevareth.UI
             Text helpText = Label("Help Instructions", _helpPage.transform,
                 "EXPLORE\nTap a connected stop, or select it with arrows / controller and confirm. Your adventurer walks there.\n\n" +
                 "AT HOME\nSelect collection cards to choose your active monster, or tap their artwork to open monster details. Rest restores HP and move uses for free. Camps also offer Rest and Prism resupply.\n\n" +
-                "IN BATTLE\nChoose an equipped move. Open Prisms and select a Prism for a legal wild monster. Its shown chance depends on HP, element and rarity. An accepted attempt costs one Prism and one turn; cancel spends nothing.\n\n" +
+                "IN BATTLE\nChoose an equipped move. Lower a wild monster's HP and use a matching Prism to improve your capture chance. An accepted attempt costs one Prism and one turn.\n\n" +
                 "MOVE & GO BACK\nArrows / controller move focus. Enter / confirm selects. Escape / cancel goes back. Mouse and touch work too.\n\n" +
                 "Reduced UI flashes softens UI celebrations and battle hit tint.",
                 BodySize, TextColor, 0.10f, 0.25f, 0.90f, 0.81f);

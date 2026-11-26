@@ -5074,7 +5074,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160630418251750731}
-  m_Text: Prism Kraken
+  m_Text: Finflare Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -20031,8 +20031,8 @@ Transform:
   m_GameObject: {fileID: 3972745853465123609}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0.7422037, z: 0}
-  m_LocalScale: {x: 0.43659043, y: 0.43659043, z: 0.43659043}
+  m_LocalPosition: {x: 0.0027705329, y: -1.0915567, z: 0}
+  m_LocalScale: {x: 0.55408967, y: 0.55408967, z: 0.55408967}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7549941694533288995}
@@ -23452,8 +23452,8 @@ Transform:
   m_GameObject: {fileID: 4559995829650010607}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1424761, z: 0}
-  m_LocalScale: {x: 0.9161905, y: 0.91619056, z: 1}
+  m_LocalPosition: {x: -0.0016955344, y: 0.67018306, z: 0}
+  m_LocalScale: {x: 0.6598055, y: 0.6598055, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6167069059561496635}
@@ -23507,7 +23507,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 619abcbde9a3b10458b8271f3c667d08, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4475bb22da6543548a97de21cdc47882, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -26171,7 +26171,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5271452341202088313}
-  m_Text: Prism Kraken
+  m_Text: Finflare Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

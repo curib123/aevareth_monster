@@ -179,7 +179,6 @@ namespace Aevareth.Editor
                     if (!world.CompleteNode(map, node)) throw new InvalidOperationException(world.LastError);
                     break;
                 case NodeVisitResult.Battle:
-                    if (world.HasUnclaimedGuardianReward(node)) { WinGuardian(world, monsters); break; }
                     if (previouslyCompleted) { world.CancelEncounter(); break; }
                     if (!world.TryBindEncounterCompanion(Starter, Starter, monsters) || !world.ResolveEncounter(true, false))
                         throw new InvalidOperationException(map.Id + "/" + node.Id + ": " + world.LastError);
@@ -189,19 +188,5 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void WinGuardian(WorldSession world, MonsterDefinition[] monsters)
-        {
-            var starter = UnityEngine.Object.Instantiate(monsters.Single(monster => monster.Id == Starter));
-            starter.Attack = 10000;
-            var catalog = monsters.Select(monster => monster.Id == Starter ? starter : monster).ToArray();
-            try
-            {
-                if (!world.TryBindEncounterCompanion(Starter, Starter, catalog)) throw new InvalidOperationException(world.LastError);
-                var battle = world.CreateBattle(Starter, catalog, 19);
-                for (int turn = 0; turn < 10 && !battle.IsOver; turn++)
-                    if (!world.TryBattleAttack(battle)) throw new InvalidOperationException(world.LastError);
-            }
-            finally { UnityEngine.Object.DestroyImmediate(starter); }
-        }
     }
 }

@@ -19,8 +19,6 @@ namespace Aevareth.Adventure
         public MonsterDefinition Monster;
         public ScenarioEncounterRespawnPolicy RespawnPolicy;
         public string CaptureOpportunityId;
-        [UnityEngine.HideInInspector, UnityEngine.Tooltip("Legacy guardian-team assertion. Defeated Ancient Guardians are now awarded automatically after boss victories.")]
-        public bool GrantGuardianCompanion;
     }
 
     public static class ScenarioEncounterLifecycle
@@ -53,7 +51,6 @@ namespace Aevareth.Adventure
         {
             if (definition == null || !definition.Enabled || string.IsNullOrWhiteSpace(definition.Id) ||
                 string.IsNullOrWhiteSpace(occurrenceId) || !conditionsMet ||
-                captured && definition.Monster != null && definition.Monster.Type == MonsterType.Legendary ||
                 !string.IsNullOrEmpty(definition.CaptureOpportunityId) && !captureOpportunityAvailable) return false;
             switch (definition.RespawnPolicy)
             {

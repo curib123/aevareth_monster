@@ -15,23 +15,18 @@ from Stage 1 through that monster's maximum eligible stage. The default mileston
 | --- | --- |
 | 1–9 | Stage 1 |
 | 10–19 | Stages 1–2 |
-| 20–39 | Stages 1–3 |
-| 40–79 | Stages 1–4 |
-| 80–100 | Stages 1–5 |
+| 20–100 | Stages 1–3 |
 
-Families stop at their produced form count. `LockedEvolutionStage` and Ancient Guardian
-overrides retain their fixed encounter forms. Newly earned guardian companions use the separate
-[Stage 1 victory reward rule](guardian-companion-rewards.md). An authored fixed encounter level
-is applied before the form cap; the world's suggested level cannot bypass a species' actual
-level policy.
+Families with fewer forms stop at their available form count. `LockedEvolutionStage` still
+selects a fixed encounter form within the three-stage range. The monster's encounter-level
+policy resolves its actual level before the game determines eligible forms.
 
-`GameBalance.WildEvolutionStageWeights` contains five weights, initially `10, 15, 20, 25, 30`.
-At level 80 and above these are 10%, 15%, 20%, 25% and 30%. At level 40, Stage 5 is excluded;
-the remaining weights total 70. Stages 1–4 then have probabilities 10/70, 15/70, 20/70 and 25/70.
-Each `MapNodeDefinition.WildEvolutionStageWeights` can override the five values for its habitat.
-An empty override uses the global values. Weights must be integers from 0 through 10,000, with a
-positive Stage 1 weight so every level has an eligible outcome. A zero weight excludes that
-stage. Invalid node overrides block new battle entry.
+`GameBalance.WildEvolutionStageWeights` defaults to `10, 15, 20`. When all three forms are
+eligible, their probabilities are 10/45, 15/45 and 20/45. Each habitat can override these with
+`MapNodeDefinition.WildEvolutionStageWeights`. An empty override uses the global values. Legacy
+five-weight profiles still load and use their first three weights. Weights must be integers
+from 0 through 10,000, with a positive Stage 1 weight so every level has an eligible outcome.
+A zero weight excludes that stage. Invalid node overrides block new battle entry.
 
 Each authored world/node is an independent wild slot. Replays use a saved generation counter
 for that slot. The roll combines the journey seed, escaped world/node identity, scenario
@@ -57,9 +52,9 @@ explicit reset policies keep their established behavior while preserving the cap
 The saved form anchor contains `monsterId`, `stage` and the actual acquired `level`.
 `WorldProgress.GetMonsterStage` retains that stage at the acquisition level. Each later earned
 level can advance one form, capped by normal level eligibility and the family's available
-forms. For example, a new level-90 Stage 1 capture is Stage 1 at level 90, Stage 2 at 91,
-Stage 3 at 92, Stage 4 at 93 and Stage 5 at 94. EXP that does not gain a level never advances
-the form. A level-100 low-form capture retains its form because there are no further levels.
+forms. For example, a level-90 Stage 1 capture reaches Stage 2 at level 91 and Stage 3 at
+level 92. EXP only advances the form when it earns a level. A level-100 capture stays at its
+encountered form because there are no further levels.
 
 A captured form above its acquired level's ordinary cap is preserved for existing acquisition
 reset exceptions. Further progression waits for the relevant normal eligibility. Fixed-form
@@ -71,22 +66,24 @@ Legacy companions without an anchor continue their existing level-based evolutio
 collection, Sanctuary, battle, capture results and Codex default portraits read the actual
 owned form. Codex form browsing remains a read-only preview.
 
-Stats, learned/equipped skills and stat-point budgets remain level-based. Catch-up evolution
+Stats, learned and equipped skills, and stat-point budgets remain level-based. Levels 40 and
+80 still award their historical training bonuses for eligible families. Catch-up evolution
 does not award another five-point milestone bonus. Durable progression receipts record the
-actual new stages; presenting or resuming them never grants EXP or points again.
+new stages and can resume without granting EXP or points again.
 
 ## Persistence and presentation
 
-World save schema 19 adds `monsterForms` and `wildEncounterGenerations`. Both collections are
-copied through existing transactions and included in portable saves. Schema 18 and earlier
-load without anchors; opening a save does not rewrite it. Invalid stages, anchor levels,
-duplicate records or invalid generation counters preserve the original document and reject
-normal writes through the existing load-error behavior.
+World save schema 19 added `monsterForms` and `wildEncounterGenerations`. Both collections
+participate in existing transactions and portable saves. Schema 18 and earlier load without
+anchors. Schema 22 maps old Stage 4 and 5 anchors and suspended battle forms to Stage 3. Pending
+progression retains supported evolution and skill reveals. The loader checks historical form
+values before mapping them. Invalid records block normal writes and leave the original file in
+place. See [save compatibility](save-system.md#three-stage-evolution-and-retired-guardians-world-schema-22).
 
 Battle snapshots retain their existing single/party versions and add `formVersion = 1`,
 `playerStage`, `enemyStage`, and per-party/per-team stages. Legacy `formVersion = 0` checkpoints
-derive their forms from their saved levels. New checkpoints preserve explicit forms through
-switches, item turns and reload; unavailable or inconsistent saved forms cannot silently change.
+derive their forms from their saved levels. New checkpoints preserve explicit Stages 1–3
+through switches, item turns and reload.
 
 The existing platformer presenter updates registered monster artwork sockets from the same
 preview. It keeps their ground contact and uses the shared `MonsterStageSizing` policy. NPCs,
@@ -119,7 +116,3 @@ verify a high-level low-form wild actor, entry/cancel/reentry, battle reload, ca
 and the next earned-level evolution. Include an actor that becomes visible after walking from
 another copy and a failed-save retry. Check that body grounding and effect attachment positions
 match the selected form.
-
-This change was prepared in a source-only workspace. Syntax parsing and whitespace checks
-were available; Unity compilation, native EditMode/PlayMode, camera and device validation were
-not run there. Those native checks remain the merge gate.

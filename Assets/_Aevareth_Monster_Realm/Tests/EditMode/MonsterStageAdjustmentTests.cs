@@ -101,7 +101,7 @@ namespace Aevareth.Tests.EditMode
                     previous = size.x;
                 }
                 Assert.That(monster.EvolutionFront, Has.Length.EqualTo(count));
-                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(count));
+                Assert.That(monster.GetEvolutionStage(100), Is.EqualTo(Mathf.Min(count, MonsterGrowth.MaxEvolutionStage)));
                 Assert.That(new[] { monster.MaxHp, monster.Attack, monster.Defence }, Is.EqualTo(new[] { 83, 17, 11 }));
             }
             finally

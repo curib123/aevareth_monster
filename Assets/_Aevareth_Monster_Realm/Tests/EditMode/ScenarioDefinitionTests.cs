@@ -128,7 +128,7 @@ namespace Aevareth.Tests.EditMode
         {
             var quest = new ScenarioQuestDefinition
             {
-                Id = "hidden", WorldId = World, Enabled = true, Kind = ScenarioQuestKind.HiddenLegendary, EntryNodeId = "capture",
+                Id = "hidden", WorldId = World, Enabled = true, Kind = ScenarioQuestKind.Capture, EntryNodeId = "capture",
                 Nodes = new[]
                 {
                     new ScenarioNode { Id = "capture", Kind = ScenarioNodeKind.Encounter, LocationId = "refuge", EncounterId = "target",
@@ -335,7 +335,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(failed.HasStoryFlag("failed-grant"), Is.True);
             Assert.That(failed.HasStoryFlag("success-grant"), Is.False);
             Assert.That(ScenarioConditions.Evaluate(new ScenarioCondition { Kind = ScenarioConditionKind.QuestFailed, Key = quest.Id }, failed), Is.True);
-            quest.Kind = ScenarioQuestKind.HiddenLegendary;
+            quest.Kind = ScenarioQuestKind.Capture;
             quest.EntryNodeId = "capture";
             quest.Nodes = new[]
             {
@@ -367,10 +367,12 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(errors.Any(x => x.Contains("matching ScenarioEncounterId")), Is.True);
                 encounter.Monster = monster;
                 location.ScenarioEncounterId = encounter.Id;
-                encounter.GrantGuardianCompanion = true;
+                monster.IsRetired = true;
+                monster.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
                 Invalidate();
-                Assert.That(ScenarioValidation.Validate(_catalog, new[] { map }, new[] { monster }).Any(x => x.Contains("eligible Ancient Guardian")), Is.True);
-                encounter.GrantGuardianCompanion = false;
+                Assert.That(ScenarioValidation.Validate(_catalog, new[] { map }, new[] { monster }).Any(x => x.Contains("removed monster")), Is.True);
+                monster.IsRetired = false;
+                monster.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
                 encounter.RespawnPolicy = ScenarioEncounterRespawnPolicy.OncePerQuestStage;
                 encounter.QuestId = "staged";
                 var quest = new ScenarioQuestDefinition { Id = "staged", WorldId = World, Enabled = true, EntryNodeId = "first", Nodes = new[]
@@ -394,9 +396,8 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void GuardianBossTeamMayUseAnySlotWithoutAnAcquisitionOptIn(bool legacyGuardianAssertion)
+        [Test]
+        public void ScenarioAcceptsAnAuthoredBossTeam()
         {
             var map = ScriptableObject.CreateInstance<MapDefinition>();
             var lead = ScriptableObject.CreateInstance<MonsterDefinition>();
@@ -406,7 +407,6 @@ namespace Aevareth.Tests.EditMode
                 map.Id = World;
                 lead.Id = "team-lead";
                 guardian.Id = "team-guardian";
-                guardian.Type = MonsterType.AncientGuardian;
                 guardian.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
                 var node = new MapNodeDefinition { Id = "guardian", Trigger = NodeTrigger.Boss,
                     ScenarioEncounterId = "guardian-team", TrainerTeam = new[]
@@ -417,8 +417,7 @@ namespace Aevareth.Tests.EditMode
                 map.Nodes = new[] { node };
                 _world.ScenarioEncounters = new[] { new ScenarioEncounterDefinition
                 {
-                    Id = node.ScenarioEncounterId, WorldId = World, LocationId = node.Id,
-                    GrantGuardianCompanion = legacyGuardianAssertion
+                    Id = node.ScenarioEncounterId, WorldId = World, LocationId = node.Id
                 } };
                 Invalidate();
                 Assert.That(ScenarioValidation.Validate(_catalog, new[] { map }, new[] { lead, guardian }), Is.Empty);
@@ -475,10 +474,9 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 monster.Id = "retained-legendary";
-                monster.Type = MonsterType.Legendary;
                 var capture = new ScenarioNode { Id = "capture", Kind = ScenarioNodeKind.Encounter, LocationId = "refuge",
                     EncounterId = "retained-target", EncounterGoal = ScenarioEncounterGoal.Capture, Transitions = new[] { Edge("finish", "done") } };
-                var quest = new ScenarioQuestDefinition { Id = "retained-quest", WorldId = World, Enabled = true, Kind = ScenarioQuestKind.HiddenLegendary,
+                var quest = new ScenarioQuestDefinition { Id = "retained-quest", WorldId = World, Enabled = true, Kind = ScenarioQuestKind.Capture,
                     EntryNodeId = capture.Id, Nodes = new[] { capture, new ScenarioNode { Id = "done", Kind = ScenarioNodeKind.Complete } } };
                 _world.ScenarioEncounters = new[] { new ScenarioEncounterDefinition { Id = capture.EncounterId, WorldId = World, LocationId = capture.LocationId,
                     QuestId = quest.Id, StageId = capture.Id, Monster = monster, RespawnPolicy = ScenarioEncounterRespawnPolicy.RetryUntilCaptured } };

@@ -45,7 +45,7 @@ namespace Aevareth.Adventure
                 assigned.GetMonsterLevel(monster.Id), Encounter.Level, assigned.GetMonsterHp(monster),
                 assigned.GetMonsterStats(monster), assigned.GetEquippedSkills(monster), assigned.GetBattleSkillUses(monster), SkillLearning.Seed(seed, Encounter.Enemy.Id),
                 GameBalance.Current.EnemyStats(Encounter.Map, Encounter.Node, Encounter.Enemy, Encounter.Level),
-                Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,Encounter.Node.Legendary,null,true,
+                Encounter.Node.Strategy,Encounter.Node.DifficultyTier,Encounter.Node.CaptureResistance,inventoryCaptureOnly:true,
                 playerStage:assigned.GetMonsterStage(monster),enemyStage:Encounter.Stage);
             var party = new List<BattlePartyMember>();
             AddBattlePartyMember(party, monster, assigned);
@@ -73,7 +73,6 @@ namespace Aevareth.Adventure
             assigned.PendingItemBattle=MakeBattleCheckpoint(pending);
             if(!assigned.PendingItemBattle.IsValid)throw new InvalidOperationException("This encounter cannot be checkpointed safely.");
             if(!TrySave(assigned,battleCheckpoint:true))throw new InvalidOperationException(LastError);
-            LastGuardianRewards=Array.Empty<MonsterDefinition>();
             Progress=assigned;_committedItemBattle=null;_activeBattleEncounter=Encounter;_activeBattle=pending;return pending;
         }
 
@@ -93,11 +92,17 @@ namespace Aevareth.Adventure
             { LastError = "Finish the current battle before saving its result."; return false; }
             return ResolveEncounterCore(battle.Victory, battle.Captured, battle);
         }
+        public string GetAvailableFarmResidentId(int slot, MonsterDefinition[] catalog)
+        {
+            string id = Progress.GetFarmMonster(slot);
+            return IsRemovedFromRoster(id, catalog) ? string.Empty : id;
+        }
+
         public bool TryAssignFarm(int slot, string id, string starterId, MonsterDefinition[] catalog)
         {
             if (!CanManageFarm() || slot < 0 || slot >= WorldProgress.FarmCapacity) return FarmError("Choose a valid paddock.");
             if (Progress.IsResting(id)) return FarmError("This companion already has a paddock.");
-            if (!string.IsNullOrEmpty(Progress.GetFarmMonster(slot))) return FarmError("Withdraw the current resident first.");
+            if (!string.IsNullOrEmpty(GetAvailableFarmResidentId(slot, catalog))) return FarmError("Withdraw the current resident first.");
             bool owned = false;
             foreach (var m in GetOwnedMonsters(starterId, catalog)) if (m.Id == id) owned = true;
             if (!owned) return FarmError("Only your owned companions can stay at the farm.");

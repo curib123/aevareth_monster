@@ -195,16 +195,15 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void SpecialTypesKeepLegacyLevelsUntilTheirPoliciesExplicitlyChange()
+        public void LevelOverridesUseTheirAuthoredPolicies()
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             try
             {
-                monster.Type = MonsterType.Legendary;
                 monster.EncounterLevelOverride = 15;
                 monster.AcquiredLevelOverride = 8;
-                Assert.That(monster.ResolveEncounterLevel(80), Is.EqualTo(1));
-                Assert.That(monster.ResolveAcquiredLevel(80), Is.EqualTo(1));
+                Assert.That(monster.ResolveEncounterLevel(80), Is.EqualTo(15));
+                Assert.That(monster.ResolveAcquiredLevel(80), Is.EqualTo(8));
                 monster.EncounterLevelRule = EncounterLevelPolicy.Authored;
                 monster.AcquiredLevelRule = AcquisitionLevelPolicy.Encounter;
                 Assert.That(monster.ResolveEncounterLevel(80), Is.EqualTo(80));
@@ -217,12 +216,11 @@ namespace Aevareth.Tests.EditMode
                 monster.EncounterLevelOverride = 0;
                 Assert.That(monster.HasValidLevelPolicy, Is.False);
                 Assert.Throws<InvalidOperationException>(() => monster.ResolveEncounterLevel(80));
-                monster.Type = MonsterType.AncientGuardian;
+                monster.AcquiredLevelOverride = 0;
                 monster.EncounterLevelRule = EncounterLevelPolicy.Legacy;
                 monster.AcquiredLevelRule = AcquisitionLevelPolicy.Legacy;
                 Assert.That(monster.ResolveEncounterLevel(80), Is.EqualTo(80));
-                Assert.That(monster.ResolveAcquiredLevel(80), Is.EqualTo(1));
-                Assert.That(monster.GetEvolutionStage(1), Is.EqualTo(5));
+                Assert.That(monster.ResolveAcquiredLevel(80), Is.EqualTo(80));
             }
             finally { Object.DestroyImmediate(monster); }
         }

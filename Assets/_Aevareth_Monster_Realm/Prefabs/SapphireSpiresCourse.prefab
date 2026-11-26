@@ -7012,8 +7012,8 @@ Transform:
   m_GameObject: {fileID: 1213111269759012258}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0023282308, y: -0.7962306, z: 0}
-  m_LocalScale: {x: 0.46563193, y: 0.46563193, z: 0.46563193}
+  m_LocalPosition: {x: -0.003220957, y: -1.2690184, z: 0}
+  m_LocalScale: {x: 0.6441718, y: 0.6441718, z: 0.6441718}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6112179048763539688}
@@ -28739,7 +28739,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3529704385163946773}
-  m_Text: Geode Aegis
+  m_Text: Sapphirlynx Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1
@@ -51983,8 +51983,8 @@ Transform:
   m_GameObject: {fileID: 7438129857114383786}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00021028775, y: -0.0721145, z: 0}
-  m_LocalScale: {x: 1.0421723, y: 1.0421722, z: 1}
+  m_LocalPosition: {x: 0.0020155334, y: 0.79110557, z: 0}
+  m_LocalScale: {x: 0.59842354, y: 0.59842354, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7926782617123293477}
@@ -52038,7 +52038,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 31a3c773d8f838a4e94d9e37b584b174, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6113a060ae182cf4192b8ab69ec5fcc4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -54429,7 +54429,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8056873601421372235}
-  m_Text: Geode Aegis
+  m_Text: Sapphirlynx Challenge
   m_OffsetZ: 0
   m_CharacterSize: 0.045
   m_LineSpacing: 1

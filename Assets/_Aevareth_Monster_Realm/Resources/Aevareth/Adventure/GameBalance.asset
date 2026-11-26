@@ -40,7 +40,6 @@ MonoBehaviour:
   CaptureBase: 0.28
   CaptureHpBonus: 0.5
   CaptureMatchMultiplier: 1.22
-  CaptureRarityPenalty: 0.08
   CaptureResistancePenalty: 0.12
   CaptureMinimum: 0.05
   CaptureMaximum: 0.95
@@ -57,6 +56,6 @@ MonoBehaviour:
   CodexRewardPrisms: 050000000a00000014000000
   EvolutionTwo: 10
   EvolutionThree: 20
-  EvolutionFour: 40
-  EvolutionFive: 80
-  WildEvolutionStageWeights: 0a0000000f00000014000000190000001e000000
+  TrainingBonusLevelOne: 40
+  TrainingBonusLevelTwo: 80
+  WildEvolutionStageWeights: 0a0000000f00000014000000

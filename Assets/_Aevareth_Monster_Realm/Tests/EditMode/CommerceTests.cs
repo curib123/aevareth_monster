@@ -63,7 +63,7 @@ namespace Aevareth.Tests.EditMode
             _catalog.FindItem(ItemIds.VitalDraught).Price=71;
             var fields=new UnityEditor.SerializedObject(_catalog);fields.FindProperty("_items").arraySize=3;fields.ApplyModifiedPropertiesWithoutUndo();
             var defaults=CommerceCatalog.CreateDefaults();
-            try{_catalog.AddMissingDefaults(defaults);_catalog.AddMissingDefaults(defaults);Assert.That(_catalog.Items.Count,Is.EqualTo(31));Assert.That(_catalog.FindItem(ItemIds.VitalDraught).Price,Is.EqualTo(71));Assert.That(_catalog.IsValid,Is.True);}
+            try{_catalog.AddMissingDefaults(defaults);_catalog.AddMissingDefaults(defaults);Assert.That(_catalog.Items.Count,Is.EqualTo(defaults.Items.Count));Assert.That(_catalog.FindItem(ItemIds.VitalDraught).Price,Is.EqualTo(71));Assert.That(_catalog.IsValid,Is.True);}
             finally{Object.DestroyImmediate(defaults);}
         }
         [TestCase("greater-vital-draught",ItemEffect.Heal,50,0)]
@@ -161,12 +161,12 @@ namespace Aevareth.Tests.EditMode
             Load(extra: ",\"capturedMonsterIds\":[\"mosswhisp\"]");
             Assert.That(_session.GetOwnedMonsters(_hero.Id, roster), Does.Contain(retired));
             var legacyCodex = new MonsterCodexIndex(roster, maps, _session.Progress, _hero.Id);
-            Assert.That(legacyCodex.Query("Mosswhisp", filter: CodexDiscovery.Owned)[0].Forms.Count, Is.EqualTo(5));
+            Assert.That(legacyCodex.Query("Mosswhisp", filter: CodexDiscovery.Owned)[0].Forms.Count, Is.EqualTo(MonsterGrowth.MaxEvolutionStage));
         }
 
-        [Test] public void ConfiguredRarePurchaseUsesItsOwnPriceWithoutRequiringWildDiscoveryAndIsIdempotent()
+        [Test] public void ConfiguredShopOfferPurchaseUsesItsOwnPriceWithoutRequiringWildDiscoveryAndIsIdempotent()
         {
-            _enemy.Type=MonsterType.Rare;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_enemy.ShopPriceOverride=475;
+            _enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_enemy.ShopPriceOverride=475;
             File.WriteAllText(_path,"{\"version\":14,\"coins\":1000,\"activeMonsterId\":\"hero\"}");_session=new WorldSession(_path);
             Assert.That(_session.Progress.HasSeenMonster(_enemy.Id),Is.False);
             Assert.That(_catalog.MonsterPriceFor(_enemy),Is.EqualTo(475));
@@ -176,20 +176,20 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",Array.Empty<MapDefinition>(),"rare-receipt",Monsters),Is.True,_session.LastError);
             Assert.That(_session.Progress.Coins,Is.EqualTo(525));Assert.That(_session.Progress.CapturedMonsterIds,Contains.Item(_enemy.Id));
         }
-        [Test] public void RareShopAvailabilityAndPriceAreIndependentlyConfigurable()
+        [Test] public void ShopAvailabilityAndPriceAreIndependentlyConfigurable()
         {
-            _enemy.Type=MonsterType.Rare;_enemy.ShopPriceOverride=0;
+            _enemy.AcquisitionMethods=MonsterAcquisitionMethods.SecretEncounter;_enemy.ShopPriceOverride=0;
             Assert.That(_catalog.MonsterPriceFor(_enemy),Is.EqualTo(_catalog.MonsterPrice));
             string before=File.ReadAllText(_path);
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"disabled-rare",Monsters),Is.False);
-            Assert.That(_session.LastError,Does.Contain("not available"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+            Assert.That(_session.LastError,Does.Contain("unavailable"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
             _enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;_enemy.ShopPriceOverride=1001;
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"expensive-rare",Monsters),Is.False);
             Assert.That(_session.LastError,Does.Contain("Not enough"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
-        [Test] public void ConfiguredRareAcquiredLevelAndSkillsPersistWithItsPrice()
+        [Test] public void ConfiguredShopOfferAcquiredLevelAndSkillsPersistWithItsPrice()
         {
-            _enemy.Type=MonsterType.Rare;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
+            _enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;
             _enemy.ShopPriceOverride=475;_enemy.AcquiredLevelOverride=7;
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",Array.Empty<MapDefinition>(),"rare-level",Monsters),Is.True,_session.LastError);
             var reopened=new WorldSession(_path);
@@ -199,12 +199,15 @@ namespace Aevareth.Tests.EditMode
             Assert.That(reopened.Progress.Coins,Is.EqualTo(525));
             Assert.That(reopened.Progress.GetMonsterHp(_enemy),Is.EqualTo(reopened.Progress.GetMonsterStats(_enemy).MaxHp));
         }
-        [TestCase(MonsterType.Legendary)] [TestCase(MonsterType.AncientGuardian)]
-        public void LegendaryAndAncientCannotBeBoughtEvenWithShopFlag(MonsterType type)
+        [TestCase(false)] [TestCase(true)]
+        public void SecretAndRetiredCompanionsCannotBeBought(bool retired)
         {
-            _enemy.Type=type;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.Shop;string before=File.ReadAllText(_path);
+            _enemy.IsRetired=retired;
+            _enemy.AcquisitionMethods=retired?MonsterAcquisitionMethods.GuardianVictory:MonsterAcquisitionMethods.SecretEncounter;
+            string before=File.ReadAllText(_path);
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"forbidden",Monsters),Is.False);
-            Assert.That(_session.LastError,Does.Contain("cannot be purchased"));Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
+            Assert.That(_session.LastError,Does.Contain("unavailable"));
+            Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
         [Test] public void MissingLockedHabitatAndStarterBlockPurchase()
         {

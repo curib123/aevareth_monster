@@ -247,7 +247,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: guardian
-    Title: Eclipse Paladin
+    Title: Umbrahale Challenge
     Position: {x: 0.88, y: 0.5}
     FieldPosition: {x: 0.88, y: 0.5}
     Trigger: 4
@@ -271,7 +271,7 @@ MonoBehaviour:
     Speaker: 
     Portrait: {fileID: 0}
     Dialogue: 
-    TrainerMonster: {fileID: 11400000, guid: a033060f4b1ea014dba6bca7e2a6e58e, type: 2}
+    TrainerMonster: {fileID: 11400000, guid: d2f5edce9b023b448acb70ca2dc54c43, type: 2}
     TrainerTeam: []
     WildPool: []
     WildEvolutionStageWeights: 

@@ -48,7 +48,7 @@ MonoBehaviour:
     TicketCost: 1
     MinimumReward: One eligible companion or at least 90 Coins.
     Entries:
-    - Label: Common companion
+    - Label: Companion
       Weight: 80
       Kind: 4
       ItemId: 
@@ -83,7 +83,7 @@ MonoBehaviour:
       Kind: 0
       ItemId: astral-feast
       Amount: 1
-    - Label: Common companion
+    - Label: Companion
       Weight: 15
       Kind: 4
       ItemId: 

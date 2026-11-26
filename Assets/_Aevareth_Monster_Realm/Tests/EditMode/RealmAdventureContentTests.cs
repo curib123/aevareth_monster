@@ -42,7 +42,7 @@ namespace Aevareth.Tests.EditMode
 
         [Test] public void LegendaryInvestigationsCannotConcludeBeforeTheirActualCaptureChallenge()
         {
-            foreach(var challenge in _catalog.Challenges.Where(c=>c.Legendary))
+            foreach(var challenge in _catalog.Challenges.Where(c=>c.RequiresCapture))
             {
                 var quest=_catalog.Quests.Single(q=>q.Id==challenge.Id+"-investigation");
                 var trace=_catalog.FindActivity(quest.ActivityIds[0]);var invite=_catalog.FindActivity(quest.ActivityIds[1]);var resolution=_catalog.FindActivity(quest.ActivityIds[2]);
@@ -68,9 +68,9 @@ namespace Aevareth.Tests.EditMode
                 flags.Add(AdventureFlags.Done(floors[index].Id));
             }
             var boss=_catalog.Challenges.Single(c=>c.Superboss);Assert.That(boss.RequiredFlags.All(flags.Contains),Is.False);
-            foreach(var challenge in _catalog.Challenges.Where(c=>c.Champion||c.Legendary))flags.Add(AdventureFlags.Done(challenge.Id));
+            foreach(var challenge in _catalog.Challenges.Where(c=>c.Champion||c.RequiresCapture))flags.Add(AdventureFlags.Done(challenge.Id));
             Assert.That(boss.RequiredFlags.All(flags.Contains),Is.True);
-            Assert.That(_catalog.Challenges.Count(c=>c.Champion),Is.EqualTo(10));Assert.That(_catalog.Challenges.Count(c=>c.Legendary),Is.EqualTo(10));
+            Assert.That(_catalog.Challenges.Count(c=>c.Champion),Is.EqualTo(10));Assert.That(_catalog.Challenges.Count(c=>c.RequiresCapture),Is.EqualTo(10));
         }
 
 

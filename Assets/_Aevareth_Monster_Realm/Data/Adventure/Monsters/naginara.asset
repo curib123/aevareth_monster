@@ -28,20 +28,10 @@ MonoBehaviour:
   - poison-venom-rupture
   - air-skyfang-blitz
   SkillUnlockLevels: 01000000050000000a0000000f0000002300000032000000460000005500000064000000
-  Front: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
-  Back: {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
-  EvolutionFront:
-  - {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
-  - {fileID: 21300000, guid: 81e4ec1fd63592249a5b18af677947ec, type: 3}
-  - {fileID: 21300000, guid: 32a642b1e3088094fa2b33dad4b68126, type: 3}
-  - {fileID: 21300000, guid: 603517aee69444f4c8d725af38f34416, type: 3}
-  - {fileID: 21300000, guid: cb22e2e7ba17a5441ab7dac73b842719, type: 3}
-  EvolutionBack:
-  - {fileID: 21300000, guid: 46f297d70be00cb4fb6208e76a3cf748, type: 3}
-  - {fileID: 21300000, guid: 81e4ec1fd63592249a5b18af677947ec, type: 3}
-  - {fileID: 21300000, guid: 32a642b1e3088094fa2b33dad4b68126, type: 3}
-  - {fileID: 21300000, guid: 603517aee69444f4c8d725af38f34416, type: 3}
-  - {fileID: 21300000, guid: cb22e2e7ba17a5441ab7dac73b842719, type: 3}
+  Front: {fileID: 0}
+  Back: {fileID: 0}
+  EvolutionFront: []
+  EvolutionBack: []
   BattlePresentation:
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
@@ -78,8 +68,7 @@ MonoBehaviour:
   Defence: 5
   CritPercent: 8
   Passive: 3
-  Rarity: 2
-  Type: 2
+  IsRetired: 1
   AcquisitionMethods: 4
   ShopPriceOverride: 0
   ShopPriceCurrency: 0
