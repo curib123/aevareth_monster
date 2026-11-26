@@ -16724,17 +16724,17 @@
     },
     {
       "id": "aquafin",
-      "name": "Aquafin",
+      "name": "Ripplebell",
       "element": "water",
-      "identitySource": "docs/monster-restructure/strict-battle-reference.png",
+      "identitySource": "tools/artwork/water-families/wild-monster-3.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/aquafin/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Aquafin",
-          "title": "Baby Tide",
+          "name": "Ripplebell",
+          "title": "Ripplebell",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
@@ -16745,68 +16745,68 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.74992,
+              "transparentFraction": 0.9450060526529948,
               "visibleBounds": [
-                81,
                 264,
-                695,
-                799
+                382,
+                502,
+                640
               ],
-              "sha256": "421e3974d9d9b0286bff66f2fd184592379bcd02d7a2e72b2d62e221d49e7cc1",
+              "sha256": "de77745f5565c5d16df961dbde71b1668bc15eb5e959a68ed8fa4cc562ba839b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
               "spriteName": "Aquafin_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.74992,
+              "transparentFraction": 0.9450060526529948,
               "visibleBounds": [
-                81,
                 264,
-                695,
-                799
+                382,
+                502,
+                640
               ],
-              "sha256": "421e3974d9d9b0286bff66f2fd184592379bcd02d7a2e72b2d62e221d49e7cc1",
+              "sha256": "de77745f5565c5d16df961dbde71b1668bc15eb5e959a68ed8fa4cc562ba839b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
               "spriteName": "Aquafin_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.74992,
+              "transparentFraction": 0.9450060526529948,
               "visibleBounds": [
-                81,
                 264,
-                695,
-                799
+                382,
+                502,
+                640
               ],
-              "sha256": "421e3974d9d9b0286bff66f2fd184592379bcd02d7a2e72b2d62e221d49e7cc1",
+              "sha256": "de77745f5565c5d16df961dbde71b1668bc15eb5e959a68ed8fa4cc562ba839b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_1/front.png",
               "spriteName": "Aquafin_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Aquariel",
-          "title": "Wave Dancer",
+          "name": "Foamveil",
+          "title": "Foamveil",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
@@ -16817,68 +16817,68 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.69563,
+              "transparentFraction": 0.9092191060384115,
               "visibleBounds": [
-                55,
-                194,
-                720,
-                828
+                244,
+                331,
+                523,
+                693
               ],
-              "sha256": "f87c094f2fca20e65f4d63e439aaa17330f91f0ca02c7216de6fa586ac7007c2",
+              "sha256": "b1c81b558855a20f1a68bce3e3fb82be034f1b03da7e5590832db803149794a2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
               "spriteName": "Aquafin_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.69563,
+              "transparentFraction": 0.9092191060384115,
               "visibleBounds": [
-                55,
-                194,
-                720,
-                828
+                244,
+                331,
+                523,
+                693
               ],
-              "sha256": "f87c094f2fca20e65f4d63e439aaa17330f91f0ca02c7216de6fa586ac7007c2",
+              "sha256": "b1c81b558855a20f1a68bce3e3fb82be034f1b03da7e5590832db803149794a2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
               "spriteName": "Aquafin_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.69563,
+              "transparentFraction": 0.9092191060384115,
               "visibleBounds": [
-                55,
-                194,
-                720,
-                828
+                244,
+                331,
+                523,
+                693
               ],
-              "sha256": "f87c094f2fca20e65f4d63e439aaa17330f91f0ca02c7216de6fa586ac7007c2",
+              "sha256": "b1c81b558855a20f1a68bce3e3fb82be034f1b03da7e5590832db803149794a2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_2/front.png",
               "spriteName": "Aquafin_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Tidalyn",
-          "title": "Tidal Sentinel",
+          "name": "Tidelace",
+          "title": "Tidelace",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
@@ -16889,68 +16889,68 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.62811,
+              "transparentFraction": 0.8387972513834635,
               "visibleBounds": [
-                52,
-                186,
-                719,
-                835
+                159,
+                286,
+                605,
+                736
               ],
-              "sha256": "e70f59ebc5d4c4068970f4501e40b74c5270065e1a933c4714e69d1e990fd051",
+              "sha256": "bf29931ad300eda746e03a87d66a89cf76be57528f7d07da20f43700bc755632",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
               "spriteName": "Aquafin_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.62811,
+              "transparentFraction": 0.8387972513834635,
               "visibleBounds": [
-                52,
-                186,
-                719,
-                835
+                159,
+                286,
+                605,
+                736
               ],
-              "sha256": "e70f59ebc5d4c4068970f4501e40b74c5270065e1a933c4714e69d1e990fd051",
+              "sha256": "bf29931ad300eda746e03a87d66a89cf76be57528f7d07da20f43700bc755632",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
               "spriteName": "Aquafin_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.62811,
+              "transparentFraction": 0.8387972513834635,
               "visibleBounds": [
-                52,
-                186,
-                719,
-                835
+                159,
+                286,
+                605,
+                736
               ],
-              "sha256": "e70f59ebc5d4c4068970f4501e40b74c5270065e1a933c4714e69d1e990fd051",
+              "sha256": "bf29931ad300eda746e03a87d66a89cf76be57528f7d07da20f43700bc755632",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_3/front.png",
               "spriteName": "Aquafin_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Thaloryx",
-          "title": "Abyssal Monarch",
+          "name": "Ceruleveil",
+          "title": "Ceruleveil",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
@@ -16961,68 +16961,68 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.550304,
+              "transparentFraction": 0.7366116841634115,
               "visibleBounds": [
-                49,
-                146,
-                717,
-                876
+                108,
+                239,
+                660,
+                783
               ],
-              "sha256": "72d520f37dc8ecd577503e17cb4ac7831e42f50eef7b9517de4a41b43aea35cf",
+              "sha256": "bbbffaa4604522498d8d79a089ca8a91e1e10fb2f4cedd90f9290dcf1bb27a8b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
               "spriteName": "Aquafin_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.550304,
+              "transparentFraction": 0.7366116841634115,
               "visibleBounds": [
-                49,
-                146,
-                717,
-                876
+                108,
+                239,
+                660,
+                783
               ],
-              "sha256": "72d520f37dc8ecd577503e17cb4ac7831e42f50eef7b9517de4a41b43aea35cf",
+              "sha256": "bbbffaa4604522498d8d79a089ca8a91e1e10fb2f4cedd90f9290dcf1bb27a8b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
               "spriteName": "Aquafin_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.550304,
+              "transparentFraction": 0.7366116841634115,
               "visibleBounds": [
-                49,
-                146,
-                717,
-                876
+                108,
+                239,
+                660,
+                783
               ],
-              "sha256": "72d520f37dc8ecd577503e17cb4ac7831e42f50eef7b9517de4a41b43aea35cf",
+              "sha256": "bbbffaa4604522498d8d79a089ca8a91e1e10fb2f4cedd90f9290dcf1bb27a8b",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_4/front.png",
               "spriteName": "Aquafin_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Aqualith",
-          "title": "Sovereign of the Eternal Sea",
+          "name": "Maribloom",
+          "title": "Maribloom",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
@@ -17033,60 +17033,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.703279,
+              "transparentFraction": 0.6709022521972656,
               "visibleBounds": [
-                89,
-                265,
-                689,
-                760
+                73,
+                160,
+                694,
+                863
               ],
-              "sha256": "2e57053ce6e4dc800f0faa37633f6f43aac1755be5a39c392b33eab5a93115af",
+              "sha256": "0f69f8767551498f342356a62f470ad96e2dda3b866d62dda7c048e1b4bc78b8",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
               "spriteName": "Aquafin_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.703279,
+              "transparentFraction": 0.6709022521972656,
               "visibleBounds": [
-                89,
-                265,
-                689,
-                760
+                73,
+                160,
+                694,
+                863
               ],
-              "sha256": "2e57053ce6e4dc800f0faa37633f6f43aac1755be5a39c392b33eab5a93115af",
+              "sha256": "0f69f8767551498f342356a62f470ad96e2dda3b866d62dda7c048e1b4bc78b8",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
               "spriteName": "Aquafin_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.703279,
+              "transparentFraction": 0.6709022521972656,
               "visibleBounds": [
-                89,
-                265,
-                689,
-                760
+                73,
+                160,
+                694,
+                863
               ],
-              "sha256": "2e57053ce6e4dc800f0faa37633f6f43aac1755be5a39c392b33eab5a93115af",
+              "sha256": "0f69f8767551498f342356a62f470ad96e2dda3b866d62dda7c048e1b4bc78b8",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/aquafin/stage_5/front.png",
               "spriteName": "Aquafin_Stage05"
             }
           }
@@ -17095,17 +17095,17 @@
     },
     {
       "id": "mantarill",
-      "name": "Mantarill",
+      "name": "Tideglide",
       "element": "water",
-      "identitySource": "docs/new-monsters/designs.json",
+      "identitySource": "tools/artwork/water-families/wild-monster-5.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/mantarill/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Mantarill",
-          "title": "Ripple Pup",
+          "name": "Tideglide",
+          "title": "Tideglide",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
@@ -17116,68 +17116,68 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.730548,
+              "transparentFraction": 0.9728304545084635,
               "visibleBounds": [
-                73,
-                196,
-                694,
-                826
+                280,
+                427,
+                486,
+                596
               ],
-              "sha256": "0c899c2fefc5031c22f263986d3bc56f1797ec06c945a31f701e8c644449a5a1",
+              "sha256": "4daa6041bb26e3817a761221866e301b95c4607996bc8deaa0337dc5263b7335",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
               "spriteName": "Mantarill_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.730548,
+              "transparentFraction": 0.9728304545084635,
               "visibleBounds": [
-                73,
-                196,
-                694,
-                826
+                280,
+                427,
+                486,
+                596
               ],
-              "sha256": "0c899c2fefc5031c22f263986d3bc56f1797ec06c945a31f701e8c644449a5a1",
+              "sha256": "4daa6041bb26e3817a761221866e301b95c4607996bc8deaa0337dc5263b7335",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
               "spriteName": "Mantarill_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.730548,
+              "transparentFraction": 0.9728304545084635,
               "visibleBounds": [
-                73,
-                196,
-                694,
-                826
+                280,
+                427,
+                486,
+                596
               ],
-              "sha256": "0c899c2fefc5031c22f263986d3bc56f1797ec06c945a31f701e8c644449a5a1",
+              "sha256": "4daa6041bb26e3817a761221866e301b95c4607996bc8deaa0337dc5263b7335",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_1/front.png",
               "spriteName": "Mantarill_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Ripplara",
-          "title": "Reef Glider",
+          "name": "Ripplesail",
+          "title": "Ripplesail",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
@@ -17188,68 +17188,68 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.830986,
+              "transparentFraction": 0.9332873026529948,
               "visibleBounds": [
-                58,
-                315,
-                683,
-                784
+                224,
+                360,
+                542,
+                663
               ],
-              "sha256": "4adf2f46fc3451af0c40be7bb9bab5402eece63ef3b2518223cfb4dce3f87f3c",
+              "sha256": "7a7c0464561b27805b201f1a555b096c007882d8f3ee7d54a6fea5f941a264ad",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
               "spriteName": "Mantarill_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.830986,
+              "transparentFraction": 0.9332873026529948,
               "visibleBounds": [
-                58,
-                315,
-                683,
-                784
+                224,
+                360,
+                542,
+                663
               ],
-              "sha256": "4adf2f46fc3451af0c40be7bb9bab5402eece63ef3b2518223cfb4dce3f87f3c",
+              "sha256": "7a7c0464561b27805b201f1a555b096c007882d8f3ee7d54a6fea5f941a264ad",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
               "spriteName": "Mantarill_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.830986,
+              "transparentFraction": 0.9332873026529948,
               "visibleBounds": [
-                58,
-                315,
-                683,
-                784
+                224,
+                360,
+                542,
+                663
               ],
-              "sha256": "4adf2f46fc3451af0c40be7bb9bab5402eece63ef3b2518223cfb4dce3f87f3c",
+              "sha256": "7a7c0464561b27805b201f1a555b096c007882d8f3ee7d54a6fea5f941a264ad",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_2/front.png",
               "spriteName": "Mantarill_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Pelaglide",
-          "title": "Current Sentinel",
+          "name": "Reefglide",
+          "title": "Reefglide",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
@@ -17260,68 +17260,68 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.824038,
+              "transparentFraction": 0.8589324951171875,
               "visibleBounds": [
-                94,
-                298,
-                666,
-                782
+                180,
+                309,
+                586,
+                715
               ],
-              "sha256": "d6e48bbd034baa99f890380707cc7a1eca9335df53e06c9689af157210bc0839",
+              "sha256": "bedeff7851a8ae8992c4f2c0f99c63dafcfe77a7dc1ec9fc473fb07e9a8f0649",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
               "spriteName": "Mantarill_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.824038,
+              "transparentFraction": 0.8589324951171875,
               "visibleBounds": [
-                94,
-                298,
-                666,
-                782
+                180,
+                309,
+                586,
+                715
               ],
-              "sha256": "d6e48bbd034baa99f890380707cc7a1eca9335df53e06c9689af157210bc0839",
+              "sha256": "bedeff7851a8ae8992c4f2c0f99c63dafcfe77a7dc1ec9fc473fb07e9a8f0649",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
               "spriteName": "Mantarill_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.824038,
+              "transparentFraction": 0.8589324951171875,
               "visibleBounds": [
-                94,
-                298,
-                666,
-                782
+                180,
+                309,
+                586,
+                715
               ],
-              "sha256": "d6e48bbd034baa99f890380707cc7a1eca9335df53e06c9689af157210bc0839",
+              "sha256": "bedeff7851a8ae8992c4f2c0f99c63dafcfe77a7dc1ec9fc473fb07e9a8f0649",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_3/front.png",
               "spriteName": "Mantarill_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Abyssara",
-          "title": "Abyssal Guardian",
+          "name": "Tidestreak",
+          "title": "Tidestreak",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
@@ -17332,7 +17332,6 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -17340,18 +17339,18 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.725932,
+              "transparentFraction": 0.7965914408365885,
               "visibleBounds": [
-                83,
-                251,
-                687,
-                792
+                127,
+                253,
+                642,
+                769
               ],
-              "sha256": "42784c2c26a3194b4a255e0ca5b013a5169df437ecdd0bd78db503c5dd0758a7",
+              "sha256": "3e014748f3ca4c1fbdcc519db3441b81159d1e9276907a512ac718c47cde9d32",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
               "spriteName": "Mantarill_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -17359,18 +17358,18 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.725932,
+              "transparentFraction": 0.7965914408365885,
               "visibleBounds": [
-                83,
-                251,
-                687,
-                792
+                127,
+                253,
+                642,
+                769
               ],
-              "sha256": "42784c2c26a3194b4a255e0ca5b013a5169df437ecdd0bd78db503c5dd0758a7",
+              "sha256": "3e014748f3ca4c1fbdcc519db3441b81159d1e9276907a512ac718c47cde9d32",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
               "spriteName": "Mantarill_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -17378,22 +17377,23 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.725932,
+              "transparentFraction": 0.7965914408365885,
               "visibleBounds": [
-                83,
-                251,
-                687,
-                792
+                127,
+                253,
+                642,
+                769
               ],
-              "sha256": "42784c2c26a3194b4a255e0ca5b013a5169df437ecdd0bd78db503c5dd0758a7",
+              "sha256": "3e014748f3ca4c1fbdcc519db3441b81159d1e9276907a512ac718c47cde9d32",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_4/front.png",
               "spriteName": "Mantarill_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Oceanveil",
-          "title": "Sovereign of the Ocean Veil",
+          "name": "Pelagisail",
+          "title": "Pelagisail",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
@@ -17404,60 +17404,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.688892,
+              "transparentFraction": 0.7439244588216146,
               "visibleBounds": [
-                36,
-                249,
-                705,
-                792
+                106,
+                178,
+                660,
+                846
               ],
-              "sha256": "c4989e6ba1dea4817ad70fac05c4deb9f0f2a8871cee583ef1a125de95714667",
+              "sha256": "9ac156e5825e5b3067d3281af1a80756f90e9c2eb72efe4093e3d9115c4b35ec",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
               "spriteName": "Mantarill_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.688892,
+              "transparentFraction": 0.7439244588216146,
               "visibleBounds": [
-                36,
-                249,
-                705,
-                792
+                106,
+                178,
+                660,
+                846
               ],
-              "sha256": "c4989e6ba1dea4817ad70fac05c4deb9f0f2a8871cee583ef1a125de95714667",
+              "sha256": "9ac156e5825e5b3067d3281af1a80756f90e9c2eb72efe4093e3d9115c4b35ec",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
               "spriteName": "Mantarill_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.688892,
+              "transparentFraction": 0.7439244588216146,
               "visibleBounds": [
-                36,
-                249,
-                705,
-                792
+                106,
+                178,
+                660,
+                846
               ],
-              "sha256": "c4989e6ba1dea4817ad70fac05c4deb9f0f2a8871cee583ef1a125de95714667",
+              "sha256": "9ac156e5825e5b3067d3281af1a80756f90e9c2eb72efe4093e3d9115c4b35ec",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mantarill/stage_5/front.png",
               "spriteName": "Mantarill_Stage05"
             }
           }
@@ -17466,17 +17466,17 @@
     },
     {
       "id": "rillkit",
-      "name": "Rillkit",
+      "name": "Tidepelt",
       "element": "water",
-      "identitySource": "docs/poster-monsters/designs.json",
+      "identitySource": "tools/artwork/water-families/wild-monster-1.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/rillkit/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Rillkit",
-          "title": "Little Ripple",
+          "name": "Tidepelt",
+          "title": "Tidepelt",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
@@ -17487,68 +17487,68 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.803612,
+              "transparentFraction": 0.9436009724934896,
               "visibleBounds": [
-                138,
-                270,
-                682,
-                759
+                257,
+                391,
+                511,
+                632
               ],
-              "sha256": "21d238d327f8144e154e69283f717da47d5a450b919e84d6e07d9be10335a7eb",
+              "sha256": "dbece6d667dd8f0953c4ec5a4bb98c574500b2baa7b3001ad8940f5d7add2a01",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
               "spriteName": "Rillkit_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.803612,
+              "transparentFraction": 0.9436009724934896,
               "visibleBounds": [
-                138,
-                270,
-                682,
-                759
+                257,
+                391,
+                511,
+                632
               ],
-              "sha256": "21d238d327f8144e154e69283f717da47d5a450b919e84d6e07d9be10335a7eb",
+              "sha256": "dbece6d667dd8f0953c4ec5a4bb98c574500b2baa7b3001ad8940f5d7add2a01",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
               "spriteName": "Rillkit_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.803612,
+              "transparentFraction": 0.9436009724934896,
               "visibleBounds": [
-                138,
-                270,
-                682,
-                759
+                257,
+                391,
+                511,
+                632
               ],
-              "sha256": "21d238d327f8144e154e69283f717da47d5a450b919e84d6e07d9be10335a7eb",
+              "sha256": "dbece6d667dd8f0953c4ec5a4bb98c574500b2baa7b3001ad8940f5d7add2a01",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_1/front.png",
               "spriteName": "Rillkit_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Brookruff",
-          "title": "Brook Scout",
+          "name": "Foamrunner",
+          "title": "Foamrunner",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
@@ -17559,68 +17559,68 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.777763,
+              "transparentFraction": 0.9141921997070312,
               "visibleBounds": [
-                96,
-                287,
-                682,
-                765
+                228,
+                345,
+                539,
+                678
               ],
-              "sha256": "172eba40caaf449d93bf448c707a7ad084184b268edd62e030aca6abe70ca579",
+              "sha256": "ceaf8a5f9d8912751aea50bd6e2b5b1191f6b19ef7f114c7d8886eceba9e0a19",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
               "spriteName": "Rillkit_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.777763,
+              "transparentFraction": 0.9141921997070312,
               "visibleBounds": [
-                96,
-                287,
-                682,
-                765
+                228,
+                345,
+                539,
+                678
               ],
-              "sha256": "172eba40caaf449d93bf448c707a7ad084184b268edd62e030aca6abe70ca579",
+              "sha256": "ceaf8a5f9d8912751aea50bd6e2b5b1191f6b19ef7f114c7d8886eceba9e0a19",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
               "spriteName": "Rillkit_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.777763,
+              "transparentFraction": 0.9141921997070312,
               "visibleBounds": [
-                96,
-                287,
-                682,
-                765
+                228,
+                345,
+                539,
+                678
               ],
-              "sha256": "172eba40caaf449d93bf448c707a7ad084184b268edd62e030aca6abe70ca579",
+              "sha256": "ceaf8a5f9d8912751aea50bd6e2b5b1191f6b19ef7f114c7d8886eceba9e0a19",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_2/front.png",
               "spriteName": "Rillkit_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Aquavulp",
-          "title": "Current Prowler",
+          "name": "Breakerpaw",
+          "title": "Breakerpaw",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
@@ -17631,68 +17631,68 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.702045,
+              "transparentFraction": 0.8515116373697916,
               "visibleBounds": [
-                116,
-                239,
-                672,
-                785
+                175,
+                288,
+                592,
+                735
               ],
-              "sha256": "9a8d269ca14fd7889a929041fc3834f2363afc794c68938f0220047a55a9770d",
+              "sha256": "ff67b1fa38ba37a82c96da9b13a7b2806d3ac3663212500facbb72432ecf0a4a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
               "spriteName": "Rillkit_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.702045,
+              "transparentFraction": 0.8515116373697916,
               "visibleBounds": [
-                116,
-                239,
-                672,
-                785
+                175,
+                288,
+                592,
+                735
               ],
-              "sha256": "9a8d269ca14fd7889a929041fc3834f2363afc794c68938f0220047a55a9770d",
+              "sha256": "ff67b1fa38ba37a82c96da9b13a7b2806d3ac3663212500facbb72432ecf0a4a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
               "spriteName": "Rillkit_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.702045,
+              "transparentFraction": 0.8515116373697916,
               "visibleBounds": [
-                116,
-                239,
-                672,
-                785
+                175,
+                288,
+                592,
+                735
               ],
-              "sha256": "9a8d269ca14fd7889a929041fc3834f2363afc794c68938f0220047a55a9770d",
+              "sha256": "ff67b1fa38ba37a82c96da9b13a7b2806d3ac3663212500facbb72432ecf0a4a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_3/front.png",
               "spriteName": "Rillkit_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Torravyn",
-          "title": "Torrent Guardian",
+          "name": "Crestmane",
+          "title": "Crestmane",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
@@ -17703,68 +17703,68 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.688479,
+              "transparentFraction": 0.758001963297526,
               "visibleBounds": [
-                74,
-                227,
-                689,
-                776
+                96,
+                248,
+                672,
+                775
               ],
-              "sha256": "b92b348f436b61b7ab12475f001e912ca8c2c8e391568b5bb6bff8cec0d7e423",
+              "sha256": "69eb641a5a9e3d09bd045cada515c77cedcbc1c5a9194d92f36fe93eaed3a6a0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
               "spriteName": "Rillkit_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.688479,
+              "transparentFraction": 0.758001963297526,
               "visibleBounds": [
-                74,
-                227,
-                689,
-                776
+                96,
+                248,
+                672,
+                775
               ],
-              "sha256": "b92b348f436b61b7ab12475f001e912ca8c2c8e391568b5bb6bff8cec0d7e423",
+              "sha256": "69eb641a5a9e3d09bd045cada515c77cedcbc1c5a9194d92f36fe93eaed3a6a0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
               "spriteName": "Rillkit_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.688479,
+              "transparentFraction": 0.758001963297526,
               "visibleBounds": [
-                74,
-                227,
-                689,
-                776
+                96,
+                248,
+                672,
+                775
               ],
-              "sha256": "b92b348f436b61b7ab12475f001e912ca8c2c8e391568b5bb6bff8cec0d7e423",
+              "sha256": "69eb641a5a9e3d09bd045cada515c77cedcbc1c5a9194d92f36fe93eaed3a6a0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_4/front.png",
               "spriteName": "Rillkit_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Ocealune",
-          "title": "Sovereign of the Moonlit Tide",
+          "name": "Tideroyal",
+          "title": "Tideroyal",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
@@ -17775,60 +17775,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.699357,
+              "transparentFraction": 0.6009597778320312,
               "visibleBounds": [
-                111,
-                264,
-                675,
-                757
+                57,
+                186,
+                711,
+                837
               ],
-              "sha256": "e35179dae4f723aff85da01e9ced9798296f0cdfaca5ef0f2d92ce2c257683a6",
+              "sha256": "8909c8e2e05e85a4fa47237eb947352c8d3614dcfbc1d707978f3e840d652a30",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
               "spriteName": "Rillkit_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.699357,
+              "transparentFraction": 0.6009597778320312,
               "visibleBounds": [
-                111,
-                264,
-                675,
-                757
+                57,
+                186,
+                711,
+                837
               ],
-              "sha256": "e35179dae4f723aff85da01e9ced9798296f0cdfaca5ef0f2d92ce2c257683a6",
+              "sha256": "8909c8e2e05e85a4fa47237eb947352c8d3614dcfbc1d707978f3e840d652a30",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
               "spriteName": "Rillkit_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.699357,
+              "transparentFraction": 0.6009597778320312,
               "visibleBounds": [
-                111,
-                264,
-                675,
-                757
+                57,
+                186,
+                711,
+                837
               ],
-              "sha256": "e35179dae4f723aff85da01e9ced9798296f0cdfaca5ef0f2d92ce2c257683a6",
+              "sha256": "8909c8e2e05e85a4fa47237eb947352c8d3614dcfbc1d707978f3e840d652a30",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/rillkit/stage_5/front.png",
               "spriteName": "Rillkit_Stage05"
             }
           }
@@ -17837,17 +17837,17 @@
     },
     {
       "id": "ringcoil",
-      "name": "Ringcoil",
+      "name": "Brinescale",
       "element": "water",
-      "identitySource": "docs/mythic-monsters/designs.json",
+      "identitySource": "tools/artwork/water-families/wild-monster-2.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/ringcoil/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Ringcoil",
-          "title": "Ring Hatchling",
+          "name": "Brinescale",
+          "title": "Brinescale",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
@@ -17858,68 +17858,68 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.794041,
+              "transparentFraction": 0.9451268513997396,
               "visibleBounds": [
-                93,
-                250,
-                655,
-                744
+                252,
+                386,
+                516,
+                638
               ],
-              "sha256": "ad39997091a6aed775c5d9dab29b21b145e33f048ab9a781b5f202350caab629",
+              "sha256": "46b08a69430ffb76a291bc174e75afa5ad611b29a46ded1e60e59fac81819ef7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
               "spriteName": "Ringcoil_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.794041,
+              "transparentFraction": 0.9451268513997396,
               "visibleBounds": [
-                93,
-                250,
-                655,
-                744
+                252,
+                386,
+                516,
+                638
               ],
-              "sha256": "ad39997091a6aed775c5d9dab29b21b145e33f048ab9a781b5f202350caab629",
+              "sha256": "46b08a69430ffb76a291bc174e75afa5ad611b29a46ded1e60e59fac81819ef7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
               "spriteName": "Ringcoil_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.794041,
+              "transparentFraction": 0.9451268513997396,
               "visibleBounds": [
-                93,
-                250,
-                655,
-                744
+                252,
+                386,
+                516,
+                638
               ],
-              "sha256": "ad39997091a6aed775c5d9dab29b21b145e33f048ab9a781b5f202350caab629",
+              "sha256": "46b08a69430ffb76a291bc174e75afa5ad611b29a46ded1e60e59fac81819ef7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_1/front.png",
               "spriteName": "Ringcoil_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Brineserp",
-          "title": "Brine Wanderer",
+          "name": "Foamcoil",
+          "title": "Foamcoil",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
@@ -17930,68 +17930,68 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.72008,
+              "transparentFraction": 0.9169807434082031,
               "visibleBounds": [
-                87,
-                256,
-                645,
-                798
+                243,
+                339,
+                524,
+                684
               ],
-              "sha256": "5082dbf420303d4456c3ee2836836c276ea8f2ebada174bab5958f0a0b7f2040",
+              "sha256": "cb49332bf38f3fce000c3faf1f60585aba9e71944db6e73281789b8b8f581dcd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
               "spriteName": "Ringcoil_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.72008,
+              "transparentFraction": 0.9169807434082031,
               "visibleBounds": [
-                87,
-                256,
-                645,
-                798
+                243,
+                339,
+                524,
+                684
               ],
-              "sha256": "5082dbf420303d4456c3ee2836836c276ea8f2ebada174bab5958f0a0b7f2040",
+              "sha256": "cb49332bf38f3fce000c3faf1f60585aba9e71944db6e73281789b8b8f581dcd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
               "spriteName": "Ringcoil_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.72008,
+              "transparentFraction": 0.9169807434082031,
               "visibleBounds": [
-                87,
-                256,
-                645,
-                798
+                243,
+                339,
+                524,
+                684
               ],
-              "sha256": "5082dbf420303d4456c3ee2836836c276ea8f2ebada174bab5958f0a0b7f2040",
+              "sha256": "cb49332bf38f3fce000c3faf1f60585aba9e71944db6e73281789b8b8f581dcd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_2/front.png",
               "spriteName": "Ringcoil_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Oceanasp",
-          "title": "Sea Sentinel",
+          "name": "Crestserpent",
+          "title": "Crestserpent",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
@@ -18002,68 +18002,68 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.687285,
+              "transparentFraction": 0.8465321858723959,
               "visibleBounds": [
-                39,
                 189,
-                671,
-                840
+                291,
+                578,
+                732
               ],
-              "sha256": "0a5de5d61c3fe5dd60f0e74b6059aa97ee3374e62145d3feff818cc4f84db3ec",
+              "sha256": "4bad559efa7d7ad5deef1f0026120d52a4d49d054224a69c793af76cc520cc31",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
               "spriteName": "Ringcoil_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.687285,
+              "transparentFraction": 0.8465321858723959,
               "visibleBounds": [
-                39,
                 189,
-                671,
-                840
+                291,
+                578,
+                732
               ],
-              "sha256": "0a5de5d61c3fe5dd60f0e74b6059aa97ee3374e62145d3feff818cc4f84db3ec",
+              "sha256": "4bad559efa7d7ad5deef1f0026120d52a4d49d054224a69c793af76cc520cc31",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
               "spriteName": "Ringcoil_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.687285,
+              "transparentFraction": 0.8465321858723959,
               "visibleBounds": [
-                39,
                 189,
-                671,
-                840
+                291,
+                578,
+                732
               ],
-              "sha256": "0a5de5d61c3fe5dd60f0e74b6059aa97ee3374e62145d3feff818cc4f84db3ec",
+              "sha256": "4bad559efa7d7ad5deef1f0026120d52a4d49d054224a69c793af76cc520cc31",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_3/front.png",
               "spriteName": "Ringcoil_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Midgardryn",
-          "title": "Horizon Guardian",
+          "name": "Currentcoil",
+          "title": "Currentcoil",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
@@ -18074,68 +18074,68 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.689426,
+              "transparentFraction": 0.7275581359863281,
               "visibleBounds": [
-                77,
-                198,
-                691,
-                815
+                123,
+                221,
+                645,
+                803
               ],
-              "sha256": "01c616a1c30a33d5dcf817ca3d8c597cac8124b5714f5aa61ca2b70436dfdbf1",
+              "sha256": "9dab5c99c8ec283bd20c281d3d92b0bf3d25d284e1b718fdc50888f3fda6a561",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
               "spriteName": "Ringcoil_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.689426,
+              "transparentFraction": 0.7275581359863281,
               "visibleBounds": [
-                77,
-                198,
-                691,
-                815
+                123,
+                221,
+                645,
+                803
               ],
-              "sha256": "01c616a1c30a33d5dcf817ca3d8c597cac8124b5714f5aa61ca2b70436dfdbf1",
+              "sha256": "9dab5c99c8ec283bd20c281d3d92b0bf3d25d284e1b718fdc50888f3fda6a561",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
               "spriteName": "Ringcoil_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.689426,
+              "transparentFraction": 0.7275581359863281,
               "visibleBounds": [
-                77,
-                198,
-                691,
-                815
+                123,
+                221,
+                645,
+                803
               ],
-              "sha256": "01c616a1c30a33d5dcf817ca3d8c597cac8124b5714f5aa61ca2b70436dfdbf1",
+              "sha256": "9dab5c99c8ec283bd20c281d3d92b0bf3d25d284e1b718fdc50888f3fda6a561",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_4/front.png",
               "spriteName": "Ringcoil_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Worldcoil",
-          "title": "Sovereign of the Encircling Sea",
+          "name": "Tidesovereign",
+          "title": "Tidesovereign",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
@@ -18146,60 +18146,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673396,
+              "transparentFraction": 0.5628496805826823,
               "visibleBounds": [
-                49,
-                256,
-                701,
-                761
+                35,
+                168,
+                733,
+                853
               ],
-              "sha256": "4ff058ba05bd4cbb3a56a4dc162c11115a094bcfa7402a312859ef058559766f",
+              "sha256": "ddf5a2010c016b710e6d21590df20d127a3db7c1bfff12192280abe694590200",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
               "spriteName": "Ringcoil_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673396,
+              "transparentFraction": 0.5628496805826823,
               "visibleBounds": [
-                49,
-                256,
-                701,
-                761
+                35,
+                168,
+                733,
+                853
               ],
-              "sha256": "4ff058ba05bd4cbb3a56a4dc162c11115a094bcfa7402a312859ef058559766f",
+              "sha256": "ddf5a2010c016b710e6d21590df20d127a3db7c1bfff12192280abe694590200",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
               "spriteName": "Ringcoil_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.673396,
+              "transparentFraction": 0.5628496805826823,
               "visibleBounds": [
-                49,
-                256,
-                701,
-                761
+                35,
+                168,
+                733,
+                853
               ],
-              "sha256": "4ff058ba05bd4cbb3a56a4dc162c11115a094bcfa7402a312859ef058559766f",
+              "sha256": "ddf5a2010c016b710e6d21590df20d127a3db7c1bfff12192280abe694590200",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/ringcoil/stage_5/front.png",
               "spriteName": "Ringcoil_Stage05"
             }
           }
@@ -18208,17 +18208,17 @@
     },
     {
       "id": "tideclaw",
-      "name": "Tideclaw",
+      "name": "Pearlclasp",
       "element": "water",
-      "identitySource": "docs/mythic-monsters/designs.json",
+      "identitySource": "tools/artwork/water-families/wild-monster-4.png",
       "finalStage": 5,
       "ready": true,
       "comparison": "asset/monster_battle/tideclaw/comparison.png",
       "stages": [
         {
           "stage": 1,
-          "name": "Tideclaw",
-          "title": "Tide Crab",
+          "name": "Pearlclasp",
+          "title": "Pearlclasp",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
@@ -18229,7 +18229,6 @@
           "evolvesTo": 2,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -18237,18 +18236,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.726617177327474,
+              "transparentFraction": 0.9407386779785156,
               "visibleBounds": [
-                34,
-                279,
-                734,
-                828
+                265,
+                379,
+                502,
+                644
               ],
-              "sha256": "fdf185381274808c1212a33b4b177a855799878005878680947faefc64a69c8b",
+              "sha256": "8385fe556f20b86c4a064ab7222c76d8a9008a585d4f055cb07757df475f713e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
               "spriteName": "tideclaw_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -18256,18 +18255,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.726617177327474,
+              "transparentFraction": 0.9407386779785156,
               "visibleBounds": [
-                34,
-                279,
-                734,
-                828
+                265,
+                379,
+                502,
+                644
               ],
-              "sha256": "fdf185381274808c1212a33b4b177a855799878005878680947faefc64a69c8b",
+              "sha256": "8385fe556f20b86c4a064ab7222c76d8a9008a585d4f055cb07757df475f713e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
               "spriteName": "tideclaw_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -18275,22 +18274,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.726617177327474,
+              "transparentFraction": 0.9407386779785156,
               "visibleBounds": [
-                34,
-                279,
-                734,
-                828
+                265,
+                379,
+                502,
+                644
               ],
-              "sha256": "fdf185381274808c1212a33b4b177a855799878005878680947faefc64a69c8b",
+              "sha256": "8385fe556f20b86c4a064ab7222c76d8a9008a585d4f055cb07757df475f713e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_1/front.png",
               "spriteName": "tideclaw_Stage01"
             }
           }
         },
         {
           "stage": 2,
-          "name": "Reefcarc",
-          "title": "Reef Scuttler",
+          "name": "Shellgrip",
+          "title": "Shellgrip",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
@@ -18301,7 +18301,6 @@
           "evolvesTo": 3,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -18309,18 +18308,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.6938247680664062,
+              "transparentFraction": 0.894568125406901,
               "visibleBounds": [
-                34,
-                268,
-                734,
-                828
+                199,
+                339,
+                568,
+                685
               ],
-              "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+              "sha256": "f68a60ec36f388d377fd9c233ea303ff495b6e28b9c54778ac8ec50ed1a78887",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
               "spriteName": "tideclaw_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -18328,18 +18327,18 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.6938247680664062,
+              "transparentFraction": 0.894568125406901,
               "visibleBounds": [
-                34,
-                268,
-                734,
-                828
+                199,
+                339,
+                568,
+                685
               ],
-              "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+              "sha256": "f68a60ec36f388d377fd9c233ea303ff495b6e28b9c54778ac8ec50ed1a78887",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
               "spriteName": "tideclaw_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -18347,22 +18346,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.6938247680664062,
+              "transparentFraction": 0.894568125406901,
               "visibleBounds": [
-                34,
-                268,
-                734,
-                828
+                199,
+                339,
+                568,
+                685
               ],
-              "sha256": "006bb10ca81e3054098cb935af2ccdde9b8bcd40d4e0510e0533f07fa9c6833c",
+              "sha256": "f68a60ec36f388d377fd9c233ea303ff495b6e28b9c54778ac8ec50ed1a78887",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_2/front.png",
               "spriteName": "tideclaw_Stage02"
             }
           }
         },
         {
           "stage": 3,
-          "name": "Aquacrust",
-          "title": "Current Sentinel",
+          "name": "Spireclaw",
+          "title": "Spireclaw",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
@@ -18373,68 +18373,68 @@
           "evolvesTo": 4,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.703892,
+              "transparentFraction": 0.8258158365885416,
               "visibleBounds": [
-                40,
-                225,
-                728,
-                799
+                134,
+                299,
+                637,
+                725
               ],
-              "sha256": "398c2ac97f325e6a584307ff03d68617a55ff50bad077f4ce6fc6ffc29bb36ed",
+              "sha256": "d544bcc4fd0dbae3edab29fa2a956bed177dcee1bf00a7c2389f234dff388157",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
               "spriteName": "Tideclaw_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.703892,
+              "transparentFraction": 0.8258158365885416,
               "visibleBounds": [
-                40,
-                225,
-                728,
-                799
+                134,
+                299,
+                637,
+                725
               ],
-              "sha256": "398c2ac97f325e6a584307ff03d68617a55ff50bad077f4ce6fc6ffc29bb36ed",
+              "sha256": "d544bcc4fd0dbae3edab29fa2a956bed177dcee1bf00a7c2389f234dff388157",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
               "spriteName": "Tideclaw_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.703892,
+              "transparentFraction": 0.8258158365885416,
               "visibleBounds": [
-                40,
-                225,
-                728,
-                799
+                134,
+                299,
+                637,
+                725
               ],
-              "sha256": "398c2ac97f325e6a584307ff03d68617a55ff50bad077f4ce6fc6ffc29bb36ed",
+              "sha256": "d544bcc4fd0dbae3edab29fa2a956bed177dcee1bf00a7c2389f234dff388157",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_3/front.png",
               "spriteName": "Tideclaw_Stage03"
             }
           }
         },
         {
           "stage": 4,
-          "name": "Talasscar",
-          "title": "Tidal Guardian",
+          "name": "Spiralward",
+          "title": "Spiralward",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
@@ -18445,68 +18445,68 @@
           "evolvesTo": 5,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.702694,
+              "transparentFraction": 0.7859509785970052,
               "visibleBounds": [
-                38,
-                244,
-                725,
-                794
+                144,
+                243,
+                624,
+                780
               ],
-              "sha256": "afed708493b377fd8eb09a45315a0fdd741c4fec32689b95a83da885f358d140",
+              "sha256": "7bbd103ce0dbddc9f0b79e604dfb9a356d695331ba1217d50705873d4692a7bd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
               "spriteName": "Tideclaw_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.702694,
+              "transparentFraction": 0.7859509785970052,
               "visibleBounds": [
-                38,
-                244,
-                725,
-                794
+                144,
+                243,
+                624,
+                780
               ],
-              "sha256": "afed708493b377fd8eb09a45315a0fdd741c4fec32689b95a83da885f358d140",
+              "sha256": "7bbd103ce0dbddc9f0b79e604dfb9a356d695331ba1217d50705873d4692a7bd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
               "spriteName": "Tideclaw_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.702694,
+              "transparentFraction": 0.7859509785970052,
               "visibleBounds": [
-                38,
-                244,
-                725,
-                794
+                144,
+                243,
+                624,
+                780
               ],
-              "sha256": "afed708493b377fd8eb09a45315a0fdd741c4fec32689b95a83da885f358d140",
+              "sha256": "7bbd103ce0dbddc9f0b79e604dfb9a356d695331ba1217d50705873d4692a7bd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_4/front.png",
               "spriteName": "Tideclaw_Stage04"
             }
           }
         },
         {
           "stage": 5,
-          "name": "Carcinarch",
-          "title": "Sovereign of the Sheltering Reef",
+          "name": "Nautilarch",
+          "title": "Nautilarch",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
@@ -18517,60 +18517,60 @@
           "evolvesTo": null,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.699637,
+              "transparentFraction": 0.6062024434407552,
               "visibleBounds": [
-                36,
-                261,
-                712,
-                826
+                70,
+                164,
+                697,
+                858
               ],
-              "sha256": "d43eb91b520814245c4994d138a92d74ea9c1eb6df70231d55c2bcf1ec081974",
+              "sha256": "5187980955ab79c2f1c8cb57153498082680efebeaa129c8d32728be0ecffb85",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
               "spriteName": "Tideclaw_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.699637,
+              "transparentFraction": 0.6062024434407552,
               "visibleBounds": [
-                36,
-                261,
-                712,
-                826
+                70,
+                164,
+                697,
+                858
               ],
-              "sha256": "d43eb91b520814245c4994d138a92d74ea9c1eb6df70231d55c2bcf1ec081974",
+              "sha256": "5187980955ab79c2f1c8cb57153498082680efebeaa129c8d32728be0ecffb85",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
               "spriteName": "Tideclaw_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.699637,
+              "transparentFraction": 0.6062024434407552,
               "visibleBounds": [
-                36,
-                261,
-                712,
-                826
+                70,
+                164,
+                697,
+                858
               ],
-              "sha256": "d43eb91b520814245c4994d138a92d74ea9c1eb6df70231d55c2bcf1ec081974",
+              "sha256": "5187980955ab79c2f1c8cb57153498082680efebeaa129c8d32728be0ecffb85",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/tideclaw/stage_5/front.png",
               "spriteName": "Tideclaw_Stage05"
             }
           }
@@ -20064,18 +20064,18 @@
     },
     {
       "id": "selendra",
-      "name": "Poseidon – God of Ocean",
+      "name": "Leviathan",
       "element": "water",
       "type": "Legendary",
-      "identitySource": "User-supplied Poseidon Sea God Evolution Lineup.png (2026-11-24)",
+      "identitySource": "tools/artwork/water-families/leviathan.png",
       "finalStage": 5,
       "ready": true,
       "stages": [
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 1",
+          "name": "Leviathan",
+          "title": "Leviathan",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
@@ -20085,60 +20085,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.704549,
+              "transparentFraction": 0.9628397623697916,
               "visibleBounds": [
-                115,
-                235,
-                664,
-                788
+                281,
+                417,
+                486,
+                606
               ],
-              "sha256": "732726c077d04b07fddaad5f674207c47daff7a9778aa2b8afdd298f32eba330",
+              "sha256": "0353aca6ee09b0e397db3877c906cb328fcc072f185f4d0678b5fd736943fb17",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
               "spriteName": "Selendra_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.704549,
+              "transparentFraction": 0.9628397623697916,
               "visibleBounds": [
-                115,
-                235,
-                664,
-                788
+                281,
+                417,
+                486,
+                606
               ],
-              "sha256": "732726c077d04b07fddaad5f674207c47daff7a9778aa2b8afdd298f32eba330",
+              "sha256": "0353aca6ee09b0e397db3877c906cb328fcc072f185f4d0678b5fd736943fb17",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
               "spriteName": "Selendra_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.704549,
+              "transparentFraction": 0.9628397623697916,
               "visibleBounds": [
-                115,
-                235,
-                664,
-                788
+                281,
+                417,
+                486,
+                606
               ],
-              "sha256": "732726c077d04b07fddaad5f674207c47daff7a9778aa2b8afdd298f32eba330",
+              "sha256": "0353aca6ee09b0e397db3877c906cb328fcc072f185f4d0678b5fd736943fb17",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_1/front.png",
               "spriteName": "Selendra_Stage01"
             }
           }
@@ -20146,8 +20146,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 2",
+          "name": "Leviathan Tidecaller",
+          "title": "Leviathan Tidecaller",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
@@ -20157,60 +20157,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.659312,
+              "transparentFraction": 0.9216995239257812,
               "visibleBounds": [
-                84,
-                219,
-                684,
-                805
+                244,
+                340,
+                523,
+                683
               ],
-              "sha256": "5ab09a725e001e0d9a8f781a3bba647d0c1ece08a6dd811687fc038a3a13f348",
+              "sha256": "4640ade8d40b7646c19db7eff9153ac27c6e22d962824cdc5a50121dc92a8835",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
               "spriteName": "Selendra_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.659312,
+              "transparentFraction": 0.9216995239257812,
               "visibleBounds": [
-                84,
-                219,
-                684,
-                805
+                244,
+                340,
+                523,
+                683
               ],
-              "sha256": "5ab09a725e001e0d9a8f781a3bba647d0c1ece08a6dd811687fc038a3a13f348",
+              "sha256": "4640ade8d40b7646c19db7eff9153ac27c6e22d962824cdc5a50121dc92a8835",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
               "spriteName": "Selendra_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.659312,
+              "transparentFraction": 0.9216995239257812,
               "visibleBounds": [
-                84,
-                219,
-                684,
-                805
+                244,
+                340,
+                523,
+                683
               ],
-              "sha256": "5ab09a725e001e0d9a8f781a3bba647d0c1ece08a6dd811687fc038a3a13f348",
+              "sha256": "4640ade8d40b7646c19db7eff9153ac27c6e22d962824cdc5a50121dc92a8835",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_2/front.png",
               "spriteName": "Selendra_Stage02"
             }
           }
@@ -20218,8 +20218,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 3",
+          "name": "Leviathan Pearlform",
+          "title": "Leviathan Pearlform",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
@@ -20229,60 +20229,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.697076,
+              "transparentFraction": 0.8991254170735677,
               "visibleBounds": [
-                106,
-                244,
-                697,
-                797
+                248,
+                278,
+                520,
+                747
               ],
-              "sha256": "810643522f8a627a0c72eb2fc4b689be8d103c006147d0550c0ab08551c228be",
+              "sha256": "0723335dc8c02b49ba147832ea4b48d83e44d6599ad528a1225af0181791300e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
               "spriteName": "Selendra_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.697076,
+              "transparentFraction": 0.8991254170735677,
               "visibleBounds": [
-                106,
-                244,
-                697,
-                797
+                248,
+                278,
+                520,
+                747
               ],
-              "sha256": "810643522f8a627a0c72eb2fc4b689be8d103c006147d0550c0ab08551c228be",
+              "sha256": "0723335dc8c02b49ba147832ea4b48d83e44d6599ad528a1225af0181791300e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
               "spriteName": "Selendra_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.697076,
+              "transparentFraction": 0.8991254170735677,
               "visibleBounds": [
-                106,
-                244,
-                697,
-                797
+                248,
+                278,
+                520,
+                747
               ],
-              "sha256": "810643522f8a627a0c72eb2fc4b689be8d103c006147d0550c0ab08551c228be",
+              "sha256": "0723335dc8c02b49ba147832ea4b48d83e44d6599ad528a1225af0181791300e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_3/front.png",
               "spriteName": "Selendra_Stage03"
             }
           }
@@ -20290,8 +20290,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 4",
+          "name": "Leviathan Ascendant",
+          "title": "Leviathan Ascendant",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
@@ -20301,60 +20301,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.661886,
+              "transparentFraction": 0.8069737752278646,
               "visibleBounds": [
-                89,
-                278,
-                719,
-                820
+                168,
+                241,
+                599,
+                783
               ],
-              "sha256": "90b8fec6d747ea3806061856657bdc1ac0024c12585d3c5d6855a209cb7666e3",
+              "sha256": "8d0cf896a4ee5b09955cbc411e66ec9bbf13beb406f18ce783921b1bd6a8f468",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
               "spriteName": "Selendra_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.661886,
+              "transparentFraction": 0.8069737752278646,
               "visibleBounds": [
-                89,
-                278,
-                719,
-                820
+                168,
+                241,
+                599,
+                783
               ],
-              "sha256": "90b8fec6d747ea3806061856657bdc1ac0024c12585d3c5d6855a209cb7666e3",
+              "sha256": "8d0cf896a4ee5b09955cbc411e66ec9bbf13beb406f18ce783921b1bd6a8f468",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
               "spriteName": "Selendra_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                253
               ],
-              "transparentFraction": 0.661886,
+              "transparentFraction": 0.8069737752278646,
               "visibleBounds": [
-                89,
-                278,
-                719,
-                820
+                168,
+                241,
+                599,
+                783
               ],
-              "sha256": "90b8fec6d747ea3806061856657bdc1ac0024c12585d3c5d6855a209cb7666e3",
+              "sha256": "8d0cf896a4ee5b09955cbc411e66ec9bbf13beb406f18ce783921b1bd6a8f468",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_4/front.png",
               "spriteName": "Selendra_Stage04"
             }
           }
@@ -20362,8 +20362,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Poseidon – God of Ocean",
-          "title": "Stage 5",
+          "name": "Leviathan Sea God",
+          "title": "Sea God",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
@@ -20373,60 +20373,60 @@
           "isFinal": true,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                254
               ],
-              "transparentFraction": 0.668456,
+              "transparentFraction": 0.6466280619303385,
               "visibleBounds": [
-                88,
-                244,
-                716,
-                785
+                113,
+                107,
+                655,
+                915
               ],
-              "sha256": "b34c79cd91069371a9538a54520433f710b568144719ebfd16bcc1a07eec0017",
+              "sha256": "741bf970a6b14eec31c17fe5316d83f8578c22e99c0d7ca047c937a4e214a872",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
               "spriteName": "Selendra_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                254
               ],
-              "transparentFraction": 0.668456,
+              "transparentFraction": 0.6466280619303385,
               "visibleBounds": [
-                88,
-                244,
-                716,
-                785
+                113,
+                107,
+                655,
+                915
               ],
-              "sha256": "b34c79cd91069371a9538a54520433f710b568144719ebfd16bcc1a07eec0017",
+              "sha256": "741bf970a6b14eec31c17fe5316d83f8578c22e99c0d7ca047c937a4e214a872",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
               "spriteName": "Selendra_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                255
+                254
               ],
-              "transparentFraction": 0.668456,
+              "transparentFraction": 0.6466280619303385,
               "visibleBounds": [
-                88,
-                244,
-                716,
-                785
+                113,
+                107,
+                655,
+                915
               ],
-              "sha256": "b34c79cd91069371a9538a54520433f710b568144719ebfd16bcc1a07eec0017",
+              "sha256": "741bf970a6b14eec31c17fe5316d83f8578c22e99c0d7ca047c937a4e214a872",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/selendra/stage_5/front.png",
               "spriteName": "Selendra_Stage05"
             }
           }
@@ -20435,18 +20435,18 @@
     },
     {
       "id": "abysswarden",
-      "name": "Abysswarden",
+      "name": "Aegistide",
       "element": "water",
       "type": "AncientGuardian",
-      "identitySource": "tools/artwork/guardian-world-families/tideglass-coast.png",
+      "identitySource": "tools/artwork/water-families/sea-turtle-guardian.png",
       "finalStage": 5,
       "ready": true,
       "stages": [
         {
           "stage": 1,
           "evolvesTo": 2,
-          "name": "Abysswarden",
-          "title": "Young Form",
+          "name": "Aegistide",
+          "title": "Aegistide",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
@@ -20456,60 +20456,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9369494120279948,
+              "transparentFraction": 0.9473673502604166,
               "visibleBounds": [
-                240,
-                589,
-                528,
-                854
+                263,
+                610,
+                505,
+                851
               ],
-              "sha256": "f9f8e819947ab58fe86a0fe5b0a21b444964a85a8fee98e9e79f8b0f78917002",
+              "sha256": "ede36c89ee01ec83b4968cb8b6de6bb90ccb65a71e9e906f81822c4e65f997e4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
               "spriteName": "abysswarden_Stage01"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9369494120279948,
+              "transparentFraction": 0.9473673502604166,
               "visibleBounds": [
-                240,
-                589,
-                528,
-                854
+                263,
+                610,
+                505,
+                851
               ],
-              "sha256": "f9f8e819947ab58fe86a0fe5b0a21b444964a85a8fee98e9e79f8b0f78917002",
+              "sha256": "ede36c89ee01ec83b4968cb8b6de6bb90ccb65a71e9e906f81822c4e65f997e4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
               "spriteName": "abysswarden_Stage01"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9369494120279948,
+              "transparentFraction": 0.9473673502604166,
               "visibleBounds": [
-                240,
-                589,
-                528,
-                854
+                263,
+                610,
+                505,
+                851
               ],
-              "sha256": "f9f8e819947ab58fe86a0fe5b0a21b444964a85a8fee98e9e79f8b0f78917002",
+              "sha256": "ede36c89ee01ec83b4968cb8b6de6bb90ccb65a71e9e906f81822c4e65f997e4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_1/front.png",
               "spriteName": "abysswarden_Stage01"
             }
           }
@@ -20517,8 +20517,8 @@
         {
           "stage": 2,
           "evolvesTo": 3,
-          "name": "Abysswarden",
-          "title": "Juvenile Form",
+          "name": "Foamshell",
+          "title": "Foamshell",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
@@ -20528,60 +20528,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9061609903971354,
+              "transparentFraction": 0.91455078125,
               "visibleBounds": [
-                205,
-                534,
-                562,
-                854
+                234,
+                528,
+                533,
+                851
               ],
-              "sha256": "f4ff1214f08b304e593c6172eed4d2732c123d11d92281ab8b6a84a793534ce1",
+              "sha256": "2398e97bed2be644a17355342424a5e9680db0cc4958bc5826d85d8665ff343a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
               "spriteName": "abysswarden_Stage02"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9061609903971354,
+              "transparentFraction": 0.91455078125,
               "visibleBounds": [
-                205,
-                534,
-                562,
-                854
+                234,
+                528,
+                533,
+                851
               ],
-              "sha256": "f4ff1214f08b304e593c6172eed4d2732c123d11d92281ab8b6a84a793534ce1",
+              "sha256": "2398e97bed2be644a17355342424a5e9680db0cc4958bc5826d85d8665ff343a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
               "spriteName": "abysswarden_Stage02"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.9061609903971354,
+              "transparentFraction": 0.91455078125,
               "visibleBounds": [
-                205,
-                534,
-                562,
-                854
+                234,
+                528,
+                533,
+                851
               ],
-              "sha256": "f4ff1214f08b304e593c6172eed4d2732c123d11d92281ab8b6a84a793534ce1",
+              "sha256": "2398e97bed2be644a17355342424a5e9680db0cc4958bc5826d85d8665ff343a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_2/front.png",
               "spriteName": "abysswarden_Stage02"
             }
           }
@@ -20589,8 +20589,8 @@
         {
           "stage": 3,
           "evolvesTo": 4,
-          "name": "Abysswarden",
-          "title": "Adult Form",
+          "name": "Coral Bulwark",
+          "title": "Coral Bulwark",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
@@ -20600,60 +20600,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.8467025756835938,
+              "transparentFraction": 0.8367335001627604,
               "visibleBounds": [
-                156,
-                445,
-                612,
-                854
+                170,
+                434,
+                597,
+                851
               ],
-              "sha256": "71031df1abd042958752ce71a221549dc95512b1648e0aba4a1b14fefe00cd18",
+              "sha256": "94e7deca0162a4b639a593370a3543589740f03469e496b0a0bff5cba8048f4e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
               "spriteName": "abysswarden_Stage03"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.8467025756835938,
+              "transparentFraction": 0.8367335001627604,
               "visibleBounds": [
-                156,
-                445,
-                612,
-                854
+                170,
+                434,
+                597,
+                851
               ],
-              "sha256": "71031df1abd042958752ce71a221549dc95512b1648e0aba4a1b14fefe00cd18",
+              "sha256": "94e7deca0162a4b639a593370a3543589740f03469e496b0a0bff5cba8048f4e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
               "spriteName": "abysswarden_Stage03"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.8467025756835938,
+              "transparentFraction": 0.8367335001627604,
               "visibleBounds": [
-                156,
-                445,
-                612,
-                854
+                170,
+                434,
+                597,
+                851
               ],
-              "sha256": "71031df1abd042958752ce71a221549dc95512b1648e0aba4a1b14fefe00cd18",
+              "sha256": "94e7deca0162a4b639a593370a3543589740f03469e496b0a0bff5cba8048f4e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_3/front.png",
               "spriteName": "abysswarden_Stage03"
             }
           }
@@ -20661,8 +20661,8 @@
         {
           "stage": 4,
           "evolvesTo": 5,
-          "name": "Abysswarden",
-          "title": "Sentinel Form",
+          "name": "Abyssal Sentinel",
+          "title": "Abyssal Sentinel",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
@@ -20672,60 +20672,60 @@
           "isFinal": false,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.8323020935058594,
+              "transparentFraction": 0.727935791015625,
               "visibleBounds": [
-                148,
-                414,
-                618,
-                854
+                105,
+                326,
+                662,
+                851
               ],
-              "sha256": "50493768698710b295a6a95ce9532b836f2bb381977b44a3cfbf20ef4c664ffa",
+              "sha256": "d26c61b23472914f07d110b5ea21e59692f2f2e0fe2fcb8c20bf4da4185e8a70",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
               "spriteName": "abysswarden_Stage04"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.8323020935058594,
+              "transparentFraction": 0.727935791015625,
               "visibleBounds": [
-                148,
-                414,
-                618,
-                854
+                105,
+                326,
+                662,
+                851
               ],
-              "sha256": "50493768698710b295a6a95ce9532b836f2bb381977b44a3cfbf20ef4c664ffa",
+              "sha256": "d26c61b23472914f07d110b5ea21e59692f2f2e0fe2fcb8c20bf4da4185e8a70",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
               "spriteName": "abysswarden_Stage04"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                253
               ],
-              "transparentFraction": 0.8323020935058594,
+              "transparentFraction": 0.727935791015625,
               "visibleBounds": [
-                148,
-                414,
-                618,
-                854
+                105,
+                326,
+                662,
+                851
               ],
-              "sha256": "50493768698710b295a6a95ce9532b836f2bb381977b44a3cfbf20ef4c664ffa",
+              "sha256": "d26c61b23472914f07d110b5ea21e59692f2f2e0fe2fcb8c20bf4da4185e8a70",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_4/front.png",
               "spriteName": "abysswarden_Stage04"
             }
           }
@@ -20733,8 +20733,8 @@
         {
           "stage": 5,
           "evolvesTo": 0,
-          "name": "Abysswarden",
-          "title": "Ancient Guardian",
+          "name": "Aegistide Sovereign",
+          "title": "Guardian of the Tides",
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
             "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
@@ -20744,7 +20744,6 @@
           "isFinal": true,
           "inspection": {
             "front": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -20752,18 +20751,18 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.7558110555013021,
+              "transparentFraction": 0.6454696655273438,
               "visibleBounds": [
-                99,
-                360,
-                668,
-                854
+                65,
+                185,
+                704,
+                851
               ],
-              "sha256": "dc139b265f88faa4302ee57b051d0edf5cbe81abd8ef559f87d8174cc9bca6d5",
+              "sha256": "53b78332988a2980bceedf976196a9dad09f7a13e5cdba1b28fcec14610cd26a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
               "spriteName": "abysswarden_Stage05"
             },
             "back": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -20771,18 +20770,18 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.7558110555013021,
+              "transparentFraction": 0.6454696655273438,
               "visibleBounds": [
-                99,
-                360,
-                668,
-                854
+                65,
+                185,
+                704,
+                851
               ],
-              "sha256": "dc139b265f88faa4302ee57b051d0edf5cbe81abd8ef559f87d8174cc9bca6d5",
+              "sha256": "53b78332988a2980bceedf976196a9dad09f7a13e5cdba1b28fcec14610cd26a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
               "spriteName": "abysswarden_Stage05"
             },
             "canonical": {
-              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
               "width": 768,
               "height": 1024,
               "mode": "RGBA",
@@ -20790,14 +20789,15 @@
                 0,
                 254
               ],
-              "transparentFraction": 0.7558110555013021,
+              "transparentFraction": 0.6454696655273438,
               "visibleBounds": [
-                99,
-                360,
-                668,
-                854
+                65,
+                185,
+                704,
+                851
               ],
-              "sha256": "dc139b265f88faa4302ee57b051d0edf5cbe81abd8ef559f87d8174cc9bca6d5",
+              "sha256": "53b78332988a2980bceedf976196a9dad09f7a13e5cdba1b28fcec14610cd26a",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/abysswarden/stage_5/front.png",
               "spriteName": "abysswarden_Stage05"
             }
           }

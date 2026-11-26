@@ -752,8 +752,8 @@ namespace Aevareth.UI
                     description = "A little leaf caterpillar with a pair of flower wings in its future.";
                     break;
                 case "aquafin":
-                    title = "Aquafin \u00b7 Water";
-                    description = "A gentle tideborn friend, with a heart as deep as the sea.";
+                    title = "Ripplebell \u00b7 Water";
+                    description = "A gentle jellyfish with glowing ribbons.";
                     break;
                 case "flampio":
                     title = "Flampio \u00b7 Fire";

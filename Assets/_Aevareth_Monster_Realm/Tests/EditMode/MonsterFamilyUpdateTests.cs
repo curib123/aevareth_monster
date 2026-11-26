@@ -16,26 +16,32 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class MonsterFamilyUpdateTests
     {
-        [Test] public void LandRosterHasAuthoredEncountersForEverySuppliedFamily()
+        [TestCase("terra-crown-badlands", MapElement.Land, "set", "Egyptian Sphinx",
+            "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen")]
+        [TestCase("tideglass-coast", MapElement.Water, "selendra", "Aegistide",
+            "aquafin", "mantarill", "rillkit", "ringcoil", "tideclaw")]
+        public void RegionalRosterHasAuthoredEncountersForEverySuppliedFamily(string worldId, MapElement element,
+            string legendaryId, string guardianName, params string[] speciesIds)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
-            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == "terra-crown-badlands");
-            Assert.That(map.Element, Is.EqualTo(MapElement.Land));
-            Assert.That(map.EncounterPool.Select(monster => monster.Id),
-                Is.EquivalentTo(new[] { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" }));
-            var wild = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild).ToArray();
-            Assert.That(wild.SelectMany(node => node.WildPool).Select(monster => monster.Id),
-                Is.EquivalentTo(map.EncounterPool.Select(monster => monster.Id).Append("set")));
-            var legendary = wild.Single(node => node.Legendary);
-            Assert.That(WorldSession.HiddenLegendary(legendary)?.Id, Is.EqualTo("set"));
-            var verdant = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == "verdant-reach");
-            var legacyWild = verdant.Nodes.Single(node => node.Id == "wild-meadow");
-            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
-            Assert.That(guardian.TrainerMonster.DisplayName, Is.EqualTo("Egyptian Sphinx"));
-            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/Terra Crown Badlands.unity");
+            string sceneName = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == worldId).DisplayName;
+            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/" + sceneName + ".unity");
             string save = Path.GetTempFileName();
             try
             {
+                var worlds = RealmAdventureCatalog.Load().Worlds;
+                var map = worlds.Single(world => world.Id == worldId);
+                Assert.That(map.Element, Is.EqualTo(element));
+                Assert.That(map.EncounterPool.Select(monster => monster.Id), Is.EquivalentTo(speciesIds));
+                var wild = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter).ToArray();
+                Assert.That(wild.SelectMany(node => node.WildPool).Select(monster => monster.Id),
+                    Is.EquivalentTo(speciesIds.Append(legendaryId)));
+                var legendary = wild.Single(node => node.Legendary);
+                Assert.That(WorldSession.HiddenLegendary(legendary)?.Id, Is.EqualTo(legendaryId));
+                var verdant = worlds.Single(world => world.Id == "verdant-reach");
+                var legacyWild = verdant.Nodes.Single(node => node.Id == "wild-meadow");
+                var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+                Assert.That(guardian.TrainerMonster.DisplayName, Is.EqualTo(guardianName));
                 var view = scene.GetRootGameObjects().SelectMany(gameObject => gameObject.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
                 var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
                 var taps = new SerializedObject(controls).FindProperty("_tapTargets");
@@ -43,7 +49,7 @@ namespace Aevareth.Tests.EditMode
                 foreach (var node in wild.Append(guardian))
                 {
                     var monster = node == guardian ? node.TrainerMonster : node.WildPool.Single();
-                    Assert.That(monster.Element, Is.EqualTo(MapElement.Land), monster.Id);
+                    Assert.That(monster.Element, Is.EqualTo(element), monster.Id);
                     Assert.That(monster.EvolutionFront.Length, Is.EqualTo(5), monster.Id);
                     Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, monster.Id);
                     Assert.That(view.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
@@ -54,7 +60,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(renderer.sprite, Is.SameAs(monster.GetFrontForLevel(node.Level)), node.Id);
                     if (node == guardian) continue;
 
-                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[\"verdant-reach/world-passage\"]}");
+                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[\"verdant-reach/world-passage\",\"terra-crown-badlands/world-passage\"]}");
                     var session = new WorldSession(save) { ExplorationContent = false };
                     Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
                     Assert.That(session.HasNodeEvent(verdant, legacyWild), Is.False);

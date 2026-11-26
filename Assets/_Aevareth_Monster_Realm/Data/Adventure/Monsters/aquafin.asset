@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: aquafin
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: aquafin
-  DisplayName: Aquafin
-  FamilyDescription: Aquafins play in clear shallows and follow the turning tide,
-    their bright fins glimmering beneath the water.
+  DisplayName: Ripplebell
+  FamilyDescription: A gentle jellyfish that drifts through the shallows on ribbons
+    of glowing water.
   Element: 1
   SkillProgression:
   - water-pressure-needle
