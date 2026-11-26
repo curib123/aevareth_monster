@@ -1,0 +1,746 @@
+[
+  {
+    "id": "shalecrest",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Shalecrest",
+        "title": "Pebble Hatchling",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9572359720865885,
+            "visibleBounds": [
+              274,
+              592,
+              494,
+              828
+            ],
+            "sha256": "11107a47b4d3fe22865d3b1b3ba5ec3f2af956017fcaabea1a01f615aae0f1a6",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
+            "spriteName": "shalecrest_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9572359720865885,
+            "visibleBounds": [
+              274,
+              592,
+              494,
+              828
+            ],
+            "sha256": "11107a47b4d3fe22865d3b1b3ba5ec3f2af956017fcaabea1a01f615aae0f1a6",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
+            "spriteName": "shalecrest_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9572359720865885,
+            "visibleBounds": [
+              274,
+              592,
+              494,
+              828
+            ],
+            "sha256": "11107a47b4d3fe22865d3b1b3ba5ec3f2af956017fcaabea1a01f615aae0f1a6",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
+            "spriteName": "shalecrest_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Shalecrest",
+        "title": "Stone Runner",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9415982564290365,
+            "visibleBounds": [
+              211,
+              546,
+              556,
+              827
+            ],
+            "sha256": "42c102e0d5f6879b2b994d615c6bedcfb85d48b35ee1f7dccfa4b3ab2715f2a1",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
+            "spriteName": "shalecrest_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9415982564290365,
+            "visibleBounds": [
+              211,
+              546,
+              556,
+              827
+            ],
+            "sha256": "42c102e0d5f6879b2b994d615c6bedcfb85d48b35ee1f7dccfa4b3ab2715f2a1",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
+            "spriteName": "shalecrest_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9415982564290365,
+            "visibleBounds": [
+              211,
+              546,
+              556,
+              827
+            ],
+            "sha256": "42c102e0d5f6879b2b994d615c6bedcfb85d48b35ee1f7dccfa4b3ab2715f2a1",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
+            "spriteName": "shalecrest_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Shalecrest",
+        "title": "Ridge Crawler",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8898442586263021,
+            "visibleBounds": [
+              157,
+              508,
+              609,
+              828
+            ],
+            "sha256": "61a44809cca4cf0cc635d590817ce6d932376a91144e36b532164a21edbe0ff9",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
+            "spriteName": "shalecrest_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8898442586263021,
+            "visibleBounds": [
+              157,
+              508,
+              609,
+              828
+            ],
+            "sha256": "61a44809cca4cf0cc635d590817ce6d932376a91144e36b532164a21edbe0ff9",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
+            "spriteName": "shalecrest_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8898442586263021,
+            "visibleBounds": [
+              157,
+              508,
+              609,
+              828
+            ],
+            "sha256": "61a44809cca4cf0cc635d590817ce6d932376a91144e36b532164a21edbe0ff9",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
+            "spriteName": "shalecrest_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Shalecrest",
+        "title": "Shale Charger",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8358650207519531,
+            "visibleBounds": [
+              143,
+              368,
+              625,
+              828
+            ],
+            "sha256": "e594ca9d61a87427e9fc5acbec172ff2ddc4577925deb07f2b4d2cd4fa746e52",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
+            "spriteName": "shalecrest_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8358650207519531,
+            "visibleBounds": [
+              143,
+              368,
+              625,
+              828
+            ],
+            "sha256": "e594ca9d61a87427e9fc5acbec172ff2ddc4577925deb07f2b4d2cd4fa746e52",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
+            "spriteName": "shalecrest_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8358650207519531,
+            "visibleBounds": [
+              143,
+              368,
+              625,
+              828
+            ],
+            "sha256": "e594ca9d61a87427e9fc5acbec172ff2ddc4577925deb07f2b4d2cd4fa746e52",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
+            "spriteName": "shalecrest_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Shalecrest",
+        "title": "Crownback",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7039845784505209,
+            "visibleBounds": [
+              46,
+              249,
+              722,
+              828
+            ],
+            "sha256": "3dee621647085c4cc2ea25f91aa6d2b2c3b7ffccae1ec17cad0b11cb7aab35eb",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
+            "spriteName": "shalecrest_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7039845784505209,
+            "visibleBounds": [
+              46,
+              249,
+              722,
+              828
+            ],
+            "sha256": "3dee621647085c4cc2ea25f91aa6d2b2c3b7ffccae1ec17cad0b11cb7aab35eb",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
+            "spriteName": "shalecrest_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7039845784505209,
+            "visibleBounds": [
+              46,
+              249,
+              722,
+              828
+            ],
+            "sha256": "3dee621647085c4cc2ea25f91aa6d2b2c3b7ffccae1ec17cad0b11cb7aab35eb",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
+            "spriteName": "shalecrest_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Shalecrest",
+    "type": "Common",
+    "identitySource": "tools/artwork/common-world-families/terra-crown-badlands.png",
+    "element": "terra",
+    "worldId": "terra-crown-badlands"
+  },
+  {
+    "id": "mesa-bastion",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Mesa Bastion",
+        "title": "Young Form",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.9319165547688802,
+            "visibleBounds": [
+              224,
+              609,
+              535,
+              845
+            ],
+            "sha256": "e4b5d7b360419140ce3de8f1f2c99637bf207c24502432ca28829c14bae05864",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
+            "spriteName": "mesa-bastion_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.9319165547688802,
+            "visibleBounds": [
+              224,
+              609,
+              535,
+              845
+            ],
+            "sha256": "e4b5d7b360419140ce3de8f1f2c99637bf207c24502432ca28829c14bae05864",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
+            "spriteName": "mesa-bastion_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.9319165547688802,
+            "visibleBounds": [
+              224,
+              609,
+              535,
+              845
+            ],
+            "sha256": "e4b5d7b360419140ce3de8f1f2c99637bf207c24502432ca28829c14bae05864",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
+            "spriteName": "mesa-bastion_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Mesa Bastion",
+        "title": "Juvenile Form",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.876007080078125,
+            "visibleBounds": [
+              164,
+              539,
+              586,
+              847
+            ],
+            "sha256": "ab136573e6d6f4d354dd998144b218ef4b2495658903953a14d254cf8895e1e6",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
+            "spriteName": "mesa-bastion_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.876007080078125,
+            "visibleBounds": [
+              164,
+              539,
+              586,
+              847
+            ],
+            "sha256": "ab136573e6d6f4d354dd998144b218ef4b2495658903953a14d254cf8895e1e6",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
+            "spriteName": "mesa-bastion_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.876007080078125,
+            "visibleBounds": [
+              164,
+              539,
+              586,
+              847
+            ],
+            "sha256": "ab136573e6d6f4d354dd998144b218ef4b2495658903953a14d254cf8895e1e6",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
+            "spriteName": "mesa-bastion_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Mesa Bastion",
+        "title": "Adult Form",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.7850494384765625,
+            "visibleBounds": [
+              122,
+              463,
+              664,
+              844
+            ],
+            "sha256": "1c4c49bba21ff2c870206dddbcf7557102d8fca07a75806338d86913815a7670",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
+            "spriteName": "mesa-bastion_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.7850494384765625,
+            "visibleBounds": [
+              122,
+              463,
+              664,
+              844
+            ],
+            "sha256": "1c4c49bba21ff2c870206dddbcf7557102d8fca07a75806338d86913815a7670",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
+            "spriteName": "mesa-bastion_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.7850494384765625,
+            "visibleBounds": [
+              122,
+              463,
+              664,
+              844
+            ],
+            "sha256": "1c4c49bba21ff2c870206dddbcf7557102d8fca07a75806338d86913815a7670",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
+            "spriteName": "mesa-bastion_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Mesa Bastion",
+        "title": "Sentinel Form",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.7094904581705729,
+            "visibleBounds": [
+              71,
+              363,
+              684,
+              847
+            ],
+            "sha256": "c2ab261b22704509f83d5f9ee93061f4067d55620b710a9968e25e532165262e",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
+            "spriteName": "mesa-bastion_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.7094904581705729,
+            "visibleBounds": [
+              71,
+              363,
+              684,
+              847
+            ],
+            "sha256": "c2ab261b22704509f83d5f9ee93061f4067d55620b710a9968e25e532165262e",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
+            "spriteName": "mesa-bastion_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.7094904581705729,
+            "visibleBounds": [
+              71,
+              363,
+              684,
+              847
+            ],
+            "sha256": "c2ab261b22704509f83d5f9ee93061f4067d55620b710a9968e25e532165262e",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
+            "spriteName": "mesa-bastion_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Mesa Bastion",
+        "title": "Ancient Guardian",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.662103017171224,
+            "visibleBounds": [
+              40,
+              352,
+              729,
+              850
+            ],
+            "sha256": "52a6f837fc88784578ccd1364722d704f40f1fd83eb24b82f7d11ee309f67d97",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
+            "spriteName": "mesa-bastion_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.662103017171224,
+            "visibleBounds": [
+              40,
+              352,
+              729,
+              850
+            ],
+            "sha256": "52a6f837fc88784578ccd1364722d704f40f1fd83eb24b82f7d11ee309f67d97",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
+            "spriteName": "mesa-bastion_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.662103017171224,
+            "visibleBounds": [
+              40,
+              352,
+              729,
+              850
+            ],
+            "sha256": "52a6f837fc88784578ccd1364722d704f40f1fd83eb24b82f7d11ee309f67d97",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
+            "spriteName": "mesa-bastion_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Mesa Bastion",
+    "type": "AncientGuardian",
+    "identitySource": "tools/artwork/guardian-world-families/terra-crown-badlands.png",
+    "element": "terra",
+    "guardianWorldId": "terra-crown-badlands"
+  }
+]

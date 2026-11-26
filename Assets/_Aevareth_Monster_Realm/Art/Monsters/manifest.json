@@ -11,15 +11,16 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 109,
-    "targetStageCount": 545,
-    "targetSpriteCount": 545,
-    "readySpriteCount": 545,
+    "familyCount": 114,
+    "targetStageCount": 570,
+    "targetSpriteCount": 570,
+    "readySpriteCount": 570,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 109,
+    "readyFamilyCount": 114,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 545
+      "768x1024": 545,
+      "1024x1024": 25
     },
     "issues": [],
     "complete": false,
@@ -29725,8 +29726,8 @@
           "stage": 1,
           "isFinal": false,
           "evolvesTo": 2,
-          "name": "Shalecrest",
-          "title": "Pebble Hatchling",
+          "name": "Scoriax",
+          "title": "Scoriax",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
@@ -29742,14 +29743,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9572359720865885,
+              "transparentFraction": 0.9835472106933594,
               "visibleBounds": [
-                274,
-                592,
-                494,
-                828
+                306,
+                452,
+                463,
+                573
               ],
-              "sha256": "11107a47b4d3fe22865d3b1b3ba5ec3f2af956017fcaabea1a01f615aae0f1a6",
+              "sha256": "446a31a07860ca887fe4d29ea288b3a76a19d865a26b8c82022de916177c2021",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
               "spriteName": "shalecrest_Stage01"
             },
@@ -29761,14 +29762,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9572359720865885,
+              "transparentFraction": 0.9835472106933594,
               "visibleBounds": [
-                274,
-                592,
-                494,
-                828
+                306,
+                452,
+                463,
+                573
               ],
-              "sha256": "11107a47b4d3fe22865d3b1b3ba5ec3f2af956017fcaabea1a01f615aae0f1a6",
+              "sha256": "446a31a07860ca887fe4d29ea288b3a76a19d865a26b8c82022de916177c2021",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
               "spriteName": "shalecrest_Stage01"
             },
@@ -29780,14 +29781,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9572359720865885,
+              "transparentFraction": 0.9835472106933594,
               "visibleBounds": [
-                274,
-                592,
-                494,
-                828
+                306,
+                452,
+                463,
+                573
               ],
-              "sha256": "11107a47b4d3fe22865d3b1b3ba5ec3f2af956017fcaabea1a01f615aae0f1a6",
+              "sha256": "446a31a07860ca887fe4d29ea288b3a76a19d865a26b8c82022de916177c2021",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_1/front.png",
               "spriteName": "shalecrest_Stage01"
             }
@@ -29797,8 +29798,8 @@
           "stage": 2,
           "isFinal": false,
           "evolvesTo": 3,
-          "name": "Shalecrest",
-          "title": "Stone Runner",
+          "name": "Shalebite",
+          "title": "Shalebite",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
@@ -29814,14 +29815,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9415982564290365,
+              "transparentFraction": 0.9653981526692709,
               "visibleBounds": [
-                211,
-                546,
-                556,
-                827
+                253,
+                431,
+                517,
+                591
               ],
-              "sha256": "42c102e0d5f6879b2b994d615c6bedcfb85d48b35ee1f7dccfa4b3ab2715f2a1",
+              "sha256": "cbe70cb19b3bab8a91d16256e69be82abde5357511130117c64f6fe036d41c1f",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
               "spriteName": "shalecrest_Stage02"
             },
@@ -29833,14 +29834,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9415982564290365,
+              "transparentFraction": 0.9653981526692709,
               "visibleBounds": [
-                211,
-                546,
-                556,
-                827
+                253,
+                431,
+                517,
+                591
               ],
-              "sha256": "42c102e0d5f6879b2b994d615c6bedcfb85d48b35ee1f7dccfa4b3ab2715f2a1",
+              "sha256": "cbe70cb19b3bab8a91d16256e69be82abde5357511130117c64f6fe036d41c1f",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
               "spriteName": "shalecrest_Stage02"
             },
@@ -29852,14 +29853,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9415982564290365,
+              "transparentFraction": 0.9653981526692709,
               "visibleBounds": [
-                211,
-                546,
-                556,
-                827
+                253,
+                431,
+                517,
+                591
               ],
-              "sha256": "42c102e0d5f6879b2b994d615c6bedcfb85d48b35ee1f7dccfa4b3ab2715f2a1",
+              "sha256": "cbe70cb19b3bab8a91d16256e69be82abde5357511130117c64f6fe036d41c1f",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_2/front.png",
               "spriteName": "shalecrest_Stage02"
             }
@@ -29869,8 +29870,8 @@
           "stage": 3,
           "isFinal": false,
           "evolvesTo": 4,
-          "name": "Shalecrest",
-          "title": "Ridge Crawler",
+          "name": "Flintspine",
+          "title": "Flintspine",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
@@ -29886,14 +29887,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8898442586263021,
+              "transparentFraction": 0.9218114217122396,
               "visibleBounds": [
-                157,
-                508,
-                609,
-                828
+                202,
+                377,
+                565,
+                647
               ],
-              "sha256": "61a44809cca4cf0cc635d590817ce6d932376a91144e36b532164a21edbe0ff9",
+              "sha256": "5b7bc54c0b4c233f41077e697652f31492a43a34bd2a4dee5b2ea588f9e97837",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
               "spriteName": "shalecrest_Stage03"
             },
@@ -29905,14 +29906,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8898442586263021,
+              "transparentFraction": 0.9218114217122396,
               "visibleBounds": [
-                157,
-                508,
-                609,
-                828
+                202,
+                377,
+                565,
+                647
               ],
-              "sha256": "61a44809cca4cf0cc635d590817ce6d932376a91144e36b532164a21edbe0ff9",
+              "sha256": "5b7bc54c0b4c233f41077e697652f31492a43a34bd2a4dee5b2ea588f9e97837",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
               "spriteName": "shalecrest_Stage03"
             },
@@ -29924,14 +29925,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8898442586263021,
+              "transparentFraction": 0.9218114217122396,
               "visibleBounds": [
-                157,
-                508,
-                609,
-                828
+                202,
+                377,
+                565,
+                647
               ],
-              "sha256": "61a44809cca4cf0cc635d590817ce6d932376a91144e36b532164a21edbe0ff9",
+              "sha256": "5b7bc54c0b4c233f41077e697652f31492a43a34bd2a4dee5b2ea588f9e97837",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_3/front.png",
               "spriteName": "shalecrest_Stage03"
             }
@@ -29941,8 +29942,8 @@
           "stage": 4,
           "isFinal": false,
           "evolvesTo": 5,
-          "name": "Shalecrest",
-          "title": "Shale Charger",
+          "name": "Basaltmaw",
+          "title": "Basaltmaw",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
@@ -29958,14 +29959,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8358650207519531,
+              "transparentFraction": 0.8613510131835938,
               "visibleBounds": [
-                143,
-                368,
-                625,
-                828
+                180,
+                307,
+                588,
+                718
               ],
-              "sha256": "e594ca9d61a87427e9fc5acbec172ff2ddc4577925deb07f2b4d2cd4fa746e52",
+              "sha256": "0dd701dd6931f03e14b92c52cf252c42aaa5390004a8dd6dde287d8d68296058",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
               "spriteName": "shalecrest_Stage04"
             },
@@ -29977,14 +29978,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8358650207519531,
+              "transparentFraction": 0.8613510131835938,
               "visibleBounds": [
-                143,
-                368,
-                625,
-                828
+                180,
+                307,
+                588,
+                718
               ],
-              "sha256": "e594ca9d61a87427e9fc5acbec172ff2ddc4577925deb07f2b4d2cd4fa746e52",
+              "sha256": "0dd701dd6931f03e14b92c52cf252c42aaa5390004a8dd6dde287d8d68296058",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
               "spriteName": "shalecrest_Stage04"
             },
@@ -29996,14 +29997,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8358650207519531,
+              "transparentFraction": 0.8613510131835938,
               "visibleBounds": [
-                143,
-                368,
-                625,
-                828
+                180,
+                307,
+                588,
+                718
               ],
-              "sha256": "e594ca9d61a87427e9fc5acbec172ff2ddc4577925deb07f2b4d2cd4fa746e52",
+              "sha256": "0dd701dd6931f03e14b92c52cf252c42aaa5390004a8dd6dde287d8d68296058",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_4/front.png",
               "spriteName": "shalecrest_Stage04"
             }
@@ -30013,8 +30014,8 @@
           "stage": 5,
           "isFinal": true,
           "evolvesTo": null,
-          "name": "Shalecrest",
-          "title": "Crownback",
+          "name": "Cairndrake",
+          "title": "Cairndrake",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
@@ -30030,14 +30031,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.7039845784505209,
+              "transparentFraction": 0.72064208984375,
               "visibleBounds": [
-                46,
-                249,
-                722,
-                828
+                97,
+                221,
+                668,
+                805
               ],
-              "sha256": "3dee621647085c4cc2ea25f91aa6d2b2c3b7ffccae1ec17cad0b11cb7aab35eb",
+              "sha256": "146ccb7539b8345fafcf24a64b250a3f1f8da50cf2a4db6056b0dc0f07e52411",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
               "spriteName": "shalecrest_Stage05"
             },
@@ -30049,14 +30050,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.7039845784505209,
+              "transparentFraction": 0.72064208984375,
               "visibleBounds": [
-                46,
-                249,
-                722,
-                828
+                97,
+                221,
+                668,
+                805
               ],
-              "sha256": "3dee621647085c4cc2ea25f91aa6d2b2c3b7ffccae1ec17cad0b11cb7aab35eb",
+              "sha256": "146ccb7539b8345fafcf24a64b250a3f1f8da50cf2a4db6056b0dc0f07e52411",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
               "spriteName": "shalecrest_Stage05"
             },
@@ -30068,23 +30069,23 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.7039845784505209,
+              "transparentFraction": 0.72064208984375,
               "visibleBounds": [
-                46,
-                249,
-                722,
-                828
+                97,
+                221,
+                668,
+                805
               ],
-              "sha256": "3dee621647085c4cc2ea25f91aa6d2b2c3b7ffccae1ec17cad0b11cb7aab35eb",
+              "sha256": "146ccb7539b8345fafcf24a64b250a3f1f8da50cf2a4db6056b0dc0f07e52411",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/shalecrest/stage_5/front.png",
               "spriteName": "shalecrest_Stage05"
             }
           }
         }
       ],
-      "name": "Shalecrest",
+      "name": "Scoriax",
       "type": "Common",
-      "identitySource": "tools/artwork/common-world-families/terra-crown-badlands.png",
+      "identitySource": "tools/artwork/land-families/wild-monster-4.png",
       "element": "terra",
       "worldId": "terra-crown-badlands"
     },
@@ -35305,8 +35306,8 @@
           "stage": 1,
           "isFinal": false,
           "evolvesTo": 2,
-          "name": "Mesa Bastion",
-          "title": "Young Form",
+          "name": "Egyptian Sphinx",
+          "title": "Egyptian Sphinx",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
@@ -35320,16 +35321,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.9319165547688802,
+              "transparentFraction": 0.9720840454101562,
               "visibleBounds": [
-                224,
-                609,
-                535,
-                845
+                298,
+                686,
+                468,
+                851
               ],
-              "sha256": "e4b5d7b360419140ce3de8f1f2c99637bf207c24502432ca28829c14bae05864",
+              "sha256": "75a3ebab639874e30724d1e7e8e4ff17d163a720dcdb59e14cac51ed9ac7ce91",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
               "spriteName": "mesa-bastion_Stage01"
             },
@@ -35339,16 +35340,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.9319165547688802,
+              "transparentFraction": 0.9720840454101562,
               "visibleBounds": [
-                224,
-                609,
-                535,
-                845
+                298,
+                686,
+                468,
+                851
               ],
-              "sha256": "e4b5d7b360419140ce3de8f1f2c99637bf207c24502432ca28829c14bae05864",
+              "sha256": "75a3ebab639874e30724d1e7e8e4ff17d163a720dcdb59e14cac51ed9ac7ce91",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
               "spriteName": "mesa-bastion_Stage01"
             },
@@ -35358,16 +35359,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.9319165547688802,
+              "transparentFraction": 0.9720840454101562,
               "visibleBounds": [
-                224,
-                609,
-                535,
-                845
+                298,
+                686,
+                468,
+                851
               ],
-              "sha256": "e4b5d7b360419140ce3de8f1f2c99637bf207c24502432ca28829c14bae05864",
+              "sha256": "75a3ebab639874e30724d1e7e8e4ff17d163a720dcdb59e14cac51ed9ac7ce91",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_1/front.png",
               "spriteName": "mesa-bastion_Stage01"
             }
@@ -35377,8 +35378,8 @@
           "stage": 2,
           "isFinal": false,
           "evolvesTo": 3,
-          "name": "Mesa Bastion",
-          "title": "Juvenile Form",
+          "name": "Dune Sphinx",
+          "title": "Dune Sphinx",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
@@ -35392,16 +35393,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.876007080078125,
+              "transparentFraction": 0.9415461222330729,
               "visibleBounds": [
-                164,
-                539,
-                586,
-                847
+                261,
+                582,
+                506,
+                851
               ],
-              "sha256": "ab136573e6d6f4d354dd998144b218ef4b2495658903953a14d254cf8895e1e6",
+              "sha256": "f5a73ed4c10a977193dc38ecb6009f78ad0e77c3384dc6d0cbe446e79e292786",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
               "spriteName": "mesa-bastion_Stage02"
             },
@@ -35411,16 +35412,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.876007080078125,
+              "transparentFraction": 0.9415461222330729,
               "visibleBounds": [
-                164,
-                539,
-                586,
-                847
+                261,
+                582,
+                506,
+                851
               ],
-              "sha256": "ab136573e6d6f4d354dd998144b218ef4b2495658903953a14d254cf8895e1e6",
+              "sha256": "f5a73ed4c10a977193dc38ecb6009f78ad0e77c3384dc6d0cbe446e79e292786",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
               "spriteName": "mesa-bastion_Stage02"
             },
@@ -35430,16 +35431,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.876007080078125,
+              "transparentFraction": 0.9415461222330729,
               "visibleBounds": [
-                164,
-                539,
-                586,
-                847
+                261,
+                582,
+                506,
+                851
               ],
-              "sha256": "ab136573e6d6f4d354dd998144b218ef4b2495658903953a14d254cf8895e1e6",
+              "sha256": "f5a73ed4c10a977193dc38ecb6009f78ad0e77c3384dc6d0cbe446e79e292786",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_2/front.png",
               "spriteName": "mesa-bastion_Stage02"
             }
@@ -35449,8 +35450,8 @@
           "stage": 3,
           "isFinal": false,
           "evolvesTo": 4,
-          "name": "Mesa Bastion",
-          "title": "Adult Form",
+          "name": "Royal Sphinx",
+          "title": "Royal Sphinx",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
@@ -35464,16 +35465,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.7850494384765625,
+              "transparentFraction": 0.8841896057128906,
               "visibleBounds": [
-                122,
-                463,
-                664,
-                844
+                210,
+                492,
+                557,
+                851
               ],
-              "sha256": "1c4c49bba21ff2c870206dddbcf7557102d8fca07a75806338d86913815a7670",
+              "sha256": "5143e1ff90f777eaaae199216d5383f41a1b6e257ff37c200f6d0bc3c5a4a7d3",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
               "spriteName": "mesa-bastion_Stage03"
             },
@@ -35483,16 +35484,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.7850494384765625,
+              "transparentFraction": 0.8841896057128906,
               "visibleBounds": [
-                122,
-                463,
-                664,
-                844
+                210,
+                492,
+                557,
+                851
               ],
-              "sha256": "1c4c49bba21ff2c870206dddbcf7557102d8fca07a75806338d86913815a7670",
+              "sha256": "5143e1ff90f777eaaae199216d5383f41a1b6e257ff37c200f6d0bc3c5a4a7d3",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
               "spriteName": "mesa-bastion_Stage03"
             },
@@ -35502,16 +35503,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.7850494384765625,
+              "transparentFraction": 0.8841896057128906,
               "visibleBounds": [
-                122,
-                463,
-                664,
-                844
+                210,
+                492,
+                557,
+                851
               ],
-              "sha256": "1c4c49bba21ff2c870206dddbcf7557102d8fca07a75806338d86913815a7670",
+              "sha256": "5143e1ff90f777eaaae199216d5383f41a1b6e257ff37c200f6d0bc3c5a4a7d3",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_3/front.png",
               "spriteName": "mesa-bastion_Stage03"
             }
@@ -35521,8 +35522,8 @@
           "stage": 4,
           "isFinal": false,
           "evolvesTo": 5,
-          "name": "Mesa Bastion",
-          "title": "Sentinel Form",
+          "name": "Winged Sphinx",
+          "title": "Winged Sphinx",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
@@ -35536,16 +35537,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.7094904581705729,
+              "transparentFraction": 0.8103307088216146,
               "visibleBounds": [
-                71,
-                363,
-                684,
-                847
+                146,
+                399,
+                625,
+                851
               ],
-              "sha256": "c2ab261b22704509f83d5f9ee93061f4067d55620b710a9968e25e532165262e",
+              "sha256": "350bb207e1f0c53070e213d01e822f56f139380b0ea8763643422d1290bc3d38",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
               "spriteName": "mesa-bastion_Stage04"
             },
@@ -35555,16 +35556,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.7094904581705729,
+              "transparentFraction": 0.8103307088216146,
               "visibleBounds": [
-                71,
-                363,
-                684,
-                847
+                146,
+                399,
+                625,
+                851
               ],
-              "sha256": "c2ab261b22704509f83d5f9ee93061f4067d55620b710a9968e25e532165262e",
+              "sha256": "350bb207e1f0c53070e213d01e822f56f139380b0ea8763643422d1290bc3d38",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
               "spriteName": "mesa-bastion_Stage04"
             },
@@ -35574,16 +35575,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                253
+                255
               ],
-              "transparentFraction": 0.7094904581705729,
+              "transparentFraction": 0.8103307088216146,
               "visibleBounds": [
-                71,
-                363,
-                684,
-                847
+                146,
+                399,
+                625,
+                851
               ],
-              "sha256": "c2ab261b22704509f83d5f9ee93061f4067d55620b710a9968e25e532165262e",
+              "sha256": "350bb207e1f0c53070e213d01e822f56f139380b0ea8763643422d1290bc3d38",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_4/front.png",
               "spriteName": "mesa-bastion_Stage04"
             }
@@ -35593,8 +35594,8 @@
           "stage": 5,
           "isFinal": true,
           "evolvesTo": null,
-          "name": "Mesa Bastion",
-          "title": "Ancient Guardian",
+          "name": "Sovereign Sphinx",
+          "title": "Guardian of the Desert",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
@@ -35608,16 +35609,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.662103017171224,
+              "transparentFraction": 0.658843994140625,
               "visibleBounds": [
-                40,
-                352,
-                729,
-                850
+                111,
+                203,
+                660,
+                852
               ],
-              "sha256": "52a6f837fc88784578ccd1364722d704f40f1fd83eb24b82f7d11ee309f67d97",
+              "sha256": "39857e08dd163952d3aab45daf3593a9ac929c91163fc3280fae3614ce959ef4",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
               "spriteName": "mesa-bastion_Stage05"
             },
@@ -35627,16 +35628,16 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.662103017171224,
+              "transparentFraction": 0.658843994140625,
               "visibleBounds": [
-                40,
-                352,
-                729,
-                850
+                111,
+                203,
+                660,
+                852
               ],
-              "sha256": "52a6f837fc88784578ccd1364722d704f40f1fd83eb24b82f7d11ee309f67d97",
+              "sha256": "39857e08dd163952d3aab45daf3593a9ac929c91163fc3280fae3614ce959ef4",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
               "spriteName": "mesa-bastion_Stage05"
             },
@@ -35646,25 +35647,25 @@
               "mode": "RGBA",
               "alphaRange": [
                 0,
-                254
+                255
               ],
-              "transparentFraction": 0.662103017171224,
+              "transparentFraction": 0.658843994140625,
               "visibleBounds": [
-                40,
-                352,
-                729,
-                850
+                111,
+                203,
+                660,
+                852
               ],
-              "sha256": "52a6f837fc88784578ccd1364722d704f40f1fd83eb24b82f7d11ee309f67d97",
+              "sha256": "39857e08dd163952d3aab45daf3593a9ac929c91163fc3280fae3614ce959ef4",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mesa-bastion/stage_5/front.png",
               "spriteName": "mesa-bastion_Stage05"
             }
           }
         }
       ],
-      "name": "Mesa Bastion",
+      "name": "Egyptian Sphinx",
       "type": "AncientGuardian",
-      "identitySource": "tools/artwork/guardian-world-families/terra-crown-badlands.png",
+      "identitySource": "tools/artwork/land-families/egyptian-sphinx.png",
       "element": "terra",
       "guardianWorldId": "terra-crown-badlands"
     },
@@ -40503,6 +40504,1865 @@
       "identitySource": "tools/artwork/guardian-world-families/eclipse-eternum.png",
       "element": "hybrid",
       "guardianWorldId": "eclipse-eternum"
+    },
+    {
+      "id": "siltwhisk",
+      "element": "terra",
+      "type": "Common",
+      "finalStage": 5,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "evolvesTo": 2,
+          "ready": true,
+          "isFinal": false,
+          "name": "Siltwhisk",
+          "title": "Siltwhisk",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9643592834472656,
+              "visibleBounds": [
+                401,
+                391,
+                623,
+                632
+              ],
+              "sha256": "7ade4f7248e1720d42f66257ab2792947cabc022adb2ff8bf7c2f77ca5734127",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_1/front.png",
+              "spriteName": "siltwhisk_Stage01"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9643592834472656,
+              "visibleBounds": [
+                401,
+                391,
+                623,
+                632
+              ],
+              "sha256": "7ade4f7248e1720d42f66257ab2792947cabc022adb2ff8bf7c2f77ca5734127",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_1/front.png",
+              "spriteName": "siltwhisk_Stage01"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9643592834472656,
+              "visibleBounds": [
+                401,
+                391,
+                623,
+                632
+              ],
+              "sha256": "7ade4f7248e1720d42f66257ab2792947cabc022adb2ff8bf7c2f77ca5734127",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_1/front.png",
+              "spriteName": "siltwhisk_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "evolvesTo": 3,
+          "ready": true,
+          "isFinal": false,
+          "name": "Sandpounce",
+          "title": "Sandpounce",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9456491470336914,
+              "visibleBounds": [
+                360,
+                374,
+                660,
+                649
+              ],
+              "sha256": "5744b537f8914bd0b490a1f5f23696e71497f9db453171b93a1973267d3e459d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_2/front.png",
+              "spriteName": "siltwhisk_Stage02"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9456491470336914,
+              "visibleBounds": [
+                360,
+                374,
+                660,
+                649
+              ],
+              "sha256": "5744b537f8914bd0b490a1f5f23696e71497f9db453171b93a1973267d3e459d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_2/front.png",
+              "spriteName": "siltwhisk_Stage02"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9456491470336914,
+              "visibleBounds": [
+                360,
+                374,
+                660,
+                649
+              ],
+              "sha256": "5744b537f8914bd0b490a1f5f23696e71497f9db453171b93a1973267d3e459d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_2/front.png",
+              "spriteName": "siltwhisk_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "evolvesTo": 4,
+          "ready": true,
+          "isFinal": false,
+          "name": "Dunefleet",
+          "title": "Dunefleet",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9002723693847656,
+              "visibleBounds": [
+                305,
+                323,
+                719,
+                700
+              ],
+              "sha256": "74a45dc41923fbe192549a36b7ee9de0a84bf8577805f7c8c6c41b69148d1de4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_3/front.png",
+              "spriteName": "siltwhisk_Stage03"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9002723693847656,
+              "visibleBounds": [
+                305,
+                323,
+                719,
+                700
+              ],
+              "sha256": "74a45dc41923fbe192549a36b7ee9de0a84bf8577805f7c8c6c41b69148d1de4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_3/front.png",
+              "spriteName": "siltwhisk_Stage03"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9002723693847656,
+              "visibleBounds": [
+                305,
+                323,
+                719,
+                700
+              ],
+              "sha256": "74a45dc41923fbe192549a36b7ee9de0a84bf8577805f7c8c6c41b69148d1de4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_3/front.png",
+              "spriteName": "siltwhisk_Stage03"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "evolvesTo": 5,
+          "ready": true,
+          "isFinal": false,
+          "name": "Siltstride",
+          "title": "Siltstride",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_4/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_4/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_4/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8806476593017578,
+              "visibleBounds": [
+                306,
+                265,
+                718,
+                759
+              ],
+              "sha256": "1df8f14a59c8dd0947091f7626cb32a705045888c1bc3f2a33159881d2d82437",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_4/front.png",
+              "spriteName": "siltwhisk_Stage04"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8806476593017578,
+              "visibleBounds": [
+                306,
+                265,
+                718,
+                759
+              ],
+              "sha256": "1df8f14a59c8dd0947091f7626cb32a705045888c1bc3f2a33159881d2d82437",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_4/front.png",
+              "spriteName": "siltwhisk_Stage04"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8806476593017578,
+              "visibleBounds": [
+                306,
+                265,
+                718,
+                759
+              ],
+              "sha256": "1df8f14a59c8dd0947091f7626cb32a705045888c1bc3f2a33159881d2d82437",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_4/front.png",
+              "spriteName": "siltwhisk_Stage04"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "evolvesTo": null,
+          "ready": true,
+          "isFinal": true,
+          "name": "Duneregal",
+          "title": "Duneregal",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_5/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_5/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_5/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7858371734619141,
+              "visibleBounds": [
+                242,
+                197,
+                782,
+                825
+              ],
+              "sha256": "555df19871ece800da3096413443f803014632ad2854ff98d997c791fa0d393c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_5/front.png",
+              "spriteName": "siltwhisk_Stage05"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7858371734619141,
+              "visibleBounds": [
+                242,
+                197,
+                782,
+                825
+              ],
+              "sha256": "555df19871ece800da3096413443f803014632ad2854ff98d997c791fa0d393c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_5/front.png",
+              "spriteName": "siltwhisk_Stage05"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7858371734619141,
+              "visibleBounds": [
+                242,
+                197,
+                782,
+                825
+              ],
+              "sha256": "555df19871ece800da3096413443f803014632ad2854ff98d997c791fa0d393c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/siltwhisk/stage_5/front.png",
+              "spriteName": "siltwhisk_Stage05"
+            }
+          }
+        }
+      ],
+      "worldId": "terra-crown-badlands",
+      "name": "Siltwhisk",
+      "identitySource": "tools/artwork/land-families/wild-monster-1.png"
+    },
+    {
+      "id": "dunelarva",
+      "element": "terra",
+      "type": "Common",
+      "finalStage": 5,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "evolvesTo": 2,
+          "ready": true,
+          "isFinal": false,
+          "name": "Dunelarva",
+          "title": "Dunelarva",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443607330322266,
+              "visibleBounds": [
+                376,
+                359,
+                648,
+                665
+              ],
+              "sha256": "f71ab91dc08e6a697f834459bbd16da785b78a246089be1e23fe33e8d6e50f34",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_1/front.png",
+              "spriteName": "dunelarva_Stage01"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443607330322266,
+              "visibleBounds": [
+                376,
+                359,
+                648,
+                665
+              ],
+              "sha256": "f71ab91dc08e6a697f834459bbd16da785b78a246089be1e23fe33e8d6e50f34",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_1/front.png",
+              "spriteName": "dunelarva_Stage01"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443607330322266,
+              "visibleBounds": [
+                376,
+                359,
+                648,
+                665
+              ],
+              "sha256": "f71ab91dc08e6a697f834459bbd16da785b78a246089be1e23fe33e8d6e50f34",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_1/front.png",
+              "spriteName": "dunelarva_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "evolvesTo": 3,
+          "ready": true,
+          "isFinal": false,
+          "name": "Sandshell",
+          "title": "Sandshell",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8967809677124023,
+              "visibleBounds": [
+                303,
+                317,
+                719,
+                706
+              ],
+              "sha256": "09423ea66c6365d75b3eb5e8161799387e8abd637d3d7af5d1489871ccbc96d0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_2/front.png",
+              "spriteName": "dunelarva_Stage02"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8967809677124023,
+              "visibleBounds": [
+                303,
+                317,
+                719,
+                706
+              ],
+              "sha256": "09423ea66c6365d75b3eb5e8161799387e8abd637d3d7af5d1489871ccbc96d0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_2/front.png",
+              "spriteName": "dunelarva_Stage02"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8967809677124023,
+              "visibleBounds": [
+                303,
+                317,
+                719,
+                706
+              ],
+              "sha256": "09423ea66c6365d75b3eb5e8161799387e8abd637d3d7af5d1489871ccbc96d0",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_2/front.png",
+              "spriteName": "dunelarva_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "evolvesTo": 4,
+          "ready": true,
+          "isFinal": false,
+          "name": "Sunspindle",
+          "title": "Sunspindle",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9052619934082031,
+              "visibleBounds": [
+                345,
+                224,
+                678,
+                801
+              ],
+              "sha256": "08beb5c8e9792385d52fb6aa05106a1dfd21198400660c0e90b952c0d51d7b43",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_3/front.png",
+              "spriteName": "dunelarva_Stage03"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9052619934082031,
+              "visibleBounds": [
+                345,
+                224,
+                678,
+                801
+              ],
+              "sha256": "08beb5c8e9792385d52fb6aa05106a1dfd21198400660c0e90b952c0d51d7b43",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_3/front.png",
+              "spriteName": "dunelarva_Stage03"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9052619934082031,
+              "visibleBounds": [
+                345,
+                224,
+                678,
+                801
+              ],
+              "sha256": "08beb5c8e9792385d52fb6aa05106a1dfd21198400660c0e90b952c0d51d7b43",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_3/front.png",
+              "spriteName": "dunelarva_Stage03"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "evolvesTo": 5,
+          "ready": true,
+          "isFinal": false,
+          "name": "Dunesilk",
+          "title": "Dunesilk",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_4/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_4/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_4/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8450155258178711,
+              "visibleBounds": [
+                256,
+                226,
+                767,
+                800
+              ],
+              "sha256": "9d68b76f25f7411eeb62e688c71364fe5edf8af4ae720f0aae3b85d5af8051ce",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_4/front.png",
+              "spriteName": "dunelarva_Stage04"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8450155258178711,
+              "visibleBounds": [
+                256,
+                226,
+                767,
+                800
+              ],
+              "sha256": "9d68b76f25f7411eeb62e688c71364fe5edf8af4ae720f0aae3b85d5af8051ce",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_4/front.png",
+              "spriteName": "dunelarva_Stage04"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8450155258178711,
+              "visibleBounds": [
+                256,
+                226,
+                767,
+                800
+              ],
+              "sha256": "9d68b76f25f7411eeb62e688c71364fe5edf8af4ae720f0aae3b85d5af8051ce",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_4/front.png",
+              "spriteName": "dunelarva_Stage04"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "evolvesTo": null,
+          "ready": true,
+          "isFinal": true,
+          "name": "Solarisilk",
+          "title": "Solarisilk",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_5/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_5/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_5/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.714747428894043,
+              "visibleBounds": [
+                176,
+                156,
+                849,
+                870
+              ],
+              "sha256": "04fcebae793be636d801b4a661a24754bee77f59ef18bfb959bfe9138a3be4a7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_5/front.png",
+              "spriteName": "dunelarva_Stage05"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.714747428894043,
+              "visibleBounds": [
+                176,
+                156,
+                849,
+                870
+              ],
+              "sha256": "04fcebae793be636d801b4a661a24754bee77f59ef18bfb959bfe9138a3be4a7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_5/front.png",
+              "spriteName": "dunelarva_Stage05"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.714747428894043,
+              "visibleBounds": [
+                176,
+                156,
+                849,
+                870
+              ],
+              "sha256": "04fcebae793be636d801b4a661a24754bee77f59ef18bfb959bfe9138a3be4a7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dunelarva/stage_5/front.png",
+              "spriteName": "dunelarva_Stage05"
+            }
+          }
+        }
+      ],
+      "worldId": "terra-crown-badlands",
+      "name": "Dunelarva",
+      "identitySource": "tools/artwork/land-families/wild-monster-2.png"
+    },
+    {
+      "id": "relicub",
+      "element": "terra",
+      "type": "Common",
+      "finalStage": 5,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "evolvesTo": 2,
+          "ready": true,
+          "isFinal": false,
+          "name": "Relicub",
+          "title": "Relicub",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9535636901855469,
+              "visibleBounds": [
+                375,
+                384,
+                646,
+                640
+              ],
+              "sha256": "7b2abba2d9dcea539f43f8cbea8bebb1a82b4dded625b07d39a8cc7e11db0b5c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_1/front.png",
+              "spriteName": "relicub_Stage01"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9535636901855469,
+              "visibleBounds": [
+                375,
+                384,
+                646,
+                640
+              ],
+              "sha256": "7b2abba2d9dcea539f43f8cbea8bebb1a82b4dded625b07d39a8cc7e11db0b5c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_1/front.png",
+              "spriteName": "relicub_Stage01"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9535636901855469,
+              "visibleBounds": [
+                375,
+                384,
+                646,
+                640
+              ],
+              "sha256": "7b2abba2d9dcea539f43f8cbea8bebb1a82b4dded625b07d39a8cc7e11db0b5c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_1/front.png",
+              "spriteName": "relicub_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "evolvesTo": 3,
+          "ready": true,
+          "isFinal": false,
+          "name": "Linenclaw",
+          "title": "Linenclaw",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.892817497253418,
+              "visibleBounds": [
+                325,
+                271,
+                697,
+                752
+              ],
+              "sha256": "05723744a6300b3b73b1434b674ef84df8e2c6c90865774d703a0571321e1e78",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_2/front.png",
+              "spriteName": "relicub_Stage02"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.892817497253418,
+              "visibleBounds": [
+                325,
+                271,
+                697,
+                752
+              ],
+              "sha256": "05723744a6300b3b73b1434b674ef84df8e2c6c90865774d703a0571321e1e78",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_2/front.png",
+              "spriteName": "relicub_Stage02"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.892817497253418,
+              "visibleBounds": [
+                325,
+                271,
+                697,
+                752
+              ],
+              "sha256": "05723744a6300b3b73b1434b674ef84df8e2c6c90865774d703a0571321e1e78",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_2/front.png",
+              "spriteName": "relicub_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "evolvesTo": 4,
+          "ready": true,
+          "isFinal": false,
+          "name": "Relicasket",
+          "title": "Relicasket",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.872736930847168,
+              "visibleBounds": [
+                356,
+                192,
+                668,
+                832
+              ],
+              "sha256": "65f25ee1b5c88e1bd6519dad4d39cc882e5898b51ac7d09da7c7950dd18be7f4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_3/front.png",
+              "spriteName": "relicub_Stage03"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.872736930847168,
+              "visibleBounds": [
+                356,
+                192,
+                668,
+                832
+              ],
+              "sha256": "65f25ee1b5c88e1bd6519dad4d39cc882e5898b51ac7d09da7c7950dd18be7f4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_3/front.png",
+              "spriteName": "relicub_Stage03"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.872736930847168,
+              "visibleBounds": [
+                356,
+                192,
+                668,
+                832
+              ],
+              "sha256": "65f25ee1b5c88e1bd6519dad4d39cc882e5898b51ac7d09da7c7950dd18be7f4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_3/front.png",
+              "spriteName": "relicub_Stage03"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "evolvesTo": 5,
+          "ready": true,
+          "isFinal": false,
+          "name": "Glyphwake",
+          "title": "Glyphwake",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_4/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_4/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_4/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8052234649658203,
+              "visibleBounds": [
+                235,
+                204,
+                788,
+                820
+              ],
+              "sha256": "5cbc8c5a25904141525e03ee53869dd345be36c92f0dc0baeb4f415417ada38e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_4/front.png",
+              "spriteName": "relicub_Stage04"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8052234649658203,
+              "visibleBounds": [
+                235,
+                204,
+                788,
+                820
+              ],
+              "sha256": "5cbc8c5a25904141525e03ee53869dd345be36c92f0dc0baeb4f415417ada38e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_4/front.png",
+              "spriteName": "relicub_Stage04"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8052234649658203,
+              "visibleBounds": [
+                235,
+                204,
+                788,
+                820
+              ],
+              "sha256": "5cbc8c5a25904141525e03ee53869dd345be36c92f0dc0baeb4f415417ada38e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_4/front.png",
+              "spriteName": "relicub_Stage04"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "evolvesTo": null,
+          "ready": true,
+          "isFinal": true,
+          "name": "Sarcophar",
+          "title": "Sarcophar",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_5/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_5/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_5/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6638002395629883,
+              "visibleBounds": [
+                132,
+                151,
+                893,
+                872
+              ],
+              "sha256": "97384061a729deecb4a1b65567f39bfa4721ae82f8d9edfee70ab1d31cca2f42",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_5/front.png",
+              "spriteName": "relicub_Stage05"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6638002395629883,
+              "visibleBounds": [
+                132,
+                151,
+                893,
+                872
+              ],
+              "sha256": "97384061a729deecb4a1b65567f39bfa4721ae82f8d9edfee70ab1d31cca2f42",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_5/front.png",
+              "spriteName": "relicub_Stage05"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6638002395629883,
+              "visibleBounds": [
+                132,
+                151,
+                893,
+                872
+              ],
+              "sha256": "97384061a729deecb4a1b65567f39bfa4721ae82f8d9edfee70ab1d31cca2f42",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/relicub/stage_5/front.png",
+              "spriteName": "relicub_Stage05"
+            }
+          }
+        }
+      ],
+      "worldId": "terra-crown-badlands",
+      "name": "Relicub",
+      "identitySource": "tools/artwork/land-families/wild-monster-3.png"
+    },
+    {
+      "id": "dawnfen",
+      "element": "terra",
+      "type": "Common",
+      "finalStage": 5,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "evolvesTo": 2,
+          "ready": true,
+          "isFinal": false,
+          "name": "Dawnfen",
+          "title": "Dawnfen",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9704160690307617,
+              "visibleBounds": [
+                410,
+                403,
+                613,
+                620
+              ],
+              "sha256": "d7471c661038603bff5537fac02e61ff01811833b53dfa9d52c695ba298f048c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_1/front.png",
+              "spriteName": "dawnfen_Stage01"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9704160690307617,
+              "visibleBounds": [
+                410,
+                403,
+                613,
+                620
+              ],
+              "sha256": "d7471c661038603bff5537fac02e61ff01811833b53dfa9d52c695ba298f048c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_1/front.png",
+              "spriteName": "dawnfen_Stage01"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9704160690307617,
+              "visibleBounds": [
+                410,
+                403,
+                613,
+                620
+              ],
+              "sha256": "d7471c661038603bff5537fac02e61ff01811833b53dfa9d52c695ba298f048c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_1/front.png",
+              "spriteName": "dawnfen_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "evolvesTo": 3,
+          "ready": true,
+          "isFinal": false,
+          "name": "Amberbound",
+          "title": "Amberbound",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9588289260864258,
+              "visibleBounds": [
+                396,
+                355,
+                626,
+                669
+              ],
+              "sha256": "a739c756058be6f355cc814742cda34d21e3cf1c4df93f72bb53ee9d9710824e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_2/front.png",
+              "spriteName": "dawnfen_Stage02"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9588289260864258,
+              "visibleBounds": [
+                396,
+                355,
+                626,
+                669
+              ],
+              "sha256": "a739c756058be6f355cc814742cda34d21e3cf1c4df93f72bb53ee9d9710824e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_2/front.png",
+              "spriteName": "dawnfen_Stage02"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9588289260864258,
+              "visibleBounds": [
+                396,
+                355,
+                626,
+                669
+              ],
+              "sha256": "a739c756058be6f355cc814742cda34d21e3cf1c4df93f72bb53ee9d9710824e",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_2/front.png",
+              "spriteName": "dawnfen_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "evolvesTo": 4,
+          "ready": true,
+          "isFinal": false,
+          "name": "Sundash",
+          "title": "Sundash",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9192228317260742,
+              "visibleBounds": [
+                331,
+                330,
+                691,
+                694
+              ],
+              "sha256": "cb24537fe0ddb17eb2d79ec8701638e5f6c9002b6bba6669aa6043dc46df72e7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_3/front.png",
+              "spriteName": "dawnfen_Stage03"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9192228317260742,
+              "visibleBounds": [
+                331,
+                330,
+                691,
+                694
+              ],
+              "sha256": "cb24537fe0ddb17eb2d79ec8701638e5f6c9002b6bba6669aa6043dc46df72e7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_3/front.png",
+              "spriteName": "dawnfen_Stage03"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9192228317260742,
+              "visibleBounds": [
+                331,
+                330,
+                691,
+                694
+              ],
+              "sha256": "cb24537fe0ddb17eb2d79ec8701638e5f6c9002b6bba6669aa6043dc46df72e7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_3/front.png",
+              "spriteName": "dawnfen_Stage03"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "evolvesTo": 5,
+          "ready": true,
+          "isFinal": false,
+          "name": "Gildentail",
+          "title": "Gildentail",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_4/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_4/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_4/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8848428726196289,
+              "visibleBounds": [
+                324,
+                278,
+                699,
+                746
+              ],
+              "sha256": "35d64164c81f4b1d57cb0f0d80391c83b57f79cc7a0059e6bb311d2a1ef0e3d2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_4/front.png",
+              "spriteName": "dawnfen_Stage04"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8848428726196289,
+              "visibleBounds": [
+                324,
+                278,
+                699,
+                746
+              ],
+              "sha256": "35d64164c81f4b1d57cb0f0d80391c83b57f79cc7a0059e6bb311d2a1ef0e3d2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_4/front.png",
+              "spriteName": "dawnfen_Stage04"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8848428726196289,
+              "visibleBounds": [
+                324,
+                278,
+                699,
+                746
+              ],
+              "sha256": "35d64164c81f4b1d57cb0f0d80391c83b57f79cc7a0059e6bb311d2a1ef0e3d2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_4/front.png",
+              "spriteName": "dawnfen_Stage04"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "evolvesTo": null,
+          "ready": true,
+          "isFinal": true,
+          "name": "Auredune",
+          "title": "Auredune",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_5/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_5/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_5/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8004608154296875,
+              "visibleBounds": [
+                251,
+                222,
+                775,
+                802
+              ],
+              "sha256": "c7669c4a2e72a6770448434e4bbbd87ab24e93584b7843fb77b07111fa4a6fd1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_5/front.png",
+              "spriteName": "dawnfen_Stage05"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8004608154296875,
+              "visibleBounds": [
+                251,
+                222,
+                775,
+                802
+              ],
+              "sha256": "c7669c4a2e72a6770448434e4bbbd87ab24e93584b7843fb77b07111fa4a6fd1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_5/front.png",
+              "spriteName": "dawnfen_Stage05"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8004608154296875,
+              "visibleBounds": [
+                251,
+                222,
+                775,
+                802
+              ],
+              "sha256": "c7669c4a2e72a6770448434e4bbbd87ab24e93584b7843fb77b07111fa4a6fd1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/dawnfen/stage_5/front.png",
+              "spriteName": "dawnfen_Stage05"
+            }
+          }
+        }
+      ],
+      "worldId": "terra-crown-badlands",
+      "name": "Dawnfen",
+      "identitySource": "tools/artwork/land-families/wild-monster-5.png"
+    },
+    {
+      "id": "set",
+      "element": "terra",
+      "type": "Legendary",
+      "finalStage": 5,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "evolvesTo": 2,
+          "ready": true,
+          "isFinal": false,
+          "name": "Set",
+          "title": "Set",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9600381851196289,
+              "visibleBounds": [
+                397,
+                362,
+                627,
+                660
+              ],
+              "sha256": "81a84796362b16b06bf05019a2a83f4aafd83ef7678d1d27708c7dd95179ac94",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_1/front.png",
+              "spriteName": "set_Stage01"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9600381851196289,
+              "visibleBounds": [
+                397,
+                362,
+                627,
+                660
+              ],
+              "sha256": "81a84796362b16b06bf05019a2a83f4aafd83ef7678d1d27708c7dd95179ac94",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_1/front.png",
+              "spriteName": "set_Stage01"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9600381851196289,
+              "visibleBounds": [
+                397,
+                362,
+                627,
+                660
+              ],
+              "sha256": "81a84796362b16b06bf05019a2a83f4aafd83ef7678d1d27708c7dd95179ac94",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_1/front.png",
+              "spriteName": "set_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "evolvesTo": 3,
+          "ready": true,
+          "isFinal": false,
+          "name": "Set Sandstalker",
+          "title": "Set Sandstalker",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.936192512512207,
+              "visibleBounds": [
+                349,
+                331,
+                674,
+                691
+              ],
+              "sha256": "fa2a403b5cf4859af52e1acc1ab395403bad8b55f93f05c1485891791ef31152",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_2/front.png",
+              "spriteName": "set_Stage02"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.936192512512207,
+              "visibleBounds": [
+                349,
+                331,
+                674,
+                691
+              ],
+              "sha256": "fa2a403b5cf4859af52e1acc1ab395403bad8b55f93f05c1485891791ef31152",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_2/front.png",
+              "spriteName": "set_Stage02"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.936192512512207,
+              "visibleBounds": [
+                349,
+                331,
+                674,
+                691
+              ],
+              "sha256": "fa2a403b5cf4859af52e1acc1ab395403bad8b55f93f05c1485891791ef31152",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_2/front.png",
+              "spriteName": "set_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "evolvesTo": 4,
+          "ready": true,
+          "isFinal": false,
+          "name": "Set Dune Sentinel",
+          "title": "Set Dune Sentinel",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9019460678100586,
+              "visibleBounds": [
+                338,
+                266,
+                684,
+                756
+              ],
+              "sha256": "1c4e3def3a6d66ac5148c334232227d84e7779165cc9b7f42a0b32b7a76a58b6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_3/front.png",
+              "spriteName": "set_Stage03"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9019460678100586,
+              "visibleBounds": [
+                338,
+                266,
+                684,
+                756
+              ],
+              "sha256": "1c4e3def3a6d66ac5148c334232227d84e7779165cc9b7f42a0b32b7a76a58b6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_3/front.png",
+              "spriteName": "set_Stage03"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9019460678100586,
+              "visibleBounds": [
+                338,
+                266,
+                684,
+                756
+              ],
+              "sha256": "1c4e3def3a6d66ac5148c334232227d84e7779165cc9b7f42a0b32b7a76a58b6",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_3/front.png",
+              "spriteName": "set_Stage03"
+            }
+          }
+        },
+        {
+          "stage": 4,
+          "evolvesTo": 5,
+          "ready": true,
+          "isFinal": false,
+          "name": "Set Ascendant",
+          "title": "Set Ascendant",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_4/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_4/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_4/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8239545822143555,
+              "visibleBounds": [
+                266,
+                202,
+                756,
+                822
+              ],
+              "sha256": "e8b473f5abf396c96366a956261a937e821def8e923a794d5d3fa60f13610e90",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_4/front.png",
+              "spriteName": "set_Stage04"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8239545822143555,
+              "visibleBounds": [
+                266,
+                202,
+                756,
+                822
+              ],
+              "sha256": "e8b473f5abf396c96366a956261a937e821def8e923a794d5d3fa60f13610e90",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_4/front.png",
+              "spriteName": "set_Stage04"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8239545822143555,
+              "visibleBounds": [
+                266,
+                202,
+                756,
+                822
+              ],
+              "sha256": "e8b473f5abf396c96366a956261a937e821def8e923a794d5d3fa60f13610e90",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_4/front.png",
+              "spriteName": "set_Stage04"
+            }
+          }
+        },
+        {
+          "stage": 5,
+          "evolvesTo": null,
+          "ready": true,
+          "isFinal": true,
+          "name": "Set Desert Sovereign",
+          "title": "God of the Desert",
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_5/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_5/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_5/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6817436218261719,
+              "visibleBounds": [
+                227,
+                80,
+                797,
+                942
+              ],
+              "sha256": "e6c52150a2434a241f3f6997e201881f3c1960b1656c71e5e75be85f6190194f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_5/front.png",
+              "spriteName": "set_Stage05"
+            },
+            "back": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6817436218261719,
+              "visibleBounds": [
+                227,
+                80,
+                797,
+                942
+              ],
+              "sha256": "e6c52150a2434a241f3f6997e201881f3c1960b1656c71e5e75be85f6190194f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_5/front.png",
+              "spriteName": "set_Stage05"
+            },
+            "canonical": {
+              "width": 1024,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.6817436218261719,
+              "visibleBounds": [
+                227,
+                80,
+                797,
+                942
+              ],
+              "sha256": "e6c52150a2434a241f3f6997e201881f3c1960b1656c71e5e75be85f6190194f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/set/stage_5/front.png",
+              "spriteName": "set_Stage05"
+            }
+          }
+        }
+      ],
+      "name": "Set",
+      "identitySource": "tools/artwork/land-families/set.png"
     }
   ],
   "elementExpansion": {

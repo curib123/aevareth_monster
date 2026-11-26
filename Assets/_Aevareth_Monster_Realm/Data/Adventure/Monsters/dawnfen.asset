@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ac31391802d499498f5f51a3a33b888, type: 3}
+  m_Name: dawnfen
+  m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
+  Id: dawnfen
+  DisplayName: Dawnfen
+  FamilyDescription: A fennec with long ears and amber ribbons that grow into a flowing
+    mantle.
+  Element: 10
+  UltimateRelicId:
+  SkillProgression:
+  - terra-scree-skip
+  - terra-silt-burden
+  - terra-fault-shoulder
+  - terra-strata-lock
+  - grass-seed-lance
+  - ice-whiteout-basin
+  - terra-closing-escarpment
+  - terra-mesa-overturn
+  SkillUnlockLevels: 01000000050000000a0000000f000000280000003c0000005000000064000000
+  Front: {fileID: 21300000, guid: cd3c7c60029791a45b6f737ebe4fa2ac, type: 3}
+  Back: {fileID: 21300000, guid: cd3c7c60029791a45b6f737ebe4fa2ac, type: 3}
+  EvolutionFront:
+  - {fileID: 21300000, guid: cd3c7c60029791a45b6f737ebe4fa2ac, type: 3}
+  - {fileID: 21300000, guid: 5489899a3b801364b836b81c69b2b93b, type: 3}
+  - {fileID: 21300000, guid: 9fe171a68a8b73645b5ecac17779e388, type: 3}
+  - {fileID: 21300000, guid: 7f8acab7d4fcc66419f0cb0022dabb5a, type: 3}
+  - {fileID: 21300000, guid: 57c70ec4ac4464e48bb4f36978db8ff2, type: 3}
+  EvolutionBack:
+  - {fileID: 21300000, guid: cd3c7c60029791a45b6f737ebe4fa2ac, type: 3}
+  - {fileID: 21300000, guid: 5489899a3b801364b836b81c69b2b93b, type: 3}
+  - {fileID: 21300000, guid: 9fe171a68a8b73645b5ecac17779e388, type: 3}
+  - {fileID: 21300000, guid: 7f8acab7d4fcc66419f0cb0022dabb5a, type: 3}
+  - {fileID: 21300000, guid: 57c70ec4ac4464e48bb4f36978db8ff2, type: 3}
+  BattlePresentation:
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  - DefaultFacing: 0
+    CastPoint: {x: 0.28, y: 0.55}
+    HitPoint: {x: 0.5, y: 0.5}
+    HoverHeight: 0
+    ShadowScale: {x: 0.65, y: 0.13}
+    ShadowOpacity: 0.24
+  MaxHp: 78
+  Attack: 13
+  Defence: 9
+  CritPercent: 6
+  Passive: 1
+  Rarity: 0
+  Type: 0
+  IsRetired: 0
+  AcquisitionMethods: 0
+  ShopPriceOverride: 0
+  ShopPriceCurrency: 0
+  EncounterLevelOverride: 0
+  AcquiredLevelOverride: 0
+  EncounterLevelRule: 0
+  AcquiredLevelRule: 0
+  LockedEvolutionStage: 0

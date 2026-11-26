@@ -60,7 +60,7 @@ namespace Aevareth.Tests.EditMode
             var codex = new MonsterCodexIndex(definitions, maps, new WorldProgress(), "leafkit");
             Assert.That(codex.Entries.Select(entry => entry.Monster), Is.EquivalentTo(definitions.Except(retired)));
             Assert.That(codex.Entries.GroupBy(entry => entry.Monster.Type).Select(group => (group.Key, group.Count())),
-                Is.EquivalentTo(new[] { (MonsterType.Common, 65), (MonsterType.Legendary, 10), (MonsterType.AncientGuardian, 24) }));
+                Is.EquivalentTo(new[] { (MonsterType.Common, 69), (MonsterType.Legendary, 11), (MonsterType.AncientGuardian, 24) }));
         }
 
         private readonly List<string> _legacyRouteFolders = new List<string>();

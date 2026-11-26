@@ -7,6 +7,7 @@ using Aevareth.Editor;
 using Aevareth.UI;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEditor.U2D;
 using UnityEngine;
 using UnityEngine.U2D;
@@ -15,6 +16,62 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class MonsterFamilyUpdateTests
     {
+        [Test] public void LandRosterHasAuthoredEncountersForEverySuppliedFamily()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            var map = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == "terra-crown-badlands");
+            Assert.That(map.Element, Is.EqualTo(MapElement.Land));
+            Assert.That(map.EncounterPool.Select(monster => monster.Id),
+                Is.EquivalentTo(new[] { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" }));
+            var wild = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild).ToArray();
+            Assert.That(wild.SelectMany(node => node.WildPool).Select(monster => monster.Id),
+                Is.EquivalentTo(map.EncounterPool.Select(monster => monster.Id).Append("set")));
+            var legendary = wild.Single(node => node.Legendary);
+            Assert.That(WorldSession.HiddenLegendary(legendary)?.Id, Is.EqualTo("set"));
+            var verdant = RealmAdventureCatalog.Load().Worlds.Single(world => world.Id == "verdant-reach");
+            var legacyWild = verdant.Nodes.Single(node => node.Id == "wild-meadow");
+            var guardian = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            Assert.That(guardian.TrainerMonster.DisplayName, Is.EqualTo("Egyptian Sphinx"));
+            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Platformer/Terra Crown Badlands.unity");
+            string save = Path.GetTempFileName();
+            try
+            {
+                var view = scene.GetRootGameObjects().SelectMany(gameObject => gameObject.GetComponentsInChildren<PlatformerAdventureView>(true)).Single();
+                var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
+                var taps = new SerializedObject(controls).FindProperty("_tapTargets");
+                var points = view.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                foreach (var node in wild.Append(guardian))
+                {
+                    var monster = node == guardian ? node.TrainerMonster : node.WildPool.Single();
+                    Assert.That(monster.Element, Is.EqualTo(MapElement.Land), monster.Id);
+                    Assert.That(monster.EvolutionFront.Length, Is.EqualTo(5), monster.Id);
+                    Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, monster.Id);
+                    Assert.That(view.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
+                    var point = points.Single(value => value.Matches(map.Id, node.Id));
+                    Assert.That(point.RequiresTap, Is.True, node.Id);
+                    Assert.That(Enumerable.Range(0, taps.arraySize).Any(index => taps.GetArrayElementAtIndex(index).objectReferenceValue == point), Is.True, node.Id);
+                    var renderer = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
+                    Assert.That(renderer.sprite, Is.SameAs(monster.GetFrontForLevel(node.Level)), node.Id);
+                    if (node == guardian) continue;
+
+                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[\"verdant-reach/world-passage\"]}");
+                    var session = new WorldSession(save) { ExplorationContent = false };
+                    Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
+                    Assert.That(session.HasNodeEvent(verdant, legacyWild), Is.False);
+                    Assert.That(session.HasNodeEvent(map, node), Is.True, node.Id);
+                    Assert.That(session.TryBeginPlatformerTravel(map, node.Id) && session.ArriveAtNode(), Is.True, session.LastError);
+                    Assert.That(session.VisitNode(map, node.Id, 1), Is.EqualTo(NodeVisitResult.Battle), node.Id);
+                    Assert.That(session.Encounter.Enemy, Is.SameAs(monster), node.Id);
+                }
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+                File.Delete(save);
+                File.Delete(save + ".bak");
+            }
+        }
+
         [Test] public void AllCampaignWorldsOpenOneDistinctGuardianChallengeFromThePlatformer()
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
@@ -79,12 +136,12 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
             var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion, Has.Length.EqualTo(15));
-            Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(expansion.Length));
+            Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);
-            var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(root + "Art/Atlases/Monsters/element-expansion-01.spriteatlas");
-            Assert.That(atlas, Is.Not.Null);
+            var packables = AssetDatabase.FindAssets("t:SpriteAtlas", new[] { root + "Art/Atlases/Monsters" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<SpriteAtlas>)
+                .SelectMany(atlas => atlas.GetPackables()).OfType<Sprite>().ToLookup(sprite => sprite);
             string[] scenes = { "Home/Home.unity", "World Map/World Map.unity", "Battle/Battle.unity" };
             var dependencies = scenes.Select(path => AssetDatabase.GetDependencies(root + "Scenes/" + path, false)).ToArray();
             var sprites = expansion.SelectMany(entry =>
@@ -93,7 +150,7 @@ namespace Aevareth.Tests.EditMode
                 string definition = root + "Data/Adventure/Monsters/" + entry.id + ".asset";
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(definition);
                 Assert.That(monster, Is.Not.Null, entry.id);
-                Assert.That(map.EncounterPool, Is.EqualTo(new[] { monster }), map.Id);
+                Assert.That(map.EncounterPool, Does.Contain(monster), map.Id);
                 Assert.That(monster.Element, Is.EqualTo(map.Element), entry.id);
                 Assert.That(monster.Type, Is.EqualTo(MonsterType.Common));
                 Assert.That(monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
@@ -105,8 +162,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(dependencies.All(paths => paths.Contains(definition)), Is.True, entry.id);
                 return monster.EvolutionFront;
             }).ToArray();
-            Assert.That(atlas.GetPackables(), Is.EquivalentTo(sprites));
-            Assert.That(sprites.Distinct().Count(), Is.EqualTo(75));
+            Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Length * 5));
+            foreach (var sprite in sprites) Assert.That(packables[sprite].Count(), Is.EqualTo(1), AssetDatabase.GetAssetPath(sprite));
 
             var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))
                 .SelectMany(map => map.EncounterPool).ToArray();

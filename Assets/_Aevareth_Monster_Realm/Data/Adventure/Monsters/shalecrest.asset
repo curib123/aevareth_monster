@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: shalecrest
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shalecrest
-  DisplayName: Shalecrest
-  FamilyDescription: Shalecrest is a shale-armored lizard of the land element, growing
-    through five distinct forms.
+  DisplayName: Scoriax
+  FamilyDescription: A rocky lizard whose layered shale armor sharpens into an imposing
+    crest.
   Element: 10
   UltimateRelicId: 
   SkillProgression:

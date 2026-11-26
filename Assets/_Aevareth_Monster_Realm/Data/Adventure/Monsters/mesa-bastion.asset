@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: mesa-bastion
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: mesa-bastion
-  DisplayName: Mesa Bastion
-  FamilyDescription: Mesa Bastion is a sandstone-armored desert elephant of the land
-    element, growing through five distinct forms.
+  DisplayName: Egyptian Sphinx
+  FamilyDescription: A winged Ancient Guardian with gilded and turquoise armor that
+    watches over the badlands.
   Element: 10
   UltimateRelicId: 
   SkillProgression:

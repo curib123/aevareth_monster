@@ -5059,6 +5059,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 09ef0feefb246154f9450e5431614270, type: 2}
   - {fileID: 11400000, guid: edaf8fa8cda673443b4dbcd429da44cc, type: 2}
   - {fileID: 11400000, guid: a033060f4b1ea014dba6bca7e2a6e58e, type: 2}
+  - {fileID: 11400000, guid: 660b3f80ac4107e48b16fa7cca63c09c, type: 2}
+  - {fileID: 11400000, guid: 3b534ceed55a2f64aa0bc82e2390e860, type: 2}
+  - {fileID: 11400000, guid: cc8a0b207c7e8904183a6bd4795e9fec, type: 2}
+  - {fileID: 11400000, guid: 04309ae4c138f8a45aeacdd1d6e43c77, type: 2}
+  - {fileID: 11400000, guid: 799a7fe25f1af334b99e0f6f16e6f8b3, type: 2}
   _background: {fileID: 1200143161}
   _enemyArt: {fileID: 354901557}
   _playerArt: {fileID: 1832554568}
