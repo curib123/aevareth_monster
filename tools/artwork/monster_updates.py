@@ -100,7 +100,7 @@ def prepare(root, mapping_path, staging_path, output_path):
         item = dict(id=identity, name=family["displayName"], element=ELEMENTS[element],
                     type=MONSTER_TYPES[family["monsterType"]], isNew=is_new, artOnly=art_only,
                     definitionPath=definition_relative, stages=[],
-                    description=f"{family['displayName']} is a {family['sourceSpecies']} of the {element.lower()} element, growing through five distinct forms.")
+                    description=f"{family['displayName']} is a {family['sourceSpecies']} of the {element.lower()} element, growing through three distinct forms.")
         if world_id:
             item.update(worldId=world_id, learnsetElement=ELEMENTS[learnset])
         if guardian_world_id:
@@ -113,8 +113,8 @@ def prepare(root, mapping_path, staging_path, output_path):
             batches.require(int(batches.scalar(text, "Element")) == item["element"] and
                             int(batches.scalar(text, "Type", "0")) == item["type"], "Existing gameplay classification changed")
             refs = batches.reference_array(text, "EvolutionFront")
-            batches.require(len(refs) == 5, "Retain all five original forms")
-        record = existing[identity] if not is_new else dict(id=identity, finalStage=5, ready=True, stages=[])
+            batches.require(len(refs) == 3, "Retain the three supported forms")
+        record = existing[identity] if not is_new else dict(id=identity, finalStage=3, ready=True, stages=[])
         if not art_only:
             record.update(name=item["name"], type=family["monsterType"],
                           identitySource=(output_path / "sources" / source_relative).relative_to(root).as_posix())
@@ -134,8 +134,8 @@ def prepare(root, mapping_path, staging_path, output_path):
             record.update(guardianWorldId=guardian_world_id, identitySource=provenance.as_posix())
         stages = sorted(family["stages"], key=lambda stage: stage["stage"])
         numbers = [stage["stage"] for stage in stages]
-        batches.require((bool(numbers) and numbers == sorted(set(numbers) & set(range(1, 6))))
-                        if art_only else numbers == [1, 2, 3, 4, 5], "Invalid reviewed stage mapping")
+        batches.require((bool(numbers) and numbers == sorted(set(numbers) & set(range(1, 4))))
+                        if art_only else numbers == [1, 2, 3], "Invalid reviewed stage mapping")
         for stage in stages:
             number = stage["stage"]
             stem = staging_path / family["sourceElementFolder"] / source_relative.stem / f"stage-{number}"
@@ -170,7 +170,7 @@ def prepare(root, mapping_path, staging_path, output_path):
             item["stages"].append(form)
             sprite_name = f"{identity}_Stage{number:02d}"
             pixels.update(asset=target, spriteName=sprite_name)
-            entry = record["stages"][number - 1] if not is_new else dict(stage=number, isFinal=number == 5, evolvesTo=number + 1 if number < 5 else None)
+            entry = record["stages"][number - 1] if not is_new else dict(stage=number, isFinal=number == 3, evolvesTo=number + 1 if number < 3 else None)
             if not art_only:
                 entry.update(name=stage["name"], title=stage["title"], ready=True,
                              assets={view: target for view in ("front", "back", "canonical")})

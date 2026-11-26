@@ -15,9 +15,8 @@ MonoBehaviour:
   Id: solstice-pard
   DisplayName: Solstice Pard
   FamilyDescription: Solstice Pard is a fire-and-frost snow leopard of the hybrid
-    element, growing through five distinct forms.
+    element, growing through three distinct forms.
   Element: 17
-  UltimateRelicId: evolution-relic-emberfrost-rift
   SkillProgression:
   - fire-cinder-brand
   - electric-tidecall-arc
@@ -35,27 +34,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e4ca8b84ffc5c544e84c6edd872912bd, type: 3}
   - {fileID: 21300000, guid: ab6aabea9d2fac54ba79fb6aafb6280f, type: 3}
   - {fileID: 21300000, guid: 75a704cce08e2ec488c755508809bc50, type: 3}
-  - {fileID: 21300000, guid: 84514c985edebf342b9a12797baf6e5d, type: 3}
-  - {fileID: 21300000, guid: 7a053494c95711f46847b859e2766efa, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: e4ca8b84ffc5c544e84c6edd872912bd, type: 3}
   - {fileID: 21300000, guid: ab6aabea9d2fac54ba79fb6aafb6280f, type: 3}
   - {fileID: 21300000, guid: 75a704cce08e2ec488c755508809bc50, type: 3}
-  - {fileID: 21300000, guid: 84514c985edebf342b9a12797baf6e5d, type: 3}
-  - {fileID: 21300000, guid: 7a053494c95711f46847b859e2766efa, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -88,4 +71,4 @@ MonoBehaviour:
   AcquiredLevelOverride: 1
   EncounterLevelRule: 0
   AcquiredLevelRule: 0
-  LockedEvolutionStage: 5
+  LockedEvolutionStage: 3

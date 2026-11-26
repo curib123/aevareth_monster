@@ -197,7 +197,7 @@ namespace Aevareth.Adventure
             return true;
         }
         private static IEnumerable<KeyValuePair<string,int>> ReadInventory(ItemData[] rows)
-        { if(rows!=null) foreach(var row in rows) yield return new KeyValuePair<string,int>(row.itemId,row.count); }
+        { if(rows!=null) foreach(var row in rows) if(!ItemIds.IsRetiredEvolutionRelic(row.itemId)) yield return new KeyValuePair<string,int>(row.itemId,row.count); }
         private static IEnumerable<KeyValuePair<string,string>> ReadCommerceTransactions(CommerceTransactionData[] rows)
         { if(rows!=null) foreach(var row in rows) yield return new KeyValuePair<string,string>(row.id,row.operation); }
         private static ItemData[] ToInventory(WorldProgress progress)

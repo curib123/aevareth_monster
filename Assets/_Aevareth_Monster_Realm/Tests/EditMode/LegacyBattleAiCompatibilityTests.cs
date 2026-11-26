@@ -26,7 +26,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(player.GetEvolutionStage(80), Is.GreaterThan(1));
                 var battle=new BattleState(player,enemy,false,5,80,80,null,stats,equipment);
                 var capture=typeof(BattleState).GetMethod("CaptureSnapshot",BindingFlags.NonPublic|BindingFlags.Instance);var saved=(BattleSnapshot)capture.Invoke(battle,null);
-                changed=Object.Instantiate(GameBalance.Current);changed.EvolutionTwo=90;changed.EvolutionThree=91;changed.EvolutionFour=92;changed.EvolutionFive=93;Assert.That(changed.IsValid,Is.True);current.SetValue(null,changed);
+                changed=Object.Instantiate(GameBalance.Current);changed.EvolutionTwo=90;changed.EvolutionThree=91;changed.TrainingBonusLevelOne=92;changed.TrainingBonusLevelTwo=93;Assert.That(changed.IsValid,Is.True);current.SetValue(null,changed);
                 Assert.That(player.GetEvolutionStage(80), Is.EqualTo(1));
                 Assert.That(SkillLearning.Eligible(lateMove,player,80,stats),Is.True,"Authored level milestones are independent of evolution threshold tuning.");
                 Assert.DoesNotThrow(()=>new BattleState(player,enemy,false,5,80,80,null,stats,equipment));

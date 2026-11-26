@@ -8,8 +8,7 @@ The explicit Unity Editor migration owns those changes after artwork acceptance.
 The original batch inventory contains **80 families and 400 forms**, with
 five forms in every family: 50 Common, ten Rare, ten Legendary and ten Ancient
 Guardian families. At admission, `Art/Monsters/manifest.json` and the 80 saved
-definitions agreed. The tool supports three-, four- and five-stage families without inventing
-missing stages. Ancient Guardians retain their existing stage-five gameplay lock.
+definitions agreed. The current game configures three stages per family. Ancient Guardian encounters use Stage 3.
 An illustrative mixed-stage request does not override the actual catalog.
 
 ## Inventory and reference sheets
@@ -250,8 +249,8 @@ the world is unlocked. This pass adds no course encounter points.
 | Eclipse Eternum | Umbrahale | Hybrid | Dark |
 | Aevareth Origin Realm | Confluxgryph | Hybrid | Air |
 
-Hybrid families use their world's existing ultimate-evolution relic. Origin Realm
-uses the Eclipse Eternum Seal, the relic from the chapter that unlocks Origin.
+This original expansion used world-specific relics for Hybrid families. The current
+three-stage catalog has retired those relics. See [three-stage evolution](ultimate-evolution-relics.md).
 
 Validation in Unity 6000.5.6f1 passed 82 focused EditMode cases, including original
 sprite IDs, saved catalogs, evolution sizing, and Wayfarer eligibility. Two

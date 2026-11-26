@@ -19,15 +19,23 @@ namespace Aevareth.Tests.PlayMode
         private const string SkillChoiceCompanionId = "emberlyn";
         private const string LevelFortySkillId = "fire-smoke-screen-hex";
 
+        private IEnumerator OpenProgressionBattle()
+        {
+            yield return LoadScene(MapPath);
+            var map = WorldMaps().Single(world => world.Id == "terra-crown-badlands");
+            var habitat = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter && !node.Legendary);
+            yield return OpenFixtureBattle(map, habitat);
+        }
+
         private void SeedEvolutionBattle() => File.WriteAllText(WorldPath,
             "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"monsterExperience\":[{\"monsterId\":\"flampio\",\"experience\":"+
-            (MonsterGrowth.ExperienceForLevel(40)-1)+"}]}");
+            (MonsterGrowth.ExperienceForLevel(20)-1)+"}]}");
 
         [UnityTest]
         public IEnumerator CommittedProgressionAnimatesEvolutionWithoutChangingSavedRewards()
         {
             SeedEvolutionBattle();
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenProgressionBattle();
             WorldSession session=AppRoot.Instance.World;
             int before=session.Progress.GetMonsterExperience("flampio");
             var battle = CurrentBattleScreen().State;
@@ -63,8 +71,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(beforeEvolution), "Playing the reveal must preserve the committed battle rewards.");
             yield return CaptureProgression("progression-transform-native.png");
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"Evolution must reveal the final produced sprite and offer Continue.");
-            Assert.That(view.DisplayedStage,Is.EqualTo(4));
-            Assert.That(FindText("ProgressionSkills").text,Does.Contain("Form bonus"));
+            Assert.That(view.DisplayedStage,Is.EqualTo(3));
             Assert.That(session.Progress.GetAllocation("flampio").Total,Is.Zero);
             string saved = File.ReadAllText(WorldPath);
             yield return CaptureProgression("progression-evolved-native.png");
@@ -115,7 +122,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(view.IsAwaitingSkillContinue, Is.True, "The unlock card is never dismissed automatically.");
             yield return Click(FindButton("Progression Skill Continue"));
             yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "Continue must finish the committed progression.");
-            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            Assert.That(view.DisplayedStage, Is.EqualTo(3));
 
             yield return LoadScene(HomePath);
             yield return Click(FindButton("Companion Nameplate"));
@@ -156,7 +163,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(session.Progress.GetEquippedSkills(companion)[2].Id, Is.EqualTo(LevelFortySkillId));
             yield return Click(FindButton("Progression Skill Continue"));
             yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The evolved form must reach the result summary.");
-            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            Assert.That(view.DisplayedStage, Is.EqualTo(3));
 
             string saved = File.ReadAllText(WorldPath);
             Assert.That(session.ResolveBattle(battle), Is.True);
@@ -173,7 +180,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator SkippingTheEvolutionSavesTheSameFormAndStillWaitsForAFullLoadoutChoice()
         {
             SeedFullSkillChoiceBattle();
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenProgressionBattle();
             var session = AppRoot.Instance.World;
             var companion = ActiveDefinition();
             string[] original = EquippedSkillIds(session, companion);
@@ -185,9 +192,9 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(skip.isActiveAndEnabled && skip.IsInteractable(), Is.True, "Skip must be offered once the evolution begins.");
             yield return Click(skip);
             yield return WaitFor(() => view.Phase == ProgressionPhase.SkillChoice, "Skip must still stop at the explicit slot choice.");
-            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            Assert.That(view.DisplayedStage, Is.EqualTo(3));
             var saved = new WorldSession(WorldPath);
-            Assert.That(saved.HasPendingEvolution(companion.Id, 4), Is.False, "Skipping records the evolution exactly like watching it.");
+            Assert.That(saved.HasPendingEvolution(companion.Id, 3), Is.False, "Skipping records the evolution exactly like watching it.");
             Assert.That(saved.HasRevealedSkillUnlock(companion.Id, LevelFortySkillId), Is.True);
             Assert.That(EquippedSkillIds(saved, companion), Is.EqualTo(original), "Skip never chooses a slot for the player.");
             yield return Click(FindButton("Progression Skip Skill"));
@@ -210,7 +217,7 @@ namespace Aevareth.Tests.PlayMode
             var session = AppRoot.Instance.World;
             int experience = session.Progress.GetMonsterExperience(monster.Id), coins = session.Progress.Coins;
             string[] original = EquippedSkillIds(session, monster);
-            Assert.That(new WorldSession(WorldPath).HasPendingEvolution(monster.Id, 4), Is.False);
+            Assert.That(new WorldSession(WorldPath).HasPendingEvolution(monster.Id, 3), Is.False);
 
             yield return DestroyAppRoots();
             yield return LoadScene(HomePath);
@@ -220,7 +227,7 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(controller.Phase, Is.Not.EqualTo(ProgressionPhase.Evolution).And.Not.EqualTo(ProgressionPhase.SkillUnlocked));
                 return controller.Phase == ProgressionPhase.SkillChoice;
             }, "Only the open choice should resume at Home.");
-            Assert.That(controller.DisplayedStage, Is.EqualTo(4));
+            Assert.That(controller.DisplayedStage, Is.EqualTo(3));
             yield return Click(FindButton("Progression Skip Skill"));
             yield return WaitFor(() => controller.IsAwaitingSkillContinue, "The settled choice waits for Continue.");
             yield return Click(FindButton("Progression Skill Continue"));
@@ -235,15 +242,16 @@ namespace Aevareth.Tests.PlayMode
         }
 
         private void SeedFullSkillChoiceBattle() =>
-            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"activeMonsterId\":\"" + SkillChoiceCompanionId +
+            File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"" + SkillChoiceCompanionId +
                 "\",\"capturedMonsterIds\":[\"" + SkillChoiceCompanionId + "\"],\"equippedMonsterIds\":[\"" + SkillChoiceCompanionId +
                 "\"],\"inventory\":[{\"itemId\":\"" + ItemIds.LearnSkillItem + "\",\"count\":1}],\"monsterExperience\":[{\"monsterId\":\"" +
-                SkillChoiceCompanionId + "\",\"experience\":" + (MonsterGrowth.ExperienceForLevel(40) - 1) + "}]}");
+                SkillChoiceCompanionId + "\",\"experience\":" + (MonsterGrowth.ExperienceForLevel(40) - 1) + "}]," +
+                "\"monsterForms\":[{\"monsterId\":\"" + SkillChoiceCompanionId + "\",\"stage\":2,\"level\":39}]}");
 
         private IEnumerator OpenFullSkillChoiceBattle()
         {
             SeedFullSkillChoiceBattle();
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenProgressionBattle();
             var session = AppRoot.Instance.World;
             var companion = ActiveDefinition();
             Assert.That(companion.Id, Is.EqualTo(SkillChoiceCompanionId));
@@ -254,9 +262,9 @@ namespace Aevareth.Tests.PlayMode
             yield return WinCurrentBattle();
             var view = SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(() => view.Phase == ProgressionPhase.Evolution, "The same level unlock must reveal the evolved form first.");
-            Assert.That(view.DisplayedPortrait, Is.SameAs(companion.GetFrontForLevel(39)));
+            Assert.That(view.DisplayedPortrait, Is.SameAs(companion.GetFrontForStage(2)));
             yield return WaitFor(() => view.Phase == ProgressionPhase.SkillChoice, "A new unlock in a full loadout must wait for an explicit choice.");
-            Assert.That(view.DisplayedStage, Is.EqualTo(4));
+            Assert.That(view.DisplayedStage, Is.EqualTo(3));
             Assert.That(EquippedSkillIds(session, companion), Is.EqualTo(original));
             Assert.That(session.GetPendingSkillUnlockSlot(companion.Id, LevelFortySkillId), Is.EqualTo(-1));
             Assert.That(new WorldSession(WorldPath).HasRevealedSkillUnlock(companion.Id, LevelFortySkillId), Is.True,
@@ -297,7 +305,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator DisablingTheBattleOwnerStopsProgressionAndResumesAnUnfinishedEvolution()
         {
             SeedEvolutionBattle();
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenProgressionBattle();
             yield return WinCurrentBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(()=>view.Phase==ProgressionPhase.Evolution,"Evolution should be interruptible.");
@@ -310,7 +318,7 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(File.ReadAllText(WorldPath),Is.EqualTo(saved));
             yield return WaitFor(() => view.Phase == ProgressionPhase.Summary, "The resumed evolution should finish.");
             Assert.That(view.Phase,Is.EqualTo(ProgressionPhase.Summary));
-            Assert.That(view.DisplayedStage,Is.EqualTo(4));
+            Assert.That(view.DisplayedStage,Is.EqualTo(3));
             Assert.That(new WorldSession(WorldPath).HasPendingProgression, Is.False);
         }
 
@@ -318,7 +326,7 @@ namespace Aevareth.Tests.PlayMode
         public IEnumerator ContinuingCompletedEvolutionRestoresReturnFocusWithoutAnotherReward()
         {
             SeedEvolutionBattle();
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenProgressionBattle();
             yield return WinCurrentBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             yield return WaitFor(()=>view.Phase==ProgressionPhase.EvolutionComplete,"The evolved form needs a Continue action.");
@@ -340,7 +348,7 @@ namespace Aevareth.Tests.PlayMode
         [UnityTest, NUnit.Framework.Timeout(600000)]
         public IEnumerator AProgressionQueueProcessesTwoEvolutionsSequentiallyWithoutAwardingPreviewExp()
         {
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenProgressionBattle();
             var view=SceneComponent<ProgressionSequenceController>();
             view.transform.parent.gameObject.SetActive(true);
             var first=ActiveDefinition();

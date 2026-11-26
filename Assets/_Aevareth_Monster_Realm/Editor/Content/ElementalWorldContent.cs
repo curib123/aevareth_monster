@@ -67,15 +67,13 @@ namespace Aevareth.Editor
         public static void ValidateProductionMonsters(ProductionMonster[] monsters)
         {
             if (monsters == null || monsters.Any(item => item == null || !item.ready ||
-                string.IsNullOrWhiteSpace(item.id) || item.finalStage < 1 || item.finalStage > 5) ||
+                string.IsNullOrWhiteSpace(item.id) || item.finalStage != MonsterGrowth.MaxEvolutionStage) ||
                 monsters.Select(item => item.id).Distinct(StringComparer.Ordinal).Count() != monsters.Length)
                 throw new InvalidOperationException("The canonical production manifest must contain unique, ready families with valid stages.");
             foreach (var monster in monsters)
             {
-                var type = ProductionType(monster);
+                ProductionType(monster);
                 ProductionElement(monster);
-                if (type != MonsterType.Common && monster.finalStage != 5)
-                    throw new InvalidOperationException("Each additional family needs a valid element and five produced stages: " + monster.id);
             }
             foreach (string element in ManifestElements)
             {

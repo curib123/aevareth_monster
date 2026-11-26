@@ -82,7 +82,7 @@ namespace Aevareth.Adventure
         [Tooltip("Allow this wild encounter when story exploration is disabled.")]
         public bool StandaloneWildEncounter;
         public MonsterDefinition[] WildPool = Array.Empty<MonsterDefinition>();
-        [Tooltip("Optional weights for wild stages 1 to 5. Empty uses GameBalance; stages above each monster's level are excluded.")]
+        [Tooltip("Optional weights for wild stages 1 to 3. Empty uses GameBalance; stages above each monster's level are excluded.")]
         public int[] WildEvolutionStageWeights = Array.Empty<int>();
         public bool HasValidWildEvolutionWeights => WildEvolutionStageWeights == null || WildEvolutionStageWeights.Length == 0 ||
             GameBalance.ValidWildEvolutionWeights(WildEvolutionStageWeights);

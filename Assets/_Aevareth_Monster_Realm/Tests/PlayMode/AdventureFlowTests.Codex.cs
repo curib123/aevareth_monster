@@ -21,17 +21,15 @@ namespace Aevareth.Tests.PlayMode
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
-        [UnityTest] public IEnumerator RestoredStagesAppearInHomeAndCodexWithoutChangingProgress()
+        [UnityTest] public IEnumerator ThreeStagesAppearInHomeAndCodexWithoutChangingProgress()
         {
-            string[] ids = { "coilfin", "duskmink", "frostpin", "glimbug", "lumink", "mosshellet", "orblet", "shadillo",
-                "skydart", "snowlet", "somni", "sparkit", "toxitoad", "venslug", "vesperbat", "zephmoth" };
-            int[] firstRestoredStages = { 5, 4, 4, 4, 5, 4, 5, 4, 5, 5, 4, 4, 4, 5, 5, 4 };
+            string[] ids = { "coilfin", "mosshellet" };
             string captured = string.Join(",", ids.Select(id => "\"" + id + "\""));
             string experience = string.Join(",", ids.Select(id => "{\"monsterId\":\"" + id + "\",\"experience\":" + MonsterGrowth.ExperienceForLevel(100) + "}"));
             File.WriteAllText(WorldPath, "{\"version\":" + WorldSession.CurrentSaveVersion + ",\"storyFlags\":[\"realm-expansion-legacy-cohort\"],\"activeMonsterId\":\"coilfin\",\"capturedMonsterIds\":[" + captured + "],\"monsterExperience\":[" + experience + "]}");
             yield return LoadScene(HomePath);
             var coilfin = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(monster => monster.Id == "coilfin");
-            Assert.That(FindComponent<Image>("Starter Portrait").sprite, Is.SameAs(coilfin.EvolutionFront[4]));
+            Assert.That(FindComponent<Image>("Starter Portrait").sprite, Is.SameAs(coilfin.EvolutionFront[2]));
             string world = File.ReadAllText(WorldPath), profile = File.ReadAllText(ProfilePath);
             yield return Click(FindButton("MonsterCodexButton"));
             int previews = 0;
@@ -40,22 +38,35 @@ namespace Aevareth.Tests.PlayMode
                 yield return RevealCodexEntry(ids[family]);
                 yield return Click(FindButton("CodexEntry_" + ids[family]));
                 var monster = Resources.FindObjectsOfTypeAll<MonsterDefinition>().First(item => item.Id == ids[family]);
-                for (int stage = firstRestoredStages[family]; stage <= 5; stage++)
+                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
                 {
-                    yield return Click(FindButton("CodexForm_" + stage));
+                    var button = FindButton("CodexForm_" + stage);
+                    var scroll = button.GetComponentInParent<ScrollRect>();
+                    Assert.That(scroll, Is.Not.Null);
+                    Canvas.ForceUpdateCanvases();
+                    var viewport = scroll.viewport;
+                    var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, button.transform);
+                    float travel = scroll.content.rect.height - viewport.rect.height;
+                    scroll.StopMovement();
+                    if (travel > 0f)
+                        scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition +
+                            (bounds.center.y - viewport.rect.center.y) / travel);
+                    yield return null;
+                    yield return Click(button);
                     var art = FindComponent<Image>("CodexMonsterArt");
                     Assert.That(art.sprite, Is.SameAs(monster.EvolutionFront[stage - 1]), ids[family] + " stage " + stage);
                     Assert.That(art.color, Is.EqualTo(Color.white), "Owned stages retain their visible artwork.");
                     Assert.That(monster.EvolutionBack[stage - 1], Is.SameAs(monster.EvolutionFront[stage - 1]),
                         "Retained forms share their canonical artwork reference.");
-                    var backToggle = CodexView().GetComponentsInChildren<Button>(true).Single(button => button.name == "CodexBackArtButton");
-                    Assert.That(backToggle.gameObject.activeInHierarchy, Is.False, "Canonical forms hide the back-art toggle.");
+                    Assert.That(CodexView().GetComponentsInChildren<Button>().Any(button => button.name == "CodexBackArtButton"), Is.False);
                     previews++;
                 }
-                if (ids[family] == "coilfin") yield return CaptureSanctuaryCodex("restored-coilfin-stage-5.png");
+                Assert.That(CodexView().GetComponentsInChildren<Button>(true).Count(button =>
+                    button.name.StartsWith("CodexForm_", StringComparison.Ordinal)), Is.EqualTo(3));
+                if (ids[family] == "coilfin") yield return CaptureSanctuaryCodex("coilfin-stage-3.png");
                 yield return Click(FindButton("CodexDetailBack"));
             }
-            Assert.That(previews, Is.EqualTo(25));
+            Assert.That(previews, Is.EqualTo(6));
             Assert.That(File.ReadAllText(WorldPath), Is.EqualTo(world));
             Assert.That(File.ReadAllText(ProfilePath), Is.EqualTo(profile));
         }

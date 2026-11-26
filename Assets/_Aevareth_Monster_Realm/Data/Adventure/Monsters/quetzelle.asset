@@ -36,27 +36,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 48ef23729e32a564793d7a4bd8e8e92a, type: 3}
   - {fileID: 21300000, guid: b645aa201aa1b2442a9ebe6db7f2fa13, type: 3}
   - {fileID: 21300000, guid: 59ca3c409863c3c45896462431d47837, type: 3}
-  - {fileID: 21300000, guid: 180c17e76ba0d4c4eb7c1a532b1fcb5c, type: 3}
-  - {fileID: 21300000, guid: 2f7710d571288084f8728946001147b7, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 48ef23729e32a564793d7a4bd8e8e92a, type: 3}
   - {fileID: 21300000, guid: b645aa201aa1b2442a9ebe6db7f2fa13, type: 3}
   - {fileID: 21300000, guid: 59ca3c409863c3c45896462431d47837, type: 3}
-  - {fileID: 21300000, guid: 180c17e76ba0d4c4eb7c1a532b1fcb5c, type: 3}
-  - {fileID: 21300000, guid: 2f7710d571288084f8728946001147b7, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

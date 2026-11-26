@@ -402,10 +402,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 2.27176762
       objectReference: {fileID: 0}
-    - target: {fileID: 5000737073643083890, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -2690792559708188323, guid: 62df61099ab1e344bbf72f4a64cd71fc, type: 3}
     - target: {fileID: 5613952199447988680, guid: 2bda0dccbe337b248ab9764b75aece6a, type: 3}
       propertyPath: m_LocalScale.x
       value: 3.0095236

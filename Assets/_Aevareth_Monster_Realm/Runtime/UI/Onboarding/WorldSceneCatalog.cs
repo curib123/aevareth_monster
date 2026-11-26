@@ -16,7 +16,7 @@ namespace Aevareth.UI
             public string MonsterId;
             [Tooltip("Front sprites at the evolution stages to show, earliest first. One is picked at random.")]
             public Sprite[] Stages = Array.Empty<Sprite>();
-            [Tooltip("Evolution stage (1-5) of each sprite above; later stages stand taller.")]
+            [Tooltip("Evolution stage (1-3) of each sprite above; later stages stand taller.")]
             public int[] StageNumbers = Array.Empty<int>();
             [Tooltip("Normalized visible-body rectangle of each sprite (0-1, origin bottom left), from the shared monster sizing data.")]
             public Rect[] Visible = Array.Empty<Rect>();

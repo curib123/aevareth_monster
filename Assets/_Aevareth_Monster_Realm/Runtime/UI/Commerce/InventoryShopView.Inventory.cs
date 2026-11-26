@@ -99,7 +99,6 @@ namespace Aevareth.UI
 
         private string MonsterItemPreview(MonsterDefinition companion)
         {
-            if (_item.Effect == ItemEffect.UltimateEvolution) return "Stage 4 → Ultimate";
             int gain = _session.GetMonsterItemExperience(_item, companion);
             if (gain == 0) return _session.Progress.GetAllocation(companion.Id).Total + " stat points returned";
             int before = _session.Progress.GetMonsterExperience(companion.Id);

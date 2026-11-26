@@ -17,8 +17,8 @@ namespace Aevareth.Tests.EditMode
         {
             var families = Enumerable.Range(0, 80).Select(index => new MonsterCanonicalSpriteAuthoring.Family
             {
-                id = "family-" + index.ToString("00"), stageCount = 3 + index % 3,
-                stages = Enumerable.Range(1, 3 + index % 3).Select(stage => new MonsterCanonicalSpriteAuthoring.Stage
+                id = "family-" + index.ToString("00"), stageCount = 3,
+                stages = Enumerable.Range(1, 3).Select(stage => new MonsterCanonicalSpriteAuthoring.Stage
                 {
                     stage = stage, spriteName = "Family" + index.ToString("00") + "_Stage" + stage.ToString("00"),
                     front = new MonsterCanonicalSpriteAuthoring.Source(), back = new MonsterCanonicalSpriteAuthoring.Source()
@@ -55,14 +55,14 @@ namespace Aevareth.Tests.EditMode
         private static MonsterCanonicalSpriteAuthoring.GridLayout MasterGrid() => new MonsterCanonicalSpriteAuthoring.GridLayout
         { columns = 10, rows = 10, cellWidth = 768, cellHeight = 1024, width = 7680, height = 10240, coordinateOrigin = "top-left" };
 
-        [Test] public void FourMastersPreserveAllEightyFamiliesAndTheirMixedActualStageCounts()
+        [Test] public void FourMastersPreserveAllEightyFamiliesAtThreeStages()
         {
             var manifest = Complete();
             Assert.DoesNotThrow(() => MonsterCanonicalSpriteAuthoring.ValidateManifest(manifest));
-            Assert.That(manifest.families.Take(3).Select(family => family.stageCount), Is.EqualTo(new[] { 3, 4, 5 }));
+            Assert.That(manifest.families.Take(3).Select(family => family.stageCount), Is.EqualTo(new[] { 3, 3, 3 }));
             Assert.That(manifest.batches, Has.Length.EqualTo(4));
             Assert.That(manifest.batches.All(batch => batch.familyIds.Length == 20), Is.True);
-            Assert.That(manifest.batches.Sum(batch => batch.cells.Length), Is.EqualTo(319));
+            Assert.That(manifest.batches.Sum(batch => batch.cells.Length), Is.EqualTo(240));
         }
 
         [Test] public void AThreeStageFamilyCannotAcquireAPlaceholderFourthStage()

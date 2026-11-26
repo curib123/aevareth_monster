@@ -15,9 +15,8 @@ MonoBehaviour:
   Id: confluxgryph
   DisplayName: Confluxgryph
   FamilyDescription: Confluxgryph is a many-element winged griffin of the hybrid
-    element, growing through five distinct forms.
+    element, growing through three distinct forms.
   Element: 17
-  UltimateRelicId: evolution-relic-eclipse-eternum
   SkillProgression:
   - air-featherfan-flurry
   - psychic-psyshard-sigil
@@ -34,27 +33,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 32d6f45e22624d34e9a50634c02dfbaf, type: 3}
   - {fileID: 21300000, guid: ee0b3950bdc1e604696681a63916f21e, type: 3}
   - {fileID: 21300000, guid: 5613787583471854da36e464b5a48b73, type: 3}
-  - {fileID: 21300000, guid: 1be1642b836f5ba409269d450ab10ed9, type: 3}
-  - {fileID: 21300000, guid: 9a70258b299c6dc479d7988151f2c5c4, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 32d6f45e22624d34e9a50634c02dfbaf, type: 3}
   - {fileID: 21300000, guid: ee0b3950bdc1e604696681a63916f21e, type: 3}
   - {fileID: 21300000, guid: 5613787583471854da36e464b5a48b73, type: 3}
-  - {fileID: 21300000, guid: 1be1642b836f5ba409269d450ab10ed9, type: 3}
-  - {fileID: 21300000, guid: 9a70258b299c6dc479d7988151f2c5c4, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

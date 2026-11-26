@@ -32,9 +32,6 @@ namespace Aevareth.Editor
                 AssetDatabase.CreateAsset(policy, PolicyPath);
             }
             else if (EditorUtility.IsDirty(policy)) throw new InvalidOperationException("Save or discard Inspector edits before authoring the sizing policy.");
-            // Upgrade only the known unfinished prototype values; retain subsequent Inspector tuning.
-            if (policy.StageScales != null && policy.StageScales.SequenceEqual(new[] { .6f, .75f, .9f, 1.05f, 1.2f }))
-                policy.StageScales = new[] { .5f, .67f, .85f, 1.1f, 1.4f };
             if (policy.WorldReferenceSize == new Vector2(2.1f, 2.1f)) policy.WorldReferenceSize = new Vector2(2.5f, 2.5f);
             BakeForms(policy);
             if (!policy.IsValid(out string error)) throw new InvalidOperationException(error);

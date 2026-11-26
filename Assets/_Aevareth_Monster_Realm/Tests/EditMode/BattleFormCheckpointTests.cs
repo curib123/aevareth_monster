@@ -26,7 +26,7 @@ namespace Aevareth.Tests.EditMode
             _map = ScriptableObject.CreateInstance<MapDefinition>();
             _map.Id = "form-world"; _map.EncounterPool = new[] { _enemy };
             _map.Nodes = new[] { new MapNodeDefinition { Id = "wild", Trigger = NodeTrigger.Wild, Level = 90,
-                WildEvolutionStageWeights = new[] { 1, 0, 0, 0, 0 } } };
+                WildEvolutionStageWeights = new[] { 1, 0, 0 } } };
         }
 
         [TearDown] public void TearDown()
@@ -42,7 +42,7 @@ namespace Aevareth.Tests.EditMode
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = id;
             monster.MaxHp = 1000; monster.Attack = 8; monster.Defence = 20;
-            monster.EvolutionFront = new Sprite[5];
+            monster.EvolutionFront = new Sprite[3];
             monster.SkillProgression = BattleSkills.ForElement(monster.Element).Select(skill => skill.Id).ToArray();
             return monster;
         }
@@ -61,7 +61,7 @@ namespace Aevareth.Tests.EditMode
             if (trainer)
                 battle.ConfigureTrainerTeam(new[] {
                     new BattleEnemyMember(_enemy, 90, enemyStats, 12, stage: 2),
-                    new BattleEnemyMember(_enemyReserve, 90, MonsterStats.For(_enemyReserve, 90), 13, stage: 4) });
+                    new BattleEnemyMember(_enemyReserve, 90, MonsterStats.For(_enemyReserve, 90), 13, stage: 3) });
             return battle;
         }
 
@@ -82,7 +82,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void EarlierFormsKeepTheSameStatsSkillsAndCombatRandomSequence()
         {
             var earlier = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 1, enemyStage: 2);
-            var evolved = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 5, enemyStage: 5);
+            var evolved = new BattleState(_lead, _enemy, false, 72, 90, 90, playerStage: 3, enemyStage: 3);
             Assert.That(earlier.PlayerMaxHp, Is.EqualTo(evolved.PlayerMaxHp));
             Assert.That(earlier.PlayerAttack, Is.EqualTo(evolved.PlayerAttack));
             Assert.That(earlier.PlayerDefence, Is.EqualTo(evolved.PlayerDefence));
@@ -109,7 +109,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(restored.PlayerStage, Is.EqualTo(3));
             Assert.That(restored.GetPartyMember(0).Stage, Is.EqualTo(1));
             Assert.That(restored.GetEnemyTeamMember(0).Stage, Is.EqualTo(2));
-            Assert.That(restored.GetEnemyTeamMember(1).Stage, Is.EqualTo(4));
+            Assert.That(restored.GetEnemyTeamMember(1).Stage, Is.EqualTo(3));
             int reserveHp = restored.GetPartyMember(1).Hp;
             var preview = (BattleState)Invoke(restored, "CopyForTransaction");
             Assert.That(preview.TrySwitchPlayer(0), Is.True);
@@ -129,11 +129,11 @@ namespace Aevareth.Tests.EditMode
             var battle = Party(true, true);
             battle.Attack(false);
             Assert.That(battle.ActiveEnemyIndex, Is.EqualTo(1));
-            Assert.That(battle.EnemyStage, Is.EqualTo(4));
+            Assert.That(battle.EnemyStage, Is.EqualTo(3));
             var snapshot = Snapshot(battle);
             Assert.That(snapshot.IsValid, Is.True);
             var restored = Restore(snapshot.Copy());
-            Assert.That(restored.EnemyStage, Is.EqualTo(4));
+            Assert.That(restored.EnemyStage, Is.EqualTo(3));
             Assert.That(restored.GetEnemyTeamMember(0).Stage, Is.EqualTo(2));
             Assert.That(restored.GetEnemyTeamMember(0).IsDefeated, Is.True);
             restored.Attack(false); battle.Attack(false);
@@ -211,9 +211,9 @@ namespace Aevareth.Tests.EditMode
             var restored = Restore(Snapshot(acquired));
             Assert.That(restored.PlayerLevel, Is.EqualTo(1));
             Assert.That(restored.PlayerStage, Is.EqualTo(3), "A fixed acquisition level must not erase the captured form.");
-            _enemy.LockedEvolutionStage = 5;
-            var locked = new BattleState(_lead, _enemy, false, 72, 1, 1, enemyStage: 5);
-            Assert.That(locked.EnemyStage, Is.EqualTo(5));
+            _enemy.LockedEvolutionStage = 3;
+            var locked = new BattleState(_lead, _enemy, false, 72, 1, 1, enemyStage: 3);
+            Assert.That(locked.EnemyStage, Is.EqualTo(3));
         }
 
         [Test] public void ItemTurnCheckpointResumesEarlierFormsWithoutHealingOrSpendingTwice()
@@ -269,6 +269,37 @@ namespace Aevareth.Tests.EditMode
             Assert.That(loaded.TryResumeItemBattle(new[] { _map }, catalog, _lead.Id), Is.False);
             Assert.That(loaded.LastError, Does.Contain("form"));
             Assert.That(loaded.Encounter, Is.Null);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
+        }
+
+        [Test] public void LegacyBattleCheckpointMapsPartyAndOpponentFormsWithoutReplayingATurn()
+        {
+            var session = Session();
+            var catalog = new[] { _lead, _reserve, _enemy };
+            Assert.That(session.VisitNode(_map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
+            Assert.That(session.TryBindEncounterCompanion(_lead.Id, _lead.Id, catalog), Is.True, session.LastError);
+            var before = Snapshot(session.CreateBattle(_lead.Id, catalog, 72));
+            var saved = JsonUtility.FromJson<SessionSave>(File.ReadAllText(_path));
+            saved.version = 21;
+            saved.monsterForms[0].stage = 4;
+            saved.monsterForms[1].stage = 5;
+            var snapshot = saved.pendingItemBattle.state;
+            snapshot.playerStage = snapshot.playerParty[snapshot.activePlayerIndex].stage = 4;
+            snapshot.playerParty[1].stage = 5;
+            snapshot.enemyStage = 5;
+            Assert.That(saved.pendingItemBattle.IsValid, Is.True);
+            string original = JsonUtility.ToJson(saved);
+            File.WriteAllText(_path, original);
+
+            var loaded = new WorldSession(_path);
+            Assert.That(loaded.TryResumeItemBattle(new[] { _map }, catalog, _lead.Id), Is.True, loaded.LastError);
+            var resumed = loaded.CreateBattle(_lead.Id, catalog, 999);
+            Assert.That(resumed.PlayerStage, Is.EqualTo(3));
+            Assert.That(resumed.GetPartyMember(1).Stage, Is.EqualTo(3));
+            Assert.That(resumed.EnemyStage, Is.EqualTo(3));
+            Assert.That(resumed.PlayerHp, Is.EqualTo(before.player.hp));
+            Assert.That(resumed.EnemyHp, Is.EqualTo(before.enemy.hp));
+            Assert.That(Snapshot(resumed).randomPosition, Is.EqualTo(before.randomPosition));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(original));
         }
 

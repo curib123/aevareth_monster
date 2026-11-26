@@ -17,7 +17,6 @@ MonoBehaviour:
   FamilyDescription: A desert larva that spins a gilded cocoon and emerges with amber
     wings.
   Element: 10
-  UltimateRelicId:
   SkillProgression:
   - terra-scree-skip
   - terra-silt-burden
@@ -34,27 +33,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ae48475db210d4046954c6f317a96674, type: 3}
   - {fileID: 21300000, guid: 695ee1e9657d17b46b72e812a471cc76, type: 3}
   - {fileID: 21300000, guid: b088d0f7682515244814f07039051f85, type: 3}
-  - {fileID: 21300000, guid: 116cdf7d1cec6294e871ac4299087058, type: 3}
-  - {fileID: 21300000, guid: 6614497fb4b6b5b4cb0bd3ef20e545f3, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: ae48475db210d4046954c6f317a96674, type: 3}
   - {fileID: 21300000, guid: 695ee1e9657d17b46b72e812a471cc76, type: 3}
   - {fileID: 21300000, guid: b088d0f7682515244814f07039051f85, type: 3}
-  - {fileID: 21300000, guid: 116cdf7d1cec6294e871ac4299087058, type: 3}
-  - {fileID: 21300000, guid: 6614497fb4b6b5b4cb0bd3ef20e545f3, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

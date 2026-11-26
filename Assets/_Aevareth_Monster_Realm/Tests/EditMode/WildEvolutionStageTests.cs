@@ -38,10 +38,10 @@ namespace Aevareth.Tests.EditMode
         [TestCase(19, 2)]
         [TestCase(20, 3)]
         [TestCase(39, 3)]
-        [TestCase(40, 4)]
-        [TestCase(79, 4)]
-        [TestCase(80, 5)]
-        [TestCase(100, 5)]
+        [TestCase(40, 3)]
+        [TestCase(79, 3)]
+        [TestCase(80, 3)]
+        [TestCase(100, 3)]
         public void EveryEligibleStageCanAppearWithoutExceedingTheIndividualLevel(int level, int maximum)
         {
             var observed = new HashSet<int>();
@@ -60,10 +60,10 @@ namespace Aevareth.Tests.EditMode
             _monster.EvolutionFront = new Sprite[3];
             for (int seed = 0; seed < 100; seed++)
                 Assert.That(_monster.RollWildEvolutionStage(100, seed), Is.InRange(1, 3));
-            _monster.LockedEvolutionStage = 4;
-            Assert.That(_monster.RollWildEvolutionStage(1, 5), Is.EqualTo(4));
+            _monster.LockedEvolutionStage = 3;
+            Assert.That(_monster.RollWildEvolutionStage(1, 5), Is.EqualTo(3));
             _monster.Type = MonsterType.AncientGuardian;
-            Assert.That(_monster.RollWildEvolutionStage(1, 5), Is.EqualTo(5));
+            Assert.That(_monster.RollWildEvolutionStage(1, 5), Is.EqualTo(3));
             _monster.Type = MonsterType.Common;
             _monster.LockedEvolutionStage = 0;
             _monster.EvolutionFront = Array.Empty<Sprite>();
@@ -73,15 +73,15 @@ namespace Aevareth.Tests.EditMode
         [Test]
         public void HabitatWeightsExcludeZeroWeightStagesAndDoNotRequireAnEligibleUpperStage()
         {
-            int[] weights = { 10, 0, 20, 0, 30 };
+            int[] weights = { 10, 0, 20 };
             var observed = new HashSet<int>();
             for (int seed = 0; seed < 256; seed++) observed.Add(_monster.RollWildEvolutionStage(90, seed, weights));
-            Assert.That(observed, Is.EquivalentTo(new[] { 1, 3, 5 }));
+            Assert.That(observed, Is.EquivalentTo(new[] { 1, 3 }));
             Assert.That(_monster.RollWildEvolutionStage(10, 7, weights), Is.EqualTo(1));
-            Assert.That(_monster.RollWildEvolutionStage(90, 7, new[] { 1, 0, 0, 0, 0 }), Is.EqualTo(1));
+            Assert.That(_monster.RollWildEvolutionStage(90, 7, new[] { 1, 0, 0 }), Is.EqualTo(1));
             Assert.Throws<InvalidOperationException>(() => _monster.RollWildEvolutionStage(90, 7, new[] { 1, 2 }));
-            Assert.Throws<InvalidOperationException>(() => _monster.RollWildEvolutionStage(90, 7, new[] { 0, 1, 1, 1, 1 }));
-            Assert.Throws<InvalidOperationException>(() => _monster.RollWildEvolutionStage(90, 7, new[] { 1, -1, 1, 1, 1 }));
+            Assert.Throws<InvalidOperationException>(() => _monster.RollWildEvolutionStage(90, 7, new[] { 0, 1, 1 }));
+            Assert.Throws<InvalidOperationException>(() => _monster.RollWildEvolutionStage(90, 7, new[] { 1, -1, 1 }));
         }
 
         [Test]
@@ -117,7 +117,7 @@ namespace Aevareth.Tests.EditMode
         {
             var map = Map(90);
             map.Nodes[0].FixedMonster = _monster;
-            map.Nodes[0].WildEvolutionStageWeights = new[] { 1, 0, 0, 0, 0 };
+            map.Nodes[0].WildEvolutionStageWeights = new[] { 1, 0, 0 };
             var session = new WorldSession(_path);
             Assert.That(session.VisitNode(map, "wild", 5), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.Encounter.Level, Is.EqualTo(90));
@@ -148,7 +148,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(level, Is.EqualTo(90));
                 stages.Add(stage);
             }
-            Assert.That(stages, Is.EquivalentTo(new[] { 1, 2, 3, 4, 5 }));
+            Assert.That(stages, Is.EquivalentTo(new[] { 1, 2, 3 }));
         }
 
         [Test]
@@ -166,7 +166,7 @@ namespace Aevareth.Tests.EditMode
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             _assets.Add(monster);
             monster.Id = monster.DisplayName = id;
-            monster.EvolutionFront = new Sprite[5];
+            monster.EvolutionFront = new Sprite[3];
             return monster;
         }
 

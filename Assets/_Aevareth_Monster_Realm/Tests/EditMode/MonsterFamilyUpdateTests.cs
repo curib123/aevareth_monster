@@ -54,7 +54,7 @@ namespace Aevareth.Tests.EditMode
                 {
                     var monster = node == guardian ? node.TrainerMonster : node.WildPool.Single();
                     Assert.That(monster.Element, Is.EqualTo(element), monster.Id);
-                    Assert.That(monster.EvolutionFront.Length, Is.EqualTo(5), monster.Id);
+                    Assert.That(monster.EvolutionFront.Length, Is.EqualTo(3), monster.Id);
                     Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, monster.Id);
                     Assert.That(view.SupportsLocation(map.Id, node.Id), Is.True, node.Id);
                     var point = points.Single(value => value.Matches(map.Id, node.Id));
@@ -109,13 +109,10 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(guardian.Element, Is.EqualTo(world.Element));
                     Assert.That(guardian.Type, Is.EqualTo(MonsterType.AncientGuardian));
                     Assert.That(guardian.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.GuardianVictory));
-                    Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(5));
+                    Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(3));
                     Assert.That(guardian.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
                     Assert.That(guardian.EvolutionBack, Is.EqualTo(guardian.EvolutionFront));
-                    Assert.That(guardian.ResolveEvolutionStage(node.Level), Is.EqualTo(5));
-                    Assert.That(ItemIds.EvolutionRelicFor(guardian), Is.Not.Null, world.Id);
-                    if (world.Element == MapElement.Hybrid)
-                        Assert.That(ItemIds.EvolutionRelicFor(guardian), Is.EqualTo("evolution-relic-" + world.Id));
+                    Assert.That(guardian.ResolveEvolutionStage(node.Level), Is.EqualTo(3));
                     int courseIndex = Array.IndexOf(PlatformerCourseAudit.WorldIds, world.Id);
                     var course = AssetDatabase.LoadAssetAtPath<GameObject>(root + "Prefabs/" + PlatformerCourseAudit.CoursePrefabs[courseIndex])
                         .GetComponent<PlatformerAdventureView>();
@@ -123,7 +120,7 @@ namespace Aevareth.Tests.EditMode
                     var point = course.GetComponentsInChildren<PlatformerStoryPoint>(true).Single(value => value.Matches(world.Id, node.Id));
                     Assert.That(point.RequiresTap, Is.True, world.Id);
                     var visual = (SpriteRenderer)new SerializedObject(point).FindProperty("_tapArtwork").objectReferenceValue;
-                    Assert.That(visual.sprite, Is.SameAs(guardian.EvolutionFront[4]), world.Id);
+                    Assert.That(visual.sprite, Is.SameAs(guardian.EvolutionFront[2]), world.Id);
 
                     File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[" + completion + "]}");
                     var session = new WorldSession(save) { ExplorationContent = false };
@@ -164,15 +161,14 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(monster.Element, Is.EqualTo(map.Element), entry.id);
                 Assert.That(monster.Type, Is.EqualTo(MonsterType.Common));
                 Assert.That(monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
-                Assert.That(ItemIds.EvolutionRelicFor(monster), Is.Not.Null, entry.id);
-                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(5));
+                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(3));
                 Assert.That(monster.EvolutionBack, Is.EqualTo(monster.EvolutionFront));
                 Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
                 Assert.That(monster.SkillProgression.All(BattleSkills.IsAvailable), Is.True, entry.id);
                 Assert.That(dependencies.All(paths => paths.Contains(definition)), Is.True, entry.id);
                 return monster.EvolutionFront;
             }).ToArray();
-            Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Length * 5));
+            Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Length * 3));
             foreach (var sprite in sprites) Assert.That(packables[sprite].Count(), Is.EqualTo(1), AssetDatabase.GetAssetPath(sprite));
 
             var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))
@@ -222,7 +218,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(ElementalWorldContent.ProductionElement(earth), Is.EqualTo(MapElement.Land));
             var additions = new[] { "terra", "wood", "metal", "crystal", "glass" }.Select((element, index) =>
                 new ElementalWorldContent.ProductionMonster { id = "update-fixture-" + index, name = "Fixture " + index,
-                    element = element, type = "Common", finalStage = 5, ready = true }).ToArray();
+                    element = element, type = "Common", finalStage = 3, ready = true }).ToArray();
             var expanded = original.Concat(additions).ToArray();
             Assert.DoesNotThrow(() => ElementalWorldContent.ValidateProductionMonsters(expanded));
             var before = ElementalWorldContent.SpeciesByElement(original);
@@ -263,7 +259,7 @@ namespace Aevareth.Tests.EditMode
                         id = monster.Id, name = "Reviewed fixture", description = "Synthetic native admission safety test.",
                         definitionPath = definition, definitionGuid = AssetDatabase.AssetPathToGUID(definition), definitionSha256 = definitionHash,
                         element = (int)monster.Element, type = (int)monster.Type,
-                        stages = Enumerable.Range(1, 5).Select(stage => new MonsterCanonicalSpriteAuthoring.ReplacementStage
+                        stages = Enumerable.Range(1, 3).Select(stage => new MonsterCanonicalSpriteAuthoring.ReplacementStage
                         {
                             stage = stage, acceptedWidth = 1024, acceptedHeight = 1024, acceptedPath = accepted, acceptedSha256 = Hash(accepted),
                             reviewPath = review, reviewSha256 = Hash(review),

@@ -60,7 +60,7 @@ namespace Aevareth.Tests.EditMode
                     var native = map.EncounterPool.FirstOrDefault(monster => monster != null && monster.Id == shot.MonsterId);
                     Assert.That(native, Is.Not.Null, shot.MonsterId + " is native to " + entry.WorldId);
                     Assert.That(shot.Stages.Length, Is.EqualTo(1), shot.MonsterId + " shows only its final form.");
-                    Assert.That(shot.StageNumbers, Is.EqualTo(new[] { 5 }), shot.MonsterId + " is shown at stage 5.");
+                    Assert.That(shot.StageNumbers, Is.EqualTo(new[] { 3 }), shot.MonsterId + " is shown at stage 3.");
                     Assert.That(shot.StageNumbers.Length, Is.EqualTo(shot.Stages.Length));
                     Assert.That(shot.Visible.Length, Is.EqualTo(shot.Stages.Length));
                     for (int i = 0; i < shot.Stages.Length; i++)

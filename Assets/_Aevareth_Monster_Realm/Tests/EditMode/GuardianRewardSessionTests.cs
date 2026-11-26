@@ -56,7 +56,7 @@ namespace Aevareth.Tests.EditMode
             Initialize(session);
             var battle = Begin(session);
             Assert.That(battle.EnemyLevel, Is.EqualTo(90));
-            Assert.That(battle.EnemyStage, Is.EqualTo(5));
+            Assert.That(battle.EnemyStage, Is.EqualTo(3));
             Assert.That(battle.EnemyMaxHp, Is.GreaterThan(_guardian.MaxHp));
             Win(session, battle);
             AssertFreshReward(session, _guardian);
@@ -217,7 +217,7 @@ namespace Aevareth.Tests.EditMode
             var session = Open(fixture);
             Initialize(session);
             Assert.That(session.Progress.GetMonsterLevel(_guardian.Id), Is.EqualTo(30));
-            Assert.That(session.Progress.GetMonsterStage(_guardian), Is.EqualTo(5));
+            Assert.That(session.Progress.GetMonsterStage(_guardian), Is.EqualTo(3));
             Assert.That(session.Progress.CapturedMonsterIds, Does.Not.Contain(second.Id));
             Assert.That(session.Progress.GetMonsterLevel(second.Id), Is.EqualTo(20));
             Assert.That(Read().commerceClaims, Does.Contain(Claim(_guardian)));
@@ -346,9 +346,9 @@ namespace Aevareth.Tests.EditMode
             var monster = Asset<MonsterDefinition>();
             monster.Id = monster.DisplayName = id; monster.Element = MapElement.Grass;
             monster.MaxHp = 72; monster.Attack = 12; monster.Defence = 6; monster.CritPercent = 5;
-            monster.EvolutionFront = new Sprite[5];
+            monster.EvolutionFront = new Sprite[3];
             monster.Type = guardian ? MonsterType.AncientGuardian : MonsterType.Common;
-            monster.LockedEvolutionStage = guardian ? 5 : 0;
+            monster.LockedEvolutionStage = guardian ? 3 : 0;
             monster.AcquisitionMethods = MonsterAcquisitionMethods.Legacy;
             var skills = BattleSkills.ForElement(monster.Element);
             monster.SkillProgression = new[] { skills[0].Id, skills[1].Id };

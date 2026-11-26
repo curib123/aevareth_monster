@@ -15,9 +15,8 @@ MonoBehaviour:
   Id: sapphirlynx
   DisplayName: Sapphirlynx
   FamilyDescription: Sapphirlynx is a sapphire-backed lynx of the crystal element,
-    growing through five distinct forms.
+    growing through three distinct forms.
   Element: 14
-  UltimateRelicId: 
   SkillProgression:
   - ice-glacier-needle
   - grass-leaf-dart
@@ -34,27 +33,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: aa7286844ca28074aa9932fa0b28db32, type: 3}
   - {fileID: 21300000, guid: bbf4f1262b0f4044582e79dfbab8a1b5, type: 3}
   - {fileID: 21300000, guid: 6113a060ae182cf4192b8ab69ec5fcc4, type: 3}
-  - {fileID: 21300000, guid: 60bf68bbc12ff9a4aaa32c5fc6190fdd, type: 3}
-  - {fileID: 21300000, guid: 18083a0490311bc47b5918e5fe79f983, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: aa7286844ca28074aa9932fa0b28db32, type: 3}
   - {fileID: 21300000, guid: bbf4f1262b0f4044582e79dfbab8a1b5, type: 3}
   - {fileID: 21300000, guid: 6113a060ae182cf4192b8ab69ec5fcc4, type: 3}
-  - {fileID: 21300000, guid: 60bf68bbc12ff9a4aaa32c5fc6190fdd, type: 3}
-  - {fileID: 21300000, guid: 18083a0490311bc47b5918e5fe79f983, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

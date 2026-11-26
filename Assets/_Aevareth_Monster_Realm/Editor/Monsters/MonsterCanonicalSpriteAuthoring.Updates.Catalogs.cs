@@ -79,19 +79,11 @@ namespace Aevareth.Editor
                 }
                 if (!assigned) { Object.DestroyImmediate(monster); throw new InvalidOperationException("No distinct compatible learnset: " + family.id); }
                 monster.Element = element;
-                if (element == MapElement.Hybrid && (guardian || !string.IsNullOrEmpty(family.worldId)))
-                {
-                    // The endless chapter follows Eclipse Eternum and has no relic of its own.
-                    string relicWorld = guardian ? family.guardianWorldId : ExpansionMap(family).IsEndless ? "eclipse-eternum" : family.worldId;
-                    monster.UltimateRelicId = "evolution-relic-" + relicWorld;
-                    if (ItemIds.EvolutionRelicFor(monster) == null)
-                        throw new InvalidOperationException("Missing compatible ultimate evolution relic: " + relicWorld);
-                }
                 monster.Front = monster.Back = Resolve(family.stages[0].front);
                 monster.EvolutionFront = family.stages.Select(stage => Resolve(stage.front)).ToArray();
                 monster.EvolutionBack = (Sprite[])monster.EvolutionFront.Clone();
-                monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, 5).ToArray();
-                monster.LockedEvolutionStage = guardian ? 5 : 0;
+                monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, MonsterGrowth.MaxEvolutionStage).ToArray();
+                monster.LockedEvolutionStage = guardian ? MonsterGrowth.MaxEvolutionStage : 0;
                 AssetDatabase.CreateAsset(monster, family.definitionPath);
                 created.Add(family.definitionPath); additions.Add(monster);
             }

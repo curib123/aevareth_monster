@@ -38,7 +38,7 @@ namespace Aevareth.Tests.EditMode
             File.WriteAllText(_path, document); var session = new WorldSession(_path);
             Assert.That(session.LastError, Is.Empty);
             int level = version >= 4 ? 20 : 1;
-            Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(MonsterGrowth.PointBudget(level, 5)));
+            Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(MonsterGrowth.PointBudget(level)));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(document));
             Assert.That(session.Save(), Is.True);
             var loaded = new WorldSession(_path);
@@ -89,8 +89,8 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(free - 1));
             Assert.That(session.Progress.GetMonsterHp(_monster), Is.EqualTo(12));
         }
-        [TestCase(1, 0)] [TestCase(9, 8)] [TestCase(10, 14)] [TestCase(20, 24)] [TestCase(40, 44)] [TestCase(80, 84)] [TestCase(100, 104)]
-        public void UnproducedStagesNeverAwardEvolutionPoints(int level, int expected)
+        [TestCase(1, 0)] [TestCase(9, 8)] [TestCase(10, 14)] [TestCase(20, 29)] [TestCase(40, 54)] [TestCase(80, 99)] [TestCase(100, 119)]
+        public void StatMilestonesStayIndependentOfTheAvailableForms(int level, int expected)
         {
             _monster.EvolutionFront = new Sprite[2]; var session = Session(level);
             Assert.That(session.Progress.GetFreeStatPoints(_monster), Is.EqualTo(expected));
@@ -223,14 +223,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(new WorldSession(_path).Progress.GetFreeStatPoints(_monster), Is.EqualTo(14));
         }
         [Test]
-        public void AHighLevelCaptureHasOnlyThePointsForItsProducedFormsWithoutASeparateGrantRecord()
+        public void AHighLevelCaptureKeepsTrainingMilestonesWithoutASeparateGrantRecord()
         {
             var session = Session(1); var map = Map(); map.Nodes[0].Level = 40;
             MonsterDefinition captured = map.EncounterPool[0]; captured.EvolutionFront = new Sprite[3];
             Assert.That(session.VisitNode(map, "wild", 0), Is.EqualTo(NodeVisitResult.Battle));
             Assert.That(session.ResolveEncounter(true, true), Is.True);
             Assert.That(new WorldSession(_path).Progress.GetMonsterLevel(captured.Id), Is.EqualTo(40));
-            Assert.That(session.Progress.GetFreeStatPoints(captured), Is.EqualTo(49));
+            Assert.That(session.Progress.GetFreeStatPoints(captured), Is.EqualTo(54));
         }
         [Test]
         public void TravelAndPendingEncountersBlockTrainingWithoutChangingTheReservedAction()

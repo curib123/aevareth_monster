@@ -19,9 +19,9 @@ namespace Aevareth.Tests.EditMode
         private object _index;
         [SetUp] public void SetUp()
         {
-            _land=Monster("leafkit","Leafkit",MapElement.Grass,5);
-            _water=Monster("aquafin","Aquafin",MapElement.Water,4);
-            _fire=Monster("flampio","Flampio",MapElement.Fire,5);
+            _land=Monster("leafkit","Leafkit",MapElement.Grass,3);
+            _water=Monster("aquafin","Aquafin",MapElement.Water,3);
+            _fire=Monster("flampio","Flampio",MapElement.Fire,3);
             _map=ScriptableObject.CreateInstance<MapDefinition>();_map.Id="verdant";_map.DisplayName="Verdant Reach";_map.EncounterPool=new[]{_land,_water};
             _path=Path.Combine(Path.GetTempPath(),"aevareth-codex-"+Guid.NewGuid().ToString("N")+".json");
             File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":[\"aquafin\"]}");
@@ -40,7 +40,7 @@ namespace Aevareth.Tests.EditMode
         [Test] public void SearchCombinesCaseInsensitiveNameElementAndDiscoveryFilters()
         { Assert.That(Query("  AQUA ",1,"Discovered").Count,Is.EqualTo(1));Assert.That(Query("aqua",0).Count,Is.Zero);Assert.That(Query("missing").Count,Is.Zero); }
         [Test] public void ProducedFormsAndHabitatsUseExistingDefinitions()
-        { var known=Query("Leafkit")[0];var forms=(IList)Value(known,"Forms");Assert.That(forms.Count,Is.EqualTo(5));Assert.That(Value(forms[4],"Level"),Is.EqualTo(80));Assert.That(Value(forms[4],"Stage"),Is.EqualTo(5));Assert.That(Value(known,"HabitatSummary"),Is.EqualTo("Verdant Reach")); }
+        { var known=Query("Leafkit")[0];var forms=(IList)Value(known,"Forms");Assert.That(forms.Count,Is.EqualTo(3));Assert.That(Value(forms[2],"Level"),Is.EqualTo(20));Assert.That(Value(forms[2],"Stage"),Is.EqualTo(3));Assert.That(Value(known,"HabitatSummary"),Is.EqualTo("Verdant Reach")); }
         [Test] public void UnreachedEvolutionStagesStayLockedForOwnedAndSeenSpecies()
         {
             foreach(string name in new[]{"Leafkit","Aquafin"})
@@ -55,14 +55,14 @@ namespace Aevareth.Tests.EditMode
         {
             File.WriteAllText(_path,"{\"version\":10,\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":1080}]}");
             var index=new MonsterCodexIndex(new[]{_land},new[]{_map},new WorldSession(_path).Progress,"leafkit");
-            Assert.That(index.Entries[0].Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,true,false,false,false}));
+            Assert.That(index.Entries[0].Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,true,false}));
         }
         [Test] public void BrowsingNeverWritesProgressOrMarksUnknownCreaturesSeen()
         { string before=File.ReadAllText(_path);Query("",-1,"Undiscovered");Query("Leafkit");Assert.That(File.ReadAllText(_path),Is.EqualTo(before));Assert.That(new WorldSession(_path).Progress.HasSeenMonster("flampio"),Is.False);Assert.Throws<NotSupportedException>(()=>Entries().Clear()); }
         [TestCase(1,1)] [TestCase(20,3)]
         public void AwardedGuardianShowsItsCompanionFormAndEarnedMilestonesWithoutWritingProgress(int level,int stage)
         {
-            _land.Type=MonsterType.AncientGuardian;_land.LockedEvolutionStage=5;
+            _land.Type=MonsterType.AncientGuardian;_land.LockedEvolutionStage=3;
             File.WriteAllText(_path,"{\"version\":"+WorldSession.CurrentSaveVersion+",\"capturedMonsterIds\":[\"leafkit\"],"+
                 "\"experienceCurve\":"+JsonUtility.ToJson(GameBalance.Current.ExperienceCurve)+","+
                 "\"monsterExperience\":[{\"monsterId\":\"leafkit\",\"experience\":"+MonsterGrowth.ExperienceForLevel(level)+"}],"+
@@ -73,29 +73,31 @@ namespace Aevareth.Tests.EditMode
             Assert.That(entry.Owned,Is.True);
             Assert.That(entry.CompanionLevel,Is.EqualTo(level));
             Assert.That(entry.CompanionStage,Is.EqualTo(stage));
-            Assert.That(entry.Forms.Select(form=>form.Stage),Is.EqualTo(new[]{1,2,3,4,5}));
-            Assert.That(entry.Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,stage>=2,stage>=3,false,false}));
-            Assert.That(_land.GetEvolutionStage(1),Is.EqualTo(5),"Companion browsing must preserve the boss's form.");
+            Assert.That(entry.Forms.Select(form=>form.Stage),Is.EqualTo(new[]{1,2,3}));
+            Assert.That(entry.Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,stage>=2,stage>=3}));
+            Assert.That(_land.GetEvolutionStage(1),Is.EqualTo(3),"Companion browsing must preserve the boss's form.");
             Assert.That(File.ReadAllText(_path),Is.EqualTo(saved));
         }
         [Test] public void SeenGuardianLibraryStartsAtItsFirstProducedCompanionForm()
         {
-            _water.Type=MonsterType.AncientGuardian;_water.LockedEvolutionStage=5;_water.EvolutionFront=new Sprite[5];
+            _water.Type=MonsterType.AncientGuardian;_water.LockedEvolutionStage=3;_water.EvolutionFront=new Sprite[3];
             var entry=new MonsterCodexIndex(new[]{_water},new[]{_map},new WorldSession(_path).Progress,string.Empty).Entries[0];
             Assert.That(entry.Discovered,Is.True);Assert.That(entry.Owned,Is.False);
             Assert.That(entry.CompanionStage,Is.EqualTo(1));
-            Assert.That(entry.Forms.Select(form=>form.Stage),Is.EqualTo(new[]{1,2,3,4,5}));
-            Assert.That(entry.Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,false,false,false,false}));
+            Assert.That(entry.Forms.Select(form=>form.Stage),Is.EqualTo(new[]{1,2,3}));
+            Assert.That(entry.Forms.Select(form=>form.Unlocked),Is.EqualTo(new[]{true,false,false}));
         }
         [Test] public void CanonicalEncyclopediaIncludesEveryFamilyAndAvailableForm()
         {
             var catalog=AssetDatabase.FindAssets("t:MonsterDefinition",new[]{"Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters"}).Select(guid=>AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToArray();
-            File.WriteAllText(_path,"{\"version\":10,\"seenMonsterIds\":["+string.Join(",",catalog.Select(m=>"\""+m.Id+"\""))+"]}");
+            string seen = string.Join(",", catalog.Select(monster => "\"" + monster.Id + "\""));
+            string owned = string.Join(",", catalog.Where(monster => monster.IsRetired).Select(monster => "\"" + monster.Id + "\""));
+            File.WriteAllText(_path, "{\"version\":10,\"seenMonsterIds\":[" + seen + "],\"capturedMonsterIds\":[" + owned + "]}");
             var index=new MonsterCodexIndex(catalog,new MapDefinition[0],new WorldSession(_path).Progress,string.Empty);
             Assert.That(index.Entries.Count,Is.EqualTo(catalog.Length));Assert.That(index.Entries.Sum(entry=>entry.Forms.Count),Is.EqualTo(catalog.Sum(monster=>monster.EvolutionFront.Length)));
             foreach(var entry in index.Entries)
             {
-                Assert.That(entry.Forms,Has.Count.EqualTo(5),entry.Id);
+                Assert.That(entry.Forms,Has.Count.EqualTo(3),entry.Id);
                 int stage=entry.Monster.GetEvolutionStage(MonsterGrowth.MaxLevel);
                 Assert.That(AssetDatabase.GetAssetPath(entry.Monster.GetFrontForLevel(MonsterGrowth.MaxLevel)),
                     Does.EndWith("/"+entry.Id+"/stage_"+stage+"/front.png"));

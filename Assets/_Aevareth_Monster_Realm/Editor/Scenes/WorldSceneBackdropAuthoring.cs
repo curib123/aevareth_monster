@@ -30,8 +30,8 @@ namespace Aevareth.Editor
         // The plate's top edge sits above the NPC's bottom edge and just under the monster's feet; the buttons start below it.
         private const float OnboardingPlateTop = .205f;
         private const float OnboardingNpcSink = .08f, LoadingNpcSink = .04f;
-        /// <summary>Only each monster's final (stage 5) form is shown.</summary>
-        private static readonly int[] StageIndexes = { 4 };
+        /// <summary>Only each monster's final (Stage 3) form is shown.</summary>
+        private static readonly int[] StageIndexes = { MonsterGrowth.MaxEvolutionStage - 1 };
         /// <summary>Every native monster of a world is a candidate, so each loading can show a different one.</summary>
         private const int MonstersPerWorld = 12;
 

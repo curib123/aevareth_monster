@@ -264,10 +264,6 @@ PrefabInstance:
       propertyPath: '_tapTargets.Array.data[8]'
       value: 
       objectReference: {fileID: 113830222}
-    - target: {fileID: 839241263736413452, guid: b621db8a29f6c294d92a4a38ed78918b, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -2690792559708188323, guid: d27fe8c9778e64e4293710311641156d, type: 3}
     - target: {fileID: 954456635906189064, guid: b621db8a29f6c294d92a4a38ed78918b, type: 3}
       propertyPath: _passage
       value: 1

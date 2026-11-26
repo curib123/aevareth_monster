@@ -48,11 +48,11 @@ namespace Aevareth.Tests.EditMode
 [Test] public void AncientGuardianVictoryGrantsOnceAtLevelOneAndSurvivesReload()
 {
     _hero.Attack=1000;_enemy.Type=MonsterType.AncientGuardian;_enemy.AcquisitionMethods=MonsterAcquisitionMethods.GuardianVictory;
-    _enemy.LockedEvolutionStage=5;_map.Nodes[0].Level=7;_map.Nodes[0].AllowReplay=true;
+    _enemy.LockedEvolutionStage=3;_map.Nodes[0].Level=7;_map.Nodes[0].AllowReplay=true;
     Load("[]");_world.SelectMap(_map);
     Assert.That(_world.VisitNode(_map,"guardian",1),Is.EqualTo(NodeVisitResult.Battle));
     var battle=_world.CreateBattle("hero",new[]{_hero,_enemy},0);
-    Assert.That(battle.EnemyLevel,Is.EqualTo(7));Assert.That(_enemy.GetEvolutionStage(battle.EnemyLevel),Is.EqualTo(5));
+    Assert.That(battle.EnemyLevel,Is.EqualTo(7));Assert.That(_enemy.GetEvolutionStage(battle.EnemyLevel),Is.EqualTo(3));
     Assert.That(_world.TryBattleAttack(battle),Is.True,_world.LastError);
     Assert.That(battle.Victory,Is.True);Assert.That(_world.Progress.CapturedMonsterIds,Does.Contain(_enemy.Id));
     Assert.That(_world.Progress.GetMonsterLevel(_enemy.Id),Is.EqualTo(1));

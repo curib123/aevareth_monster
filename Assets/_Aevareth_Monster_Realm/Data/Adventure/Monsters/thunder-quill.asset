@@ -15,9 +15,8 @@ MonoBehaviour:
   Id: thunder-quill
   DisplayName: Thunder Quill
   FamilyDescription: Thunder Quill is a root-lightning porcupine of the hybrid element,
-    growing through five distinct forms.
+    growing through three distinct forms.
   Element: 17
-  UltimateRelicId: evolution-relic-stormroot-wilds
   SkillProgression:
   - electric-tidecall-arc
   - air-featherfan-flurry
@@ -37,27 +36,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 03e1d216477c0ae47adb4987db8d96bf, type: 3}
   - {fileID: 21300000, guid: b448ec3e442236843ba0061602bb4c71, type: 3}
   - {fileID: 21300000, guid: 6ba7de0a0f287ab4b911b00d35115deb, type: 3}
-  - {fileID: 21300000, guid: 5afa5c53d1681b6428dcb117d85a701f, type: 3}
-  - {fileID: 21300000, guid: 4fa20817bb19efe44838fa1c4103dff2, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 03e1d216477c0ae47adb4987db8d96bf, type: 3}
   - {fileID: 21300000, guid: b448ec3e442236843ba0061602bb4c71, type: 3}
   - {fileID: 21300000, guid: 6ba7de0a0f287ab4b911b00d35115deb, type: 3}
-  - {fileID: 21300000, guid: 5afa5c53d1681b6428dcb117d85a701f, type: 3}
-  - {fileID: 21300000, guid: 4fa20817bb19efe44838fa1c4103dff2, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -90,4 +73,4 @@ MonoBehaviour:
   AcquiredLevelOverride: 1
   EncounterLevelRule: 0
   AcquiredLevelRule: 0
-  LockedEvolutionStage: 5
+  LockedEvolutionStage: 3

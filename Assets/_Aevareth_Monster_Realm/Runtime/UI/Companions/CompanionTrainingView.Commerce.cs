@@ -122,8 +122,8 @@ namespace Aevareth.UI
         {
             var parent=_evolution.transform.parent;StylePaper(parent.GetComponent<Image>());
             CommerceUi.Text("Evolution Track Title",parent,"Evolution",_commerceTheme,.25f,.74f,.75f,.98f,24,true);
-            _milestones=new Image[5];_milestoneLabels=new Text[5];
-            for(int i=0;i<5;i++)
+            _milestones=new Image[MonsterGrowth.MaxEvolutionStage];_milestoneLabels=new Text[_milestones.Length];
+            for(int i=0;i<_milestones.Length;i++)
             {
                 _milestones[i]=CommerceUi.Art("Produced Form Milestone "+i,parent,_commerceTheme.Circle,0,0,1,1);
                 _milestoneLabels[i]=CommerceUi.Text("Produced Form Level "+i,parent,"",_commerceTheme,0,0,1,1,23);
@@ -147,8 +147,10 @@ namespace Aevareth.UI
                 if(hint!=null)hint.text=NextStatPointHint((MonsterStat)i);
             }
             _passive.text=PassiveRules.Description(_monster.Passive);
-            int count=Mathf.Clamp(_monster.EvolutionFront?.Length??1,1,5);int[] thresholds={1,10,20,40,80};
-            for(int i=0;_milestones!=null&&i<5;i++)
+            var balance=GameBalance.Current;
+            int count=Mathf.Clamp(_monster.EvolutionFront?.Length??1,1,MonsterGrowth.MaxEvolutionStage);
+            int[] thresholds={1,balance.EvolutionTwo,balance.EvolutionThree};
+            for(int i=0;_milestones!=null&&i<_milestones.Length;i++)
             {
                 _milestones[i].gameObject.SetActive(i<count);_milestoneLabels[i].gameObject.SetActive(i<count);if(i>=count)continue;
                 float center=(i+.5f)/count;CommerceUi.Region(_milestones[i].rectTransform,center-.03f,.35f,center+.03f,.72f);

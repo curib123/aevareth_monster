@@ -28,7 +28,7 @@ namespace Aevareth.Tests.EditMode
             try
             {
                 guardian.Type = MonsterType.AncientGuardian; guardian.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
-                guardian.LockedEvolutionStage = 5;
+                guardian.LockedEvolutionStage = 3;
                 map.Id = worldId; map.DisplayName = worldId;
                 map.Nodes = new[] { new MapNodeDefinition { Id = "guardian", Trigger = NodeTrigger.Boss, Level = 7, TrainerMonster = original, AllowReplay = true } };
                 File.WriteAllText(path, "{\"version\":12,\"activeMonsterId\":\"hero\",\"skillSeed\":7,\"inventory\":[]}");

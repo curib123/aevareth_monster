@@ -362,7 +362,7 @@ namespace Aevareth.UI
             StageLabel();
         }
         private void StageLabel() => Set(_stageLabel, StageName(DisplayedStage) + "  ·  Lv. " + DisplayedLevel);
-        private static string StageName(int stage) => stage == 5 ? "Stage 5 · Essence" : "Stage " + stage;
+        private static string StageName(int stage) => "Stage " + stage;
         private string Ribbon(bool complete)
         {
             var text = new StringBuilder(complete ? "COMPLETE · " : (CurrentIndex + 1) + " / " + _records.Count + " · ");

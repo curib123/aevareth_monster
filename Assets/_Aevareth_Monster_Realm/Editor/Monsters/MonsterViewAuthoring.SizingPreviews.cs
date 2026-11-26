@@ -16,7 +16,7 @@ namespace Aevareth.Editor
     public static partial class MonsterViewAuthoring
     {
         private static readonly Vector2Int[] SizingPreviewShapes = { new Vector2Int(540, 960), new Vector2Int(660, 880) };
-        private static readonly int[] SizingPreviewStages = { 1, 5 };
+        private static readonly int[] SizingPreviewStages = { 1, MonsterGrowth.MaxEvolutionStage };
 
         /// <summary>Read-only saved Home, collection and shared-detail camera evidence; twelve images.</summary>
         public static void RenderSizingHomeAndDetails()
@@ -156,7 +156,7 @@ namespace Aevareth.Editor
             File.WriteAllText(Path.Combine(output, "evidence.txt"),
                 "Saved-scene camera previews at 540x960 and 660x880. Full render-target safe area; not device evidence.\n" +
                 "All displayed forms use the current shared sizing policy. Scenes, assets and production saves are not saved.\n" +
-                "Shop stage 5 replaces only the preview Image sprite. Purchase level, price and rules remain the authored values.\n" +
+                "Shop Stage 3 replaces only the preview Image sprite. Purchase level, price and rules remain the authored values.\n" +
                 "Progression uses zero-reward preview receipts at levels 1 and 80; no gameplay rewards are granted.\n");
             return output;
         }

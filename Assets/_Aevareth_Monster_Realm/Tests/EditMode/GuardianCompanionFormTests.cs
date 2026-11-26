@@ -20,8 +20,8 @@ namespace Aevareth.Tests.EditMode
         {
             _directory = Path.Combine(Path.GetTempPath(), "aevareth-guardian-forms-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_directory); _path = Path.Combine(_directory, "world.json");
-            _texture = new Texture2D(5, 1);
-            _stages = Enumerable.Range(0, 5).Select(index =>
+            _texture = new Texture2D(3, 1);
+            _stages = Enumerable.Range(0, 3).Select(index =>
                 Sprite.Create(_texture, new Rect(index, 0, 1, 1), Vector2.one * .5f)).ToArray();
             _guardian = Guardian("guardian-form-test"); _reserve = Guardian("guardian-form-reserve");
             _enemy = Guardian("guardian-form-opponent");
@@ -41,11 +41,11 @@ namespace Aevareth.Tests.EditMode
         {
             var monster = ScriptableObject.CreateInstance<MonsterDefinition>();
             monster.Id = monster.DisplayName = id; monster.Type = MonsterType.AncientGuardian;
-            monster.LockedEvolutionStage = 5; monster.MaxHp = 72; monster.Attack = 12;
+            monster.LockedEvolutionStage = 3; monster.MaxHp = 72; monster.Attack = 12;
             monster.Defence = 6; monster.CritPercent = 5;
             monster.EvolutionFront = monster.EvolutionBack = _stages;
-            monster.Front = monster.Back = _stages[4];
-            monster.BattlePresentation = Enumerable.Range(0, 5).Select(index => {
+            monster.Front = monster.Back = _stages[2];
+            monster.BattlePresentation = Enumerable.Range(0, 3).Select(index => {
                 var presentation = MonsterBattlePresentation.Grounded;
                 presentation.CastPoint = new Vector2(.1f + .1f * index, .5f);
                 return presentation;
@@ -56,14 +56,14 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(1, 1)] [TestCase(9, 1)] [TestCase(10, 2)] [TestCase(20, 3)]
-        [TestCase(40, 4)] [TestCase(79, 4)] [TestCase(80, 4)] [TestCase(100, 4)]
-        public void AnchoredGuardianGrowsAtNormalMilestonesWhileItsOpponentFormStaysFive(int level, int stage)
+        [TestCase(40, 3)] [TestCase(79, 3)] [TestCase(80, 3)] [TestCase(100, 3)]
+        public void AnchoredGuardianGrowsAtNormalMilestonesWhileItsOpponentFormStaysFinal(int level, int stage)
         {
             var session = Session(level);
             Assert.That(_guardian.GetCompanionEvolutionStage(level), Is.EqualTo(stage));
             Assert.That(session.Progress.GetMonsterStage(_guardian), Is.EqualTo(stage));
-            Assert.That(_guardian.GetEvolutionStage(level), Is.EqualTo(5));
-            Assert.That(_guardian.ResolveEvolutionStage(level), Is.EqualTo(5));
+            Assert.That(_guardian.GetEvolutionStage(level), Is.EqualTo(3));
+            Assert.That(_guardian.ResolveEvolutionStage(level), Is.EqualTo(3));
             Assert.That(_guardian.ResolveCompanionEvolutionStage(level, stage), Is.EqualTo(stage));
             Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_guardian), Is.EqualTo(stage));
         }
@@ -73,14 +73,14 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_guardian.GetFrontForStage(1), Is.SameAs(_stages[0]));
             Assert.That(_guardian.GetBackForStage(1), Is.SameAs(_stages[0]));
             Assert.That(_guardian.GetBattlePresentationForStage(1).CastPoint.x, Is.EqualTo(.1f));
-            Assert.That(_guardian.GetFrontForLevel(1), Is.SameAs(_stages[4]));
+            Assert.That(_guardian.GetFrontForLevel(1), Is.SameAs(_stages[2]));
             Assert.That(_guardian.HasEvolutionStage(1), Is.False);
             Assert.That(_guardian.HasCompanionEvolutionStage(1), Is.True);
             Assert.Throws<ArgumentOutOfRangeException>(() => _guardian.ResolveEvolutionStage(1, 1));
             Assert.Throws<ArgumentOutOfRangeException>(() =>
                 new BattleState(_guardian, _reserve, true, 72, 1, 90, playerStage: 1, enemyStage: 1));
             _guardian.EvolutionFront = Array.Empty<Sprite>();
-            Assert.That(_guardian.GetFrontForLevel(1), Is.SameAs(_stages[4]), "Legacy Front-only guardians keep their fallback.");
+            Assert.That(_guardian.GetFrontForLevel(1), Is.SameAs(_stages[2]), "Legacy Front-only guardians keep their fallback.");
         }
 
         [Test] public void FirstFormGuardianUsesAuthoredLevelOneStatsAndStartingSkills()
@@ -101,16 +101,16 @@ namespace Aevareth.Tests.EditMode
             Assert.That(battle.Skills.Select(skill => skill.Id), Is.EqualTo(session.Progress.GetKnownSkillIds(_guardian)));
         }
 
-        [Test] public void LegacyUnanchoredGuardianRetainsItsFifthFormWithoutWritingOnRead()
+        [Test] public void LegacyUnanchoredGuardianUsesItsFinalFormWithoutWritingOnRead()
         {
             var session = Session(1, anchored: false);
             string saved = File.ReadAllText(_path);
-            Assert.That(session.Progress.GetMonsterStage(_guardian), Is.EqualTo(5));
-            Assert.That(session.Progress.GetMonsterStage(_guardian, 10), Is.EqualTo(5));
-            Assert.That(_guardian.ResolveCompanionEvolutionStage(1), Is.EqualTo(5));
+            Assert.That(session.Progress.GetMonsterStage(_guardian), Is.EqualTo(3));
+            Assert.That(session.Progress.GetMonsterStage(_guardian, 10), Is.EqualTo(3));
+            Assert.That(_guardian.ResolveCompanionEvolutionStage(1), Is.EqualTo(3));
             Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
             Assert.That(session.Save(), Is.True, session.LastError);
-            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_guardian), Is.EqualTo(5));
+            Assert.That(new WorldSession(_path).Progress.GetMonsterStage(_guardian), Is.EqualTo(3));
         }
 
         [Test] public void GuardianPartyFormsSurviveSwitchingAndCheckpointRestore()
@@ -128,7 +128,7 @@ namespace Aevareth.Tests.EditMode
         }
 
         [TestCase(1)] [TestCase(2)] [TestCase(3)]
-        public void LegacyGuardianBattleFormsStayFiveAcrossEveryCheckpointFormat(int version)
+        public void LegacyGuardianBattleFormsUseFinalFormAcrossEveryCheckpointFormat(int version)
         {
             var battle = version == 3 ? Party(true) : new BattleState(_guardian, _enemy, false, 72, 1, 1);
             var snapshot = Snapshot(battle);
@@ -137,8 +137,8 @@ namespace Aevareth.Tests.EditMode
             if (snapshot.playerParty != null) foreach (var member in snapshot.playerParty) member.stage = 0;
             Assert.That(snapshot.IsValid, Is.True);
             var restored = Restore(JsonUtility.FromJson<BattleSnapshot>(JsonUtility.ToJson(snapshot)));
-            Assert.That(restored.PlayerStage, Is.EqualTo(5));
-            if (version == 3) Assert.That(restored.GetPartyMember(1).Stage, Is.EqualTo(5));
+            Assert.That(restored.PlayerStage, Is.EqualTo(3));
+            if (version == 3) Assert.That(restored.GetPartyMember(1).Stage, Is.EqualTo(3));
             Assert.That(Snapshot(restored).formVersion, Is.EqualTo(1));
         }
 
@@ -146,8 +146,8 @@ namespace Aevareth.Tests.EditMode
         {
             var battle = new BattleState(_guardian, _enemy, false, 72, 1, 1, playerStage: 1);
             var snapshot = Snapshot(battle);
-            snapshot.playerStage = 3;
-            _guardian.EvolutionFront = new[] { _stages[0], _stages[1] };
+            snapshot.playerStage = 2;
+            _guardian.EvolutionFront = new[] { _stages[0] };
             Assert.That(snapshot.IsValid, Is.True);
             var error = Assert.Throws<TargetInvocationException>(() => Restore(snapshot));
             Assert.That(error.InnerException, Is.InstanceOf<ArgumentOutOfRangeException>());

@@ -127,6 +127,19 @@ namespace Aevareth.Adventure
             player!=null&&player.Valid(version==3&&needsPlayerReplacement)&&enemy!=null&&enemy.IsValid&&
             ValidMoves(playerMoves,0)&&playerMoves.Length>0&&ValidMoves(enemyMoves,0)&&
             (version!=3||(ValidParty()&&ValidEnemyTeam()));
+        internal void ClampRemovedForms()
+        {
+            int maximum = MonsterGrowth.MaxEvolutionStage;
+            playerStage = Math.Min(playerStage, maximum);
+            enemyStage = Math.Min(enemyStage, maximum);
+            if (playerParty != null)
+                foreach (var member in playerParty)
+                    if (member != null) member.stage = Math.Min(member.stage, maximum);
+            if (enemyTeam != null)
+                foreach (var member in enemyTeam)
+                    if (member != null) member.stage = Math.Min(member.stage, maximum);
+        }
+
         private bool ValidStage(int stage) => formVersion == 0 ? stage == 0 : formVersion == 1 && stage >= 1 && stage <= 5;
         private bool ValidEnemyTeam()
         {

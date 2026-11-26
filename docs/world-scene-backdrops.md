@@ -21,7 +21,7 @@ random evolution stage. A shuffled bag shows every scene once before any repeat.
 - Nine worlds use their `<world>-far.png` painting; Verdant Reach uses
   `Art/Battle/grass-battle.png`. NPCs are the world's `NpcPortrait`, `TrainerPortrait`
   and two support portraits (Verdant: Lira).
-- Only a monster's final form (stage 5) is shown. Every native monster of the world is
+- Only a monster's final form (Stage 3) is shown. Every native monster of the world is
   a candidate, and each time a scene is built one is picked at random, never the one
   shown just before, so each loading differs. The catalog references only those
   sprites, so opening a loading screen does not load every monster form. Sizing uses

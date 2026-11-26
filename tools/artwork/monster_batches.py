@@ -212,7 +212,7 @@ def audit(root: Path, cell_size=MIN_CELL, families_per_batch=20, production=True
         definition_guids.add(definition_guid)
         fronts, backs = reference_array(text, "EvolutionFront"), reference_array(text, "EvolutionBack")
         count = len(fronts)
-        require(count in (3, 4, 5) and len(backs) == count == len(entry["stages"]) == entry["finalStage"],
+        require(count == 3 and len(backs) == count == len(entry["stages"]) == entry["finalStage"],
                 "Authoritative stage-count mismatch: " + family_id)
         require([stage["stage"] for stage in entry["stages"]] == list(range(1, count + 1)),
                 "Stage sequence is incomplete or reordered: " + family_id)
@@ -255,7 +255,7 @@ def audit(root: Path, cell_size=MIN_CELL, families_per_batch=20, production=True
                 sourceSnapshotSha256=fingerprint, defaultFacing="Left", minimumCellSize=MIN_CELL,
                 gameplayProtection=protection, preparedCanonicalManifestPath=None, preparedCanonicalManifestSha256=None,
                 summary=dict(families=len(families), stages=sum(f["stageCount"] for f in families), sourcePngs=len(sizes),
-                             sourceBytes=sum(sizes), stageCountDistribution={str(n): sum(f["stageCount"] == n for f in families) for n in (3, 4, 5)},
+                             sourceBytes=sum(sizes), stageCountDistribution={str(n): sum(f["stageCount"] == n for f in families) for n in (3,)},
                              acceptedBatches=0, acceptedSprites=0),
                 reviewPolicy="Automated checks cannot establish anatomy, identity, three-quarter angle or facing. Explicit visual review is mandatory.",
                 families=families, batches=make_batches(families, cell_size, families_per_batch))
@@ -312,6 +312,9 @@ def validate_mapping(manifest, batch):
     family_map = {f["id"]: f for f in manifest["families"]}
     require(2 <= len(set(batch["familyIds"])) == len(batch["familyIds"]) <= 20, "A batch must contain distinct complete families, at most twenty")
     require(all(fid in family_map for fid in batch["familyIds"]), "Unknown batch family")
+    require(all(family_map[fid]["stageCount"] == 3 and
+                [s["stage"] for s in family_map[fid]["stages"]] == [1, 2, 3] for fid in batch["familyIds"]),
+            "Each batch family must contain stages 1, 2 and 3")
     expected = {(fid, s["stage"]) for fid in batch["familyIds"] for s in family_map[fid]["stages"]}
     keys = [(c["familyId"], c["stage"]) for c in batch["cells"]]
     require(len(keys) == len(set(keys)) == batch["spriteCount"] and set(keys) == expected,

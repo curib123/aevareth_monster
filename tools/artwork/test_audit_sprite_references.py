@@ -78,7 +78,7 @@ class SpriteAuditTests(unittest.TestCase):
         self.assertEqual(self.rows()[path]["category"], "review_no_static_reference")
 
     def test_monster_art_is_protected_even_without_reference(self):
-        path = "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_5/front.png"
+        path = "Assets/_Aevareth_Monster_Realm/Art/Monsters/leafkit/stage_3/front.png"
         self.sprite(path, "3" * 32)
         self.assertEqual(self.rows()[path]["category"], "protected_monster_art")
 

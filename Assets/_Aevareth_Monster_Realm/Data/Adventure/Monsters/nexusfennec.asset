@@ -15,9 +15,8 @@ MonoBehaviour:
   Id: nexusfennec
   DisplayName: Nexusfennec
   FamilyDescription: Nexusfennec is a crystal-eared psychic fennec of the hybrid
-    element, growing through five distinct forms.
+    element, growing through three distinct forms.
   Element: 17
-  UltimateRelicId: evolution-relic-psionic-crystal-nexus
   SkillProgression:
   - psychic-psyshard-sigil
   - psychic-mindwave-ripple
@@ -34,27 +33,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6c655afe344189b47930299bac219c38, type: 3}
   - {fileID: 21300000, guid: 5554c1889f6a98a419c65ac56ac0038e, type: 3}
   - {fileID: 21300000, guid: 100ee7c50e52aee49aaf7045c892e4f1, type: 3}
-  - {fileID: 21300000, guid: 4cd12efd598f81b4aab9e89968574990, type: 3}
-  - {fileID: 21300000, guid: fa4788a451742ea4588ce44fba55fd6e, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 6c655afe344189b47930299bac219c38, type: 3}
   - {fileID: 21300000, guid: 5554c1889f6a98a419c65ac56ac0038e, type: 3}
   - {fileID: 21300000, guid: 100ee7c50e52aee49aaf7045c892e4f1, type: 3}
-  - {fileID: 21300000, guid: 4cd12efd598f81b4aab9e89968574990, type: 3}
-  - {fileID: 21300000, guid: fa4788a451742ea4588ce44fba55fd6e, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

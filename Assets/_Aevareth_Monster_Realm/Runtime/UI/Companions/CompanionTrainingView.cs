@@ -414,14 +414,13 @@ namespace Aevareth.UI
 
         private static string GrowthMilestoneSummary(MonsterDefinition monster, int level)
         {
-            int count = Mathf.Clamp(monster.EvolutionFront?.Length ?? 1, 1, 5);
+            int count = Mathf.Clamp(monster.EvolutionFront?.Length ?? 1, 1, MonsterGrowth.MaxEvolutionStage);
             var balance = GameBalance.Current;
-            int[] levels = { balance.EvolutionTwo, balance.EvolutionThree, balance.EvolutionFour, balance.EvolutionFive };
+            int[] levels = { balance.EvolutionTwo, balance.EvolutionThree };
             var text = new StringBuilder("GROWTH MILESTONES\n");
             for (int i = 1; i < count; i++)
                 text.Append("Lv. ").Append(levels[i - 1]).Append(" · +5 points")
                     .Append(level >= levels[i - 1] ? " · Reached" : " · Ahead").Append('\n');
-            if (monster.CanUltimateEvolve) text.Append("Stage 4 · Final evolution\nStage 5 · Matching evolution relic required\n");
             text.Append("Each new level also grants one point.");
             return text.ToString();
         }

@@ -24,7 +24,7 @@ class ReviewedUpdateTests(unittest.TestCase):
         definition = self.root / batches.DEFINITIONS / "fixture.asset"
         definition.parent.mkdir(parents=True)
         refs, entries, stages = [], [], []
-        for stage in range(1, 6):
+        for stage in range(1, 4):
             path = f"{batches.ART}/fixture/stage_{stage}/front.png"
             original = self.root / path
             original.parent.mkdir(parents=True)
@@ -79,7 +79,7 @@ class ReviewedUpdateTests(unittest.TestCase):
                              (self.root / stage["acceptedPath"]).read_bytes())
 
     def test_missing_stage_blocks_the_whole_update_without_creating_output(self):
-        (self.staging / "Water/Fixture/stage-5.png").unlink()
+        (self.staging / "Water/Fixture/stage-3.png").unlink()
         with self.assertRaisesRegex(batches.ValidationError, "Missing generated"):
             self.prepare()
         self.assertFalse(self.output.exists())
@@ -92,11 +92,11 @@ class ReviewedUpdateTests(unittest.TestCase):
         original = json.loads((self.root / batches.ART / "manifest.json").read_text())["monsters"][0]
         plan = self.prepare()
         updated = json.loads((self.output / "canonical-manifest.json").read_text())["monsters"][0]
-        self.assertEqual([5], [stage["stage"] for stage in plan["families"][0]["stages"]])
+        self.assertEqual([3], [stage["stage"] for stage in plan["families"][0]["stages"]])
         self.assertEqual(original["name"], updated["name"])
-        self.assertEqual(original["stages"][:4], updated["stages"][:4])
-        self.assertEqual(original["stages"][4]["name"], updated["stages"][4]["name"])
-        self.assertIn("sha256", updated["stages"][4]["inspection"]["canonical"])
+        self.assertEqual(original["stages"][:2], updated["stages"][:2])
+        self.assertEqual(original["stages"][2]["name"], updated["stages"][2]["name"])
+        self.assertIn("sha256", updated["stages"][2]["inspection"]["canonical"])
 
     def test_new_land_family_preserves_the_original_and_uses_distinct_terra_key(self):
         mapping = json.loads(self.mapping_path.read_text())

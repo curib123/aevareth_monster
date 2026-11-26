@@ -17,7 +17,6 @@ MonoBehaviour:
   FamilyDescription: A legendary desert jackal whose final form carries a golden
     staff.
   Element: 10
-  UltimateRelicId:
   SkillProgression:
   - terra-scree-skip
   - light-sunpierce-ray
@@ -34,27 +33,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fc68d852c196a6343b8d82e5245d4bfb, type: 3}
   - {fileID: 21300000, guid: 4fb12f706a925394fbe9addeaa819785, type: 3}
   - {fileID: 21300000, guid: 30eff4d85ff0d22458f15fe17fb79f59, type: 3}
-  - {fileID: 21300000, guid: b41a0215ec72ae640bf2999a97fb3c47, type: 3}
-  - {fileID: 21300000, guid: 71f9357b7f2c9d246b643319b932bd8a, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: fc68d852c196a6343b8d82e5245d4bfb, type: 3}
   - {fileID: 21300000, guid: 4fb12f706a925394fbe9addeaa819785, type: 3}
   - {fileID: 21300000, guid: 30eff4d85ff0d22458f15fe17fb79f59, type: 3}
-  - {fileID: 21300000, guid: b41a0215ec72ae640bf2999a97fb3c47, type: 3}
-  - {fileID: 21300000, guid: 71f9357b7f2c9d246b643319b932bd8a, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

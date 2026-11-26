@@ -110,11 +110,9 @@ generation, progression, validation and the native test gate.
 
 ## Guardian companions (world schema 20)
 
-New guardian victory rewards reuse `monsterForms` with a Stage 1, level-1 anchor, while guardian
-opponents retain their forced fifth form. The schema advances to 20 even though the field shape
-is unchanged: older clients must reject these saves instead of silently restoring a newly earned
-companion to Stage 5 or rejecting its low-form player battle checkpoint. Versions 1–19 remain
-readable; existing unanchored guardians retain Stage 5 and their earned training.
+Schema 20 introduced Stage 1, level-1 `monsterForms` anchors for newly rewarded Guardians.
+The version protected those anchors and battle checkpoints from older clients that forced
+all Guardians to their final form. Schema 22 now uses Stage 3 as that final form.
 
 Guardian ownership, form, starting skills, recovery state and `guardian-monster:<species>` claim
 commit with the successful battle result. A failed save publishes none of the candidate rewards.
@@ -167,3 +165,10 @@ idempotent, and are meant for a closed batch Editor with
 
 Not covered by automation: the Android Storage Access Framework dialogs
 (requires a device), and visual review on physical screens.
+
+## Three-stage evolution (world schema 22)
+
+Old Stage 4 and 5 form anchors and battle checkpoint entries load as Stage 3. The
+migration clears removed stage reveals and removes evolution relics from inventory.
+Levels, training points, item receipts and the suspended battle turn are preserved.
+The original document stays intact until the next successful save.

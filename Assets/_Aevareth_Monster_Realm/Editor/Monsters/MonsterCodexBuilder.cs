@@ -83,7 +83,7 @@ namespace Aevareth.Editor
             Button backArt=Button("CodexBackArtButton",detail,"VIEW BACK");
             Button train=CommerceUi.Button("CodexTrainButton",detail,"Train & skills",CommerceUiTheme.Load(),0,0,1,1,null);
             Text formLabel=Label("CodexFormLabel",detail,string.Empty,24);
-            var forms=new Button[5];for(int i=0;i<forms.Length;i++){forms[i]=Button("CodexForm_"+(i+1),detail,"STAGE "+(i+1));forms[i].GetComponentInChildren<Text>().fontSize=22;}
+            var forms=new Button[MonsterGrowth.MaxEvolutionStage];for(int i=0;i<forms.Length;i++){forms[i]=Button("CodexForm_"+(i+1),detail,"STAGE "+(i+1));forms[i].GetComponentInChildren<Text>().fontSize=22;}
             Text body=Label("CodexDetailBody",detail,string.Empty,26);body.alignment=TextAnchor.MiddleCenter;body.horizontalOverflow=HorizontalWrapMode.Wrap;
             Text stats=Label("CodexDetailStats",detail,string.Empty,27);stats.alignment=TextAnchor.MiddleCenter;
             Text equippedLabel=Label("CodexEquippedLabel",detail,"EQUIPPED",26,true);equippedLabel.alignment=TextAnchor.MiddleLeft;equippedLabel.color=Gold;

@@ -1383,8 +1383,7 @@ namespace Aevareth.UI
             int previousStage = _world != null ? _world.Progress.GetMonsterStage(player, previousLevel) : player.GetEvolutionStage(previousLevel);
             if (stage > previousStage)
                 stats = $"EVOLVED TO STAGE {stage}!  HP {hp}    OFF {attack}";
-            int stageCount = Math.Max(1, player.EvolutionFront?.Length ?? 0);
-            int points = Math.Max(0, MonsterGrowth.PointBudget(level, stageCount) - MonsterGrowth.PointBudget(previousLevel, stageCount));
+            int points = Math.Max(0, MonsterGrowth.PointBudget(level) - MonsterGrowth.PointBudget(previousLevel));
             string pointsText = points == 1 ? "stat point earned" : "stat points earned";
             SetText(_growthSummary, $"{name} +{Math.Max(0, awarded)} XP  ·  {levelChange}\n{stats}\n+{points} {pointsText} · Train from Growth / Skills on Home");
             bool atCap = level >= MonsterGrowth.MaxLevel;

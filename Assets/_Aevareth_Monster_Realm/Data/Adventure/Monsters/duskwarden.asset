@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: duskwarden
   DisplayName: Duskwarden
   FamilyDescription: Duskwarden is a shadow jackal of the dark element, growing through
-    five distinct forms.
+    three distinct forms.
   Element: 7
   SkillProgression:
   - dark-gloomshard-spread
@@ -36,27 +36,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 73e6ea9ed7cfd4645961f6338f5d2b3f, type: 3}
   - {fileID: 21300000, guid: 476026536d5141a4496afb97b8f672bc, type: 3}
   - {fileID: 21300000, guid: a5f94dfaaa169954f9d9fd51d0169ccc, type: 3}
-  - {fileID: 21300000, guid: b21673cfc184e78418e5474c2f5c33f4, type: 3}
-  - {fileID: 21300000, guid: 322c5969d48893b4aa301450080c3eeb, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 73e6ea9ed7cfd4645961f6338f5d2b3f, type: 3}
   - {fileID: 21300000, guid: 476026536d5141a4496afb97b8f672bc, type: 3}
   - {fileID: 21300000, guid: a5f94dfaaa169954f9d9fd51d0169ccc, type: 3}
-  - {fileID: 21300000, guid: b21673cfc184e78418e5474c2f5c33f4, type: 3}
-  - {fileID: 21300000, guid: 322c5969d48893b4aa301450080c3eeb, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -87,4 +71,4 @@ MonoBehaviour:
   ShopPriceCurrency: 0
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
-  LockedEvolutionStage: 5
+  LockedEvolutionStage: 3

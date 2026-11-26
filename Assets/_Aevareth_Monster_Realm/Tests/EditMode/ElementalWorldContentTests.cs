@@ -85,13 +85,13 @@ namespace Aevareth.Tests.EditMode
             Assert.That(guardian.Type, Is.EqualTo(MonsterType.AncientGuardian));
             Assert.That(guardian.Element, Is.EqualTo(map.Element));
             Assert.That(guardian.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.GuardianVictory));
-            Assert.That(guardian.LockedEvolutionStage, Is.EqualTo(5));
+            Assert.That(guardian.LockedEvolutionStage, Is.EqualTo(3));
             Assert.That(guardian.AcquiredLevelOverride, Is.EqualTo(1));
             Assert.That(guardian.EncounterLevelOverride, Is.EqualTo(0));
-            Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(5));
-            Assert.That(guardian.EvolutionBack, Has.Length.EqualTo(5));
-            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[4]));
-            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[4]));
+            Assert.That(guardian.EvolutionFront, Has.Length.EqualTo(3));
+            Assert.That(guardian.EvolutionBack, Has.Length.EqualTo(3));
+            Assert.That(guardian.GetFrontForLevel(boss.Level), Is.SameAs(guardian.EvolutionFront[2]));
+            Assert.That(guardian.GetBackForLevel(boss.Level), Is.SameAs(guardian.EvolutionBack[2]));
             var secrets = map.Nodes.Where(node => node != null && node.Trigger == NodeTrigger.Wild &&
                 (node.WildPool ?? Array.Empty<MonsterDefinition>()).Any(monster => monster != null && monster.Type == MonsterType.Legendary)).ToArray();
             Assert.That(secrets, Has.Length.EqualTo(1), "Existing postgame native-species investigations remain separate from the canonical hidden Legendary.");

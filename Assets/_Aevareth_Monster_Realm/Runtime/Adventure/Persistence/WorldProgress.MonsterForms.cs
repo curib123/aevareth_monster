@@ -16,24 +16,12 @@ namespace Aevareth.Adventure
             int currentLevel = MonsterGrowth.ClampLevel(level ?? GetMonsterLevel(monster.Id));
             if ((monster.Type != MonsterType.AncientGuardian && monster.LockedEvolutionStage > 0) || string.IsNullOrEmpty(monster.Id) ||
                 !_monsterForms.TryGetValue(monster.Id, out var anchor)) return monster.GetEvolutionStage(currentLevel);
-            if (anchor.stage == 5 && monster.CanUltimateEvolve)
-                return currentLevel >= anchor.level ? 5 : monster.GetCompanionEvolutionStage(currentLevel);
-            if (anchor.stage == 5 && !monster.HasCompanionEvolutionStage(5))
-                return monster.GetCompanionEvolutionStage(currentLevel);
             int eligibleStage = monster.GetCompanionEvolutionStage(currentLevel);
 
             // A captured form keeps its identity; each later earned level can advance at most one form.
             int stage = Math.Max(anchor.stage, Math.Min(eligibleStage,
                 anchor.stage + Math.Max(0, currentLevel - anchor.level)));
             return monster.ResolveCompanionEvolutionStage(currentLevel, stage);
-        }
-
-        internal void UnlockUltimateForm(MonsterDefinition monster)
-        {
-            if (monster == null || !monster.CanUltimateEvolve || GetMonsterStage(monster) != 4)
-                throw new InvalidOperationException("Only a stage four companion with ultimate artwork can evolve.");
-            _monsterForms[monster.Id] = new MonsterFormAnchor
-                { monsterId = monster.Id, stage = 5, level = GetMonsterLevel(monster.Id) };
         }
 
         internal void SetCapturedMonsterForm(MonsterDefinition monster, int stage, int actualAcquiredLevel)

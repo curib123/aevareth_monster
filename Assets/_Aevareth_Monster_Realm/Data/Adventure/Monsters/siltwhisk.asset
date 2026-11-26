@@ -16,7 +16,6 @@ MonoBehaviour:
   DisplayName: Siltwhisk
   FamilyDescription: A sand fox whose golden tails flare like a dune in sunlight.
   Element: 10
-  UltimateRelicId:
   SkillProgression:
   - terra-scree-skip
   - terra-silt-burden
@@ -33,27 +32,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 4befb5ed3ce4baa45b1de7871eeb878b, type: 3}
   - {fileID: 21300000, guid: b350c0a52c226944193ebffa338f5cda, type: 3}
   - {fileID: 21300000, guid: ee67c7887a454de4286c54d25355ed15, type: 3}
-  - {fileID: 21300000, guid: 2499e49f4af87674fa04ef0f0503013b, type: 3}
-  - {fileID: 21300000, guid: 63d094b472a543e48b163d67aa827e10, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 4befb5ed3ce4baa45b1de7871eeb878b, type: 3}
   - {fileID: 21300000, guid: b350c0a52c226944193ebffa338f5cda, type: 3}
   - {fileID: 21300000, guid: ee67c7887a454de4286c54d25355ed15, type: 3}
-  - {fileID: 21300000, guid: 2499e49f4af87674fa04ef0f0503013b, type: 3}
-  - {fileID: 21300000, guid: 63d094b472a543e48b163d67aa827e10, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}

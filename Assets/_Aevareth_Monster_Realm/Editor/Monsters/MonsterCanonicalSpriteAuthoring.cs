@@ -279,9 +279,9 @@ namespace Aevareth.Editor
             var spriteNames = new HashSet<string>(StringComparer.Ordinal);
             foreach (var family in manifest.families)
             {
-                if (family == null || !ValidId(family.id) || !familyIds.Add(family.id) || family.stageCount < 3 || family.stageCount > 5 ||
+                if (family == null || !ValidId(family.id) || !familyIds.Add(family.id) || family.stageCount != MonsterGrowth.MaxEvolutionStage ||
                     family.stages == null || family.stages.Length != family.stageCount)
-                    throw new InvalidOperationException("Each unique family must retain exactly its authoritative three, four or five stages.");
+                    throw new InvalidOperationException("Each unique family must retain exactly three stages.");
                 for (int i = 0; i < family.stages.Length; i++)
                 {
                     var stage = family.stages[i];

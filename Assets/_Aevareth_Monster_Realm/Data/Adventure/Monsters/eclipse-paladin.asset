@@ -15,9 +15,8 @@ MonoBehaviour:
   Id: eclipse-paladin
   DisplayName: Eclipse Paladin
   FamilyDescription: Eclipse Paladin is a lunar atlas moth of the hybrid element,
-    growing through five distinct forms.
+    growing through three distinct forms.
   Element: 17
-  UltimateRelicId: evolution-relic-eclipse-eternum
   SkillProgression:
   - dark-gloomshard-spread
   - dark-eclipse-shroud
@@ -37,27 +36,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 22b4b4f21da73a54584ecbc2b97a4f1d, type: 3}
   - {fileID: 21300000, guid: 0aef68812776d914180f42d8266d37f9, type: 3}
   - {fileID: 21300000, guid: 9011caac2a550d7428c7226cb986be29, type: 3}
-  - {fileID: 21300000, guid: 6e0b155b5a6a86c4895c22c2634062a4, type: 3}
-  - {fileID: 21300000, guid: 33233ce386e6e5244b527771ca1cd4d8, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 22b4b4f21da73a54584ecbc2b97a4f1d, type: 3}
   - {fileID: 21300000, guid: 0aef68812776d914180f42d8266d37f9, type: 3}
   - {fileID: 21300000, guid: 9011caac2a550d7428c7226cb986be29, type: 3}
-  - {fileID: 21300000, guid: 6e0b155b5a6a86c4895c22c2634062a4, type: 3}
-  - {fileID: 21300000, guid: 33233ce386e6e5244b527771ca1cd4d8, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -90,4 +73,4 @@ MonoBehaviour:
   AcquiredLevelOverride: 1
   EncounterLevelRule: 0
   AcquiredLevelRule: 0
-  LockedEvolutionStage: 5
+  LockedEvolutionStage: 3

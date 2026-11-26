@@ -15,9 +15,7 @@ from Stage 1 through that monster's maximum eligible stage. The default mileston
 | --- | --- |
 | 1–9 | Stage 1 |
 | 10–19 | Stages 1–2 |
-| 20–39 | Stages 1–3 |
-| 40–79 | Stages 1–4 |
-| 80–100 | Stages 1–5 |
+| 20–100 | Stages 1–3 |
 
 Families stop at their produced form count. `LockedEvolutionStage` and Ancient Guardian
 overrides retain their fixed encounter forms. Newly earned guardian companions use the separate
@@ -25,10 +23,9 @@ overrides retain their fixed encounter forms. Newly earned guardian companions u
 is applied before the form cap; the world's suggested level cannot bypass a species' actual
 level policy.
 
-`GameBalance.WildEvolutionStageWeights` contains five weights, initially `10, 15, 20, 25, 30`.
-At level 80 and above these are 10%, 15%, 20%, 25% and 30%. At level 40, Stage 5 is excluded;
-the remaining weights total 70. Stages 1–4 then have probabilities 10/70, 15/70, 20/70 and 25/70.
-Each `MapNodeDefinition.WildEvolutionStageWeights` can override the five values for its habitat.
+`GameBalance.WildEvolutionStageWeights` defaults to `10, 15, 20`. At level 20 and above,
+the Stage 1–3 probabilities are 10/45, 15/45, and 20/45.
+Each `MapNodeDefinition.WildEvolutionStageWeights` can override the three values for its habitat.
 An empty override uses the global values. Weights must be integers from 0 through 10,000, with a
 positive Stage 1 weight so every level has an eligible outcome. A zero weight excludes that
 stage. Invalid node overrides block new battle entry.
@@ -58,7 +55,7 @@ The saved form anchor contains `monsterId`, `stage` and the actual acquired `lev
 `WorldProgress.GetMonsterStage` retains that stage at the acquisition level. Each later earned
 level can advance one form, capped by normal level eligibility and the family's available
 forms. For example, a new level-90 Stage 1 capture is Stage 1 at level 90, Stage 2 at 91,
-Stage 3 at 92, Stage 4 at 93 and Stage 5 at 94. EXP that does not gain a level never advances
+and Stage 3 at 92. EXP that does not gain a level never advances
 the form. A level-100 low-form capture retains its form because there are no further levels.
 
 A captured form above its acquired level's ordinary cap is preserved for existing acquisition
@@ -73,7 +70,8 @@ owned form. Codex form browsing remains a read-only preview.
 
 Stats, learned/equipped skills and stat-point budgets remain level-based. Catch-up evolution
 does not award another five-point milestone bonus. Durable progression receipts record the
-actual new stages; presenting or resuming them never grants EXP or points again.
+actual new stages. Presenting or resuming them never grants EXP or points again.
+Levels 40 and 80 still grant their training-point bonuses.
 
 ## Persistence and presentation
 
@@ -86,7 +84,8 @@ normal writes through the existing load-error behavior.
 Battle snapshots retain their existing single/party versions and add `formVersion = 1`,
 `playerStage`, `enemyStage`, and per-party/per-team stages. Legacy `formVersion = 0` checkpoints
 derive their forms from their saved levels. New checkpoints preserve explicit forms through
-switches, item turns and reload; unavailable or inconsistent saved forms cannot silently change.
+switches, item turns and reload. Schema 22 maps saved Stage 4 and 5 forms to Stage 3,
+including suspended battles. It clears pending reveals for removed stages.
 
 The existing platformer presenter updates registered monster artwork sockets from the same
 preview. It keeps their ground contact and uses the shared `MonsterStageSizing` policy. NPCs,
@@ -119,7 +118,3 @@ verify a high-level low-form wild actor, entry/cancel/reentry, battle reload, ca
 and the next earned-level evolution. Include an actor that becomes visible after walking from
 another copy and a failed-save retry. Check that body grounding and effect attachment positions
 match the selected form.
-
-This change was prepared in a source-only workspace. Syntax parsing and whitespace checks
-were available; Unity compilation, native EditMode/PlayMode, camera and device validation were
-not run there. Those native checks remain the merge gate.

@@ -64,9 +64,9 @@ namespace Aevareth.Editor
                     (family.isNew && (family.artOnly ||
                         (family.type != 0 && family.type != 2 && string.IsNullOrEmpty(family.guardianWorldId)))) ||
                     family.stages == null || family.stages.Length == 0 ||
-                    family.stages.Any(stage => stage == null || stage.stage < 1 || stage.stage > 5) ||
+                    family.stages.Any(stage => stage == null || stage.stage < 1 || stage.stage > MonsterGrowth.MaxEvolutionStage) ||
                     !family.stages.Select(stage => stage.stage).SequenceEqual(family.stages.Select(stage => stage.stage).Distinct().OrderBy(stage => stage)) ||
-                    (!family.artOnly && family.stages.Length != 5))
+                    (!family.artOnly && family.stages.Length != MonsterGrowth.MaxEvolutionStage))
                     throw new InvalidOperationException("Invalid family identity, classification or reviewed stage mapping.");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.definitionPath);
                 if (family.isNew)
@@ -78,7 +78,7 @@ namespace Aevareth.Editor
                 {
                     RequireHash(family.definitionPath, family.definitionSha256);
                     if (monster == null || monster.Id != family.id || AssetDatabase.AssetPathToGUID(family.definitionPath) != family.definitionGuid ||
-                        (int)monster.Element != family.element || (int)monster.Type != family.type || monster.EvolutionFront.Length != 5)
+                        (int)monster.Element != family.element || (int)monster.Type != family.type || monster.EvolutionFront.Length != MonsterGrowth.MaxEvolutionStage)
                         throw new InvalidOperationException("The existing family identity or rules changed: " + family.id);
                 }
                 if (!string.IsNullOrEmpty(family.worldId))
@@ -164,7 +164,7 @@ namespace Aevareth.Editor
                 var additions = CreateUpdatedDefinitions(plan, prior, created);
                 var boundsPlan = new Admission { Manifest = new Manifest { families = plan.families.Select(family => new Family
                 {
-                    id = family.id, definitionPath = family.definitionPath, stageCount = 5,
+                    id = family.id, definitionPath = family.definitionPath, stageCount = MonsterGrowth.MaxEvolutionStage,
                     stages = family.stages.Select(stage => new Stage { stage = stage.stage, front = stage.front, back = stage.front }).ToArray()
                 }).ToArray() } };
                 RefreshBoundsAndSizing(boundsPlan, archive, archived, modified);

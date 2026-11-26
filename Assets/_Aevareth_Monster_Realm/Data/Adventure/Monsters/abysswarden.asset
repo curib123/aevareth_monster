@@ -35,27 +35,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
   - {fileID: 21300000, guid: 2efa658e8c09702488bf577051fa2ac3, type: 3}
   - {fileID: 21300000, guid: 808629ed7f296e54d936078170cfd5fa, type: 3}
-  - {fileID: 21300000, guid: ba974ed76b58d154da8b36759cbd274e, type: 3}
-  - {fileID: 21300000, guid: 1d5ce81b305bdea4a9a943742a5625a8, type: 3}
   EvolutionBack:
   - {fileID: 21300000, guid: 47364a4253b466c4e9bc1910a6a17324, type: 3}
   - {fileID: 21300000, guid: 2efa658e8c09702488bf577051fa2ac3, type: 3}
   - {fileID: 21300000, guid: 808629ed7f296e54d936078170cfd5fa, type: 3}
-  - {fileID: 21300000, guid: ba974ed76b58d154da8b36759cbd274e, type: 3}
-  - {fileID: 21300000, guid: 1d5ce81b305bdea4a9a943742a5625a8, type: 3}
   BattlePresentation:
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
-  - DefaultFacing: 0
-    CastPoint: {x: 0.28, y: 0.55}
-    HitPoint: {x: 0.5, y: 0.5}
-    HoverHeight: 0
-    ShadowScale: {x: 0.65, y: 0.13}
-    ShadowOpacity: 0.24
   - DefaultFacing: 0
     CastPoint: {x: 0.28, y: 0.55}
     HitPoint: {x: 0.5, y: 0.5}
@@ -86,4 +70,4 @@ MonoBehaviour:
   ShopPriceCurrency: 0
   EncounterLevelOverride: 0
   AcquiredLevelOverride: 1
-  LockedEvolutionStage: 5
+  LockedEvolutionStage: 3
