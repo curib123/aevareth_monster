@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: shalecrest
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: shalecrest
-  DisplayName: Shalecrest
-  FamilyDescription: Shalecrest is a shale-armored lizard of the land element, growing
-    through five distinct forms.
+  DisplayName: Dunebloom
+  FamilyDescription: A rose-gem fennec that threads ribbons of warm sand through its sweeping tails.
   Element: 10
   UltimateRelicId: 
   SkillProgression:

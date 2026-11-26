@@ -267,3 +267,17 @@ Windows batch Battle camera rendered all 475 forms on both sides and captured 38
 additional portrait frames. All 18 revised sprites matched the approved artwork
 in the camera renders after atlas repacking. The offline artwork suite passed 37
 cases. Evidence is under `Logs/MonsterAudit20261126/`.
+
+## Terra Crown Badlands Land roster
+
+The uploaded 7680 × 4320 sheet supplies the three active stages of Dunebloom,
+Siltwhisk, Duskjackal, Ambercrest and Sandcoil, from left to right. The fifteen
+cells share one scale and the canonical 768 × 1024 canvas, with their feet or
+coils on the same baseline. The original sheet, slice receipt, and the previous
+Shalecrest artwork and metadata are in
+`tools/artwork/monster-batches/archive/20261127-land-grid/`.
+
+Dunebloom keeps the `shalecrest` identity, ownership records, and existing
+campaign boss assignment. Each of the five species has its own repeatable wild
+habitat in the existing Terra Crown course. The habitats use the same active
+stage cap and capture rules as the other wild encounters.

@@ -1,0 +1,286 @@
+{
+  "source": "desert_monsters_8k_slice_grid.png",
+  "sha256": "046ae02eca9dfb3bc2eaf06cde309c4b6b5d096e83d807adaea21d69e95230c5",
+  "cellSize": [
+    1536,
+    1440
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "groundY": 828,
+  "scale": 0.5991489361702128,
+  "families": [
+    {
+      "id": "shalecrest",
+      "name": "Dunebloom",
+      "stage": 1,
+      "cell": [
+        0,
+        0,
+        1536,
+        1440
+      ],
+      "sourceVisibleBounds": [
+        460,
+        780,
+        1075,
+        1344
+      ],
+      "sha256": "62ec78b6b61698ba34482c35ef46da2e26bdf4352eb9bdfd13c8c16070fab53c"
+    },
+    {
+      "id": "shalecrest",
+      "name": "Dunebloom",
+      "stage": 2,
+      "cell": [
+        0,
+        1440,
+        1536,
+        2880
+      ],
+      "sourceVisibleBounds": [
+        392,
+        556,
+        1143,
+        1344
+      ],
+      "sha256": "c8f4a010aa6dba1e5524e5b21014d7a2741cef0e8c4b79f3c6c5b6b87e0a0a46"
+    },
+    {
+      "id": "shalecrest",
+      "name": "Dunebloom",
+      "stage": 3,
+      "cell": [
+        0,
+        2880,
+        1536,
+        4320
+      ],
+      "sourceVisibleBounds": [
+        197,
+        382,
+        1338,
+        1344
+      ],
+      "sha256": "f6b506f7e8a969052ddc5cc47cf95a035bef1a1f0be4cfaabe3dbbc978438c57"
+    },
+    {
+      "id": "siltwhisk",
+      "name": "Siltwhisk",
+      "stage": 1,
+      "cell": [
+        1536,
+        0,
+        3072,
+        1440
+      ],
+      "sourceVisibleBounds": [
+        460,
+        824,
+        1075,
+        1344
+      ],
+      "sha256": "a49478496ab70d7ed237a5be9f2968a334103e34cc65b218ccd4578c681c4f62"
+    },
+    {
+      "id": "siltwhisk",
+      "name": "Siltwhisk",
+      "stage": 2,
+      "cell": [
+        1536,
+        1440,
+        3072,
+        2880
+      ],
+      "sourceVisibleBounds": [
+        390,
+        556,
+        1145,
+        1344
+      ],
+      "sha256": "d4b969cf188010e5e5982c6a6665733e5d12dfe1c05036b3a9069b7988cca1c7"
+    },
+    {
+      "id": "siltwhisk",
+      "name": "Siltwhisk",
+      "stage": 3,
+      "cell": [
+        1536,
+        2880,
+        3072,
+        4320
+      ],
+      "sourceVisibleBounds": [
+        183,
+        418,
+        1353,
+        1344
+      ],
+      "sha256": "6cdc45af95a561230cb3c8e44ba40799d9d24bb3b52bcf560a044aea2d40f36f"
+    },
+    {
+      "id": "dunelarva",
+      "name": "Duskjackal",
+      "stage": 1,
+      "cell": [
+        3072,
+        0,
+        4608,
+        1440
+      ],
+      "sourceVisibleBounds": [
+        474,
+        709,
+        1062,
+        1344
+      ],
+      "sha256": "acfd69ddbbf73cfa962a3ad21a8d00f6552fb1d8772aa23c8106d81b69adbd9f"
+    },
+    {
+      "id": "dunelarva",
+      "name": "Duskjackal",
+      "stage": 2,
+      "cell": [
+        3072,
+        1440,
+        4608,
+        2880
+      ],
+      "sourceVisibleBounds": [
+        358,
+        422,
+        1177,
+        1344
+      ],
+      "sha256": "f640bc1786824a04fc1a70c21e79fe4196157affd728a97c851ad3cc90beae77"
+    },
+    {
+      "id": "dunelarva",
+      "name": "Duskjackal",
+      "stage": 3,
+      "cell": [
+        3072,
+        2880,
+        4608,
+        4320
+      ],
+      "sourceVisibleBounds": [
+        180,
+        189,
+        1355,
+        1344
+      ],
+      "sha256": "2eab4c38b7f57b0135aa811f9e65d010a64c11b9418b51033a7360eda12ee5d8"
+    },
+    {
+      "id": "relicub",
+      "name": "Ambercrest",
+      "stage": 1,
+      "cell": [
+        4608,
+        0,
+        6144,
+        1440
+      ],
+      "sourceVisibleBounds": [
+        494,
+        780,
+        1042,
+        1344
+      ],
+      "sha256": "58cb4da88f17e9fddcbd1ffff9fca238f6441fe2fe1b75c15cd64e80b938a490"
+    },
+    {
+      "id": "relicub",
+      "name": "Ambercrest",
+      "stage": 2,
+      "cell": [
+        4608,
+        1440,
+        6144,
+        2880
+      ],
+      "sourceVisibleBounds": [
+        407,
+        547,
+        1129,
+        1344
+      ],
+      "sha256": "78a4557b321c99cb444e0bfdc35981e706ab05e567ba44b6ae02c1aae7092ee2"
+    },
+    {
+      "id": "relicub",
+      "name": "Ambercrest",
+      "stage": 3,
+      "cell": [
+        4608,
+        2880,
+        6144,
+        4320
+      ],
+      "sourceVisibleBounds": [
+        199,
+        311,
+        1336,
+        1344
+      ],
+      "sha256": "d38e81de5cf229bf06ce32c2c3e11d6d210ef177067e7234be4f04b8fb3a43f7"
+    },
+    {
+      "id": "dawnfen",
+      "name": "Sandcoil",
+      "stage": 1,
+      "cell": [
+        6144,
+        0,
+        7680,
+        1440
+      ],
+      "sourceVisibleBounds": [
+        501,
+        704,
+        1034,
+        1344
+      ],
+      "sha256": "81d666036f80c6fdd99dc593219ffc652a1c47334d016309dec084a9c2f99a1c"
+    },
+    {
+      "id": "dawnfen",
+      "name": "Sandcoil",
+      "stage": 2,
+      "cell": [
+        6144,
+        1440,
+        7680,
+        2880
+      ],
+      "sourceVisibleBounds": [
+        411,
+        382,
+        1124,
+        1344
+      ],
+      "sha256": "32c641c286b40c05f5f5fa16f982e0c8d77ce126d624804867efdf0ee9a56323"
+    },
+    {
+      "id": "dawnfen",
+      "name": "Sandcoil",
+      "stage": 3,
+      "cell": [
+        6144,
+        2880,
+        7680,
+        4320
+      ],
+      "sourceVisibleBounds": [
+        186,
+        96,
+        1350,
+        1344
+      ],
+      "sha256": "3742dfcad124745a645927df548506d8485900dc28bca26d4f070b69db37b956"
+    }
+  ]
+}

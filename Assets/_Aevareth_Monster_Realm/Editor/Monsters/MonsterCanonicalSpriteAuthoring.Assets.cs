@@ -98,7 +98,8 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void RefreshBoundsAndSizing(Admission plan, string archive, IDictionary<string, string> archivedHashes, HashSet<string> modified)
+        private static void RefreshBoundsAndSizing(Admission plan, string archive, IDictionary<string, string> archivedHashes,
+            HashSet<string> modified, string[] sharedPresentations = null)
         {
             var bounds = plan.Manifest.families.SelectMany(family => family.stages)
                 .ToDictionary(stage => Resolve(stage.front), stage => ValidatePixels(stage.front.path));
@@ -112,8 +113,9 @@ namespace Aevareth.Editor
                 SaveOnlyFields(themePath, themeBefore, "MonsterSprites", "MonsterVisibleRects");
                 modified.Add(themePath);
             }
-            foreach (string path in SerializedFiles().Where(path => path.StartsWith(Root, StringComparison.Ordinal) &&
-                (path.EndsWith(".prefab", StringComparison.Ordinal) || path.EndsWith(".unity", StringComparison.Ordinal))).ToArray())
+            var layouts = sharedPresentations ?? SerializedFiles().Where(path => path.StartsWith(Root, StringComparison.Ordinal) &&
+                (path.EndsWith(".prefab", StringComparison.Ordinal) || path.EndsWith(".unity", StringComparison.Ordinal))).ToArray();
+            foreach (string path in layouts)
             {
                 if (!File.ReadAllText(path).Contains("_visibleRects:")) continue;
                 Archive(path, archive, archivedHashes);
@@ -123,7 +125,7 @@ namespace Aevareth.Editor
                     var root = PrefabUtility.LoadPrefabContents(path);
                     try
                     {
-                        if (UpdateBoundsTree(root, bounds))
+                        if (UpdateBoundsTree(root, bounds, sharedPresentations != null))
                         {
                             if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new IOException("Cannot save " + path);
                             modified.Add(path);
@@ -137,7 +139,7 @@ namespace Aevareth.Editor
                     try
                     {
                         bool changed = false;
-                        foreach (var root in scene.GetRootGameObjects()) changed |= UpdateBoundsTree(root, bounds);
+                        foreach (var root in scene.GetRootGameObjects()) changed |= UpdateBoundsTree(root, bounds, sharedPresentations != null);
                         if (changed)
                         {
                             EditorSceneManager.MarkSceneDirty(scene);
@@ -159,7 +161,7 @@ namespace Aevareth.Editor
             modified.Add(MonsterStageSizingAuthoring.PolicyPath);
         }
 
-        private static bool UpdateBoundsTree(GameObject root, Dictionary<Sprite, Rect> bounds)
+        private static bool UpdateBoundsTree(GameObject root, Dictionary<Sprite, Rect> bounds, bool appendToSharedOwners)
         {
             bool changed = false;
             foreach (var owner in root.GetComponentsInChildren<MonoBehaviour>(true))
@@ -168,7 +170,9 @@ namespace Aevareth.Editor
                 var fields = new SerializedObject(owner);
                 if (fields.FindProperty("_visibleRects") == null) continue;
                 string sprites = fields.FindProperty("_sprites") != null ? "_sprites" : "_groundSprites";
-                changed |= UpdateBounds(owner, sprites, "_visibleRects", bounds);
+                bool sharedOwner = owner is MonsterCodexView || owner is HomeHubScreen ||
+                    owner is BattleStageLayout || owner is MonsterCardPanel;
+                changed |= UpdateBounds(owner, sprites, "_visibleRects", bounds, appendToSharedOwners && sharedOwner);
             }
             return changed;
         }

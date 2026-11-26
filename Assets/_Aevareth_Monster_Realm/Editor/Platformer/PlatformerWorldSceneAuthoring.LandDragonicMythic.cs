@@ -64,6 +64,137 @@ namespace Aevareth.Editor
         private static string AdditionalPrefabPath(string id) => CampaignRoot + "Prefabs/" + PlatformerWorldArtImport.AdditionalFolder(id).Replace(" ", "") + "Course.prefab";
         private static string AdditionalScenePath(string id) => PlatformerScenes + "/" + PlatformerWorldArtImport.AdditionalFolder(id) + ".unity";
 
+        [MenuItem("Tools/Aevareth/Platformer/Author Terra Wild Habitats")]
+        public static void AuthorTerraWildHabitats()
+        {
+            RequireIdleCleanScenes();
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || PrefabStageUtility.GetCurrentPrefabStage() != null)
+                throw new InvalidOperationException("Use a closed, idle batch Editor with an explicit AEVARETH_TEST_SESSION.");
+
+            const string id = "terra-crown-badlands";
+            const float passageX = 368f;
+            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(AdditionalMapPath(id));
+            string[] families = { "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen" };
+            float[] habitatX = { 60f, 92f, 136f, 192f, 224f };
+            var roster = families.Select(family => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
+                CampaignRoot + "Data/Adventure/Monsters/" + family + ".asset")).ToArray();
+            if (map == null || map.Element != MapElement.Land || roster.Any(monster => monster == null || monster.IsRetired ||
+                monster.Element != MapElement.Land || monster.EvolutionFront == null ||
+                monster.EvolutionFront.Length < MonsterGrowth.MaxEvolutionStage || monster.EvolutionFront.Take(MonsterGrowth.MaxEvolutionStage).Any(sprite => sprite == null)))
+                throw new InvalidOperationException("Terra needs its five imported Land families and active forms.");
+
+            string[] habitatIds = families.Select(family => "habitat-" + family).ToArray();
+            if (map.Nodes.Any(node => node.Trigger == NodeTrigger.Wild && !habitatIds.Contains(node.Id)))
+                throw new InvalidOperationException("Preserve existing Terra habitats outside this roster.");
+            var boss = map.Nodes.Single(node => node.Id == map.GuardianChallengeNodeId);
+            if (boss.Trigger != NodeTrigger.Boss || boss.TrainerMonster != roster[0])
+                throw new InvalidOperationException("Preserve Terra's existing boss and its progression binding.");
+
+            string path = AdditionalPrefabPath(id);
+            string before = File.ReadAllText(path);
+            var course = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var view = course.GetComponent<PlatformerAdventureView>();
+                var presenter = course.GetComponent<PlatformerStoryPresentation>();
+                if (view == null || presenter == null || !view.SupportsLocation(id, boss.Id) ||
+                    !view.SupportsLocation(id, map.CampaignCompletionNodeId))
+                    throw new InvalidOperationException("Extend the existing Terra course and preserve its boss and passage checkpoints.");
+                var controls = (PlatformerTouchControls)new SerializedObject(view).FindProperty("_controls").objectReferenceValue;
+                bool mapChanged = !map.EncounterPool.SequenceEqual(roster);
+                map.EncounterPool = roster;
+                var habitats = new MapNodeDefinition[roster.Length];
+                for (int i = 0; i < habitats.Length; i++)
+                {
+                    var monster = roster[i];
+                    string title = monster.DisplayName + " Habitat";
+                    var node = map.Nodes.SingleOrDefault(value => value.Id == habitatIds[i]);
+                    if (node == null)
+                    {
+                        var position = new Vector2(habitatX[i] / passageX, .5f);
+                        node = new MapNodeDefinition { Id = habitatIds[i], Position = position, FieldPosition = position,
+                            EventId = id + "/" + habitatIds[i], Trigger = NodeTrigger.Wild, AllowReplay = true,
+                            StandaloneWildEncounter = true, WildPool = new[] { monster }, Level = 5 + i };
+                        map.Nodes = map.Nodes.Append(node).ToArray();
+                        mapChanged = true;
+                    }
+                    else if (node.Trigger != NodeTrigger.Wild || !node.StandaloneWildEncounter || !node.WildPool.SequenceEqual(new[] { monster }))
+                        throw new InvalidOperationException("Preserve the authored wild encounter at " + node.Id);
+                    float normalizedX = habitatX[i] / passageX;
+                    if (node.Position.x != normalizedX || node.FieldPosition.x != normalizedX)
+                    {
+                        node.Position.x = normalizedX;
+                        node.FieldPosition.x = normalizedX;
+                        mapChanged = true;
+                    }
+                    mapChanged |= node.Title != title;
+                    node.Title = title;
+                    habitats[i] = node;
+                }
+                string bossTitle = boss.TrainerMonster.DisplayName + " Challenge";
+                mapChanged |= boss.Title != bossTitle;
+                boss.Title = bossTitle;
+
+                int created = 0;
+                var points = course.GetComponentsInChildren<PlatformerStoryPoint>(true);
+                for (int i = 0; i < habitats.Length; i++)
+                {
+                    var node = habitats[i];
+                    var point = points.SingleOrDefault(value => value.Matches(id, node.Id));
+                    if (point == null)
+                    {
+                        point = AppendCourseLocations(course, map, new[] { node }, habitatX[i], 8f, 0f).Single();
+                        created++;
+                    }
+                    AppendActorBindings(view, map, node.Id);
+                    var renderer = PlatformerWorldEncounterAuthoring.SetMonsterVisual(presenter, id, node.Id, node.WildPool[0], node.Level);
+                    PolishCampaignActorLabels(view, map, node.Id);
+                    var interaction = new SerializedObject(point);
+                    Vector3 offset = Vector3.right * (habitatX[i] - point.transform.localPosition.x);
+                    var checkpoint = (Transform)interaction.FindProperty("_checkpoint").objectReferenceValue;
+                    point.transform.localPosition += offset;
+                    checkpoint.localPosition += offset;
+                    renderer.transform.parent.parent.localPosition += offset;
+                    interaction.FindProperty("_tapToInteract").boolValue = true;
+                    interaction.FindProperty("_tapArtwork").objectReferenceValue = renderer;
+                    interaction.FindProperty("_onlyWhenAvailable").boolValue = true;
+                    interaction.ApplyModifiedPropertiesWithoutUndo();
+                    AppendGuardianReference(controls, "_tapTargets", point);
+                }
+                var bossRenderer = PlatformerWorldEncounterAuthoring.SetMonsterVisual(presenter, id, boss.Id, boss.TrainerMonster, boss.Level);
+                var bossVisual = bossRenderer.transform.parent.parent;
+                foreach (string labelName in new[] { "Location Label", "Location Label Shadow" })
+                {
+                    var label = bossVisual.Find(labelName)?.GetComponent<TextMesh>();
+                    if (label != null) label.text = CampaignWrappedCaption(bossTitle);
+                }
+                if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                    throw new InvalidOperationException("Cannot save the Terra course habitats.");
+                if (created == 0)
+                {
+                    try
+                    {
+                        string authored = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(before, File.ReadAllText(path),
+                            "m_LocalPosition", "m_LocalScale", "m_Text", "_tapToInteract", "_tapArtwork", "_onlyWhenAvailable");
+                        File.WriteAllText(path, authored);
+                    }
+                    catch
+                    {
+                        File.WriteAllText(path, before);
+                        throw;
+                    }
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                }
+                if (mapChanged)
+                {
+                    EditorUtility.SetDirty(map);
+                    AssetDatabase.SaveAssetIfDirty(map);
+                }
+                Debug.Log("TERRA_WILD_HABITATS_AUTHORED: " + habitats.Length + ", new checkpoints: " + created);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(course); }
+        }
+
         [MenuItem("Tools/Aevareth/Platformer/Author Land Dragonic Mythic Worlds")]
         public static void AuthorLandDragonicMythicWorlds() => AuthorAdditionalWorlds(LdmWorlds);
 

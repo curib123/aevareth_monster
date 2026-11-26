@@ -485,7 +485,7 @@ namespace Aevareth.Adventure
             if (node.IsRetired) return false;
             if (ScenariosEnabled) return HasScenarioNodeEvent(map, node);
             if (!string.IsNullOrEmpty(node.ScenarioEncounterId)) return false;
-            if (!ExplorationContent)
+            if (!ExplorationContent && (node.Trigger != NodeTrigger.Wild || !node.StandaloneWildEncounter))
                 return node.Id == map.GuardianChallengeNodeId && IsWorldUnlocked(map) && !Progress.HasCompleted(map.Id, node.Id);
             if (node.IsFiniteWild && (Progress.HasCompleted(map.Id, node.Id) ||
                 !string.IsNullOrEmpty(node.RequiredStoryFlag) && !Progress.HasStoryFlag(node.RequiredStoryFlag))) return false;

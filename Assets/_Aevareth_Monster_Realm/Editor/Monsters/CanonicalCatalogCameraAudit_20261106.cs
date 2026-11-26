@@ -58,14 +58,15 @@ namespace Aevareth.Editor
                 .Where(monster => !monster.IsRemovedFromRoster)
                 .OrderBy(monster => monster.Element).ThenBy(monster => monster.Id).ToArray();
             var production = ElementalWorldContent.ReadProductionMonsters();
-            Require(new HashSet<string>(production.Select(entry => entry.id)).SetEquals(families.Select(monster => monster.Id)) &&
-                families.All(monster => monster.EvolutionFront.Length == 5 &&
-                monster.EvolutionFront.All(sprite => sprite != null) && monster.BattlePresentation.Length == 5 &&
+            var producedStages = production.ToDictionary(entry => entry.id, entry => entry.finalStage);
+            Require(new HashSet<string>(producedStages.Keys).SetEquals(families.Select(monster => monster.Id)) &&
+                families.All(monster => monster.EvolutionFront.Length == producedStages[monster.Id] &&
+                monster.EvolutionFront.All(sprite => sprite != null) && monster.BattlePresentation.Length == monster.EvolutionFront.Length &&
                 monster.BattlePresentation.All(form => form.IsValid)), "Import all canonical forms and valid presentation metadata first.");
             var sizing = MonsterStageSizing.Load();
             Require(sizing != null && sizing.IsValid(out _), "The original authored MonsterStageSizing must be valid.");
             foreach (var monster in families)
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < monster.EvolutionFront.Length; i++)
                     Require(sizing.TryGetForm(monster.EvolutionFront[i], out MonsterDefinition owner, out int stage) &&
                         owner == monster && stage == i + 1, "Every canonical form must retain its original family/stage sizing mapping.");
             var sourceHashes = families.ToDictionary(monster => AssetDatabase.GetAssetPath(monster), monster => Sha(AssetDatabase.GetAssetPath(monster)));
