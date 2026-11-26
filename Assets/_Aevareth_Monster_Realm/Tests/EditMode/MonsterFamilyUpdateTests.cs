@@ -142,8 +142,9 @@ namespace Aevareth.Tests.EditMode
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
-            var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
+            var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId) &&
+                ElementalWorldContent.ProductionType(entry) == MonsterType.Common).ToArray();
+            Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.GreaterThanOrEqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);
             var packables = AssetDatabase.FindAssets("t:SpriteAtlas", new[] { root + "Art/Atlases/Monsters" })
@@ -160,15 +161,15 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(map.EncounterPool, Does.Contain(monster), map.Id);
                 Assert.That(monster.Element, Is.EqualTo(map.Element), entry.id);
                 Assert.That(monster.Type, Is.EqualTo(MonsterType.Common));
-                Assert.That(monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy));
-                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(3));
+                Assert.That(monster.AcquisitionMethods, Is.EqualTo(MonsterAcquisitionMethods.Legacy).Or.EqualTo(MonsterAcquisitionMethods.WildEncounter));
+                Assert.That(monster.EvolutionFront, Has.Length.EqualTo(entry.finalStage));
                 Assert.That(monster.EvolutionBack, Is.EqualTo(monster.EvolutionFront));
                 Assert.That(monster.EvolutionFront.All(sprite => sprite != null), Is.True, entry.id);
                 Assert.That(monster.SkillProgression.All(BattleSkills.IsAvailable), Is.True, entry.id);
                 Assert.That(dependencies.All(paths => paths.Contains(definition)), Is.True, entry.id);
                 return monster.EvolutionFront;
             }).ToArray();
-            Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Length * 3));
+            Assert.That(sprites.Distinct().Count(), Is.EqualTo(expansion.Sum(entry => entry.finalStage)));
             foreach (var sprite in sprites) Assert.That(packables[sprite].Count(), Is.EqualTo(1), AssetDatabase.GetAssetPath(sprite));
 
             var available = worlds.Where(map => expansion.Any(entry => entry.worldId == map.Id))
@@ -226,6 +227,87 @@ namespace Aevareth.Tests.EditMode
             for (int index = 0; index < before.Length; index++) Assert.That(after[index], Is.EqualTo(before[index]));
             var unknown = new ElementalWorldContent.ProductionMonster { element = "unknown" };
             Assert.Throws<InvalidOperationException>(() => ElementalWorldContent.ProductionElement(unknown));
+        }
+
+        [TestCase("psionic-crystal-nexus")]
+        [TestCase("twinfold-confluence")]
+        public void CreatorExportPreflightChecksTheRegionalFamilyAndReviewedReferenceWithoutWritingAssets(string world)
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            const string id = "creator-admission-test-fixture";
+            string sourceManifest = root + "Art/Monsters/manifest.json";
+            string mapPath = root + "Data/Adventure/Maps/" + world + ".asset";
+            string definition = root + "Data/Adventure/Monsters/" + id + ".asset";
+            string spriteTarget = root + "Art/Monsters/" + id + "/stage_1/front.png";
+            string manifestHash = Hash(sourceManifest), mapHash = Hash(mapPath);
+            string output = "tools/artwork/monster-batches/updates/test-" + Guid.NewGuid().ToString("N");
+            Directory.CreateDirectory(output);
+            var texture = new Texture2D(1024, 1024, TextureFormat.RGBA32, false);
+            try
+            {
+                var pixels = new Color32[1024 * 1024];
+                for (int y = 128; y < 896; y++)
+                    for (int x = 128; x < 896; x++) pixels[y * 1024 + x] = new Color32(40, 80, 120, 255);
+                texture.SetPixels32(pixels); texture.Apply();
+                string candidate = output + "/candidate.png", review = output + "/review.json", reference = output + "/reference.fixture";
+                File.WriteAllBytes(candidate, texture.EncodeToPNG());
+                File.WriteAllText(reference, "Synthetic preflight checksum fixture. No production approval.");
+                var receipt = new CreatorReviewFixture { sha256 = Hash(candidate), referenceSha256 = Hash(reference) };
+                File.WriteAllText(review, JsonUtility.ToJson(receipt));
+                string prepared = output + "/canonical.json";
+                File.WriteAllText(prepared, JsonUtility.ToJson(new ElementalWorldContent.ProductionManifest
+                {
+                    monsters = ElementalWorldContent.ReadProductionMonsters().Append(new ElementalWorldContent.ProductionMonster
+                    {
+                        id = id, name = "Creator Test Fixture", element = "hybrid", type = "Legendary", worldId = world, finalStage = 1, ready = true
+                    }).ToArray()
+                }));
+                var plan = new MonsterCanonicalSpriteAuthoring.ReplacementPlan
+                {
+                    schemaVersion = 2, canonicalManifestSha256 = manifestHash, referencePath = reference, referenceSha256 = receipt.referenceSha256,
+                    preparedCanonicalManifestPath = prepared, preparedCanonicalManifestSha256 = Hash(prepared),
+                    protectedDefinitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { root + "Data/Adventure/Monsters" })
+                        .Select(AssetDatabase.GUIDToAssetPath).Select(path => new MonsterCanonicalSpriteAuthoring.ProtectedFile { path = path, sha256 = Hash(path) }).ToArray(),
+                    families = new[] { new MonsterCanonicalSpriteAuthoring.ReplacementFamily
+                    {
+                        id = id, name = "Creator Test Fixture", description = "Synthetic native admission fixture.", isNew = true,
+                        definitionPath = definition, worldId = world, element = (int)MapElement.Hybrid, type = (int)MonsterType.Legendary,
+                        stages = new[] { new MonsterCanonicalSpriteAuthoring.ReplacementStage
+                        {
+                            stage = 1, pivot = new[] { .5f, .06f }, acceptedWidth = 1024, acceptedHeight = 1024, acceptedPath = candidate,
+                            acceptedSha256 = receipt.sha256, reviewPath = review, reviewSha256 = Hash(review),
+                            front = new MonsterCanonicalSpriteAuthoring.Source { path = spriteTarget }
+                        } }
+                    } }
+                };
+                string planPath = output + "/plan.json";
+                File.WriteAllText(planPath, JsonUtility.ToJson(plan));
+                Assert.That(MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath).families.Single().id, Is.EqualTo(id));
+                File.AppendAllText(reference, " changed");
+                Assert.That(Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath)).Message,
+                    Does.Contain("Missing or changed production input"));
+                Assert.That(Hash(sourceManifest), Is.EqualTo(manifestHash));
+                Assert.That(Hash(mapPath), Is.EqualTo(mapHash));
+                Assert.That(File.Exists(definition) || File.Exists(spriteTarget), Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(texture);
+                string intended = Path.GetFullPath("tools/artwork/monster-batches/updates") + Path.DirectorySeparatorChar;
+                if (!Path.GetFullPath(output).StartsWith(intended, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Unsafe fixture cleanup path.");
+                Directory.Delete(output, true);
+            }
+        }
+
+        [Serializable] private sealed class CreatorReviewFixture
+        {
+            public bool approved = true, identityReviewed = true, anatomyReviewed = true, facingReviewed = true, progressionReviewed = true;
+            public bool lightBackgroundReviewed = true, darkBackgroundReviewed = true, textureReviewed = true, styleReviewed = true;
+            public bool elementReviewed = true, fullSilhouetteReviewed = true, noTextReviewed = true, originalityReviewed = true;
+            public int stage = 1, width = 1024, height = 1024;
+            public float score = 9;
+            public string reviewer = "synthetic fixture", visualReviewer = "synthetic fixture", authorization = "fixture only",
+                notes = "Synthetic test use only. No production artwork was generated or approved.", sha256, referenceSha256;
         }
 
         [Test] public void UnreviewedNativeArtworkIsRejectedBeforeAnyOriginalAssetChanges()

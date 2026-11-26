@@ -354,9 +354,11 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [TestCase(SpriteImportMode.Single)]
-        [TestCase(SpriteImportMode.Multiple)]
-        public void NativeSpriteReplacementPreservesOriginalImportModeAndReferencedIdentity(SpriteImportMode mode)
+        [TestCase(SpriteImportMode.Single, -1f)]
+        [TestCase(SpriteImportMode.Multiple, -1f)]
+        [TestCase(SpriteImportMode.Single, .06f)]
+        [TestCase(SpriteImportMode.Multiple, .06f)]
+        public void NativeSpriteReplacementPreservesOriginalImportModeAndReferencedIdentity(SpriteImportMode mode, float pivotY)
         {
             string id = Guid.NewGuid().ToString("N");
             string folder = "Assets/CanonicalSpriteImportFixture-" + id;
@@ -408,7 +410,8 @@ namespace Aevareth.Tests.EditMode
                 var replace = typeof(MonsterCanonicalSpriteAuthoring).GetMethod("ImportSprite",
                     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
 
-                Assert.DoesNotThrow(() => replace.Invoke(null, new object[] { source, accepted }),
+                float[] pivot = pivotY < 0f ? null : new[] { .5f, pivotY };
+                Assert.DoesNotThrow(() => replace.Invoke(null, new object[] { source, accepted, pivot }),
                     "Replacement must preserve the original Single/Multiple sprite identity.");
                 var imported = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
                 Assert.That(imported, Has.Length.EqualTo(1), "Only the referenced sprite survives an admitted replacement.");
@@ -418,7 +421,8 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(afterId, Is.EqualTo(localId));
                 Assert.That(spriteAfter.name, Is.EqualTo(name));
                 Assert.That(spriteAfter.rect, Is.EqualTo(new Rect(0, 0, 768, 1024)));
-                Assert.That(spriteAfter.pivot, Is.EqualTo(new Vector2(384, 0)));
+                Assert.That(spriteAfter.pivot.x, Is.EqualTo(384).Within(.001f));
+                Assert.That(spriteAfter.pivot.y, Is.EqualTo(Mathf.Max(0f, pivotY) * 1024).Within(.001f));
                 Assert.That(spriteAfter.pixelsPerUnit, Is.EqualTo(100));
                 Assert.That(spriteAfter.vertices, Has.Length.EqualTo(4));
                 Assert.That(spriteAfter.triangles, Has.Length.EqualTo(6));

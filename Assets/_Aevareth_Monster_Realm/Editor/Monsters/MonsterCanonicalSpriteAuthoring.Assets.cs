@@ -47,7 +47,7 @@ namespace Aevareth.Editor
         private static Sprite Resolve(Source source) => AssetDatabase.LoadAllAssetsAtPath(source.path).OfType<Sprite>()
             .Single(sprite => AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string guid, out long id) && guid == source.guid && id == source.fileId);
 
-        private static void ImportSprite(Source source, string acceptedPath)
+        private static void ImportSprite(Source source, string acceptedPath, float[] pivot = null)
         {
             Sprite prior = Resolve(source);
             var factories = new SpriteDataProviderFactories(); factories.Init();
@@ -65,7 +65,7 @@ namespace Aevareth.Editor
             }
             finally { Object.DestroyImmediate(sourceTexture); }
             retained.alignment = SpriteAlignment.Custom;
-            retained.pivot = new Vector2(.5f, 0f); retained.border = Vector4.zero;
+            retained.pivot = SpritePivot(pivot); retained.border = Vector4.zero;
             File.Copy(acceptedPath, source.path, true);
             // Retain Single/Multiple mode: converting a Single sprite replaces its referenced local ID (21300000).
             importer.textureType = TextureImporterType.Sprite;
@@ -98,7 +98,8 @@ namespace Aevareth.Editor
             }
         }
 
-        private static void RefreshBoundsAndSizing(Admission plan, string archive, IDictionary<string, string> archivedHashes, HashSet<string> modified)
+        private static void RefreshBoundsAndSizing(Admission plan, string archive, IDictionary<string, string> archivedHashes,
+            HashSet<string> modified, HashSet<Sprite> additions = null)
         {
             var bounds = plan.Manifest.families.SelectMany(family => family.stages)
                 .ToDictionary(stage => Resolve(stage.front), stage => ValidatePixels(stage.front.path));
@@ -123,7 +124,7 @@ namespace Aevareth.Editor
                     var root = PrefabUtility.LoadPrefabContents(path);
                     try
                     {
-                        if (UpdateBoundsTree(root, bounds))
+                        if (UpdateBoundsTree(root, bounds, additions))
                         {
                             if (PrefabUtility.SaveAsPrefabAsset(root, path) == null) throw new IOException("Cannot save " + path);
                             modified.Add(path);
@@ -137,7 +138,7 @@ namespace Aevareth.Editor
                     try
                     {
                         bool changed = false;
-                        foreach (var root in scene.GetRootGameObjects()) changed |= UpdateBoundsTree(root, bounds);
+                        foreach (var root in scene.GetRootGameObjects()) changed |= UpdateBoundsTree(root, bounds, additions);
                         if (changed)
                         {
                             EditorSceneManager.MarkSceneDirty(scene);
@@ -159,7 +160,7 @@ namespace Aevareth.Editor
             modified.Add(MonsterStageSizingAuthoring.PolicyPath);
         }
 
-        private static bool UpdateBoundsTree(GameObject root, Dictionary<Sprite, Rect> bounds)
+        private static bool UpdateBoundsTree(GameObject root, Dictionary<Sprite, Rect> bounds, HashSet<Sprite> additions)
         {
             bool changed = false;
             foreach (var owner in root.GetComponentsInChildren<MonoBehaviour>(true))
@@ -168,12 +169,13 @@ namespace Aevareth.Editor
                 var fields = new SerializedObject(owner);
                 if (fields.FindProperty("_visibleRects") == null) continue;
                 string sprites = fields.FindProperty("_sprites") != null ? "_sprites" : "_groundSprites";
-                changed |= UpdateBounds(owner, sprites, "_visibleRects", bounds);
+                changed |= UpdateBounds(owner, sprites, "_visibleRects", bounds, additions: additions);
             }
             return changed;
         }
 
-        private static bool UpdateBounds(Object owner, string spritesName, string boundsName, Dictionary<Sprite, Rect> bounds, bool appendMissing = false)
+        private static bool UpdateBounds(Object owner, string spritesName, string boundsName, Dictionary<Sprite, Rect> bounds,
+            bool appendMissing = false, HashSet<Sprite> additions = null)
         {
             var fields = new SerializedObject(owner);
             var sprites = fields.FindProperty(spritesName); var rects = fields.FindProperty(boundsName);
@@ -190,8 +192,8 @@ namespace Aevareth.Editor
                 }
                 if (sprite is Sprite value && bounds.TryGetValue(value, out Rect measured)) rects.GetArrayElementAtIndex(i).rectValue = measured;
             }
-            if (appendMissing)
-                foreach (var entry in bounds.Where(entry => !seen.Contains(entry.Key)))
+            if (appendMissing || additions != null)
+                foreach (var entry in bounds.Where(entry => !seen.Contains(entry.Key) && (appendMissing || additions.Contains(entry.Key))))
                 {
                     int index = sprites.arraySize; sprites.arraySize++; rects.arraySize++;
                     sprites.GetArrayElementAtIndex(index).objectReferenceValue = entry.Key;

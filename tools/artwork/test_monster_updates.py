@@ -7,6 +7,7 @@ import unittest
 from PIL import Image, ImageDraw
 
 import monster_batches as batches
+import monster_creator_import as creator
 import monster_updates as updates
 
 
@@ -162,6 +163,71 @@ class ReviewedUpdateTests(unittest.TestCase):
             self.prepare()
         with self.assertRaisesRegex(batches.ValidationError, "outside|under"):
             updates.prepare(self.root, self.mapping_path, self.staging, self.root / "Assets/output")
+
+    def creator_export(self, *, identity="sky-fixture", is_new=True):
+        automation = self.root / "automation"
+        references = automation / "references"
+        references.mkdir(parents=True)
+        master = references / "master_style.png"
+        Image.new("RGBA", (20, 20)).save(master)
+        master_hash = batches.digest(master)
+        batches.write_json(references / "style_manifest.json", dict(version="1.0.0", sha256=master_hash,
+            bytes=master.stat().st_size, mode="RGBA", width=20, height=20, require_exact_hash=True,
+            reference_path="references/master_style.png"))
+        package = self.root / "export"
+        package.mkdir()
+        sprite = package / "approved.png"
+        self.image(sprite, 16)
+        review = package / "approved.review.json"
+        batches.write_json(review, dict(approved=True, reviewer="test fixture", visualReviewer="test fixture",
+            authorization="test fixture only", notes="Synthetic test fixture only", score=9.1, stage=1, width=1024,
+            height=1024, referenceSha256=master_hash, sha256=batches.digest(sprite), **{flag: True for flag in creator.REVIEW_FLAGS}))
+        batches.write_json(package / "manifest.json", dict(schemaVersion=1, styleVersion="1.0.0", referenceSha256=master_hash,
+            families=[dict(familyId=identity, displayName="Test Import", description="Synthetic test fixture only",
+                           worldId="tideglass-coast", gameElement="Water", monsterType="Common", isNewFamily=is_new,
+                           stages=[dict(stage=1, name="Test Stage", title="Test Title", path=sprite.name, sha256=batches.digest(sprite),
+                                        reviewPath=review.name, reviewSha256=batches.digest(review), pivot=[.5, .06])])]))
+        return package, automation, master
+
+    def test_creator_export_prepares_one_stage_addition_without_writing_assets(self):
+        package, automation, _ = self.creator_export()
+        before = {path: path.read_bytes() for path in (self.root / "Assets").rglob("*") if path.is_file()}
+        plan = creator.prepare(self.root, package, automation, self.output)
+        self.assertEqual(2, plan["schemaVersion"])
+        self.assertFalse(plan["allowReplacement"])
+        self.assertEqual([.5, .06], plan["families"][0]["stages"][0]["pivot"])
+        updated = creator.read_json(self.output / "canonical-manifest.json")["monsters"][-1]
+        self.assertEqual(("sky-fixture", 1, "tideglass-coast"), (updated["id"], updated["finalStage"], updated["worldId"]))
+        self.assertEqual(before, {path: path.read_bytes() for path in (self.root / "Assets").rglob("*") if path.is_file()})
+
+    def test_creator_export_prepares_read_only_preflight_without_replacement_authorization(self):
+        package, automation, master = self.creator_export(identity="fixture", is_new=False)
+        plan = creator.prepare(self.root, package, automation, self.output)
+        self.assertFalse(plan["allowReplacement"])
+        self.assertTrue(plan["families"][0]["artOnly"])
+        authorized = creator.prepare(self.root, package, automation, self.output.with_name("authorized"), allow_replacement=True)
+        self.assertTrue(authorized["allowReplacement"])
+        Image.new("RGBA", (20, 20), (13, 17, 20, 255)).save(master)
+        with self.assertRaisesRegex(batches.ValidationError, "master artwork checksum"):
+            creator.prepare(self.root, package, automation, self.output.with_name("wrong-master"))
+
+    def test_creator_export_refuses_tampered_review_and_path_traversal(self):
+        package, automation, _ = self.creator_export()
+        review = package / "approved.review.json"
+        value = creator.read_json(review)
+        value["textureReviewed"] = False
+        batches.write_json(review, value)
+        manifest = package / "manifest.json"
+        export = creator.read_json(manifest)
+        stage = export["families"][0]["stages"][0]
+        stage["reviewSha256"] = batches.digest(review)
+        batches.write_json(manifest, export)
+        with self.assertRaisesRegex(batches.ValidationError, "visual review"):
+            creator.prepare(self.root, package, automation, self.output)
+        stage["path"] = "../mapping.json"
+        batches.write_json(manifest, export)
+        with self.assertRaisesRegex(batches.ValidationError, "out-of-package"):
+            creator.prepare(self.root, package, automation, self.output)
 
 
 if __name__ == "__main__":

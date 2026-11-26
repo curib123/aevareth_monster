@@ -67,31 +67,34 @@ namespace Aevareth.Editor
         public static void ValidateProductionMonsters(ProductionMonster[] monsters)
         {
             if (monsters == null || monsters.Any(item => item == null || !item.ready ||
-                string.IsNullOrWhiteSpace(item.id) || item.finalStage != MonsterGrowth.MaxEvolutionStage) ||
+                string.IsNullOrWhiteSpace(item.id) || item.finalStage < 1 || item.finalStage > MonsterGrowth.MaxEvolutionStage ||
+                (ProductionType(item) == MonsterType.AncientGuardian && item.finalStage != MonsterGrowth.MaxEvolutionStage)) ||
                 monsters.Select(item => item.id).Distinct(StringComparer.Ordinal).Count() != monsters.Length)
                 throw new InvalidOperationException("The canonical production manifest must contain unique, ready families with valid stages.");
             foreach (var monster in monsters)
-            {
-                ProductionType(monster);
                 ProductionElement(monster);
-            }
+            var originals = monsters.Where(item => string.IsNullOrEmpty(item.worldId)).ToArray();
             foreach (string element in ManifestElements)
             {
-                if (monsters.Count(item => item.element == element && ProductionType(item) == MonsterType.Common) != 5)
+                if (originals.Count(item => item.element == element && ProductionType(item) == MonsterType.Common) != 5)
                     throw new InvalidOperationException("The production manifest must contain five Common " + element + " families.");
                 foreach (var type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
-                    if (monsters.Count(item => item.element == element && ProductionType(item) == type) > 1)
+                    if (originals.Count(item => item.element == element && ProductionType(item) == type) > 1)
                         throw new InvalidOperationException("Only one " + type + " " + element + " family may be configured.");
             }
             var guardians = monsters.Where(item => !string.IsNullOrEmpty(item.guardianWorldId)).ToArray();
             if (guardians.Any(item => ProductionType(item) != MonsterType.AncientGuardian) ||
                 guardians.Select(item => item.guardianWorldId).Distinct(StringComparer.Ordinal).Count() != guardians.Length)
                 throw new InvalidOperationException("Each Guardian world requires one distinct Ancient Guardian family.");
-            foreach (var group in monsters.GroupBy(ProductionElement))
+            foreach (var group in originals.GroupBy(ProductionElement))
                 foreach (var type in new[] { MonsterType.Rare, MonsterType.Legendary, MonsterType.AncientGuardian })
                     if (group.Count(item => ProductionType(item) == type &&
                         (group.Key != MapElement.Hybrid || string.IsNullOrEmpty(item.guardianWorldId))) > 1)
                         throw new InvalidOperationException("Only one " + type + " " + group.Key + " family may be configured.");
+            foreach (var group in monsters.Where(item => !string.IsNullOrEmpty(item.worldId) || !string.IsNullOrEmpty(item.guardianWorldId))
+                .GroupBy(item => (world: string.IsNullOrEmpty(item.guardianWorldId) ? item.worldId : item.guardianWorldId, type: ProductionType(item))))
+                if (group.Count() > (group.Key.type == MonsterType.Common ? 5 : 1))
+                    throw new InvalidOperationException("Too many " + group.Key.type + " families for " + group.Key.world);
         }
 
         public static MapElement ProductionElement(ProductionMonster monster)
@@ -110,7 +113,7 @@ namespace Aevareth.Editor
             ValidateProductionMonsters(monsters);
             return ManifestElements.Select((element, index) =>
             {
-                string[] ids = monsters.Where(item => item.element == element && ProductionType(item) == MonsterType.Common).Select(item => item.id)
+                string[] ids = monsters.Where(item => string.IsNullOrEmpty(item.worldId) && item.element == element && ProductionType(item) == MonsterType.Common).Select(item => item.id)
                     .OrderBy(id => id, StringComparer.Ordinal).ToArray();
                 if (index >= PreservedSpeciesOrder.Length) return ids;
                 string[] retained = PreservedSpeciesOrder[index];

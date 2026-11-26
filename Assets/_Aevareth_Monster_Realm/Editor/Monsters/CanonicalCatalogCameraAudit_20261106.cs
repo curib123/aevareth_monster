@@ -57,14 +57,15 @@ namespace Aevareth.Editor
                 .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid)))
                 .OrderBy(monster => monster.Element).ThenBy(monster => monster.Id).ToArray();
             var production = ElementalWorldContent.ReadProductionMonsters();
-            Require(new HashSet<string>(production.Select(entry => entry.id)).SetEquals(families.Select(monster => monster.Id)) &&
-                families.All(monster => monster.EvolutionFront.Length == MonsterGrowth.MaxEvolutionStage &&
-                monster.EvolutionFront.All(sprite => sprite != null) && monster.BattlePresentation.Length == MonsterGrowth.MaxEvolutionStage &&
+            var stageCounts = production.ToDictionary(entry => entry.id, entry => entry.finalStage, StringComparer.Ordinal);
+            Require(new HashSet<string>(stageCounts.Keys).SetEquals(families.Select(monster => monster.Id)) &&
+                families.All(monster => monster.EvolutionFront.Length == stageCounts[monster.Id] &&
+                monster.EvolutionFront.All(sprite => sprite != null) && monster.BattlePresentation.Length == stageCounts[monster.Id] &&
                 monster.BattlePresentation.All(form => form.IsValid)), "Import all canonical forms and valid presentation metadata first.");
             var sizing = MonsterStageSizing.Load();
             Require(sizing != null && sizing.IsValid(out _), "The original authored MonsterStageSizing must be valid.");
             foreach (var monster in families)
-                for (int i = 0; i < MonsterGrowth.MaxEvolutionStage; i++)
+                for (int i = 0; i < monster.EvolutionFront.Length; i++)
                     Require(sizing.TryGetForm(monster.EvolutionFront[i], out MonsterDefinition owner, out int stage) &&
                         owner == monster && stage == i + 1, "Every canonical form must retain its original family/stage sizing mapping.");
             var sourceHashes = families.ToDictionary(monster => AssetDatabase.GetAssetPath(monster), monster => Sha(AssetDatabase.GetAssetPath(monster)));
@@ -98,7 +99,7 @@ namespace Aevareth.Editor
                 var playerHud = Reference<MonsterHealthPanel>(screen, "_playerHealthPanel");
                 var representativeElements = new HashSet<MapElement>();
                 foreach (MonsterDefinition original in families)
-                for (int form = 1; form <= MonsterGrowth.MaxEvolutionStage; form++)
+                for (int form = 1; form <= original.EvolutionFront.Length; form++)
                 {
                     MonsterDefinition preview = original;
                     int level = Enumerable.Range(1, MonsterGrowth.MaxLevel).FirstOrDefault(value => original.GetEvolutionStage(value) == form);
@@ -128,7 +129,7 @@ namespace Aevareth.Editor
                         screen.PreviewBattle(map, preview, preview, true, MonsterGrowth.ExperienceForLevel(level), level);
                         CaptureOne(Thumbnail, "catalog", original, preview, form, level, clone);
                         evidence.CatalogForms++;
-                        if (form == MonsterGrowth.MaxEvolutionStage && original.Type == MonsterType.Common && representativeElements.Add(original.Element))
+                        if (form == original.EvolutionFront.Length && original.Type == MonsterType.Common && representativeElements.Add(original.Element))
                         {
                             CaptureOne(new Vector2Int(540, 960), "portrait", original, preview, form, level, clone);
                             CaptureOne(new Vector2Int(540, 1200), "tall-portrait", original, preview, form, level, clone);
@@ -169,7 +170,7 @@ namespace Aevareth.Editor
                 WriteEvidence();
             }
             Require(evidence.SceneShaBefore == evidence.SceneShaAfter && sourceHashes.All(pair => Sha(pair.Key) == pair.Value), "Capture changed a production scene or definition file.");
-            Require(evidence.CatalogForms == families.Length * MonsterGrowth.MaxEvolutionStage && evidence.FullPortraitFrames == elementCount * 2 && evidence.FailedFrames == 0,
+            Require(evidence.CatalogForms == stageCounts.Values.Sum() && evidence.FullPortraitFrames == elementCount * 2 && evidence.FailedFrames == 0,
                 "Native catalog camera validation failed; inspect evidence.json for exact form failures.");
             Debug.Log($"AEVARETH_CATALOG_CAMERA_CAPTURE_PASSED forms={evidence.CatalogForms} sides={evidence.CatalogForms * 2} fullPortraitFrames={evidence.FullPortraitFrames} output={output}");
             void WriteEvidence() => File.WriteAllText(Path.Combine(output, "evidence.json"), JsonUtility.ToJson(evidence, true));

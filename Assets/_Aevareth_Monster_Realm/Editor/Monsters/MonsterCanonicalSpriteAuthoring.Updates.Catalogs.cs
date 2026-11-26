@@ -14,6 +14,8 @@ namespace Aevareth.Editor
 {
     public static partial class MonsterCanonicalSpriteAuthoring
     {
+        private static Vector2 SpritePivot(float[] pivot) => pivot == null ? new Vector2(.5f, 0f) : new Vector2(pivot[0], pivot[1]);
+
         private static void ImportNewForm(ReplacementStage stage, List<string> created)
         {
             EnsureFolder(Path.GetDirectoryName(stage.front.path).Replace('\\', '/'), created);
@@ -29,7 +31,7 @@ namespace Aevareth.Editor
             importer.textureCompression = TextureImporterCompression.CompressedHQ; importer.compressionQuality = 100;
             var settings = new TextureImporterSettings(); importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect; settings.spriteAlignment = (int)SpriteAlignment.Custom;
-            settings.spritePivot = new Vector2(.5f, 0f); importer.SetTextureSettings(settings);
+            settings.spritePivot = SpritePivot(stage.pivot); importer.SetTextureSettings(settings);
             importer.SaveAndReimport();
             var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(stage.front.path);
             if (sprite == null || !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string guid, out long localId))
@@ -55,9 +57,9 @@ namespace Aevareth.Editor
                     continue;
                 }
                 MapElement element = (MapElement)family.element;
-                bool guardian = !string.IsNullOrEmpty(family.guardianWorldId);
-                MapElement compatible = string.IsNullOrEmpty(family.worldId) && !guardian
-                    ? CompatibleLearnsetElement(element) : (MapElement)family.learnsetElement;
+                bool guardian = family.type == (int)MonsterType.AncientGuardian;
+                MapElement compatible = plan.schemaVersion == 2 ? CreatorLearnsetElement(family, CreatorExportMap(family)) :
+                    string.IsNullOrEmpty(family.worldId) && !guardian ? CompatibleLearnsetElement(element) : (MapElement)family.learnsetElement;
                 var reference = prior.Values.Where(monster => monster.Element == compatible && (int)monster.Type == family.type)
                     .OrderBy(monster => monster.Id, StringComparer.Ordinal).FirstOrDefault() ??
                     prior[guardian ? "stormwarden" : family.type == 2 ? "raijun" : "stormkid"];
@@ -82,8 +84,14 @@ namespace Aevareth.Editor
                 monster.Front = monster.Back = Resolve(family.stages[0].front);
                 monster.EvolutionFront = family.stages.Select(stage => Resolve(stage.front)).ToArray();
                 monster.EvolutionBack = (Sprite[])monster.EvolutionFront.Clone();
-                monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, MonsterGrowth.MaxEvolutionStage).ToArray();
+                monster.BattlePresentation = Enumerable.Repeat(MonsterBattlePresentation.Grounded, family.stages.Length).ToArray();
                 monster.LockedEvolutionStage = guardian ? MonsterGrowth.MaxEvolutionStage : 0;
+                if (plan.schemaVersion == 2)
+                {
+                    monster.IsRetired = false;
+                    monster.AcquisitionMethods = guardian ? MonsterAcquisitionMethods.GuardianVictory :
+                        monster.Type == MonsterType.Legendary ? MonsterAcquisitionMethods.SecretEncounter : MonsterAcquisitionMethods.WildEncounter;
+                }
                 AssetDatabase.CreateAsset(monster, family.definitionPath);
                 created.Add(family.definitionPath); additions.Add(monster);
             }
@@ -102,12 +110,15 @@ namespace Aevareth.Editor
 
         private static void AssignNewWorldFamilies(ReplacementPlan plan, List<MonsterDefinition> additions, HashSet<string> modified)
         {
-            foreach (var family in plan.families.Where(family => !string.IsNullOrEmpty(family.worldId)))
+            var groups = plan.families.Where(family => family.isNew && family.type == (int)MonsterType.Common &&
+                !string.IsNullOrEmpty(family.worldId)).GroupBy(family => family.worldId);
+            foreach (var group in groups)
             {
-                var map = ExpansionMap(family);
+                var map = plan.schemaVersion == 2 ? CreatorExportMap(group.First()) : ExpansionMap(group.Single());
                 string path = AssetDatabase.GetAssetPath(map);
                 string before = File.ReadAllText(path);
-                map.EncounterPool = new[] { additions.Single(monster => monster.Id == family.id) };
+                map.EncounterPool = (map.EncounterPool ?? Array.Empty<MonsterDefinition>()).Concat(
+                    group.Select(family => additions.Single(monster => monster.Id == family.id))).ToArray();
                 EditorUtility.SetDirty(map);
                 AssetDatabase.SaveAssetIfDirty(map);
                 SaveOnlyFields(path, before, "EncounterPool");
@@ -115,12 +126,34 @@ namespace Aevareth.Editor
             }
         }
 
-        private static MapDefinition GuardianMap(ReplacementFamily family)
+        private static MapDefinition CreatorExportMap(ReplacementFamily family)
         {
-            var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + family.guardianWorldId + ".asset");
-            if (map == null || map.IsEndless || map.Id != family.guardianWorldId || (int)map.Element != family.element ||
+            var map = RealmAdventureCatalog.Load().Worlds.SingleOrDefault(world => world.Id == family.worldId);
+            if (map == null || (int)map.Element != family.element || !string.IsNullOrEmpty(family.guardianWorldId))
+                throw new InvalidOperationException("Monster Creator requires a matching world and compatible learnset: " + family.id);
+            if (family.isNew) CreatorLearnsetElement(family, map);
+            return map;
+        }
+
+        private static MapElement CreatorLearnsetElement(ReplacementFamily family, MapDefinition map)
+        {
+            var elements = map.Element != MapElement.Hybrid ? new[] { map.Element } :
+                map.ConvergingElements?.Length > 0 ? map.ConvergingElements :
+                (map.EncounterPool ?? Array.Empty<MonsterDefinition>()).Where(monster => monster != null)
+                    .Select(ElementalLearnsets.PrimaryLearnsetElement).ToArray();
+            foreach (var element in elements.Select(CompatibleLearnsetElement).Distinct())
+                if ((!family.hasLearnsetElement || (int)element == family.learnsetElement) &&
+                    BattleSkills.NativeLearnset(element).Any(skill => skill.Type == SkillType.Attack))
+                    return element;
+            throw new InvalidOperationException("The world needs a compatible authored attack learnset: " + map.Id);
+        }
+
+        private static MapDefinition GuardianMap(ReplacementFamily family, MapDefinition creatorMap = null)
+        {
+            var map = creatorMap ?? AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + family.guardianWorldId + ".asset");
+            if (creatorMap == null && (map == null || map.IsEndless || map.Id != family.guardianWorldId || (int)map.Element != family.element ||
                 !RealmAdventureCatalog.Load().Worlds.Contains(map) ||
-                !BattleSkills.NativeLearnset((MapElement)family.learnsetElement).Any(skill => skill.Type == SkillType.Attack))
+                !BattleSkills.NativeLearnset((MapElement)family.learnsetElement).Any(skill => skill.Type == SkillType.Attack)))
                 throw new InvalidOperationException("Guardian assignment requires a canonical campaign world and compatible learnset: " + family.id);
             if (family.isNew)
             {
@@ -141,9 +174,14 @@ namespace Aevareth.Editor
             List<MonsterDefinition> additions, HashSet<string> modified)
         {
             var worlds = RealmAdventureCatalog.Load().Worlds;
-            foreach (var family in plan.families.Where(family => !string.IsNullOrEmpty(family.guardianWorldId)))
+            var families = plan.schemaVersion == 2
+                ? plan.families.Where(family => family.isNew && family.type == (int)MonsterType.AncientGuardian)
+                : plan.families.Where(family => !string.IsNullOrEmpty(family.guardianWorldId));
+            foreach (var family in families)
             {
-                var map = GuardianMap(family);
+                var creatorMap = plan.schemaVersion == 2 ? CreatorExportMap(family) : null;
+                if (creatorMap != null && creatorMap.IsEndless) continue; // No campaign Guardian challenge belongs to the convergence world.
+                var map = GuardianMap(family, creatorMap);
                 string path = AssetDatabase.GetAssetPath(map);
                 string before = File.ReadAllText(path);
                 MapNodeDefinition node;
