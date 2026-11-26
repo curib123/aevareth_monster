@@ -11,9 +11,11 @@ namespace Aevareth.Editor
 {
     public static partial class MonsterCanonicalSpriteAuthoring
     {
+        private const int CreatorReviewPolicyVersion = 2;
+
         [Serializable] public sealed class ReplacementPlan
         {
-            public int schemaVersion;
+            public int schemaVersion, reviewPolicyVersion;
             public string canonicalManifestSha256, preparedCanonicalManifestPath, preparedCanonicalManifestSha256, referencePath, referenceSha256;
             public bool allowReplacement;
             public ReplacementFamily[] families;
@@ -22,6 +24,7 @@ namespace Aevareth.Editor
         [Serializable] public sealed class ReplacementFamily
         {
             public string id, name, description, definitionPath, definitionGuid, definitionSha256, worldId, guardianWorldId;
+            public string archetypeId, lineupReviewPath, lineupReviewSha256, lineupPreviewPath;
             public int element, type, learnsetElement;
             public bool isNew, artOnly, hasLearnsetElement;
             public ReplacementStage[] stages;
@@ -38,9 +41,36 @@ namespace Aevareth.Editor
             public bool approved, identityReviewed, anatomyReviewed, facingReviewed, progressionReviewed;
             public bool lightBackgroundReviewed, darkBackgroundReviewed;
             public bool textureReviewed, styleReviewed, elementReviewed, fullSilhouetteReviewed, noTextReviewed, originalityReviewed;
-            public int stage, width, height;
+            public bool passed, archetypeReviewed, aestheticsReviewed, transparencyReviewed, finalFormRefinementReviewed;
+            public int stage, width, height, reviewPolicyVersion;
             public float score;
-            public string reviewer, visualReviewer, authorization, notes, sha256, referenceSha256;
+            public string reviewer, visualReviewer, authorization, notes, sha256, referenceSha256, familyReviewSha256, comparisonSha256;
+        }
+        [Serializable] private sealed class CreatorLineupReview
+        {
+            public bool passed, archetypeCoherent, elementIntegrated, aestheticallyCoherent;
+            public bool naturalDevelopment, purposefulStageChanges, finalFormRefinementReviewed;
+            public int reviewPolicyVersion;
+            public int[] revisionStages;
+            public float score;
+            public string referenceSha256, comparisonSha256, archetypeId, reviewer, notes, reviewed;
+        }
+
+        private static void ValidateCreatorLineup(ReplacementFamily family, string referenceSha256)
+        {
+            RequireProductionPath(family.lineupReviewPath);
+            RequireHash(family.lineupReviewPath, family.lineupReviewSha256);
+            var lineup = JsonUtility.FromJson<CreatorLineupReview>(File.ReadAllText(family.lineupReviewPath));
+            if (lineup == null || lineup.reviewPolicyVersion != CreatorReviewPolicyVersion || lineup.referenceSha256 != referenceSha256 ||
+                string.IsNullOrWhiteSpace(family.archetypeId) || lineup.archetypeId != family.archetypeId ||
+                !(lineup.score >= 9f && lineup.score <= 10f) || !lineup.passed || lineup.revisionStages == null || lineup.revisionStages.Length != 0 ||
+                !lineup.archetypeCoherent || !lineup.elementIntegrated || !lineup.aestheticallyCoherent ||
+                (family.stages.Length > 1 && (!lineup.naturalDevelopment || !lineup.purposefulStageChanges)) ||
+                (family.stages.Length == 3 && !lineup.finalFormRefinementReviewed) ||
+                string.IsNullOrWhiteSpace(lineup.reviewer) || string.IsNullOrWhiteSpace(lineup.notes) || string.IsNullOrWhiteSpace(lineup.reviewed))
+                throw new InvalidOperationException("Passing whole-family lineup review required: " + family.id);
+            RequireProductionPath(family.lineupPreviewPath);
+            RequireHash(family.lineupPreviewPath, lineup.comparisonSha256);
         }
 
         public static ReplacementPlan ReadReplacementPlan(string path)
@@ -53,6 +83,8 @@ namespace Aevareth.Editor
             bool creatorExport = plan.schemaVersion == 2;
             if (creatorExport)
             {
+                if (plan.reviewPolicyVersion != CreatorReviewPolicyVersion)
+                    throw new InvalidOperationException("Prepare the Monster Creator export under the current visual review policy.");
                 RequireProductionPath(plan.referencePath);
                 RequireHash(plan.referencePath, plan.referenceSha256);
             }
@@ -79,7 +111,7 @@ namespace Aevareth.Editor
                     !family.stages.Select(stage => stage.stage).SequenceEqual(family.stages.Select(stage => stage.stage).Distinct().OrderBy(stage => stage)) ||
                     (!family.artOnly && (!creatorExport || family.type == (int)MonsterType.AncientGuardian) &&
                         family.stages.Length != MonsterGrowth.MaxEvolutionStage) ||
-                    (creatorExport && family.isNew && !family.stages.Select(stage => stage.stage).SequenceEqual(Enumerable.Range(1, family.stages.Length))) ||
+                    (creatorExport && !family.stages.Select(stage => stage.stage).SequenceEqual(Enumerable.Range(1, family.stages.Length))) ||
                     (creatorExport && !family.isNew && !family.artOnly))
                     throw new InvalidOperationException("Invalid family identity, classification or reviewed stage mapping.");
                 var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(family.definitionPath);
@@ -93,12 +125,13 @@ namespace Aevareth.Editor
                     RequireHash(family.definitionPath, family.definitionSha256);
                     if (monster == null || monster.Id != family.id || AssetDatabase.AssetPathToGUID(family.definitionPath) != family.definitionGuid ||
                         (int)monster.Element != family.element || (int)monster.Type != family.type ||
-                        (creatorExport ? family.stages.Last().stage > monster.EvolutionFront.Length :
+                        (creatorExport ? family.stages.Length != monster.EvolutionFront.Length :
                             monster.EvolutionFront.Length != MonsterGrowth.MaxEvolutionStage))
                         throw new InvalidOperationException("The existing family identity or rules changed: " + family.id);
                 }
                 if (creatorExport)
                 {
+                    ValidateCreatorLineup(family, plan.referenceSha256);
                     var map = CreatorExportMap(family);
                     if (family.isNew && family.type == (int)MonsterType.AncientGuardian && !map.IsEndless)
                         GuardianMap(family, map);
@@ -153,6 +186,9 @@ namespace Aevareth.Editor
                         review.stage != stage.stage || review.width != stage.acceptedWidth || review.height != stage.acceptedHeight || review.sha256 != stage.acceptedSha256 ||
                         (creatorExport && (!review.textureReviewed || !review.styleReviewed || !review.elementReviewed ||
                             !review.fullSilhouetteReviewed || !review.noTextReviewed || !review.originalityReviewed ||
+                            !review.passed || !review.archetypeReviewed || !review.aestheticsReviewed || !review.transparencyReviewed ||
+                            (stage.stage == 3 && !review.finalFormRefinementReviewed) || review.reviewPolicyVersion != CreatorReviewPolicyVersion ||
+                            review.familyReviewSha256 != family.lineupReviewSha256 || review.comparisonSha256?.Length != 64 ||
                             !(review.score >= 9f && review.score <= 10f) || review.referenceSha256 != plan.referenceSha256 ||
                             string.IsNullOrWhiteSpace(review.visualReviewer) || string.IsNullOrWhiteSpace(review.authorization))))
                         throw new InvalidOperationException("Exact-pixel anatomy, progression and background review required: " + target);

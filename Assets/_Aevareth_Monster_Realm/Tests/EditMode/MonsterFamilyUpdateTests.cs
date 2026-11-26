@@ -250,9 +250,13 @@ namespace Aevareth.Tests.EditMode
                     for (int x = 128; x < 896; x++) pixels[y * 1024 + x] = new Color32(40, 80, 120, 255);
                 texture.SetPixels32(pixels); texture.Apply();
                 string candidate = output + "/candidate.png", review = output + "/review.json", reference = output + "/reference.fixture";
+                string lineupPath = output + "/lineup.json";
                 File.WriteAllBytes(candidate, texture.EncodeToPNG());
                 File.WriteAllText(reference, "Synthetic preflight checksum fixture. No production approval.");
-                var receipt = new CreatorReviewFixture { sha256 = Hash(candidate), referenceSha256 = Hash(reference) };
+                var lineup = new CreatorLineupFixture { referenceSha256 = Hash(reference), comparisonSha256 = Hash(candidate) };
+                File.WriteAllText(lineupPath, JsonUtility.ToJson(lineup));
+                var receipt = new CreatorReviewFixture { sha256 = Hash(candidate), referenceSha256 = Hash(reference),
+                    comparisonSha256 = Hash(candidate), familyReviewSha256 = Hash(lineupPath) };
                 File.WriteAllText(review, JsonUtility.ToJson(receipt));
                 string prepared = output + "/canonical.json";
                 File.WriteAllText(prepared, JsonUtility.ToJson(new ElementalWorldContent.ProductionManifest
@@ -264,7 +268,8 @@ namespace Aevareth.Tests.EditMode
                 }));
                 var plan = new MonsterCanonicalSpriteAuthoring.ReplacementPlan
                 {
-                    schemaVersion = 2, canonicalManifestSha256 = manifestHash, referencePath = reference, referenceSha256 = receipt.referenceSha256,
+                    schemaVersion = 2, reviewPolicyVersion = 2, canonicalManifestSha256 = manifestHash,
+                    referencePath = reference, referenceSha256 = receipt.referenceSha256,
                     preparedCanonicalManifestPath = prepared, preparedCanonicalManifestSha256 = Hash(prepared),
                     protectedDefinitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { root + "Data/Adventure/Monsters" })
                         .Select(AssetDatabase.GUIDToAssetPath).Select(path => new MonsterCanonicalSpriteAuthoring.ProtectedFile { path = path, sha256 = Hash(path) }).ToArray(),
@@ -272,6 +277,7 @@ namespace Aevareth.Tests.EditMode
                     {
                         id = id, name = "Creator Test Fixture", description = "Synthetic native admission fixture.", isNew = true,
                         definitionPath = definition, worldId = world, element = (int)MapElement.Hybrid, type = (int)MonsterType.Legendary,
+                        archetypeId = lineup.archetypeId, lineupReviewPath = lineupPath, lineupReviewSha256 = Hash(lineupPath), lineupPreviewPath = candidate,
                         stages = new[] { new MonsterCanonicalSpriteAuthoring.ReplacementStage
                         {
                             stage = 1, pivot = new[] { .5f, .06f }, acceptedWidth = 1024, acceptedHeight = 1024, acceptedPath = candidate,
@@ -283,6 +289,25 @@ namespace Aevareth.Tests.EditMode
                 string planPath = output + "/plan.json";
                 File.WriteAllText(planPath, JsonUtility.ToJson(plan));
                 Assert.That(MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath).families.Single().id, Is.EqualTo(id));
+                plan.reviewPolicyVersion = 0;
+                File.WriteAllText(planPath, JsonUtility.ToJson(plan));
+                Assert.That(Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath)).Message,
+                    Does.Contain("current visual review policy"));
+                plan.reviewPolicyVersion = 2;
+                var family = plan.families.Single();
+                lineup.aestheticallyCoherent = false;
+                File.WriteAllText(lineupPath, JsonUtility.ToJson(lineup));
+                family.lineupReviewSha256 = Hash(lineupPath);
+                File.WriteAllText(planPath, JsonUtility.ToJson(plan));
+                Assert.That(Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath)).Message,
+                    Does.Contain("whole-family lineup review"));
+                lineup.aestheticallyCoherent = true;
+                lineup.notes = "Changed synthetic notes after approval.";
+                File.WriteAllText(lineupPath, JsonUtility.ToJson(lineup));
+                family.lineupReviewSha256 = Hash(lineupPath);
+                File.WriteAllText(planPath, JsonUtility.ToJson(plan));
+                Assert.That(Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath)).Message,
+                    Does.Contain("Exact-pixel"));
                 File.AppendAllText(reference, " changed");
                 Assert.That(Assert.Throws<InvalidOperationException>(() => MonsterCanonicalSpriteAuthoring.ReadReplacementPlan(planPath)).Message,
                     Does.Contain("Missing or changed production input"));
@@ -304,10 +329,22 @@ namespace Aevareth.Tests.EditMode
             public bool approved = true, identityReviewed = true, anatomyReviewed = true, facingReviewed = true, progressionReviewed = true;
             public bool lightBackgroundReviewed = true, darkBackgroundReviewed = true, textureReviewed = true, styleReviewed = true;
             public bool elementReviewed = true, fullSilhouetteReviewed = true, noTextReviewed = true, originalityReviewed = true;
-            public int stage = 1, width = 1024, height = 1024;
+            public bool passed = true, archetypeReviewed = true, aestheticsReviewed = true, transparencyReviewed = true;
+            public int stage = 1, width = 1024, height = 1024, reviewPolicyVersion = 2;
             public float score = 9;
             public string reviewer = "synthetic fixture", visualReviewer = "synthetic fixture", authorization = "fixture only",
-                notes = "Synthetic test use only. No production artwork was generated or approved.", sha256, referenceSha256;
+                notes = "Synthetic test use only. No production artwork was generated or approved.", sha256, referenceSha256,
+                familyReviewSha256, comparisonSha256;
+        }
+
+        [Serializable] private sealed class CreatorLineupFixture
+        {
+            public bool passed = true, archetypeCoherent = true, elementIntegrated = true, aestheticallyCoherent = true;
+            public int reviewPolicyVersion = 2;
+            public int[] revisionStages = Array.Empty<int>();
+            public float score = 9;
+            public string referenceSha256, comparisonSha256, archetypeId = "manta_ray", reviewer = "synthetic fixture",
+                notes = "Synthetic lineup evidence only.", reviewed = "synthetic fixture";
         }
 
         [Test] public void UnreviewedNativeArtworkIsRejectedBeforeAnyOriginalAssetChanges()

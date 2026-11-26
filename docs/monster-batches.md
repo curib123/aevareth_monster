@@ -279,6 +279,11 @@ Run the game-side adapter from the game root with the emitted package directory:
 python tools/artwork/monster_creator_import.py --package 'C:/art/approved-package' --output tools/artwork/monster-batches/updates/approved-package
 ```
 
+The adapter requires the current master hash and review policy, an approved
+archetype, and a passing whole-family lineup. It verifies the preview and
+binds the lineup to every stage's reviewed pixels and owner decision.
+Keep historical exports and approvals as evidence of their original review.
+
 Review the exact import plan, then set `AEVARETH_MONSTER_UPDATE_PLAN` to its
 `import-plan.json` absolute path. In the closed, clean batch Editor with a fresh
 `AEVARETH_TEST_SESSION`, use

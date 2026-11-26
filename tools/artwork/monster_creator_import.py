@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
 from PIL import Image
 
@@ -14,7 +16,12 @@ import monster_updates as updates
 
 
 REVIEW_FLAGS = updates.REVIEW_FLAGS + ("textureReviewed", "styleReviewed", "elementReviewed",
-                                       "fullSilhouetteReviewed", "noTextReviewed", "originalityReviewed")
+                                       "fullSilhouetteReviewed", "noTextReviewed", "originalityReviewed",
+                                       "archetypeReviewed", "aestheticsReviewed", "transparencyReviewed")
+REVIEW_POLICY_VERSION = 2
+FINAL_REVIEW_FLAG = "finalFormRefinementReviewed"
+STAGE_WEIGHTS = {"styleFidelity": 25, "aestheticPolish": 20, "evolutionContinuity": 20, "elementalExpression": 15,
+                 "archetypeAnatomy": 10, "silhouetteUsability": 10}
 ID = re.compile(r"[a-z0-9][a-z0-9-]*")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
@@ -28,6 +35,43 @@ def contained_file(directory, relative):
     batches.require(not Path(relative).is_absolute() and path.resolve().is_relative_to(directory) and path.is_file(),
                     f"Missing or out-of-package input: {relative}")
     return path
+
+
+def passing_scores(review, weights):
+    scores = review.get("scores")
+    if not isinstance(scores, dict) or set(scores) != set(weights):
+        return False
+    if not all(type(score) in (int, float) and 8 <= score <= 10 for score in scores.values()):
+        return False
+    score = sum(scores[key] * weight for key, weight in weights.items()) / sum(weights.values())
+    recorded = review.get("score")
+    return score >= 9 and type(recorded) in (int, float) and math.isclose(score, recorded)
+
+
+def check_lineup(package, family, reference_hash, archetypes):
+    lineup = family["lineupReview"]
+    stages = family["stages"]
+    weights = dict.fromkeys(("aesthetics", "anatomyAndSilhouette", "cleanliness"), 1)
+    flags = ("archetypeCoherent", "elementIntegrated", "aestheticallyCoherent")
+    if len(stages) >= 2:
+        weights.update(dict.fromkeys(("evolutionLogic", "identityContinuity", "stageDifferentiation"), 1))
+        flags += ("naturalDevelopment", "purposefulStageChanges")
+    if len(stages) == 3:
+        weights["finalFormRefinement"] = 1
+        flags += (FINAL_REVIEW_FLAG,)
+    preview = contained_file(package, family["lineupPreviewPath"])
+    batches.require(family["archetypeId"] in archetypes
+                    and lineup.get("archetypeId") == family["archetypeId"]
+                    and lineup.get("reviewPolicyVersion") == REVIEW_POLICY_VERSION
+                    and lineup.get("referenceSha256") == reference_hash
+                    and lineup.get("stageSha256") == {str(stage["stage"]): stage["sha256"] for stage in stages}
+                    and lineup.get("comparisonSha256") == batches.digest(preview)
+                    and lineup.get("passed") is True and lineup.get("revisionStages") == []
+                    and all(lineup.get(flag) is True for flag in flags)
+                    and passing_scores(lineup, weights)
+                    and all(isinstance(lineup.get(key), str) and lineup[key].strip() for key in ("reviewer", "notes", "reviewed")),
+                    f"Passing whole-family lineup review required: {family['familyId']}")
+    return (json.dumps(lineup, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
 def prepare(root, package_path, automation_path, output_path, *, allow_replacement=False):
@@ -44,22 +88,27 @@ def prepare(root, package_path, automation_path, output_path, *, allow_replaceme
                     and SHA256.fullmatch(master_hash) and batches.digest(master) == master_hash
                     and master.stat().st_size == style["bytes"], "Approved master artwork checksum or size differs")
     with Image.open(master) as image:
-        batches.require(image.format == "PNG" and image.mode == style["mode"] and image.size == (style["width"], style["height"]),
+        batches.require(image.format == style["format"] == "PNG" and image.mode == style["mode"] == "RGBA"
+                        and image.n_frames == 1 and image.size == (style["width"], style["height"])
+                        and list(image.getchannel("A").getextrema()) == style["alpha_range"],
                         "Approved master artwork does not match its manifest")
 
     manifest = contained_file(package, "manifest.json")
     exported = read_json(manifest)
     families = exported["families"]
     batches.require(exported["schemaVersion"] == 1 and exported["referenceSha256"] == master_hash
+                    and exported.get("reviewPolicyVersion") == REVIEW_POLICY_VERSION
                     and exported["styleVersion"] == style["version"] and families, "Invalid or mismatched Monster Creator export")
+    archetypes = {item["id"] for item in read_json(automation / "config/species.yaml")["archetypes"]}
     batches.require(len({family["familyId"] for family in families}) == len(families), "Duplicate exported family ID")
     canonical_path = root / batches.ART / "manifest.json"
     canonical = read_json(canonical_path)
     existing = {family["id"]: family for family in canonical["monsters"]}
     reference_path = output / "master_style.png"
-    plan = updates.make_plan(root, canonical_path, 2, referenceSha256=master_hash,
+    plan = updates.make_plan(root, canonical_path, 2, referenceSha256=master_hash, reviewPolicyVersion=REVIEW_POLICY_VERSION,
                              referencePath=reference_path.relative_to(root).as_posix(), allowReplacement=allow_replacement)
     copies = [(manifest, output / "export-manifest.json"), (master, reference_path)]
+    lineup_receipts = {}
     sprite_hashes = set()
 
     for family in families:
@@ -84,9 +133,19 @@ def prepare(root, package_path, automation_path, output_path, *, allow_replaceme
         stages = family["stages"]
         numbers = [stage["stage"] for stage in stages]
         batches.require(numbers and numbers == sorted(set(numbers)) and all(type(number) is int and 1 <= number <= 3 for number in numbers)
-                        and (not is_new or numbers == list(range(1, len(stages) + 1)))
+                        and numbers == list(range(1, len(stages) + 1))
                         and (not is_new or role != "AncientGuardian" or numbers == [1, 2, 3]),
                         f"Invalid evolution mapping: {identity}")
+        lineup_receipt = check_lineup(package, family, master_hash, archetypes)
+        lineup_hash = sha256(lineup_receipt).hexdigest()
+        lineup_preview = contained_file(package, family["lineupPreviewPath"])
+        preview_target = output / "lineup-previews" / f"{identity}.png"
+        review_target = output / "lineup-reviews" / f"{identity}.json"
+        lineup_receipts[review_target] = lineup_receipt
+        copies.append((lineup_preview, preview_target))
+        item.update(archetypeId=family["archetypeId"], lineupReviewSha256=lineup_hash,
+                    lineupReviewPath=review_target.relative_to(root).as_posix(),
+                    lineupPreviewPath=preview_target.relative_to(root).as_posix())
         if is_new:
             record = dict(id=identity, name=name, element="terra" if element == "Land" else element.lower(), type=role, worldId=world,
                           finalStage=len(stages), ready=True, stages=[],
@@ -96,7 +155,7 @@ def prepare(root, package_path, automation_path, output_path, *, allow_replaceme
             definition_text = definition.read_text(encoding="utf-8-sig")
             item.update(definitionGuid=batches.meta_guid(definition_meta), definitionSha256=batches.digest(definition))
             refs = batches.reference_array(definition_text, "EvolutionFront")
-            batches.require(len(refs) == len(record["stages"]) and max(numbers) <= len(refs)
+            batches.require(len(refs) == len(record["stages"]) == len(numbers)
                             and int(batches.scalar(definition_text, "Element")) == item["element"]
                             and int(batches.scalar(definition_text, "Type", "0")) == item["type"],
                             f"Preserve existing classification and evolution stages: {identity}")
@@ -107,11 +166,15 @@ def prepare(root, package_path, automation_path, output_path, *, allow_replaceme
             receipt = contained_file(package, stage["reviewPath"])
             review = read_json(receipt)
             pixels = updates.inspect_pixels(sprite, allow_canonical_canvas=True)
+            flags = REVIEW_FLAGS + ((FINAL_REVIEW_FLAG,) if number == 3 else ())
             batches.require(pixels["sha256"] == stage["sha256"] == review["sha256"] and batches.digest(receipt) == stage["reviewSha256"]
                             and review["referenceSha256"] == master_hash and review["stage"] == number
                             and review["width"] == pixels["width"] and review["height"] == pixels["height"]
-                            and review["approved"] is True and 9 <= review["score"] <= 10
-                            and all(review.get(flag) is True for flag in REVIEW_FLAGS)
+                            and review.get("reviewPolicyVersion") == REVIEW_POLICY_VERSION
+                            and review.get("familyReviewSha256") == lineup_hash
+                            and SHA256.fullmatch(review.get("comparisonSha256", ""))
+                            and review["approved"] is True and review.get("passed") is True and passing_scores(review, STAGE_WEIGHTS)
+                            and all(review.get(flag) is True for flag in flags)
                             and all(isinstance(review.get(key), str) and review[key].strip()
                                     for key in ("reviewer", "visualReviewer", "notes", "authorization")),
                             f"Full human approval and exact-pixel visual review required: {identity}/{number}")
@@ -149,7 +212,12 @@ def prepare(root, package_path, automation_path, output_path, *, allow_replaceme
         if is_new:
             canonical["monsters"].append(record)
         plan["families"].append(item)
-    return updates.finish_plan(root, output, plan, canonical, copies)
+    with TemporaryDirectory() as temporary:
+        for target, data in lineup_receipts.items():
+            source = Path(temporary) / target.name
+            source.write_bytes(data)
+            copies.append((source, target))
+        return updates.finish_plan(root, output, plan, canonical, copies)
 
 
 def main():
