@@ -226,7 +226,7 @@ namespace Aevareth.Editor
             }
 
             string[] ids = character ? new[] { "wanderer", "wayfarer" } : new[] { "leafkit", "aquafin", "flampio" };
-            string[] names = character ? new[] { "Wanderer", "Wayfarer" } : new[] { "Silkbud", "Ripplebell", "Flampio" };
+            string[] names = character ? new[] { "Wanderer", "Wayfarer" } : new[] { "Silkbud", "Ripplebell", "Cinderwing" };
             string[] types = character ? new[] { "ADVENTURER", "ADVENTURER" } : new[] { "GRASS", "WATER", "FIRE" };
             Color[] typeColors = character ? new[] { Selected, Selected }
                 : new[] { new Color(0.68f, 0.88f, 0.63f), new Color(0.57f, 0.83f, 0.96f),

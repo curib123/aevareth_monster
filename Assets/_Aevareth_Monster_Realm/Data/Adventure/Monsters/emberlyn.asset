@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: emberlyn
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberlyn
-  DisplayName: Emberlyn
-  FamilyDescription: Emberlyns curl up in warm hollows and share their warmth with
-    the companions they trust.
+  DisplayName: Searpaw
+  FamilyDescription: A spotted fire cat whose paws and long tail leave a trail of
+    warm embers.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

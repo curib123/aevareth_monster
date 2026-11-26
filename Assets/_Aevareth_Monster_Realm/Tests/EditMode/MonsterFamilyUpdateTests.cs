@@ -20,6 +20,8 @@ namespace Aevareth.Tests.EditMode
             "shalecrest", "siltwhisk", "dunelarva", "relicub", "dawnfen")]
         [TestCase("tideglass-coast", MapElement.Water, "selendra", "Aegistide",
             "aquafin", "mantarill", "rillkit", "ringcoil", "tideclaw")]
+        [TestCase("emberfall-peaks", MapElement.Fire, "fengyra", "Forgehorn",
+            "flampio", "broncalf", "emberlyn", "glovik", "pyrekit")]
         public void RegionalRosterHasAuthoredEncountersForEverySuppliedFamily(string worldId, MapElement element,
             string legendaryId, string guardianName, params string[] speciesIds)
         {
@@ -31,6 +33,8 @@ namespace Aevareth.Tests.EditMode
             {
                 var worlds = RealmAdventureCatalog.Load().Worlds;
                 var map = worlds.Single(world => world.Id == worldId);
+                string completed = string.Join(",", worlds.TakeWhile(world => world != map)
+                    .Select(world => "\"" + world.Id + "/" + world.CampaignCompletionNodeId + "\""));
                 Assert.That(map.Element, Is.EqualTo(element));
                 Assert.That(map.EncounterPool.Select(monster => monster.Id), Is.EquivalentTo(speciesIds));
                 var wild = map.Nodes.Where(node => node.Trigger == NodeTrigger.Wild && node.StandaloneWildEncounter).ToArray();
@@ -60,7 +64,7 @@ namespace Aevareth.Tests.EditMode
                     Assert.That(renderer.sprite, Is.SameAs(monster.GetFrontForLevel(node.Level)), node.Id);
                     if (node == guardian) continue;
 
-                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[\"verdant-reach/world-passage\",\"terra-crown-badlands/world-passage\"]}");
+                    File.WriteAllText(save, "{\"version\":17,\"completedNodes\":[" + completed + "]}");
                     var session = new WorldSession(save) { ExplorationContent = false };
                     Assert.That(session.TryEnterWorld(map), Is.True, session.LastError);
                     Assert.That(session.HasNodeEvent(verdant, legacyWild), Is.False);

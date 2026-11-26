@@ -756,8 +756,8 @@ namespace Aevareth.UI
                     description = "A gentle jellyfish with glowing ribbons.";
                     break;
                 case "flampio":
-                    title = "Flampio \u00b7 Fire";
-                    description = "A bright little spark, always ready to leap into adventure.";
+                    title = "Cinderwing \u00b7 Fire";
+                    description = "A little dragon with a spark at the tip of its tail.";
                     break;
                 default:
                     title = "Choose your companion";

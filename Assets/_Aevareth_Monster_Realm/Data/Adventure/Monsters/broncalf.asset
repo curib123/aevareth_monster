@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: broncalf
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: broncalf
-  DisplayName: Broncalf
-  FamilyDescription: Broncalves rest on sun-warmed stone and explore the foothills
-    in small groups, their coats glowing like banked embers.
+  DisplayName: Blazebud
+  FamilyDescription: A flame larva that spins a warm cocoon and emerges with bright
+    patterned wings.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

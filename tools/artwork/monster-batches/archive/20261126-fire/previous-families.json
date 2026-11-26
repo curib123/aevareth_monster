@@ -1,0 +1,2600 @@
+[
+  {
+    "id": "broncalf",
+    "name": "Broncalf",
+    "element": "fire",
+    "identitySource": "docs/mythic-monsters/designs.json",
+    "finalStage": 5,
+    "ready": true,
+    "comparison": "asset/monster_battle/broncalf/comparison.png",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Broncalf",
+        "title": "Forge Calf",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.774274,
+            "visibleBounds": [
+              94,
+              283,
+              653,
+              789
+            ],
+            "sha256": "cb644d03c47956414d9ba7bd5d3c6b5410a3de225909c49e6d461e0cb512976b",
+            "spriteName": "Broncalf_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.774274,
+            "visibleBounds": [
+              94,
+              283,
+              653,
+              789
+            ],
+            "sha256": "cb644d03c47956414d9ba7bd5d3c6b5410a3de225909c49e6d461e0cb512976b",
+            "spriteName": "Broncalf_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.774274,
+            "visibleBounds": [
+              94,
+              283,
+              653,
+              789
+            ],
+            "sha256": "cb644d03c47956414d9ba7bd5d3c6b5410a3de225909c49e6d461e0cb512976b",
+            "spriteName": "Broncalf_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "name": "Furnox",
+        "title": "Ember Charger",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.697327,
+            "visibleBounds": [
+              78,
+              234,
+              692,
+              790
+            ],
+            "sha256": "b8221adac659e56b0b1b49dfa5999352e37818dae21a3a0a27a43b7021dc2ba0",
+            "spriteName": "Broncalf_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.697327,
+            "visibleBounds": [
+              78,
+              234,
+              692,
+              790
+            ],
+            "sha256": "b8221adac659e56b0b1b49dfa5999352e37818dae21a3a0a27a43b7021dc2ba0",
+            "spriteName": "Broncalf_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.697327,
+            "visibleBounds": [
+              78,
+              234,
+              692,
+              790
+            ],
+            "sha256": "b8221adac659e56b0b1b49dfa5999352e37818dae21a3a0a27a43b7021dc2ba0",
+            "spriteName": "Broncalf_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "name": "Cindertaur",
+        "title": "Furnace Sentinel",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.838095,
+            "visibleBounds": [
+              175,
+              281,
+              594,
+              712
+            ],
+            "sha256": "db361728db238e4ff8b27e287f5db8c694b3de9e9b146cf41a6a3484b2e3b962",
+            "spriteName": "Broncalf_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.838095,
+            "visibleBounds": [
+              175,
+              281,
+              594,
+              712
+            ],
+            "sha256": "db361728db238e4ff8b27e287f5db8c694b3de9e9b146cf41a6a3484b2e3b962",
+            "spriteName": "Broncalf_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.838095,
+            "visibleBounds": [
+              175,
+              281,
+              594,
+              712
+            ],
+            "sha256": "db361728db238e4ff8b27e287f5db8c694b3de9e9b146cf41a6a3484b2e3b962",
+            "spriteName": "Broncalf_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "name": "Vulcauro",
+        "title": "Bronze Guardian",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.636701,
+            "visibleBounds": [
+              43,
+              200,
+              710,
+              822
+            ],
+            "sha256": "6ea05ad10ca91c681bed00d4c522f962268404d4e24830023c7fff1327a64b6d",
+            "spriteName": "Broncalf_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.636701,
+            "visibleBounds": [
+              43,
+              200,
+              710,
+              822
+            ],
+            "sha256": "6ea05ad10ca91c681bed00d4c522f962268404d4e24830023c7fff1327a64b6d",
+            "spriteName": "Broncalf_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.636701,
+            "visibleBounds": [
+              43,
+              200,
+              710,
+              822
+            ],
+            "sha256": "6ea05ad10ca91c681bed00d4c522f962268404d4e24830023c7fff1327a64b6d",
+            "spriteName": "Broncalf_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "name": "Aethebron",
+        "title": "Sovereign of the Living Forge",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "evolvesTo": null,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.74448,
+            "visibleBounds": [
+              101,
+              274,
+              660,
+              792
+            ],
+            "sha256": "de9a57c818adecee13da0500fadb49d08c9a872e9f927b1d0a898e282117c810",
+            "spriteName": "Broncalf_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.74448,
+            "visibleBounds": [
+              101,
+              274,
+              660,
+              792
+            ],
+            "sha256": "de9a57c818adecee13da0500fadb49d08c9a872e9f927b1d0a898e282117c810",
+            "spriteName": "Broncalf_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/broncalf/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.74448,
+            "visibleBounds": [
+              101,
+              274,
+              660,
+              792
+            ],
+            "sha256": "de9a57c818adecee13da0500fadb49d08c9a872e9f927b1d0a898e282117c810",
+            "spriteName": "Broncalf_Stage05"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "emberlyn",
+    "name": "Emberlyn",
+    "element": "fire",
+    "identitySource": "docs/new-monsters/designs.json",
+    "finalStage": 5,
+    "ready": true,
+    "comparison": "asset/monster_battle/emberlyn/comparison.png",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Emberlyn",
+        "title": "Ember Kit",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.723949,
+            "visibleBounds": [
+              95,
+              195,
+              672,
+              829
+            ],
+            "sha256": "901d9a85f3941348e0c6937340571730b2c3ab5a4e33858ec4a063e38eaf9802",
+            "spriteName": "Emberlyn_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.723949,
+            "visibleBounds": [
+              95,
+              195,
+              672,
+              829
+            ],
+            "sha256": "901d9a85f3941348e0c6937340571730b2c3ab5a4e33858ec4a063e38eaf9802",
+            "spriteName": "Emberlyn_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.723949,
+            "visibleBounds": [
+              95,
+              195,
+              672,
+              829
+            ],
+            "sha256": "901d9a85f3941348e0c6937340571730b2c3ab5a4e33858ec4a063e38eaf9802",
+            "spriteName": "Emberlyn_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "name": "Searkit",
+        "title": "Searing Pouncer",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.708961,
+            "visibleBounds": [
+              87,
+              170,
+              681,
+              854
+            ],
+            "sha256": "16c29bbc573ebbb8813aed0bddc51cb0695d8202d0a9f091195d80f9071fc130",
+            "spriteName": "Emberlyn_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.708961,
+            "visibleBounds": [
+              87,
+              170,
+              681,
+              854
+            ],
+            "sha256": "16c29bbc573ebbb8813aed0bddc51cb0695d8202d0a9f091195d80f9071fc130",
+            "spriteName": "Emberlyn_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.708961,
+            "visibleBounds": [
+              87,
+              170,
+              681,
+              854
+            ],
+            "sha256": "16c29bbc573ebbb8813aed0bddc51cb0695d8202d0a9f091195d80f9071fc130",
+            "spriteName": "Emberlyn_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "name": "Flarelyn",
+        "title": "Blaze Sentinel",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.612728,
+            "visibleBounds": [
+              49,
+              146,
+              721,
+              890
+            ],
+            "sha256": "05a094042943599839a0f2f1dd4d8a4b990f0bb3f623ebf696033bc9c8c84968",
+            "spriteName": "Emberlyn_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.612728,
+            "visibleBounds": [
+              49,
+              146,
+              721,
+              890
+            ],
+            "sha256": "05a094042943599839a0f2f1dd4d8a4b990f0bb3f623ebf696033bc9c8c84968",
+            "spriteName": "Emberlyn_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.612728,
+            "visibleBounds": [
+              49,
+              146,
+              721,
+              890
+            ],
+            "sha256": "05a094042943599839a0f2f1dd4d8a4b990f0bb3f623ebf696033bc9c8c84968",
+            "spriteName": "Emberlyn_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "name": "Pyrocar",
+        "title": "Inferno Guardian",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.629707,
+            "visibleBounds": [
+              47,
+              169,
+              719,
+              855
+            ],
+            "sha256": "72b84d6f243ffe66cd6476ac658c433fe3a1cd9151a58b05daae193ed437279b",
+            "spriteName": "Emberlyn_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.629707,
+            "visibleBounds": [
+              47,
+              169,
+              719,
+              855
+            ],
+            "sha256": "72b84d6f243ffe66cd6476ac658c433fe3a1cd9151a58b05daae193ed437279b",
+            "spriteName": "Emberlyn_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.629707,
+            "visibleBounds": [
+              47,
+              169,
+              719,
+              855
+            ],
+            "sha256": "72b84d6f243ffe66cd6476ac658c433fe3a1cd9151a58b05daae193ed437279b",
+            "spriteName": "Emberlyn_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "name": "Solcarion",
+        "title": "Sovereign of the Golden Cinder",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "evolvesTo": null,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.816907,
+            "visibleBounds": [
+              112,
+              298,
+              609,
+              736
+            ],
+            "sha256": "8273a0ef3f0fb926e836bd09af2d03b4645a6514454165a10e2a7ddd4a1c0f85",
+            "spriteName": "Emberlyn_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.816907,
+            "visibleBounds": [
+              112,
+              298,
+              609,
+              736
+            ],
+            "sha256": "8273a0ef3f0fb926e836bd09af2d03b4645a6514454165a10e2a7ddd4a1c0f85",
+            "spriteName": "Emberlyn_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberlyn/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.816907,
+            "visibleBounds": [
+              112,
+              298,
+              609,
+              736
+            ],
+            "sha256": "8273a0ef3f0fb926e836bd09af2d03b4645a6514454165a10e2a7ddd4a1c0f85",
+            "spriteName": "Emberlyn_Stage05"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "flampio",
+    "name": "Flampio",
+    "element": "fire",
+    "identitySource": "docs/monster-restructure/strict-battle-reference.png",
+    "finalStage": 5,
+    "ready": true,
+    "comparison": "asset/monster_battle/flampio/comparison.png",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Flampio",
+        "title": "Ember Cub",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.683297,
+            "visibleBounds": [
+              66,
+              217,
+              719,
+              801
+            ],
+            "sha256": "07fa15af4721047405a0548f999742606031a008e1e34bade30f2461fcb23a1c",
+            "spriteName": "Flampio_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.683297,
+            "visibleBounds": [
+              66,
+              217,
+              719,
+              801
+            ],
+            "sha256": "07fa15af4721047405a0548f999742606031a008e1e34bade30f2461fcb23a1c",
+            "spriteName": "Flampio_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              253
+            ],
+            "transparentFraction": 0.683297,
+            "visibleBounds": [
+              66,
+              217,
+              719,
+              801
+            ],
+            "sha256": "07fa15af4721047405a0548f999742606031a008e1e34bade30f2461fcb23a1c",
+            "spriteName": "Flampio_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "name": "Pyrox",
+        "title": "Flame Pup",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.760143,
+            "visibleBounds": [
+              84,
+              260,
+              695,
+              784
+            ],
+            "sha256": "42c413b1e42c5431117be5fe9d68d5d0855086ae76021b84182b19924e70ab06",
+            "spriteName": "Flampio_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.760143,
+            "visibleBounds": [
+              84,
+              260,
+              695,
+              784
+            ],
+            "sha256": "42c413b1e42c5431117be5fe9d68d5d0855086ae76021b84182b19924e70ab06",
+            "spriteName": "Flampio_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.760143,
+            "visibleBounds": [
+              84,
+              260,
+              695,
+              784
+            ],
+            "sha256": "42c413b1e42c5431117be5fe9d68d5d0855086ae76021b84182b19924e70ab06",
+            "spriteName": "Flampio_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "name": "Infernix",
+        "title": "Blazing Stalker",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.714104,
+            "visibleBounds": [
+              53,
+              217,
+              713,
+              806
+            ],
+            "sha256": "fea15030db5ab70f8db453841f8e621b3cf3cc183febbfb47a3e6622c2a17066",
+            "spriteName": "Flampio_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.714104,
+            "visibleBounds": [
+              53,
+              217,
+              713,
+              806
+            ],
+            "sha256": "fea15030db5ab70f8db453841f8e621b3cf3cc183febbfb47a3e6622c2a17066",
+            "spriteName": "Flampio_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.714104,
+            "visibleBounds": [
+              53,
+              217,
+              713,
+              806
+            ],
+            "sha256": "fea15030db5ab70f8db453841f8e621b3cf3cc183febbfb47a3e6622c2a17066",
+            "spriteName": "Flampio_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "name": "Valorion",
+        "title": "Inferno Guardian",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.697521,
+            "visibleBounds": [
+              68,
+              231,
+              700,
+              793
+            ],
+            "sha256": "99aff3dc38b2e26eae436bd72d5eefcabc7f1de1743bb4a7e6a3cbb37bc72534",
+            "spriteName": "Flampio_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.697521,
+            "visibleBounds": [
+              68,
+              231,
+              700,
+              793
+            ],
+            "sha256": "99aff3dc38b2e26eae436bd72d5eefcabc7f1de1743bb4a7e6a3cbb37bc72534",
+            "spriteName": "Flampio_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.697521,
+            "visibleBounds": [
+              68,
+              231,
+              700,
+              793
+            ],
+            "sha256": "99aff3dc38b2e26eae436bd72d5eefcabc7f1de1743bb4a7e6a3cbb37bc72534",
+            "spriteName": "Flampio_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "name": "Solaris",
+        "title": "Eternal Flame",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "evolvesTo": null,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.659884,
+            "visibleBounds": [
+              50,
+              240,
+              733,
+              780
+            ],
+            "sha256": "2f28b297b9a7e67fa11b9bb6e2a0e9a5d386a2b13d5dd0f543e60416b2db36fc",
+            "spriteName": "Flampio_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.659884,
+            "visibleBounds": [
+              50,
+              240,
+              733,
+              780
+            ],
+            "sha256": "2f28b297b9a7e67fa11b9bb6e2a0e9a5d386a2b13d5dd0f543e60416b2db36fc",
+            "spriteName": "Flampio_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/flampio/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.659884,
+            "visibleBounds": [
+              50,
+              240,
+              733,
+              780
+            ],
+            "sha256": "2f28b297b9a7e67fa11b9bb6e2a0e9a5d386a2b13d5dd0f543e60416b2db36fc",
+            "spriteName": "Flampio_Stage05"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "glovik",
+    "name": "Glovik",
+    "element": "fire",
+    "identitySource": "docs/mythic-monsters/designs.json",
+    "finalStage": 5,
+    "ready": true,
+    "comparison": "asset/monster_battle/glovik/comparison.png",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Glovik",
+        "title": "Ember Chick",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.838401,
+            "visibleBounds": [
+              99,
+              324,
+              603,
+              770
+            ],
+            "sha256": "b6a6af49d34bd390902d74c4f121f01024bddcc03904fe1e5b73bd1f6d5ec81e",
+            "spriteName": "Glovik_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.838401,
+            "visibleBounds": [
+              99,
+              324,
+              603,
+              770
+            ],
+            "sha256": "b6a6af49d34bd390902d74c4f121f01024bddcc03904fe1e5b73bd1f6d5ec81e",
+            "spriteName": "Glovik_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.838401,
+            "visibleBounds": [
+              99,
+              324,
+              603,
+              770
+            ],
+            "sha256": "b6a6af49d34bd390902d74c4f121f01024bddcc03904fe1e5b73bd1f6d5ec81e",
+            "spriteName": "Glovik_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "name": "Embercrest",
+        "title": "Flare Caller",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.766174,
+            "visibleBounds": [
+              93,
+              232,
+              657,
+              756
+            ],
+            "sha256": "ece7039a2b84f285307dd8c59d71ae4f2050f09ba8628c1fe71c8c3c046d3624",
+            "spriteName": "Glovik_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.766174,
+            "visibleBounds": [
+              93,
+              232,
+              657,
+              756
+            ],
+            "sha256": "ece7039a2b84f285307dd8c59d71ae4f2050f09ba8628c1fe71c8c3c046d3624",
+            "spriteName": "Glovik_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.766174,
+            "visibleBounds": [
+              93,
+              232,
+              657,
+              756
+            ],
+            "sha256": "ece7039a2b84f285307dd8c59d71ae4f2050f09ba8628c1fe71c8c3c046d3624",
+            "spriteName": "Glovik_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "name": "Pyrochante",
+        "title": "Dawn Sentinel",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.896428,
+            "visibleBounds": [
+              178,
+              354,
+              548,
+              674
+            ],
+            "sha256": "39fb2fc32f9f0916b1f5283c007ae30a31171ef108986b3ac195d6d6157f7906",
+            "spriteName": "Glovik_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.896428,
+            "visibleBounds": [
+              178,
+              354,
+              548,
+              674
+            ],
+            "sha256": "39fb2fc32f9f0916b1f5283c007ae30a31171ef108986b3ac195d6d6157f7906",
+            "spriteName": "Glovik_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.896428,
+            "visibleBounds": [
+              178,
+              354,
+              548,
+              674
+            ],
+            "sha256": "39fb2fc32f9f0916b1f5283c007ae30a31171ef108986b3ac195d6d6157f7906",
+            "spriteName": "Glovik_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "name": "Cindervard",
+        "title": "Cinder Herald",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.615412,
+            "visibleBounds": [
+              36,
+              171,
+              711,
+              846
+            ],
+            "sha256": "35c5d294c1fcaeaa841667058d7a40a91ae171053b31ba26152737767497e9f1",
+            "spriteName": "Glovik_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.615412,
+            "visibleBounds": [
+              36,
+              171,
+              711,
+              846
+            ],
+            "sha256": "35c5d294c1fcaeaa841667058d7a40a91ae171053b31ba26152737767497e9f1",
+            "spriteName": "Glovik_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.615412,
+            "visibleBounds": [
+              36,
+              171,
+              711,
+              846
+            ],
+            "sha256": "35c5d294c1fcaeaa841667058d7a40a91ae171053b31ba26152737767497e9f1",
+            "spriteName": "Glovik_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "name": "Ragnarokar",
+        "title": "Sovereign of the Last Dawn",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "evolvesTo": null,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.730343,
+            "visibleBounds": [
+              64,
+              276,
+              685,
+              745
+            ],
+            "sha256": "99e4eeb9b11d4fbc61c599b9a57fef3f8a918f515e363d5c9dbe09602a214a3a",
+            "spriteName": "Glovik_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.730343,
+            "visibleBounds": [
+              64,
+              276,
+              685,
+              745
+            ],
+            "sha256": "99e4eeb9b11d4fbc61c599b9a57fef3f8a918f515e363d5c9dbe09602a214a3a",
+            "spriteName": "Glovik_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/glovik/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.730343,
+            "visibleBounds": [
+              64,
+              276,
+              685,
+              745
+            ],
+            "sha256": "99e4eeb9b11d4fbc61c599b9a57fef3f8a918f515e363d5c9dbe09602a214a3a",
+            "spriteName": "Glovik_Stage05"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pyrekit",
+    "name": "Pyrekit",
+    "element": "fire",
+    "identitySource": "docs/poster-monsters/designs.json",
+    "finalStage": 5,
+    "ready": true,
+    "comparison": "asset/monster_battle/pyrekit/comparison.png",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "Pyrekit",
+        "title": "Little Spark",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.713422,
+            "visibleBounds": [
+              100,
+              224,
+              673,
+              815
+            ],
+            "sha256": "2606ac9a9a3d32d998ecc783e63969c331184a512aef023dbc7861e19647bd9b",
+            "spriteName": "Pyrekit_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.713422,
+            "visibleBounds": [
+              100,
+              224,
+              673,
+              815
+            ],
+            "sha256": "2606ac9a9a3d32d998ecc783e63969c331184a512aef023dbc7861e19647bd9b",
+            "spriteName": "Pyrekit_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.713422,
+            "visibleBounds": [
+              100,
+              224,
+              673,
+              815
+            ],
+            "sha256": "2606ac9a9a3d32d998ecc783e63969c331184a512aef023dbc7861e19647bd9b",
+            "spriteName": "Pyrekit_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "name": "Flaruff",
+        "title": "Flame Scout",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.711184,
+            "visibleBounds": [
+              119,
+              192,
+              686,
+              816
+            ],
+            "sha256": "0b97560a386f520cffaab89c43adc8e11167c30cc9e18eb3e9d8533b8bc04c7a",
+            "spriteName": "Pyrekit_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.711184,
+            "visibleBounds": [
+              119,
+              192,
+              686,
+              816
+            ],
+            "sha256": "0b97560a386f520cffaab89c43adc8e11167c30cc9e18eb3e9d8533b8bc04c7a",
+            "spriteName": "Pyrekit_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.711184,
+            "visibleBounds": [
+              119,
+              192,
+              686,
+              816
+            ],
+            "sha256": "0b97560a386f520cffaab89c43adc8e11167c30cc9e18eb3e9d8533b8bc04c7a",
+            "spriteName": "Pyrekit_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "name": "Cindervulp",
+        "title": "Ember Prowler",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.716236,
+            "visibleBounds": [
+              83,
+              221,
+              691,
+              815
+            ],
+            "sha256": "ccbec3f010d8516dc89f078f18f83181734d11dbd987871b04df47022360ecf9",
+            "spriteName": "Pyrekit_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.716236,
+            "visibleBounds": [
+              83,
+              221,
+              691,
+              815
+            ],
+            "sha256": "ccbec3f010d8516dc89f078f18f83181734d11dbd987871b04df47022360ecf9",
+            "spriteName": "Pyrekit_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.716236,
+            "visibleBounds": [
+              83,
+              221,
+              691,
+              815
+            ],
+            "sha256": "ccbec3f010d8516dc89f078f18f83181734d11dbd987871b04df47022360ecf9",
+            "spriteName": "Pyrekit_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "name": "Ignarion",
+        "title": "Blaze Guardian",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.70098,
+            "visibleBounds": [
+              101,
+              211,
+              696,
+              810
+            ],
+            "sha256": "691c9688c1c3391bfdfb7e3b28b7cc7f73457103de2e13f73b5278cd78ba5ac5",
+            "spriteName": "Pyrekit_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.70098,
+            "visibleBounds": [
+              101,
+              211,
+              696,
+              810
+            ],
+            "sha256": "691c9688c1c3391bfdfb7e3b28b7cc7f73457103de2e13f73b5278cd78ba5ac5",
+            "spriteName": "Pyrekit_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.70098,
+            "visibleBounds": [
+              101,
+              211,
+              696,
+              810
+            ],
+            "sha256": "691c9688c1c3391bfdfb7e3b28b7cc7f73457103de2e13f73b5278cd78ba5ac5",
+            "spriteName": "Pyrekit_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "name": "Solvyr",
+        "title": "Sovereign of the Dawnfire",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "evolvesTo": null,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.717581,
+            "visibleBounds": [
+              82,
+              246,
+              680,
+              795
+            ],
+            "sha256": "54ed606552c7d9d3b32b2bafe5514732db6beab96a5f0cefdd56ccd49cda35e4",
+            "spriteName": "Pyrekit_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.717581,
+            "visibleBounds": [
+              82,
+              246,
+              680,
+              795
+            ],
+            "sha256": "54ed606552c7d9d3b32b2bafe5514732db6beab96a5f0cefdd56ccd49cda35e4",
+            "spriteName": "Pyrekit_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/pyrekit/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.717581,
+            "visibleBounds": [
+              82,
+              246,
+              680,
+              795
+            ],
+            "sha256": "54ed606552c7d9d3b32b2bafe5514732db6beab96a5f0cefdd56ccd49cda35e4",
+            "spriteName": "Pyrekit_Stage05"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "fengyra",
+    "name": "Fengyra",
+    "element": "fire",
+    "type": "Legendary",
+    "identitySource": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "evolvesTo": 2,
+        "name": "Fengyra",
+        "title": "Stage 1",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.713598,
+            "visibleBounds": [
+              112,
+              207,
+              686,
+              845
+            ],
+            "sha256": "17f390ed26fe3677e05326f1cc39c0fe96e1345d4b8bba9451e698b31d697ea0",
+            "spriteName": "Fengyra_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.713598,
+            "visibleBounds": [
+              112,
+              207,
+              686,
+              845
+            ],
+            "sha256": "17f390ed26fe3677e05326f1cc39c0fe96e1345d4b8bba9451e698b31d697ea0",
+            "spriteName": "Fengyra_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.713598,
+            "visibleBounds": [
+              112,
+              207,
+              686,
+              845
+            ],
+            "sha256": "17f390ed26fe3677e05326f1cc39c0fe96e1345d4b8bba9451e698b31d697ea0",
+            "spriteName": "Fengyra_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "evolvesTo": 3,
+        "name": "Fengyra",
+        "title": "Stage 2",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.626188,
+            "visibleBounds": [
+              51,
+              163,
+              716,
+              860
+            ],
+            "sha256": "935ab36de0717a8a54737aafcfbd02585dfbcb1747e405a2fd4b5fe549abe536",
+            "spriteName": "Fengyra_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.626188,
+            "visibleBounds": [
+              51,
+              163,
+              716,
+              860
+            ],
+            "sha256": "935ab36de0717a8a54737aafcfbd02585dfbcb1747e405a2fd4b5fe549abe536",
+            "spriteName": "Fengyra_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.626188,
+            "visibleBounds": [
+              51,
+              163,
+              716,
+              860
+            ],
+            "sha256": "935ab36de0717a8a54737aafcfbd02585dfbcb1747e405a2fd4b5fe549abe536",
+            "spriteName": "Fengyra_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "evolvesTo": 4,
+        "name": "Fengyra",
+        "title": "Stage 3",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.739259,
+            "visibleBounds": [
+              89,
+              209,
+              643,
+              790
+            ],
+            "sha256": "53958d3ffb8f167c45db46056ca44e6bf145ea9688673c45089685057c916e95",
+            "spriteName": "Fengyra_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.739259,
+            "visibleBounds": [
+              89,
+              209,
+              643,
+              790
+            ],
+            "sha256": "53958d3ffb8f167c45db46056ca44e6bf145ea9688673c45089685057c916e95",
+            "spriteName": "Fengyra_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.739259,
+            "visibleBounds": [
+              89,
+              209,
+              643,
+              790
+            ],
+            "sha256": "53958d3ffb8f167c45db46056ca44e6bf145ea9688673c45089685057c916e95",
+            "spriteName": "Fengyra_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "evolvesTo": 5,
+        "name": "Fengyra",
+        "title": "Stage 4",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.571861,
+            "visibleBounds": [
+              36,
+              159,
+              731,
+              866
+            ],
+            "sha256": "679b27ece945faf7494489031736a9cca2f4276b9b50f695f16f4725370dd836",
+            "spriteName": "Fengyra_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.571861,
+            "visibleBounds": [
+              36,
+              159,
+              731,
+              866
+            ],
+            "sha256": "679b27ece945faf7494489031736a9cca2f4276b9b50f695f16f4725370dd836",
+            "spriteName": "Fengyra_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.571861,
+            "visibleBounds": [
+              36,
+              159,
+              731,
+              866
+            ],
+            "sha256": "679b27ece945faf7494489031736a9cca2f4276b9b50f695f16f4725370dd836",
+            "spriteName": "Fengyra_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "evolvesTo": 0,
+        "name": "Fengyra",
+        "title": "Stage 5",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.623887,
+            "visibleBounds": [
+              59,
+              210,
+              721,
+              844
+            ],
+            "sha256": "5bd72af77d12f42c960afb68cdf3f1ef278b45edd8e2ed07dfc7962596af4b62",
+            "spriteName": "Fengyra_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.623887,
+            "visibleBounds": [
+              59,
+              210,
+              721,
+              844
+            ],
+            "sha256": "5bd72af77d12f42c960afb68cdf3f1ef278b45edd8e2ed07dfc7962596af4b62",
+            "spriteName": "Fengyra_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/fengyra/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.623887,
+            "visibleBounds": [
+              59,
+              210,
+              721,
+              844
+            ],
+            "sha256": "5bd72af77d12f42c960afb68cdf3f1ef278b45edd8e2ed07dfc7962596af4b62",
+            "spriteName": "Fengyra_Stage05"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "emberwarden",
+    "name": "Emberwarden",
+    "element": "fire",
+    "type": "AncientGuardian",
+    "identitySource": "tools/artwork/guardian-world-families/emberfall-peaks.png",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "evolvesTo": 2,
+        "name": "Emberwarden",
+        "title": "Young Form",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.9470647176106771,
+            "visibleBounds": [
+              196,
+              647,
+              572,
+              854
+            ],
+            "sha256": "c3595c21669d419a5addeba8bbcf406495d21dcf4eb660720dc78e75429e2cae",
+            "spriteName": "emberwarden_Stage01"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.9470647176106771,
+            "visibleBounds": [
+              196,
+              647,
+              572,
+              854
+            ],
+            "sha256": "c3595c21669d419a5addeba8bbcf406495d21dcf4eb660720dc78e75429e2cae",
+            "spriteName": "emberwarden_Stage01"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_1/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.9470647176106771,
+            "visibleBounds": [
+              196,
+              647,
+              572,
+              854
+            ],
+            "sha256": "c3595c21669d419a5addeba8bbcf406495d21dcf4eb660720dc78e75429e2cae",
+            "spriteName": "emberwarden_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "evolvesTo": 3,
+        "name": "Emberwarden",
+        "title": "Juvenile Form",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.9119606018066406,
+            "visibleBounds": [
+              146,
+              589,
+              621,
+              854
+            ],
+            "sha256": "0cdf6050c6ecd1d828f2791ac515b8858504498fb104f5b7f662dc07ef3f8f1b",
+            "spriteName": "emberwarden_Stage02"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.9119606018066406,
+            "visibleBounds": [
+              146,
+              589,
+              621,
+              854
+            ],
+            "sha256": "0cdf6050c6ecd1d828f2791ac515b8858504498fb104f5b7f662dc07ef3f8f1b",
+            "spriteName": "emberwarden_Stage02"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_2/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.9119606018066406,
+            "visibleBounds": [
+              146,
+              589,
+              621,
+              854
+            ],
+            "sha256": "0cdf6050c6ecd1d828f2791ac515b8858504498fb104f5b7f662dc07ef3f8f1b",
+            "spriteName": "emberwarden_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "evolvesTo": 4,
+        "name": "Emberwarden",
+        "title": "Adult Form",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8835652669270834,
+            "visibleBounds": [
+              118,
+              562,
+              649,
+              854
+            ],
+            "sha256": "27348a0c92ffc7f8ef3e1ce150e33a6e0c885dc483bd654564ebacaccc4c82ee",
+            "spriteName": "emberwarden_Stage03"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8835652669270834,
+            "visibleBounds": [
+              118,
+              562,
+              649,
+              854
+            ],
+            "sha256": "27348a0c92ffc7f8ef3e1ce150e33a6e0c885dc483bd654564ebacaccc4c82ee",
+            "spriteName": "emberwarden_Stage03"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_3/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8835652669270834,
+            "visibleBounds": [
+              118,
+              562,
+              649,
+              854
+            ],
+            "sha256": "27348a0c92ffc7f8ef3e1ce150e33a6e0c885dc483bd654564ebacaccc4c82ee",
+            "spriteName": "emberwarden_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "evolvesTo": 5,
+        "name": "Emberwarden",
+        "title": "Sentinel Form",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png"
+        },
+        "ready": true,
+        "isFinal": false,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8744316101074219,
+            "visibleBounds": [
+              128,
+              535,
+              639,
+              854
+            ],
+            "sha256": "545bd0a1ec03265195c0ffc77ea7c0c7c659dcfb0e9ad247eec7ac98bf2ccfad",
+            "spriteName": "emberwarden_Stage04"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8744316101074219,
+            "visibleBounds": [
+              128,
+              535,
+              639,
+              854
+            ],
+            "sha256": "545bd0a1ec03265195c0ffc77ea7c0c7c659dcfb0e9ad247eec7ac98bf2ccfad",
+            "spriteName": "emberwarden_Stage04"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_4/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8744316101074219,
+            "visibleBounds": [
+              128,
+              535,
+              639,
+              854
+            ],
+            "sha256": "545bd0a1ec03265195c0ffc77ea7c0c7c659dcfb0e9ad247eec7ac98bf2ccfad",
+            "spriteName": "emberwarden_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "evolvesTo": 0,
+        "name": "Emberwarden",
+        "title": "Ancient Guardian",
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png"
+        },
+        "ready": true,
+        "isFinal": true,
+        "inspection": {
+          "front": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8179931640625,
+            "visibleBounds": [
+              90,
+              466,
+              676,
+              854
+            ],
+            "sha256": "ece22ceff76482bd1ffd7783c4b2288342bab800bea225cc7e766355340dbfa3",
+            "spriteName": "emberwarden_Stage05"
+          },
+          "back": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8179931640625,
+            "visibleBounds": [
+              90,
+              466,
+              676,
+              854
+            ],
+            "sha256": "ece22ceff76482bd1ffd7783c4b2288342bab800bea225cc7e766355340dbfa3",
+            "spriteName": "emberwarden_Stage05"
+          },
+          "canonical": {
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/emberwarden/stage_5/front.png",
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              254
+            ],
+            "transparentFraction": 0.8179931640625,
+            "visibleBounds": [
+              90,
+              466,
+              676,
+              854
+            ],
+            "sha256": "ece22ceff76482bd1ffd7783c4b2288342bab800bea225cc7e766355340dbfa3",
+            "spriteName": "emberwarden_Stage05"
+          }
+        }
+      }
+    ],
+    "guardianWorldId": "emberfall-peaks"
+  }
+]

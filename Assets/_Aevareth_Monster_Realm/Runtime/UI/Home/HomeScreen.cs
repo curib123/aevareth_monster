@@ -271,7 +271,7 @@ namespace Aevareth.UI
             {
                 case "leafkit": starter = "Silkbud"; starterSprite = _leafkitSprite; break;
                 case "aquafin": starter = "Ripplebell"; starterSprite = _aquafinSprite; break;
-                case "flampio": starter = "Flampio"; starterSprite = _flampioSprite; break;
+                case "flampio": starter = "Cinderwing"; starterSprite = _flampioSprite; break;
             }
             MonsterDefinition active = root.World.GetActiveMonster(profile.StarterId, _monsterCatalog);
             if (active != null)

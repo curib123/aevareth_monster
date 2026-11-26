@@ -4843,7 +4843,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: secret-fengyra-refuge
-    Title: Ashen Phoenix Roost
+    Title: Cinderhorn Hollow
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -4870,6 +4870,7 @@ MonoBehaviour:
     Dialogue: Warm ash drifts upward through the broken chimney.
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 27bc21abfcd36274f8546d3e152029ef, type: 2}
     Level: 1
@@ -4991,7 +4992,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-1
-    Title: Flampio Habitat
+    Title: Cinderwing Habitat
     Position: {x: 0.5859375, y: 0.075520836}
     FieldPosition: {x: 0.5859375, y: 0.075520836}
     Trigger: 3
@@ -5018,6 +5019,7 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 37a4e320db8b2ea4a81ec5483b0dc6ad, type: 2}
     Level: 22
@@ -5028,7 +5030,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-2
-    Title: Broncalf Habitat
+    Title: Blazebud Habitat
     Position: {x: 0.32152456, y: 0.322866}
     FieldPosition: {x: 0.32152456, y: 0.322866}
     Trigger: 3
@@ -5055,6 +5057,7 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 23324d158b94566458ed2a0176edf818, type: 2}
     Level: 23
@@ -5065,7 +5068,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-3
-    Title: Emberlyn Habitat
+    Title: Searpaw Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5092,6 +5095,7 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: 086d973871ed52640874cde57ec7ad5f, type: 2}
     Level: 29
@@ -5102,7 +5106,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-4
-    Title: Glovik Habitat
+    Title: Flareplume Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5129,6 +5133,7 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: d7c790e8bf5940b468935d66a584b842, type: 2}
     Level: 29
@@ -5139,7 +5144,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-5
-    Title: Pyrekit Habitat
+    Title: Embervulp Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5166,6 +5171,7 @@ MonoBehaviour:
     Dialogue: 
     TrainerMonster: {fileID: 0}
     TrainerTeam: []
+    StandaloneWildEncounter: 1
     WildPool:
     - {fileID: 11400000, guid: c07729b5508bbe84e97b777248f0cf8a, type: 2}
     Level: 29
@@ -5176,7 +5182,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-6
-    Title: Flampio Habitat
+    Title: Cinderwing Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5213,7 +5219,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-7
-    Title: Broncalf Habitat
+    Title: Blazebud Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5251,7 +5257,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-8
-    Title: Emberlyn Habitat
+    Title: Searpaw Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3
@@ -5289,7 +5295,7 @@ MonoBehaviour:
     CaptureResistance: 1
     Legendary: 0
   - Id: roaming-wild-9
-    Title: Glovik Habitat
+    Title: Flareplume Habitat
     Position: {x: 0.32783654, y: 0.6175783}
     FieldPosition: {x: 0.32783654, y: 0.6175783}
     Trigger: 3

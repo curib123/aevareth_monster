@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: emberwarden
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: emberwarden
-  DisplayName: Emberwarden
-  FamilyDescription: Emberwarden is a obsidian fire salamander of the fire element,
-    growing through five distinct forms.
+  DisplayName: Forgehorn
+  FamilyDescription: An Ancient Guardian with volcanic armor and a blazing horn that
+    protects Emberfall Peaks.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

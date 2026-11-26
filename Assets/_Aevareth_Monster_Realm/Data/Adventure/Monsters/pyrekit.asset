@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: pyrekit
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: pyrekit
-  DisplayName: Pyrekit
-  FamilyDescription: Pyrekits are drawn to warmth and light. Their little flames
-    flicker with every curious step into the wider world.
+  DisplayName: Embervulp
+  FamilyDescription: A fire fox with a warm glow and a tail that grows into a bright
+    mantle.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

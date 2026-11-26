@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: flampio
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: flampio
-  DisplayName: Flampio
-  FamilyDescription: Flampios are spirited companions whose flames glow brightest
-    during play. At rest, they gather close like a circle of embers.
+  DisplayName: Cinderwing
+  FamilyDescription: A small fire dragon whose curling wings and tail burn brighter
+    with each form.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

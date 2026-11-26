@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: fengyra
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: fengyra
-  DisplayName: Fengyra
-  FamilyDescription: A young vermilion phoenix inspired by Chinese fenghuang folklore,
-    with an elegant fire-feather crest, associated with the fire realm.
+  DisplayName: Pyrotaur
+  FamilyDescription: A legendary horned bull that grows into a warrior wielding a
+    staff of flame.
   Element: 2
   SkillProgression:
   - fire-cinder-brand

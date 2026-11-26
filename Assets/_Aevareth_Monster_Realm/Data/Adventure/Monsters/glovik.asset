@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: glovik
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: glovik
-  DisplayName: Glovik
-  FamilyDescription: Gloviks hop between warm stones, chirping to one another as
-    the evening air cools around them.
+  DisplayName: Flareplume
+  FamilyDescription: A fiery fledgling with scarlet feathers that grow into broad
+    golden wings.
   Element: 2
   SkillProgression:
   - fire-cinder-brand
