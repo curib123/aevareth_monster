@@ -259,3 +259,40 @@ Windows batch Battle camera rendered all 475 forms on both sides and captured 38
 additional portrait frames. All 18 revised sprites matched the approved artwork
 in the camera renders after atlas repacking. The offline artwork suite passed 37
 cases. Evidence is under `Logs/MonsterAudit20261126/`.
+
+## Monster Creator Automation handoff
+
+Keep [Monster Creator Automation](https://github.com/curib123/monster_creator_automation)
+beside this checkout. From the game root, start Codex with access to both
+repositories:
+
+```powershell
+codex -C . --add-dir ../monster_creator_automation
+```
+
+Ask Codex to use the monster-creator skill for a world, family or existing
+production job. The skill synchronizes from the saved game catalog, writes
+drafts and review records outside Unity, and exports owner-approved sprites.
+Run the game-side adapter from the game root with the emitted package directory:
+
+```powershell
+python tools/artwork/monster_creator_import.py --package 'C:/art/approved-package' --output tools/artwork/monster-batches/updates/approved-package
+```
+
+Review the exact import plan, then set `AEVARETH_MONSTER_UPDATE_PLAN` to its
+`import-plan.json` absolute path. In the closed, clean batch Editor with a fresh
+`AEVARETH_TEST_SESSION`, use
+`Aevareth.Editor.MonsterCanonicalSpriteAuthoring.ValidateReviewedFamilyUpdate`
+before `Aevareth.Editor.MonsterCanonicalSpriteAuthoring.ImportReviewedFamilyUpdate`.
+See [Unity batch setup](claude-unity-setup.md) for Editor discovery and logs.
+Use 1024- or 2048-pixel exports for Unity. New Commons append to the world pool.
+Commons and Legendaries support one to three forms. Guardians need three forms
+for the existing battle rule. A new Legendary needs an authored hidden course
+encounter to appear in travel. The final endless Guardian is registered to its
+world without adding a campaign Guardian challenge.
+
+Use `--allow-replacement` after the owner explicitly authorizes replacing the
+listed production sprites. A fresh output directory keeps the import evidence
+and backups with each package. Check the canonical MonsterDefinition and saved
+presentation references after admission. The catalog coverage report shows
+world slots independently of course and encounter availability.
