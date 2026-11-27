@@ -31,7 +31,7 @@ namespace Aevareth.Adventure
         public EnemyStrategy Strategy { get; private set; }
         public int DifficultyTier { get; private set; }
         public float CaptureResistance { get; private set; }
-        private bool IsRemovedOpponent => _enemyDefinition != null && _enemyDefinition.IsRemovedFromRoster;
+        private bool IsRemovedOpponent => _enemyDefinition != null && _enemyDefinition.IsRetired;
         public double PrismChance(MapElement prism) => IsOver || NeedsPlayerReplacement || _isTrainer || IsRemovedOpponent ? 0 :
             PrismRules.Evaluate(prism, EnemyElement, EnemyHp, EnemyMaxHp, CaptureResistance, _rules);
         public IReadOnlyList<BattleSkill> EnemySkills => _enemySkills;

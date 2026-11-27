@@ -53,7 +53,7 @@ namespace Aevareth.Adventure
         {
             if (!ScenariosEnabled || definition == null || !definition.Enabled || !IsScenarioWorldAvailable(Progress, definition.WorldId) ||
                 !ScenarioEncounterScopeAvailable(definition)) return false;
-            if (definition.Monster != null && (definition.Monster.IsRemovedFromRoster || !definition.Monster.HasValidLevelPolicy)) return false;
+            if (definition.Monster != null && (definition.Monster.IsRetired || !definition.Monster.HasValidLevelPolicy)) return false;
             string occurrence = ScenarioOccurrence(definition);
             return ScenarioEncounterLifecycle.CanSpawn(definition, occurrence, true,
                 Progress.HasScenarioEncounterResolved(definition.Id, occurrence), Progress.HasScenarioEncounterCaptured(definition.Id),

@@ -111,7 +111,7 @@ namespace Aevareth.UI
         {
             var enemy = state.EnemyMonster ?? encounter.Enemy;
             return encounter.Node != null && encounter.Node.Trigger != NodeTrigger.Boss && !encounter.Node.RequiresCapture &&
-                enemy != null && !enemy.IsRemovedFromRoster;
+                enemy != null && !enemy.IsRetired;
         }
 
         // ------------------------------------------------------------------ first battle

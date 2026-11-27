@@ -9,9 +9,9 @@ namespace Aevareth.Adventure
         {
             var saved = Progress.PendingItemBattle;
             if (saved == null || saved.starterId != starterId || Encounter != null) return true;
-            bool removed = IsRemovedFromRoster(saved.enemyId, catalog) || IsRemovedFromRoster(saved.companionId, catalog) ||
-                (saved.state.playerParty != null && Array.Exists(saved.state.playerParty, member => IsRemovedFromRoster(member?.monsterId, catalog))) ||
-                (saved.state.enemyTeam != null && Array.Exists(saved.state.enemyTeam, member => IsRemovedFromRoster(member?.monsterId, catalog)));
+            bool removed = IsRetiredMonster(saved.enemyId, catalog) || IsRetiredMonster(saved.companionId, catalog) ||
+                (saved.state.playerParty != null && Array.Exists(saved.state.playerParty, member => IsRetiredMonster(member?.monsterId, catalog))) ||
+                (saved.state.enemyTeam != null && Array.Exists(saved.state.enemyTeam, member => IsRetiredMonster(member?.monsterId, catalog)));
             if (!removed) return true;
             var updated = Progress.Copy();
             updated.PendingItemBattle = null;
@@ -143,7 +143,7 @@ namespace Aevareth.Adventure
             if(map!=null&&map.Nodes!=null)foreach(var candidate in map.Nodes)if(candidate!=null&&candidate.Id==saved.nodeId){node=candidate;break;}
             if(monsters!=null)foreach(var candidate in monsters)if(candidate!=null&&candidate.Id==saved.enemyId){enemy=candidate;break;}
             MonsterDefinition companion=OwnedCommerceMonster(saved.companionId,starterId,monsters);
-            if(map==null||node==null||node.IsRetired||enemy==null||enemy.IsRemovedFromRoster||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
+            if(map==null||node==null||node.IsRetired||enemy==null||enemy.IsRetired||companion==null||!IsWorldUnlocked(map)||Progress.GetMonsterLevel(companion.Id)!=saved.state.playerLevel)
                 return CommerceFail("The saved battle's world or companions are unavailable. Your save is preserved.");
             if(saved.state.formVersion==1 && Progress.GetMonsterStage(companion)!=saved.state.playerStage)
                 return CommerceFail("The saved battle's companion form changed. Your save is preserved.");

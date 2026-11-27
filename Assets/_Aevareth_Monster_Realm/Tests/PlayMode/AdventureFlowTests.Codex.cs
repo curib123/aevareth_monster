@@ -48,13 +48,17 @@ namespace Aevareth.Tests.PlayMode
 
         [UnityTest] public IEnumerator DivineCodexTabShowsEveryFamilyAndThreeVisibleFormsWithoutSaveChanges()
         {
-            File.WriteAllText(WorldPath,"{\"version\":10}");
+            File.WriteAllText(WorldPath,"{\"version\":14,\"activeMonsterId\":\"mosswhisp\","+
+                "\"capturedMonsterIds\":[\"mosswhisp\",\"kodorei\"],\"equippedMonsterIds\":[\"mosswhisp\",\"kodorei\"]}");
             yield return LoadScene(HomePath);
             string world=File.ReadAllText(WorldPath),profile=File.ReadAllText(ProfilePath);
             yield return Click(FindButton("MonsterCodexButton"));
             Assert.That(CodexValue("ResultCount"),Is.EqualTo(PublicCodexCount));
-            yield return Click(FindButton("Divine Monsters"));
             var view=(MonsterCodexView)CodexView();
+            yield return Click(FindButton("Captured Equipped Monsters"));
+            Assert.That(view.LibraryRoot.GetComponentsInChildren<MonsterCodexCard>().Select(card=>card.name),
+                Is.EqualTo(new[]{"CodexEntry_"+AppRoot.Instance.Profile.StarterId}));
+            yield return Click(FindButton("Divine Monsters"));
             var cards=view.LibraryRoot.GetComponentsInChildren<MonsterCodexCard>();
             Assert.That(cards,Has.Length.EqualTo(52));
             Assert.That(FindText("CodexProgress").text,Is.EqualTo("52 families"));

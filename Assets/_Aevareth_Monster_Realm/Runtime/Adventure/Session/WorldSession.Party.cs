@@ -16,8 +16,8 @@ namespace Aevareth.Adventure
 #endif
         private MonsterDefinition[] _battleCollectionCatalog;
 
-        private static bool IsRemovedFromRoster(string id, MonsterDefinition[] catalog) =>
-            catalog != null && Array.Exists(catalog, monster => monster != null && monster.Id == id && monster.IsRemovedFromRoster);
+        private static bool IsRetiredMonster(string id, MonsterDefinition[] catalog) =>
+            catalog != null && Array.Exists(catalog, monster => monster != null && monster.Id == id && monster.IsRetired);
 
         private static bool ValidEquippedParty(string[] ids)
         {
@@ -149,7 +149,7 @@ namespace Aevareth.Adventure
             var owned = GetOwnedMonsters(starterId, catalog);
             foreach (string id in Progress.EquippedMonsterIds)
             {
-                if (IsRemovedFromRoster(id, catalog)) continue;
+                if (IsRetiredMonster(id, catalog)) continue;
                 bool found = false;
                 foreach (var monster in owned) if (monster.Id == id) { found = true; break; }
                 if (!found)
@@ -165,12 +165,12 @@ namespace Aevareth.Adventure
         private static string CollectionCapacityError(MonsterDefinition candidate, string starterId,
             MonsterDefinition[] catalog, WorldProgress progress)
         {
-            if (candidate == null || candidate.IsRemovedFromRoster || !ValidMonsterId(candidate.Id) || !Elements.IsValid(candidate.Element))
+            if (candidate == null || candidate.IsRetired || !ValidMonsterId(candidate.Id) || !Elements.IsValid(candidate.Element))
                 return "This companion is unavailable.";
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            if (ValidMonsterId(starterId)) ids.Add(starterId);
+            if (ValidMonsterId(starterId) && !IsRetiredMonster(starterId, catalog)) ids.Add(starterId);
             foreach (string id in progress.CapturedMonsterIds)
-                if (!IsRemovedFromRoster(id, catalog)) ids.Add(id);
+                if (!IsRetiredMonster(id, catalog)) ids.Add(id);
             if (ids.Contains(candidate.Id)) return string.Empty;
             if (ids.Count >= CollectionCapacity) return "Your monster collection is full.";
             var byId = new Dictionary<string, MonsterDefinition>(StringComparer.Ordinal);

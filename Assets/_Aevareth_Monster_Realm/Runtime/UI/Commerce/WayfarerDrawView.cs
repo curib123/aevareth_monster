@@ -328,7 +328,7 @@ namespace Aevareth.UI
         private void BindReward(DrawResult reward)
         {
             var item = _catalog.FindItem(reward.ItemId);
-            var monster = _monsters.FirstOrDefault(candidate => candidate != null && !candidate.IsRemovedFromRoster && candidate.Id == reward.MonsterId);
+            var monster = _monsters.FirstOrDefault(candidate => candidate != null && !candidate.IsRetired && candidate.Id == reward.MonsterId);
             var ticket = _catalog.FindItem(WayfarerDrawCatalog.DrawTicketId);
             _rewardText.text = string.Empty;
             if (monster != null) _rewardText.text = UsesHomeModal ? monster.DisplayName + " · Lv. " + reward.MonsterLevel :

@@ -75,10 +75,12 @@ namespace Aevareth.Tests.EditMode
             Assert.That(session.Progress.HasSeenMonster(_fire.Id),Is.False);
             Assert.That(File.ReadAllText(_path),Is.EqualTo(before));
         }
-        [Test] public void RemovedGuardianIsAbsentEvenWhenTheSaveStillOwnsIt()
+        [TestCase(MonsterAcquisitionMethods.GuardianVictory)]
+        [TestCase(MonsterAcquisitionMethods.Legacy)]
+        public void RetiredMonsterIsAbsentEvenWhenTheSaveStillOwnsIt(MonsterAcquisitionMethods acquisition)
         {
             _land.IsRetired = true;
-            _land.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
+            _land.AcquisitionMethods = acquisition;
             string saved = File.ReadAllText(_path);
             var session = new WorldSession(_path);
             var index = new MonsterCodexIndex(new[] { _land, _water }, new[] { _map }, session.Progress, _land.Id);
@@ -92,7 +94,9 @@ namespace Aevareth.Tests.EditMode
             string owned = string.Join(",", catalog.Where(monster => monster.IsRetired).Select(monster => "\"" + monster.Id + "\""));
             File.WriteAllText(_path, "{\"version\":10,\"seenMonsterIds\":[" + seen + "],\"capturedMonsterIds\":[" + owned + "]}");
             var index=new MonsterCodexIndex(catalog,new MapDefinition[0],new WorldSession(_path).Progress,string.Empty);
-            Assert.That(index.Entries.Count,Is.EqualTo(catalog.Count(monster=>!monster.IsRemovedFromRoster)));
+            Assert.That(index.Entries.Select(entry=>entry.Monster),Is.EquivalentTo(catalog.Where(monster=>!monster.IsRetired)));
+            Assert.That(index.Entries.Select(entry=>entry.Monster.Kind).Distinct(),
+                Is.EquivalentTo(new[]{MonsterKind.Wild,MonsterKind.Divine}));
             foreach(var entry in index.Entries)
             {
                 Assert.That(entry.Forms,Has.Count.EqualTo(3),entry.Id);

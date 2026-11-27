@@ -95,7 +95,7 @@ namespace Aevareth.Adventure
         public string GetAvailableFarmResidentId(int slot, MonsterDefinition[] catalog)
         {
             string id = Progress.GetFarmMonster(slot);
-            return IsRemovedFromRoster(id, catalog) ? string.Empty : id;
+            return IsRetiredMonster(id, catalog) ? string.Empty : id;
         }
 
         public bool TryAssignFarm(int slot, string id, string starterId, MonsterDefinition[] catalog)

@@ -1,21 +1,23 @@
-# Removed Guardian and Legendary monsters
+# Retired Rare, Guardian and Legendary monsters
 
 The 24 Guardian and ten former Legendary families have been removed from active
 play. The explicit purge covers 170 production sprites and 471 archived artwork
 copies. Their existing monster definitions and IDs remain for saved ownership,
-training and checkpoint compatibility. The ten retired Rare families keep their
-artwork for existing owners.
+training and checkpoint compatibility. The ten former Rare families also remain
+outside active play. Their artwork, definitions and IDs remain available for
+archive and save compatibility. Wild and Divine are the two active monster types.
 
 The campaign boss nodes and their progression, levels and rewards remain available.
 The ten original worlds use their original common opponents. The 14 additional
 challenges use an existing monster native to the world. Course actors match their
 saved boss encounter. Aevareth Origin Realm remains the endless chapter.
 
-Existing saves retain former Guardian and Legendary captures, training and reward claims. Retired captures
-use no active collection space. When every saved party member is a retired Guardian,
-the first bond is available again. A suspended battle involving a retired Guardian
-returns to the unresolved location so the current encounter can start there. Encounters
-that still use active monsters retain their checkpoints. The ten retired refuge
+Existing saves retain former Rare, Guardian and Legendary captures, training and
+reward claims. Retired captures use no active collection space, and a party of
+retired companions falls back to its first bond when available. A suspended battle
+involving a retired family returns to the unresolved location so the current
+encounter can start there. Encounters using active monsters retain their
+checkpoints. The ten retired refuge
 locations keep their map IDs. Saved positions without a matching course checkpoint
 remain preserved.
 

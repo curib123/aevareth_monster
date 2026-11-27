@@ -137,7 +137,7 @@ namespace Aevareth.Adventure
 
         private static bool ValidTrainerMonster(MonsterDefinition monster)
         {
-            if (monster == null || monster.IsRemovedFromRoster || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0 ||
+            if (monster == null || monster.IsRetired || string.IsNullOrWhiteSpace(monster.Id) || monster.MaxHp <= 0 || monster.Attack <= 0 ||
                 !monster.HasValidLevelPolicy) return false;
             foreach (char character in monster.Id)
                 if (char.IsControl(character)) return false;

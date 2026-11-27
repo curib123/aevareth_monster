@@ -75,7 +75,7 @@ namespace Aevareth.Adventure
         public int CritPercent = 5;
         public PassiveKind Passive;
         [Header("Acquisition")]
-        [Tooltip("Retains this companion for existing owners while removing it from the public roster and new acquisitions.")]
+        [Tooltip("Keeps the definition and saved identity for compatibility. Retired families are unavailable in active play.")]
         public bool IsRetired;
         [Tooltip("Legacy retains existing acquisition behaviour. Future reward methods remain inactive until implemented.")]
         public MonsterAcquisitionMethods AcquisitionMethods;
@@ -94,7 +94,7 @@ namespace Aevareth.Adventure
         [Tooltip("Zero follows level-based forms.")]
         [Range(0, MonsterGrowth.MaxEvolutionStage)] public int LockedEvolutionStage;
 
-        // Former boss and secret species retain their saved IDs after leaving the roster.
+        // Identifies the old boss and secret definitions retained for save compatibility after their artwork was removed.
         public bool IsRemovedFromRoster => IsRetired &&
             (AcquisitionMethods & (MonsterAcquisitionMethods.SecretEncounter | MonsterAcquisitionMethods.GuardianVictory)) != 0;
 

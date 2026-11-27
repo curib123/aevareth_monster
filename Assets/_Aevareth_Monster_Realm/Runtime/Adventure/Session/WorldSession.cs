@@ -271,7 +271,7 @@ namespace Aevareth.Adventure
                             if (monster.Id == Progress.ActiveMonsterId) return monster;
                             break;
                         }
-                if (first != null || Progress.EquippedMonsterIds.Any(id => !IsRemovedFromRoster(id, catalog))) return first;
+                if (first != null || Progress.EquippedMonsterIds.Any(id => !IsRetiredMonster(id, catalog))) return first;
             }
             foreach (MonsterDefinition monster in owned)
                 if (monster.Id == Progress.ActiveMonsterId)
@@ -523,9 +523,9 @@ namespace Aevareth.Adventure
             if (!string.IsNullOrEmpty(node.ScenarioEncounterId))
             {
                 var configured = ScenarioEncounterFor(map, node)?.Monster;
-                return configured != null && !configured.IsRemovedFromRoster ? configured : null;
+                return configured != null && !configured.IsRetired ? configured : null;
             }
-            if (node.FixedMonster != null) return node.FixedMonster.IsRemovedFromRoster ? null : node.FixedMonster;
+            if (node.FixedMonster != null) return node.FixedMonster.IsRetired ? null : node.FixedMonster;
             MonsterDefinition[] pool = node.WildPool != null && node.WildPool.Length > 0 ? node.WildPool : map.EncounterPool;
             if (node.PracticeReserve && Progress.HasCompleted(map.Id, node.Id)) pool = map.EncounterPool;
             // All views and retries resolve the same individual, independent of a screen's transient seed.
@@ -533,8 +533,8 @@ namespace Aevareth.Adventure
             if (pool == null || pool.Length == 0) throw new InvalidOperationException("The region needs a wild encounter pool.");
             foreach (MonsterDefinition monster in pool)
                 if (monster == null || !ValidMonsterId(monster.Id)) throw new InvalidOperationException("Every encounter pool entry needs a valid monster.");
-            var available = Array.Exists(pool, monster => monster.IsRemovedFromRoster)
-                ? Array.FindAll(pool, monster => !monster.IsRemovedFromRoster) : pool;
+            var available = Array.Exists(pool, monster => monster.IsRetired)
+                ? Array.FindAll(pool, monster => !monster.IsRetired) : pool;
             return available.Length > 0 ? available[new System.Random(seed).Next(available.Length)] : null;
         }
 
@@ -945,7 +945,7 @@ namespace Aevareth.Adventure
                 LastError = "Only a victorious wild capture can join the collection.";
                 return false;
             }
-            if (captured && Encounter.Enemy.IsRemovedFromRoster)
+            if (captured && Encounter.Enemy.IsRetired)
             {
                 LastError = "This companion is unavailable.";
                 return false;
@@ -1264,7 +1264,7 @@ namespace Aevareth.Adventure
             if (!ValidMonsterId(monsterId) || catalog == null || ids.Contains(monsterId))
                 return;
             foreach (MonsterDefinition monster in catalog)
-                if (monster != null && !monster.IsRemovedFromRoster && monster.Id == monsterId && monster.MaxHp > 0 && monster.Attack > 0)
+                if (monster != null && !monster.IsRetired && monster.Id == monsterId && monster.MaxHp > 0 && monster.Attack > 0)
                 {
                     ids.Add(monsterId);
                     owned.Add(monster);

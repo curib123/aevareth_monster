@@ -25,7 +25,7 @@ namespace Aevareth.Adventure
         private EncounterContext CreateWildEncounter(MapDefinition map, MapNodeDefinition node, MonsterDefinition monster,
             string scenarioOccurrenceId = null)
         {
-            if (monster == null || !monster.HasValidLevelPolicy || !node.HasValidWildEvolutionWeights)
+            if (monster == null || monster.IsRetired || !monster.HasValidLevelPolicy || !node.HasValidWildEvolutionWeights)
                 throw new InvalidOperationException("The wild encounter needs a valid monster, level policy and evolution weights.");
             int level = monster.ResolveEncounterLevel(node.Level);
             int stage = monster.RollWildEvolutionStage(level, WildEncounterSeed(map, node, "form"), node.WildEvolutionStageWeights);
@@ -41,10 +41,11 @@ namespace Aevareth.Adventure
             if (map == null || node == null || node.Trigger != NodeTrigger.Wild) return false;
             if (Encounter != null && Encounter.Map.Id == map.Id && Encounter.Node.Id == node.Id)
             {
+                if (Encounter.Enemy == null || Encounter.Enemy.IsRetired) return false;
                 monster = Encounter.Enemy;
                 level = Encounter.Level;
                 stage = Encounter.Stage;
-                return monster != null;
+                return true;
             }
             var saved = Progress.PendingItemBattle;
             if (saved != null && saved.mapId == map.Id && saved.nodeId == node.Id)
@@ -57,7 +58,7 @@ namespace Aevareth.Adventure
                 if (monster == null && node.FixedMonster != null && node.FixedMonster.Id == saved.enemyId) monster = node.FixedMonster;
                 monster = monster ?? FindWildPreviewMonster(node.WildPool, saved.enemyId) ??
                     FindWildPreviewMonster(map.EncounterPool, saved.enemyId);
-                if (monster == null) return false;
+                if (monster == null || monster.IsRetired) { monster = null; return false; }
                 level = saved.state.enemyLevel;
                 stage = saved.state.formVersion == 1 ? saved.state.enemyStage : monster.GetEvolutionStage(level);
                 if (monster.CanRestoreWildEvolutionStage(level, stage)) return true;

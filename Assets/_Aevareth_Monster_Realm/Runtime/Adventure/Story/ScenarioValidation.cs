@@ -119,7 +119,7 @@ namespace Aevareth.Adventure
                     if ((node.Trigger == NodeTrigger.Trainer || node.Trigger == NodeTrigger.Boss) && !node.TryGetTrainerTeam(out _, out string teamError))
                         errors.Add(owner + ": " + teamError);
                 }
-                if (encounter.Monster != null && encounter.Monster.IsRemovedFromRoster)
+                if (encounter.Monster != null && encounter.Monster.IsRetired)
                     errors.Add(owner + " references a removed monster.");
                 if (encounter.Monster != null && monsters != null && Array.Find(monsters, m => m != null && m.Id == encounter.Monster.Id) == null)
                     errors.Add(owner + " references a monster outside the catalog.");
@@ -205,7 +205,7 @@ namespace Aevareth.Adventure
                         if (encounter != null && encounter.RespawnPolicy != ScenarioEncounterRespawnPolicy.RetryUntilCaptured)
                             errors.Add(source + " must allow retry until capture so defeating its target cannot strand the quest.");
                         var monster = encounter?.Monster;
-                        if (authoredNode != null && authoredNode.Trigger != NodeTrigger.Wild || monster != null && monster.IsRemovedFromRoster)
+                        if (authoredNode != null && authoredNode.Trigger != NodeTrigger.Wild || monster != null && monster.IsRetired)
                             errors.Add(source + " requires capture of an uncapturable battle target.");
                     }
                 }

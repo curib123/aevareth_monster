@@ -25,8 +25,8 @@ namespace Aevareth.Adventure
             var entries=new List<MonsterCodexEntry>();
             foreach(var monster in unique.Values.OrderBy(m=>m.Kind).ThenBy(m=>m.Id,StringComparer.Ordinal))
             {
+                if(monster.IsRetired)continue;
                 bool isOwned=owned.Contains(monster.Id);
-                if(monster.IsRemovedFromRoster || monster.IsRetired&&!isOwned)continue;
                 bool discovered=isOwned||progress.HasSeenMonster(monster.Id);
                 var habitats=new SortedSet<string>(StringComparer.Ordinal);
                 if(discovered)foreach(var map in maps??Array.Empty<MapDefinition>())

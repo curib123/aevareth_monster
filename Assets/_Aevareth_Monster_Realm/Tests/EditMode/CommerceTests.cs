@@ -146,22 +146,33 @@ namespace Aevareth.Tests.EditMode
             Assert.That(_session.TryPurchaseMonster(_catalog,_enemy,"hero",new[]{_map},"another"),Is.False);Assert.That(_session.Progress.ActiveMonsterId,Is.EqualTo("hero"));
         }
         [Test]
-        public void RetiredShopCompanionIsUnavailableButStillWorksInAnExistingCollection()
+        public void RetiredShopCompanionStaysInSavedProgressAndOutsideThePlayableRoster()
         {
             var retired = UnityEditor.AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
                 "Assets/_Aevareth_Monster_Realm/Data/Adventure/Monsters/mosswhisp.asset");
             Assert.That(retired, Is.Not.Null);
             Assert.That(retired.IsRetired, Is.True);
+            Assert.That(retired.Front, Is.Not.Null);
             var roster = new[] { _hero, retired };
             var maps = new[] { _map };
             Assert.That(_session.TryPurchaseMonster(_catalog, retired, _hero.Id, maps, "retired-purchase", roster), Is.False);
             Assert.That(_session.Progress.Coins, Is.EqualTo(1000));
             Assert.That(new MonsterCodexIndex(roster, maps, _session.Progress, _hero.Id).Entries.Count, Is.EqualTo(1));
 
-            Load(extra: ",\"capturedMonsterIds\":[\"mosswhisp\"]");
-            Assert.That(_session.GetOwnedMonsters(_hero.Id, roster), Does.Contain(retired));
+            File.WriteAllText(_path, "{\"version\":14,\"activeMonsterId\":\"mosswhisp\",\"capturedMonsterIds\":[\"mosswhisp\"],\"equippedMonsterIds\":[\"mosswhisp\"]}");
+            string saved = File.ReadAllText(_path);
+            _session = new WorldSession(_path);
+            Assert.That(_session.GetOwnedMonsters(_hero.Id, roster), Is.EqualTo(new[] { _hero }));
+            Assert.That(_session.GetEquippedMonsters(_hero.Id, roster), Is.EqualTo(new[] { _hero }));
+            Assert.That(_session.GetActiveMonster(_hero.Id, roster), Is.SameAs(_hero));
+            Assert.That(_session.TryEquipMonster(retired.Id, _hero.Id, roster), Is.False);
             var legacyCodex = new MonsterCodexIndex(roster, maps, _session.Progress, _hero.Id);
-            Assert.That(legacyCodex.Query("Mosswhisp", filter: CodexDiscovery.Owned)[0].Forms.Count, Is.EqualTo(MonsterGrowth.MaxEvolutionStage));
+            Assert.That(legacyCodex.Query("Mosswhisp", filter: CodexDiscovery.Owned), Is.Empty);
+            Assert.That(File.ReadAllText(_path), Is.EqualTo(saved));
+            Assert.That(_session.Save(), Is.True, _session.LastError);
+            var reopened = new WorldSession(_path).Progress;
+            Assert.That(reopened.CapturedMonsterIds, Is.EqualTo(new[] { retired.Id }));
+            Assert.That(reopened.EquippedMonsterIds, Is.EqualTo(new[] { retired.Id }));
         }
 
         [Test] public void ConfiguredShopOfferPurchaseUsesItsOwnPriceWithoutRequiringWildDiscoveryAndIsIdempotent()

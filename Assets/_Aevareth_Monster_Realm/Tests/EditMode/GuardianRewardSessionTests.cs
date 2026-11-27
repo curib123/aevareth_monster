@@ -9,15 +9,16 @@ namespace Aevareth.Tests.EditMode
 {
     public sealed class GuardianRewardSessionTests
     {
-        [Test]
-        public void RemovedGuardianStaysInSaveButDoesNotOccupyAnActivePartyOrFarmSlot()
+        [TestCase(MonsterAcquisitionMethods.GuardianVictory)]
+        [TestCase(MonsterAcquisitionMethods.Shop)]
+        public void RetiredCompanionStaysInSaveWithoutOccupyingAnActivePartyOrFarmSlot(MonsterAcquisitionMethods method)
         {
             string folder = Path.Combine(Path.GetTempPath(), "aevareth-retired-roster-test", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             string path = Path.Combine(folder, "world.json");
             var hero = Monster("hero");
             var retired = Monster("old-guardian");
-            retired.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
+            retired.AcquisitionMethods = method;
             retired.IsRetired = true;
             try
             {
@@ -44,8 +45,9 @@ namespace Aevareth.Tests.EditMode
             }
         }
 
-        [Test]
-        public void SuspendedFightWithRemovedGuardianReturnsToItsUnresolvedBossNode()
+        [TestCase(MonsterAcquisitionMethods.GuardianVictory)]
+        [TestCase(MonsterAcquisitionMethods.Shop)]
+        public void SuspendedFightWithRetiredMonsterReturnsToItsUnresolvedNode(MonsterAcquisitionMethods method)
         {
             string folder = Path.Combine(Path.GetTempPath(), "aevareth-retired-guardian-test", Guid.NewGuid().ToString("N"));
             string path = Path.Combine(folder, "world.json");
@@ -59,7 +61,7 @@ namespace Aevareth.Tests.EditMode
                 map.Id = "guardian-test";
                 map.GuardianChallengeNodeId = boss.Id;
                 map.Nodes = new[] { boss };
-                retired.AcquisitionMethods = MonsterAcquisitionMethods.GuardianVictory;
+                retired.AcquisitionMethods = method;
                 var catalog = new[] { hero, retired, replacement };
                 var original = new WorldSession(path);
                 original.SelectMap(map);
