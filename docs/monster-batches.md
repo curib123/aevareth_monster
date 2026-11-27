@@ -391,3 +391,21 @@ The source, slice receipt, and previous original-family artwork are in
 `tools/artwork/monster-batches/archive/20261127-twinfold-grid/`.
 Each family has a repeatable wild encounter. Steamwhisk
 keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Psionic Crystal Nexus roster
+
+The uploaded Psionic Crystal Nexus Evolution Sheet sheet provides the families
+Psionhart, Nexusfennec, Mindstone, Prismcrest, Thoughtcoil.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-nexus-grid/`.
+Each family has a repeatable wild encounter. Nexusfennec
+keeps its saved ID and campaign challenge. The first three forms are playable.
+
+## Eclipse Eternum roster
+
+The uploaded Eclipse Eternum Monster Evolution Sheet sheet provides the families
+Eclipsedrake, Umbrahale, Duskphinx, Novarook, Mooncoil.
+The source, slice receipt, and previous original-family artwork are in
+`tools/artwork/monster-batches/archive/20261127-eclipse-grid/`.
+Each family has a repeatable wild encounter. Umbrahale
+keeps its saved ID and campaign challenge. The first three forms are playable.

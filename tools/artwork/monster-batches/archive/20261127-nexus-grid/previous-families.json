@@ -1,0 +1,373 @@
+[
+  {
+    "id": "nexusfennec",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Nexusfennec",
+        "title": "Gem Kit",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9580815633138021,
+            "visibleBounds": [
+              284,
+              584,
+              483,
+              828
+            ],
+            "sha256": "148bb95aae2ca280d7f775e1841834d81753035c4dc022e7e8e8e696f547fa1d",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
+            "spriteName": "nexusfennec_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9580815633138021,
+            "visibleBounds": [
+              284,
+              584,
+              483,
+              828
+            ],
+            "sha256": "148bb95aae2ca280d7f775e1841834d81753035c4dc022e7e8e8e696f547fa1d",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
+            "spriteName": "nexusfennec_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9580815633138021,
+            "visibleBounds": [
+              284,
+              584,
+              483,
+              828
+            ],
+            "sha256": "148bb95aae2ca280d7f775e1841834d81753035c4dc022e7e8e8e696f547fa1d",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
+            "spriteName": "nexusfennec_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Nexusfennec",
+        "title": "Violet Runner",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9228299458821615,
+            "visibleBounds": [
+              215,
+              520,
+              551,
+              828
+            ],
+            "sha256": "7e0bc4a6c1ef0d546eb08d73f827eef288c6f782163b8623f5e9f6435173f911",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
+            "spriteName": "nexusfennec_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9228299458821615,
+            "visibleBounds": [
+              215,
+              520,
+              551,
+              828
+            ],
+            "sha256": "7e0bc4a6c1ef0d546eb08d73f827eef288c6f782163b8623f5e9f6435173f911",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
+            "spriteName": "nexusfennec_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9228299458821615,
+            "visibleBounds": [
+              215,
+              520,
+              551,
+              828
+            ],
+            "sha256": "7e0bc4a6c1ef0d546eb08d73f827eef288c6f782163b8623f5e9f6435173f911",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
+            "spriteName": "nexusfennec_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Nexusfennec",
+        "title": "Crystal Seeker",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8918062845865885,
+            "visibleBounds": [
+              192,
+              472,
+              575,
+              828
+            ],
+            "sha256": "9af99628eed30e614f9e1401fb3493cb4dc1c65c433e35eea6f3dbe139ce0e21",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
+            "spriteName": "nexusfennec_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8918062845865885,
+            "visibleBounds": [
+              192,
+              472,
+              575,
+              828
+            ],
+            "sha256": "9af99628eed30e614f9e1401fb3493cb4dc1c65c433e35eea6f3dbe139ce0e21",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
+            "spriteName": "nexusfennec_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8918062845865885,
+            "visibleBounds": [
+              192,
+              472,
+              575,
+              828
+            ],
+            "sha256": "9af99628eed30e614f9e1401fb3493cb4dc1c65c433e35eea6f3dbe139ce0e21",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
+            "spriteName": "nexusfennec_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Nexusfennec",
+        "title": "Nexus Crest",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.823333740234375,
+            "visibleBounds": [
+              144,
+              323,
+              623,
+              828
+            ],
+            "sha256": "4bb5d534064c21b42d420e093e89eee3d664c7c2395452a893c8e77cdcdd5fbe",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_4/front.png",
+            "spriteName": "nexusfennec_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.823333740234375,
+            "visibleBounds": [
+              144,
+              323,
+              623,
+              828
+            ],
+            "sha256": "4bb5d534064c21b42d420e093e89eee3d664c7c2395452a893c8e77cdcdd5fbe",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_4/front.png",
+            "spriteName": "nexusfennec_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.823333740234375,
+            "visibleBounds": [
+              144,
+              323,
+              623,
+              828
+            ],
+            "sha256": "4bb5d534064c21b42d420e093e89eee3d664c7c2395452a893c8e77cdcdd5fbe",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_4/front.png",
+            "spriteName": "nexusfennec_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Nexusfennec",
+        "title": "Mindshard Fox",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.758141835530599,
+            "visibleBounds": [
+              87,
+              304,
+              681,
+              828
+            ],
+            "sha256": "8f7a1c94a84ecd800c2d1fa0a4dcfdbecfca065ae48d7720470bdca8b39a5b7f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_5/front.png",
+            "spriteName": "nexusfennec_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.758141835530599,
+            "visibleBounds": [
+              87,
+              304,
+              681,
+              828
+            ],
+            "sha256": "8f7a1c94a84ecd800c2d1fa0a4dcfdbecfca065ae48d7720470bdca8b39a5b7f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_5/front.png",
+            "spriteName": "nexusfennec_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.758141835530599,
+            "visibleBounds": [
+              87,
+              304,
+              681,
+              828
+            ],
+            "sha256": "8f7a1c94a84ecd800c2d1fa0a4dcfdbecfca065ae48d7720470bdca8b39a5b7f",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_5/front.png",
+            "spriteName": "nexusfennec_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Nexusfennec",
+    "identitySource": "tools/artwork/common-world-families/psionic-crystal-nexus.png",
+    "element": "hybrid",
+    "worldId": "psionic-crystal-nexus"
+  }
+]

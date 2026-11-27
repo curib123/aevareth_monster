@@ -1,0 +1,373 @@
+[
+  {
+    "id": "umbrahale",
+    "finalStage": 5,
+    "ready": true,
+    "stages": [
+      {
+        "stage": 1,
+        "isFinal": false,
+        "evolvesTo": 2,
+        "name": "Umbrahale",
+        "title": "Eclipse Kit",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9635276794433594,
+            "visibleBounds": [
+              282,
+              592,
+              485,
+              828
+            ],
+            "sha256": "bf37c7e379e9f00c9b7bef49572dc76b6bc62cc81c3c1df2b02e136ad693fac5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
+            "spriteName": "umbrahale_Stage01"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9635276794433594,
+            "visibleBounds": [
+              282,
+              592,
+              485,
+              828
+            ],
+            "sha256": "bf37c7e379e9f00c9b7bef49572dc76b6bc62cc81c3c1df2b02e136ad693fac5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
+            "spriteName": "umbrahale_Stage01"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9635276794433594,
+            "visibleBounds": [
+              282,
+              592,
+              485,
+              828
+            ],
+            "sha256": "bf37c7e379e9f00c9b7bef49572dc76b6bc62cc81c3c1df2b02e136ad693fac5",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
+            "spriteName": "umbrahale_Stage01"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "isFinal": false,
+        "evolvesTo": 3,
+        "name": "Umbrahale",
+        "title": "Dusk Runner",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9254150390625,
+            "visibleBounds": [
+              218,
+              485,
+              549,
+              828
+            ],
+            "sha256": "2a9876fe41d5647f97077138eaacc29a1236bcd60e3e356f2fb438ff6e5ef673",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
+            "spriteName": "umbrahale_Stage02"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9254150390625,
+            "visibleBounds": [
+              218,
+              485,
+              549,
+              828
+            ],
+            "sha256": "2a9876fe41d5647f97077138eaacc29a1236bcd60e3e356f2fb438ff6e5ef673",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
+            "spriteName": "umbrahale_Stage02"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.9254150390625,
+            "visibleBounds": [
+              218,
+              485,
+              549,
+              828
+            ],
+            "sha256": "2a9876fe41d5647f97077138eaacc29a1236bcd60e3e356f2fb438ff6e5ef673",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
+            "spriteName": "umbrahale_Stage02"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "isFinal": false,
+        "evolvesTo": 4,
+        "name": "Umbrahale",
+        "title": "Gloom Prowler",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.89666748046875,
+            "visibleBounds": [
+              177,
+              449,
+              591,
+              828
+            ],
+            "sha256": "525624df2946d56c3225728f72e85d1480fe42a1157f5bc214c5894ee3589609",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
+            "spriteName": "umbrahale_Stage03"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.89666748046875,
+            "visibleBounds": [
+              177,
+              449,
+              591,
+              828
+            ],
+            "sha256": "525624df2946d56c3225728f72e85d1480fe42a1157f5bc214c5894ee3589609",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
+            "spriteName": "umbrahale_Stage03"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.89666748046875,
+            "visibleBounds": [
+              177,
+              449,
+              591,
+              828
+            ],
+            "sha256": "525624df2946d56c3225728f72e85d1480fe42a1157f5bc214c5894ee3589609",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
+            "spriteName": "umbrahale_Stage03"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "isFinal": false,
+        "evolvesTo": 5,
+        "name": "Umbrahale",
+        "title": "Corona Cat",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_4/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_4/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_4/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8252652486165365,
+            "visibleBounds": [
+              151,
+              310,
+              617,
+              828
+            ],
+            "sha256": "44e333251ec1739334c75055aaa8e0dbbd3034db35a1581d4c30882b6f5c9733",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_4/front.png",
+            "spriteName": "umbrahale_Stage04"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8252652486165365,
+            "visibleBounds": [
+              151,
+              310,
+              617,
+              828
+            ],
+            "sha256": "44e333251ec1739334c75055aaa8e0dbbd3034db35a1581d4c30882b6f5c9733",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_4/front.png",
+            "spriteName": "umbrahale_Stage04"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.8252652486165365,
+            "visibleBounds": [
+              151,
+              310,
+              617,
+              828
+            ],
+            "sha256": "44e333251ec1739334c75055aaa8e0dbbd3034db35a1581d4c30882b6f5c9733",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_4/front.png",
+            "spriteName": "umbrahale_Stage04"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "isFinal": true,
+        "evolvesTo": null,
+        "name": "Umbrahale",
+        "title": "Nightfall Lynx",
+        "ready": true,
+        "assets": {
+          "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_5/front.png",
+          "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_5/front.png",
+          "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_5/front.png"
+        },
+        "inspection": {
+          "front": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7747726440429688,
+            "visibleBounds": [
+              99,
+              281,
+              668,
+              828
+            ],
+            "sha256": "312e6009c9e0137c4cbc95f13146612cabad8cb59b0a26a2dd158a10a6c07175",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_5/front.png",
+            "spriteName": "umbrahale_Stage05"
+          },
+          "back": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7747726440429688,
+            "visibleBounds": [
+              99,
+              281,
+              668,
+              828
+            ],
+            "sha256": "312e6009c9e0137c4cbc95f13146612cabad8cb59b0a26a2dd158a10a6c07175",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_5/front.png",
+            "spriteName": "umbrahale_Stage05"
+          },
+          "canonical": {
+            "width": 768,
+            "height": 1024,
+            "mode": "RGBA",
+            "alphaRange": [
+              0,
+              255
+            ],
+            "transparentFraction": 0.7747726440429688,
+            "visibleBounds": [
+              99,
+              281,
+              668,
+              828
+            ],
+            "sha256": "312e6009c9e0137c4cbc95f13146612cabad8cb59b0a26a2dd158a10a6c07175",
+            "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_5/front.png",
+            "spriteName": "umbrahale_Stage05"
+          }
+        }
+      }
+    ],
+    "name": "Umbrahale",
+    "identitySource": "tools/artwork/common-world-families/eclipse-eternum.png",
+    "element": "hybrid",
+    "worldId": "eclipse-eternum"
+  }
+]

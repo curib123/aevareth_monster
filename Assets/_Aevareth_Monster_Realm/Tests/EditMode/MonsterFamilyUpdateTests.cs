@@ -76,6 +76,16 @@ namespace Aevareth.Tests.EditMode
                 new[] { "dualtalon", "equinohart", "steamwhisk", "duodawn", "tidegem" },
                 new[] { "Dualtalon", "Equinohart", "Steamwhisk", "Duodawn", "Tidegem" });
 
+        [Test] public void NexusWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("psionic-crystal-nexus", MapElement.Hybrid, "nexusfennec",
+                new[] { "psionhart", "nexusfennec", "mindstone", "prismcrest", "thoughtcoil" },
+                new[] { "Psionhart", "Nexusfennec", "Mindstone", "Prismcrest", "Thoughtcoil" });
+
+        [Test] public void EclipseWildRosterUsesSavedHabitatActorsAndStartsBattles() =>
+            CheckWildRoster("eclipse-eternum", MapElement.Hybrid, "umbrahale",
+                new[] { "eclipsedrake", "umbrahale", "duskphinx", "novarook", "mooncoil" },
+                new[] { "Eclipsedrake", "Umbrahale", "Duskphinx", "Novarook", "Mooncoil" });
+
         private static void CheckWildRoster(string worldId, MapElement element, string challenger, string[] ids, string[] names)
         {
             const string root = "Assets/_Aevareth_Monster_Realm/";
@@ -184,7 +194,7 @@ namespace Aevareth.Tests.EditMode
             const string root = "Assets/_Aevareth_Monster_Realm/";
             var production = ElementalWorldContent.ReadProductionMonsters();
             var expansion = production.Where(entry => !string.IsNullOrEmpty(entry.worldId)).ToArray();
-            Assert.That(expansion, Has.Length.EqualTo(64));
+            Assert.That(expansion, Has.Length.EqualTo(72));
             Assert.That(expansion.Select(entry => entry.worldId).Distinct().Count(), Is.EqualTo(15));
             var worlds = RealmAdventureCatalog.Load().Worlds;
             Assert.That(worlds.All(map => map.EncounterPool.Length > 0), Is.True);

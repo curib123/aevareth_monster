@@ -1,0 +1,577 @@
+{
+  "worldId": "eclipse-eternum",
+  "originalFile": "Eclipse Eternum Monster Evolution Sheet.png",
+  "source": "eclipse-eternum-monster-evolution-sheet.png",
+  "sha256": "b0436044eb8767e36264fc827098f362428a437a0bc517737f3cf67907596479",
+  "families": [
+    {
+      "id": "eclipsedrake",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9435755411783854,
+      "visibleBounds": [
+        251,
+        571,
+        517,
+        830
+      ],
+      "sha256": "8016534d8a3fdd273188c6da9eb85fe949ff0f7c5c42db6f0932e55ea4fd1520",
+      "sourceVisibleBounds": [
+        53,
+        76,
+        244,
+        262
+      ],
+      "sourceAlphaBounds": [
+        51,
+        74,
+        246,
+        264
+      ],
+      "canvasVisibleBounds": [
+        254,
+        573,
+        515,
+        828
+      ]
+    },
+    {
+      "id": "eclipsedrake",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9042040506998698,
+      "visibleBounds": [
+        178,
+        518,
+        590,
+        830
+      ],
+      "sha256": "f6ea4eb44c7c09ef7ed750d9cba32f137b308c045df0fa0635dc5fa3514fe8b2",
+      "sourceVisibleBounds": [
+        305,
+        41,
+        603,
+        266
+      ],
+      "sourceAlphaBounds": [
+        303,
+        39,
+        605,
+        268
+      ],
+      "canvasVisibleBounds": [
+        180,
+        520,
+        587,
+        828
+      ]
+    },
+    {
+      "id": "eclipsedrake",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8090947469075521,
+      "visibleBounds": [
+        61,
+        466,
+        706,
+        831
+      ],
+      "sha256": "6f820a8882da3cc5edfccc5d8ae27b133b898e1d7f61af9dfbc0ddca08f93fa1",
+      "sourceVisibleBounds": [
+        634,
+        10,
+        1103,
+        274
+      ],
+      "sourceAlphaBounds": [
+        632,
+        8,
+        1105,
+        276
+      ],
+      "canvasVisibleBounds": [
+        64,
+        468,
+        704,
+        828
+      ]
+    },
+    {
+      "id": "umbrahale",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9386647542317709,
+      "visibleBounds": [
+        243,
+        577,
+        525,
+        831
+      ],
+      "sha256": "2af348c98c5f1d24dd9124a2186b2c5fd8effff67e17fd82e920c1b4bd5faee8",
+      "sourceVisibleBounds": [
+        46,
+        338,
+        249,
+        520
+      ],
+      "sourceAlphaBounds": [
+        44,
+        336,
+        251,
+        522
+      ],
+      "canvasVisibleBounds": [
+        245,
+        580,
+        522,
+        828
+      ]
+    },
+    {
+      "id": "umbrahale",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8994865417480469,
+      "visibleBounds": [
+        178,
+        540,
+        590,
+        830
+      ],
+      "sha256": "d028c6b03ee29cd9358d99304a5a4704a5a401a4dd919e018ba43bac73322a62",
+      "sourceVisibleBounds": [
+        303,
+        316,
+        601,
+        525
+      ],
+      "sourceAlphaBounds": [
+        301,
+        314,
+        603,
+        527
+      ],
+      "canvasVisibleBounds": [
+        180,
+        542,
+        588,
+        828
+      ]
+    },
+    {
+      "id": "umbrahale",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8180580139160156,
+      "visibleBounds": [
+        71,
+        482,
+        696,
+        831
+      ],
+      "sha256": "40672f8ae3b4d0719c7c0318b3839fca0b75057449a5e78e62349770903be461",
+      "sourceVisibleBounds": [
+        648,
+        277,
+        1102,
+        529
+      ],
+      "sourceAlphaBounds": [
+        646,
+        275,
+        1104,
+        531
+      ],
+      "canvasVisibleBounds": [
+        73,
+        482,
+        694,
+        828
+      ]
+    },
+    {
+      "id": "duskphinx",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9369926452636719,
+      "visibleBounds": [
+        233,
+        572,
+        534,
+        830
+      ],
+      "sha256": "a574202ac7b557b67a548924f97aa89ca6c1d86066dfbf9367d34deefa882bfd",
+      "sourceVisibleBounds": [
+        33,
+        605,
+        250,
+        790
+      ],
+      "sourceAlphaBounds": [
+        31,
+        603,
+        252,
+        792
+      ],
+      "canvasVisibleBounds": [
+        236,
+        574,
+        531,
+        828
+      ]
+    },
+    {
+      "id": "duskphinx",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8804054260253906,
+      "visibleBounds": [
+        169,
+        534,
+        599,
+        831
+      ],
+      "sha256": "b1fc9bfb287db1c10394edc595c34117373acb5ca624ef541590082ed82c38b4",
+      "sourceVisibleBounds": [
+        288,
+        580,
+        599,
+        794
+      ],
+      "sourceAlphaBounds": [
+        286,
+        578,
+        601,
+        796
+      ],
+      "canvasVisibleBounds": [
+        172,
+        536,
+        597,
+        828
+      ]
+    },
+    {
+      "id": "duskphinx",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.7745946248372396,
+      "visibleBounds": [
+        50,
+        458,
+        718,
+        830
+      ],
+      "sha256": "b2140cdfe7518f2d08587d978365728ed902fdbcec241d5a6675b4a57cdd45de",
+      "sourceVisibleBounds": [
+        619,
+        528,
+        1105,
+        797
+      ],
+      "sourceAlphaBounds": [
+        617,
+        526,
+        1107,
+        799
+      ],
+      "canvasVisibleBounds": [
+        52,
+        459,
+        716,
+        828
+      ]
+    },
+    {
+      "id": "novarook",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9443995157877604,
+      "visibleBounds": [
+        243,
+        547,
+        525,
+        831
+      ],
+      "sha256": "5cc988a3653e43937be485bcaba16585b2032287e96e15dda26441218dc7cc85",
+      "sourceVisibleBounds": [
+        37,
+        854,
+        240,
+        1058
+      ],
+      "sourceAlphaBounds": [
+        35,
+        852,
+        242,
+        1060
+      ],
+      "canvasVisibleBounds": [
+        246,
+        549,
+        523,
+        828
+      ]
+    },
+    {
+      "id": "novarook",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8858985900878906,
+      "visibleBounds": [
+        150,
+        500,
+        618,
+        830
+      ],
+      "sha256": "e1c23d1ccf184b50f2e622f4f9f2de6466bfe37e17ff1ffee20879c0139ac04d",
+      "sourceVisibleBounds": [
+        258,
+        831,
+        597,
+        1069
+      ],
+      "sourceAlphaBounds": [
+        256,
+        829,
+        599,
+        1071
+      ],
+      "canvasVisibleBounds": [
+        152,
+        502,
+        616,
+        828
+      ]
+    },
+    {
+      "id": "novarook",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.7909825642903646,
+      "visibleBounds": [
+        39,
+        455,
+        729,
+        830
+      ],
+      "sha256": "dcb772a661e360715a72d9b702c3b73475b4537cf28e6249c114546645c7a951",
+      "sourceVisibleBounds": [
+        610,
+        795,
+        1112,
+        1066
+      ],
+      "sourceAlphaBounds": [
+        608,
+        793,
+        1114,
+        1068
+      ],
+      "canvasVisibleBounds": [
+        41,
+        457,
+        726,
+        828
+      ]
+    },
+    {
+      "id": "mooncoil",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9310862223307291,
+      "visibleBounds": [
+        247,
+        536,
+        520,
+        831
+      ],
+      "sha256": "a1ab016450799b5785c9bbe06354a8aef62d8e9b72adb3d65d358ed847816e79",
+      "sourceVisibleBounds": [
+        31,
+        1127,
+        227,
+        1339
+      ],
+      "sourceAlphaBounds": [
+        29,
+        1125,
+        229,
+        1341
+      ],
+      "canvasVisibleBounds": [
+        250,
+        539,
+        517,
+        828
+      ]
+    },
+    {
+      "id": "mooncoil",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8788197835286459,
+      "visibleBounds": [
+        166,
+        470,
+        601,
+        830
+      ],
+      "sha256": "86792d184aebbffde823f478111b8f05e58124b320cc6b1c2c16676d8d2be920",
+      "sourceVisibleBounds": [
+        260,
+        1097,
+        575,
+        1357
+      ],
+      "sourceAlphaBounds": [
+        258,
+        1095,
+        577,
+        1359
+      ],
+      "canvasVisibleBounds": [
+        169,
+        473,
+        599,
+        828
+      ]
+    },
+    {
+      "id": "mooncoil",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.7698211669921875,
+      "visibleBounds": [
+        41,
+        386,
+        726,
+        831
+      ],
+      "sha256": "4b3c825523ec7b5e5cd387aeb768bc12270fa9f4d8727c30c92e0580c9aa5009",
+      "sourceVisibleBounds": [
+        599,
+        1071,
+        1097,
+        1393
+      ],
+      "sourceAlphaBounds": [
+        597,
+        1069,
+        1099,
+        1395
+      ],
+      "canvasVisibleBounds": [
+        43,
+        387,
+        723,
+        828
+      ]
+    }
+  ],
+  "sourceSize": [
+    1122,
+    1402
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "groundY": 828,
+  "bodyAlpha": 48,
+  "edgeRadius": 2.5,
+  "scale": 1.3636363636363635,
+  "sourceSeams": [],
+  "splitSourceAlpha": null
+}

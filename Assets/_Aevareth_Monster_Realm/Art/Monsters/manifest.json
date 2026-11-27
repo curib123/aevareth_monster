@@ -11,15 +11,15 @@
     "canonical": "three-quarter side view, facing left"
   },
   "production": {
-    "familyCount": 124,
-    "targetStageCount": 523,
-    "targetSpriteCount": 523,
-    "readySpriteCount": 523,
+    "familyCount": 132,
+    "targetStageCount": 547,
+    "targetSpriteCount": 547,
+    "readySpriteCount": 547,
     "pendingSpriteCount": 0,
-    "readyFamilyCount": 124,
+    "readyFamilyCount": 132,
     "readyComparisonCount": 50,
     "nativeSizes": {
-      "768x1024": 523
+      "768x1024": 547
     },
     "issues": [],
     "complete": false,
@@ -26748,7 +26748,7 @@
           "isFinal": false,
           "evolvesTo": 2,
           "name": "Nexusfennec",
-          "title": "Gem Kit",
+          "title": "First form",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
@@ -26764,14 +26764,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9580815633138021,
+              "transparentFraction": 0.9505627950032552,
               "visibleBounds": [
-                284,
-                584,
-                483,
-                828
+                250,
+                612,
+                518,
+                831
               ],
-              "sha256": "148bb95aae2ca280d7f775e1841834d81753035c4dc022e7e8e8e696f547fa1d",
+              "sha256": "3d5dd400f53054634447cd72bac700fe7890c6a23674bc6d3bae763575a3cab3",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
               "spriteName": "nexusfennec_Stage01"
             },
@@ -26783,14 +26783,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9580815633138021,
+              "transparentFraction": 0.9505627950032552,
               "visibleBounds": [
-                284,
-                584,
-                483,
-                828
+                250,
+                612,
+                518,
+                831
               ],
-              "sha256": "148bb95aae2ca280d7f775e1841834d81753035c4dc022e7e8e8e696f547fa1d",
+              "sha256": "3d5dd400f53054634447cd72bac700fe7890c6a23674bc6d3bae763575a3cab3",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
               "spriteName": "nexusfennec_Stage01"
             },
@@ -26802,14 +26802,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9580815633138021,
+              "transparentFraction": 0.9505627950032552,
               "visibleBounds": [
-                284,
-                584,
-                483,
-                828
+                250,
+                612,
+                518,
+                831
               ],
-              "sha256": "148bb95aae2ca280d7f775e1841834d81753035c4dc022e7e8e8e696f547fa1d",
+              "sha256": "3d5dd400f53054634447cd72bac700fe7890c6a23674bc6d3bae763575a3cab3",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_1/front.png",
               "spriteName": "nexusfennec_Stage01"
             }
@@ -26820,7 +26820,7 @@
           "isFinal": false,
           "evolvesTo": 3,
           "name": "Nexusfennec",
-          "title": "Violet Runner",
+          "title": "Second form",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
@@ -26836,14 +26836,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9228299458821615,
+              "transparentFraction": 0.9176508585611979,
               "visibleBounds": [
-                215,
-                520,
-                551,
-                828
+                191,
+                589,
+                577,
+                831
               ],
-              "sha256": "7e0bc4a6c1ef0d546eb08d73f827eef288c6f782163b8623f5e9f6435173f911",
+              "sha256": "96da9a507250025cb14122de939dd3b45ea816962a97aa003cc8b7b434f7a41f",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
               "spriteName": "nexusfennec_Stage02"
             },
@@ -26855,14 +26855,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9228299458821615,
+              "transparentFraction": 0.9176508585611979,
               "visibleBounds": [
-                215,
-                520,
-                551,
-                828
+                191,
+                589,
+                577,
+                831
               ],
-              "sha256": "7e0bc4a6c1ef0d546eb08d73f827eef288c6f782163b8623f5e9f6435173f911",
+              "sha256": "96da9a507250025cb14122de939dd3b45ea816962a97aa003cc8b7b434f7a41f",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
               "spriteName": "nexusfennec_Stage02"
             },
@@ -26874,14 +26874,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9228299458821615,
+              "transparentFraction": 0.9176508585611979,
               "visibleBounds": [
-                215,
-                520,
-                551,
-                828
+                191,
+                589,
+                577,
+                831
               ],
-              "sha256": "7e0bc4a6c1ef0d546eb08d73f827eef288c6f782163b8623f5e9f6435173f911",
+              "sha256": "96da9a507250025cb14122de939dd3b45ea816962a97aa003cc8b7b434f7a41f",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_2/front.png",
               "spriteName": "nexusfennec_Stage02"
             }
@@ -26892,7 +26892,7 @@
           "isFinal": false,
           "evolvesTo": 4,
           "name": "Nexusfennec",
-          "title": "Crystal Seeker",
+          "title": "Third form",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
@@ -26908,14 +26908,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8918062845865885,
+              "transparentFraction": 0.8736216227213541,
               "visibleBounds": [
-                192,
-                472,
-                575,
-                828
+                118,
+                573,
+                650,
+                829
               ],
-              "sha256": "9af99628eed30e614f9e1401fb3493cb4dc1c65c433e35eea6f3dbe139ce0e21",
+              "sha256": "885a5dbaf738afccb9ddcbb21e2eb47758b8b7bb44a9bf6aa4c359042a0ebbb8",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
               "spriteName": "nexusfennec_Stage03"
             },
@@ -26927,14 +26927,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8918062845865885,
+              "transparentFraction": 0.8736216227213541,
               "visibleBounds": [
-                192,
-                472,
-                575,
-                828
+                118,
+                573,
+                650,
+                829
               ],
-              "sha256": "9af99628eed30e614f9e1401fb3493cb4dc1c65c433e35eea6f3dbe139ce0e21",
+              "sha256": "885a5dbaf738afccb9ddcbb21e2eb47758b8b7bb44a9bf6aa4c359042a0ebbb8",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
               "spriteName": "nexusfennec_Stage03"
             },
@@ -26946,14 +26946,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.8918062845865885,
+              "transparentFraction": 0.8736216227213541,
               "visibleBounds": [
-                192,
-                472,
-                575,
-                828
+                118,
+                573,
+                650,
+                829
               ],
-              "sha256": "9af99628eed30e614f9e1401fb3493cb4dc1c65c433e35eea6f3dbe139ce0e21",
+              "sha256": "885a5dbaf738afccb9ddcbb21e2eb47758b8b7bb44a9bf6aa4c359042a0ebbb8",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/nexusfennec/stage_3/front.png",
               "spriteName": "nexusfennec_Stage03"
             }
@@ -27105,7 +27105,7 @@
         }
       ],
       "name": "Nexusfennec",
-      "identitySource": "tools/artwork/common-world-families/psionic-crystal-nexus.png",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-nexus-grid/psionic-crystal-nexus-evolution-sheet.png",
       "element": "hybrid",
       "worldId": "psionic-crystal-nexus"
     },
@@ -27119,7 +27119,7 @@
           "isFinal": false,
           "evolvesTo": 2,
           "name": "Umbrahale",
-          "title": "Eclipse Kit",
+          "title": "First form",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
@@ -27135,14 +27135,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9635276794433594,
+              "transparentFraction": 0.9386647542317709,
               "visibleBounds": [
-                282,
-                592,
-                485,
-                828
+                243,
+                577,
+                525,
+                831
               ],
-              "sha256": "bf37c7e379e9f00c9b7bef49572dc76b6bc62cc81c3c1df2b02e136ad693fac5",
+              "sha256": "2af348c98c5f1d24dd9124a2186b2c5fd8effff67e17fd82e920c1b4bd5faee8",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
               "spriteName": "umbrahale_Stage01"
             },
@@ -27154,14 +27154,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9635276794433594,
+              "transparentFraction": 0.9386647542317709,
               "visibleBounds": [
-                282,
-                592,
-                485,
-                828
+                243,
+                577,
+                525,
+                831
               ],
-              "sha256": "bf37c7e379e9f00c9b7bef49572dc76b6bc62cc81c3c1df2b02e136ad693fac5",
+              "sha256": "2af348c98c5f1d24dd9124a2186b2c5fd8effff67e17fd82e920c1b4bd5faee8",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
               "spriteName": "umbrahale_Stage01"
             },
@@ -27173,14 +27173,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9635276794433594,
+              "transparentFraction": 0.9386647542317709,
               "visibleBounds": [
-                282,
-                592,
-                485,
-                828
+                243,
+                577,
+                525,
+                831
               ],
-              "sha256": "bf37c7e379e9f00c9b7bef49572dc76b6bc62cc81c3c1df2b02e136ad693fac5",
+              "sha256": "2af348c98c5f1d24dd9124a2186b2c5fd8effff67e17fd82e920c1b4bd5faee8",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_1/front.png",
               "spriteName": "umbrahale_Stage01"
             }
@@ -27191,7 +27191,7 @@
           "isFinal": false,
           "evolvesTo": 3,
           "name": "Umbrahale",
-          "title": "Dusk Runner",
+          "title": "Second form",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
@@ -27207,14 +27207,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9254150390625,
+              "transparentFraction": 0.8994865417480469,
               "visibleBounds": [
-                218,
-                485,
-                549,
-                828
+                178,
+                540,
+                590,
+                830
               ],
-              "sha256": "2a9876fe41d5647f97077138eaacc29a1236bcd60e3e356f2fb438ff6e5ef673",
+              "sha256": "d028c6b03ee29cd9358d99304a5a4704a5a401a4dd919e018ba43bac73322a62",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
               "spriteName": "umbrahale_Stage02"
             },
@@ -27226,14 +27226,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9254150390625,
+              "transparentFraction": 0.8994865417480469,
               "visibleBounds": [
-                218,
-                485,
-                549,
-                828
+                178,
+                540,
+                590,
+                830
               ],
-              "sha256": "2a9876fe41d5647f97077138eaacc29a1236bcd60e3e356f2fb438ff6e5ef673",
+              "sha256": "d028c6b03ee29cd9358d99304a5a4704a5a401a4dd919e018ba43bac73322a62",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
               "spriteName": "umbrahale_Stage02"
             },
@@ -27245,14 +27245,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.9254150390625,
+              "transparentFraction": 0.8994865417480469,
               "visibleBounds": [
-                218,
-                485,
-                549,
-                828
+                178,
+                540,
+                590,
+                830
               ],
-              "sha256": "2a9876fe41d5647f97077138eaacc29a1236bcd60e3e356f2fb438ff6e5ef673",
+              "sha256": "d028c6b03ee29cd9358d99304a5a4704a5a401a4dd919e018ba43bac73322a62",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_2/front.png",
               "spriteName": "umbrahale_Stage02"
             }
@@ -27263,7 +27263,7 @@
           "isFinal": false,
           "evolvesTo": 4,
           "name": "Umbrahale",
-          "title": "Gloom Prowler",
+          "title": "Third form",
           "ready": true,
           "assets": {
             "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
@@ -27279,14 +27279,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.89666748046875,
+              "transparentFraction": 0.8180580139160156,
               "visibleBounds": [
-                177,
-                449,
-                591,
-                828
+                71,
+                482,
+                696,
+                831
               ],
-              "sha256": "525624df2946d56c3225728f72e85d1480fe42a1157f5bc214c5894ee3589609",
+              "sha256": "40672f8ae3b4d0719c7c0318b3839fca0b75057449a5e78e62349770903be461",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
               "spriteName": "umbrahale_Stage03"
             },
@@ -27298,14 +27298,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.89666748046875,
+              "transparentFraction": 0.8180580139160156,
               "visibleBounds": [
-                177,
-                449,
-                591,
-                828
+                71,
+                482,
+                696,
+                831
               ],
-              "sha256": "525624df2946d56c3225728f72e85d1480fe42a1157f5bc214c5894ee3589609",
+              "sha256": "40672f8ae3b4d0719c7c0318b3839fca0b75057449a5e78e62349770903be461",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
               "spriteName": "umbrahale_Stage03"
             },
@@ -27317,14 +27317,14 @@
                 0,
                 255
               ],
-              "transparentFraction": 0.89666748046875,
+              "transparentFraction": 0.8180580139160156,
               "visibleBounds": [
-                177,
-                449,
-                591,
-                828
+                71,
+                482,
+                696,
+                831
               ],
-              "sha256": "525624df2946d56c3225728f72e85d1480fe42a1157f5bc214c5894ee3589609",
+              "sha256": "40672f8ae3b4d0719c7c0318b3839fca0b75057449a5e78e62349770903be461",
               "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/umbrahale/stage_3/front.png",
               "spriteName": "umbrahale_Stage03"
             }
@@ -27476,7 +27476,7 @@
         }
       ],
       "name": "Umbrahale",
-      "identitySource": "tools/artwork/common-world-families/eclipse-eternum.png",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-eclipse-grid/eclipse-eternum-monster-evolution-sheet.png",
       "element": "hybrid",
       "worldId": "eclipse-eternum"
     },
@@ -39041,6 +39041,1822 @@
       "name": "Tidegem",
       "worldId": "twinfold-confluence",
       "identitySource": "tools/artwork/monster-batches/archive/20261127-twinfold-grid/twingfold-confluence-evolution-grid.png"
+    },
+    {
+      "id": "psionhart",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Psionhart",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9478708902994791,
+              "visibleBounds": [
+                257,
+                563,
+                511,
+                832
+              ],
+              "sha256": "71a57378f5eee34d3279a67b3b9eb4437cd80d24483177b5fcd26f2e3cf229c7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_1/front.png",
+              "spriteName": "psionhart_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9478708902994791,
+              "visibleBounds": [
+                257,
+                563,
+                511,
+                832
+              ],
+              "sha256": "71a57378f5eee34d3279a67b3b9eb4437cd80d24483177b5fcd26f2e3cf229c7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_1/front.png",
+              "spriteName": "psionhart_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9478708902994791,
+              "visibleBounds": [
+                257,
+                563,
+                511,
+                832
+              ],
+              "sha256": "71a57378f5eee34d3279a67b3b9eb4437cd80d24483177b5fcd26f2e3cf229c7",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_1/front.png",
+              "spriteName": "psionhart_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Psionhart",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9216016133626302,
+              "visibleBounds": [
+                215,
+                548,
+                552,
+                831
+              ],
+              "sha256": "780dcf8f1459bbdce5cc3b7173c72018d69e645eb0c829622c8a2c9b1cb1305d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_2/front.png",
+              "spriteName": "psionhart_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9216016133626302,
+              "visibleBounds": [
+                215,
+                548,
+                552,
+                831
+              ],
+              "sha256": "780dcf8f1459bbdce5cc3b7173c72018d69e645eb0c829622c8a2c9b1cb1305d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_2/front.png",
+              "spriteName": "psionhart_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9216016133626302,
+              "visibleBounds": [
+                215,
+                548,
+                552,
+                831
+              ],
+              "sha256": "780dcf8f1459bbdce5cc3b7173c72018d69e645eb0c829622c8a2c9b1cb1305d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_2/front.png",
+              "spriteName": "psionhart_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Psionhart",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8793182373046875,
+              "visibleBounds": [
+                138,
+                537,
+                630,
+                828
+              ],
+              "sha256": "3d4d14fea3d261646f7c309fb72c2e64e5242ebf25a64109c0380ca78225c15c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_3/front.png",
+              "spriteName": "psionhart_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8793182373046875,
+              "visibleBounds": [
+                138,
+                537,
+                630,
+                828
+              ],
+              "sha256": "3d4d14fea3d261646f7c309fb72c2e64e5242ebf25a64109c0380ca78225c15c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_3/front.png",
+              "spriteName": "psionhart_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8793182373046875,
+              "visibleBounds": [
+                138,
+                537,
+                630,
+                828
+              ],
+              "sha256": "3d4d14fea3d261646f7c309fb72c2e64e5242ebf25a64109c0380ca78225c15c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/psionhart/stage_3/front.png",
+              "spriteName": "psionhart_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Psionhart",
+      "worldId": "psionic-crystal-nexus",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-nexus-grid/psionic-crystal-nexus-evolution-sheet.png"
+    },
+    {
+      "id": "mindstone",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Mindstone",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9544754028320312,
+              "visibleBounds": [
+                260,
+                618,
+                508,
+                832
+              ],
+              "sha256": "252e3524a984ad843b2e24a3ff521aeaa57968db7097c9e04380f8a99fdfb0e5",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_1/front.png",
+              "spriteName": "mindstone_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9544754028320312,
+              "visibleBounds": [
+                260,
+                618,
+                508,
+                832
+              ],
+              "sha256": "252e3524a984ad843b2e24a3ff521aeaa57968db7097c9e04380f8a99fdfb0e5",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_1/front.png",
+              "spriteName": "mindstone_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9544754028320312,
+              "visibleBounds": [
+                260,
+                618,
+                508,
+                832
+              ],
+              "sha256": "252e3524a984ad843b2e24a3ff521aeaa57968db7097c9e04380f8a99fdfb0e5",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_1/front.png",
+              "spriteName": "mindstone_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Mindstone",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9187367757161459,
+              "visibleBounds": [
+                189,
+                595,
+                579,
+                832
+              ],
+              "sha256": "d2b844542c382ea39374e77f90271c5d4697cf5f6fda59b8ed8e828930214d01",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_2/front.png",
+              "spriteName": "mindstone_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9187367757161459,
+              "visibleBounds": [
+                189,
+                595,
+                579,
+                832
+              ],
+              "sha256": "d2b844542c382ea39374e77f90271c5d4697cf5f6fda59b8ed8e828930214d01",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_2/front.png",
+              "spriteName": "mindstone_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9187367757161459,
+              "visibleBounds": [
+                189,
+                595,
+                579,
+                832
+              ],
+              "sha256": "d2b844542c382ea39374e77f90271c5d4697cf5f6fda59b8ed8e828930214d01",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_2/front.png",
+              "spriteName": "mindstone_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Mindstone",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8642705281575521,
+              "visibleBounds": [
+                100,
+                559,
+                667,
+                828
+              ],
+              "sha256": "9f51d348bfada21b970942d70ff219168a03cbafae49155bc0bbcf7618917996",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_3/front.png",
+              "spriteName": "mindstone_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8642705281575521,
+              "visibleBounds": [
+                100,
+                559,
+                667,
+                828
+              ],
+              "sha256": "9f51d348bfada21b970942d70ff219168a03cbafae49155bc0bbcf7618917996",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_3/front.png",
+              "spriteName": "mindstone_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8642705281575521,
+              "visibleBounds": [
+                100,
+                559,
+                667,
+                828
+              ],
+              "sha256": "9f51d348bfada21b970942d70ff219168a03cbafae49155bc0bbcf7618917996",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mindstone/stage_3/front.png",
+              "spriteName": "mindstone_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Mindstone",
+      "worldId": "psionic-crystal-nexus",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-nexus-grid/psionic-crystal-nexus-evolution-sheet.png"
+    },
+    {
+      "id": "prismcrest",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Prismcrest",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9499079386393229,
+              "visibleBounds": [
+                248,
+                589,
+                519,
+                830
+              ],
+              "sha256": "24ed9841b2bb3e9302bef1bd7fa44b94c98e110afb17d5ed6391238c5c62aa06",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_1/front.png",
+              "spriteName": "prismcrest_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9499079386393229,
+              "visibleBounds": [
+                248,
+                589,
+                519,
+                830
+              ],
+              "sha256": "24ed9841b2bb3e9302bef1bd7fa44b94c98e110afb17d5ed6391238c5c62aa06",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_1/front.png",
+              "spriteName": "prismcrest_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9499079386393229,
+              "visibleBounds": [
+                248,
+                589,
+                519,
+                830
+              ],
+              "sha256": "24ed9841b2bb3e9302bef1bd7fa44b94c98e110afb17d5ed6391238c5c62aa06",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_1/front.png",
+              "spriteName": "prismcrest_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Prismcrest",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9118207295735677,
+              "visibleBounds": [
+                155,
+                547,
+                612,
+                831
+              ],
+              "sha256": "ba35e35776e289da46d20980900524655316a94ead7b287d87d9af2a1b4a6e66",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_2/front.png",
+              "spriteName": "prismcrest_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9118207295735677,
+              "visibleBounds": [
+                155,
+                547,
+                612,
+                831
+              ],
+              "sha256": "ba35e35776e289da46d20980900524655316a94ead7b287d87d9af2a1b4a6e66",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_2/front.png",
+              "spriteName": "prismcrest_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9118207295735677,
+              "visibleBounds": [
+                155,
+                547,
+                612,
+                831
+              ],
+              "sha256": "ba35e35776e289da46d20980900524655316a94ead7b287d87d9af2a1b4a6e66",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_2/front.png",
+              "spriteName": "prismcrest_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Prismcrest",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                253
+              ],
+              "transparentFraction": 0.8408406575520834,
+              "visibleBounds": [
+                73,
+                535,
+                695,
+                829
+              ],
+              "sha256": "1db92f96bc0667d1edadd59b83534206e3e14560fe913ca0f14a3f9e86293b5f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_3/front.png",
+              "spriteName": "prismcrest_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                253
+              ],
+              "transparentFraction": 0.8408406575520834,
+              "visibleBounds": [
+                73,
+                535,
+                695,
+                829
+              ],
+              "sha256": "1db92f96bc0667d1edadd59b83534206e3e14560fe913ca0f14a3f9e86293b5f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_3/front.png",
+              "spriteName": "prismcrest_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                253
+              ],
+              "transparentFraction": 0.8408406575520834,
+              "visibleBounds": [
+                73,
+                535,
+                695,
+                829
+              ],
+              "sha256": "1db92f96bc0667d1edadd59b83534206e3e14560fe913ca0f14a3f9e86293b5f",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/prismcrest/stage_3/front.png",
+              "spriteName": "prismcrest_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Prismcrest",
+      "worldId": "psionic-crystal-nexus",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-nexus-grid/psionic-crystal-nexus-evolution-sheet.png"
+    },
+    {
+      "id": "thoughtcoil",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Thoughtcoil",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9339675903320312,
+              "visibleBounds": [
+                242,
+                556,
+                526,
+                831
+              ],
+              "sha256": "6e13cdeefa4494ea7e3decdef84d2ef39cb7962d747289146bebc470e69da53c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_1/front.png",
+              "spriteName": "thoughtcoil_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9339675903320312,
+              "visibleBounds": [
+                242,
+                556,
+                526,
+                831
+              ],
+              "sha256": "6e13cdeefa4494ea7e3decdef84d2ef39cb7962d747289146bebc470e69da53c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_1/front.png",
+              "spriteName": "thoughtcoil_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9339675903320312,
+              "visibleBounds": [
+                242,
+                556,
+                526,
+                831
+              ],
+              "sha256": "6e13cdeefa4494ea7e3decdef84d2ef39cb7962d747289146bebc470e69da53c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_1/front.png",
+              "spriteName": "thoughtcoil_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Thoughtcoil",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8900222778320312,
+              "visibleBounds": [
+                154,
+                515,
+                614,
+                831
+              ],
+              "sha256": "8275e001d25b2ad88151f1db1da70d3accb8ac655551ccf3a758ebe45e3a31a3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_2/front.png",
+              "spriteName": "thoughtcoil_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8900222778320312,
+              "visibleBounds": [
+                154,
+                515,
+                614,
+                831
+              ],
+              "sha256": "8275e001d25b2ad88151f1db1da70d3accb8ac655551ccf3a758ebe45e3a31a3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_2/front.png",
+              "spriteName": "thoughtcoil_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8900222778320312,
+              "visibleBounds": [
+                154,
+                515,
+                614,
+                831
+              ],
+              "sha256": "8275e001d25b2ad88151f1db1da70d3accb8ac655551ccf3a758ebe45e3a31a3",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_2/front.png",
+              "spriteName": "thoughtcoil_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Thoughtcoil",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8063265482584635,
+              "visibleBounds": [
+                36,
+                494,
+                732,
+                831
+              ],
+              "sha256": "c22af7e2988b8c8530613e9edcaff6ae43982195c0ed17a1e283f82f2bd44f4c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_3/front.png",
+              "spriteName": "thoughtcoil_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8063265482584635,
+              "visibleBounds": [
+                36,
+                494,
+                732,
+                831
+              ],
+              "sha256": "c22af7e2988b8c8530613e9edcaff6ae43982195c0ed17a1e283f82f2bd44f4c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_3/front.png",
+              "spriteName": "thoughtcoil_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8063265482584635,
+              "visibleBounds": [
+                36,
+                494,
+                732,
+                831
+              ],
+              "sha256": "c22af7e2988b8c8530613e9edcaff6ae43982195c0ed17a1e283f82f2bd44f4c",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/thoughtcoil/stage_3/front.png",
+              "spriteName": "thoughtcoil_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Thoughtcoil",
+      "worldId": "psionic-crystal-nexus",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-nexus-grid/psionic-crystal-nexus-evolution-sheet.png"
+    },
+    {
+      "id": "eclipsedrake",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Eclipsedrake",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9435755411783854,
+              "visibleBounds": [
+                251,
+                571,
+                517,
+                830
+              ],
+              "sha256": "8016534d8a3fdd273188c6da9eb85fe949ff0f7c5c42db6f0932e55ea4fd1520",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_1/front.png",
+              "spriteName": "eclipsedrake_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9435755411783854,
+              "visibleBounds": [
+                251,
+                571,
+                517,
+                830
+              ],
+              "sha256": "8016534d8a3fdd273188c6da9eb85fe949ff0f7c5c42db6f0932e55ea4fd1520",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_1/front.png",
+              "spriteName": "eclipsedrake_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9435755411783854,
+              "visibleBounds": [
+                251,
+                571,
+                517,
+                830
+              ],
+              "sha256": "8016534d8a3fdd273188c6da9eb85fe949ff0f7c5c42db6f0932e55ea4fd1520",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_1/front.png",
+              "spriteName": "eclipsedrake_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Eclipsedrake",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9042040506998698,
+              "visibleBounds": [
+                178,
+                518,
+                590,
+                830
+              ],
+              "sha256": "f6ea4eb44c7c09ef7ed750d9cba32f137b308c045df0fa0635dc5fa3514fe8b2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_2/front.png",
+              "spriteName": "eclipsedrake_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9042040506998698,
+              "visibleBounds": [
+                178,
+                518,
+                590,
+                830
+              ],
+              "sha256": "f6ea4eb44c7c09ef7ed750d9cba32f137b308c045df0fa0635dc5fa3514fe8b2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_2/front.png",
+              "spriteName": "eclipsedrake_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9042040506998698,
+              "visibleBounds": [
+                178,
+                518,
+                590,
+                830
+              ],
+              "sha256": "f6ea4eb44c7c09ef7ed750d9cba32f137b308c045df0fa0635dc5fa3514fe8b2",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_2/front.png",
+              "spriteName": "eclipsedrake_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Eclipsedrake",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8090947469075521,
+              "visibleBounds": [
+                61,
+                466,
+                706,
+                831
+              ],
+              "sha256": "6f820a8882da3cc5edfccc5d8ae27b133b898e1d7f61af9dfbc0ddca08f93fa1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_3/front.png",
+              "spriteName": "eclipsedrake_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8090947469075521,
+              "visibleBounds": [
+                61,
+                466,
+                706,
+                831
+              ],
+              "sha256": "6f820a8882da3cc5edfccc5d8ae27b133b898e1d7f61af9dfbc0ddca08f93fa1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_3/front.png",
+              "spriteName": "eclipsedrake_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8090947469075521,
+              "visibleBounds": [
+                61,
+                466,
+                706,
+                831
+              ],
+              "sha256": "6f820a8882da3cc5edfccc5d8ae27b133b898e1d7f61af9dfbc0ddca08f93fa1",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/eclipsedrake/stage_3/front.png",
+              "spriteName": "eclipsedrake_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Eclipsedrake",
+      "worldId": "eclipse-eternum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-eclipse-grid/eclipse-eternum-monster-evolution-sheet.png"
+    },
+    {
+      "id": "duskphinx",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Duskphinx",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9369926452636719,
+              "visibleBounds": [
+                233,
+                572,
+                534,
+                830
+              ],
+              "sha256": "a574202ac7b557b67a548924f97aa89ca6c1d86066dfbf9367d34deefa882bfd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_1/front.png",
+              "spriteName": "duskphinx_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9369926452636719,
+              "visibleBounds": [
+                233,
+                572,
+                534,
+                830
+              ],
+              "sha256": "a574202ac7b557b67a548924f97aa89ca6c1d86066dfbf9367d34deefa882bfd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_1/front.png",
+              "spriteName": "duskphinx_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9369926452636719,
+              "visibleBounds": [
+                233,
+                572,
+                534,
+                830
+              ],
+              "sha256": "a574202ac7b557b67a548924f97aa89ca6c1d86066dfbf9367d34deefa882bfd",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_1/front.png",
+              "spriteName": "duskphinx_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Duskphinx",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8804054260253906,
+              "visibleBounds": [
+                169,
+                534,
+                599,
+                831
+              ],
+              "sha256": "b1fc9bfb287db1c10394edc595c34117373acb5ca624ef541590082ed82c38b4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_2/front.png",
+              "spriteName": "duskphinx_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8804054260253906,
+              "visibleBounds": [
+                169,
+                534,
+                599,
+                831
+              ],
+              "sha256": "b1fc9bfb287db1c10394edc595c34117373acb5ca624ef541590082ed82c38b4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_2/front.png",
+              "spriteName": "duskphinx_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8804054260253906,
+              "visibleBounds": [
+                169,
+                534,
+                599,
+                831
+              ],
+              "sha256": "b1fc9bfb287db1c10394edc595c34117373acb5ca624ef541590082ed82c38b4",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_2/front.png",
+              "spriteName": "duskphinx_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Duskphinx",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7745946248372396,
+              "visibleBounds": [
+                50,
+                458,
+                718,
+                830
+              ],
+              "sha256": "b2140cdfe7518f2d08587d978365728ed902fdbcec241d5a6675b4a57cdd45de",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_3/front.png",
+              "spriteName": "duskphinx_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7745946248372396,
+              "visibleBounds": [
+                50,
+                458,
+                718,
+                830
+              ],
+              "sha256": "b2140cdfe7518f2d08587d978365728ed902fdbcec241d5a6675b4a57cdd45de",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_3/front.png",
+              "spriteName": "duskphinx_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7745946248372396,
+              "visibleBounds": [
+                50,
+                458,
+                718,
+                830
+              ],
+              "sha256": "b2140cdfe7518f2d08587d978365728ed902fdbcec241d5a6675b4a57cdd45de",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/duskphinx/stage_3/front.png",
+              "spriteName": "duskphinx_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Duskphinx",
+      "worldId": "eclipse-eternum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-eclipse-grid/eclipse-eternum-monster-evolution-sheet.png"
+    },
+    {
+      "id": "novarook",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Novarook",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443995157877604,
+              "visibleBounds": [
+                243,
+                547,
+                525,
+                831
+              ],
+              "sha256": "5cc988a3653e43937be485bcaba16585b2032287e96e15dda26441218dc7cc85",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_1/front.png",
+              "spriteName": "novarook_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443995157877604,
+              "visibleBounds": [
+                243,
+                547,
+                525,
+                831
+              ],
+              "sha256": "5cc988a3653e43937be485bcaba16585b2032287e96e15dda26441218dc7cc85",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_1/front.png",
+              "spriteName": "novarook_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9443995157877604,
+              "visibleBounds": [
+                243,
+                547,
+                525,
+                831
+              ],
+              "sha256": "5cc988a3653e43937be485bcaba16585b2032287e96e15dda26441218dc7cc85",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_1/front.png",
+              "spriteName": "novarook_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Novarook",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8858985900878906,
+              "visibleBounds": [
+                150,
+                500,
+                618,
+                830
+              ],
+              "sha256": "e1c23d1ccf184b50f2e622f4f9f2de6466bfe37e17ff1ffee20879c0139ac04d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_2/front.png",
+              "spriteName": "novarook_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8858985900878906,
+              "visibleBounds": [
+                150,
+                500,
+                618,
+                830
+              ],
+              "sha256": "e1c23d1ccf184b50f2e622f4f9f2de6466bfe37e17ff1ffee20879c0139ac04d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_2/front.png",
+              "spriteName": "novarook_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8858985900878906,
+              "visibleBounds": [
+                150,
+                500,
+                618,
+                830
+              ],
+              "sha256": "e1c23d1ccf184b50f2e622f4f9f2de6466bfe37e17ff1ffee20879c0139ac04d",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_2/front.png",
+              "spriteName": "novarook_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Novarook",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7909825642903646,
+              "visibleBounds": [
+                39,
+                455,
+                729,
+                830
+              ],
+              "sha256": "dcb772a661e360715a72d9b702c3b73475b4537cf28e6249c114546645c7a951",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_3/front.png",
+              "spriteName": "novarook_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7909825642903646,
+              "visibleBounds": [
+                39,
+                455,
+                729,
+                830
+              ],
+              "sha256": "dcb772a661e360715a72d9b702c3b73475b4537cf28e6249c114546645c7a951",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_3/front.png",
+              "spriteName": "novarook_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7909825642903646,
+              "visibleBounds": [
+                39,
+                455,
+                729,
+                830
+              ],
+              "sha256": "dcb772a661e360715a72d9b702c3b73475b4537cf28e6249c114546645c7a951",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/novarook/stage_3/front.png",
+              "spriteName": "novarook_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Novarook",
+      "worldId": "eclipse-eternum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-eclipse-grid/eclipse-eternum-monster-evolution-sheet.png"
+    },
+    {
+      "id": "mooncoil",
+      "finalStage": 3,
+      "ready": true,
+      "stages": [
+        {
+          "stage": 1,
+          "isFinal": false,
+          "evolvesTo": 2,
+          "name": "Mooncoil",
+          "title": "First form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_1/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_1/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_1/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9310862223307291,
+              "visibleBounds": [
+                247,
+                536,
+                520,
+                831
+              ],
+              "sha256": "a1ab016450799b5785c9bbe06354a8aef62d8e9b72adb3d65d358ed847816e79",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_1/front.png",
+              "spriteName": "mooncoil_Stage01"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9310862223307291,
+              "visibleBounds": [
+                247,
+                536,
+                520,
+                831
+              ],
+              "sha256": "a1ab016450799b5785c9bbe06354a8aef62d8e9b72adb3d65d358ed847816e79",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_1/front.png",
+              "spriteName": "mooncoil_Stage01"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.9310862223307291,
+              "visibleBounds": [
+                247,
+                536,
+                520,
+                831
+              ],
+              "sha256": "a1ab016450799b5785c9bbe06354a8aef62d8e9b72adb3d65d358ed847816e79",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_1/front.png",
+              "spriteName": "mooncoil_Stage01"
+            }
+          }
+        },
+        {
+          "stage": 2,
+          "isFinal": false,
+          "evolvesTo": 3,
+          "name": "Mooncoil",
+          "title": "Second form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_2/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_2/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_2/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8788197835286459,
+              "visibleBounds": [
+                166,
+                470,
+                601,
+                830
+              ],
+              "sha256": "86792d184aebbffde823f478111b8f05e58124b320cc6b1c2c16676d8d2be920",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_2/front.png",
+              "spriteName": "mooncoil_Stage02"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8788197835286459,
+              "visibleBounds": [
+                166,
+                470,
+                601,
+                830
+              ],
+              "sha256": "86792d184aebbffde823f478111b8f05e58124b320cc6b1c2c16676d8d2be920",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_2/front.png",
+              "spriteName": "mooncoil_Stage02"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.8788197835286459,
+              "visibleBounds": [
+                166,
+                470,
+                601,
+                830
+              ],
+              "sha256": "86792d184aebbffde823f478111b8f05e58124b320cc6b1c2c16676d8d2be920",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_2/front.png",
+              "spriteName": "mooncoil_Stage02"
+            }
+          }
+        },
+        {
+          "stage": 3,
+          "isFinal": true,
+          "evolvesTo": null,
+          "name": "Mooncoil",
+          "title": "Third form",
+          "ready": true,
+          "assets": {
+            "front": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_3/front.png",
+            "back": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_3/front.png",
+            "canonical": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_3/front.png"
+          },
+          "inspection": {
+            "front": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7698211669921875,
+              "visibleBounds": [
+                41,
+                386,
+                726,
+                831
+              ],
+              "sha256": "4b3c825523ec7b5e5cd387aeb768bc12270fa9f4d8727c30c92e0580c9aa5009",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_3/front.png",
+              "spriteName": "mooncoil_Stage03"
+            },
+            "back": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7698211669921875,
+              "visibleBounds": [
+                41,
+                386,
+                726,
+                831
+              ],
+              "sha256": "4b3c825523ec7b5e5cd387aeb768bc12270fa9f4d8727c30c92e0580c9aa5009",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_3/front.png",
+              "spriteName": "mooncoil_Stage03"
+            },
+            "canonical": {
+              "width": 768,
+              "height": 1024,
+              "mode": "RGBA",
+              "alphaRange": [
+                0,
+                255
+              ],
+              "transparentFraction": 0.7698211669921875,
+              "visibleBounds": [
+                41,
+                386,
+                726,
+                831
+              ],
+              "sha256": "4b3c825523ec7b5e5cd387aeb768bc12270fa9f4d8727c30c92e0580c9aa5009",
+              "asset": "Assets/_Aevareth_Monster_Realm/Art/Monsters/mooncoil/stage_3/front.png",
+              "spriteName": "mooncoil_Stage03"
+            }
+          }
+        }
+      ],
+      "element": "hybrid",
+      "name": "Mooncoil",
+      "worldId": "eclipse-eternum",
+      "identitySource": "tools/artwork/monster-batches/archive/20261127-eclipse-grid/eclipse-eternum-monster-evolution-sheet.png"
     }
   ],
   "elementExpansion": {

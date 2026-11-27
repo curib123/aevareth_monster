@@ -18,7 +18,7 @@ namespace Aevareth.Tests.PlayMode
 {
     public sealed partial class AdventureFlowTests
     {
-        private const int PublicCodexCount = 114;
+        private const int PublicCodexCount = 122;
         private Touchscreen _scrollTouch;
         private Component CodexView()=>SceneComponent<MonsterCodexView>();
         private object CodexValue(string name)=>CodexView().GetType().GetProperty(name).GetValue(CodexView());
@@ -41,6 +41,10 @@ namespace Aevareth.Tests.PlayMode
                 "prismwyrm", "shrineback", "coralaria", "tidepelt", "finflare", "inkspire",
                 "thunderbough", "voltgrove", "sparkbloom", "flashplume", "rootshock",
                 "dualtalon", "equinohart", "steamwhisk", "duodawn", "tidegem" });
+
+        [UnityTest] public IEnumerator ConvergenceFormsAppearInCodex() =>
+            VerifyCodexEvolutionPreviews(new[] { "psionhart", "nexusfennec", "mindstone", "prismcrest", "thoughtcoil",
+                "eclipsedrake", "umbrahale", "duskphinx", "novarook", "mooncoil" });
 
         private IEnumerator VerifyCodexEvolutionPreviews(string[] ids)
         {

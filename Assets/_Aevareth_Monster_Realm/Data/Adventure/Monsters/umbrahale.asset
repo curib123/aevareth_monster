@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: umbrahale
   DisplayName: Umbrahale
-  FamilyDescription: Umbrahale is a eclipse-maned cat of the hybrid element, growing
-    through five distinct forms.
+  FamilyDescription: A pale fox with a crescent crown and tails that trail violet shadow.
   Element: 17
   UltimateRelicId: evolution-relic-eclipse-eternum
   SkillProgression:

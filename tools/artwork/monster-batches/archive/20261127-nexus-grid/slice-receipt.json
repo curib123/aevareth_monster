@@ -1,0 +1,500 @@
+{
+  "worldId": "psionic-crystal-nexus",
+  "originalFile": "Psionic Crystal Nexus Evolution Sheet.png",
+  "source": "psionic-crystal-nexus-evolution-sheet.png",
+  "sha256": "63b505e1e34579dc692a7c7d805358f35325c0eb04250034a89b8e509c91ea01",
+  "families": [
+    {
+      "id": "psionhart",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9478708902994791,
+      "visibleBounds": [
+        257,
+        563,
+        511,
+        832
+      ],
+      "sha256": "71a57378f5eee34d3279a67b3b9eb4437cd80d24483177b5fcd26f2e3cf229c7",
+      "sourceVisibleBounds": [
+        254,
+        18,
+        436,
+        210
+      ],
+      "canvasVisibleBounds": [
+        261,
+        567,
+        508,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "psionhart",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9216016133626302,
+      "visibleBounds": [
+        215,
+        548,
+        552,
+        831
+      ],
+      "sha256": "780dcf8f1459bbdce5cc3b7173c72018d69e645eb0c829622c8a2c9b1cb1305d",
+      "sourceVisibleBounds": [
+        573,
+        8,
+        817,
+        212
+      ],
+      "canvasVisibleBounds": [
+        218,
+        551,
+        549,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "psionhart",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8793182373046875,
+      "visibleBounds": [
+        138,
+        537,
+        630,
+        828
+      ],
+      "sha256": "3d4d14fea3d261646f7c309fb72c2e64e5242ebf25a64109c0380ca78225c15c",
+      "sourceVisibleBounds": [
+        941,
+        3,
+        1298,
+        214
+      ],
+      "canvasVisibleBounds": [
+        142,
+        541,
+        627,
+        828
+      ],
+      "detachedEffectCount": 5
+    },
+    {
+      "id": "nexusfennec",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9505627950032552,
+      "visibleBounds": [
+        250,
+        612,
+        518,
+        831
+      ],
+      "sha256": "3d5dd400f53054634447cd72bac700fe7890c6a23674bc6d3bae763575a3cab3",
+      "sourceVisibleBounds": [
+        257,
+        239,
+        449,
+        395
+      ],
+      "canvasVisibleBounds": [
+        254,
+        616,
+        515,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "nexusfennec",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9176508585611979,
+      "visibleBounds": [
+        191,
+        589,
+        577,
+        831
+      ],
+      "sha256": "96da9a507250025cb14122de939dd3b45ea816962a97aa003cc8b7b434f7a41f",
+      "sourceVisibleBounds": [
+        547,
+        223,
+        827,
+        396
+      ],
+      "canvasVisibleBounds": [
+        193,
+        593,
+        574,
+        828
+      ],
+      "detachedEffectCount": 1
+    },
+    {
+      "id": "nexusfennec",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8736216227213541,
+      "visibleBounds": [
+        118,
+        573,
+        650,
+        829
+      ],
+      "sha256": "885a5dbaf738afccb9ddcbb21e2eb47758b8b7bb44a9bf6aa4c359042a0ebbb8",
+      "sourceVisibleBounds": [
+        910,
+        210,
+        1297,
+        395
+      ],
+      "canvasVisibleBounds": [
+        121,
+        575,
+        647,
+        828
+      ],
+      "detachedEffectCount": 5
+    },
+    {
+      "id": "mindstone",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9544754028320312,
+      "visibleBounds": [
+        260,
+        618,
+        508,
+        832
+      ],
+      "sha256": "252e3524a984ad843b2e24a3ff521aeaa57968db7097c9e04380f8a99fdfb0e5",
+      "sourceVisibleBounds": [
+        235,
+        425,
+        412,
+        576
+      ],
+      "canvasVisibleBounds": [
+        264,
+        622,
+        505,
+        828
+      ],
+      "detachedEffectCount": 3
+    },
+    {
+      "id": "mindstone",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9187367757161459,
+      "visibleBounds": [
+        189,
+        595,
+        579,
+        832
+      ],
+      "sha256": "d2b844542c382ea39374e77f90271c5d4697cf5f6fda59b8ed8e828930214d01",
+      "sourceVisibleBounds": [
+        521,
+        400,
+        803,
+        569
+      ],
+      "canvasVisibleBounds": [
+        193,
+        598,
+        576,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "mindstone",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8642705281575521,
+      "visibleBounds": [
+        100,
+        559,
+        667,
+        828
+      ],
+      "sha256": "9f51d348bfada21b970942d70ff219168a03cbafae49155bc0bbcf7618917996",
+      "sourceVisibleBounds": [
+        893,
+        378,
+        1304,
+        574
+      ],
+      "canvasVisibleBounds": [
+        104,
+        562,
+        663,
+        828
+      ],
+      "detachedEffectCount": 3
+    },
+    {
+      "id": "prismcrest",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9499079386393229,
+      "visibleBounds": [
+        248,
+        589,
+        519,
+        830
+      ],
+      "sha256": "24ed9841b2bb3e9302bef1bd7fa44b94c98e110afb17d5ed6391238c5c62aa06",
+      "sourceVisibleBounds": [
+        237,
+        600,
+        432,
+        772
+      ],
+      "canvasVisibleBounds": [
+        251,
+        593,
+        516,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "prismcrest",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9118207295735677,
+      "visibleBounds": [
+        155,
+        547,
+        612,
+        831
+      ],
+      "sha256": "ba35e35776e289da46d20980900524655316a94ead7b287d87d9af2a1b4a6e66",
+      "sourceVisibleBounds": [
+        495,
+        565,
+        826,
+        770
+      ],
+      "canvasVisibleBounds": [
+        159,
+        550,
+        609,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "prismcrest",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        253
+      ],
+      "transparentFraction": 0.8408406575520834,
+      "visibleBounds": [
+        73,
+        535,
+        695,
+        829
+      ],
+      "sha256": "1db92f96bc0667d1edadd59b83534206e3e14560fe913ca0f14a3f9e86293b5f",
+      "sourceVisibleBounds": [
+        863,
+        561,
+        1316,
+        773
+      ],
+      "canvasVisibleBounds": [
+        76,
+        538,
+        692,
+        828
+      ],
+      "detachedEffectCount": 7
+    },
+    {
+      "id": "thoughtcoil",
+      "stage": 1,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.9339675903320312,
+      "visibleBounds": [
+        242,
+        556,
+        526,
+        831
+      ],
+      "sha256": "6e13cdeefa4494ea7e3decdef84d2ef39cb7962d747289146bebc470e69da53c",
+      "sourceVisibleBounds": [
+        226,
+        800,
+        430,
+        997
+      ],
+      "canvasVisibleBounds": [
+        245,
+        560,
+        522,
+        828
+      ],
+      "detachedEffectCount": 0
+    },
+    {
+      "id": "thoughtcoil",
+      "stage": 2,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8900222778320312,
+      "visibleBounds": [
+        154,
+        515,
+        614,
+        831
+      ],
+      "sha256": "8275e001d25b2ad88151f1db1da70d3accb8ac655551ccf3a758ebe45e3a31a3",
+      "sourceVisibleBounds": [
+        462,
+        779,
+        796,
+        1006
+      ],
+      "canvasVisibleBounds": [
+        157,
+        518,
+        611,
+        828
+      ],
+      "detachedEffectCount": 1
+    },
+    {
+      "id": "thoughtcoil",
+      "stage": 3,
+      "width": 768,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.8063265482584635,
+      "visibleBounds": [
+        36,
+        494,
+        732,
+        831
+      ],
+      "sha256": "c22af7e2988b8c8530613e9edcaff6ae43982195c0ed17a1e283f82f2bd44f4c",
+      "sourceVisibleBounds": [
+        830,
+        766,
+        1338,
+        1012
+      ],
+      "canvasVisibleBounds": [
+        39,
+        494,
+        729,
+        828
+      ],
+      "detachedEffectCount": 7
+    }
+  ],
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "canvasSize": [
+    768,
+    1024
+  ],
+  "groundY": 828,
+  "bodyAlpha": 96,
+  "edgeRadius": 3.0,
+  "scale": 1.36
+}

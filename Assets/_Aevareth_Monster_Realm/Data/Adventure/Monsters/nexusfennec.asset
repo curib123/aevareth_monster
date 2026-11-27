@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aevareth.Runtime::Aevareth.Adventure.MonsterDefinition
   Id: nexusfennec
   DisplayName: Nexusfennec
-  FamilyDescription: Nexusfennec is a crystal-eared psychic fennec of the hybrid
-    element, growing through five distinct forms.
+  FamilyDescription: A long-eared fox with crystal tails that shimmer as it concentrates.
   Element: 17
   UltimateRelicId: evolution-relic-psionic-crystal-nexus
   SkillProgression:
