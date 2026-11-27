@@ -9,6 +9,14 @@ from . import dsp, foley
 from .score import SkillScore
 
 
+# Rates, bands and grain lengths of the chip, fine silt and stratified stone during compression.
+_EARTH_CHARGE_GRAINS = {
+    'terra-scree-skip': (780, 550, 4400, .0018),
+    'terra-silt-burden': (1600, 380, 3300, .0026),
+    'terra-strata-lock': (620, 320, 3800, .0040),
+}
+
+
 def _norm(x):
     return x / (np.max(np.abs(x)) + 1e-12)
 
@@ -148,6 +156,11 @@ def score(skill_id, kind, seed, arrangement, s=None):
             wind = foley.whoosh(n, .015, cue.length * (.88 if charge else .66), cue.length,
                                seed + 10, f_lo=lo, f_hi=hi, q=.6,
                                flutter=.35 if kind == 'raven' else .1, flutter_rate=27)
+            if charge and skill_id in _EARTH_CHARGE_GRAINS:
+                rate, low, high, grain = _EARTH_CHARGE_GRAINS[skill_id]
+                friction = foley.crumple(n, rate, seed + 15, lo=low, hi=high, bands=6, grain=grain)
+                friction *= dsp.swell(n, .015, cue.length * .80, cue.length)
+                wind += _norm(friction)
             cue.add(_norm(wind), gain=.09 if charge else .18)
         audible = [(name, marker, verified) for name, marker, verified in events if verified]
         for index, (name, marker, verified) in enumerate(events):
@@ -168,6 +181,10 @@ def score(skill_id, kind, seed, arrangement, s=None):
                 lo, hi = midrange[kind]
                 # A wet slap needs a longer pressure body beneath its fine droplets.
                 body += _noise(.24, event_seed + 1000, lo, hi, .075 if kind == 'water' else .038, .0015) * .8
+                if skill_id == 'grass-quakeroot-ring':
+                    # The woody snap leads the slower displacement of earth as the ring closes.
+                    soil = _noise(.24, event_seed + 23, 230, 1800, .075, .009)
+                    body += .85 * soil + .32 * _body(len(body), event_seed + 24, 185, .078)
             if charge:
                 body *= .3; tail *= .25
                 body *= dsp.expdecay(len(body), .016)
