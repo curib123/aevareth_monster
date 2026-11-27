@@ -23,17 +23,7 @@ namespace Aevareth.Editor
         /// </summary>
         public static void CaptureBattleDepthCandidates()
         {
-            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
-                throw new InvalidOperationException("Use a closed graphics batch Editor with AEVARETH_TEST_SESSION.");
-            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
-            string output = Environment.GetEnvironmentVariable("AEVARETH_CATALOG_CAPTURE_DIR");
-            if (string.IsNullOrWhiteSpace(output)) throw new InvalidOperationException("Choose a fresh evidence directory.");
-            output = Path.GetFullPath(output);
-            string assets = Path.GetFullPath(Application.dataPath) + Path.DirectorySeparatorChar;
-            if ((output + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase) ||
-                Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any())
-                throw new InvalidOperationException("Use a fresh evidence directory outside Assets.");
-            Directory.CreateDirectory(output);
+            string output = DepthEvidenceDirectory();
             string spec = Environment.GetEnvironmentVariable("AEVARETH_BATTLE_DEPTH_CANDIDATES");
             if (string.IsNullOrWhiteSpace(spec)) spec = "saved";
             string before = File.ReadAllText(ScenePath);
@@ -49,6 +39,101 @@ namespace Aevareth.Editor
             }
             if (File.ReadAllText(ScenePath) != before) throw new InvalidOperationException("The saved battle scene must remain unchanged.");
             Debug.Log("BATTLE_DEPTH_CAPTURE_PASSED: " + output);
+        }
+
+        /// <summary>Renders both directions of the same first/final-stage matchup on every saved battle painting.</summary>
+        public static void CaptureBattleWorlds()
+        {
+            string output = DepthEvidenceDirectory();
+            string before = File.ReadAllText(ScenePath);
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            var worlds = RealmAdventureCatalog.Load().Worlds.Where(map => map != null && map.BattleArt != null).ToArray();
+            if (worlds.Length == 0 || worlds.Select(map => map.Id).Distinct(StringComparer.Ordinal).Count() != worlds.Length)
+                throw new InvalidOperationException("Battle world previews need a catalog with unique map identifiers and paintings.");
+            var first = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/flampio.asset");
+            var final = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/tuskroot.asset");
+            if (first == null || final == null) throw new InvalidOperationException("The Stage 1/3 battle preview pair is missing.");
+            int finalLevel = Enumerable.Range(1, MonsterGrowth.MaxLevel).First(level => final.GetEvolutionStage(level) == MonsterGrowth.MaxEvolutionStage);
+            int finalExperience = MonsterGrowth.ExperienceForLevel(finalLevel);
+            var frames = new List<WorldFrame>();
+            var scene = EditorSceneManager.OpenPreviewScene(ScenePath);
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var canvas = screen.GetComponent<Canvas>();
+                var stage = screen.GetComponent<BattleStageLayout>();
+                var camera = canvas.worldCamera;
+                camera.scene = scene;
+                var visuals = stage.GetComponentsInChildren<BattleMonsterVisual>(true);
+                var nearVisual = visuals.Single(visual => visual.name == "Player Back Art");
+                var farVisual = visuals.Single(visual => visual.name == "Enemy Front Art");
+                var ambience = stage.GetComponent<BattleEnvironmentMotion>();
+                foreach (var world in worlds)
+                {
+                    Capture(world, final, first, finalExperience, 1, 540, 960, "near-final");
+                    Capture(world, first, final, 0, finalLevel, 540, 1200, "far-final");
+                }
+
+                void Capture(MapDefinition world, MonsterDefinition player, MonsterDefinition enemy,
+                    int experience, int enemyLevel, int width, int height, string suffix)
+                {
+                    string file = world.Id + "-" + suffix + ".png";
+                    screen.PreviewBattle(world, enemy, player, false, experience, enemyLevel);
+                    int playerStage = player == final ? MonsterGrowth.MaxEvolutionStage : 1;
+                    int enemyStage = enemy == final ? MonsterGrowth.MaxEvolutionStage : 1;
+                    if (screen.State.PlayerStage != playerStage || screen.State.EnemyStage != enemyStage)
+                        throw new InvalidOperationException("The preview bound the wrong fighter stages for " + world.Id + "/" + suffix);
+                    string path = Path.Combine(output, file);
+                    Action layout = () =>
+                    {
+                        stage.RefreshItemDrawerLayout();
+                        foreach (var visual in visuals) visual.Synchronize();
+                        ambience?.PreviewAt(1.25f);
+                        if (nearVisual.Renderer.sprite != player.GetCanonicalForStage(playerStage) ||
+                            farVisual.Renderer.sprite != enemy.GetCanonicalForStage(enemyStage) || ambience.Element != world.Element)
+                            throw new InvalidOperationException("The native renderer did not bind the expected world and forms for " + file);
+                    };
+                    // Prime the first URP preview camera so its initial SpriteAtlas upload cannot reach the evidence.
+                    if (frames.Count == 0) StartupSceneBuilder.RenderPreview(canvas, camera, width, height, path, layout);
+                    StartupSceneBuilder.RenderPreview(canvas, camera, width, height, path, layout);
+                    frames.Add(new WorldFrame
+                    {
+                        mapId = world.Id, painting = AssetDatabase.GetAssetPath(world.BattleArt), file = file,
+                        playerId = player.Id, enemyId = enemy.Id, playerStage = playerStage,
+                        enemyStage = enemyStage, width = width, height = height,
+                        playerGround = stage.PlayerGround, enemyGround = stage.EnemyGround
+                    });
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+            if (File.ReadAllText(ScenePath) != before) throw new InvalidOperationException("The saved battle scene must remain unchanged.");
+            File.WriteAllText(Path.Combine(output, "worlds.json"), JsonUtility.ToJson(new WorldEvidence { frames = frames.ToArray() }, true));
+            Debug.Log($"BATTLE_WORLD_CAPTURE_PASSED: {worlds.Length} maps, {frames.Count} camera frames at {output}");
+        }
+
+        [Serializable] private sealed class WorldEvidence { public WorldFrame[] frames; }
+
+        [Serializable] private sealed class WorldFrame
+        {
+            public string mapId, painting, file, playerId, enemyId;
+            public int playerStage, enemyStage, width, height;
+            public Vector2 playerGround, enemyGround;
+        }
+
+        private static string DepthEvidenceDirectory()
+        {
+            if (!Application.isBatchMode || !JourneySavePaths.IsTestSession || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                throw new InvalidOperationException("Use a closed graphics batch Editor with AEVARETH_TEST_SESSION.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            string output = Environment.GetEnvironmentVariable("AEVARETH_CATALOG_CAPTURE_DIR");
+            if (string.IsNullOrWhiteSpace(output)) throw new InvalidOperationException("Choose a fresh evidence directory.");
+            output = Path.GetFullPath(output).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string assets = Path.GetFullPath(Application.dataPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            if ((output + Path.DirectorySeparatorChar).StartsWith(assets, StringComparison.OrdinalIgnoreCase) ||
+                Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any())
+                throw new InvalidOperationException("Use a fresh evidence directory outside Assets.");
+            Directory.CreateDirectory(output);
+            return output;
         }
 
         private static void CaptureDepthSheet(string path, float[] candidate)

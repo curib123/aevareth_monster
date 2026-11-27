@@ -86,7 +86,7 @@ namespace Aevareth.Tests.EditMode
                     Rect visible=theme!=null?theme.VisibleBounds(sprite):new Rect(0,0,1,1);
                     visible=sizing.VisibleBounds(sprite,visible);
                     Vector2 limit=viewport.rect.size*fit;
-                    Vector2 expected=sizing.FitHeroSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
+                    Vector2 expected=sizing.FitSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
                     Vector2 earlier=sizing.FitSpriteSize(sprite,visible,limit,MonsterSizeContext.Result);
                     Assert.That(Vector2.Distance(art.rectTransform.sizeDelta,expected),Is.LessThan(.1f));
                     Assert.That(expected.magnitude,Is.GreaterThan(earlier.magnitude*1.25f),

@@ -55,14 +55,12 @@ namespace Aevareth.Tests.EditMode
         }
 
         [Test]
-        public void BattleSelectionAndResultPortraitsUseReadableStageAwareFitting()
+        public void BattleSelectionAndResultPortraitsUseTheSameEvolutionRatios()
         {
             var sizing=MonsterStageSizing.Load();
             var monster=AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
             Assert.That(sizing,Is.Not.Null);
             Assert.That(monster,Is.Not.Null);
-            Sprite small=monster.GetFrontForLevel(1);
-            Rect visible=sizing.VisibleBounds(small,new Rect(0f,0f,1f,1f));
             var card=new GameObject("Selection card well",typeof(RectTransform));
             var child=new GameObject("Monster Art",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
             try
@@ -71,27 +69,22 @@ namespace Aevareth.Tests.EditMode
                 child.transform.SetParent(card.transform,false);
                 var art=child.GetComponent<Image>();
                 Rect slot=new Rect(-175,-110,350,250);
-                Vector2 old=sizing.FitSpriteSize(small,visible,slot.size,MonsterSizeContext.Card);
-                MonsterSilhouetteLayout.FitHeroInRect(art,small,visible,slot,MonsterSizeContext.Card);
-                Vector2 fit=art.rectTransform.sizeDelta;
-                Assert.That(fit.magnitude,Is.GreaterThan(old.magnitude*1.3f));
-                Assert.That(fit,Is.EqualTo(sizing.FitHeroSpriteSize(small,visible,slot.size,MonsterSizeContext.Card)));
-                Assert.That(fit.x*visible.width,Is.LessThanOrEqualTo(slot.width+.01f));
-                Assert.That(fit.y*visible.height,Is.LessThanOrEqualTo(slot.height+.01f));
-
                 Vector2 modal=new Vector2(630,310);
-                foreach(Sprite sprite in new[]{small,monster.GetFrontForLevel(80)})
+                float cardBasis=0f,resultBasis=0f;
+                for(int stage=1;stage<=MonsterGrowth.MaxEvolutionStage;stage++)
                 {
-                    var bounds=sizing.VisibleBounds(sprite,new Rect(0,0,1,1));
-                    var boosted=sizing.FitHeroSpriteSize(sprite,bounds,modal,MonsterSizeContext.Result);
-                    var previous=sizing.FitSpriteSize(sprite,bounds,modal,MonsterSizeContext.Result);
-                    Assert.That(boosted.magnitude,Is.GreaterThanOrEqualTo(previous.magnitude-.01f));
-                    Assert.That(boosted.x*bounds.width,Is.LessThanOrEqualTo(modal.x+.01f));
-                    Assert.That(boosted.y*bounds.height,Is.LessThanOrEqualTo(modal.y+.01f));
+                    Sprite sprite=monster.GetFrontForStage(stage);
+                    Rect bounds=sizing.VisibleBounds(sprite,new Rect(0f,0f,1f,1f));
+                    MonsterSilhouetteLayout.FitInRect(art,sprite,bounds,slot,MonsterSizeContext.Card);
+                    Vector2 cardBody=Vector2.Scale(art.rectTransform.sizeDelta,bounds.size);
+                    Vector2 resultBody=Vector2.Scale(sizing.FitSpriteSize(sprite,bounds,modal,MonsterSizeContext.Result),bounds.size);
+                    float cardExtent=Mathf.Max(cardBody.x,cardBody.y),resultExtent=Mathf.Max(resultBody.x,resultBody.y);
+                    if(stage==1){cardBasis=cardExtent;resultBasis=resultExtent;}
+                    Assert.That(cardExtent,Is.EqualTo(cardBasis*sizing.ForStage(stage)).Within(.01f));
+                    Assert.That(resultExtent,Is.EqualTo(resultBasis*sizing.ForStage(stage)).Within(.01f));
+                    Assert.That(cardExtent,Is.LessThanOrEqualTo(Mathf.Min(slot.width,slot.height)+.01f));
+                    Assert.That(resultExtent,Is.LessThanOrEqualTo(Mathf.Min(modal.x,modal.y)+.01f));
                 }
-                Assert.That(sizing.FitHeroSpriteSize(small,visible,modal,MonsterSizeContext.Result).magnitude,
-                    Is.GreaterThan(sizing.FitSpriteSize(small,visible,modal,MonsterSizeContext.Result).magnitude*1.25f),
-                    "Victory, retreat and defeat need the same readable early-stage monster sizing.");
             }
             finally { Object.DestroyImmediate(child); Object.DestroyImmediate(card); }
         }
@@ -115,28 +108,21 @@ namespace Aevareth.Tests.EditMode
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
             Assert.That(sizing, Is.Not.Null);
             Assert.That(monster, Is.Not.Null);
-            float earlierHeight = 0f;
-            foreach (int level in new[] { 1, 80 })
+            float startingExtent = 0f;
+            for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
             {
-                Sprite sprite = monster.GetFrontForLevel(level);
+                Sprite sprite = monster.GetFrontForStage(stage);
                 Assert.That(sprite, Is.Not.Null);
                 Rect visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
-                Vector2 homeArt = sizing.FitHeroSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
-                Vector2 detailArt = sizing.FitHeroSpriteSize(sprite, visible, detail, MonsterSizeContext.Detail);
+                Vector2 homeArt = sizing.FitSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
+                Vector2 detailArt = sizing.FitSpriteSize(sprite, visible, detail, MonsterSizeContext.Detail);
                 Assert.That(Vector2.Distance(homeArt, detailArt), Is.LessThan(.01f),
                     "The same form must have matching actual image dimensions across full screens.");
-                Vector2 standard = sizing.FitSpriteSize(sprite, visible, home, MonsterSizeContext.Home);
-                Assert.That(homeArt.magnitude, Is.GreaterThanOrEqualTo(standard.magnitude - .01f));
                 Assert.That(homeArt.x * visible.width, Is.LessThanOrEqualTo(home.x + .01f));
                 Assert.That(homeArt.y * visible.height, Is.LessThanOrEqualTo(home.y + .01f));
-                float visibleHeight = homeArt.y * visible.height;
-                if (level == 1)
-                    Assert.That(homeArt.magnitude, Is.GreaterThan(standard.magnitude * 1.3f),
-                        "Stage 1 must no longer be tiny after reserving a full portrait band.");
-                else
-                    Assert.That(visibleHeight, Is.GreaterThan(earlierHeight),
-                        "An evolved form should still appear larger than the starting form.");
-                earlierHeight = visibleHeight;
+                float extent = Mathf.Max(homeArt.x * visible.width, homeArt.y * visible.height);
+                if (stage == 1) startingExtent = extent;
+                Assert.That(extent, Is.EqualTo(startingExtent * sizing.ForStage(stage)).Within(.01f));
             }
 
             Vector2 compact = MonsterStageSizing.BattleReferencePortraitMaximum(
@@ -148,7 +134,7 @@ namespace Aevareth.Tests.EditMode
         [TestCase(150f, 128f)]
         [TestCase(175f, 170f)]
         [TestCase(400f, 380f)]
-        public void CodexAndWorldSelectionCardPortraitsAreLargerWithoutClipping(float width, float height)
+        public void CodexAndWorldSelectionCardsShareTheSameStandardAcrossFamilies(float width, float height)
         {
             var sizing = MonsterStageSizing.Load();
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
@@ -157,24 +143,7 @@ namespace Aevareth.Tests.EditMode
             Assert.That(sizing.IsValid(out string error), Is.True, error);
             var bounds = new Rect(0f, 0f, 1f, 1f);
             var maximum = new Vector2(width * .94f, height * .88f);
-            var first = monster.GetFrontForLevel(1);
-            var last = monster.GetFrontForLevel(80);
-            Assert.That(first, Is.Not.Null);
-            Assert.That(last, Is.Not.Null);
-
-            Vector2 oldFirst = sizing.FitSpriteSize(first, bounds, maximum, MonsterSizeContext.Card);
-            Vector2 newFirst = sizing.FitHeroSpriteSize(first, bounds, maximum, MonsterSizeContext.Card);
-            Assert.That(newFirst.magnitude, Is.GreaterThan(oldFirst.magnitude * 1.5f),
-                "The early monster must not remain tiny in World Selection and Codex.");
-            foreach (Sprite sprite in new[] { first, last })
-            {
-                Rect visible = sizing.VisibleBounds(sprite, bounds);
-                Vector2 actual = sizing.FitHeroSpriteSize(sprite, bounds, maximum, MonsterSizeContext.Card);
-                Assert.That(actual.x * visible.width, Is.LessThanOrEqualTo(maximum.x + .01f));
-                Assert.That(actual.y * visible.height, Is.LessThanOrEqualTo(maximum.y + .01f));
-            }
-
-            // A shorter evolution family must still show progressive visual growth.
+            float expectedBasis = Mathf.Min(maximum.x, maximum.y) * .9f / sizing.MaximumScale;
             foreach (var family in new[]
             {
                 monster, AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
@@ -182,22 +151,18 @@ namespace Aevareth.Tests.EditMode
             })
             {
                 Assert.That(family, Is.Not.Null);
-                float previous = 0f;
-                int count = family.EvolutionFront.Length;
-                for (int stage = 1; stage <= count; stage++)
+                for (int stage = 1; stage <= MonsterGrowth.MaxEvolutionStage; stage++)
                 {
-                    float relative = sizing.ForStage(family, stage) / sizing.MaximumScaleFor(family);
-                    float boost = sizing.HeroStageBoosts[Mathf.Min(stage - 1, sizing.HeroStageBoosts.Length - 1)];
-                    float fraction = Mathf.Min(relative * boost, Mathf.Lerp(.70f, 1f, relative));
-                    Assert.That(fraction, Is.GreaterThan(previous + .0001f),
-                        family.Id + " stage " + stage + " must remain larger than the previous form.");
-                    previous = fraction;
+                    var sprite = family.GetFrontForStage(stage);
+                    Vector2 body = Vector2.Scale(sizing.FitSpriteSize(sprite, bounds, maximum, MonsterSizeContext.Card),
+                        sizing.VisibleBounds(sprite, bounds).size);
+                    Assert.That(Mathf.Max(body.x,body.y), Is.EqualTo(expectedBasis * sizing.ForStage(stage)).Within(.01f), family.Id);
                 }
             }
         }
 
         [Test]
-        public void EnlargedWorldSelectionSilhouettePreservesUndiscoveredTintAndPivot()
+        public void WorldSelectionSilhouettePreservesUndiscoveredTintAndPivot()
         {
             var monster = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(MonsterPath);
             var sizing = MonsterStageSizing.Load();
@@ -212,7 +177,7 @@ namespace Aevareth.Tests.EditMode
                 var visible = sizing.VisibleBounds(sprite, new Rect(0f, 0f, 1f, 1f));
                 Vector2 maximum = new Vector2(150f, 128f);
                 Vector2 ground = new Vector2(80f, 12f);
-                MonsterSilhouetteLayout.FitHeroTinted(image, sprite, visible, ground,
+                MonsterSilhouetteLayout.FitTinted(image, sprite, visible, ground,
                     maximum, Color.black, MonsterSizeContext.Card);
                 Assert.That(image.enabled, Is.True);
                 Assert.That(image.color, Is.EqualTo(Color.black),
@@ -220,7 +185,7 @@ namespace Aevareth.Tests.EditMode
                 Assert.That(image.rectTransform.pivot,
                     Is.EqualTo(sizing.GroundContact(sprite, visible)));
                 Assert.That(image.rectTransform.sizeDelta,
-                    Is.EqualTo(sizing.FitHeroSpriteSize(sprite, visible, maximum, MonsterSizeContext.Card)));
+                    Is.EqualTo(sizing.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Card)));
                 Assert.That(image.rectTransform.localScale, Is.EqualTo(Vector3.one));
             }
             finally { Object.DestroyImmediate(root); }
@@ -282,10 +247,8 @@ namespace Aevareth.Tests.EditMode
                 var sizing=MonsterStageSizing.Load();
                 Rect visible=sizing.VisibleBounds(portrait.sprite,new Rect(0,0,1,1));
                 Vector2 maximum=new Vector2(620f*.90f,730f*.62f);
-                Vector2 expected=sizing.FitHeroSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card);
+                Vector2 expected=sizing.FitSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card);
                 Assert.That(Vector2.Distance(portrait.rectTransform.sizeDelta,expected),Is.LessThan(.1f));
-                Assert.That(expected.magnitude,Is.GreaterThan(
-                    sizing.FitSpriteSize(portrait.sprite,visible,maximum,MonsterSizeContext.Card).magnitude*1.25f));
             }
             finally { Object.DestroyImmediate(root); }
         }

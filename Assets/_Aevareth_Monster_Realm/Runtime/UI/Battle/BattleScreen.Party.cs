@@ -64,7 +64,7 @@ namespace Aevareth.UI
                 index => { _partyMenuOpen = false; TryUseItem(item, index); }, ClosePartyMenu);
         }
 
-        private void RefreshFighterPresentation()
+        private void RefreshFighterPresentation(MapDefinition previewMap = null)
         {
             if (_battle == null) return;
             var player = _battle.PlayerMonster;
@@ -85,7 +85,7 @@ namespace Aevareth.UI
             SetFighterIdentity(_enemyHealthPanel, _enemyName, _enemyElementIcon, enemy, _battle.EnemyLevel, _battle.EnemyStage);
             if (_stageLayout != null)
             {
-                _stageLayout.Configure(_encounter?.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel,
+                _stageLayout.Configure(previewMap != null ? previewMap : _encounter?.Map, enemy, player, _battle.EnemyLevel, _battle.PlayerLevel,
                     _battle.EnemyStage, _battle.PlayerStage);
                 if (_playerArt != null) _playerOrigin = _playerArt.rectTransform.anchoredPosition;
                 if (_enemyArt != null) _enemyOrigin = _enemyArt.rectTransform.anchoredPosition;

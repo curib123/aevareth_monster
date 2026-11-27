@@ -24,6 +24,7 @@ namespace Aevareth.UI
         [SerializeField] private Rect[] _visibleRects = Array.Empty<Rect>();
         // Runtime lookup only; keep the serialized sprite arrays as the authored source of truth.
         private Dictionary<Sprite, Rect> _visibleRectLookup;
+        private Rect? _referenceFighterBounds;
 
         // Ground points are in the same 1080 x 1920 portrait space as the arena art.
         [SerializeField] private Vector2 _grassEnemyGround = new Vector2(805f, 1205f);
@@ -48,17 +49,20 @@ namespace Aevareth.UI
         [SerializeField] private Vector2 _referencePlayerContact = new Vector2(.30f, .10f);
         [SerializeField] private Vector2 _referenceEnemyContact = new Vector2(.79f, .64f);
         [SerializeField, Min(0f)] private float _referenceGroundClearance = 72f;
-        [Tooltip("Begin easing large silhouettes toward the available screen space at this fraction of its capacity.")]
-        [SerializeField, Range(.5f, .95f)] private float _referenceSizeSoftLimit = .95f;
+        [Tooltip("Maximum visible extent of the largest form at the near ground. Both sides share the same available portrait framing.")]
+        [SerializeField, Min(1f)] private float _referenceMonsterExtent = 440f;
         [SerializeField] private Vector2 _referenceShadowScale = new Vector2(1.15f, 1f);
-        [SerializeField, Min(0f)] private float _referenceShadowOpacity = 2.2f;
-        [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.04f, -.04f);
-        [SerializeField] private Vector2 _referenceEnemyShadowOffset = new Vector2(.02f, -.025f);
+        [SerializeField, Min(0f)] private float _referenceShadowOpacity = 1.35f;
+        [SerializeField] private Vector2 _referencePlayerShadowOffset = new Vector2(-.02f, -.015f);
+        [SerializeField] private Vector2 _referenceEnemyShadowOffset = new Vector2(.01f, -.015f);
         [Header("Direct strike depth")]
-        [Tooltip("Player's relative visual size on reaching the far enemy ground plane. The journey scales smoothly in both directions.")]
+        [Tooltip("Relative visual size at the far contact, used by resting poses and direct strikes.")]
         [SerializeField, Range(.6f, .95f)] private float _directStrikeFarScale = DefaultDirectStrikeFarScale;
         public const float DefaultDirectStrikeFarScale = .72f;
         public float DirectStrikeFarScale => Mathf.Clamp(_directStrikeFarScale, .6f, .95f);
+        internal bool HasGroundPerspective => _referenceComposition && EnemyGround.y > PlayerGround.y + .001f;
+        public float PerspectiveScaleAt(float groundY) => Mathf.Lerp(1f, DirectStrikeFarScale,
+            Mathf.InverseLerp(PlayerGround.y, EnemyGround.y, groundY));
         [Serializable]
         private struct ElementGroundAnchor
         {
@@ -99,6 +103,7 @@ namespace Aevareth.UI
             _sprites = (Sprite[])sprites.Clone();
             _visibleRects = (Rect[])visibleRects.Clone();
             _visibleRectLookup = null;
+            _referenceFighterBounds = null;
         }
 
         public void Configure(MapDefinition map, MonsterDefinition enemy, MonsterDefinition player, int enemyLevel = 1, int playerLevel = 1,
@@ -135,6 +140,10 @@ namespace Aevareth.UI
             if (!_configured) return;
             MapDefinition map = _map;
             MapElement element = map != null ? map.Element : MapElement.Grass;
+            _environmentMotion?.BindWorld(map);
+            Color tint = _environmentMotion != null ? _environmentMotion.FighterTint : Color.white;
+            _playerVisual?.SetArenaTint(tint);
+            _enemyVisual?.SetArenaTint(tint);
             if (_stageBackground != null)
             {
                 _stageBackground.sprite = map != null ? map.BattleArt : null;
@@ -159,15 +168,47 @@ namespace Aevareth.UI
                 Vector2 field = new Vector2(1080f, 1080f / Mathf.Max(.1f, _referenceBattlefieldAspect));
                 playerGround = Vector2.Scale(_referencePlayerContact, field);
                 enemyGround = Vector2.Scale(_referenceEnemyContact, field);
+                FitPresentation(arena, content, size, displayBounds, default);
             }
             if (paintingContacts && _environmentMotion != null && _environmentMotion.PaintingTransform != null && map?.BattleArt != null)
             {
                 // The modern stage floats above a fullscreen painting. Project measured pixels through that actual cover crop.
-                if (_referenceComposition) FitPresentation(arena, content, size, displayBounds, default);
-                var painting = _environmentMotion.PaintingTransform;
-                playerGround = ProjectPaintingContact(authoredPlayer, map.BattleArt.rect.size, painting, arena);
-                enemyGround = ProjectPaintingContact(authoredEnemy, map.BattleArt.rect.size, painting, arena);
+                Vector2 projectedPlayer = _environmentMotion.ProjectPaintingContact(authoredPlayer, arena);
+                Vector2 projectedEnemy = _environmentMotion.ProjectPaintingContact(authoredEnemy, arena);
+                if (!_referenceComposition || (projectedPlayer.x < projectedEnemy.x && projectedPlayer.y < projectedEnemy.y))
+                {
+                    playerGround = projectedPlayer;
+                    enemyGround = projectedEnemy;
+                }
             }
+            if (_referenceComposition)
+            {
+                Rect band = ArenaCombatantBounds(arena, content, size);
+                KeepContactsInView(band, ref playerGround, ref enemyGround);
+                PlayerGround = playerGround;
+                EnemyGround = enemyGround;
+                Rect body = ReferenceFighterBounds();
+                float extent = Mathf.Min(_referenceMonsterExtent,
+                    ExtentAt(playerGround, band, body), ExtentAt(enemyGround, band, body) / DirectStrikeFarScale,
+                    (enemyGround.x - playerGround.x - 32f) / (body.width * (1f + DirectStrikeFarScale) * .5f));
+                Vector2 maximum = Vector2.one * Mathf.Max(1f, extent);
+                Fit(_enemyArt, _enemySprite, enemyGround, maximum * PerspectiveScaleAt(enemyGround.y), _enemyShadow, _enemyHalo);
+                Fit(_playerArt, _playerSprite, playerGround, maximum * PerspectiveScaleAt(playerGround.y), _playerShadow, _playerHalo);
+            }
+            else FitLegacyFighters(element, arena, content, size, displayBounds, enemyGround, playerGround);
+            PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
+            _stageBackground.enabled=false;
+            EnemyGround = enemyGround;
+            PlayerGround = playerGround;
+            SyncGrounding();
+            if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround, playerGround);
+            _lastLayoutSize = size;
+            _lastDisplayBounds = displayBounds;
+        }
+
+        private void FitLegacyFighters(MapElement element, RectTransform arena, RectTransform content, Vector2 size,
+            Rect displayBounds, Vector2 enemyGround, Vector2 playerGround)
+        {
             Vector2 enemySize = element == MapElement.Water ? _waterFarCompanionSize : _farCompanionSize;
             float framingScale = _monsterSizing != null ? _monsterSizing.MaximumScale : 1f;
             Fit(_enemyArt, _enemySprite, enemyGround, enemySize * framingScale * _enemySizeMultiplier,
@@ -197,23 +238,6 @@ namespace Aevareth.UI
                 Mathf.Min(enemyBounds.yMin, playerBounds.yMin), Mathf.Max(enemyBounds.xMax, playerBounds.xMax),
                 Mathf.Max(enemyBounds.yMax, playerBounds.yMax));
             FitPresentation(arena, content, size, displayBounds, fighters);
-            if (_referenceComposition)
-            {
-                float referenceScale = ReferenceScale(size);
-                Rect allowed = Rect.MinMaxRect(6f * referenceScale,
-                    PanelEdge(content, _playerHealthPanel, true, 661f * referenceScale) + 12f * referenceScale,
-                    size.x - 6f * referenceScale,
-                    PanelEdge(content, _enemyHealthPanel, false, size.y - 260f * referenceScale) - 12f * referenceScale);
-                FitReferenceFighter(_enemyArt, enemyGround, content, allowed, _enemyShadow, _enemyHalo);
-                FitReferenceFighter(_playerArt, playerGround, content, allowed, _playerShadow, _playerHalo);
-            }
-            PortraitResponsiveLayout.Stretch(_stageBackground.rectTransform);
-            _stageBackground.enabled=false;
-            EnemyGround = enemyGround;
-            PlayerGround = playerGround;
-            if (_environmentMotion != null) _environmentMotion.Configure(map, enemyGround, playerGround);
-            _lastLayoutSize = size;
-            _lastDisplayBounds = displayBounds;
         }
 
         private bool TryGroundAnchors(MapElement element, out Vector2 player, out Vector2 enemy)
@@ -238,51 +262,58 @@ namespace Aevareth.UI
         public static Vector2 PaintingContact(Vector2 source, Vector2 sourceSize) =>
             new Vector2(source.x / sourceSize.x * 1080f, (1f - source.y / sourceSize.y) * 1920f);
 
-        private static Vector2 ProjectPaintingContact(Vector2 contact, Vector2 sourceSize, RectTransform painting, RectTransform arena)
+        private Rect CombatantBounds(RectTransform content, Vector2 size)
         {
-            float cover = Mathf.Max(painting.rect.width / sourceSize.x, painting.rect.height / sourceSize.y);
-            Vector2 normalized = new Vector2(contact.x / 1080f, contact.y / 1920f);
-            Vector2 local = painting.rect.center + Vector2.Scale(normalized - Vector2.one * .5f, sourceSize * cover);
-            return (Vector2)arena.InverseTransformPoint(painting.TransformPoint(local)) - arena.rect.min;
+            float scale = ReferenceScale(size);
+            return Rect.MinMaxRect(6f * scale,
+                PanelEdge(content, _playerHealthPanel, true, 661f * scale) + 12f * scale,
+                size.x - 6f * scale,
+                PanelEdge(content, _enemyHealthPanel, false, size.y - 260f * scale) - 12f * scale);
         }
 
-        private void FitReferenceFighter(Image art, Vector2 ground, RectTransform content, Rect allowed,
-            RectTransform shadow, RectTransform halo)
+        private Rect ArenaCombatantBounds(RectTransform arena, RectTransform content, Vector2 size)
         {
-            if (art == null || allowed.width <= 0f || allowed.height <= 0f ||
-                !TryFighterBounds(content, out Rect bounds, art)) return;
-            RectTransform rect = art.rectTransform;
-            var arena = (RectTransform)rect.parent;
-            Vector2 contact = (Vector2)content.InverseTransformPoint(arena.TransformPoint(arena.rect.min + ground)) - content.rect.min;
-            float extent = Mathf.Max(bounds.width, bounds.height);
-            Rect reserve = ReferenceFamilyBounds(art.sprite);
-            bounds = new Rect(contact + reserve.min * extent, reserve.size * extent);
-            float capacity = float.PositiveInfinity;
-            if (bounds.xMin < contact.x) capacity = Mathf.Min(capacity, (contact.x - allowed.xMin) / (contact.x - bounds.xMin));
-            if (bounds.xMax > contact.x) capacity = Mathf.Min(capacity, (allowed.xMax - contact.x) / (bounds.xMax - contact.x));
-            if (bounds.yMin < contact.y) capacity = Mathf.Min(capacity, (contact.y - allowed.yMin) / (contact.y - bounds.yMin));
-            if (bounds.yMax > contact.y) capacity = Mathf.Min(capacity, (allowed.yMax - contact.y) / (bounds.yMax - contact.y));
-            if (capacity <= 0f) return;
-            float usage = 1f / capacity;
-            float threshold = Mathf.Clamp(_referenceSizeSoftLimit, .5f, .95f);
-            if (usage <= threshold) return;
-            // Ease toward the edge instead of hard-clamping successive evolved forms to one size.
-            float excess = usage - threshold, headroom = 1f - threshold;
-            float scale = (threshold + headroom * excess / (headroom + excess)) / usage;
-            rect.sizeDelta *= scale;
-            rect.anchoredPosition = ground + Vector2.up * HoverHeight(art, Presentation(art));
-            if (shadow != null) shadow.sizeDelta *= scale;
-            if (halo != null) halo.sizeDelta *= scale;
-            Visual(art)?.Synchronize();
+            Rect band = CombatantBounds(content, size);
+            Vector2 min = (Vector2)arena.InverseTransformPoint(content.TransformPoint(content.rect.min + band.min)) - arena.rect.min;
+            Vector2 max = (Vector2)arena.InverseTransformPoint(content.TransformPoint(content.rect.min + band.max)) - arena.rect.min;
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
 
-        private Rect ReferenceFamilyBounds(Sprite sprite)
+        private void KeepContactsInView(Rect band, ref Vector2 player, ref Vector2 enemy)
         {
+            if (band.width <= 0f || band.height <= 0f) return;
+            float inset = band.width * .13f;
+            float left = band.xMin + inset, right = band.xMax - inset;
+            float floor = band.yMin + Mathf.Min(36f, band.height * .08f);
+            float ceiling = band.yMax - Mathf.Min(_referenceMonsterExtent * DirectStrikeFarScale, band.height * .34f);
+            // A crop may put the measured foreground below the HUD. Translate the
+            // contact pair together whenever possible to keep the painted separation.
+            Vector2 shift = new Vector2(ContactShift(left - player.x, right - enemy.x),
+                ContactShift(floor - player.y, ceiling - enemy.y));
+            player += shift;
+            enemy += shift;
+            player = new Vector2(Mathf.Clamp(player.x, left, right), Mathf.Clamp(player.y, floor, ceiling));
+            enemy = new Vector2(Mathf.Clamp(enemy.x, left, right), Mathf.Clamp(enemy.y, floor, ceiling));
+        }
+
+        private static float ContactShift(float minimum, float maximum) => minimum <= maximum
+            ? Mathf.Clamp(0f, minimum, maximum) : (minimum + maximum) * .5f;
+
+        private static float ExtentAt(Vector2 ground, Rect band, Rect body)
+        {
+            float extent = Mathf.Min((ground.x - band.xMin) / -body.xMin,
+                (band.xMax - ground.x) / body.xMax, (band.yMax - ground.y) / body.yMax);
+            return body.yMin < 0f ? Mathf.Min(extent, (ground.y - band.yMin) / -body.yMin) : extent;
+        }
+
+        private Rect ReferenceFighterBounds()
+        {
+            if (_referenceFighterBounds.HasValue) return _referenceFighterBounds.Value;
             Rect reserve = new Rect(-.5f, 0f, 1f, 1f);
-            if (_monsterSizing == null || !_monsterSizing.TryGetForm(sprite, out MonsterDefinition family, out _)) return reserve;
+            if (_monsterSizing == null || _monsterSizing.Forms == null) return reserve;
             foreach (var form in _monsterSizing.Forms)
             {
-                if (form.Monster != family || form.Sprite == null) continue;
+                if (form.Monster == null || form.Sprite == null || form.Stage < 1 || form.Stage > MonsterGrowth.MaxEvolutionStage) continue;
                 Rect visible = VisibleRect(form.Sprite);
                 Vector2 pixels = form.Sprite.rect.size, body = Vector2.Scale(pixels, visible.size);
                 float extent = Mathf.Max(body.x, body.y);
@@ -291,12 +322,13 @@ namespace Aevareth.UI
                 Vector2 min = Vector2.Scale(visible.min - contact, pixels) / extent;
                 Vector2 max = Vector2.Scale(visible.max - contact, pixels) / extent;
                 float radius = Mathf.Max(Mathf.Abs(min.x), Mathf.Abs(max.x));
-                var presentations = family.BattlePresentation;
+                var presentations = form.Monster.BattlePresentation;
                 float hover = presentations != null && form.Stage > 0 && form.Stage <= presentations.Length && presentations[form.Stage - 1].IsValid
                     ? presentations[form.Stage - 1].HoverHeight * body.y / extent : 0f;
                 reserve = Rect.MinMaxRect(Mathf.Min(reserve.xMin, -radius), Mathf.Min(reserve.yMin, min.y + hover),
                     Mathf.Max(reserve.xMax, radius), Mathf.Max(reserve.yMax, max.y + hover));
             }
+            _referenceFighterBounds = reserve;
             return reserve;
         }
 
@@ -362,6 +394,7 @@ namespace Aevareth.UI
                 arena.pivot = new Vector2(.5f, fieldHeight * .5f / 1920f);
                 arena.sizeDelta = new Vector2(1080f, 1920f);
                 arena.localScale = Vector3.one * referenceScale;
+                arena.localRotation = Quaternion.identity;
                 arena.anchoredPosition = new Vector2(size.x * .5f, fieldBottom + fieldHeight * .5f * referenceScale);
                 return;
             }
@@ -436,12 +469,7 @@ namespace Aevareth.UI
             RectTransform arena = _stageBackground != null ? _stageBackground.transform.parent as RectTransform : null;
             RectTransform content = arena != null ? arena.parent as RectTransform : null;
             if (content == null || content.rect.width <= 0f || content.rect.height <= 0f) return;
-            Vector2 size = content.rect.size;
-            float scale = ReferenceScale(size);
-            Rect allowed = Rect.MinMaxRect(6f * scale,
-                PanelEdge(content, _playerHealthPanel, true, 661f * scale) + 12f * scale,
-                size.x - 6f * scale,
-                PanelEdge(content, _enemyHealthPanel, false, size.y - 260f * scale) - 12f * scale);
+            Rect allowed = CombatantBounds(content, content.rect.size);
             if (allowed.width <= 0f || allowed.height <= 0f) return;
             if (!allowSharedCamera)
             {
@@ -764,27 +792,23 @@ namespace Aevareth.UI
         }
 
         /// <summary>Called after each pose change, including interrupted strikes and captures.</summary>
-        public void SyncGrounding()
-        {
-            SyncShadow(_enemyArt, _enemyShadow, _enemyHalo);
-            SyncShadow(_playerArt, _playerShadow, _playerHalo);
-        }
+        public void SyncGrounding() => SyncAirborneGrounding(null, 0f, null, 0f);
 
-        public void SyncAirborneGrounding(Image actor, float lift)
-        {
-            SyncGrounding();
-            AdjustAirborneGrounding(actor, lift);
-        }
+        public void SyncAirborneGrounding(Image actor, float lift) => SyncAirborneGrounding(actor, lift, null, 0f);
 
         public void SyncAirborneGrounding(Image actor, float lift, Image other, float otherLift)
         {
-            SyncGrounding();
+            SyncShadow(_enemyArt, _enemyShadow, _enemyHalo);
+            SyncShadow(_playerArt, _playerShadow, _playerHalo);
             AdjustAirborneGrounding(actor, lift);
             if (other != actor) AdjustAirborneGrounding(other, otherLift);
+            SortCombatants(_enemyArt == actor ? lift : _enemyArt == other ? otherLift : 0f,
+                _playerArt == actor ? lift : _playerArt == other ? otherLift : 0f);
         }
 
         private void AdjustAirborneGrounding(Image actor, float lift)
         {
+            if (actor == null || lift == 0f) return;
             RectTransform shadow = actor == _playerArt ? _playerShadow : actor == _enemyArt ? _enemyShadow : null;
             RectTransform halo = actor == _playerArt ? _playerHalo : actor == _enemyArt ? _enemyHalo : null;
             if (shadow != null)
@@ -798,7 +822,7 @@ namespace Aevareth.UI
         private void SyncShadow(Image art, RectTransform shadow, RectTransform halo)
         {
             if (art == null) return;
-            Vector2 point = art.rectTransform.anchoredPosition - Vector2.up * HoverHeight(art, Presentation(art));
+            Vector2 point = GroundContact(art);
             Vector3 scale = art.rectTransform.localScale;
             if (shadow != null)
             {
@@ -808,10 +832,25 @@ namespace Aevareth.UI
             if (halo != null) halo.anchoredPosition = point;
         }
 
+        private Vector2 GroundContact(Image art) =>
+            art.rectTransform.anchoredPosition - Vector2.up * HoverHeight(art, Presentation(art));
+
+        private void SortCombatants(float enemyLift, float playerLift)
+        {
+            if (!_referenceComposition || _enemyArt == null || _playerArt == null) return;
+            SpriteRenderer enemy = _enemyVisual?.Renderer, player = _playerVisual?.Renderer;
+            if (enemy == null || player == null) return;
+            bool enemyNear = GroundContact(_enemyArt).y - enemyLift < GroundContact(_playerArt).y - playerLift;
+            if (enemyNear ? enemy.sortingOrder > player.sortingOrder : player.sortingOrder > enemy.sortingOrder) return;
+            int far = Mathf.Min(enemy.sortingOrder, player.sortingOrder);
+            enemy.sortingOrder = enemyNear ? far + 1 : far;
+            player.sortingOrder = enemyNear ? far : far + 1;
+        }
+
         private Vector2 ShadowOffset(Image art)
         {
             if (!_referenceComposition || art == null || art.sprite == null) return Vector2.zero;
-            float width = art.rectTransform.rect.width * VisibleRect(art.sprite).width;
+            float width = art.rectTransform.rect.width * VisibleRect(art.sprite).width * Mathf.Abs(art.rectTransform.localScale.x);
             return (art == _playerArt ? _referencePlayerShadowOffset : _referenceEnemyShadowOffset) * width;
         }
 
@@ -852,7 +891,11 @@ namespace Aevareth.UI
             return _monsterSizing != null ? _monsterSizing.VisibleBounds(sprite, fallback) : fallback;
         }
 
-        private void OnValidate() => _visibleRectLookup = null;
+        private void OnValidate()
+        {
+            _visibleRectLookup = null;
+            _referenceFighterBounds = null;
+        }
 
         private static void PlaceGround(RectTransform rect, Vector2 point, Vector2 size)
         {

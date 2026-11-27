@@ -30,69 +30,13 @@ namespace Aevareth.UI
             image.type = Image.Type.Simple; image.preserveAspect = true; image.color = tint;
         }
 
-        /// <summary>
-        /// Full Home and Monster View portraits get extra visible size for smaller
-        /// evolution stages. They still use the same authored family bounds and
-        /// ground pivot as Battle World. Compact cards keep the standard fit.
-        /// </summary>
-        public static void FitHero(Image image, Sprite sprite, Rect visible, Vector2 ground, Vector2 maximum,
-            MonsterSizeContext context) =>
-            FitHeroTinted(image, sprite, visible, ground, maximum, Color.white, context);
-
-        /// <summary>
-        /// Readable, stage-aware art fitting for World Selection and Codex portraits.
-        /// Preserves black undiscovered silhouettes and authored feet/pivots.
-        /// The maximum remains the containing card's reserved art region.
-        /// </summary>
-        public static void FitHeroTinted(Image image, Sprite sprite, Rect visible, Vector2 ground,
-            Vector2 maximum, Color tint, MonsterSizeContext context)
-        {
-            FitTinted(image, sprite, visible, ground, maximum, tint, context);
-            if (image == null || sprite == null) return;
-            var sizing = MonsterStageSizing.Load();
-            if (sizing == null) return;
-            image.rectTransform.sizeDelta = sizing.FitHeroSpriteSize(sprite, visible, maximum, context);
-        }
-
-        /// <summary>
-        /// Large readable early evolution forms inside an editor-authored card well.
-        /// This preserves its original anchoring, visible feet and input hitboxes.
-        /// Unlike scaling the card root, the monster never overlaps its HP or badges.
-        /// </summary>
-        public static void FitHeroInRect(Image image, Sprite sprite, Rect visible, Rect slot,
-            MonsterSizeContext context = MonsterSizeContext.Card)
-        {
-            if (image == null || sprite == null || slot.width <= 0f || slot.height <= 0f) return;
-            var sizing = MonsterStageSizing.Load();
-            if (sizing == null || !sizing.TryGetForm(sprite, out _))
-            {
-                FitInRect(image, sprite, visible, slot, context);
-                return;
-            }
-            visible = sizing.VisibleBounds(sprite, visible);
-            Vector2 size = sizing.FitHeroSpriteSize(sprite, visible, slot.size, context);
-            Vector2 contact = sizing.GroundContact(sprite, visible);
-            var parent = image.rectTransform.parent as RectTransform;
-            Vector2 ground = new Vector2(
-                slot.center.x + size.x * (contact.x - visible.center.x),
-                slot.yMin + size.y * (contact.y - visible.yMin));
-            var rect = image.rectTransform;
-            rect.anchorMin = rect.anchorMax = Vector2.zero;
-            rect.pivot = contact;
-            rect.anchoredPosition = ground - (parent != null ? parent.rect.min : Vector2.zero);
-            rect.sizeDelta = size;
-            image.sprite = sprite;
-            image.type = Image.Type.Simple;
-            image.preserveAspect = true;
-        }
-
         /// <summary>Fits within a saved parent-local slot without changing tint, input or animation scale.</summary>
-        public static void FitInRect(Image image, Sprite sprite, Rect visible, Rect slot,
+        public static bool FitInRect(Image image, Sprite sprite, Rect visible, Rect slot,
             MonsterSizeContext context = MonsterSizeContext.Interface)
         {
-            if (image == null || sprite == null || slot.width <= 0 || slot.height <= 0) return;
+            if (image == null || sprite == null || slot.width <= 0 || slot.height <= 0) return false;
             var sizing = MonsterStageSizing.Load();
-            if (sizing == null || !sizing.TryGetForm(sprite, out _)) return;
+            if (sizing == null || !sizing.TryGetForm(sprite, out _)) return false;
             visible = sizing.VisibleBounds(sprite, visible);
             Vector2 size = sizing.FitSpriteSize(sprite, visible, slot.size, context);
             Vector2 contact = sizing.GroundContact(sprite, visible);
@@ -104,6 +48,7 @@ namespace Aevareth.UI
             rect.pivot = contact; rect.sizeDelta = size;
             rect.anchoredPosition = ground - (parent != null ? parent.rect.min : Vector2.zero);
             image.sprite = sprite; image.type = Image.Type.Simple; image.preserveAspect = true;
+            return true;
         }
     }
 }

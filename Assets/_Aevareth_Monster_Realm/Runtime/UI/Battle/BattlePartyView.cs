@@ -121,7 +121,7 @@ namespace Aevareth.UI
         private static void FitPortrait(Slot slot)
         {
             if (slot?.Portrait == null || slot.Portrait.sprite == null) return;
-            MonsterSilhouetteLayout.FitHeroInRect(slot.Portrait, slot.Portrait.sprite, new Rect(0, 0, 1, 1),
+            MonsterSilhouetteLayout.FitInRect(slot.Portrait, slot.Portrait.sprite, new Rect(0, 0, 1, 1),
                 slot.PortraitSlot.Resolve(slot.Portrait.rectTransform), MonsterSizeContext.Card);
         }
         private void OnRectTransformDimensionsChange()

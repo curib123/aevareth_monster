@@ -55,7 +55,7 @@ namespace Aevareth.UI
                 if (!(image.transform.parent is RectTransform well)) continue;
                 Vector2 size = well.rect.size;
                 if (size.x <= 0f || size.y <= 0f) continue;
-                MonsterSilhouetteLayout.FitHeroTinted(
+                MonsterSilhouetteLayout.FitTinted(
                     image, image.sprite, bounds, new Vector2(size.x * .5f, size.y * .075f),
                     new Vector2(size.x * .94f, size.y * .88f),
                     image.color, MonsterSizeContext.Card);

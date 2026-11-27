@@ -394,7 +394,7 @@ namespace Aevareth.UI
             // Use the Battle World family's visible bounds and readable early-form
             // boost instead of reducing stage-one monsters to tiny result thumbnails.
             rect.sizeDelta = sizing != null ?
-                sizing.FitHeroSpriteSize(sprite, visible, area * fit, MonsterSizeContext.Result) :
+                sizing.FitSpriteSize(sprite, visible, area * fit, MonsterSizeContext.Result) :
                 pixels * scale;
         }
 

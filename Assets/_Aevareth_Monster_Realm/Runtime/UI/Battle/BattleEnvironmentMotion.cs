@@ -1,3 +1,4 @@
+using System;
 using Aevareth.Adventure;
 using UnityEngine;
 
@@ -7,41 +8,86 @@ namespace Aevareth.UI
     [DisallowMultipleComponent]
     public sealed class BattleEnvironmentMotion : MonoBehaviour
     {
-        private const float SampleInterval = 1f / 30f;
+        private const float SampleInterval = 1f / 24f;
+        private static readonly Vector2 PaintingSize = new Vector2(1080f, 1920f);
+        [Serializable]
+        private struct WorldLook
+        {
+            public string MapId;
+            [Range(.56f, .88f)] public float Horizon;
+            public Color Air;
+        }
 
         [SerializeField] private BattleScreen _owner;
         [SerializeField] private BattleBackdropMesh _backdrop;
+        [SerializeField] private BattleBackdropMesh _midground;
+        [SerializeField] private BattleBackdropMesh _background;
+        [SerializeField] private BattleBackdropMesh _foreground;
         [SerializeField] private BattleAtmosphereGraphic _distantEffects;
         [SerializeField] private BattleAtmosphereGraphic _foregroundEffects;
         [SerializeField] private MapElement _element;
+        [SerializeField] private WorldLook[] _worldLooks = Array.Empty<WorldLook>();
+        [Tooltip("Maximum realm color influence on a combatant's existing sprite tint.")]
+        [SerializeField, Range(0f, .25f)] private float _fighterTintStrength = .18f;
 
         private float _phase;
         private float _sampleClock;
         private bool _animating;
         private bool _previewing;
+        private MapDefinition _map;
+        private Sprite _painting;
+        private bool _bound;
 
         public float Phase => _phase;
         public MapElement Element => _element;
         public bool IsAnimating => _animating;
         internal RectTransform PaintingTransform => _backdrop != null ? _backdrop.transform as RectTransform : null;
+        public Color FighterTint { get; private set; } = Color.white;
+
+        public void BindWorld(MapDefinition map)
+        {
+            Sprite painting = map != null && map.BattleArt != null ? map.BattleArt : _backdrop?.Painting;
+            if (_bound && _map == map && _painting == painting) return;
+            _bound = true;
+            _map = map;
+            _painting = painting;
+            _element = map != null ? map.Element : MapElement.Grass;
+            float horizon = .73f;
+            Color air = Color.Lerp(Color.white, MapElementGraphic.ElementColor(_element), .25f);
+            if (map != null)
+            {
+                foreach (var look in _worldLooks)
+                    if (look.MapId == map.Id)
+                    {
+                        horizon = look.Horizon;
+                        air = look.Air;
+                        break;
+                    }
+            }
+            FighterTint = Color.Lerp(Color.white, air, _fighterTintStrength);
+            FighterTint = new Color(FighterTint.r, FighterTint.g, FighterTint.b, 1f);
+            _backdrop?.Bind(painting, horizon, air);
+            _midground?.Bind(painting, horizon, air);
+            _background?.Bind(painting, horizon, air);
+            _foreground?.Bind(painting, horizon, air);
+            ResetMotion();
+        }
+
+        internal Vector2 ProjectPaintingContact(Vector2 contact, RectTransform arena)
+        {
+            RectTransform painting = PaintingTransform;
+            if (painting == null) return contact;
+            var source = new Vector2(contact.x / PaintingSize.x, contact.y / PaintingSize.y);
+            Vector2 viewport = _backdrop.ProjectPaintingPoint(source);
+            Vector2 paintingPoint = painting.rect.min + Vector2.Scale(viewport, painting.rect.size);
+            return (Vector2)arena.InverseTransformPoint(painting.TransformPoint(paintingPoint)) - arena.rect.min;
+        }
 
         public void Configure(MapDefinition map, Vector2 enemyGround, Vector2 playerGround)
         {
-            _element = map != null ? map.Element : MapElement.Grass;
-            if (_backdrop != null)
-            {
-                var stage=_owner!=null?_owner.GetComponent<BattleStageLayout>():null;
-                var target=_backdrop.transform as RectTransform;
-                if(stage!=null&&target!=null&&target.rect.width>0&&target.rect.height>0)
-                {
-                    var scale=new Vector2(1080f/target.rect.width,1920f/target.rect.height);
-                    _backdrop.Configure(Vector2.Scale(stage.ProjectToParent(enemyGround,target),scale),Vector2.Scale(stage.ProjectToParent(playerGround,target),scale));
-                }
-                else _backdrop.Configure(enemyGround,playerGround);
-            }
+            BindWorld(map);
             ConfigureLayer(_distantEffects, false, enemyGround, playerGround);
             ConfigureLayer(_foregroundEffects, true, enemyGround, playerGround);
-            ResetMotion();
         }
 
         /// <summary>Deterministic authoring sample, independent of editor time or an encounter.</summary>
@@ -100,7 +146,9 @@ namespace Aevareth.UI
 
         private void ApplySample(float time, float motion)
         {
-            if (_backdrop != null) _backdrop.Sample(time, motion);
+            _background?.Sample(time, motion);
+            _midground?.Sample(time, motion);
+            _foreground?.Sample(time, motion);
             if (_distantEffects != null) _distantEffects.Sample(time, motion);
             if (_foregroundEffects != null) _foregroundEffects.Sample(time, motion);
         }

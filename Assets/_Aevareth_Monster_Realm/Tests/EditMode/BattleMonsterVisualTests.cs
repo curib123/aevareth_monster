@@ -317,5 +317,49 @@ namespace Aevareth.Tests.EditMode
                 Object.DestroyImmediate(monster); Object.DestroyImmediate(back);
             }
         }
+
+        [Test] public void GroundDepthControlsSortingAndWorldLightPreservesTheAnimatedImageTint()
+        {
+            const string root = "Assets/_Aevareth_Monster_Realm/";
+            var scene = EditorSceneManager.OpenPreviewScene(root + "Scenes/Battle/Battle.unity");
+            try
+            {
+                var screen = scene.GetRootGameObjects().SelectMany(gameObject => gameObject.GetComponentsInChildren<BattleScreen>(true)).Single();
+                var stage = screen.GetComponent<BattleStageLayout>();
+                var canvas = screen.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.WorldSpace;
+                ((RectTransform)canvas.transform).sizeDelta = new Vector2(1080, 1920);
+                screen.GetComponent<PortraitFrame>().ApplyLayout();
+                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(root + "Data/Adventure/Maps/verdant-reach.asset");
+                var species = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(root + "Data/Adventure/Monsters/leafkit.asset");
+                stage.Configure(map, species, species);
+                var fields = new SerializedObject(stage);
+                var player = (Image)fields.FindProperty("_playerArt").objectReferenceValue;
+                var shadow = (RectTransform)fields.FindProperty("_playerShadow").objectReferenceValue;
+                var motion = (BattleEnvironmentMotion)fields.FindProperty("_environmentMotion").objectReferenceValue;
+                var playerVisual = (BattleMonsterVisual)fields.FindProperty("_playerVisual").objectReferenceValue;
+                var enemyVisual = (BattleMonsterVisual)fields.FindProperty("_enemyVisual").objectReferenceValue;
+                Assert.That(playerVisual.Renderer.sortingOrder, Is.GreaterThan(enemyVisual.Renderer.sortingOrder));
+                var restingShadow = shadow.anchoredPosition;
+                float jump = stage.EnemyGround.y - stage.PlayerGround.y + 30f;
+                player.rectTransform.anchoredPosition += Vector2.up * jump;
+                stage.SyncAirborneGrounding(player, jump);
+                Assert.That(Vector2.Distance(shadow.anchoredPosition, restingShadow), Is.LessThan(.01f));
+                Assert.That(playerVisual.Renderer.sortingOrder, Is.GreaterThan(enemyVisual.Renderer.sortingOrder));
+                stage.SyncGrounding();
+                Assert.That(enemyVisual.Renderer.sortingOrder, Is.GreaterThan(playerVisual.Renderer.sortingOrder));
+
+                var animated = new Color(.7f, .8f, .9f, .6f);
+                player.color = animated;
+                playerVisual.Synchronize();
+                Color lit = playerVisual.Renderer.color;
+                Assert.That(player.color, Is.EqualTo(animated));
+                Assert.That(lit.r, Is.EqualTo(animated.r * motion.FighterTint.r).Within(.001f));
+                Assert.That(lit.g, Is.EqualTo(animated.g * motion.FighterTint.g).Within(.001f));
+                Assert.That(lit.b, Is.EqualTo(animated.b * motion.FighterTint.b).Within(.001f));
+                Assert.That(lit.a, Is.EqualTo(animated.a * player.canvasRenderer.GetInheritedAlpha()).Within(.001f));
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
     }
 }

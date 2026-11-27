@@ -68,6 +68,7 @@ namespace Aevareth.UI
         private bool[] _starterBrowseActive = Array.Empty<bool>();
         private bool _starterDetailsOpen;
         private SkillRuneLibrary _runes;
+        private MonsterArtworkSlot _starterDetailsArtSlot;
 
         private Button[] _listeningChoiceButtons = Array.Empty<Button>();
         private UnityAction[] _choiceListeners = Array.Empty<UnityAction>();
@@ -573,6 +574,18 @@ namespace Aevareth.UI
             if (_isCharacterSelection) AnimateCharacterPortraits(selectedIndex, immediate);
         }
 
+        private void OnRectTransformDimensionsChange()
+        {
+            if (_starterDetailsOpen) FitStarterDetailsPortrait();
+        }
+
+        private void FitStarterDetailsPortrait()
+        {
+            if (_starterDetailsPortrait == null || _starterDetailsPortrait.sprite == null) return;
+            MonsterSilhouetteLayout.FitInRect(_starterDetailsPortrait, _starterDetailsPortrait.sprite, new Rect(0, 0, 1, 1),
+                _starterDetailsArtSlot.Resolve(_starterDetailsPortrait.rectTransform), MonsterSizeContext.Detail);
+        }
+
         /// <summary>Stats at the starting level, the four opening moves with their learn levels, and the first-world matchup.</summary>
         private void RefreshInsight(int index)
         {
@@ -589,6 +602,7 @@ namespace Aevareth.UI
                 var portrait = index < _choiceCards.Length && _choiceCards[index] != null ? _choiceCards[index].Portrait : null;
                 _starterDetailsPortrait.sprite = portrait != null && portrait.sprite != null ? portrait.sprite : monster.GetFrontForLevel(level);
                 _starterDetailsPortrait.enabled = _starterDetailsPortrait.sprite != null;
+                FitStarterDetailsPortrait();
             }
             MonsterStats stats = MonsterStats.For(monster, level);
             string[] values = { stats.MaxHp.ToString(CultureInfo.InvariantCulture), stats.Offence.ToString(CultureInfo.InvariantCulture),

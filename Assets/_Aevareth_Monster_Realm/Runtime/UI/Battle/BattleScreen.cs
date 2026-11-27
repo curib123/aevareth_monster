@@ -1128,10 +1128,10 @@ namespace Aevareth.UI
 
         private void Refresh() => Refresh(true);
 
-        private void Refresh(bool updateHealth)
+        private void Refresh(bool updateHealth, MapDefinition previewMap = null)
         {
             if (_battle == null) return;
-            if (updateHealth) RefreshFighterPresentation();
+            if (updateHealth) RefreshFighterPresentation(previewMap);
             if (updateHealth) SetDisplayedHp(_battle.PlayerHp, _battle.EnemyHp);
             if (updateHealth)
             {
@@ -1318,7 +1318,7 @@ namespace Aevareth.UI
                 _skillPanel.Configure(_battle, null, null);
                 if (showSkills) _skillPanel.Open(null);
             }
-            Refresh();
+            Refresh(true, map);
             // Editor previews have no session encounter; author the visible wild-battle controls enabled.
             if (_captureButton != null) _captureButton.interactable = !_battle.IsOver;
             if (_retreatButton != null) _retreatButton.interactable = !_battle.IsOver;

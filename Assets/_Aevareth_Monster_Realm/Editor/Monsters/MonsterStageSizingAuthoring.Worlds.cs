@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -18,34 +19,52 @@ namespace Aevareth.Editor
                 throw new InvalidOperationException("Close Prefab Mode before authoring monster sizes.");
             // Validate every saved owner before changing the first course. Verdant's prefab is
             // still a supported template; its scene also owns the later exploration additions.
-            string[] paths = RealmAdventureContent.WorldIds.Select(id =>
+            var paths = RealmAdventureCatalog.Load().Worlds.Select(map =>
             {
-                var map = AssetDatabase.LoadAssetAtPath<MapDefinition>(Root + "Data/Adventure/Maps/" + id + ".asset");
-                if (map == null || map.Id != id) throw new InvalidOperationException("Missing canonical course map: " + id);
+                if (map == null) throw new InvalidOperationException("Missing canonical course map.");
+                string id = map.Id;
+                bool original = RealmAdventureContent.WorldIds.Contains(id);
                 string name = id == "verdant-reach" ? "VerdantCourse" : id == "tideglass-coast" ?
                     "TideglassPlaceholder" : map.DisplayName.Replace(" ", "") + "Course";
-                string path = Root + "Prefabs/" + name + ".prefab";
+                string path = original ? Root + "Prefabs/" + name + ".prefab" : PlatformerWorldSceneAuthoring.WildHabitatPrefabPath(id);
                 var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (asset == null || asset.GetComponent<PlatformerAdventureView>() == null || EditorUtility.IsDirty(asset))
                     throw new InvalidOperationException("Preserve the missing, incomplete or dirty course: " + path);
-                return path;
+                return (Path: path, Original: original);
             }).ToArray();
             string verdantPath = Root + "Scenes/Platformer/Verdant Reach.unity";
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(verdantPath) == null)
                 throw new InvalidOperationException("The saved Verdant scene owns additional monster sockets.");
 
             int changes = 0;
-            foreach (string path in paths)
+            foreach (var entry in paths)
             {
+                string path = entry.Path;
                 var course = PrefabUtility.LoadPrefabContents(path);
+                int changed = 0;
                 try
                 {
-                    int changed = FitWorldCourse(course, policy) + AuthorWorldCamera(course, policy) + AuthorWorldFarCoverage(course);
-                    if (changed > 0 && PrefabUtility.SaveAsPrefabAsset(course, path) == null)
+                    changed = FitWorldCourse(course, policy);
+                    if (entry.Original) changed += AuthorWorldCamera(course, policy) + AuthorWorldFarCoverage(course);
+                    if (changed == 0) continue;
+                    string original = File.ReadAllText(path);
+                    if (PrefabUtility.SaveAsPrefabAsset(course, path) == null)
                         throw new InvalidOperationException("Could not save monster presentation in " + path);
-                    changes += changed;
+                    try
+                    {
+                        string merged = MonsterCanonicalSpriteAuthoring.MergeAuthoredFields(original, File.ReadAllText(path),
+                            "m_LocalScale", "m_LocalPosition", "_minimumHorizontalHalfSpan", "_offset");
+                        File.WriteAllText(path, merged);
+                    }
+                    catch
+                    {
+                        File.WriteAllText(path, original);
+                        throw;
+                    }
                 }
                 finally { PrefabUtility.UnloadPrefabContents(course); }
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                changes += changed;
             }
 
             var scene = EditorSceneManager.OpenScene(verdantPath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
@@ -112,7 +131,7 @@ namespace Aevareth.Editor
                     Rect visible = policy.VisibleBounds(renderer.sprite, theme != null ? theme.VisibleBounds(renderer.sprite) : new Rect(0, 0, 1, 1));
                     foreach (Vector2 corner in new[] { visible.min, visible.max, new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
                     {
-                        float x = renderer.transform.TransformPoint(WorldSpritePoint(renderer, corner)).x;
+                        float x = renderer.transform.TransformPoint(MonsterStageSizing.WorldSpritePoint(renderer, corner)).x;
                         // Actual checkpoint clearance can exceed the usual 1.4-unit approach.
                         // Reserve two percent of the viewport at either edge without moving that checkpoint.
                         required = Mathf.Max(required, Mathf.Abs(x - cameraX) / .96f);
@@ -226,18 +245,9 @@ namespace Aevareth.Editor
                 .Single(candidate => candidate.sprite != null && policy.TryGetForm(candidate.sprite, out _, out _));
             if (renderer.sprite == expected) return false;
 
-            var theme = CommerceUiTheme.Load();
-            Vector3 GroundPoint()
-            {
-                var sprite = renderer.sprite;
-                Rect visible = policy.VisibleBounds(sprite, theme != null ? theme.VisibleBounds(sprite) : new Rect(0, 0, 1, 1));
-                return renderer.transform.TransformPoint(WorldSpritePoint(renderer, policy.GroundContact(sprite, visible)));
-            }
-
-            Vector3 ground = GroundPoint();
+            Vector3 ground = policy.WorldGroundPoint(renderer);
             renderer.sprite = expected;
-            renderer.transform.position += ground - GroundPoint();
-            FitWorld(renderer, policy);
+            FitWorld(renderer, policy, ground);
             RecordWorldTransform(renderer.transform);
             EditorUtility.SetDirty(renderer);
             if (PrefabUtility.IsPartOfPrefabInstance(renderer)) PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
@@ -265,39 +275,21 @@ namespace Aevareth.Editor
 
         /// <summary>Uses the shared family/form policy without moving the authored ground contact.</summary>
         public static bool FitWorld(SpriteRenderer renderer, MonsterStageSizing policy)
+            => FitWorld(renderer, policy, null);
+
+        private static bool FitWorld(SpriteRenderer renderer, MonsterStageSizing policy, Vector3? ground)
         {
             if (renderer == null || renderer.sprite == null || policy == null ||
                 !policy.TryGetForm(renderer.sprite, out _, out _)) return false;
             if (renderer.drawMode != SpriteDrawMode.Simple || renderer.GetComponentsInChildren<Collider2D>(true).Length != 0)
                 throw new InvalidOperationException("Monster sizing requires a simple artwork-only socket: " + renderer.name);
-            var theme = CommerceUiTheme.Load();
-            Rect fallback = theme != null ? theme.VisibleBounds(renderer.sprite) : new Rect(0, 0, 1, 1);
-            Rect visible = policy.VisibleBounds(renderer.sprite, fallback);
-            Vector2 contact = policy.GroundContact(renderer.sprite, visible);
-            Vector3 foot = WorldSpritePoint(renderer, contact);
-            Vector3 ground = renderer.transform.TransformPoint(foot);
-            Vector2 fullSize = policy.FitSpriteSize(renderer.sprite, fallback,
-                policy.WorldReferenceSize * policy.MaximumScale, MonsterSizeContext.World);
             Bounds bounds = renderer.sprite.bounds;
             Vector3 worldScale = renderer.transform.lossyScale;
             if (bounds.size.x <= 0f || bounds.size.y <= 0f || Mathf.Abs(worldScale.x) < .000001f || Mathf.Abs(worldScale.y) < .000001f)
                 throw new InvalidOperationException("Monster artwork needs nonzero bounds and scale: " + renderer.name);
-            float x = fullSize.x / (bounds.size.x * Mathf.Abs(worldScale.x));
-            float y = fullSize.y / (bounds.size.y * Mathf.Abs(worldScale.y));
-            if (Mathf.Abs(x - 1f) < .00001f && Mathf.Abs(y - 1f) < .00001f) return false;
-            Vector3 local = renderer.transform.localScale;
-            // Compensate for authored parent scale so the final sprite retains its source aspect.
-            renderer.transform.localScale = new Vector3(local.x * x, local.y * y, local.z);
-            renderer.transform.position += ground - renderer.transform.TransformPoint(foot);
+            if (!policy.FitWorldSprite(renderer, ground ?? policy.WorldGroundPoint(renderer))) return false;
             RecordWorldTransform(renderer.transform);
             return true;
-        }
-
-        private static Vector3 WorldSpritePoint(SpriteRenderer renderer, Vector2 point)
-        {
-            Bounds bounds = renderer.sprite.bounds;
-            return new Vector3((bounds.min.x + bounds.size.x * point.x) * (renderer.flipX ? -1f : 1f),
-                (bounds.min.y + bounds.size.y * point.y) * (renderer.flipY ? -1f : 1f), 0f);
         }
 
         private static float WorldVisibleTop(SpriteRenderer renderer, MonsterStageSizing policy)
@@ -307,7 +299,7 @@ namespace Aevareth.Editor
             float top = float.NegativeInfinity;
             foreach (Vector2 corner in new[] { new Vector2(visible.xMin, visible.yMin), new Vector2(visible.xMax, visible.yMin),
                 new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMax) })
-                top = Mathf.Max(top, renderer.transform.TransformPoint(WorldSpritePoint(renderer, corner)).y);
+                top = Mathf.Max(top, renderer.transform.TransformPoint(MonsterStageSizing.WorldSpritePoint(renderer, corner)).y);
             return top;
         }
 

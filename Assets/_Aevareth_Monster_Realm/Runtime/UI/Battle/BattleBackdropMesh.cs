@@ -4,25 +4,32 @@ using UnityEngine.UI;
 
 namespace Aevareth.UI
 {
-    /// <summary>Gives the painted arena a shallow moving depth plane while keeping its footing still.</summary>
+    /// <summary>Projects one authored depth plane from the realm's shared arena texture.</summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Image))]
     public sealed class BattleBackdropMesh : BaseMeshEffect
     {
-        private const int Columns = 24;
-        private const int Rows = 42;
-        private static readonly Vector2 StageSize = new Vector2(1080f, 1920f);
-
-        [SerializeField] private Vector2 _enemyGround = new Vector2(805f, 1205f);
-        [SerializeField] private Vector2 _playerGround = new Vector2(315f, 835f);
+        public enum Plane { Battlefield, Midground, Background, Foreground }
+        private const int Columns = 16;
+        private const int Rows = 8;
+        [SerializeField] private Plane _plane;
+        [Tooltip("Maximum parallax travel as a fraction of the source painting.")]
+        [SerializeField] private Vector2 _travel;
+        private float _horizon = .73f;
+        private Color _air = Color.white;
 
         private float _time;
         private float _motion;
+        private Vector2 _displacement;
 
-        public void Configure(Vector2 enemyGround, Vector2 playerGround)
+        public Plane Depth => _plane;
+        public Sprite Painting => (graphic as Image)?.overrideSprite;
+
+        public void Bind(Sprite painting, float horizon, Color air)
         {
-            _enemyGround = enemyGround;
-            _playerGround = playerGround;
+            if (graphic is Image image && image.sprite != painting) image.sprite = painting;
+            _horizon = Mathf.Clamp(horizon, .55f, .9f);
+            _air = air;
             SetVerticesDirty();
         }
 
@@ -30,9 +37,10 @@ namespace Aevareth.UI
         {
             time = IsFinite(time) ? Mathf.Max(0f, time) : 0f;
             motion = IsFinite(motion) ? Mathf.Clamp01(motion) : 0f;
-            if (_time == time && _motion == motion) return;
+            if (_plane == Plane.Battlefield || (_time == time && _motion == motion)) return;
             _time = time;
             _motion = motion;
+            _displacement = Vector2.Scale(_travel, new Vector2(Mathf.Sin(time * .24f), Mathf.Sin(time * .18f))) * motion;
             SetVerticesDirty();
         }
 
@@ -41,17 +49,22 @@ namespace Aevareth.UI
         /// <summary>The unmoving, aspect-preserving texture point for a normalized arena position.</summary>
         public Vector2 GetBaseUv(Vector2 normalized)
         {
-            GetUvMapping(out Vector2 span, out Vector4 atlas);
-            return TextureUv(CoverPoint(normalized, span), atlas);
+            GetUvMapping(out Vector2 span, out Vector2 center, out Vector4 atlas);
+            return TextureUv(CoverPoint(normalized, span, center), atlas);
         }
 
-        /// <summary>Also used by authoring checks to verify boundaries and ground contacts stay fixed.</summary>
+        /// <summary>Used by render checks to verify texture coverage and independent plane motion.</summary>
         public Vector2 GetSampleUv(Vector2 normalized)
         {
-            GetUvMapping(out Vector2 span, out Vector4 atlas);
-            Vector2 point = CoverPoint(normalized, span);
-            Vector2 offset = MotionOffset(normalized);
-            return TextureUv(point + offset, atlas);
+            GetUvMapping(out Vector2 span, out Vector2 center, out Vector4 atlas);
+            Vector2 point = CoverPoint(normalized, span, center);
+            return TextureUv(point + MotionOffset(point, Opacity(point)), atlas);
+        }
+
+        public Vector2 ProjectPaintingPoint(Vector2 source)
+        {
+            GetUvMapping(out Vector2 span, out Vector2 center, out _);
+            return new Vector2((source.x - center.x) / span.x + .5f, (source.y - center.y) / span.y + .5f);
         }
 
         public override void ModifyMesh(VertexHelper vertices)
@@ -62,27 +75,53 @@ namespace Aevareth.UI
 
             Rect bounds = image.GetPixelAdjustedRect();
             Color tint = image.color;
-            GetUvMapping(out Vector2 span, out Vector4 atlas);
+            Color planeTint = _plane == Plane.Background ? Color.Lerp(tint, tint * _air, .13f) : tint;
+            GetUvMapping(out Vector2 span, out Vector2 center, out Vector4 atlas);
             vertices.Clear();
-            for (int row = 0; row <= Rows; row++)
+            if (_plane == Plane.Battlefield)
             {
-                float y = (float)row / Rows;
-                for (int column = 0; column <= Columns; column++)
+                AddStrip(0f, 0f, 1f, 1f, 1, 1);
+                return;
+            }
+            if (_plane == Plane.Foreground)
+            {
+                Vector2 left = ProjectPaintingPoint(new Vector2(.20f, .31f));
+                Vector2 right = ProjectPaintingPoint(new Vector2(.80f, .31f));
+                if (left.y <= 0f) return;
+                if (left.x > 0f) AddStrip(0f, 0f, Mathf.Clamp01(left.x), Mathf.Clamp01(left.y), 6, Rows);
+                if (right.x < 1f) AddStrip(Mathf.Clamp01(right.x), 0f, 1f, Mathf.Clamp01(right.y), 6, Rows);
+                return;
+            }
+            float bottom = ProjectPaintingPoint(new Vector2(0f, _horizon + (_plane == Plane.Background ? .048f : -.035f))).y;
+            float top = _plane == Plane.Midground
+                ? ProjectPaintingPoint(new Vector2(0f, _horizon + .18f)).y : 1f;
+            if (bottom < 1f && top > 0f)
+                AddStrip(0f, Mathf.Clamp01(bottom), 1f, Mathf.Clamp01(top), Columns, Rows);
+
+            void AddStrip(float left, float low, float right, float high, int columns, int rows)
+            {
+                int first = vertices.currentVertCount;
+                for (int row = 0; row <= rows; row++)
                 {
-                    float x = (float)column / Columns;
-                    Vector2 normalized = new Vector2(x, y);
-                    Vector2 position = bounds.min + Vector2.Scale(bounds.size, normalized);
-                    Vector2 uv = TextureUv(CoverPoint(normalized, span) + MotionOffset(normalized), atlas);
-                    vertices.AddVert(position, tint, uv);
-                    if (row == 0 || column == 0) continue;
-                    int current = row * (Columns + 1) + column;
-                    vertices.AddTriangle(current - Columns - 2, current - 1, current);
-                    vertices.AddTriangle(current - Columns - 2, current, current - Columns - 1);
+                    float y = Mathf.Lerp(low, high, (float)row / rows);
+                    for (int column = 0; column <= columns; column++)
+                    {
+                        var view = new Vector2(Mathf.Lerp(left, right, (float)column / columns), y);
+                        Vector2 source = CoverPoint(view, span, center);
+                        float opacity = Opacity(source);
+                        planeTint.a = tint.a * opacity;
+                        vertices.AddVert(bounds.min + Vector2.Scale(bounds.size, view), planeTint,
+                            TextureUv(source + MotionOffset(source, opacity), atlas));
+                        if (row == 0 || column == 0) continue;
+                        int current = first + row * (columns + 1) + column;
+                        vertices.AddTriangle(current - columns - 2, current - 1, current);
+                        vertices.AddTriangle(current - columns - 2, current, current - columns - 1);
+                    }
                 }
             }
         }
 
-        private void GetUvMapping(out Vector2 span, out Vector4 atlas)
+        private void GetUvMapping(out Vector2 span, out Vector2 center, out Vector4 atlas)
         {
             var image = graphic as Image;
             Sprite sprite = image != null ? image.overrideSprite : null;
@@ -91,50 +130,49 @@ namespace Aevareth.UI
                 ? sprite.rect.width / sprite.rect.height : 941f / 1672f;
             float targetAspect = bounds.height > 0f ? bounds.width / bounds.height : 1080f / 1920f;
             span = Vector2.one;
+            center = Vector2.one * .5f;
             if (targetAspect < sourceAspect) span.x = targetAspect / sourceAspect;
-            else span.y = sourceAspect / targetAspect;
+            else
+            {
+                span.y = sourceAspect / targetAspect;
+                float half = span.y * .5f;
+                center.y = Mathf.Clamp(_horizon - span.y * .24f, half, 1f - half);
+            }
             atlas = sprite != null ? DataUtility.GetOuterUV(sprite) : new Vector4(0f, 0f, 1f, 1f);
         }
 
-        private static Vector2 CoverPoint(Vector2 normalized, Vector2 span)
-        {
-            return new Vector2(0.5f + (normalized.x - 0.5f) * span.x,
-                0.5f + (normalized.y - 0.5f) * span.y);
-        }
+        private static Vector2 CoverPoint(Vector2 normalized, Vector2 span, Vector2 center) =>
+            center + Vector2.Scale(normalized - Vector2.one * .5f, span);
 
         private static Vector2 TextureUv(Vector2 normalized, Vector4 atlas)
         {
             return new Vector2(Mathf.Lerp(atlas.x, atlas.z, normalized.x), Mathf.Lerp(atlas.y, atlas.w, normalized.y));
         }
 
-        private Vector2 MotionOffset(Vector2 normalized)
+        private float Opacity(Vector2 source)
         {
-            if (_motion <= 0f) return Vector2.zero;
-            // Each edge goes completely still before reaching the crop boundary. This keeps
-            // the source image covered without stretching strips or revealing empty pixels.
-            float edgeDistance = Mathf.Min(Mathf.Min(normalized.x, 1f - normalized.x),
-                Mathf.Min(normalized.y, 1f - normalized.y));
-            float edge = Mathf.SmoothStep(0f, 1f, edgeDistance / 0.09f);
-            float ground = Mathf.Min(GroundFreedom(normalized, _enemyGround, new Vector2(0.18f, 0.065f)),
-                GroundFreedom(normalized, _playerGround, new Vector2(0.235f, 0.075f)));
-            float distant = Mathf.SmoothStep(0f, 1f, (normalized.y - 0.52f) / 0.38f);
-            float near = 1f - Mathf.SmoothStep(0f, 1f, (normalized.y - 0.32f) / 0.4f);
-            float horizontal = Mathf.Sin(_time * 0.24f) * (0.0017f + distant * 0.0048f - near * 0.0024f)
-                + (Mathf.Sin(_time * 0.41f + normalized.y * 5.2f) - Mathf.Sin(normalized.y * 5.2f)) * 0.0013f;
-            float vertical = (Mathf.Sin(_time * 0.19f + normalized.x * 2.1f) - Mathf.Sin(normalized.x * 2.1f))
-                * (0.00045f + distant * 0.0008f);
-            return new Vector2(horizontal, vertical) * (_motion * edge * ground);
+            float relativeHeight = source.y - _horizon;
+            switch (_plane)
+            {
+                case Plane.Midground: return Fade((relativeHeight + .035f) / .055f) * Fade((.18f - relativeHeight) / .07f);
+                case Plane.Background: return Fade((relativeHeight - .048f) / .075f);
+                case Plane.Foreground:
+                    float edge = Mathf.Min(source.x, 1f - source.x);
+                    return Fade((.20f - edge) / .15f) * Fade((.31f - source.y) / .16f);
+                default: return 1f;
+            }
         }
 
-        private static float GroundFreedom(Vector2 point, Vector2 ground, Vector2 radius)
+        private Vector2 MotionOffset(Vector2 source, float opacity)
         {
-            Vector2 normalizedGround = new Vector2(ground.x / StageSize.x, ground.y / StageSize.y);
-            Vector2 delta = point - normalizedGround;
-            delta = new Vector2(delta.x / radius.x, delta.y / radius.y);
-            // A flat inner ellipse pins several complete grid cells, rather than just one
-            // sample, so mesh interpolation cannot slide the terrain under a fighter's feet.
-            return Mathf.SmoothStep(0f, 1f, (delta.magnitude - 0.48f) / 0.52f);
+            if (_plane == Plane.Battlefield || _motion <= 0f) return Vector2.zero;
+            // Pin texture boundaries instead of extending an atlas neighbour into the visible frame.
+            float edge = Fade(Mathf.Min(source.x, 1f - source.x) / .06f)
+                * Fade(Mathf.Min(source.y, 1f - source.y) / .06f);
+            return _displacement * (edge * opacity);
         }
+
+        private static float Fade(float value) => Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(value));
 
         private void SetVerticesDirty()
         {

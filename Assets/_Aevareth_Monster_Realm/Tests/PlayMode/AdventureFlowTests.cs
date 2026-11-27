@@ -742,16 +742,23 @@ namespace Aevareth.Tests.PlayMode
 
         private IEnumerator BattleAtmosphereMovesNativeMeshesAndKeepsThePaintedFootingStillFor(MapElement element)
         {
-            yield return OpenWildBattle(element);
+            yield return OpenParallaxBattle(element);
             BattleEnvironmentMotion motion = SceneComponent<BattleEnvironmentMotion>();
             Image environment = FindImage("Battle Environment");
             BattleBackdropMesh backdrop = environment.GetComponent<BattleBackdropMesh>();
+            Image[] paintings = ScenePaintingOverlays();
+            var planes = paintings.Select(painting => painting.GetComponent<BattleBackdropMesh>()).ToArray();
             Image enemy = FindImage("Enemy Front Art");
             Image player = FindImage("Player Back Art");
             RectTransform enemyShadow = FindComponent<RectTransform>("Enemy Contact Shadow");
             RectTransform playerShadow = FindComponent<RectTransform>("Player Contact Shadow");
             BattleAtmosphereGraphic[] layers = SceneAtmosphereLayers();
-            Assert.That(backdrop, Is.Not.Null, "The authored arena must render through its native depth mesh.");
+            Assert.That(backdrop, Is.Not.Null, "The authored arena must render its static ground plane.");
+            Assert.That(backdrop.Depth, Is.EqualTo(BattleBackdropMesh.Plane.Battlefield));
+            Assert.That(planes.Select(plane => plane.Depth), Is.EqualTo(new[] { BattleBackdropMesh.Plane.Background,
+                BattleBackdropMesh.Plane.Midground, BattleBackdropMesh.Plane.Foreground }));
+            Assert.That(environment.sprite, Is.SameAs(AppRoot.Instance.World.Encounter.Map.BattleArt));
+            AssertPaintingSprites(environment.sprite, paintings);
             Assert.That(motion.Element, Is.EqualTo(element));
             Assert.That(layers, Has.Length.EqualTo(2));
             Assert.That(layers.Select(layer => layer.Foreground), Is.EquivalentTo(new[] { false, true }));
@@ -771,19 +778,21 @@ namespace Aevareth.Tests.PlayMode
             Assert.That(environment.raycastTarget, Is.False);
             Vector2 enemyOrigin = enemy.rectTransform.anchoredPosition;
             Vector2 playerOrigin = player.rectTransform.anchoredPosition;
+            Vector2 enemyShadowOrigin = enemyShadow.anchoredPosition;
+            Vector2 playerShadowOrigin = playerShadow.anchoredPosition;
             Vector2 enemyPoint = environment.rectTransform.InverseTransformPoint(enemy.transform.position);
             Vector2 playerPoint = environment.rectTransform.InverseTransformPoint(player.transform.position);
 
             yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.05f,
                 "A live encounter should start its own ambient clock.");
-            RenderedGraphicSnapshot liveBefore = CaptureRenderedGraphic(environment);
+            var liveBefore = paintings.Select(CaptureRenderedGraphic).ToArray();
             float phaseBefore = motion.Phase;
             yield return WaitFor(() => motion.Phase > phaseBefore + 0.16f,
                 "The live ambient clock must advance without a preview call.");
-            RenderedGraphicSnapshot liveAfter = CaptureRenderedGraphic(environment);
-            Assert.That(MaximumUvChange(liveBefore, liveAfter), Is.GreaterThan(0.00001f),
-                "Live animation must change the mesh used by CanvasRenderer, rather than only a reported phase.");
-            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
+            var liveAfter = paintings.Select(CaptureRenderedGraphic).ToArray();
+            Assert.That(liveBefore.Where((mesh, index) => MaximumUvChange(mesh, liveAfter[index]) > 0f), Is.Not.Empty,
+                "A live encounter must advance the texture on its rendered parallax planes.");
+            AssertSteadyFooting();
 
             // Stop the automatic clock so two authored samples compare exactly the same rendered surface.
             motion.enabled = false;
@@ -793,16 +802,48 @@ namespace Aevareth.Tests.PlayMode
             Vector2 stillPlayerUv = RenderedUvAt(still, playerPoint);
             motion.PreviewAt(1.25f);
             RenderedGraphicSnapshot early = CaptureRenderedGraphic(environment);
+            var earlyPaintings = paintings.Select(CaptureRenderedGraphic).ToArray();
+            Vector2[] samples = (from x in Enumerable.Range(1, 9) from y in Enumerable.Range(1, 9)
+                select new Vector2(x * .1f, y * .1f)).ToArray();
+            var profileCoordinates = planes.Select(plane => samples.Select(plane.ProjectPaintingPoint).ToArray()).ToArray();
+            var earlyProfile = planes.Select((plane, index) => profileCoordinates[index].Select(plane.GetSampleUv).ToArray()).ToArray();
             RenderedGraphicSnapshot[] earlyLayers = layers.Select(CaptureRenderedGraphic).ToArray();
             motion.PreviewAt(8.5f);
             RenderedGraphicSnapshot late = CaptureRenderedGraphic(environment);
+            var latePaintings = paintings.Select(CaptureRenderedGraphic).ToArray();
             RenderedGraphicSnapshot[] lateLayers = layers.Select(CaptureRenderedGraphic).ToArray();
-            Assert.That(MaximumUvChange(early, late), Is.GreaterThan(0.0001f),
-                "Two ambient times should create visible parallax in the rendered background UVs.");
-            CollectionAssert.AreEqual(still.Vertices, late.Vertices,
-                "Parallax must retain the arena's covered geometry.");
+            float previousTravel = 0f;
+            for (int i = 0; i < paintings.Length; i++)
+            {
+                float travel = profileCoordinates[i].Select((point, index) =>
+                    Vector2.Distance(earlyProfile[i][index], planes[i].GetSampleUv(point))).Max();
+                Assert.That(travel, Is.GreaterThan(previousTravel), paintings[i].name + " must travel farther at nearer depth.");
+                previousTravel = travel;
+                CollectionAssert.AreEqual(earlyPaintings[i].Vertices, latePaintings[i].Vertices, paintings[i].name);
+                Rect rect = paintings[i].GetPixelAdjustedRect();
+                bool visible = latePaintings[i].Colors.Any(color => color.a > 0);
+                if (rect.width <= rect.height && i < paintings.Length - 1)
+                    Assert.That(visible, Is.True, paintings[i].name + " must be visible in portrait.");
+                if (planes[i].Depth == BattleBackdropMesh.Plane.Foreground)
+                {
+                    Vector2 left = planes[i].ProjectPaintingPoint(new Vector2(.20f, .31f));
+                    float right = planes[i].ProjectPaintingPoint(new Vector2(.80f, .31f)).x;
+                    Assert.That(latePaintings[i].Vertices.Length > 0, Is.EqualTo(left.y > 0f && (left.x > 0f || right < 1f)),
+                        "Only a cover crop outside both authored foreground strips may omit this plane.");
+                }
+                if (!visible) continue;
+                Assert.That(MaximumUvChange(earlyPaintings[i], latePaintings[i]), Is.GreaterThan(0f), paintings[i].name);
+                for (int vertex = 0; vertex < latePaintings[i].Vertices.Length; vertex++)
+                {
+                    Vector2 normalized = Rect.PointToNormalized(rect, latePaintings[i].Vertices[vertex]);
+                    Assert.That(Vector2.Distance(latePaintings[i].Uvs[vertex], planes[i].GetSampleUv(normalized)),
+                        Is.LessThan(0.000001f), paintings[i].name + " must use its sampled UVs in the rendered mesh.");
+                }
+            }
             foreach (RenderedGraphicSnapshot sampled in new[] { early, late })
             {
+                CollectionAssert.AreEqual(still.Vertices, sampled.Vertices, "Parallax must retain the arena's covered geometry.");
+                Assert.That(MaximumUvChange(still, sampled), Is.EqualTo(0f), "The battlefield texture must remain static.");
                 AssertArenaMeshCoverage(sampled, environment);
                 Assert.That(Vector2.Distance(RenderedUvAt(sampled, enemyPoint), stillEnemyUv), Is.LessThan(0.000001f),
                     "Interpolated native UVs under the distant fighter must stay pinned to the painted ground.");
@@ -816,17 +857,26 @@ namespace Aevareth.Tests.PlayMode
                 Assert.That(GeometryChanged(earlyLayers[index], lateLayers[index]), Is.True,
                     "Each depth layer must move visible native geometry over time.");
             }
-            AssertBattleOrigins(enemy, player, enemyShadow, playerShadow, enemyOrigin, playerOrigin);
+            AssertSteadyFooting();
+
+            void AssertSteadyFooting()
+            {
+                Assert.That(Vector2.Distance(enemy.rectTransform.anchoredPosition, enemyOrigin), Is.LessThan(.05f));
+                Assert.That(Vector2.Distance(player.rectTransform.anchoredPosition, playerOrigin), Is.LessThan(.05f));
+                Assert.That(Vector2.Distance(enemyShadow.anchoredPosition, enemyShadowOrigin), Is.LessThan(.05f));
+                Assert.That(Vector2.Distance(playerShadow.anchoredPosition, playerShadowOrigin), Is.LessThan(.05f));
+            }
         }
 
         [UnityTest]
         public IEnumerator BattleAtmosphereResetsAcrossDisabledFinishedAndMissingEncountersAndKeepsPointerActionsWorking()
         {
-            yield return OpenWildBattle(MapElement.Grass);
+            yield return OpenParallaxBattle(MapElement.Grass);
             BattleScreen screen = CurrentBattleScreen();
             BattleState state = screen.State;
             BattleEnvironmentMotion motion = SceneComponent<BattleEnvironmentMotion>();
             Image environment = FindImage("Battle Environment");
+            Image[] paintings = ScenePaintingOverlays();
             BattleAtmosphereGraphic[] layers = SceneAtmosphereLayers();
             yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.08f,
                 "The encounter must animate before testing its lifecycle.");
@@ -834,10 +884,8 @@ namespace Aevareth.Tests.PlayMode
             screen.enabled = false;
             yield return null;
             AssertAtmosphereStopped(motion, layers);
-            RenderedGraphicSnapshot disabled = CaptureRenderedGraphic(environment);
-            yield return new WaitForSecondsRealtime(0.12f);
+            yield return AssertPaintingOverlaysAtRest(paintings);
             AssertAtmosphereStopped(motion, layers);
-            Assert.That(MaximumUvChange(disabled, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
             screen.enabled = true;
             yield return WaitFor(() => motion.IsAnimating && motion.Phase > 0.05f,
                 "Reenabling the battle owner must restart the atmosphere.");
@@ -858,10 +906,8 @@ namespace Aevareth.Tests.PlayMode
             yield return ConfirmBattleRetreat();
             yield return WaitForBattleAction();
             AssertAtmosphereStopped(motion, layers);
-            RenderedGraphicSnapshot finished = CaptureRenderedGraphic(environment);
-            yield return new WaitForSecondsRealtime(0.12f);
+            yield return AssertPaintingOverlaysAtRest(paintings);
             AssertAtmosphereStopped(motion, layers);
-            Assert.That(MaximumUvChange(finished, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
 
             yield return ReturnFromBattle();
             yield return WaitForScene(MapPath);
@@ -878,11 +924,31 @@ namespace Aevareth.Tests.PlayMode
             motion = SceneComponent<BattleEnvironmentMotion>();
             layers = SceneAtmosphereLayers();
             environment = FindImage("Battle Environment");
+            paintings = ScenePaintingOverlays();
             AssertAtmosphereStopped(motion, layers);
-            RenderedGraphicSnapshot missing = CaptureRenderedGraphic(environment);
-            yield return new WaitForSecondsRealtime(0.12f);
+            yield return AssertPaintingOverlaysAtRest(paintings);
             AssertAtmosphereStopped(motion, layers);
-            Assert.That(MaximumUvChange(missing, CaptureRenderedGraphic(environment)), Is.EqualTo(0f));
+
+            // Exercise every painted world on the same loaded stage without creating extra encounters.
+            screen = CurrentBattleScreen();
+            var stage = screen.GetComponent<BattleStageLayout>();
+            var worlds = RealmAdventureCatalog.Load().Worlds.Where(map => map != null && map.BattleArt != null).ToArray();
+            Assert.That(worlds.Select(map => map.BattleArt), Is.Unique);
+            motion.BindWorld(worlds.Last());
+            foreach (MapDefinition map in worlds)
+            {
+                motion.PreviewAt(8.5f);
+                screen.PreparePresentation(map);
+                stage.Configure(map, state.EnemyMonster, state.PlayerMonster, state.EnemyLevel, state.PlayerLevel,
+                    state.EnemyStage, state.PlayerStage);
+                Assert.That(motion.Element, Is.EqualTo(map.Element), map.Id);
+                Assert.That(environment.sprite, Is.SameAs(map.BattleArt), map.Id);
+                AssertPaintingSprites(map.BattleArt, paintings);
+                AssertAtmosphereStopped(motion, layers);
+                AssertArenaMeshCoverage(CaptureRenderedGraphic(environment), environment);
+                AssertRestingPaintingUvs(paintings);
+            }
+            Debug.Log($"BATTLE_WORLD_LIVE_REBINDS_CHECKED: {worlds.Length} map paintings and motion resets.");
         }
 
         [UnityTest]
@@ -1894,6 +1960,23 @@ namespace Aevareth.Tests.PlayMode
             else CurrentMapScreen().GoHome();
         }
 
+        private IEnumerator OpenParallaxBattle(MapElement element)
+        {
+            ValidationSession.RequireSafeStorage();
+            string mapId = element == MapElement.Water ? "tideglass-coast" : "verdant-reach";
+            var prerequisites = RealmAdventureCatalog.Load().Worlds.TakeWhile(map => map.Id != mapId)
+                .Select(map => "\"" + map.Id + "/" + (string.IsNullOrEmpty(map.CampaignGuardianNodeId)
+                    ? map.CampaignCompletionNodeId : map.CampaignGuardianNodeId) + "\"");
+            File.WriteAllText(WorldPath, "{\"version\":12,\"completedNodes\":[" + string.Join(",", prerequisites) + "]}");
+            yield return LoadScene(MapPath);
+            var session = AppRoot.Instance.World;
+            session.ExplorationContent = true;
+            var map = WorldMaps().Single(candidate => candidate.Id == mapId);
+            var habitat = map.Nodes.First(node => node.Trigger == NodeTrigger.Wild && !node.RequiresCapture &&
+                session.HasNodeEvent(map, node) && session.GetWildPreview(map, node, 17) != null);
+            yield return OpenFixtureBattle(map, habitat);
+        }
+
         private IEnumerator OpenWildBattle(MapElement element)
         {
             if (element != MapElement.Grass) SeedLegacyRouteWorld();
@@ -2004,6 +2087,38 @@ namespace Aevareth.Tests.PlayMode
             Resources.FindObjectsOfTypeAll<BattleAtmosphereGraphic>().Where(candidate =>
                 candidate.gameObject.scene == SceneManager.GetActiveScene()).OrderBy(candidate => candidate.Foreground).ToArray();
 
+        private static Image[] ScenePaintingOverlays() => new[] { FindImage("Battle Distant Painting"),
+            FindImage("Battle Midground Painting"), FindImage("Battle Foreground Painting") };
+
+        private static void AssertPaintingSprites(Sprite source, Image[] paintings)
+        {
+            Assert.That(source, Is.Not.Null);
+            foreach (Image painting in paintings)
+            {
+                Assert.That(painting.overrideSprite, Is.SameAs(source), painting.name + " must share the original realm Sprite.");
+                Assert.That(painting.raycastTarget, Is.False, painting.name);
+            }
+        }
+
+        private static IEnumerator AssertPaintingOverlaysAtRest(Image[] paintings)
+        {
+            var still = paintings.Select(CaptureRenderedGraphic).ToArray();
+            yield return new WaitForSecondsRealtime(0.12f);
+            for (int i = 0; i < paintings.Length; i++)
+                Assert.That(MaximumUvChange(still[i], CaptureRenderedGraphic(paintings[i])), Is.EqualTo(0f), paintings[i].name);
+            AssertRestingPaintingUvs(paintings);
+        }
+
+        private static void AssertRestingPaintingUvs(Image[] paintings)
+        {
+            foreach (Image painting in paintings)
+            {
+                var plane = painting.GetComponent<BattleBackdropMesh>();
+                Vector2 point = plane.ProjectPaintingPoint(new Vector2(.1f, plane.Depth == BattleBackdropMesh.Plane.Foreground ? .1f : .86f));
+                Assert.That(plane.GetSampleUv(point), Is.EqualTo(plane.GetBaseUv(point)), painting.name + " must return to rest UVs.");
+            }
+        }
+
         private static RenderedGraphicSnapshot CaptureRenderedGraphic(Graphic graphic)
         {
             Canvas.ForceUpdateCanvases();
@@ -2042,8 +2157,8 @@ namespace Aevareth.Tests.PlayMode
 
         private static void AssertArenaMeshCoverage(RenderedGraphicSnapshot mesh, Image image)
         {
-            Assert.That(mesh.Vertices.Length, Is.GreaterThan(4), "Depth motion needs a subdivided native surface.");
-            Assert.That(mesh.Triangles.Length, Is.GreaterThan(6));
+            Assert.That(mesh.Vertices.Length, Is.GreaterThanOrEqualTo(4), "The static native surface must cover the viewport.");
+            Assert.That(mesh.Triangles.Length, Is.GreaterThanOrEqualTo(6));
             Rect bounds = image.GetPixelAdjustedRect();
             Assert.That(mesh.Vertices.Min(point => point.x), Is.EqualTo(bounds.xMin).Within(0.001f));
             Assert.That(mesh.Vertices.Max(point => point.x), Is.EqualTo(bounds.xMax).Within(0.001f));

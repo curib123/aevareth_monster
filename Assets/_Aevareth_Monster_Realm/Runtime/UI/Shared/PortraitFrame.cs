@@ -44,7 +44,12 @@ namespace Aevareth.UI
             if (size.x <= 0 || size.y <= 0 || display.x <= 0 || display.y <= 0) return;
             PortraitResponsiveLayout.ApplyRoot(_content, PortraitResponsiveLayout.Calculate(size, display, safe));
             var image = _background != null ? _background.GetComponent<Image>() : null;
-            if (_background != null)
+            if (image != null && image.TryGetComponent<BattleBackdropMesh>(out _))
+            {
+                // The battle mesh maps every depth plane over this same canvas rectangle.
+                PortraitResponsiveLayout.Stretch(_background);
+            }
+            else if (_background != null)
             {
                 float aspect = image != null && image.sprite != null
                     ? image.sprite.rect.width / image.sprite.rect.height : 9f / 16f;

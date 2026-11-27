@@ -1,0 +1,192 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using Aevareth.Adventure;
+using Aevareth.Core;
+using Aevareth.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Aevareth.Editor
+{
+    public static partial class BattleGroundPerspectiveAuthoring
+    {
+        private const string BattleArtDirectory = "Assets/_Aevareth_Monster_Realm/Art/Battle/V3/";
+        private static readonly string[] DistinctBattleWorlds =
+            { "eclipse-eternum", "psionic-crystal-nexus", "aevareth-origin-realm" };
+
+        [MenuItem("Tools/Aevareth/Battle/Author Battle World Layers")]
+        public static void AuthorDepthPlanes()
+        {
+            if (!JourneySavePaths.IsTestSession)
+                throw new InvalidOperationException("Author Battle World layers in a scoped batch Editor.");
+            PlatformerWorldSceneAuthoring.RequireIdleCleanScenes();
+            MapDefinition[] maps = RealmAdventureCatalog.Load().Worlds.Where(map => map != null).ToArray();
+            foreach (string id in DistinctBattleWorlds) BindDistinctPainting(maps.Single(map => map.Id == id));
+            if (maps.GroupBy(map => map.BattleArt).Any(group => group.Key == null || group.Count() > 1))
+                throw new InvalidOperationException("Every battle world requires its own authored arena painting.");
+
+            string original = File.ReadAllText(ScenePath);
+            Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var motion = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<BattleEnvironmentMotion>(true)).Single();
+                var data = new SerializedObject(motion);
+                var ground = (BattleBackdropMesh)data.FindProperty("_backdrop").objectReferenceValue;
+                if (ground == null || ground.transform.parent == null || ground.GetComponent<Image>().sprite == null)
+                    throw new InvalidOperationException("The saved Battle Environment painting is missing.");
+
+                var updated = new HashSet<string>
+                {
+                    LocalId(motion), LocalId(ground.transform.parent), LocalId(ground)
+                };
+                var added = new List<UnityEngine.Object>();
+                var groundData = new SerializedObject(ground);
+                groundData.FindProperty("_plane").enumValueIndex = (int)BattleBackdropMesh.Plane.Battlefield;
+                groundData.ApplyModifiedPropertiesWithoutUndo();
+                BindLayer("_midground", "Battle Midground Painting", BattleBackdropMesh.Plane.Midground, new Vector2(.010f, .003f), 1);
+                BindLayer("_background", "Battle Distant Painting", BattleBackdropMesh.Plane.Background, new Vector2(.0045f, .0017f), 2);
+                BindLayer("_foreground", "Battle Foreground Painting", BattleBackdropMesh.Plane.Foreground, new Vector2(-.019f, .005f), 3);
+                PopulateLooks(data.FindProperty("_worldLooks"), maps);
+                data.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new InvalidOperationException("Could not save the authored Battle World layers.");
+                MergeLayerBlocks(original, updated, added.Select(LocalId).ToHashSet());
+                AssetDatabase.SaveAssets();
+                Debug.Log($"BATTLE_WORLD_LAYERS: {maps.Length} arena paintings and landscape profiles.");
+
+                void BindLayer(string field, string name, BattleBackdropMesh.Plane plane, Vector2 travel, int index)
+                {
+                    var property = data.FindProperty(field);
+                    if (property.objectReferenceValue != null) return;
+                    var parent = ground.transform.parent;
+                    if (parent.Find(name) != null)
+                        throw new InvalidOperationException($"Bind or remove the duplicate {name} before authoring.");
+                    var layer = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(BattleBackdropMesh))
+                    {
+                        layer = ground.gameObject.layer
+                    };
+                    var rect = (RectTransform)layer.transform;
+                    rect.SetParent(parent, false);
+                    rect.SetSiblingIndex(ground.transform.GetSiblingIndex() + index);
+                    PortraitResponsiveLayout.Stretch(rect);
+                    var image = layer.GetComponent<Image>();
+                    image.sprite = ground.GetComponent<Image>().sprite;
+                    image.raycastTarget = false;
+                    var mesh = layer.GetComponent<BattleBackdropMesh>();
+                    var author = new SerializedObject(mesh);
+                    author.FindProperty("_plane").enumValueIndex = (int)plane;
+                    author.FindProperty("_travel").vector2Value = travel;
+                    author.ApplyModifiedPropertiesWithoutUndo();
+                    property.objectReferenceValue = mesh;
+                    added.AddRange(layer.GetComponents<Component>());
+                    added.Add(layer);
+                }
+            }
+            finally { EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        private static void PopulateLooks(SerializedProperty looks, IEnumerable<MapDefinition> maps)
+        {
+            var existing = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < looks.arraySize; i++)
+                if (!existing.Add(looks.GetArrayElementAtIndex(i).FindPropertyRelative("MapId").stringValue))
+                    throw new InvalidOperationException("Battle World look IDs must be unique.");
+            foreach (MapDefinition map in maps)
+            {
+                if (!existing.Add(map.Id)) continue;
+                var look = looks.GetArrayElementAtIndex(looks.arraySize++);
+                look.FindPropertyRelative("MapId").stringValue = map.Id;
+                look.FindPropertyRelative("Horizon").floatValue = map.Id switch
+                {
+                    "verdant-reach" or "venomfen-marsh" => .69f,
+                    "dawnspire-sanctuary" or "steelcrest-citadel" => .72f,
+                    "eclipse-eternum" or "cedarheart-grove" => .71f,
+                    "tideglass-coast" or "stormforge-reach" => .77f,
+                    "frostveil-expanse" or "terra-crown-badlands" => .74f,
+                    _ => .73f
+                };
+                Color ambient = map.Id switch
+                {
+                    "aevareth-origin-realm" => new Color(.97f, .88f, .72f),
+                    "eclipse-eternum" => new Color(.87f, .76f, .91f),
+                    "psionic-crystal-nexus" => new Color(.82f, .79f, .99f),
+                    "emberfrost-rift" => new Color(.94f, .89f, .9f),
+                    "stormroot-wilds" => new Color(.89f, .8f, .67f),
+                    "prismtide-lagoon" => new Color(.74f, .93f, .99f),
+                    "twinfold-confluence" => new Color(.96f, .87f, .81f),
+                    _ => Color.Lerp(Color.white, MapElementGraphic.ElementColor(map.Element), .42f)
+                };
+                look.FindPropertyRelative("Air").colorValue = ambient;
+            }
+        }
+
+        private static void BindDistinctPainting(MapDefinition map)
+        {
+            string path = BattleArtDirectory + map.Id + "-battle.png";
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new FileNotFoundException("Missing reviewed Battle World painting.", path);
+            if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single)
+            {
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.textureType = TextureImporterType.Sprite;
+                settings.spriteMode = (int)SpriteImportMode.Single;
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.spriteGenerateFallbackPhysicsShape = false;
+                importer.SetTextureSettings(settings);
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.isReadable = false;
+                importer.mipmapEnabled = false;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.maxTextureSize = 2048;
+                importer.textureCompression = TextureImporterCompression.Compressed;
+                importer.SaveAndReimport();
+            }
+            Sprite painting = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (painting == null) throw new InvalidOperationException("Battle painting has no Sprite at " + path);
+            if (map.BattleArt == painting) return;
+            string mapPath = AssetDatabase.GetAssetPath(map);
+            string original = File.ReadAllText(mapPath);
+            const string reference = @"(?m)^  BattleArt: [^\r\n]*";
+            if (Regex.Matches(original, reference).Count != 1)
+                throw new InvalidOperationException("Expected one authored BattleArt field in " + mapPath);
+            map.BattleArt = painting;
+            EditorUtility.SetDirty(map);
+            AssetDatabase.SaveAssetIfDirty(map);
+            string authored = Regex.Matches(File.ReadAllText(mapPath), reference).Cast<Match>().Single().Value;
+            File.WriteAllText(mapPath, Regex.Replace(original, reference, _ => authored), new UTF8Encoding(false));
+            AssetDatabase.ImportAsset(mapPath, ImportAssetOptions.ForceSynchronousImport);
+        }
+
+        private static string LocalId(UnityEngine.Object item) =>
+            GlobalObjectId.GetGlobalObjectIdSlow(item).targetObjectId.ToString();
+
+        private static void MergeLayerBlocks(string original, HashSet<string> updated, HashSet<string> newIds)
+        {
+            // Keep unrelated hierarchy, combat bindings and artist-authored scene blocks byte-stable.
+            const string block = @"(?ms)^--- !u!\d+ &(-?\d+)[^\r\n]*\r?\n.*?(?=^--- !u!|\z)";
+            string saved = File.ReadAllText(ScenePath);
+            var blocks = Regex.Matches(saved, block).Cast<Match>().ToArray();
+            var authored = blocks.Where(match => updated.Contains(match.Groups[1].Value))
+                .ToDictionary(match => match.Groups[1].Value, match => match.Value);
+            var added = blocks.Where(match => newIds.Contains(match.Groups[1].Value)).Select(match => match.Value).ToArray();
+            if (authored.Count != updated.Count || added.Length != newIds.Count)
+                throw new InvalidOperationException("Could not locate all Unity-authored Battle World scene blocks.");
+            string merged = Regex.Replace(original, block, match =>
+                authored.TryGetValue(match.Groups[1].Value, out string replacement) ? replacement : match.Value);
+            string newBlocks = Regex.Replace(string.Concat(added), @"(?m)[ \t]+(?=\r?$)", "");
+            File.WriteAllText(ScenePath, merged + newBlocks, new UTF8Encoding(false));
+            AssetDatabase.ImportAsset(ScenePath, ImportAssetOptions.ForceSynchronousImport);
+        }
+    }
+}

@@ -62,6 +62,7 @@ namespace Aevareth.UI
         private Color _glowColor;
         public bool UsesHomeModal => _usesHomeModal;
         private MonsterArtworkSlot _rewardArtSlot;
+        private MonsterArtworkSlot[] _previewArtSlots;
 
         internal Button ShopEntry => _shopEntry;
         internal Transform ActiveModal => UsesHomeModal ? transform : HasResult ? _result.transform : null;
@@ -115,6 +116,7 @@ namespace Aevareth.UI
             if (_detailsBack != null) _detailsBack.onClick.AddListener(CloseDetails);
             _sealScale = _sealMotion.localScale;
             _sealRotation = _sealMotion.localRotation;
+            _previewArtSlots = new MonsterArtworkSlot[_previewIcons.Length];
             _controlsBound = true;
         }
 
@@ -222,6 +224,7 @@ namespace Aevareth.UI
                     icon.sprite = _theme.Coin; label = "Coins"; quantity = preview.Coins;
                 }
                 icon.enabled = icon.sprite != null;
+                FitPreviewArt(i);
                 _previewLabels[i].text = label;
                 _previewQuantities[i].text = "×" + quantity;
                 bool bonus = preview.Coins > 0 && (preview.ItemCount > 0 || preview.Tickets > 0);
@@ -374,13 +377,19 @@ namespace Aevareth.UI
         private void OnRectTransformDimensionsChange()
         {
             if (_theme != null && _revealedReward != null && _revealedReward.activeInHierarchy) FitRewardArt();
+            if (_previewArtSlots == null || !HasDetails) return;
+            for (int i = 0; i < _previewIcons.Length; i++)
+                if (_previewIcons[i].isActiveAndEnabled) FitPreviewArt(i);
         }
 
-        private void FitRewardArt()
+        private void FitRewardArt() => FitDrawArt(_rewardArt, ref _rewardArtSlot, MonsterSizeContext.Result);
+
+        private void FitPreviewArt(int index) => FitDrawArt(_previewIcons[index], ref _previewArtSlots[index], MonsterSizeContext.Card);
+
+        private void FitDrawArt(Image image, ref MonsterArtworkSlot slot, MonsterSizeContext context)
         {
-            if (_rewardArt.sprite != null)
-                MonsterSilhouetteLayout.FitInRect(_rewardArt, _rewardArt.sprite, _theme.VisibleBounds(_rewardArt.sprite),
-                    _rewardArtSlot.Resolve(_rewardArt.rectTransform), MonsterSizeContext.Result);
+            if (!MonsterSilhouetteLayout.FitInRect(image, image.sprite, _theme.VisibleBounds(image.sprite),
+                slot.Resolve(image.rectTransform), context)) slot.Restore(image.rectTransform);
         }
 
         private void AddReward(string text) => _rewardText.text = JoinLine(_rewardText.text, text);

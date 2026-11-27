@@ -103,10 +103,34 @@ namespace Aevareth.UI
         private void AddElementMotes(VertexHelper vertices)
         {
             Color tint = MapElementGraphic.ElementColor(_element); tint.a = .14f;
-            for(int i=0;i<7;i++)
+            for (int i = 0; i < (_foreground ? 4 : 7); i++)
             {
-                Vector2 p=new Vector2(120+i*140,880+Seed(i,57)*460+Mathf.Sin(_time*.25f+i)*10);
-                AddStroke(vertices,p,p+new Vector2(10,6),1.2f,tint);
+                float phase = _time * (_foreground ? .34f : .21f) + i;
+                var point = new Vector2(112f + i * 136f + Mathf.Sin(phase) * 12f,
+                    880f + Seed(i, (int)_element) * 460f + Mathf.Cos(phase) * 10f);
+                switch (_element)
+                {
+                    case MapElement.Metal:
+                        AddStroke(vertices, point, point + new Vector2(15f, 3f), 1.4f, tint);
+                        break;
+                    case MapElement.Crystal:
+                        AddStar(vertices, point, 4f + Mathf.Sin(phase), tint);
+                        break;
+                    case MapElement.Wood:
+                        AddLeaf(vertices, point, 7f, .55f * Mathf.Sin(phase), tint);
+                        break;
+                    case MapElement.Glass:
+                        AddStroke(vertices, point, point + new Vector2(5f, 13f), 1f, tint);
+                        AddStroke(vertices, point + new Vector2(6f, 2f), point + new Vector2(9f, 10f), .85f, tint);
+                        break;
+                    case MapElement.Hybrid:
+                        AddSoftEllipse(vertices, point, new Vector2(9f, 2.4f), phase * .09f, tint);
+                        break;
+                    case MapElement.Tech:
+                        AddStroke(vertices, point, point + new Vector2(11f, 0f), 1.2f, tint);
+                        AddStroke(vertices, point + new Vector2(4f, 4f), point + new Vector2(9f, 4f), 1f, tint);
+                        break;
+                }
             }
         }
 

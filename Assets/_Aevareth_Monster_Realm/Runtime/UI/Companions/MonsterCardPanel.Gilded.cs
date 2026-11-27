@@ -49,7 +49,7 @@ namespace Aevareth.UI
                 if(_portrait!=null&&_portrait.sprite!=null)
                 {
                     Rect visible=new Rect(0,0,1,1);for(int i=0;i<_sprites.Length&&i<_visibleRects.Length;i++)if(_sprites[i]==_portrait.sprite){visible=_visibleRects[i];break;}
-                    MonsterSilhouetteLayout.FitHeroTinted(_portrait,_portrait.sprite,visible,
+                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,
                         new Vector2(size.x*.5f,size.y*.26f),
                         new Vector2(size.x*.90f,size.y*.62f),Color.white,MonsterSizeContext.Card);
                 }
@@ -92,7 +92,7 @@ namespace Aevareth.UI
                     // Use the full width of the Codex art well, leaving the
                     // authored name bar clear below the silhouette's feet.
                     // Readability boosts are capped by the remaining slot size.
-                    MonsterSilhouetteLayout.FitHeroTinted(_portrait,_portrait.sprite,visible,
+                    MonsterSilhouetteLayout.FitTinted(_portrait,_portrait.sprite,visible,
                         new Vector2(size.x*.5f,size.y*_gridPortraitBottom),
                         new Vector2(size.x*.94f,size.y*(.98f-_gridPortraitBottom)),
                         _gildedDiscovered?Color.white:Color.black,MonsterSizeContext.Card);

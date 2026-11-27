@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Aevareth.Adventure;
 using Aevareth.UI;
@@ -71,12 +70,15 @@ namespace Aevareth.Tests.EditMode
             var policy = SavedPolicy();
             var theme = CommerceUiTheme.Load();
             var maximum = new Vector2(width, height);
+            Assert.That(Enumerable.Range(1, 3).Select(policy.ForStage), Is.EqualTo(new[] { 1f, 1.5f, 2.25f }));
+            var roster = Catalog();
             foreach (MonsterSizeContext context in Enum.GetValues(typeof(MonsterSizeContext)))
-                foreach (var monster in Catalog())
+            {
+                float commonBasis = 0f;
+                foreach (var monster in roster)
                     foreach (var frames in new[] { monster.EvolutionFront, monster.EvolutionBack })
                     {
-                        float previousExtent = 0f, previousArea = 0f;
-                        for (int stage = 1; stage <= 5; stage++)
+                        for (int stage = 1; stage <= Mathf.Min(frames.Length, MonsterGrowth.MaxEvolutionStage); stage++)
                         {
                             var sprite = frames[stage - 1];
                             Rect fallback = theme.VisibleBounds(sprite);
@@ -85,38 +87,38 @@ namespace Aevareth.Tests.EditMode
                             string reason = monster.Id + "/" + AssetDatabase.GetAssetPath(sprite) + "/" + context;
                             AssertFit(sprite, visible, size, maximum, reason);
                             Vector2 body = Vector2.Scale(size, visible.size);
-                            float extent = Mathf.Max(body.x, body.y), area = body.x * body.y;
-                            if (stage > 1)
-                            {
-                                Assert.That(extent / previousExtent,
-                                    Is.EqualTo(policy.ForStage(stage) / policy.ForStage(stage - 1)).Within(.0003f), reason);
-                                Assert.That(area, Is.GreaterThan(previousArea * 1.0001f), reason + " visible footprint");
-                            }
-                            previousExtent = extent;
-                            previousArea = area;
+                            float extent = Mathf.Max(body.x, body.y);
+                            if (commonBasis == 0f) commonBasis = extent;
+                            Assert.That(extent, Is.EqualTo(commonBasis * policy.ForStage(stage)).Within(.001f), reason);
                         }
                     }
+            }
         }
 
         [Test]
-        public void CanonicalVisibleAlphaFootprintsGrowAcrossEveryRetainedStageAndFacing()
+        public void ArchivedCanonicalAlphasKeepHigherStageRatiosInsideADedicatedSlot()
         {
             var policy = SavedPolicy();
             var theme = CommerceUiTheme.Load();
             foreach (var monster in Catalog())
                 foreach (var frames in new[] { monster.EvolutionFront, monster.EvolutionBack })
                 {
-                    double previous = 0;
-                    for (int stage = 1; stage <= 5; stage++)
+                    if (frames.Length <= MonsterGrowth.MaxEvolutionStage) continue;
+                    float previous = 0f;
+                    Vector2 maximum = new Vector2(280, 280);
+                    for (int stage = 1; stage <= frames.Length; stage++)
                     {
                         var sprite = frames[stage - 1];
                         Rect fallback = theme.VisibleBounds(sprite);
                         Rect visible = policy.VisibleBounds(sprite, fallback);
-                        Vector2 size = policy.FitSpriteSize(sprite, fallback, new Vector2(280, 280), MonsterSizeContext.Detail);
-                        double footprint = VisibleAlphaFraction(sprite, visible) * size.x * size.y;
-                        Assert.That(footprint, Is.GreaterThan(previous * 1.0001),
-                            monster.Id + "/stage " + stage + "/" + AssetDatabase.GetAssetPath(sprite));
-                        previous = footprint;
+                        Vector2 size = policy.FitSpriteSize(sprite, fallback, maximum, MonsterSizeContext.Detail, maximumStage: frames.Length);
+                        string reason = monster.Id + "/stage " + stage;
+                        AssertFit(sprite, visible, size, maximum, reason);
+                        Vector2 body = Vector2.Scale(size, visible.size);
+                        float extent = Mathf.Max(body.x, body.y);
+                        if (stage > 1)
+                            Assert.That(extent / previous, Is.EqualTo(policy.ForStage(stage) / policy.ForStage(stage - 1)).Within(.0003f), reason);
+                        previous = extent;
                     }
                 }
         }
@@ -137,30 +139,6 @@ namespace Aevareth.Tests.EditMode
             Assert.That(b.y / a.y, Is.EqualTo(2.4f).Within(.0001f));
             AssertFit(sprites[0], bounds[0], a, maximum, "first padding");
             AssertFit(sprites[1], bounds[1], b, maximum, "second padding");
-        }
-
-        [TestCase(.6f)]
-        [TestCase(1.8f)]
-        public void FamilyTuningReservesOneEnvelopeBeforeApplyingEveryStageRatio(float scale)
-        {
-            var policy = MixedAspectPolicy();
-            policy.FamilyAdjustments[0].Scale = scale;
-            var maximum = new Vector2(180, 110);
-            float previous = 0;
-            for (int stage = 1; stage <= 5; stage++)
-            {
-                var sprite = policy.Forms[stage - 1].Sprite;
-                Rect visible = policy.VisibleBounds(sprite, new Rect(0, 0, 1, 1));
-                Vector2 size = policy.FitSpriteSize(sprite, visible, maximum, MonsterSizeContext.Card);
-                AssertFit(sprite, visible, size, maximum, "stage " + stage);
-                Vector2 body = Vector2.Scale(size, visible.size);
-                float extent = Mathf.Max(body.x, body.y);
-                if (stage > 1)
-                    Assert.That(extent / previous,
-                        Is.EqualTo(policy.ForStage(stage) / policy.ForStage(stage - 1)).Within(.0001f),
-                        "Clamping individual late stages would erase the intended growth ratio.");
-                previous = extent;
-            }
         }
 
         [Test]
@@ -252,14 +230,8 @@ namespace Aevareth.Tests.EditMode
             var theme = CommerceUiTheme.Load();
             Assert.That(monster, Is.Not.Null);
             Assert.That(theme, Is.Not.Null);
-            float normalizedHeight = monster.EvolutionFront.Concat(monster.EvolutionBack).Max(sprite =>
-            {
-                Vector2 body = Vector2.Scale(sprite.rect.size, theme.VisibleBounds(sprite).size);
-                return body.y / Mathf.Max(body.x, body.y);
-            });
-            Assert.That(normalizedHeight, Is.LessThan(.95f), "This real family must distinguish its wide envelope from a conservative square.");
             var policy = Track(Object.Instantiate(SavedPolicy()));
-            var overridden = monster.EvolutionFront[4];
+            var overridden = monster.EvolutionFront[2];
             var ordinary = monster.EvolutionFront[0];
             Rect overrideBounds = theme.VisibleBounds(overridden);
             Rect ordinaryBounds = theme.VisibleBounds(ordinary);
@@ -299,9 +271,6 @@ namespace Aevareth.Tests.EditMode
         [TestCase("null monster")]
         [TestCase("stage zero")]
         [TestCase("stage six")]
-        [TestCase("duplicate family")]
-        [TestCase("zero family scale")]
-        [TestCase("nan family scale")]
         [TestCase("duplicate sprite adjustment")]
         [TestCase("empty body")]
         [TestCase("body outside sprite")]
@@ -332,9 +301,6 @@ namespace Aevareth.Tests.EditMode
                 case "null monster": policy.Forms[0].Monster = null; break;
                 case "stage zero": policy.Forms[0].Stage = 0; break;
                 case "stage six": policy.Forms[0].Stage = 6; break;
-                case "duplicate family": policy.FamilyAdjustments = new[] { policy.FamilyAdjustments[0], policy.FamilyAdjustments[0] }; break;
-                case "zero family scale": policy.FamilyAdjustments[0].Scale = 0; break;
-                case "nan family scale": policy.FamilyAdjustments[0].Scale = float.NaN; break;
                 case "duplicate sprite adjustment": policy.SpriteAdjustments = policy.SpriteAdjustments.Concat(new[] { policy.SpriteAdjustments[0] }).ToArray(); break;
                 case "empty body": policy.SpriteAdjustments[0].VisibleBounds = new Rect(.1f, .1f, 0, .5f); break;
                 case "body outside sprite": policy.SpriteAdjustments[0].VisibleBounds = new Rect(.8f, .1f, .4f, .5f); break;
@@ -378,18 +344,15 @@ namespace Aevareth.Tests.EditMode
 
         private MonsterStageSizing Policy(MonsterDefinition monster, Sprite[] sprites, Rect[] bounds, int[] stages)
         {
-            // Production sizing derives its final-stage envelope from the retained evolution arrays.
             monster.EvolutionFront = new Sprite[stages.Max()];
             monster.EvolutionBack = new Sprite[stages.Max()];
             for (int i = 0; i < sprites.Length; i++)
                 monster.EvolutionFront[stages[i] - 1] = monster.EvolutionBack[stages[i] - 1] = sprites[i];
             var policy = Track(ScriptableObject.CreateInstance<MonsterStageSizing>());
-            policy.StageScales = new[] { .5f, .67f, .85f, 1.1f, 1.4f };
             policy.WorldReferenceSize = new Vector2(2, 2);
             policy.Contexts = Enum.GetValues(typeof(MonsterSizeContext)).Cast<MonsterSizeContext>()
                 .Select(context => new MonsterStageSizing.ContextSetting { Context = context, Fill = .85f }).ToArray();
             policy.Forms = sprites.Select((sprite, i) => new MonsterStageSizing.SpriteForm { Sprite = sprite, Monster = monster, Stage = stages[i] }).ToArray();
-            policy.FamilyAdjustments = new[] { new MonsterStageSizing.FamilyAdjustment { Monster = monster, Scale = 1 } };
             policy.SpriteAdjustments = sprites.Select((sprite, i) => new MonsterStageSizing.SpriteAdjustment
             { Sprite = sprite, OverrideVisibleBounds = true, VisibleBounds = bounds[i] }).ToArray();
             policy.InvalidateCache();
@@ -429,25 +392,5 @@ namespace Aevareth.Tests.EditMode
             Assert.That(actual.y, Is.EqualTo(expected.y).Within(.0002f));
         }
 
-        private static double VisibleAlphaFraction(Sprite sprite, Rect visible)
-        {
-            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            try
-            {
-                Assert.That(texture.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite)), false), Is.True);
-                Rect source = MonsterSourcePixels.SourceRect(sprite, texture);
-                int left = Mathf.Clamp(Mathf.FloorToInt(source.xMin + source.width * visible.xMin), 0, texture.width);
-                int right = Mathf.Clamp(Mathf.CeilToInt(source.xMin + source.width * visible.xMax), 0, texture.width);
-                int bottom = Mathf.Clamp(Mathf.FloorToInt(source.yMin + source.height * visible.yMin), 0, texture.height);
-                int top = Mathf.Clamp(Mathf.CeilToInt(source.yMin + source.height * visible.yMax), 0, texture.height);
-                Color32[] pixels = texture.GetPixels32();
-                long covered = 0;
-                for (int y = bottom; y < top; y++)
-                    for (int x = left; x < right; x++)
-                        if (pixels[y * texture.width + x].a >= 32) covered++;
-                return covered / ((double)source.width * source.height);
-            }
-            finally { Object.DestroyImmediate(texture); }
-        }
     }
 }

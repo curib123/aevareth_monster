@@ -26,7 +26,7 @@ MonoBehaviour:
   Accent: {r: 0.9, g: 0.63, b: 0.33, a: 1}
   MapArt: {fileID: 21300000, guid: 235d7f07400045f0a2ec5495d3a487e4, type: 3}
   ExplorationArt: {fileID: -769440536, guid: cd0f7f180e27a9f45a85557b1fec536b, type: 3}
-  BattleArt: {fileID: 21300000, guid: d9507bb7e869c224ba7fa70f10922414, type: 3}
+  BattleArt: {fileID: 21300000, guid: e9e6d69dc0a4a2f40986754388f48d3b, type: 3}
   MapSize: {x: 0, y: 0}
   FieldSize: {x: 0, y: 0}
   CommonWildBaseHpCap: 0

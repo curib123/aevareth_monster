@@ -96,7 +96,7 @@ namespace Aevareth.UI
                 if (_sprites[i] == _portrait.sprite) { visible = _visibleRects[i]; break; }
             float ground = _healthRoot != null && _healthRoot.activeSelf ? .39f : .23f;
             if (_codexLibraryCard && (_healthRoot == null || !_healthRoot.activeSelf))
-                MonsterSilhouetteLayout.FitHeroTinted(_portrait, _portrait.sprite, visible,
+                MonsterSilhouetteLayout.FitTinted(_portrait, _portrait.sprite, visible,
                     new Vector2(size.x * .56f, size.y * ground),
                     new Vector2(size.x * .90f, size.y * (.97f - ground)),
                     _gildedDiscovered ? Color.white : Color.black, MonsterSizeContext.Card);

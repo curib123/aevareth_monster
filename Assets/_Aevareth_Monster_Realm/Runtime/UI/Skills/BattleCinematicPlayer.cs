@@ -608,23 +608,29 @@ namespace Aevareth.UI
         }
 
         /// <summary>
-        /// The player starts on the near plane and reaches the enemy's distant ground plane.
-        /// Track actual dash displacement rather than time: all authored motion curves,
-        /// impact holds and recovery paths retain a smooth, reversible depth transition.
-        /// Apply after the skill's squash/stretch so the original pose remains intact.
+        /// Direct attacks use the stage's perspective at their travelled ground depth.
+        /// The authored pose curves, jumps and impact holds continue to own the movement and timing.
         /// </summary>
         private void ApplyDirectStrikeDepth(BattleSkill skill, bool enemyCaster)
         {
-            if (skill.Kind != SkillKind.Direct || enemyCaster || _caster == null ||
-                _reducedMotion || _strikeDelta.sqrMagnitude <= .0001f)
+            if (skill.Kind != SkillKind.Direct || _caster == null || _reducedMotion || _strikeDelta.sqrMagnitude <= .0001f)
                 return;
 
             Vector2 movement = _caster.rectTransform.anchoredPosition - _casterPose.Position;
-            float travelled = Mathf.Clamp01(Vector2.Dot(movement, _strikeDelta) / _strikeDelta.sqrMagnitude);
-            float depth = Mathf.SmoothStep(0f, 1f, travelled);
-            float farScale = _layout != null ? _layout.DirectStrikeFarScale :
-                BattleStageLayout.DefaultDirectStrikeFarScale;
-            float factor = Mathf.Lerp(1f, farScale, depth);
+            float factor;
+            if (_layout != null && _layout.HasGroundPerspective && Mathf.Abs(_strikeDelta.x) > .001f)
+            {
+                float travelled = Mathf.Clamp01(movement.x / _strikeDelta.x);
+                float start = enemyCaster ? _layout.EnemyGround.y : _layout.PlayerGround.y;
+                factor = _layout.PerspectiveScaleAt(start + _strikeDelta.y * travelled) / _layout.PerspectiveScaleAt(start);
+            }
+            else
+            {
+                if (enemyCaster) return;
+                float travelled = Mathf.Clamp01(Vector2.Dot(movement, _strikeDelta) / _strikeDelta.sqrMagnitude);
+                float farScale = _layout != null ? _layout.DirectStrikeFarScale : BattleStageLayout.DefaultDirectStrikeFarScale;
+                factor = Mathf.Lerp(1f, farScale, Mathf.SmoothStep(0f, 1f, travelled));
+            }
             Vector3 current = _caster.rectTransform.localScale;
             _caster.rectTransform.localScale = new Vector3(current.x * factor, current.y * factor, current.z);
         }

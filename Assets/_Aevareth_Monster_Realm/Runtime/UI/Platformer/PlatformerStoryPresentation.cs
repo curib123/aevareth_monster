@@ -334,48 +334,29 @@ namespace Aevareth.UI
                 if (body != null) return;
                 body = renderer;
             }
-            if (body == null || body.sprite == sprite || body.drawMode != SpriteDrawMode.Simple ||
+            if (body == null || body.drawMode != SpriteDrawMode.Simple ||
                 body.GetComponentInChildren<Collider2D>(true) != null) return;
 
-            policy.TryGetForm(body.sprite, out var previous);
-            bool faceRight = (previous.Monster.GetBattlePresentationForStage(previous.Stage).DefaultFacing == MonsterFacing.Right) != body.flipX;
-            Vector3 ground = body.transform.TransformPoint(WildGroundPoint(body, policy));
-            body.sprite = sprite;
-            body.flipX = monster.ShouldFlipForStage(stage, faceRight);
-            Vector2 fullSize = policy.FitSpriteSize(sprite, new Rect(0, 0, 1, 1),
-                policy.WorldReferenceSize * policy.MaximumScale, MonsterSizeContext.World);
-            Vector3 worldScale = body.transform.lossyScale;
-            Bounds bounds = sprite.bounds;
-            if (bounds.size.x > 0f && bounds.size.y > 0f && Mathf.Abs(worldScale.x) > .000001f && Mathf.Abs(worldScale.y) > .000001f)
+            Vector3 ground = policy.WorldGroundPoint(body);
+            bool changed = body.sprite != sprite;
+            if (changed)
             {
-                Vector3 local = body.transform.localScale;
-                body.transform.localScale = new Vector3(local.x * fullSize.x / (bounds.size.x * Mathf.Abs(worldScale.x)),
-                    local.y * fullSize.y / (bounds.size.y * Mathf.Abs(worldScale.y)), local.z);
+                policy.TryGetForm(body.sprite, out var previous);
+                bool faceRight = (previous.Monster.GetBattlePresentationForStage(previous.Stage).DefaultFacing == MonsterFacing.Right) != body.flipX;
+                body.sprite = sprite;
+                body.flipX = monster.ShouldFlipForStage(stage, faceRight);
             }
-            body.transform.position += ground - body.transform.TransformPoint(WildGroundPoint(body, policy));
+            if (!policy.FitWorldSprite(body, ground) && !changed) return;
             // Keep the authored caption styling and shadow offset while allowing a larger rolled form.
             var label = actor.Visual.transform.Find("Location Label");
             Rect visible = policy.VisibleBounds(sprite, new Rect(0, 0, 1, 1));
             float top = float.NegativeInfinity;
             foreach (Vector2 corner in new[] { visible.min, visible.max,
                 new Vector2(visible.xMin, visible.yMax), new Vector2(visible.xMax, visible.yMin) })
-                top = Mathf.Max(top, body.transform.TransformPoint(WildSpritePoint(body, corner)).y);
+                top = Mathf.Max(top, body.transform.TransformPoint(MonsterStageSizing.WorldSpritePoint(body, corner)).y);
             float rise = label != null ? top + .15f - label.position.y : 0f;
             if (rise > 0f)
                 foreach (var caption in parts.Labels) caption.transform.position += Vector3.up * rise;
-        }
-
-        private static Vector3 WildGroundPoint(SpriteRenderer renderer, MonsterStageSizing policy)
-        {
-            Rect visible = policy.VisibleBounds(renderer.sprite, new Rect(0, 0, 1, 1));
-            return WildSpritePoint(renderer, policy.GroundContact(renderer.sprite, visible));
-        }
-
-        private static Vector3 WildSpritePoint(SpriteRenderer renderer, Vector2 point)
-        {
-            Bounds bounds = renderer.sprite.bounds;
-            return new Vector3((bounds.min.x + bounds.size.x * point.x) * (renderer.flipX ? -1f : 1f),
-                (bounds.min.y + bounds.size.y * point.y) * (renderer.flipY ? -1f : 1f), 0f);
         }
 
         private bool IsScenarioPrimary(int index) => _scenarioSpawns[index]?.Role == ScenarioSpawnRole.PrimaryNpc;

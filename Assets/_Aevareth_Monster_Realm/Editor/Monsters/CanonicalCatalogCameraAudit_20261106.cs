@@ -156,7 +156,7 @@ namespace Aevareth.Editor
                     var frame = new Frame { Monster = original.Id, Element = original.Element.ToString(), Stage = form, Level = level,
                         LockedEvolutionStage = original.LockedEvolutionStage, PreviewVisualSlot = preview.GetEvolutionStage(level),
                         Sprite = AssetDatabase.GetAssetPath(original.EvolutionFront[form - 1]), Width = size.x, Height = size.y,
-                        IsolatedPreviewClone = clone, StageScale = sizing.ForStage(original, form),
+                        IsolatedPreviewClone = clone, StageScale = sizing.ForStage(form),
                         Image = Path.Combine(output, original.Id + "-stage-" + form + "-" + suffix + ".png") };
                     evidence.Frames.Add(frame);
                     try { RenderFrame(canvas, camera, layout, enemy, player, enemyVisual, playerVisual, enemyHud, playerHud, preview, original.EvolutionFront[form - 1], level, frame); }

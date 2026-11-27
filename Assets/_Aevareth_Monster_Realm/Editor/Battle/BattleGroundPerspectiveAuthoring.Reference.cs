@@ -13,8 +13,6 @@ namespace Aevareth.Editor
 {
     public static partial class BattleGroundPerspectiveAuthoring
     {
-        public const float NearDepthScale = 1.1f, FarDepthScale = .58f;
-
         [MenuItem("Tools/Aevareth/Battle/Apply Reference Composition Defaults")]
         public static void AuthorReferenceComposition()
         {
@@ -35,18 +33,14 @@ namespace Aevareth.Editor
                 data.FindProperty("_referencePlayerContact").vector2Value = new Vector2(.30f, .10f);
                 data.FindProperty("_referenceEnemyContact").vector2Value = new Vector2(.79f, .70f);
                 data.FindProperty("_referenceGroundClearance").floatValue = 72f;
-                data.FindProperty("_referenceSizeSoftLimit").floatValue = .95f;
+                data.FindProperty("_referenceMonsterExtent").floatValue = 440f;
+                data.FindProperty("_directStrikeFarScale").floatValue = BattleStageLayout.DefaultDirectStrikeFarScale;
                 data.FindProperty("_referenceShadowScale").vector2Value = new Vector2(1.15f, 1f);
-                data.FindProperty("_referenceShadowOpacity").floatValue = 2.2f;
-                data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.04f, -.04f);
-                data.FindProperty("_referenceEnemyShadowOffset").vector2Value = new Vector2(.02f, -.025f);
-                // Near companions are 20% larger and distant opponents 42% smaller than the original framing. The near size is
-                // already bounded by the available screen width, so extra depth comes from the opponent receding.
-                data.FindProperty("_nearCompanionSize").vector2Value = new Vector2(428.5714f, 420.7792f) * 3f * NearDepthScale;
-                data.FindProperty("_farCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f * FarDepthScale;
-                data.FindProperty("_waterFarCompanionSize").vector2Value = new Vector2(291.4286f, 296.1039f) * 3f * FarDepthScale;
-                bool missingSizeLimit = !before.Contains("  _referenceSizeSoftLimit:");
-                if (!data.ApplyModifiedProperties() && !missingSizeLimit) { Debug.Log("Reference battle composition defaults already saved."); return; }
+                data.FindProperty("_referenceShadowOpacity").floatValue = 1.35f;
+                data.FindProperty("_referencePlayerShadowOffset").vector2Value = new Vector2(-.02f, -.015f);
+                data.FindProperty("_referenceEnemyShadowOffset").vector2Value = new Vector2(.01f, -.015f);
+                bool missingExtent = !before.Contains("  _referenceMonsterExtent:");
+                if (!data.ApplyModifiedProperties() && !missingExtent) { Debug.Log("Reference battle composition defaults already saved."); return; }
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("Could not save reference battle composition.");
                 const string blocks = @"(?ms)^--- !u!114 &-?\d+\r?\n.*?(?=^--- !u!|\z)";

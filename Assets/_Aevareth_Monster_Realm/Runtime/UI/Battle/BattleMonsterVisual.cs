@@ -11,6 +11,7 @@ namespace Aevareth.UI
         [SerializeField] private bool _flipX;
         [SerializeField] private float _depthOffset = -.02f;
         private Image _image;
+        private Color _arenaTint = Color.white;
 
         public SpriteRenderer Renderer => _renderer;
         public bool FlipX => _flipX;
@@ -32,6 +33,8 @@ namespace Aevareth.UI
         public Vector2 FacingPoint(Vector2 canonicalPoint) =>
             _flipX ? new Vector2(1f - canonicalPoint.x, canonicalPoint.y) : canonicalPoint;
 
+        internal void SetArenaTint(Color tint) => _arenaTint = tint;
+
         /// <summary>Copies presentation state only; gameplay and choreography continue owning the Image socket.</summary>
         public void Synchronize()
         {
@@ -44,6 +47,9 @@ namespace Aevareth.UI
             _renderer.flipX = _flipX;
             _renderer.flipY = false;
             Color tint = _image.color;
+            tint.r *= _arenaTint.r;
+            tint.g *= _arenaTint.g;
+            tint.b *= _arenaTint.b;
             tint.a *= _image.canvasRenderer.GetInheritedAlpha();
             _renderer.color = tint;
 
